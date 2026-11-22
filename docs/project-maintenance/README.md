@@ -2,6 +2,7 @@
 
 This area explains maintaining the repository and storage, not running scientific analyses.
 
+- [Analysis + Paper workflow, skills and manuscript handoff](analysis-and-paper.md)
 - [Folder structure and ownership](structure.md)
 - [Rules and authority map; routine validation](rules.md)
 - [Script lifecycle and disposition boundaries](script-lifecycle.md)

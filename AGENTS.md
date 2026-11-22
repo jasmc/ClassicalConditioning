@@ -4,6 +4,8 @@ Standing author directions remain in force. Use the [rules and authority map](do
 to find their maintained owners. Read task-relevant procedures; do not load full
 plans, historical audits or generated catalogues for routine work.
 
+For work spanning analysis and manuscript text, use the [Analysis + Paper workflow](docs/project-maintenance/analysis-and-paper.md) and read the manuscript checkout’s own instructions before editing it.
+
 ## Scientific purpose and authority
 
 The first paper release covers Figures 1–4 and the evidence needed for their
