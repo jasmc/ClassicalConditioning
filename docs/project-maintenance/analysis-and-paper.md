@@ -1,25 +1,73 @@
 # Working in Analysis + Paper
 
-Open **Analysis + Paper** in Codex for analysis work, manuscript work and tasks that span both. It opens two Git repositories. `ClassicalConditioning` owns the analyses, scientific decisions and selected figures. On another computer this checkout may be called `Analysis`. `ClassicalConditioningPaper` owns the manuscript text, bibliography and LaTeX build. The two repositories keep independent changes and commits. On a new machine, add both checkouts to **Analysis + Paper** and verify their identities before using a result.
+Use **Analysis + Paper** in the Codex desktop app on either computer.
+`ClassicalConditioning` owns analyses, scientific decisions and scoped figure
+selections. That checkout may be named `Analysis` on another computer.
+`ClassicalConditioningPaper` owns manuscript text, bibliography and the LaTeX
+build. Each repository has its own branches and commits.
 
-## How a request travels
+## Start with the requested work
 
-```text
-Your request → main agent → instructions for the relevant repository
-  Show or edit a figure → paper-figures → figure task table → selected artwork and legend
-  Save a substantial study → analysis-review-guide → registered sources → Markdown and HTML on JOAQUIM
-  Check a result → output-review checklist → result row, measure and execution evidence
-  Write or review manuscript text → Paper instructions → active TeX section
-                                   ↔ Analysis selection, Methods and saved result
-```
-
-| Component | Where it lives and when it applies |
+| Request | Start here |
 |---|---|
-| Personal preferences | `~/.codex/AGENTS.md` governs working notes and plan retirement across projects. When work closes, transfer decisions, evidence and open actions to their maintained homes. |
-| Analysis rules and skills | The [repository instructions](../../AGENTS.md) and [rules map](rules.md) route work to its owner. The two scientific skills live in this repository under [.agents/skills](../../.agents/skills/). A quick explanation can stay in chat. One notebook file at the former personal skill path preserves historical study bindings. |
-| Main agent and helpers | The main agent follows the chosen procedure. A requested temporary helper returns findings to the main agent. Routine work needs no standing reviewer. |
-| Manuscript work | In the Paper checkout, read its root `AGENTS.md`, then follow `main.tex` to the active section and bibliography. Writing or reviewing a named passage is available on request. The four drafts in `Helpers/Agent_Prompts/` remain dormant. |
-| SSD | Open `ClassicalConditioning/START-HERE.html` on JOAQUIM for Raw Data, Digested Data, Outputs, Archive and Maintenance. The figure library leads to retained figures, legends and studies. The [storage procedure](storage.md) owns physical locations and recovery. |
+| Run an analysis or check a claim | Use the applicable [Methods](../paper/methods/README.md) and [decisions](../paper/decisions.md). Use the [output-review checklist](../running-analysis/outputs-and-provenance.md#output-review-checklist) to trace an existing claim through its saved result and execution evidence. |
+| Show or change a figure | Use [paper-figures](../../.agents/skills/paper-figures/SKILL.md) and the [figure task routes](../paper/figures/shared/iteration-workflow.md#task-routes). Resolve scientific approval from the exact scoped selection and current artwork from the scoped presentation state. |
+| Save a substantial study or analysis comparison | Use [analysis-review-guide](../../.agents/skills/analysis-review-guide/SKILL.md) and the [study policy](review-artifacts.md). A quick explanation can stay in chat. |
+| Write or review manuscript text | Read the Paper checkout’s root `AGENTS.md`. Follow `main.tex` to the active section and bibliography. Use the evidence trail below for scientific statements. |
+| Maintain the repository | Start with the [rules map](rules.md) and follow the owning procedure. Keep open implementation work in its numbered plan, with progress in the implementation index. |
+
+The main agent follows the chosen procedure and owns the final evidence check.
+A requested temporary helper reports findings to the main agent. The four dormant
+drafts under Paper’s `Helpers/Agent_Prompts/` cover figure and claim tracing
+(`Figure_and_Claim_Auditor.md`), paper consistency (`Paper_Consistency_Rules.md`),
+scientific accuracy (`Scientific_Accuracy_Reviewer.md`), and scientific language
+(`Scientific_Language_Reviewer.md`). Before considering activation, reconcile
+their assumptions against current scoped evidence. Personal preferences live in
+the local Codex profile. The notebook file at the former personal skill path
+preserves historical study bindings.
+
+## Set up either computer
+
+1. Open a local **Analysis + Paper** project, attach the two existing Git
+   checkouts, and make Analysis primary. Verify each GitHub remote, branch and
+   commit from its own checkout. Codex discovers repository instructions and
+   skills from the primary folder, so read Paper’s instructions explicitly
+   before manuscript work.
+2. Keep local Codex memory off for this workflow. The checked-in instructions
+   and project records support a fresh chat. Configure the app and credentials
+   on each computer.
+3. For analysis, use the [locked Python setup](storage.md#host-configuration-and-verification).
+   For the manuscript, use the computer’s LaTeX toolchain to build `main.tex`
+   from the Paper root with its bibliography. When `latexmk` is available,
+   `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex` is a draft
+   build check. Follow Paper’s release checks when building for release.
+4. For external evidence, connect JOAQUIM and use the [host-specific root and
+   verification procedure](storage.md#host-configuration-and-verification).
+   Open the project home’s `START-HERE.html` on JOAQUIM to find the figure
+   library. Verify the exact artifact required by the task. If the
+   SSD is unavailable, continue work that uses tracked files and identify the
+   specific missing artifact or verification.
+
+## Resume on the other computer
+
+For unfinished work, review the intended changes in each affected repository.
+When pushing work in progress, use task branches. Record the branch and pushed
+commit for each affected repo, the next concrete action, and any required
+JOAQUIM artifact or unresolved decision in the owning plan or review record.
+Where a manuscript change depends on an Analysis change, record the supporting
+Analysis commit or exact scientific selection. On the receiving computer, check
+for local edits before updating branches and resume from that record.
+
+To continue the same chat, use [Codex remote control](https://learn.chatgpt.com/docs/remote-connections#pick-up-work-from-another-device)
+when available and the original computer is online. The original host supplies
+the files and tools. A fresh local chat can use the Git handoff when the original
+host is unavailable.
+
+Keep the old ChatGPT project as a reference. If its instructions, sources or
+active discussions contain material the paper still needs, carry forward only
+what is missing. Put approved decisions in the decisions record, open work in
+its owning plan, and substantial discussion checkpoints with their artifacts on
+JOAQUIM. Flag unresolved proposals for author judgment.
 
 ## Carry a result into the manuscript
 

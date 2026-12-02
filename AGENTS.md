@@ -4,10 +4,19 @@ Standing author directions remain in force. Use the [rules and authority map](do
 to find their maintained owners. Read task-relevant procedures; do not load full
 plans, historical audits or generated catalogues for routine work.
 
-Use the **Analysis + Paper** Codex project for analysis and manuscript work,
-including tasks confined to this checkout. Follow the
-[Analysis + Paper workflow](docs/project-maintenance/analysis-and-paper.md)
-and read the manuscript checkout’s own instructions before editing it.
+Use **Analysis + Paper** in Codex for analysis and manuscript work, including
+tasks confined to this checkout. Use the checked-in
+[project workflow](docs/project-maintenance/analysis-and-paper.md) for request
+routing, machine setup, and Git handoffs.
+
+- For analysis or a claim check, start with the relevant Methods and decisions,
+  then trace the claim through the saved run and evidence.
+- For figure work, use `paper-figures`. For a requested substantial study or
+  saved-analysis comparison, use `analysis-review-guide`.
+- For manuscript work, read the Paper checkout’s root `AGENTS.md` before work
+  in that repository, then follow `main.tex` to the active section.
+- For repository maintenance, start with the rules map and read the procedure
+  that owns the requested change.
 
 ## Scientific purpose and authority
 
