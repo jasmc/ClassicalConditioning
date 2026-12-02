@@ -201,7 +201,7 @@ absences. Strict transfer/verify/prune behavior is unchanged.
 
 ## Maintenance evidence and preservation receipts
 
-`ClassicalConditioning Maintenance/repository-history/<dated-task>/` on JOAQUIM
+`Analysis + Paper/Maintenance/repository-history/<dated-task>/` on JOAQUIM
 owns verbose repository-maintenance inventories, logs and exact pre-change
 source/dependency snapshots. Keep compact discovery, requirements mapping and
 hash-bound completion receipts in repository history. This explicit control home

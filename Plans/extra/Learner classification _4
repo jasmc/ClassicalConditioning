@@ -1,0 +1,1035 @@
+Below is a self-contained research handout designed to be copied into a new ChatGPT conversation or exported as a Markdown document. It consolidates the scientific rationale, statistical methodology, implementation decisions, previous critiques, and unresolved questions.
+
+# Individual Learner Classification in Larval Zebrafish Classical Conditioning
+
+## 1. Research context and scientific objective
+
+I am a neuroscientist investigating classical conditioning in larval zebrafish, particularly delay and trace conditioning.
+
+The behavioral conditioned response (CR) consists of a **suppression of tail movement vigour following conditioned stimulus (CS) onset**.
+
+Although learning can be demonstrated at the population level, the objective of this analysis is to characterize learning at the individual-animal level.
+
+### Primary research questions
+
+- Which individual fish exhibit behavioral evidence of associative learning?
+- What is the magnitude of learning in each fish?
+- How heterogeneous are learning responses within experimental conditions?
+- Can individual learning signatures be distinguished from spontaneous behavioral variability in unpaired controls?
+- Do learners and non-learners differ in other behavioral or experimental characteristics?
+- Does learning represent a continuous distribution or distinguishable behavioral subpopulations?
+
+The ultimate objective is to develop a statistically defensible, biologically interpretable, and reproducible individual-learning classification pipeline suitable for publication.
+
+---
+
+## 2. Experimental design
+
+The experiments include:
+
+- Unpaired control fish.
+- Delay-conditioned fish.
+- Trace-conditioned fish.
+
+The typical experimental structure comprises:
+
+| Phase                     | Number of trials |
+| ------------------------- | ---------------- |
+| Pre-Train                 | 10               |
+| Train                     | 50               |
+| Test                      | 30               |
+| Re-Train, when applicable | 30               |
+
+Behavioral data are available at the individual-trial level and can be aggregated into blocks of five or ten trials for visualization.
+
+### Expected behavioral learning signature
+
+A fish exhibiting the expected conditioning phenotype should show:
+
+1. Decreased vigour following training relative to its pre-training response.
+2. Relatively stable suppression towards the end of training.
+3. Expression of suppression during early testing.
+4. Potential recovery of vigour during extinction.
+
+Importantly, extinction is supportive evidence of conditioning but is not necessarily a prerequisite for learning.
+
+---
+
+## 3. Behavioral measurements
+
+The current dataset includes the following variables:
+
+| Variable                     | Meaning                                                       |
+| ---------------------------- | ------------------------------------------------------------- |
+| `Fish_ID`                    | Unique animal identifier                                      |
+| `Condition`                  | Experimental condition                                        |
+| `Trial number`               | Trial position within the experiment                          |
+| `Mean CR`                    | Trial-level response metric calculated within the CR window   |
+| Baseline column (`s before`) | Trial-level movement metric preceding stimulus onset          |
+| `Normalized vigor`           | Normalized behavioral metric used primarily for visualization |
+| `Log_Response`               | Natural logarithm of `Mean CR + 1`                            |
+| `Log_Baseline`               | Natural logarithm of baseline movement metric + 1             |
+
+The configured CR windows are:
+
+- Delay conditioning: 0–9 seconds.
+- Trace conditioning: 0–13 seconds.
+
+The exact upstream calculation of `Mean CR`, baseline vigour, normalized vigour, and the application of these temporal windows must be verified against the preprocessing code.
+
+### Important distinction
+
+The current statistical models do **not** directly model normalized vigour.
+
+Instead, they model:
+
+`Log_Response = log(Mean CR + 1)`
+
+while including:
+
+`Log_Baseline = log(Baseline + 1)`
+
+as an explanatory covariate.
+
+Consequently, the resulting coefficients represent changes in the log-transformed response conditional on baseline movement, rather than direct changes in normalized vigour.
+
+---
+
+## 4. Why use linear mixed-effects models?
+
+Individual trial-level responses are noisy, and fish differ in their:
+
+- Baseline movement.
+- Behavioral variability.
+- Number of valid trials.
+- Magnitude of conditioned responses.
+- Learning dynamics.
+
+Estimating independent regression coefficients for each fish can produce unstable estimates, particularly when trial availability is limited.
+
+Linear mixed-effects models (LMEs) allow individual behavioral effects to be estimated through partial pooling.
+
+The general model includes:
+
+- Population-level fixed effects.
+- Fish-specific random intercepts.
+- Fish-specific random slopes.
+- Trial-level residual variability.
+
+### BLUPs
+
+BLUP stands for Best Linear Unbiased Predictor.
+
+In this pipeline, the random-effect estimates are technically empirical BLUPs (EBLUPs), because the model's variance components are estimated from the data.
+
+The fish-specific feature is constructed as:
+
+`Individual effect = condition-level fixed effect + fish-specific random effect`
+
+The random effect quantifies how much an individual fish deviates from its estimated population or condition-level effect.
+
+Partial pooling regularizes noisy individual estimates:
+
+- Poorly informed fish generally undergo stronger shrinkage.
+- Well-informed fish generally retain more of their individual behavioral signature.
+
+However, shrinkage does not solve informative missingness, and its influence on learner classification must be evaluated.
+
+---
+
+## 5. Interpretation of BLUP values
+
+For acquisition and extinction, the individual effect represents an estimated epoch contrast:
+
+`BLUP = change in log(Mean CR + 1), conditional on baseline`
+
+Exponentiating the contrast gives a ratio on the shifted response scale.
+
+`Shifted response ratio = exp(BLUP)`
+
+| BLUP  | Ratio | Change in shifted response |
+| ----- | ----- | -------------------------- |
+| −0.30 | 0.741 | −25.9%                     |
+| −0.20 | 0.819 | −18.1%                     |
+| −0.10 | 0.905 | −9.5%                      |
+| 0.00  | 1.000 | 0%                         |
+| +0.10 | 1.105 | +10.5%                     |
+| +0.20 | 1.221 | +22.1%                     |
+| +0.30 | 1.350 | +35.0%                     |
+
+These percentages refer to the multiplicative change in the modeled shifted response (`Mean CR + 1`), not necessarily the percentage change in raw or normalized vigour.
+
+The log transformation and the addition of 1 should also be evaluated for their dependence on the original measurement units.
+
+---
+
+## 6. Proposed behavioral features
+
+Three complementary features have been discussed.
+
+### Feature A — Acquisition / CR expression
+
+Quantifies suppression of the behavioral response following training.
+
+Current definition:
+
+`Acquisition = Late Train + Early Test − Pre-Train`
+
+Epochs:
+
+- Pre-Train: first 10 trials.
+- Late Train + Early Test: last five training trials and first five test trials.
+
+Expected direction:
+
+`Acquisition BLUP < 0`
+
+A more negative value indicates stronger baseline-adjusted suppression.
+
+#### Methodological limitation
+
+This feature combines acquisition and expression of conditioned behavior.
+
+It also combines trials from training and testing, which may have different reinforcement contingencies.
+
+This can be defensible if the CR window is strictly pre-US and the relevant behavioral processes are comparable, but this requires experimental justification.
+
+An alternative is to separate:
+
+- Acquisition during training.
+- Expression during early testing.
+- Training and testing responses more generally.
+
+---
+
+### Feature B — Train-tail stability
+
+Quantifies whether the response stabilizes during the final 20 training trials.
+
+Rather than comparing block medians, estimate a trial-level slope.
+
+Proposed model:
+
+`Log_Response ~ Log_Baseline + Condition * t`
+
+Random effects:
+
+`(1 + t | Fish_ID)`
+
+Here, `t` represents the actual trial position within the final 20 scheduled training trials.
+
+The individual stability estimate is:
+
+`Stability = condition-level trial slope + fish-specific random trial slope`
+
+Units:
+
+`Change in log(Mean CR + 1) per trial`
+
+Expected learning signature:
+
+`Stability ≈ 0`
+
+A near-zero slope indicates little systematic linear drift in the baseline-adjusted response.
+
+However, a near-zero slope does not independently demonstrate learning. A non-learner may also exhibit a stable response, and a learner may continue acquiring the response late in training.
+
+Stability should therefore be considered a complementary feature or a criterion for identifying asymptotic learners.
+
+---
+
+### Feature C — Extinction / recovery
+
+Quantifies recovery of the response during testing.
+
+Current definition:
+
+`Extinction = Late Test − (Late Train + Early Test)`
+
+Late Test comprises the final ten testing trials.
+
+Expected direction:
+
+`Extinction BLUP > 0`
+
+A positive value indicates recovery of the baseline-adjusted behavioral response.
+
+#### Methodological limitations
+
+This is an epoch contrast, not an actual extinction slope or extinction-rate parameter.
+
+Furthermore, failure to extinguish does not necessarily mean failure to learn. A persistent conditioned response may reflect stronger retention or slower extinction.
+
+---
+
+## 7. ROPE: Region of Practical Equivalence
+
+A ROPE defines a range of effect sizes considered biologically negligible.
+
+For the stability feature, define:
+
+`ROPE = [−δ, +δ]`
+
+The reference slope should normally be zero if the objective is absolute stability.
+
+A control-centered ROPE answers a different question: whether drift resembles the drift observed in controls.
+
+### Defining a biologically meaningful ROPE
+
+Rather than selecting an arbitrary per-trial slope, define the maximum acceptable response drift across the final 20 training trials.
+
+For example, if a total log-response change of 0.05 is considered negligible:
+
+`δ = 0.05 / 19 = 0.00263 log-response units per trial`
+
+There are 19 trial-to-trial intervals across 20 consecutive trials.
+
+On the shifted response scale, a total log-response change of 0.05 corresponds to approximately 5.1% upward drift or 4.9% downward drift.
+
+This value is illustrative and has not been validated against the experimental data.
+
+### Equivalence decision rules
+
+Point-estimate rule:
+
+`abs(Stability_BLUP) ≤ δ`
+
+Uncertainty-aware rule:
+
+`Lower interval bound ≥ −δ`
+
+AND
+
+`Upper interval bound ≤ +δ`
+
+A fish with an imprecise slope estimate should not automatically pass the stability criterion.
+
+Failure to reject a nonzero slope is not evidence of equivalence.
+
+Strictly speaking, ROPE is commonly used in Bayesian inference. For frequentist LMEs, the analogous formal methodology is equivalence testing, such as the two one-sided tests procedure (TOST), provided the individual prediction uncertainty is appropriately calibrated.
+
+---
+
+## 8. Original control-anchored LME methodology
+
+The current executable pipeline uses a two-stage control-anchoring strategy.
+
+### Stage 1
+
+Fit an LME using control fish only:
+
+`Log_Response ~ Log_Baseline + Epoch`
+
+Random effects:
+
+`(1 + Epoch | Fish_ID)`
+
+Extract the fixed epoch effect from controls.
+
+### Stage 2
+
+Subtract the estimated control epoch effect from the response of every fish:
+
+`Log_Response_Adj = Log_Response − Control_Epoch_Effect × Epoch`
+
+Fit a second LME using all fish:
+
+`Log_Response_Adj ~ Log_Baseline`
+
+Random effects:
+
+`(1 + Epoch | Fish_ID)`
+
+Reconstruct individual epoch effects:
+
+`Individual_BLUP = Control_Epoch_Effect + Individual_Random_Epoch_Effect`
+
+### Rationale
+
+The original objective was to shrink poorly informed fish towards the expected non-associative behavioral change observed in controls.
+
+### Structural problem
+
+The second-stage model does not explicitly represent systematic differences between experimental conditions.
+
+Consequently, genuine Condition × Epoch differences may be absorbed into the random-effects distribution.
+
+This can distort:
+
+- Random-effect variance estimates.
+- Individual shrinkage.
+- Control feature distributions.
+- Estimated experimental effects.
+- Subsequent learner classifications.
+
+---
+
+## 9. Recommended replacement for the anchored model
+
+Use a single-stage mixed-effects model:
+
+`Log_Response ~ Log_Baseline + Condition * Epoch`
+
+Random effects:
+
+`(1 + Epoch | Fish_ID)`
+
+The fish-specific epoch effect becomes:
+
+`Individual_BLUP = Fixed_Epoch_Effect_for_Condition + Random_Epoch_Effect_for_Fish`
+
+This explicitly represents population-level learning differences between experimental conditions.
+
+### Important trade-off
+
+Condition-specific partial pooling shrinks poorly informed experimental fish towards the experimental condition mean, not towards the control mean.
+
+This could make noisy experimental fish appear more learner-like.
+
+Therefore, the comparison should not assume that condition-specific shrinkage is automatically optimal for individual classification.
+
+Potential approaches to investigate include:
+
+| Approach                          | Shrinkage target                               |
+| --------------------------------- | ---------------------------------------------- |
+| Pooled LME                        | Overall population mean                        |
+| Condition-specific LME            | Condition-specific mean                        |
+| Control-anchored model            | Control response distribution                  |
+| Bayesian hierarchical model       | Explicitly specified hierarchical distribution |
+| Independent fish-level regression | No population shrinkage                        |
+
+Compare their classification performance through simulations and held-out control validation.
+
+### Joint epoch model
+
+Instead of independently fitting acquisition and extinction, consider one model containing all relevant epochs:
+
+`Log_Response ~ Log_Baseline + Condition * C(Epoch)`
+
+Random effects:
+
+`(1 + C(Epoch) | Fish_ID)`
+
+Individual acquisition and extinction features can then be extracted as contrasts from the same fitted model.
+
+This would provide a coherent model for the entire epoch trajectory and facilitate estimation of covariance between the features.
+
+---
+
+## 10. BLUP uncertainty
+
+The existing pipeline estimates uncertainty approximately as:
+
+`SE = sqrt(Fixed_Effect_SE² + Conditional_Random_Effect_Variance)`
+
+Several problems were identified.
+
+### Problem 1 — Incomplete prediction-error variance
+
+Fixed-effect estimation and random-effect prediction are statistically related.
+
+Simply adding their respective variance terms does not generally provide the correct prediction-error variance for the individual effect.
+
+The relevant uncertainty is the error in predicting the latent fish-specific parameter, not merely the sampling variance of its estimated value.
+
+### Problem 2 — Fragile conditional variance calculation
+
+The current implementation relies on internal model indexing and inversion of the random-effects covariance matrix.
+
+When this fails, it substitutes the population random-effect variance.
+
+Population variance is not equivalent to individual conditional prediction uncertainty.
+
+### Problem 3 — Artificially small uncertainty
+
+The current code contains:
+
+```
+if not np.isfinite(total_se) or total_se <= 0:
+    total_se = 0.01
+```
+
+This can produce artificially narrow uncertainty intervals following estimation failure.
+
+Replace invalid uncertainty estimates with an explicitly missing value or positive infinity, and prevent those fish from passing uncertainty-dependent classification gates.
+
+### Recommended solutions
+
+Investigate:
+
+1. Prediction-error variance derived from Henderson's mixed-model equations.
+2. Parametric bootstrap with simulated latent random effects and complete model refitting.
+3. Bayesian hierarchical modeling with posterior distributions for individual effects.
+
+For a parametric bootstrap, retain the true simulated individual effect in each replicate and calculate:
+
+`Prediction error = Estimated individual effect − True simulated individual effect`
+
+The distribution of these prediction errors can be used to construct calibrated individual uncertainty intervals.
+
+Simply calculating the SD of refitted BLUPs across simulated animals is not sufficient because the true latent effects may also vary between simulations.
+
+Similarly, resampling whole fish without resimulating their individual trial responses is useful for population-level uncertainty but does not directly estimate prediction uncertainty for a specific original fish.
+
+This distinction is essential and corrects an overly simplistic bootstrap recommendation made previously.
+
+---
+
+## 11. Multivariate learner classification
+
+The original pipeline constructs a feature vector for each fish:
+
+`X_i = [Acquisition_i, Extinction_i]`
+
+The proposed extended representation is:
+
+`X_i = [Acquisition_i, Extinction_i, Stability_i]`
+
+### Mahalanobis distance
+
+The Mahalanobis distance measures the multivariate deviation of each fish from the estimated control centroid, accounting for covariance among features.
+
+The control covariance matrix is estimated using Ledoit-Wolf shrinkage.
+
+This regularizes covariance estimation, but it does not make the estimator intrinsically resistant to outliers.
+
+The original classifier labels fish as multivariate outliers if their distances exceed a percentile of the control distance distribution.
+
+Current configuration:
+
+`threshold_percentile = 75`
+
+### Major conceptual limitation
+
+A large Mahalanobis distance indicates unusual behavior relative to controls.
+
+It does not establish associative learning.
+
+An animal may be different from controls because of:
+
+- Associative conditioning.
+- Non-associative behavioral plasticity.
+- Fatigue or altered engagement.
+- Measurement artifacts.
+- Experimental batch effects.
+- Unusual spontaneous movement.
+
+Directional voting is therefore applied to restrict classification to biologically expected behavioral signatures.
+
+### Additional limitation involving stability
+
+Including stability directly in the Mahalanobis distance may be counterproductive.
+
+A fish exhibiting an unusually large stability slope could become more distant from controls precisely because it is unstable.
+
+Furthermore, stability and epoch contrasts have different units, making identity-target covariance shrinkage sensitive to feature scaling.
+
+A potentially preferable approach is:
+
+- Use acquisition and extinction for Mahalanobis distance.
+- Use stability as a separate equivalence criterion.
+
+Alternatively, investigate a directional multivariate statistic explicitly designed around the expected learning phenotype.
+
+---
+
+## 12. Directional voting
+
+The classifier currently has two voting systems.
+
+### Point-estimate classification
+
+A fish receives a vote when its estimated feature is in the expected direction relative to the control mean.
+
+For acquisition:
+
+`Acquisition_BLUP < Control_Mean_Acquisition`
+
+For extinction:
+
+`Extinction_BLUP > Control_Mean_Extinction`
+
+### Sign-constrained improvement
+
+A previous proposed improvement was to additionally require the absolute biological direction to be correct.
+
+For acquisition:
+
+`Acquisition_BLUP < min(Control_Mean_Acquisition, 0)`
+
+For extinction:
+
+`Extinction_BLUP > max(Control_Mean_Extinction, 0)`
+
+This prevents an animal with a positive acquisition effect from being classified as showing suppression merely because controls have an even more positive effect.
+
+### Uncertainty-aware classification
+
+The current rule uses:
+
+`BLUP ± k × SE`
+
+The current executable configuration uses:
+
+`k = 0.5`
+
+while reporting intervals using:
+
+`z = 1.96`
+
+These settings have been separated in the code, which is an improvement in transparency.
+
+However, a 0.5-SE margin is only a relatively permissive heuristic.
+
+Under a normal approximation:
+
+| Multiplier | Central interval coverage |
+| ---------- | ------------------------- |
+| 0.50       | 38.3%                     |
+| 1.00       | 68.3%                     |
+| 1.645      | 90.0%                     |
+| 1.96       | 95.0%                     |
+| 2.576      | 99.0%                     |
+
+These nominal coverages are meaningful only if the underlying uncertainty estimate is valid.
+
+### Classification logic
+
+Currently:
+
+`Learner = Mahalanobis_Outlier AND Sufficient_Votes`
+
+The choice of voting threshold must be biologically justified.
+
+Requiring all three features may select a narrowly defined phenotype: fish showing suppression, late-training stability, and subsequent recovery.
+
+It may exclude genuine learners that do not extinguish or have not reached asymptotic performance.
+
+A hierarchical classification system may be preferable:
+
+- Evidence of CR expression.
+- Evidence of stable CR expression.
+- Evidence of extinction.
+- Insufficient evidence to classify.
+
+---
+
+## 13. False-positive rate and classifier validation
+
+The current pipeline calculates the control centroid, covariance matrix, distance threshold, and classification performance using the same control animals.
+
+Consequently, the observed control classification rate is an in-sample estimate.
+
+It is not an independently validated false-positive rate.
+
+Additionally, the 75th-percentile Mahalanobis threshold does not imply a 25% false-positive rate for the complete classifier, because directional and uncertainty-dependent voting impose additional restrictions.
+
+### Recommended validation
+
+Investigate:
+
+- Leave-one-control-fish-out validation.
+- Leave-one-experimental-batch-out validation.
+- Independent held-out control animals.
+- Permutation testing at the fish level, respecting experimental randomization and batch structure.
+- Full-pipeline parametric simulation.
+- Sensitivity analysis across thresholds and voting criteria.
+
+Every validation procedure should account for feature extraction, model fitting, covariance estimation, and threshold selection wherever these are data-dependent.
+
+The classifier should be calibrated against a prespecified acceptable control-positive rate, rather than choosing the configuration that produces the most desirable experimental learner proportion.
+
+Potential target rates to evaluate are 5% and 10%.
+
+These targets are proposals, not established requirements.
+
+---
+
+## 14. Dependence between behavioral features
+
+The acquisition and extinction features share the same intermediate epoch.
+
+Let:
+
+- P = Pre-Train response.
+- M = Late Train + Early Test response.
+- L = Late Test response.
+
+Then:
+
+`Acquisition = M − P`
+
+`Extinction = L − M`
+
+Measurement error in M contributes to both contrasts with opposite signs.
+
+For example, an unusually low M value caused by noise can simultaneously produce:
+
+- Apparent acquisition.
+- Apparent extinction.
+
+Consequently, acquisition and extinction are not independent pieces of behavioral evidence.
+
+Mahalanobis distance accounts for empirical feature covariance to some extent, but it does not automatically distinguish shared measurement error from genuine biological covariance.
+
+A joint epoch model and joint uncertainty estimation should be investigated.
+
+The proposed stability feature also shares training trials with the acquisition feature.
+
+---
+
+## 15. Trial validity and informative missingness
+
+Vigour may be undefined during immobility.
+
+Consequently, missing data may reflect behavioral state rather than random measurement loss.
+
+This creates a potentially important missing-not-at-random problem.
+
+### Current inclusion criteria
+
+The latest executable code requires:
+
+- At least six valid trials in each ten-trial feature epoch.
+- At least three valid trials in each constituent five-trial block.
+
+For the proposed stability feature:
+
+- At least 15 valid trials within the final 20 scheduled training trials.
+
+### Critical implementation detail
+
+The final 20 training trials must be identified using their scheduled trial positions before removing missing observations.
+
+Do not simply select the last 20 available valid rows.
+
+Otherwise, earlier trials may be inadvertently included, and missing trial positions may be compressed.
+
+The stability model must preserve actual trial-number gaps.
+
+### Additional analyses
+
+Investigate:
+
+- Fraction of valid trials per fish and epoch.
+- Missingness as a function of training progression.
+- Baseline engagement.
+- Probability of movement.
+- Bout frequency.
+- Vigour conditional on movement.
+- Experimental batch and condition.
+
+A two-part or hurdle-style model separating movement probability from movement vigour may be useful if immobility is itself biologically informative.
+
+Partial pooling and minimum trial counts do not eliminate informative missingness.
+
+---
+
+## 16. Baseline adjustment
+
+The existing LME includes trial-level baseline movement as a covariate.
+
+This is intended to account for spontaneous variation in movement before CS presentation.
+
+However, a single baseline coefficient may combine two distinct effects:
+
+- Within-fish variation in baseline across trials.
+- Between-fish variation in typical baseline movement.
+
+Consider decomposing baseline into:
+
+`Baseline_Between = Mean baseline for each fish`
+
+`Baseline_Within = Trial baseline − Fish mean baseline`
+
+Then fit:
+
+`Log_Response ~ Baseline_Within + Baseline_Between + Condition * Epoch`
+
+It is also important to investigate whether baseline movement itself changes during training.
+
+If conditioning influences anticipatory behavior before CS onset, conditioning on baseline could remove part of a biologically relevant effect.
+
+Compare alternative models and determine whether conclusions depend on baseline adjustment.
+
+---
+
+## 17. Visualization and interpretation
+
+The current code generates:
+
+- Individual trial-level scatter plots.
+- Five-trial block median trajectories.
+- Individual learner classification grids.
+- Multivariate feature-space plots.
+- PCA diagnostics.
+- Mahalanobis distance distributions.
+- Cumulative BLUP trajectory overlays.
+- Exploratory learner versus non-learner behavioral comparisons.
+
+### Purple BLUP trajectory
+
+The purple trajectory is constructed as:
+
+`[0, Acquisition_BLUP, Acquisition_BLUP + Extinction_BLUP]`
+
+This is a visualization of cumulative baseline-adjusted log-response contrasts.
+
+It is not a direct prediction of normalized vigour.
+
+The zero represents the chosen pre-training reference, not absence of movement.
+
+Because acquisition and extinction are currently estimated using separate models, the cumulative trajectory should be treated as a descriptive reconstruction rather than a coherent fitted trajectory.
+
+### Chi-square diagnostic correction
+
+For multivariate normal data with known population mean and covariance:
+
+`D² ~ Chi-square(p)`
+
+The distance itself follows a chi distribution.
+
+The correct theoretical distance quantile is:
+
+```
+x_max = max(
+    distances.max(),
+    np.sqrt(stats.chi2.ppf(0.99, n_features))
+)
+```
+
+The theoretical curve is only an illustrative reference when mean and covariance are estimated, particularly when shrinkage covariance estimation is used.
+
+### Other visualization improvements
+
+- Plot individual effects using caterpillar plots with calibrated prediction intervals.
+- Use consistent secondary-axis limits across fish.
+- Distinguish raw response, normalized vigour, and log-response effects.
+- Plot the actual classification boundary.
+- Display ROPE bounds for the stability feature.
+- Identify animals with insufficient evidence separately from non-learners.
+- Calculate actual pooled epoch medians rather than labeling medians of block medians as pooled medians.
+
+---
+
+## 18. Statistical diagnostics and model quality control
+
+The current code includes Shapiro-Wilk and Mardia normality diagnostics applied to the feature matrix.
+
+Additional diagnostics are needed at the model level.
+
+Investigate:
+
+- LME convergence.
+- Singular or near-singular random-effects covariance matrices.
+- Residual distributions.
+- Residual heteroscedasticity.
+- Temporal autocorrelation within fish.
+- Condition-specific residual variances.
+- Random-effect shrinkage.
+- Influence of individual fish.
+- Experimental batch effects.
+- Sensitivity to incomplete trial coverage.
+
+Do not globally suppress model convergence warnings during scientific validation.
+
+A non-significant normality test does not establish that the normality assumption is satisfied.
+
+Furthermore, pooled feature distributions may be non-normal because they contain genuine differences between conditions.
+
+---
+
+## 19. Learning versus performance
+
+The pipeline includes preliminary analyses comparing classified learners and non-learners according to:
+
+- Baseline movement.
+- Pre-training normalized vigour.
+- Overall normalized vigour.
+- Experimental date or batch.
+
+A more developed quality-control table was also discussed, including missingness rates and trial availability.
+
+These comparisons are useful for exploratory characterization but do not independently establish that the classifier distinguishes learning from performance.
+
+Variables used to construct the classifier should not subsequently be treated as independent validation outcomes.
+
+For example, demonstrating that classified learners have stronger suppression using the same trials that defined their classification is inherently circular.
+
+Independent behavioral measurements, withheld trials, or separate experimental phases should be used for validation wherever possible.
+
+---
+
+## 20. Alternative methodological frameworks
+
+The following alternatives should remain under consideration.
+
+| Approach                                   | Main purpose                                                        |
+| ------------------------------------------ | ------------------------------------------------------------------- |
+| Independent fish-level contrasts           | Transparent individual effect estimation                            |
+| Joint linear mixed-effects model           | Coherent estimation of multiple behavioral features                 |
+| Directional multivariate classifier        | Identify deviations specifically consistent with conditioning       |
+| Bayesian hierarchical model                | Posterior uncertainty for individual learning effects               |
+| Bayesian hierarchical learning-curve model | Estimate individual acquisition, asymptote, and extinction dynamics |
+| Change-point detection                     | Investigate abrupt transitions in learning                          |
+| Gaussian mixture models                    | Explore potential latent behavioral subpopulations                  |
+| Two-part behavioral model                  | Separate engagement from movement vigour                            |
+
+Mixture models should not automatically assume that exactly two learner populations exist.
+
+Likewise, detecting a behavioral change point does not independently establish associative learning.
+
+A central question is whether continuous individual effect estimates provide a more faithful representation of learning than binary classification.
+
+---
+
+## 21. Current implementation status
+
+The following assessment refers to the latest code pasted into the conversation, not to proposed replacement code.
+
+| Component                                | Status                                               |
+| ---------------------------------------- | ---------------------------------------------------- |
+| Trial-level LME feature extraction       | Implemented                                          |
+| Log-response outcome                     | Implemented                                          |
+| Baseline covariate                       | Implemented                                          |
+| Acquisition contrast                     | Implemented                                          |
+| Extinction contrast                      | Implemented                                          |
+| Control-anchored two-stage model         | Implemented; requires reassessment                   |
+| Condition × Epoch single-stage model     | Proposed; not active in latest code                  |
+| Train-tail stability feature             | Proposed; absent from latest code                    |
+| ROPE equivalence voting                  | Not implemented in latest code                       |
+| Sign-constrained directional voting      | Proposed; absent from latest code                    |
+| Mahalanobis distance                     | Implemented                                          |
+| Ledoit-Wolf covariance shrinkage         | Implemented                                          |
+| Bootstrap distance threshold             | Implemented                                          |
+| Reproducible bootstrap seed              | Implemented                                          |
+| Calibrated individual BLUP uncertainty   | Unresolved                                           |
+| Removal of artificial SE floor           | Not implemented                                      |
+| Independent false-positive validation    | Not implemented                                      |
+| Joint feature uncertainty                | Not implemented                                      |
+| Per-block minimum trial requirements     | Implemented                                          |
+| Preliminary performance safeguards       | Implemented                                          |
+| Detailed missingness QC                  | Proposed in another version; absent from latest code |
+| Chi-square overlay correction            | Not implemented                                      |
+| Individual behavioral plots              | Implemented                                          |
+| Continuous BLUP trajectory visualization | Implemented                                          |
+| Full CSV result export                   | Present but commented out                            |
+
+Multiple versions of the code were discussed. Some proposed improvements appeared in intermediate versions but were absent from the last submitted version.
+
+It is therefore essential to verify the actual executable functions and their calls in MAIN rather than assuming that a defined function is being used.
+
+---
+
+## 22. Recommended next steps
+
+### Priority 1 — Correct the statistical foundation
+
+- Verify exactly how Mean CR, baseline, and normalized vigour are calculated upstream.
+- Compare the control-anchored model against condition-specific and joint epoch models.
+- Implement calibrated individual prediction-error uncertainty.
+- Remove artificial SE substitutions and silent model fallbacks.
+- Verify convergence and model assumptions.
+
+### Priority 2 — Improve the behavioral features
+
+- Evaluate acquisition and CR expression separately.
+- Implement stability across the final 20 scheduled training trials.
+- Define a biologically justified stability equivalence margin.
+- Evaluate extinction as supportive rather than compulsory evidence.
+- Quantify dependence and shared measurement error between features.
+
+### Priority 3 — Validate classification
+
+- Estimate out-of-sample control-positive rates.
+- Perform simulation-based assessment of sensitivity and specificity.
+- Evaluate classification robustness to missingness and shrinkage.
+- Compare different distance thresholds and voting rules.
+- Investigate batch effects.
+- Distinguish insufficient evidence from evidence of non-learning.
+
+### Priority 4 — Explore alternative models
+
+Compare the existing classifier against:
+
+1. Simple individual behavioral contrasts.
+2. Joint LME-derived contrasts.
+3. Directional multivariate statistics.
+4. Bayesian hierarchical learning models.
+5. Latent-state or mixture models, if supported by the data.
+
+### Priority 5 — Prepare publication-ready outputs
+
+- Individual continuous learning effect estimates.
+- Individual uncertainty intervals.
+- Learner proportions with appropriately calibrated uncertainty.
+- Independent validation results.
+- Sensitivity analyses.
+- Transparent exclusion criteria.
+- Reproducible code and configuration.
+- Biological interpretation of all classification categories.
+
+---
+
+## 23. Foundational methodological literature
+
+Relevant literature to investigate in subsequent work:
+
+- Henderson (1975): Best Linear Unbiased Estimation and Prediction under a Selection Model.
+- Robinson (1991): That BLUP Is a Good Thing: The Estimation of Random Effects.
+- Pinheiro and Bates (2000): Mixed-Effects Models in S and S-PLUS.
+- Ledoit and Wolf (2004): A Well-Conditioned Estimator for Large-Dimensional Covariance Matrices.
+- Lakens (2017): Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses.
+- Kruschke (2018): Rejecting or Accepting Parameter Values in Bayesian Estimation.
+- Literature on empirical BLUP prediction-error variance, informative missingness, hierarchical learning curves, associative conditioning, and regression to the mean.
+
+A targeted literature review is still required to identify the most appropriate methods for individual learner classification in comparable animal-conditioning paradigms.
+
+---
+
+## 24. Central scientific question for further exploration
+
+How can individual associative learning be quantified in larval zebrafish using noisy, movement-dependent trial-level behavioral measurements, while distinguishing genuine conditioned-response expression from non-associative behavioral changes, baseline variability, measurement uncertainty, and statistical shrinkage?
+
+The objective is not simply to optimize a classifier that separates conditioned fish from controls.
+
+The objective is to determine whether there is sufficient evidence that a specific animal expresses a learned behavioral response, quantify the magnitude and dynamics of that response, and characterize the uncertainty associated with that inference.
+
+The preferred methodology should be selected based on biological interpretability, statistical validity, independent validation, and robustness rather than its ability to maximize the number of classified learners.
+
+## **Suggested prompt for the next conversation**
+
+You can attach or paste the handout above into a new conversation and use the following prompt:
+
+Act as a senior computational neuroscientist, biostatistician, and expert in associative learning.
+
+Read the attached research handout describing my classical conditioning experiments in larval zebrafish and my current individual learner classification pipeline.
+
+Critically reassess the entire methodology from first principles. Do not assume that the existing BLUP-based classification approach is optimal, and do not automatically agree with previous methodological decisions.
+
+Conduct an independent review of the relevant peer-reviewed statistical and neuroscience literature.
+
+In particular, investigate:
+
+1. How individual learning has been quantified in classical conditioning experiments.
+2. Whether individual learner classification is statistically and biologically justified.
+3. Whether continuous learning scores are preferable to binary classification.
+4. The suitability of linear mixed-effects models and BLUPs for estimating individual learning effects.
+5. How individual BLUP prediction uncertainty should be calculated.
+6. Whether condition-specific shrinkage introduces bias into individual learner classification.
+7. Whether acquisition, stability, and extinction are appropriate and sufficiently independent behavioral features.
+8. Whether Mahalanobis distance and directional voting are appropriate.
+9. How to address informative missingness arising from movement-dependent vigour measurements.
+10. Whether Bayesian hierarchical models, learning-curve models, change-point models, or other methods offer meaningful advantages.
+11. How to validate learner classifications without circular statistical inference.
+12. How to design simulations that quantify classifier sensitivity, specificity, and robustness.
+
+For each methodological alternative, explain its mathematical formulation, assumptions, biological interpretation, advantages, disadvantages, computational requirements, and suitability for publication.
+
+Ultimately, propose and rank the three most defensible analytical frameworks for my experimental paradigm.
+
+Do not implement code yet. First establish the scientific and statistical rationale, identify unresolved questions, and develop a detailed implementation and validation plan.
+
+Base conclusions on peer-reviewed literature wherever possible, clearly distinguishing established methodology from proposed exploratory approaches.
+
+**Important:** I deliberately corrected several conclusions from our earlier discussion in this handout, particularly regarding bootstrap estimation of individual BLUP uncertainty, condition-specific shrinkage, informative missingness, and the independence of acquisition and extinction features. The actual dataset, upstream vigour calculations, and model outputs have not been independently inspected, so the proposed methodological improvements remain to be empirically validated.

@@ -1,0 +1,237 @@
+The main concept we explored is **CS informativeness in classical conditioning, as defined by Balsam and Gallistel**, and how to quantify it empirically from stimulus timestamps in your larval zebrafish experiments.
+
+The objective is to determine whether differences in temporal predictability between Control, Delay and Trace conditioning protocols could explain differences in learning acquisition and conditioned responses.
+
+For the handout, I am also correcting three methodological inaccuracies from our earlier discussion:
+
+- The original informativeness ratio is background interval divided by conditional interval, not the inverse.
+- The observed time until the next US is not itself a conditional expectation.
+- A logarithmic ratio of expected waiting times is not necessarily equivalent to the full Shannon information conveyed by the CS.
+
+These distinctions are important if the analysis is ultimately included in your manuscript.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://pmc.ncbi.nlm.nih.gov\&sz=32)
+
+PMC+2
+
+
+
+## **Download the research handout**
+
+**CS Informativeness — Research Handoff**
+
+Markdown · Self-contained research document
+
+Download Markdown file
+
+The document includes:
+
+- **Theoretical framework:** Balsam and Gallistel's original definition, mathematical formulations and relationship to information theory.
+- **Experimental context:** your conditioning protocols, stimulus logs and behavioral readouts.
+- **Previous numerical results:** Control and Delay fish comparisons.
+- **Methodological corrections:** limitations and inaccuracies identified in our previous calculations.
+- **Proposed methodology:** renewal processes, survival analysis, conditional expectations, hazard models and age-adjusted informativeness.
+- **Analysis roadmap:** per-trial and per-fish estimates, statistical validation, null simulations and relationships with learning.
+- **Python starter code:** stimulus-log parsing and empirical mean residual life estimation.
+- **Scientific references:** primary publications with DOI links.
+- **Continuation prompt:** ready to use in a new chat.
+
+## **Previously obtained results**
+
+| Observed next-US latency | Control   | Delay     |
+| ------------------------ | --------- | --------- |
+| Mean                     | 92.134 s  | 63.638 s  |
+| Median                   | 73.025 s  | 41.340 s  |
+| Minimum                  | 0.606 s   | 8.985 s   |
+| Maximum                  | 279.044 s | 286.429 s |
+
+These are descriptive full-log results, not definitive informativeness estimates. I preserved the previous Python calculations without independently recomputing them. Training boundaries and the biological equivalence of different US types remain to be established.
+
+## **Starting the new conversation**
+
+Upload the Markdown file to a new chat and use this prompt:
+
+Read the attached research handoff and use it as the starting point for our discussion.
+
+I want to develop a scientifically rigorous, reproducible methodology to quantify CS informativeness in my larval zebrafish classical conditioning experiments, particularly for comparisons between Control, Delay and Trace conditioning.
+
+Critically evaluate the proposed methodologies against the original literature by Balsam and Gallistel. Determine which metrics are theoretically justified, identify potential statistical biases, and develop an analysis pipeline that can quantify informativeness both across the entire training session and throughout learning acquisition.
+
+Do not assume that previous methodological decisions are necessarily correct. Prioritize scientific validity over continuity with the previous analysis.
+
+The handout deliberately distinguishes **completed analyses, proposed methodologies and unresolved scientific questions**, so the next conversation can build on our work without inheriting its errors.
+
+
+
+___________
+
+
+CS informativeness in larval zebrafish classical conditioning
+Research handoff | Analysis + Paper | 2 December 2026
+1. Research context and objective
+I am investigating classical conditioning in larval zebrafish. The behavioral readout is normalized tail-movement vigor, used to quantify conditioned responses (CRs) and learning acquisition. The experimental conditions include Delay conditioning, an unpaired Control, and Trace conditioning with different CS–US intervals.
+
+The central question is whether the temporal information provided by the conditioned stimulus (CS) about the unconditioned stimulus (US) differs between protocols, and whether those differences predict acquisition dynamics or individual variation in learning.
+
+The aim is to obtain a defensible estimate of stimulus informativeness per fish, per training session, and potentially across successive training trials. The metric should be applicable to both paired and unpaired schedules and account for background reinforcement, omitted reinforcers, and temporal regularity.
+2. Original theoretical framework: Balsam and Gallistel
+Balsam and Gallistel (2009) define CS informativeness using the ratio of the expected background interval to the expected interval conditional on the CS:
+\[
+\mathcal I = \frac{E[t(US)]}{E[t(US)\mid CS]}.
+\]
+In a simple positively reinforced delay-conditioning schedule, this is commonly written as $\bar C/\bar T$, where $\bar C$ is the mean contextual interreinforcement interval and $\bar T$ is the mean trial reinforcement interval. Notation varies across papers; use explicit variable names in the zebrafish analysis.
+
+Equivalently, under the corresponding rate-based formulation, it is the ratio of conditional to contextual reinforcement rates:
+\[
+\mathcal I_{\mathrm{rate}} = \frac{\lambda_{\mathrm{CS}}}{\lambda_{\mathrm{context}}}.
+\]
+For this formulation the contextual rate includes the entire relevant observation period, not just time outside the CS. Define the cue-associated exposure interval explicitly, particularly for trace conditioning and partial reinforcement.
+- $\mathcal I > 1$: the CS signals an increase in the rate (or reduction in the expected wait) under the relevant formulation.
+- $\mathcal I = 1$: no change in that rate or expected wait; this does not exclude differences in timing precision or distribution shape.
+- $\mathcal I < 1$: a decreased rate or increased expected wait under the positive-contingency ratio convention. A negative contingency can itself be informative.
+A convenient transformation is $\log_2(\mathcal I)$. Under the appropriate distributional assumptions this quantifies the expected-wait component of temporal information in bits. In general it is not the complete Shannon information. The original framework also considers the reduction in entropy about US timing:
+\[
+H_{\mathrm{com}} = H(T_{US}) - H(T_{US}\mid CS).
+\]
+Here the conditional notation represents the timing distribution given the cue, in the authors' sense; a formal mutual information calculation over multiple cue states must average over those states. Entropy estimates depend on the probability distributions and, for continuous timing, require consistent units/estimators. A fixed-latency CS can provide information about temporal precision beyond its effect on mean waiting time.
+
+Hypothesis: more informative cues may support faster acquisition, as predicted by the temporal-information framework. This is a hypothesis to test in zebrafish, not an established result for this particular dataset.
+3. Experimental data format
+The stimulus logs are text files with one event per row:
+Type Beg End
+Reinforcer 1669396263214 1669396263252
+Cycle      1669396325132 1669396335128
+Field	Meaning
+Reinforcer	US
+Cycle	CS
+Beg	Onset, Unix timestamp in milliseconds
+End	Offset, Unix timestamp in milliseconds
+
+
+CS duration is approximately 10 s. In the example Delay training log, paired US onset is approximately 9 s after CS onset, with occasional unreinforced CS trials. US durations vary: many early/late pulses are approximately 40–50 ms, the central training pulses are approximately 100 ms, and a final pulse is approximately 500 ms. These are observations from the example logs, not independently verified phase annotations or proof of biological equivalence among US types.
+
+Logs include periods that appear to correspond to priming/pre-training, training and testing. Training boundaries must be taken from protocol metadata rather than assumed from event labels or durations alone. Some rows are not ordered by onset because the stimuli overlap; always sort by onset. Subtract integer timestamps before dividing by 1000 to preserve millisecond precision.
+4. Analysis already performed: observed time to next US
+For each CS onset $c_i$, identify the first US onset strictly after it:
+\[
+w_i = \min_{j: u_j>c_i}u_j-c_i.
+\]
+This produces a descriptive latency for each CS, not an estimate of the background expectation independently of the CS. All next-US latencies were calculated across the supplied logs, without restricting to training or differentiating US types. No inferred pairing was required for this calculation.
+Previously calculated example results
+Statistic (s)	Control fish	Delay fish
+Mean next-US latency	92.134	63.638
+Median	73.025	41.3395
+Minimum	0.606	8.985
+Maximum	279.044	286.429
+
+
+First five observed latencies (s), in chronological CS order:
+CS index	Control	Delay
+1	64.141	63.443
+2	66.945	57.680
+3	144.235	64.141
+4	70.648	66.941
+5	145.823	138.789
+
+
+The above values are preserved from the actual Python computations in the prior conversation; the raw logs are not embedded in this handout and the results have not been independently recomputed for this export. An earlier unverified summary reporting a Control mean of 11.82 s was incorrect and must be discarded.
+
+The Delay fish had a shorter observed average waiting time over the full log. However, the two complete logs include different priming histories and nonstationary schedules. These values do not quantify the training-only informativeness, do not establish that the control is uninformative, and cannot support population-level inference from one fish per condition.
+5. Proposed extension: age-conditioned residual waiting time
+The Control USs during the central training-like period appear approximately regularly spaced, rather than generated by a homogeneous Poisson process. Thus a comparison of the mean inter-US interval with the average wait from an arbitrary CS can be biased if interpreted as a cue-specific reduction in uncertainty.
+
+Let $X$ denote an inter-US interval, and let $a_i$ be the time elapsed since the previous US at CS onset:
+\[
+a_i = c_i - \max_{j:u_j<c_i}u_j.
+\]
+Given a stationary renewal process with survival function $S_X(x)$, the background mean residual life is
+\[
+m(a) = E[X-a\mid X>a]
+     = \frac{\int_a^\infty S_X(x)\,dx}{S_X(a)}.
+\]
+For complete observed inter-US intervals $x_j$, a simple nonparametric estimate is
+\[
+\widehat m(a) = \frac{\sum_j (x_j-a)\mathbf{1}(x_j>a)}{\sum_j\mathbf{1}(x_j>a)}.
+\]
+Use a sufficient number of intervals exceeding each age; otherwise flag the estimate as unreliable. With right-censoring, a survival estimator and a prespecified restricted horizon may be needed. Exclude the current realized interval when estimating a trial-specific baseline, or use independent reference data.
+
+Important distinction: the actual remaining time $w_i=x_{j(i)}-a_i$ for the current interval is a single realized observation. It is not the conditional expectation $m(a_i)$.
+
+For independent, uniformly sampled time points in a stationary renewal process, the mean forward recurrence time is $E[X^2]/(2E[X])$, assuming finite second moment. It is approximately half the inter-US interval for regular spacing, and equals the mean inter-US interval for exponentially distributed intervals. Uniformly sampled time points do not necessarily reproduce the experimental control CS schedule.
+Candidate session-level age-adjusted latency index
+For comparable cue onsets and a valid reference model:
+\[
+\mathcal I_{\mathrm{age}} = \frac{\frac{1}{n}\sum_i\widehat m_0(a_i)}{\frac{1}{n}\sum_i w_i},
+\qquad L_{\mathrm{age}}=\log_2(\mathcal I_{\mathrm{age}}).
+\]
+The numerator is the mean predicted waiting time from the background-only model at observed CS ages; the denominator is the mean observed waiting time following those CSs. This is a proposed age-adjusted descriptive index, not a published Balsam–Gallistel definition and not necessarily Shannon information. Both terms must refer to the same eligible trial set, US definition and follow-up horizon. Incomplete follow-up requires consistent censoring treatment. A separate predictive model for the denominator may be preferable when censoring is substantial.
+
+For a calibrated null model and sufficient data, the index should be approximately one if the CS adds no information about mean waiting time beyond elapsed time and other modeled history. Finite-sample ratios may deviate from one.
+Critical identifiability issue
+In Delay conditioning, the CS may be deliberately scheduled near the next periodic US, and the US schedule is itself shaped by the CS schedule. Estimating the reference from the same paired intervals may absorb the cue's effect. Even an age-conditioned model cannot guarantee a causal counterfactual. If cue onset is nearly deterministic given elapsed time since the last US, the incremental contribution of the CS may not be identifiable without additional variation or experimental controls.
+
+Distinguish two scientific estimands:
+1. Marginal protocol informativeness: how predictive the CS is relative to the overall contextual reinforcement rate (closer to the original framework).
+2. Incremental informativeness: how much additional prediction the CS contributes after accounting for US history and phase.
+Report separately; they answer different questions.
+6. Recommended workflow for the next analysis
+1. Obtain original stimulus logs for all fish, training start/end times, condition labels, and intended reinforcement schedules. Confirm whether short maintenance pulses and terminal pulses have the same behavioral role as training USs.
+2. Define training-only primary analysis; consider pre-training and full-session exposure as separate sensitivity analyses. Identify omitted reinforcement trials explicitly; do not impute a US at its nominal time as though it occurred.
+3. Extract onset-to-next-US latencies, time since previous US, US duration, phase, cue duration, cue–US overlap, and censoring indicators. Plot US–US and CS–US interval distributions by phase and condition.
+4. Calculate the original contextual/conditional rate ratio where the experimental states have a meaningful definition. For simple Delay conditioning, estimate conditional reinforcement rate using total eligible CS exposure and actual US counts, including unreinforced CS exposure. For trace protocols, specify a theoretically justified cue-associated interval or timing model rather than counting only USs during physical CS presentation.
+5. For the residual-life extension, compare empirical renewal baselines with models accounting for phase, elapsed time since US and relevant scheduling constraints. Consider pooling suitable independent Control data with fish-level variation, and test calibration on held-out fish.
+6. Evaluate temporal predictability beyond history with nested models: background-only versus background + CS history. A discrete-time hazard model or flexible point-process intensity model can capture narrow cue-locked peaks. Assess held-out predictive log-likelihood improvement; if expressed in bits, specify whether normalized per second, event or cue. This is a different information measure from the mean-wait ratio.
+7. Validate using simulations with the exact scheduling algorithm. Construct null schedules preserving US periodicity, CS timing constraints, phases, trial counts and omission rules. Avoid arbitrary timestamp shuffling that destroys protocol structure. Use randomization tests only where supported by the design.
+8. Compute one primary summary per fish. Compare conditions with fish-level estimates and uncertainty (or hierarchical models if justified). Relate informativeness to normalized vigor/acquisition dynamics while accounting for trial number and fish-level dependence. Do not treat repeated CSs within a fish as independent animals.
+Trial-by-trial extension
+To study the information available before each behavioral response, estimate timing distributions using only data available before that response, or a separately specified prior/reference model. Do not use the next realized US or a full-session estimate as a prospective predictor of what the fish already knew. An objective schedule-level descriptor computed retrospectively can still be useful, but should be labelled accordingly.
+7. Minimal Python starting point (descriptive latency extraction)
+import numpy as np
+import pandas as pd
+
+
+def extract_latencies(path, start_ms, end_ms):
+    """Use explicit phase boundaries; all output latencies are in seconds."""
+    df = pd.read_csv(path, sep=r"\s+", header=None,
+                     names=["Type", "Beg", "End"], dtype=str)
+    df = df.loc[df.Type.isin(["Cycle", "Reinforcer"])].copy()
+    df[["Beg", "End"]] = df[["Beg", "End"]].astype("int64")
+    df = df.sort_values("Beg")
+    df = df.loc[(df.Beg >= start_ms) & (df.Beg < end_ms)]
+    cs = df.loc[df.Type == "Cycle", "Beg"].to_numpy()
+    us = df.loc[df.Type == "Reinforcer", "Beg"].to_numpy()
+    nxt = np.searchsorted(us, cs, side="right")
+    prev = np.searchsorted(us, cs, side="left") - 1
+    observed = nxt < len(us)
+    has_prev = prev >= 0
+    wait = (end_ms - cs) / 1000.0  # censoring time if no next US
+    age = np.full(len(cs), np.nan)
+    wait[observed] = (us[nxt[observed]] - cs[observed]) / 1000.0
+    age[has_prev] = (cs[has_prev] - us[prev[has_prev]]) / 1000.0
+    return pd.DataFrame({"cs_onset_ms": cs, "age_s": age,
+                         "followup_s": wait, "us_observed": observed})
+
+
+def empirical_mrl(age_s, reference_intervals_s, min_support=10):
+    """Stationary renewal approximation using independent complete intervals."""
+    x = np.asarray(reference_intervals_s, dtype=float)
+    x = x[np.isfinite(x) & (x > 0)]
+    if not np.isfinite(age_s) or age_s < 0:
+        return np.nan, 0
+    tail = x[x > age_s]
+    return (np.mean(tail - age_s) if tail.size >= min_support
+            else np.nan), tail.size
+This is starter code, not a validated final pipeline. The minimum support of 10 is an illustrative diagnostic threshold, not an empirically optimized cutoff. The function only uses events inside the selected phase; a pre-phase US may be needed to estimate age at the first CS. Simultaneous events require a defined tie convention; right-censored follow-up is not an observed latency. The empirical MRL estimator is valid only under its assumptions and is not sufficient for arbitrary scheduler-dependent processes.
+8. Prompt to continue in a new chat
+I am a neuroscientist studying classical conditioning in larval zebrafish, using normalized tail-movement vigor to quantify learning. Read the attached Markdown research handoff. I want to develop a scientifically defensible method to quantify CS informativeness across Control, Delay and Trace protocols, per fish and optionally per trial. Start by revisiting the primary literature by Balsam and Gallistel; distinguish the original rate/interval ratio from Shannon information and age-conditioned residual waiting-time analyses. Critically evaluate the identifiability of the CS contribution given the periodic reinforcement schedule, omitted trials and phase changes. Design a training-only primary analysis and appropriate sensitivity analyses and null simulations. Then propose and implement a reproducible Python pipeline that accepts stimulus logs (Reinforcer = US, Cycle = CS, Unix millisecond onset and offset), handles censoring and repeated observations, produces diagnostic plots and per-fish estimates, and can relate the resulting measures to learning acquisition. Do not simply equate the observed time to next US with conditional expectation or informativeness. Ask for the protocol metadata/raw logs only if necessary to resolve assumptions.
+
+9. Primary references
+- Balsam, P. D., & Gallistel, C. R. (2009). Temporal maps and informativeness in associative learning. Trends in Neurosciences, 32(2), 73–78. https://doi.org/10.1016/j.tins.2008.10.004 — original framework and definition. https://pmc.ncbi.nlm.nih.gov/articles/PMC2727677/
+- Balsam, P. D., Fairhurst, S., & Gallistel, C. R. (2006). Pavlovian contingencies and temporal information. Journal of Experimental Psychology: Animal Behavior Processes, 32(3), 284–294. https://doi.org/10.1037/0097-7403.32.3.284 — effects of unsignaled background USs. (The year 2010 attributed to this paper in the earlier conversation was incorrect.)
+- Balsam, P. D., Drew, M. R., & Gallistel, C. R. (2010). Time and associative learning. Comparative Cognition & Behavior Reviews, 5. https://doi.org/10.3819/ccbr.2010.50001 — theoretical synthesis.
+- Gallistel et al. (2014). Temporal contingency. Behavioural Processes. https://doi.org/10.1016/j.beproc.2013.08.012 — broader information-theoretic treatment of temporal contingency.
+- Gallistel & Gibbon (2000). Time, rate, and conditioning. Psychological Review, 107(2), 289–344. https://doi.org/10.1037/0033-295X.107.2.289 — foundational timing/rate account.
+10. Current status and unresolved decisions
+Completed: theoretical discussion, example full-log latency calculations for one Control and one Delay fish, and definition of candidate extensions. The literature search confirmed the original ratio orientation and corrected the 2006 reference date. The full primary article text was not consistently accessible during export; review the original equations and assumptions before final manuscript use.
+
+Not yet completed: definitive training-only estimates, control null calibration, full hazard model, entropy estimation, validation, population inference or associations with learning. Raw logs and actual phase boundaries must be supplied to the next chat separately. No new empirical conclusions about conditioning have been established by the handout. Choices such as the exact training interval, US categories, trace prediction window, reference model, minimum support and outcome model remain subject to investigator approval.

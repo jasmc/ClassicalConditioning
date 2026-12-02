@@ -1,12 +1,12 @@
 # JOAQUIM project home and physical consolidation
 
-The target is one ClassicalConditioning home containing five distinct storage roles. The analysis checkout is also called Analysis on another computer. ClassicalConditioningPaper is its manuscript companion. Both repositories keep their own instructions. Current progress belongs in the [implementation index](IMPLEMENTATION_STEP_INDEX.md).
+The target is one `Analysis + Paper` home containing five distinct storage roles. The analysis checkout is also called Analysis on another computer. ClassicalConditioningPaper is its manuscript companion. Both repositories keep their own instructions. Current progress belongs in the [implementation index](IMPLEMENTATION_STEP_INDEX.md).
 
 ## Evidence to use before each move
 
-On JOAQUIM, open `ClassicalConditioning Maintenance/repository-history/2026-11-21-project-home/`. The role-path inventory maps observed files to proposed destinations. The repository-path-consumers inventory identifies literal references in the two checkouts. It is a starting list: trace constructed paths, environment settings, external launchers, notebook origins and direct filesystem readers separately. The navigation manifests and receipts record the published entry points and their starting bytes. The workflow-dispositions inventory gives an individual recommendation for each item in the earlier workflow pilot.
+On JOAQUIM, open `Analysis + Paper/Maintenance/repository-history/2026-11-21-project-home/`. The role-path inventory maps observed files to proposed destinations. The repository-path-consumers inventory identifies literal references in the two checkouts. It is a starting list: trace constructed paths, environment settings, external launchers, notebook origins and direct filesystem readers separately. The navigation manifests and receipts record the published entry points and their starting bytes. The workflow-dispositions inventory gives an individual recommendation for each item in the earlier workflow pilot.
 
-| Destination under ClassicalConditioning | Dependency to resolve | Required demonstration |
+| Destination under Analysis + Paper | Dependency to resolve | Required demonstration |
 |---|---|---|
 | Maintenance | Recovery instructions and historical records address specific old paths, including maintenance evidence itself. | Start with one bounded bundle. Resolve it by exact historical reference and hash on each supported host. Reopen the original receipt and verify the restoration procedure. |
 | Archive | Git objects, archived controls and prior scientific inputs have recovery value. | Restore a sample into an isolated checkout and verify an exact Figure 1 historical input through the supported resolver. Preserve original object IDs, manifests and manual holds. |

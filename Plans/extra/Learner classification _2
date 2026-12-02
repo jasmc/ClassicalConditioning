@@ -1,0 +1,548 @@
+Below is a self-contained research handout that you can copy into a Markdown file or use as the initial context of a new conversation. It consolidates our discussion, adapts it to your actual implementation, and identifies methodological issues worth exploring further.
+
+# BLUP-Based Identification of Individual Learners in Larval Zebrafish
+
+## 1. Scientific context and objective
+
+The objective is to identify individual learners in classical conditioning experiments in larval zebrafish using tail movement vigour as a behavioural readout.
+
+Although learning can be demonstrated at the population level, individual fish exhibit substantial behavioural heterogeneity. The analytical objective is to distinguish individual fish exhibiting learning-related behavioural dynamics from those exhibiting spontaneous fluctuations, non-associative behavioural changes or measurement noise.
+
+Two behavioural features are currently considered:
+
+| Feature         | Temporal comparison                 | Expected learning signature |
+| --------------- | ----------------------------------- | --------------------------- |
+| Acquisition (B) | Pre-Train → Late Train + Early Test | Decrease in response        |
+| Extinction (C)  | Late Train + Early Test → Late Test | Increase in response        |
+
+The previously considered stability feature is currently excluded.
+
+## 2. Definition of the experimental epochs
+
+Three epochs are defined, each nominally comprising two consecutive five-trial blocks.
+
+| Epoch     | Five-trial blocks                | Nominal trials |
+| --------- | -------------------------------- | -------------- |
+| Pre-Train | Early Pre-Train + Late Pre-Train | 10             |
+| Middle    | Late Train + Early Test          | 10             |
+| Late Test | Test 5 + Late Test               | 10             |
+
+The current analysis requires at least six valid observations per relevant epoch.
+
+Two independent linear mixed-effects models (LMEs) estimate the transitions between these epochs.
+
+- Acquisition: Middle − Pre-Train.
+- Extinction: Late Test − Middle.
+
+These features represent net changes between epochs, rather than continuous trial-by-trial acquisition or extinction rates.
+
+## 3. What is a BLUP?
+
+BLUP stands for **Best Linear Unbiased Predictor**.
+
+In a linear mixed-effects model:
+
+y = Xβ + Zu + ε
+
+where:
+
+- Xβ represents the population-level fixed effects.
+- Zu represents individual-specific random effects.
+- ε represents residual variability.
+- G represents the covariance matrix of the random effects.
+- R represents the residual covariance matrix.
+
+The BLUP of the random effects is:
+
+û = GZᵀV⁻¹(y − Xβ̂)
+
+where:
+
+V = ZGZᵀ + R
+
+BLUPs estimate individual deviations from the population-level model by integrating information from both the individual observations and the population.
+
+Because the variance components are estimated from the data, the predictions obtained in the current pipeline are technically empirical BLUPs (EBLUPs).
+
+Strictly speaking, the BLUP is the predicted random effect. The quantity called `blup` in the current implementation includes both the reference effect and the predicted random effect, and is therefore a predicted individual-specific epoch contrast.
+
+## 4. Partial pooling and shrinkage
+
+The fundamental advantage of BLUPs over independently estimated individual effects is partial pooling.
+
+Individual estimates are regularised towards a reference population according to the estimated relationship between:
+
+- Between-fish variability.
+- Within-fish residual variability.
+- Number of valid observations.
+- Random-effects covariance structure.
+- Experimental design.
+
+In a simplified random-effects model:
+
+Individual estimate = Reference effect + λ × Individual deviation
+
+where λ is a shrinkage factor between zero and one.
+
+When individual observations are highly informative, the prediction remains relatively close to the independently estimated individual effect.
+
+When observations are noisy or sparse, the prediction is generally more strongly influenced by the population reference.
+
+The actual model includes correlated random intercepts and slopes, so shrinkage is more complex than this scalar illustration.
+
+Shrinkage reduces estimation variance under the assumed model, but may also attenuate genuine extreme individual effects when the model is misspecified.
+
+## 5. How BLUPs are calculated in the current pipeline
+
+### 5.1. Response transformation
+
+The models do not directly use Normalized Vigor as their dependent variable.
+
+Instead, the following transformations are applied:
+
+```
+df['Log_Baseline'] = np.log(df[baseline_col] + 1)
+df['Log_Response'] = np.log(df['Mean CR'] + 1)
+```
+
+The response model therefore operates on log-transformed conditioned response vigour, with log-transformed baseline vigour included as a covariate.
+
+### 5.2. Control-group anchoring
+
+For each feature, a model is initially fitted exclusively to the control fish:
+
+```
+Log_Response ~ Log_Baseline + Epoch
+```
+
+With fish-specific random intercepts and epoch effects:
+
+```
+re_formula="~Epoch"
+```
+
+Epoch is binary:
+
+- Epoch 0: first set of trials.
+- Epoch 1: second set of trials.
+
+The fixed epoch coefficient from the control model defines the control anchor:
+
+```
+ctrl_epoch_effect = res_ctrl.params['Epoch']
+```
+
+The control anchor represents the estimated systematic epoch-associated behavioural change in control fish, conditional on baseline activity.
+
+### 5.3. Removal of the control epoch effect
+
+All observations, including control and conditioned fish, are adjusted:
+
+```
+df_B['Log_Response_Adj'] = (
+    df_B['Log_Response']
+    - ctrl_epoch_effect * df_B['Epoch']
+)
+```
+
+This removes the estimated control-group epoch effect.
+
+### 5.4. Estimation of individual deviations
+
+A second LME is fitted to the pooled dataset:
+
+```
+Log_Response_Adj ~ Log_Baseline
+```
+
+With:
+
+```
+re_formula="~Epoch"
+```
+
+There is no fixed epoch effect in this second model.
+
+Consequently, the fish-specific random epoch coefficient represents an estimated deviation from the control anchor.
+
+The final individual contrast is calculated as:
+
+```
+final_blup = ctrl_epoch_effect + random_epoch
+```
+
+Or equivalently:
+
+Individual predicted change = Control anchor + Individual random epoch effect
+
+This is implemented separately for acquisition and extinction.
+
+If control anchoring fails, the current pipeline falls back to a conventional pooled LME. In that case, shrinkage occurs relative to the pooled population effect rather than an explicitly control-derived anchor.
+
+## 6. BLUPs versus differences between block medians
+
+An alternative to mixed-effects modelling is calculating the median response within each epoch and subtracting the medians.
+
+For acquisition:
+
+Δmedian,B = Median(Middle) − Median(Pre-Train)
+
+For extinction:
+
+Δmedian,C = Median(Late Test) − Median(Middle)
+
+These differences can also be represented graphically by connecting the epoch medians.
+
+However, median differences and BLUP-based contrasts are statistically different quantities.
+
+| Property                     | Difference between medians           | BLUP-based contrast                                     |
+| ---------------------------- | ------------------------------------ | ------------------------------------------------------- |
+| Estimand                     | Difference between empirical medians | Predicted individual-specific conditional mean contrast |
+| Population information       | No pooling                           | Partial pooling                                         |
+| Baseline activity adjustment | Not inherently                       | Included as a covariate                                 |
+| Robustness to outliers       | Relatively high                      | Model-dependent                                         |
+| Missing observations         | Potentially unstable estimates       | Information incorporated through model structure        |
+| Individual uncertainty       | Requires additional estimation       | Can be estimated from the mixed model                   |
+| Shrinkage                    | None                                 | Present                                                 |
+| Current response scale       | Normalized Vigor                     | Log-transformed Mean CR                                 |
+| Statistical assumptions      | Relatively limited                   | Dependent on LME specification                          |
+
+A median-based line describes what was observed in an individual fish.
+
+A BLUP-based estimate attempts to predict the underlying individual epoch effect after accounting for baseline activity, residual variability and population-level information.
+
+Neither is intrinsically superior in every situation. Their suitability depends on the scientific estimand and the adequacy of the statistical model.
+
+## 7. Numerical illustration
+
+Consider a hypothetical acquisition contrast in which the control-group anchor is −0.01.
+
+| Fish                        | Independently estimated change | Predicted individual change |
+| --------------------------- | ------------------------------ | --------------------------- |
+| A: informative observations | −0.20                          | −0.18                       |
+| B: noisy observations       | −0.20                          | −0.07                       |
+| C: noisy observations       | +0.15                          | +0.03                       |
+
+Although fish A and B have identical independently estimated changes, their model-based predictions differ because the reliability of their observations differs.
+
+The values are illustrative and do not originate from the experimental dataset.
+
+## 8. How to represent BLUPs graphically
+
+### 8.1. Empirical behavioural trajectories
+
+The current implementation generates individual behavioural trajectories containing:
+
+- Individual trial observations.
+- Lines connecting five-trial block medians.
+- Markers representing the three key epochs.
+- Arrows connecting the epoch markers.
+- Numerical annotations containing individual predicted contrasts and uncertainty bounds.
+
+These plots are valuable for visualising the actual behavioural observations.
+
+However, the arrows currently connect empirical Normalized Vigor summaries. Their geometry does not represent the magnitude of the BLUP-based contrast.
+
+### 8.2. Model-predicted epoch trajectories
+
+A more direct representation of the fitted models would show predicted responses at a common baseline activity value.
+
+For each of the two models, the predicted responses are:
+
+Epoch 0:
+
+μ̂ᵢ₀ = α̂ + γ̂b + û₀ᵢ
+
+Epoch 1:
+
+μ̂ᵢ₁ = α̂ + γ̂b + û₀ᵢ + β̂control + û₁ᵢ
+
+Their difference is:
+
+μ̂ᵢ₁ − μ̂ᵢ₀ = β̂control + û₁ᵢ
+
+This difference corresponds exactly to the individual contrast stored as `final_blup`.
+
+Plotting these predictions as connected points produces a segment whose vertical displacement genuinely represents the predicted individual epoch change.
+
+Importantly, acquisition and extinction are estimated using independent models. Their predictions for the shared Middle epoch may therefore differ.
+
+The two segments should be plotted separately unless a joint model is fitted that guarantees a coherent three-epoch trajectory.
+
+### 8.3. Caterpillar plots
+
+A caterpillar plot represents each fish's estimated contrast and its uncertainty bounds.
+
+Recommended implementation:
+
+- One panel for acquisition.
+- One panel for extinction.
+- One point per fish.
+- Horizontal uncertainty intervals.
+- Fish ordered by estimated contrast.
+- A vertical line representing the control reference.
+- Colours distinguishing experimental conditions or classification outcomes.
+
+These plots directly represent the individual features used in the classification algorithm.
+
+They also facilitate the identification of heterogeneity, extreme estimates and the extent to which individual predictions differ from the control reference.
+
+### 8.4. Two-dimensional feature space
+
+Each fish can be represented as a single point in a two-dimensional feature space:
+
+- X-axis: predicted acquisition contrast.
+- Y-axis: predicted extinction contrast.
+
+The control-group means define the directional reference.
+
+The expected learning signature is located in the upper-left quadrant relative to the control centroid:
+
+- Acquisition contrast below the control mean.
+- Extinction contrast above the control mean.
+
+The plot can additionally include:
+
+- The control centroid.
+- Mahalanobis distance threshold ellipse.
+- Marginal uncertainty bars.
+- Learner classifications.
+- Control and experimental fish identified separately.
+
+Marginal uncertainty bars do not constitute a joint confidence region. A joint region would require the covariance of the individual feature prediction errors.
+
+### 8.5. Direct comparison between empirical and model-based estimates
+
+A particularly informative diagnostic would compare the independently estimated individual contrasts with their BLUP-based counterparts.
+
+For each feature:
+
+- X-axis: independently estimated individual epoch contrast.
+- Y-axis: BLUP-based individual epoch contrast.
+- Identity line.
+- Control anchor reference lines.
+- Points coloured according to experimental condition.
+
+Both contrasts should ideally use the same response scale and baseline adjustment.
+
+For example, independently estimated contrasts could be calculated from baseline-adjusted log responses using the coefficients of the corresponding LME.
+
+A separate comparison using median differences would assess the sensitivity of the conclusions to changing the estimand from a conditional mean contrast to a median contrast.
+
+This visualization would help quantify the effect of shrinkage on individual fish.
+
+## 9. Current classification methodology
+
+The pipeline represents each fish using two features:
+
+Xᵢ = [Acquisitionᵢ, Extinctionᵢ]
+
+The control-group feature distribution defines a multivariate reference.
+
+Mahalanobis distance is calculated using a Ledoit–Wolf shrinkage covariance estimator:
+
+Dᵢ = √[(Xᵢ − μcontrol)ᵀ Σcontrol⁻¹ (Xᵢ − μcontrol)]
+
+The current classification requires:
+
+1. Mahalanobis distance exceeding the threshold derived from control fish.
+2. Acquisition contrast below the control mean.
+3. Extinction contrast above the control mean.
+
+Two classification systems are implemented:
+
+- **Point estimate:** both individual contrast estimates pass the directional criteria.
+- **Conservative:** both uncertainty bounds pass the directional criteria.
+
+The currently selected configuration is:
+
+```
+features_to_use = ['acquisition', 'extinction']
+
+voting_threshold_point = 2
+voting_threshold_conservative = 2
+
+threshold_percentile = 75
+ci_multiplier = 0.5
+
+n_bootstrap = 1000
+```
+
+Note that the empirical control mean of the final individual contrasts is not necessarily identical to the control anchor used during model fitting.
+
+## 10. Important methodological issues to investigate
+
+### 10.1. Inconsistency between plotting and modelling scales
+
+The current behavioural plots use:
+
+```
+Normalized vigor
+```
+
+The LMEs use:
+
+```
+Log_Response = np.log(Mean CR + 1)
+```
+
+Consequently, an arrow connecting empirical Normalized Vigor medians cannot directly represent a BLUP-based contrast.
+
+The preferred solution is to preserve the descriptive behavioural plots while adding model predictions or separate contrast panels on their appropriate scale.
+
+Simply plotting medians of `Log_Response` would resolve the scale discrepancy but would not transform empirical median differences into model predictions.
+
+### 10.2. Incorrect uncertainty estimation in the anchored model
+
+The current anchored model calculates uncertainty using:
+
+```
+random_var = _extract_random_variance(
+    effects,
+    random_effects_cov,
+    'Epoch'
+)
+
+total_se = np.sqrt(random_var)
+```
+
+This quantity describes the estimated population-level dispersion of random epoch effects, not the prediction uncertainty associated with a particular fish.
+
+Consequently, most fish receive identical uncertainty estimates within a feature, irrespective of how informative their observations are.
+
+The conditional random-effects covariance should instead be considered:
+
+Var(uᵢ | yᵢ) = (G⁻¹ + ZᵢᵀRᵢ⁻¹Zᵢ)⁻¹
+
+Additional uncertainty originates from the estimated control anchor, fixed effects and variance components.
+
+A correctly designed parametric bootstrap or a hierarchical Bayesian model could provide a more comprehensive uncertainty assessment.
+
+### 10.3. Interpretation of the uncertainty multiplier
+
+The current configuration uses:
+
+```
+ci_multiplier = 0.5
+```
+
+This is not a 95% confidence interval.
+
+Even with correctly estimated standard errors and Gaussian assumptions, an interval of ±0.5 SE would correspond to approximately 38.3% central coverage.
+
+Because the current uncertainty estimates are not valid individual prediction standard errors, even that interpretation cannot currently be guaranteed.
+
+The conservative classification should therefore be regarded as a heuristic until the uncertainty calculations are corrected.
+
+### 10.4. Incorrect calculation of epoch medians in the visualization
+
+The function `_get_epoch_point()` currently receives a dataframe that has already been aggregated into five-trial block medians.
+
+Consequently, the plotted epoch marker is calculated as the median of two block medians rather than the median of the original trial observations.
+
+These quantities are not generally equivalent, particularly when blocks contain unequal numbers of valid trials.
+
+Epoch-level medians should be calculated directly from trial-level data.
+
+### 10.5. Independent models for acquisition and extinction
+
+The current features are estimated independently despite sharing the Middle epoch.
+
+This raises several issues:
+
+- Statistical dependence between acquisition and extinction.
+- Potential regression-to-the-mean effects.
+- Different predicted Middle-epoch responses across the models.
+- Absence of a joint prediction-error covariance.
+
+A joint three-epoch LME could address several of these limitations and yield a coherent individual trajectory.
+
+### 10.6. Control-anchored shrinkage
+
+The control-anchored model deliberately constrains the reference epoch effect using control fish.
+
+This may help prevent the conditioned population's average response from becoming the shrinkage target.
+
+However, potential limitations include:
+
+- A mixture of learners and non-learners may violate Gaussian random-effects assumptions.
+- The model may underestimate genuine individual learning effects.
+- The control anchor has estimation uncertainty.
+- The pooled random-effects distribution includes both experimental and control fish.
+
+The suitability of control anchoring should be investigated through simulations and sensitivity analyses.
+
+### 10.7. Mahalanobis distance and false-positive rates
+
+A threshold defined by the 75th percentile of control distances does not imply a 25% false-positive learner classification rate.
+
+The directional criteria further restrict classification.
+
+Moreover, the control fish used for estimating the covariance and threshold are also used to evaluate the classifier.
+
+Independent validation, cross-validation, permutation testing or simulations are needed to estimate the generalisable false-positive rate of the complete pipeline.
+
+Ledoit–Wolf shrinkage improves covariance conditioning but does not, by itself, guarantee robustness to outliers.
+
+## 11. Recommended visualization strategy for the paper
+
+| Panel | Representation                                               | Scientific purpose                                      |
+| ----- | ------------------------------------------------------------ | ------------------------------------------------------- |
+| A     | Empirical individual behavioural trajectories                | Demonstrate observed behavioural dynamics               |
+| B     | Baseline-adjusted model-predicted epoch responses            | Illustrate the individual contrasts                     |
+| C     | Empirical contrasts versus BLUP-based contrasts              | Demonstrate the magnitude and consequences of shrinkage |
+| D     | Acquisition and extinction caterpillar plots                 | Demonstrate individual heterogeneity                    |
+| E     | Two-dimensional feature space with control threshold ellipse | Explain learner classification                          |
+| F     | Learning classification proportions by condition             | Summarise experimental outcomes                         |
+
+The most important distinction is between visualising observed behaviour, visualising inferred individual effects and visualising the final classification procedure.
+
+These are complementary analytical objectives.
+
+## 12. Questions for further investigation
+
+1. Are BLUP-based contrasts preferable to empirical median differences for identifying individual learners?
+2. How much does shrinkage affect the identification of genuine learners?
+3. Is control-anchored shrinkage statistically justified for this experimental paradigm?
+4. Would a joint three-epoch LME be preferable to two independently fitted models?
+5. How should individual prediction uncertainty be estimated correctly?
+6. Should the model operate on Normalized Vigor or baseline-adjusted log-transformed Mean CR?
+7. How sensitive is learner classification to the response transformation and epoch definitions?
+8. Can regression to the mean generate an apparent acquisition–extinction signature?
+9. Can simulations establish sensitivity, specificity and false-positive rates?
+10. Would a hierarchical Bayesian model, mixture model or quantile-based model provide a better alternative?
+11. Does requiring extinction systematically exclude fish that acquire and retain a conditioned response?
+12. How can the method distinguish associative learning from non-associative behavioural modulation?
+
+## 13. Prompt for continuing this research in a new conversation
+
+I am a neuroscientist investigating classical conditioning in larval zebrafish using tail movement vigour as a behavioural readout.
+
+I am developing a statistical pipeline to identify individual learners rather than exclusively demonstrating learning at the population level.
+
+My current approach uses two control-anchored linear mixed-effects models to estimate individual acquisition and extinction contrasts, followed by Mahalanobis distance classification and directional criteria.
+
+Using this handout as context:
+
+- Critically evaluate the statistical methodology.
+- Explain the differences between empirical median contrasts and BLUP-based individual contrasts.
+- Investigate whether control-anchored partial pooling is appropriate.
+- Explore alternative model architectures, particularly a joint three-epoch hierarchical model.
+- Establish how individual prediction uncertainty should be calculated.
+- Propose appropriate visualizations for empirical observations, model predictions, shrinkage and classification.
+- Develop a validation framework using simulations and independent or cross-validated control data.
+- Support methodological recommendations with peer-reviewed statistical literature.
+
+Do not assume that the current implementation is statistically optimal. The primary objective is to develop a scientifically defensible, interpretable and validated method for identifying individual learners.
+
+## 14. Central conceptual takeaway
+
+An empirical line connecting epoch medians describes observed behavioural changes.
+
+A BLUP-based contrast predicts an individual-specific behavioural change conditional on a statistical model, incorporating population information, baseline adjustment and partial pooling.
+
+The difference between these two quantities is not merely graphical. It concerns the estimand, the treatment of variability, the underlying assumptions and ultimately the statistical definition of an individual learner.
+
+The objective is not necessarily to replace empirical behavioural summaries with BLUPs, but to determine whether model-based individual predictions improve the reliability and validity of learner identification.
+
+**Scope of this handout:** I included methodological corrections identified directly from your code, particularly the uncertainty calculation, the median-of-medians issue and the independence of the two fitted models. I have not executed the pipeline or examined the underlying experimental data. The proposed alternatives and their relative performance therefore remain to be evaluated.
