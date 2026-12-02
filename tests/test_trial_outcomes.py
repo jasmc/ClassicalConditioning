@@ -76,6 +76,7 @@ class TrialOutcomeTests(unittest.TestCase):
 
         self.assertEqual(outcome["baseline_total_activity"], 2.0)
         self.assertEqual(outcome["baseline_conditional_intensity"], 2.0)
+        self.assertEqual(outcome["baseline_moving_sample_count"], 1)
         self.assertEqual(outcome["response_total_activity"], 2.0)
         self.assertEqual(outcome["movement_probability"], 0.5)
         self.assertEqual(outcome["fraction_time_moving"], 0.5)
@@ -99,6 +100,7 @@ class TrialOutcomeTests(unittest.TestCase):
             config=self.config,
         )
         self.assertTrue(outcomes["baseline_conditional_intensity"].isna().all())
+        self.assertTrue(outcomes["baseline_moving_sample_count"].eq(0).all())
         self.assertTrue(outcomes["conditional_intensity"].isna().all())
 
     def test_rejects_duplicate_movement_rows(self) -> None:

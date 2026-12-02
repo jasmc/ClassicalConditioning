@@ -350,7 +350,9 @@ def execute_batch_work(
 
     if selection == "all":
         target_ids = recording_ids
-        overwrite = False
+        # ``all`` is the explicit full-rebuild mode. This is required when the
+        # canonical recipe supersedes an older artifact with the same name.
+        overwrite = True
     elif selection == "pending":
         target_ids = tuple(
             before.loc[before["status"] == "pending", "recording_id"]

@@ -324,13 +324,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="Suppress stage banners, step flags, and progress bars.",
     )
 
-    six_metric_exploration = subparsers.add_parser(
-        "explore-six-metric-cohort",
-        help="Build descriptive allDelay six-metric log-suppression outputs.",
+    metric_cohort_plots = subparsers.add_parser(
+        "plot-metric-cohort",
+        help="Build legacy-style allDelay plots for the active vigor metrics.",
     )
-    six_metric_exploration.add_argument("--project-dir", type=Path, required=True)
-    six_metric_exploration.add_argument("--analysis-id", required=True)
-    six_metric_exploration.add_argument("--overwrite", action="store_true")
+    metric_cohort_plots.add_argument("--project-dir", type=Path, required=True)
+    metric_cohort_plots.add_argument("--analysis-id", required=True)
+    metric_cohort_plots.add_argument("--overwrite", action="store_true")
 
     trial_outcomes = subparsers.add_parser(
         "candidate-trial-outcomes",
@@ -873,12 +873,12 @@ def main(argv: Sequence[str] | None = None) -> None:
                 print(f"{recording_id}:{step_name}={state}")
         return
 
-    if args.command == "explore-six-metric-cohort":
-        from classical_conditioning.analysis.six_metric_exploration import (
-            build_six_metric_exploration,
+    if args.command == "plot-metric-cohort":
+        from classical_conditioning.analysis.metric_cohort_plots import (
+            build_metric_cohort_plots,
         )
 
-        result = build_six_metric_exploration(
+        result = build_metric_cohort_plots(
             args.project_dir,
             analysis_id=args.analysis_id,
             overwrite=args.overwrite,
@@ -886,9 +886,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         print(f"Analysis: {result.analysis_id}")
         print(f"Recordings: {len(result.recording_ids)}")
         print(f"Trial scores: {result.trial_scores_path}")
-        print(f"Fish effects: {result.fish_effects_path}")
-        print(f"Condition summary: {result.condition_summary_path}")
-        print(f"Ranks: {result.rank_path}")
+        print(f"Fish block medians: {result.fish_block_path}")
+        print(f"Figures: {len(result.figure_paths)}")
         print(f"Summary: {result.summary_path}")
         return
 

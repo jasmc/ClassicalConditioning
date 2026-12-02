@@ -333,6 +333,7 @@ All analysis commands take `--project-dir` (= your `save_dir`). Run
 | `candidate-runner` | All six candidate stages per fish + cohort comparison. |
 | `figure-candidate-profiles` | Per-fish metric heatmaps. |
 | `figure-metric-comparison` | Cohort metric comparison bars. |
+| `plot-metric-cohort` | Legacy-style block and trial plots for all active vigor metrics. |
 | `environment-report` | Record pinned versions for reproducibility. |
 
 ### Individual candidate stages
@@ -364,10 +365,14 @@ Useful for debugging or partial reruns, in dependency order:
 | Command | Purpose |
 | --- | --- |
 | `freeze-cohort` / `apply-cohort` | Freeze a reviewed fish list, then filter to it. |
-| `plan-batch` / `execute-batch` | Deterministic per-recording work plan, then run pending or failed. |
+| `plan-batch` / `execute-batch` | Deterministic work plan; resume pending/failed or explicitly rebuild all. |
 | `candidate-mixed-effects` | Mixed-effects model over candidate outcomes. |
 | `candidate-fish-permutation` / `candidate-fish-bootstrap` | Fish-level permutation and bootstrap. |
 | `candidate-model-input` | Export the model input table. |
+
+`execute-batch --selection all` is the explicit full-rebuild mode and
+overwrites the canonical derived artifacts. Use it when an improved canonical
+metric definition supersedes earlier outputs carrying the same artifact name.
 
 ### Historical source archive
 
@@ -422,6 +427,22 @@ uv run classical-conditioning figure-metric-comparison `
 Outputs go to `Figures/PNG/<recording-id>/` and
 `Figures/PNG/Analyses/<analysis-id>/` (or `Figures/Publication/...`,
 `Figures/Interactive/...`).
+
+### Legacy-style metric cohort plots
+
+The cohort plot command uses CS-aligned trial outcomes and creates, for each
+activity definition, block-summary lines, block boxplots, individual-fish
+block trajectories, and trial-by-trial condition trajectories. Every figure
+contains one panel per active vigor metric.
+
+```powershell
+uv run classical-conditioning plot-metric-cohort `
+  --project-dir "<SAVE>" --analysis-id allDelay-metric-cohort
+```
+
+The two activity definitions are no-offset log suppression of total activity
+(rest retained) and bout-conditional intensity (moving frames only). Positive
+values mean lower activity during the CS/trace response window than baseline.
 
 ## What the heatmap figures actually show
 

@@ -123,6 +123,24 @@ class BatchWorkTests(unittest.TestCase):
         self.assertEqual(args.selection, "failed")
         self.assertFalse(args.no_overwrite_failed)
 
+    @patch(
+        "classical_conditioning.analysis.candidate_runner.run_candidate_development_pipeline"
+    )
+    def test_execute_all_is_an_explicit_full_rebuild(self, mock_runner) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            project_dir = Path(temporary_directory)
+            mock_runner.return_value.manifest_path = (
+                project_dir / "Metadata" / "run_manifest.json"
+            )
+            execute_batch_work(
+                project_dir,
+                ["recording-a"],
+                batch_id="fixture-batch",
+                selection="all",
+                analysis_id="fixture-run",
+            )
+            self.assertTrue(mock_runner.call_args.kwargs["overwrite"])
+
 
 if __name__ == "__main__":
     unittest.main()
