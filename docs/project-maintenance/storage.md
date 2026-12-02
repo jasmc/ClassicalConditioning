@@ -1,5 +1,7 @@
 # External storage and archive procedure
 
+Open `ClassicalConditioning/START-HERE.html` from the JOAQUIM drive entry for all five storage roles. Its figure-library link opens the generated version browser. Follow the linked physical roots when resolving existing records.
+
 Permanent media, HTML reviews, numerical payloads and superseded candidate code belong on JOAQUIM. One self-contained review embeds requested versions, legends and provenance; one recorded working SVG per frozen/draft state is permitted by the figure workflow. Temporary previews are removed after verification.
 
 Editable study/discussion/comparison Markdown also belongs beside its HTML on
@@ -199,7 +201,7 @@ absences. Strict transfer/verify/prune behavior is unchanged.
 
 ## Maintenance evidence and preservation receipts
 
-`ClassicalConditioning Maintenance/repository-history/<dated-task>/` on JOAQUIM
+`Analysis + Paper/Maintenance/repository-history/<dated-task>/` on JOAQUIM
 owns verbose repository-maintenance inventories, logs and exact pre-change
 source/dependency snapshots. Keep compact discovery, requirements mapping and
 hash-bound completion receipts in repository history. This explicit control home

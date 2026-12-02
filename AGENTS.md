@@ -4,6 +4,20 @@ Standing author directions remain in force. Use the [rules and authority map](do
 to find their maintained owners. Read task-relevant procedures; do not load full
 plans, historical audits or generated catalogues for routine work.
 
+Use **Analysis + Paper** in Codex for analysis and manuscript work, including
+tasks confined to this checkout. Use the checked-in
+[project workflow](docs/project-maintenance/analysis-and-paper.md) for request
+routing, machine setup, and Git handoffs.
+
+- For analysis or a claim check, start with the relevant Methods and decisions,
+  then trace the claim through the saved run and evidence.
+- For figure work, use `paper-figures`. For a requested substantial study or
+  saved-analysis comparison, use `analysis-review-guide`.
+- For manuscript work, read the Paper checkout’s root `AGENTS.md` before work
+  in that repository, then follow `main.tex` to the active section.
+- For repository maintenance, start with the rules map and read the procedure
+  that owns the requested change.
+
 ## Scientific purpose and authority
 
 The first paper release covers Figures 1–4 and the evidence needed for their
@@ -71,8 +85,9 @@ of manual-review holds follows from these rules.
   scoped authority and compact recovery metadata in their owning homes. Resolve
   migrated sources through [study-sources.json](docs/paper/study-sources.json) and
   the supported artifact resolver; a navigation pointer is not the manuscript.
-  Use personal `analysis-review-guide` for substantial study artifacts when
-  available; do not vendor it into this repository.
+  Use the project [analysis-review-guide](.agents/skills/analysis-review-guide/SKILL.md)
+  for a requested substantial study artifact. For a claim check, use the
+  [output-review checklist](docs/running-analysis/outputs-and-provenance.md#output-review-checklist).
 - Permanent media, reviews, numerical payloads and superseded candidate code
   belong at explicit JOAQUIM destinations. Use supported archive/migration tools
   and exact relocation resolution; preserve frozen bytes, aliases, saved notes
