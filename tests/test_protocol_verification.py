@@ -98,6 +98,25 @@ class ProtocolVerificationTests(unittest.TestCase):
         self.assertEqual(result["status"], "not_checkable")
         self.assertIsNone(result["resolved_experiment"])
 
+    def test_mk801_tokens_preserve_dose_and_use_parent_assay_timing(self):
+        for experiment, latency, schedule, prefix, suffixes in (
+            ("delaymk801", 9000, "Delay", "delay", ("NoMK801", "LowMK801", "HighMK801")),
+            ("tracemk801", 13000, "3sTrace", "trace", ("NoMK801", "MK801")),
+        ):
+            for suffix in suffixes:
+                for control in (False, True):
+                    token = ("control" if control else prefix) + suffix
+                    with self.subTest(experiment=experiment, token=token):
+                        report = audit(session(latency, control=control), token, experiment)
+                        self.assertEqual(report["status"], "pass", report["findings"])
+                        self.assertEqual(report["condition_id"], token.lower())
+                        self.assertEqual(report["observed_schedule"],
+                                         "variable_or_unpaired" if control else schedule)
+        self.assertIn("filename_experiment_mismatch",
+                      codes(audit(token="traceLowMK801", experiment="tracemk801")))
+        self.assertIn("paired_timing_mismatch",
+                      codes(audit(session(9000), "traceMK801", "tracemk801")))
+
     def test_tolerance_boundaries_and_single_bad_pair(self):
         self.assertEqual(audit(session(13200))["status"], "pass")
         self.assertEqual(audit(session(12800))["status"], "pass")

@@ -151,9 +151,11 @@ def evaluate_protocol(protocol: pd.DataFrame, recording_name: str, *,
                       and len(set(matched_ids)) == SESSION.paired_count)
     observed = "unknown" if len(train) < SESSION.phases[2].cs_count else "variable_or_unpaired"
     signatures = {}
+    schedule_names = {}
     for exp, other in supported.items():
         condition = next(c for c in other.conditions if c.role is ConditionRole.CONDITIONED)
         target = condition.us_latency_s[0] * 1000
+        schedule_names[(condition.us_latency_s, other.cs_duration_s)] = condition.display_name
         count = sum(len(p["us_ids"]) == 1 and abs(p["latencies_ms"][0] - target) <= tolerance
                     and abs(p["gaps_ms"][0] - (target - other.cs_duration_s * 1000)) <= tolerance
                     for p in paired)
@@ -163,8 +165,9 @@ def evaluate_protocol(protocol: pd.DataFrame, recording_name: str, *,
     if spec and expected_condition:
         condition = next(c for c in spec.conditions if c.condition_id == expected_condition)
         if condition.role is ConditionRole.CONDITIONED:
-            if observed != condition.display_name:
-                issue("paired_timing_mismatch", expected=condition.display_name, observed=observed)
+            expected_schedule = schedule_names[(condition.us_latency_s, spec.cs_duration_s)]
+            if observed != expected_schedule:
+                issue("paired_timing_mismatch", expected=expected_schedule, observed=observed)
             expected_us_ids = list(range(SESSION.first_training_us,
                                          SESSION.first_training_us + SESSION.paired_count))
             if matched_ids != expected_us_ids:

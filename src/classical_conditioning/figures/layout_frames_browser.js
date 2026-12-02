@@ -1,6 +1,6 @@
 /* Browser-only collector. No state writer, drawing overlay or network resources.
    Loaded by the calibration/check review; exact source hash accompanies evidence. */
-globalThis.collectLayoutFrames = async function(svgText, collectorHash) {
+globalThis.collectLayoutFrames = async function(svgText, collectorHash, {appearanceOnly=false}={}) {
   const digest = async text => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map(v=>v.toString(16).padStart(2,'0')).join('');
   const source = new DOMParser().parseFromString(svgText, 'image/svg+xml');
   if(source.querySelector('parsererror')) throw Error('Invalid SVG');
@@ -9,7 +9,7 @@ globalThis.collectLayoutFrames = async function(svgText, collectorHash) {
   const spec=JSON.parse(metadata.textContent), size=spec.final_size_mm;
   const report={artifact_sha256:await digest(svgText),spec_sha256:await digest(metadata.textContent),collector_sha256:collectorHash,
     final_size_mm:size,scope:spec.scope,user_agent:navigator.userAgent,fonts_ready:false,images_ready:false,
-    allocations:{},data_axes:{},issues:[],raster_dpi:600};
+    allocations:{},data_axes:{},issues:[],raster_dpi:appearanceOnly?0:600};
   const issue = text => {if(!report.issues.includes(text)) report.issues.push(text);};
   if(root.querySelector('script,foreignObject,animate,animateTransform,set')) issue('Unsupported active/foreign SVG content');
   for(const node of root.querySelectorAll('*')) for(const attr of node.attributes) {
@@ -60,6 +60,52 @@ globalThis.collectLayoutFrames = async function(svgText, collectorHash) {
     // Host opacity/visibility must not change the SVG's computed visibility.
     host.style.visibility='visible';
     const rootInverse=live.getScreenCTM().inverse();
+    const sx=size[0]/vb.width,sy=size[1]/vb.height,pxPerMM=600/25.4;
+    const appearance=report.appearance={text_runs:[],letter_positions:[],strokes:[],unresolved:[]};
+    const address=n=>{
+      const path=[];
+      for(let p=n;p!==live;p=p.parentElement)path.unshift([...p.parentElement.children].indexOf(p));
+      return {id:n.id||null,xml_index_path:path,panel:ownerOf(n)||null};
+    };
+    const pointMM=(n,x,y)=>{
+      const p=new DOMPoint(x,y).matrixTransform(rootInverse.multiply(n.getScreenCTM()));
+      return [(p.x-vb.x)*sx,(p.y-vb.y)*sy];
+    };
+    const physicalScale=m=>{
+      const x=Math.hypot(m.a*sx,m.b*sy),y=Math.hypot(m.c*sx,m.d*sy);
+      return [Math.abs(x-y)<1e-7 && Math.abs(m.a*m.c*sx*sx+m.b*m.d*sy*sy)<1e-7,x];
+    };
+    for(const n of live.querySelectorAll('text, tspan, textPath')) {
+      if(n.closest('defs,clipPath,mask,marker,pattern,symbol')||!visible(n))continue;
+      const text=[...n.childNodes].filter(c=>c.nodeType===3).map(c=>c.textContent).join('').trim();
+      if(!text)continue;
+      const s=getComputedStyle(n);
+      if((s.fill==='none'||+s.fillOpacity===0)&&(s.stroke==='none'||+s.strokeOpacity===0))continue;
+      const key=address(n),[uniform,scale]=physicalScale(rootInverse.multiply(n.getScreenCTM()));
+      appearance.text_runs.push({...key,text,font_family:s.fontFamily,font_size_pt:uniform?parseFloat(s.fontSize)*scale*72/25.4:null,font_weight:s.fontWeight,font_style:s.fontStyle});
+      if(text===key.panel?.toLowerCase()&&n.getNumberOfChars()===1) {
+        const start=n.getStartPositionOfChar(0), box=n.getExtentOfChar(0);
+        appearance.letter_positions.push({...key,text,anchor_mm:pointMM(n,start.x,start.y),
+          character_box_corners_mm:[[box.x,box.y],[box.x+box.width,box.y],[box.x+box.width,box.y+box.height],[box.x,box.y+box.height]].map(([x,y])=>pointMM(n,x,y))});
+      }
+    }
+    for(const n of leaves) {
+      if(!visible(n)||ignored(n))continue;
+      const s=getComputedStyle(n);
+      if(n.localName==='use') {
+        appearance.unresolved.push({...address(n),reason:'Stroke paint inside SVG use requires instance-level review'});
+        continue;
+      }
+      if(s.stroke==='none'||+s.strokeOpacity===0||parseFloat(s.strokeWidth)===0)continue;
+      const m=s.vectorEffect==='non-scaling-stroke'?rootInverse:rootInverse.multiply(n.getScreenCTM());
+      const [uniform,scale]=physicalScale(m);
+      if(!uniform||!s.strokeWidth.endsWith('px')||n.querySelector('tspan,textPath')) {
+        appearance.unresolved.push({...address(n),reason:'Stroke requires directional, percentage or text-run review'});
+        continue;
+      }
+      appearance.strokes.push({...address(n),width_pt:parseFloat(s.strokeWidth)*scale*72/25.4});
+    }
+    if(appearanceOnly)return report;
     const geomBounds=node=>{
       const b=node.getBBox(), m=rootInverse.multiply(node.getScreenCTM());
       const pts=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>new DOMPoint(x,y).matrixTransform(m));
@@ -82,7 +128,6 @@ globalThis.collectLayoutFrames = async function(svgText, collectorHash) {
     }
     // Expand the raster canvas to include pre-clip geometry, preventing a crop
     // at the root canvas from hiding overflow. Extra 5 mm captures marker ends.
-    const sx=size[0]/vb.width,sy=size[1]/vb.height,pxPerMM=600/25.4;
     const left=Math.min(vb.x,...allBounds.map(b=>b[0]))-5/sx,top=Math.min(vb.y,...allBounds.map(b=>b[1]))-5/sy;
     const right=Math.max(vb.x+vb.width,...allBounds.map(b=>b[2]))+5/sx,bottom=Math.max(vb.y+vb.height,...allBounds.map(b=>b[3]))+5/sy;
     const pixelW=Math.ceil((right-left)*sx*pxPerMM),pixelH=Math.ceil((bottom-top)*sy*pxPerMM);

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "figure_id": "fig1",
-  "updated_at": "2026-10-13T09:55:58.646908+02:00",
+  "updated_at": "2026-11-13T12:54:24.239751+00:00",
   "default_display": "draft",
   "active_edit_scope": [
     "Figure 1"
@@ -21,6 +21,10 @@
       {
         "path": "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/configs/paper-figures/selections/figure1-panel-e-raw-frame-freeze-20261013.json",
         "sha256": "ab3b3658040e0a3295a2411b31daf4fda7fb4b0126b1db9641a0f8f1fd9fb281"
+      },
+      {
+        "path": "configs/paper-figures/selections/figure1-panel-a-arial-freeze-20261113.json",
+        "sha256": "4947709c5d01361d547168fa265897597138652f1e658bc5db13977b3b4f5125"
       }
     ]
   },
@@ -39,39 +43,39 @@
     "display_policy": "Explicit frozen-selection requests only; no standalone frozen working copy is active"
   },
   "draft": {
-    "status": "Unfrozen scientific draft; F\u2013H and linked E bands use author-approved robust baseline normalization",
+    "status": "Unfrozen Figure 1 draft with the linked 3sTrace example in D, E and H",
     "review": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-cs-guides-20261031/figure.html",
-      "sha256": "70a2babcffae9e32301b5e9955645c54a45d87864a74bd53bfb3fd8fa230751b"
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/figure.html",
+      "sha256": "e84e9a91ef53286e96d1ab5a64436f9f4bd57305bcac496bfdf2baeb577033ba"
     },
     "working_svg": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-cs-guides-20261031/figure.svg",
-      "sha256": "356afcc5d367d9de1e0f3c0c5855fd9d8d573209f36988d29f85088f78b5c438"
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/figure.svg",
+      "sha256": "fe95502d26c8c5301536192d00a8084dadc8c4271427b64f995e2abdd825a2f1"
     },
-    "source_assembly_sha256": "e452920b07388fc90af70301948edc4a17b7b42c3d23969b500027e30419296c",
+    "source_assembly_sha256": "fe95502d26c8c5301536192d00a8084dadc8c4271427b64f995e2abdd825a2f1",
     "author_directions_record": "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/records/figure-reviews/legend-review-verification.json",
     "preserved_other_figure": "Figure 2 original/candidate unchanged",
     "effective_presentation": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-cs-guides-20261031/effective-presentation.json",
-      "sha256": "d17e8b2c702c9c597d2475dad0e8b014cbc935da1e930deaea012d6513efcc67"
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/effective-presentation.json",
+      "sha256": "fef7e324ab9c349e3fee7cf4c8ef7388f8e071caa6358e10da6710f4ad964001"
     },
     "semantic_registry": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-cs-guides-20261031/semantic-registry.json",
-      "sha256": "1e81ba6388d453bdd4079015085c047ecf4cc7c9299c2fb2e2dfc5edbea015ef"
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/semantic-registry.json",
+      "sha256": "3ca0e10586d6d2b377396c8e4f673bb655fc35ee1768d381472eac88a28a8c26"
     },
     "scientific_changes": {
-      "E": "Black trace scientific draft change: B is median eligible raw baseline frames in [-15,0); raw frame V-B is scaled using P10/P90 of unbinned baseline-frame raw deviations; no logarithm. No trace, baseline or scaling binning/smoothing. Shared display y limits [0,5]; baseline zero at bottom; 230 upper and 28789 lower frame values visually clipped, numerical values unchanged. Colour bands copy the corresponding exact selected F rows (values and rendered RGB), with F cadence timing and baseline-bin normalization preserved. Black trace timing remains measured D time.",
-      "D": "Selected angle values and centring preserved; layout only",
+      "E": "Matching measured frames. Finite positive eligible raw bout vigor minus its trial baseline median over [-15,0) s, scaled by 0.7 / max(-P10, P90) of raw baseline deviations. Display [0,5] visually clips 17435 below and 28 above.",
+      "D": "Measured distal cumulative tail angle in degrees for 3sTrace 20230419_10. Trial median over [-15,0) s subtracted. 7 frame values visually clipped.",
       "FGH": "Current author-frozen historical examples: Delay 20221115_07, Trace 20230307_12, Control 20221115_09; direct original log-frame medians in 1 s bins, baseline [-15,0) bin median, no scaling, native managua_r +/-0.25. All 270 trial baselines defined.",
-      "E_bands": "Five E bands now copy exact new frozen F rows (40 cells, physical log differences); black traces preserved.",
-      "E_display": "Black trace display range 0 to 5, baseline zero at bottom; upper 230/lower 28789 frames visually clipped; saved frame values and normalization unchanged. Bands verified against current frozen F.",
-      "E_status": "Accepted scoped E freeze 2026-10-13; D and whole-figure draft approval separate."
+      "E_bands": "Exact saved robust z-score values and rendered RGB for 40 one-second bins in each linked H row, including black missing cells. Shared colourbar \u00b12.",
+      "E_display": "Unbinned scaled black vigor trace and exact H strips with shared robust z-score colourbar.",
+      "E_status": "Unfrozen linked 3sTrace example."
     },
     "example_arrows": {
-      "panel": "F",
-      "fish": "20221115_07",
+      "panel": "H",
+      "fish": "20230419_10",
       "trials": [
-        9,
+        10,
         17,
         63,
         66,
@@ -84,23 +88,24 @@
       "heatmap_values_unchanged": true,
       "side": "left",
       "direction": "right",
-      "alignment": "column between trial numbers and heatmap; y equals selected trial centre",
+      "alignment": "Left of H, aligned to selected row centres",
       "display_trials": [
-        5,
+        6,
         13,
         59,
         62,
         89
       ],
       "evidence": {
-        "path": "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/records/figure-reviews/figure-01/panel-f-left-arrows-2026-10-15.json",
-        "sha256": "4317aab7d5a4778d85be5d784e7241c41c3b43be1766932cd4d4c7e3c8791b66"
-      }
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/evidence.json",
+        "sha256": "208b29babeb7a1f4e2cfbf7ee989a83fa2ac0fa7eac3fa9b2bfd08b3e3dd3bfb"
+      },
+      "source_identifier_panel": "G"
     },
     "review_display": "requested SVG and associated legend only",
     "legend": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-cs-guides-20261031/legend.md",
-      "sha256": "a77241e5656917a96c68ed62c2c7225681ffcf8870f06567946a5be0dc1aa5e5"
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/legend.md",
+      "sha256": "bec1ae32145b851b6d8578d17a2343c3d94f4540291cb106a86bb243c352b94f"
     },
     "consistency_requests": [
       {
@@ -1369,6 +1374,40 @@
           "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-cs-guides-20261031/visual-review.json",
           "sha256": "d11fcc793d36beafc55f7b189c866c52a65ba27563a00870ef3e4bd3b5b4d82b"
         }
+      },
+      {
+        "id": "trace3-H-linked-DE-20261101",
+        "scope": [
+          "D",
+          "E",
+          "H"
+        ],
+        "property": [
+          "D and E share FrameID and measured CS-relative time",
+          "Each E strip uses the 40 saved robust z-score bins and exact rendered RGB of the matching H row",
+          "H arrows align to the centres of the corresponding displayed trials"
+        ],
+        "evidence": {
+          "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/evidence.json",
+          "sha256": "208b29babeb7a1f4e2cfbf7ee989a83fa2ac0fa7eac3fa9b2bfd08b3e3dd3bfb"
+        },
+        "visual_review": {
+          "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/visual-review.json",
+          "sha256": "6e6c644b38277c7e5199c2afe61f1697e1dd7ee8c3b9f390401e25b348ad0d53"
+        },
+        "status": "verified for the requested relationships"
+      },
+      {
+        "id": "figure1-Arial-and-panel-a-20261113",
+        "scope": [
+          "A",
+          "assembly typography"
+        ],
+        "status": "verified",
+        "evidence": {
+          "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/evidence.json",
+          "sha256": "a04d802c2254f2f07df5a30360d2e0de620b1487113ee222346752c9fa9edcc8"
+        }
       }
     ],
     "heatmap_row_numbering": {
@@ -1388,15 +1427,15 @@
       ],
       "display_row_formula": "acquisition trial minus 4",
       "D_E_label_convention": "displayed trial IDs: acquisition minus4",
-      "F_examples": {
-        "9": 5,
+      "heatmap_pixel_payloads_unchanged": false,
+      "note": "New author-frozen 1 s analysis replaces old V12 pixels; display trial mapping is unchanged.",
+      "H_examples": {
+        "10": 6,
         "17": 13,
         "63": 59,
         "66": 62,
         "93": 89
-      },
-      "heatmap_pixel_payloads_unchanged": false,
-      "note": "New author-frozen 1 s analysis replaces old V12 pixels; display trial mapping is unchanged."
+      }
     },
     "panel_views": {},
     "fgh_integration_evidence": {
@@ -1438,8 +1477,8 @@
       "sha256": "69457d4b4c5a8563c32ce99ec7dc5745c1385fdc6397ece728015b4bbb2edf6a"
     },
     "layout_frames": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/layout-evidence.json",
-      "sha256": "4558f9cbd847b4459aaaac8ce0a2794a15cc2b8b3b4d62ec34e6c6023e89b3e9"
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/layout-frames.json",
+      "sha256": "fb267246b5cb13b408fe1313434367e9a470a9792f7a0bab851020543564e0cd"
     },
     "assembly_scale": {
       "final_width_mm": 136,
@@ -1727,6 +1766,68 @@
         "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-cs-guides-20261031/starting-state.json",
         "sha256": "66f8b3540ac99eaa6a12c61e39472d19c2cd775be0a9ca162d15d645a8a95fda"
       }
+    },
+    "linked_trace3_example": {
+      "relation": {
+        "id": "fig1-DEH-example-data-link",
+        "type": "data",
+        "panels": [
+          "D",
+          "E",
+          "H"
+        ],
+        "fish": "20230419_10",
+        "condition": "3sTrace",
+        "acquisition_trials": [
+          10,
+          17,
+          63,
+          66,
+          93
+        ],
+        "display_trials": [
+          6,
+          13,
+          59,
+          62,
+          89
+        ],
+        "presentation_source_panel_mapping": {
+          "H": "G"
+        },
+        "relations": [
+          "D and E share FrameID and measured CS-relative time",
+          "Each E strip uses the 40 saved robust z-score bins and exact rendered RGB of the matching H row",
+          "H arrows align to the centres of the corresponding displayed trials"
+        ],
+        "status": "verified for this unfrozen draft"
+      },
+      "evidence": {
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/evidence.json",
+        "sha256": "208b29babeb7a1f4e2cfbf7ee989a83fa2ac0fa7eac3fa9b2bfd08b3e3dd3bfb"
+      },
+      "previous_state": {
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/starting-state.json",
+        "sha256": "467d90c341c114d45f5a25c9800acd3997af2b1ad4d58843d3f2c54fe463b0fc"
+      },
+      "visual_review": {
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/visual-review.json",
+        "sha256": "6e6c644b38277c7e5199c2afe61f1697e1dd7ee8c3b9f390401e25b348ad0d53"
+      }
+    },
+    "panel_a_frozen_in_assembly": {
+      "freeze_manifest": {
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-a/versions/2026-11-13-arial-as-assembled-freeze/freeze.json",
+        "sha256": "cae6e1416ec8e803eaf803a7810c028f0c0b967d083d100ebb48ca9564ab61f2"
+      },
+      "placement": {
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-a/versions/2026-11-13-arial-as-assembled-freeze/source-and-placement.json",
+        "sha256": "d0ba561920a2295728fec3db868d1057bf2e2336adf5af3ece283211c1b801b8"
+      },
+      "evidence": {
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/evidence.json",
+        "sha256": "a04d802c2254f2f07df5a30360d2e0de620b1487113ee222346752c9fa9edcc8"
+      }
     }
   },
   "outstanding_questions": [],
@@ -1734,16 +1835,30 @@
     "current_sources_authenticated": true,
     "editable_source_structure": true,
     "visual_review": {
-      "svg_sha256": "1cf60066d3af6901c80c688692df726274d3e98dcb8fa1e26217e60726015a34",
-      "scope": [
-        "E",
-        "F",
-        "G",
-        "H"
-      ],
-      "observations": "Inspected full figure rendering: E and H bars, ticks and titles share their x positions; F-G, G-H and H-colourbar gaps are equal; headings move with their panels; no clipping or overlap. Heatmap sizes, all data and F arrows preserved."
+      "status": "passed",
+      "scope": "full assembly and matching legend, with D/E/H checks",
+      "svg_sha256": "95d8371e7fd8bca346d4c057e7f56d1ba2ee08a930df567fd24ffd1e036eabac",
+      "html_sha256": "29b67f71d974859ec003201e274d80c8088bf9a0fde00beb05b7cf844dd15a52",
+      "legend_sha256": "bec1ae32145b851b6d8578d17a2343c3d94f4540291cb106a86bb243c352b94f",
+      "browser_link_measurements": {
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/browser-links.json",
+        "sha256": "d0e44f2f634f54487f6563785e147e68cfdad4e678b46451ddadabda6a06e006"
+      },
+      "layout_frame_measurements": {
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/layout-frames.json",
+        "sha256": "277789784d233d5ec9afa222f9d51fdfa2e1a368e9baf2f5898483dbeb8657b6"
+      },
+      "observations": "Inspected the exact rendered figure and legend. Five labelled rows match in D/E. Two purple measured US guides are present in both trace panels. Five right-pointing H arrows align with their rows. All 200 E strip cells match the H raster. Data-axis bounds match the previous SVG."
     },
-    "concurrency": "Starting ticket and source hashes checked under publication lock"
+    "concurrency": "Starting ticket and source hashes checked under publication lock",
+    "layout_frames": {
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/layout-frames.json",
+      "sha256": "277789784d233d5ec9afa222f9d51fdfa2e1a368e9baf2f5898483dbeb8657b6"
+    },
+    "latest_scoped_appearance": {
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/evidence.json",
+      "sha256": "a04d802c2254f2f07df5a30360d2e0de620b1487113ee222346752c9fa9edcc8"
+    }
   },
   "reproduction": {
     "command": ".venv/bin/python scripts/figure_working_copy.py prepare --output-dir \"/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews\" --revision 2026-10-12-v2",
@@ -1768,7 +1883,25 @@
       "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/docs/analysis/figures/reviews/figure-01/effective-presentation-audit-2026-10-12-v2.json": null
     },
     "bootstrap_snapshot_interpretation": "Historical starting identities, not current required input paths. Discarded in-progress exports are logged in implementation record; reconstruction uses authenticated frozen sources and review.",
-    "working_copy_policy": "prepare reuses the sole author-selected draft; refresh cannot recreate frozen/draft duplicates"
+    "working_copy_policy": "prepare reuses the sole author-selected draft; refresh cannot recreate frozen/draft duplicates",
+    "linked_trace3_example": {
+      "renderer": {
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/renderer-source.py",
+        "sha256": "b90ec62246de8000abed1fdada27ff382408e6a9751c580635e1a3dd9aa6bdce"
+      },
+      "browser_check": {
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/browser-check-source.cjs",
+        "sha256": "07c15d35e0eeaf9697c373c471ddf3107b43843ba36eb11f91186ba45cb4b58b"
+      },
+      "publication": {
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/publication-source.py",
+        "sha256": "89ab22278d413d10cfd397782d87348219c53ceb6d1423aa78a6c5dbaf213621"
+      },
+      "evidence": {
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/evidence.json",
+        "sha256": "208b29babeb7a1f4e2cfbf7ee989a83fa2ac0fa7eac3fa9b2bfd08b3e3dd3bfb"
+      }
+    }
   },
   "measurement_policy": "Separate version-bound measurements linked from frozen_display/draft; unresolved values block any consistency claim until reviewed",
   "effective_measurement_limitations": [
@@ -2397,7 +2530,7 @@
   "pending_author_requests": [
     {
       "id": "trace3-H-linked-DE-20261101",
-      "status": "pending-frame-inputs; artwork unchanged",
+      "status": "completed in unfrozen working draft",
       "author_date": "2026-11-01",
       "scope": [
         "D",
@@ -2434,7 +2567,63 @@
         "matching source/completion metadata"
       ],
       "availability": "JOAQUIM contains bins and window summaries, but not this fish\u2019s processed frame inputs or raw source recording; checked 2026-11-01",
-      "scientific_selection_changed": false
+      "scientific_selection_changed": false,
+      "evidence": {
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/evidence.json",
+        "sha256": "208b29babeb7a1f4e2cfbf7ee989a83fa2ac0fa7eac3fa9b2bfd08b3e3dd3bfb"
+      },
+      "selected_working_svg": {
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/figure.svg",
+        "sha256": "95d8371e7fd8bca346d4c057e7f56d1ba2ee08a930df567fd24ffd1e036eabac"
+      }
     }
-  ]
+  ],
+  "scoped_a_freeze": {
+    "figure_id": "fig1",
+    "panel_ids": [
+      "A"
+    ],
+    "status": "accepted scoped freeze",
+    "revision": "Arial preparation and illumination schematic",
+    "date": "2026-11-13",
+    "freeze_manifest": {
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-a/versions/2026-11-13-arial-as-assembled-freeze/freeze.json",
+      "sha256": "cae6e1416ec8e803eaf803a7810c028f0c0b967d083d100ebb48ca9564ab61f2"
+    },
+    "exports": [
+      {
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-a/versions/2026-11-13-arial-as-assembled-freeze/frozen-candidate.svg",
+        "sha256": "9b7430d694837b6bec8533adc31bc3d0d5d0e9165fb39808f2bc4016989d1459"
+      },
+      {
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-a/versions/2026-11-13-arial-as-assembled-freeze/figure.html",
+        "sha256": "ee09e60ff896cde09724884e528f371114c2a9d344eb9b19fa90ac29d7667817"
+      },
+      {
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-a/versions/2026-11-13-arial-as-assembled-freeze/legend.md",
+        "sha256": "caa39a57766d7a67035041686091ce33abebf639f9bdce2f22979b0b5d6d9318"
+      }
+    ],
+    "parent_assembly": {
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/figure.svg",
+      "sha256": "95d8371e7fd8bca346d4c057e7f56d1ba2ee08a930df567fd24ffd1e036eabac"
+    },
+    "parent_review": {
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/figure.html",
+      "sha256": "29b67f71d974859ec003201e274d80c8088bf9a0fde00beb05b7cf844dd15a52"
+    },
+    "as_assembled_source": {
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-a/versions/2026-11-13-arial-as-assembled-freeze/as-assembled-source.svg",
+      "sha256": "83a626977b0205768016a08e27d1238d8169cac501a62fa284bb7e9fc825418b"
+    },
+    "previous_scoped_science": {
+      "path": "configs/paper-figures/selections/figure1-freeze.json",
+      "sha256": "201184d22419ef0bcd9de30837097eb3618bc9c6dde7a151aa02b4ac9865fea3"
+    },
+    "placement_and_consistency": {
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-a/versions/2026-11-13-arial-as-assembled-freeze/source-and-placement.json",
+      "sha256": "d0ba561920a2295728fec3db868d1057bf2e2336adf5af3ece283211c1b801b8"
+    },
+    "whole_figure_frozen": false
+  }
 }

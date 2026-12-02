@@ -961,6 +961,18 @@ scientific definitions, weaken the gate, invent evidence or approve exceptions
 merely to obtain a pass. Recheck after relevant fixes rather than repeatedly
 reporting the same known failure count as the outcome of a freeze request.
 
+Use **Check typography and strokes** in the existing
+`verify_layout_frames.py <exact.svg> --review <new-external.html>` page before
+preparing the freeze manifest. Inspect the saved JSON for computed styles of
+individual SVG text runs, including nested `tspan`s, and for stroke widths in
+points at the declared final size. Compare the reported letter anchors and
+character boxes in millimetres with the named frame and schematic or plot
+references. Use the registry to confirm letter identity and the raster review
+for painted bounds. Resolve reported findings against the active profile and
+scoped approvals. SVG instances and strokes with directional or unresolved
+widths need targeted review. The full measurement button collects the same
+appearance evidence with the required frame evidence.
+
 The final freeze request binds the exact author-approved assembly and legend.
 Preserve those bytes before further work. Revisions that change visible artwork
 need a new review; changes confined to mappings, evidence or supported validation

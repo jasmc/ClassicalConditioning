@@ -44,24 +44,43 @@ def review_page(cases, title='Invisible frame review'):
                 if not target.strip().strip('\"\'').startswith(('#','data:')):
                     raise ValueError('External CSS resources are not supported')
     source = COLLECTOR.read_text()
+    from classical_conditioning.figures.presentation_profiles import load_presentation_profile
+    contract = load_presentation_profile('nature-main').contract
+    appearance_policy = dict(family=contract['typography']['family'],
+                             letter_pt=contract['styles']['panel_letter']['font_size_pt'],
+                             stroke=contract['presentation']['rules']['journal.stroke']['value'])
     payload = json.dumps(cases).replace('<', '\\u003c')
     return '''<!doctype html><meta charset="utf-8"><title>'''+html.escape(title)+'''</title>
 <style>body{font:15px/1.5 system-ui;margin:24px;color:#20313b;background:#eceff1}section{background:white;padding:20px;margin:20px 0;overflow:auto}h2{font-size:18px}svg{display:block;background:white}button{padding:10px 16px;margin:8px 8px 8px 0}pre{white-space:pre-wrap}textarea{width:95%;height:140px}@media print{body{margin:0;background:white}button,textarea{display:none}section{break-inside:avoid;padding:0}}</style>
 <h1>'''+html.escape(title)+'''</h1><p>Comparison only. No current draft is changed. Dimensions refer to export/print size; screen size depends on display zoom. Choose a preset after visual review; no default is activated here.</p>
-<button id="measure">Measure saved SVGs in this browser</button><button id="save" disabled>Save browser measurement JSON</button><p id="status">Not measured</p><main></main><textarea id="result" aria-label="Browser measurement JSON" readonly></textarea>
+<button id="appearance">Check typography and strokes</button><button id="measure">Measure saved SVGs in this browser</button><button id="save" disabled>Save browser measurement JSON</button><p id="status">Not measured</p><main></main><textarea id="result" aria-label="Browser measurement JSON" readonly></textarea>
 <script>'''+source+'''</script><script>
 const cases='''+payload+''';
 const collectorHash='''+json.dumps(sha(COLLECTOR.read_bytes()))+''';
+const appearancePolicy='''+json.dumps(appearance_policy)+''';
 const decode=b=>new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0)));
 for(const item of cases){const parsed=new DOMParser().parseFromString(decode(item.svg_base64),'image/svg+xml');
 const fontStyle=document.createElement('style');fontStyle.textContent=[...parsed.querySelectorAll('style')].flatMap(n=>[...n.textContent.matchAll(/@font-face\\s*\\{[^}]*\\}/g)].map(m=>m[0])).join('\\n');document.head.append(fontStyle);
 const section=document.createElement('section'),h=document.createElement('h2');h.textContent=item.name;section.append(h);
 const holder=document.createElement('div');holder.style.font='initial';holder.attachShadow({mode:'open'}).append(document.importNode(new DOMParser().parseFromString(decode(item.svg_base64),'image/svg+xml').documentElement,true));section.append(holder);document.querySelector('main').append(section);}
-document.querySelector('#measure').onclick=async()=>{
+async function measure(appearanceOnly){
 const results={};document.querySelector('#measure').disabled=true;
-try{for(const item of cases){document.querySelector('#status').textContent='Measuring '+item.name;results[item.name]=await collectLayoutFrames(decode(item.svg_base64),collectorHash);}
-document.querySelector('#result').value=JSON.stringify(results);document.querySelector('#save').disabled=false;document.querySelector('#status').textContent='Browser measurements complete; run the Python checker to evaluate them.';
-}catch(e){document.querySelector('#status').textContent='Measurement unresolved: '+e;}finally{document.querySelector('#measure').disabled=false;}};
+document.querySelector('#appearance').disabled=true;
+document.querySelector('#save').disabled=true;document.querySelector('#result').value='';
+try{for(const item of cases){document.querySelector('#status').textContent='Measuring '+item.name;
+const report=await collectLayoutFrames(decode(item.svg_base64),collectorHash,{appearanceOnly});results[item.name]=report;
+const a=report.appearance;if(!a)continue;
+report.appearance_findings={
+text_runs:a.text_runs.filter(r=>r.font_family.split(',')[0].trim().replace(/["']/g,'')!==appearancePolicy.family||r.font_size_pt===null),
+letters:a.letter_positions.filter(r=>{const t=a.text_runs.find(t=>t.xml_index_path.join()===r.xml_index_path.join());return t.font_size_pt===null||Math.abs(t.font_size_pt-appearancePolicy.letter_pt)>.02||!['bold','700'].includes(t.font_weight)||t.font_style!=='normal';}),
+strokes:a.strokes.filter(r=>r.width_pt<appearancePolicy.stroke.min_pt-.02||r.width_pt>appearancePolicy.stroke.max_pt+.02)
+};}
+const count=Object.values(results).reduce((n,r)=>n+r.issues.length+(r.appearance?.unresolved.length||0)+Object.values(r.appearance_findings||{}).reduce((s,v)=>s+v.length,0),0);
+document.querySelector('#result').value=JSON.stringify(results);document.querySelector('#save').disabled=false;
+document.querySelector('#status').textContent='Browser measurements complete. '+count+' appearance findings or unresolved measurements. Inspect the report.';
+}catch(e){document.querySelector('#status').textContent='Measurement unresolved: '+e;}finally{document.querySelector('#measure').disabled=false;document.querySelector('#appearance').disabled=false;}}
+document.querySelector('#appearance').onclick=()=>measure(true);
+document.querySelector('#measure').onclick=()=>measure(false);
 document.querySelector('#save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.querySelector('#result').value],{type:'application/json'}));a.download='layout-frame-browser-measurements.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
 </script>'''
 

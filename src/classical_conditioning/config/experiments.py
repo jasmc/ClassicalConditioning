@@ -6,6 +6,8 @@ are values, not user inputs; consumers obtain one by experiment ID below.
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from classical_conditioning.config.domain import (
     Alignment,
     ConditionRole,
@@ -162,10 +164,36 @@ _ALL_10S_TRACE = ExperimentSpec(
     **_SHARED_TRIAL_STRUCTURE,
 )
 
+def _mk801_experiment(
+    parent: ExperimentSpec, experiment_id: str, dose_tokens: tuple[tuple[int, str], ...],
+) -> ExperimentSpec:
+    # The acquisition token retains dose and pairing as one unique condition ID.
+    # The parent supplies the shared trial map, response window and stimulus timing.
+    conditions = tuple(
+        replace(
+            condition,
+            condition_id=condition.source_name + suffix,
+            source_name=condition.source_name + suffix,
+            display_name=f"{condition.display_name} {dose} µM",
+        )
+        for dose, suffix in dose_tokens
+        for condition in parent.conditions
+    )
+    return replace(parent, experiment_id=experiment_id, conditions=conditions)
+
+
+_DELAY_MK801 = _mk801_experiment(
+    _ALL_DELAY, "delaymk801", ((0, "nomk801"), (10, "lowmk801"), (100, "highmk801")),
+)
+_TRACE_MK801 = _mk801_experiment(
+    _ALL_3S_TRACE, "tracemk801", ((0, "nomk801"), (100, "mk801")),
+)
+
+
 # Keep lookup construction next to the immutable definitions to avoid aliases.
 _EXPERIMENTS = {
     spec.experiment_id: spec
-    for spec in (_ALL_DELAY, _ALL_3S_TRACE, _ALL_10S_TRACE)
+    for spec in (_ALL_DELAY, _ALL_3S_TRACE, _ALL_10S_TRACE, _DELAY_MK801, _TRACE_MK801)
 }
 
 

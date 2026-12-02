@@ -6,7 +6,8 @@ Selection JSON files under `configs/paper-figures/selections/` are unchanged byt
 
 | Scope | Selection record | Scientific definition and evidence |
 |---|---|---|
-| Figure 1 A–D current retained | [figure1-freeze.json](../../configs/paper-figures/selections/figure1-freeze.json) | Accepted A–D source panels; no later replacement is recorded for those scopes. Older E/F–H references inside this record do not override newer selections. |
+| Figure 1 A–D original source selection | [figure1-freeze.json](../../configs/paper-figures/selections/figure1-freeze.json) | Accepted A–D source panels. The newer Arial freeze supersedes this selection for panel A presentation only. Older E/F–H references inside this record do not override newer selections. |
+| Figure 1 A Arial | [figure1-panel-a-arial-freeze-20261113.json](../../configs/paper-figures/selections/figure1-panel-a-arial-freeze-20261113.json) | Preparation and illumination schematic from the selected 12 November HTML, with Arial, matched stimulus colours, final-size strokes and the original letter placement. |
 | Figure 1 F–H V1 historical | [figure1-fgh-version1-freeze-20261009.json](../../configs/paper-figures/selections/history/figure1-fgh-version1-freeze-20261009.json) | Repeated bout-log medians and quantile scale; historical fish replacement recorded |
 | Figure 1 F–H corrections | [figure1-fgh-full-bout-correction-20261009.json](../../configs/paper-figures/selections/figure1-fgh-full-bout-correction-20261009.json) | Correction history; subsequently selects V12 |
 | Figure 1 F–H V12 | [figure1-fgh-version12-freeze-20261009.json](../../configs/paper-figures/selections/figure1-fgh-version12-freeze-20261009.json) | Direct half-second log medians, bin baseline [-15,0), symmetric 0.7 scaling; 183 × 103.7 mm row; embedded manifest/code extracted unchanged |

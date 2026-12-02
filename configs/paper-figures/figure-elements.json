@@ -359,6 +359,7 @@
       "artist_types": [
         "Line2D",
         "Patch",
+        "SVG.line",
         "SVG.rect",
         "SVG.circle",
         "SVG.path"
@@ -660,6 +661,8 @@
       "artist_types": [
         "Patch",
         "Line2D",
+        "SVG.line",
+        "SVG.polygon",
         "SVG.path",
         "SVG.rect",
         "SVG.circle",

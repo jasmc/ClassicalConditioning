@@ -17,6 +17,7 @@ These records establish observations and evidence, not new author approval or cu
 | [Legacy acquisition timing: audit and repairs](legacy-acquisition-timing-repair-2026-10-06.md) | Findings, scientific limitations or reproduction/schema reference |
 | [Preprocessing audit and proposed contract — 7 October 2026](preprocessing-contract-audit-2026-10-07.md) | Findings, scientific limitations or reproduction/schema reference |
 | [Technical cohort CSV schema](technical-cohort-column-schema.md) | Findings, scientific limitations or reproduction/schema reference |
+| [Behavioral fish source audit, 14 November 2026](behavioral-fish-source-audit-2026-11-14.md) | Historical experiment and fish inventory, Figure 2 cohort provenance, review of 37 Delay additions, and verified SSD locations |
 | [trace-preflight.json](trace-preflight.json) | Machine-readable original audit/inventory |
 
 This maintained index supplies working navigation. The adjacent README and dated records retain their original migration identities; their historical relative links are not rewritten.

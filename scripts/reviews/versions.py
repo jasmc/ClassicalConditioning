@@ -15,7 +15,9 @@ from pathlib import Path
 import re
 import zipfile
 from urllib.parse import unquote, unquote_to_bytes, urlsplit, quote
-from classical_conditioning.external_artifacts import resolve_artifact, relocated_external_directory
+from classical_conditioning.external_artifacts import (
+    REPOSITORY, joaquim_root, normalized_reference, resolve_artifact, relocated_external_directory,
+)
 
 VISUAL = {'.svg', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.pdf'}
 MIME = {'.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg',
@@ -614,7 +616,16 @@ def scope_label(value):
 
 def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=()):
     page_path=outputs/f'figures/figure-{number:02}/INDEX.html' if number else outputs/'shared/INDEX.html'
-    def url(path):return quote(Path(os.path.relpath(path,page_path.parent)).as_posix(),safe='/._-')
+    def url(path):
+        logical_root = Path('/Volumes/JOAQUIM')
+        if os.name == 'nt' and path.is_relative_to(logical_root):
+            path = joaquim_root() / path.relative_to(logical_root)
+        elif os.name == 'nt' and not path.is_absolute():
+            reference = Path(normalized_reference(path))
+            path = reference.absolute() if reference.anchor else REPOSITORY / reference
+        if path.drive and path.drive.casefold() != page_path.drive.casefold():
+            return path.as_uri()
+        return quote(Path(os.path.relpath(path, page_path.parent)).as_posix(), safe='/._-')
     entries=[]
     for entry in catalogue['versions']:
         if (number and number not in entry['figures']) or (not number and entry['figures']):continue

@@ -98,9 +98,16 @@ def _length(value: str) -> float:
 
 def _properties(node: ET.Element) -> dict:
     result = dict(node.attrib)
+    important = set()
     for item in node.get("style", "").split(";"):
         if ":" in item:
-            key, value = item.split(":", 1); result[key.strip()] = value.strip()
+            key, value = (part.strip() for part in item.split(":", 1))
+            marker = re.search(r"\s*!\s*important\s*$", value, re.IGNORECASE)
+            if marker:
+                important.add(key)
+                result[key] = value[:marker.start()].rstrip()
+            elif key not in important:
+                result[key] = value
     # Matplotlib serializes text through a CSS font shorthand.
     font = result.get("font", "")
     match = re.search(rf"({NUMBER}(?:px|pt|mm))\s+(.+)$", font)
@@ -129,8 +136,18 @@ def _paint(value: str) -> tuple[str, float]:
 
 
 def _embedded_font_hashes(css: str) -> set[str]:
-    """Accept resource-only, pinned DejaVu faces; never accept presentation rules."""
-    pattern=re.compile(r'@font-face\s*\{\s*font-family:\s*"DejaVu Sans";\s*font-weight:\s*(400|700);\s*src:\s*url\(data:font/ttf;base64,([A-Za-z0-9+/=]+)\)\s*format\("truetype"\)\s*;?\s*\}')
+    """Accept pinned DejaVu and Arial faces with the known Matplotlib defaults."""
+    defaults = re.compile(r'^\s*\*\s*\{\s*stroke-linejoin:\s*round;\s*stroke-linecap:\s*butt\s*;?\s*\}\s*')
+    css = defaults.sub('', css, count=1)
+    if not css.strip():
+        return set()
+    pattern = re.compile(
+        r'@font-face\s*\{\s*font-family:\s*"(?:DejaVu Sans|Arial)";\s*'
+        r'(?:font-style:\s*normal;\s*font-weight:\s*(?:400|700);|'
+        r'font-weight:\s*(?:400|700);\s*(?:font-style:\s*normal;)?)\s*'
+        r'src:\s*url\(("?)data:font/ttf;base64,([A-Za-z0-9+/=]+)\1\)\s*'
+        r'format\("truetype"\)\s*;?\s*\}'
+    )
     hashes=set();position=0
     for match in pattern.finditer(css):
         if css[position:match.start()].strip():raise ValueError('Unsupported font stylesheet')
@@ -544,7 +561,13 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
                         continue
                     color, paint_alpha = _paint(props[channel])
                     actual_alpha = opacity*float(props.get(channel+"-opacity", 1))*paint_alpha
-                    if "alpha" in expected and not math.isclose(actual_alpha, expected["alpha"], abs_tol=.002):
+                    expected_alpha = expected.get("alpha")
+                    if isinstance(expected_alpha, dict):
+                        if (role != "schematic.preparation" or "alpha" not in applied
+                                or set(expected_alpha) != {"fill", "stroke"}):
+                            raise ValueError("Per-channel opacity requires an approved schematic exception")
+                        expected_alpha = expected_alpha[channel]
+                    if expected_alpha is not None and not math.isclose(actual_alpha, expected_alpha, abs_tol=.002):
                         raise ValueError("Rendered effective opacity differs")
                     if resolved_color and color != _paint(resolved_color)[0]:
                         raise ValueError("Rendered color differs")
@@ -580,6 +603,8 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
             try:
                 props, opacity, _ = evidence.presentation(node)
                 if props.get("display") == "none" or props.get("visibility") == "hidden" or opacity == 0:
+                    continue
+                if _tag(node) in {"path", "line", "polyline", "polygon", "rect", "circle", "ellipse"} and props.get("fill") == props.get("stroke") == "none":
                     continue
             except ValueError as error:
                 issue("svg-evidence", str(error))

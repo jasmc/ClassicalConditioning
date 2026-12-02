@@ -51,8 +51,17 @@ def build_changed(output_root, archive_root, repo, changed, scopes):
         allowed={int(re.search(r'figure-0*(\d+)',s)[1]) for s in scopes if re.search(r'figure-0*(\d+)',s)}
         state_paths=[p for n in allowed for p in (repo/f'docs/paper/figures/figure-{n:02}').rglob('*state.json')]
         delta=discovery.discover(source_list=sources,include_states=True,state_paths=state_paths,reconcile=False)
+        selections = {
+            (figure, row['scope']): row['id']
+            for row in delta['versions'] if row['selected'] and row['role'] == 'version'
+            for figure in row['figures']
+        }
         for entry in model['versions']:
-            if entry['source']['path'] in advanced and entry.get('selected'):
+            superseded = any(
+                selections.get((figure, entry['scope']), entry['id']) != entry['id']
+                for figure in entry['figures']
+            )
+            if entry.get('selected') and (entry['source']['path'] in advanced or superseded):
                 entry['selected']=False;entry['status']='Retained historical byte version'
         existing={r['id'] for r in model['versions']}
         additions=[r for r in delta['versions'] if r['id'] not in existing]
