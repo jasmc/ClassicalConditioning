@@ -4,7 +4,10 @@ Standing author directions remain in force. Use the [rules and authority map](do
 to find their maintained owners. Read task-relevant procedures; do not load full
 plans, historical audits or generated catalogues for routine work.
 
-For work spanning analysis and manuscript text, use the [Analysis + Paper workflow](docs/project-maintenance/analysis-and-paper.md) and read the manuscript checkout’s own instructions before editing it.
+Use the **Analysis + Paper** Codex project for analysis and manuscript work,
+including tasks confined to this checkout. Follow the
+[Analysis + Paper workflow](docs/project-maintenance/analysis-and-paper.md)
+and read the manuscript checkout’s own instructions before editing it.
 
 ## Scientific purpose and authority
 

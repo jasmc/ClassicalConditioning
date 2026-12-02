@@ -1,6 +1,6 @@
 # Working in Analysis + Paper
 
-Use the **Analysis + Paper** Codex project to follow a result from analysis into the manuscript. It opens two Git repositories. `ClassicalConditioning` owns the analyses, scientific decisions and selected figures. On another computer this checkout may be called `Analysis`. `ClassicalConditioningPaper` owns the manuscript text, bibliography and LaTeX build. The two repositories keep independent changes and commits. On a new machine, add both checkouts to the same project and verify their identities before using a result.
+Open **Analysis + Paper** in Codex for analysis work, manuscript work and tasks that span both. It opens two Git repositories. `ClassicalConditioning` owns the analyses, scientific decisions and selected figures. On another computer this checkout may be called `Analysis`. `ClassicalConditioningPaper` owns the manuscript text, bibliography and LaTeX build. The two repositories keep independent changes and commits. On a new machine, add both checkouts to **Analysis + Paper** and verify their identities before using a result.
 
 ## How a request travels
 
