@@ -30,8 +30,8 @@ The following three metrics remain available for review and sensitivity work.
 
 The candidate pipeline carries exactly three activity metrics:
 
-1. **Tail-length-weighted angular L1** — absolute local-angle change weighted
-   by represented tail length.
+1. **Tail-length-weighted angular L1** — absolute frame-to-frame change in XY-derived segment headings per millisecond,
+   weighted by represented tail length. A zero-length segment has undefined heading.
 2. **Tail-length-normalized whole-tail XY mean speed** — measured tracking-point
    displacement normalized by represented tail length and elapsed capture time for new analyses.
 3. **Legacy-derived distal cumulative-angle speed** — the historical distal
@@ -127,7 +127,7 @@ The active candidate recipe writes three frame-level metrics:
 
 | Metric | Calculation and role |
 | --- | --- |
-| `tail_length_weighted_angular_l1` | Tail-length-weighted mean absolute segment angular speed; reduces dependence on tracking-point spacing. |
+| `tail_length_weighted_angular_l1` | Tail-length-weighted mean absolute XY-derived segment heading change per millisecond; reduces dependence on tracking-point spacing. |
 | `whole_tail_xy_mean_speed_normalized` | Tail-length-weighted mean XY point speed divided by the recording-wide median tail arc length; units are tail lengths/ms rather than pixels/ms. |
 | `legacy_distal_angular_speed` | Absolute speed of the sum of local tail angles; selected for the paper as tail bend angular speed. Opposing segment changes can cancel. |
 
@@ -150,8 +150,11 @@ four-step rule from `legacy/modules/my_functions.py`:
 
 1. Build an envelope: centred rolling **max minus rolling min** of smoothed
    distal cumulative-angle speed, with 28.6 ms and 571.4 ms windows.
+   Each input derivative must span adjacent frames and have at least 80% angular tail coverage.
+   The median and both envelope windows require full support. A window touching an
+   unsupported speed has unknown movement status and contributes no valid exposure.
 2. Threshold the envelope at **4 deg/ms**.
-3. Merge bouts separated by less than **14.3 ms**, then drop bouts shorter than
+3. Merge bouts separated by a valid silent gap of **at most 10/700 s** (about 14.286 ms), then drop bouts shorter than
    **57.1 ms**.
 4. Drop bouts whose peak instantaneous angular speed never reaches
    **1 deg/ms**.

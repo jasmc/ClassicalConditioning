@@ -54,6 +54,23 @@ class CandidateMetricTests(unittest.TestCase):
             self.assertTrue(np.isnan(result.loc[0, column]))
             np.testing.assert_allclose(result.loc[1:, column], 0.0)
 
+    def test_collapsed_segment_heading_is_unknown_across_chunk_boundary(self) -> None:
+        y = np.tile(np.arange(16, dtype=float), (3, 1))
+        y[1, -1] = y[1, -2]
+        x = np.zeros_like(y)
+        config = CandidateMetricConfig(point_count=16)
+        def chunk(lo, hi, previous=None):
+            return calculate_candidate_metrics(
+                self.frame_ids[lo:hi], self.time[lo:hi], x[lo:hi], y[lo:hi], x[lo:hi],
+                config=config, reference_tail_length=15.0, previous=previous,
+            )
+        full, _ = chunk(0, 3)
+        _, carry = chunk(0, 2)
+        last, _ = chunk(2, 3, carry)
+        for rows in (full.iloc[1:], last):
+            np.testing.assert_allclose(rows["angular_valid_tail_fraction"], 14 / 15)
+            np.testing.assert_array_equal(rows[CANDIDATE_COLUMNS[0]], 0.0)
+
     def test_rigid_translation_is_removed_by_tail_base_centering(self) -> None:
         translated_x = self.x + np.arange(3)[:, None] * 10
         translated_y = self.y + np.arange(3)[:, None] * 4

@@ -22,6 +22,8 @@ class TraceReviewTests(unittest.TestCase):
                 "FrameID": np.arange(rows),
                 "ElapsedTime": np.arange(rows, dtype=float),
                 "AbsoluteTime": np.arange(rows, dtype=np.int64),
+                "valid_derivative": np.arange(rows) > 0,
+                "angular_valid_tail_fraction": np.ones(rows),
                 "FrameStep": np.concatenate([[0], np.ones(rows - 1)]),
                 **{
                     column: np.linspace(0.1, 1.0, rows)

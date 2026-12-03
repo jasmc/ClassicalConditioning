@@ -13,6 +13,7 @@ from classical_conditioning.analysis.movement_state import (
     resolve_candidate_metric_source,
     rolling_extreme_envelope,
     smooth_contiguous_median,
+    supported_detector_speed,
 )
 from classical_conditioning.preprocessing.candidate_metric_kernel import CANDIDATE_COLUMNS
 
@@ -205,6 +206,41 @@ class MovementStateTests(unittest.TestCase):
             maximum_interbout_gap_ms=0.0,
         )
         self.assertEqual(strong.tolist(), [False, True, True, True, False])
+
+    def test_rejected_frame_cannot_influence_detector_neighbors(self) -> None:
+        frames = _detector_frame(1200)
+        frames.loc[600, "angular_valid_tail_fraction"] = 11 / 15
+        envelopes = []
+        for spike in (0.0, 1e6):
+            frames.loc[600, CANDIDATE_COLUMNS[2]] = spike
+            speed = supported_detector_speed(frames, 0.8)
+            smooth = smooth_contiguous_median(speed, frames.FrameStep, window_samples=7)
+            envelopes.append(rolling_extreme_envelope(
+                smooth, frames.FrameStep, max_window_samples=21, min_window_samples=401,
+            ))
+        np.testing.assert_array_equal(envelopes[0], envelopes[1])
+        self.assertTrue(np.isnan(envelopes[0][397:804]).all())
+        self.assertTrue(np.isfinite(envelopes[0][[396, 804]]).all())
+
+    def test_active_discontinuity_splits_bout(self) -> None:
+        _, ids = detect_legacy_envelope_bouts(
+            np.ones(5), np.ones(5), np.ones(5), np.array([1, 1, 2, 1, 1]),
+            np.ones(5, dtype=bool), envelope_threshold=0.5, amplitude_threshold=0.5,
+            minimum_bout_duration_ms=0, maximum_interbout_gap_ms=100,
+        )
+        np.testing.assert_array_equal(ids, [1, 1, 0, 2, 2])
+
+    def test_gap_duration_on_either_side_of_inclusive_limit(self) -> None:
+        limit = 1000 * 10 / 700
+        for offset, expected in ((-1e-6, 1), (0, 1), (1e-6, 2)):
+            with self.subTest(offset=offset):
+                _, ids = detect_legacy_envelope_bouts(
+                    np.array([2, 0, 2]), np.ones(3), np.array([1, limit + offset, 1]),
+                    np.ones(3), np.ones(3, dtype=bool), envelope_threshold=1,
+                    amplitude_threshold=0.5, minimum_bout_duration_ms=0,
+                    maximum_interbout_gap_ms=limit,
+                )
+                self.assertEqual(ids.max(), expected)
 
     def test_exact_legacy_duration_boundaries_are_retained_and_merged(self) -> None:
         interval = 1_000 / 700

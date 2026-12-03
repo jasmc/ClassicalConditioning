@@ -342,6 +342,20 @@ def _odd_window_samples(window_ms: float, median_interval_ms: float) -> int:
     return samples
 
 
+def supported_detector_speed(frames: pd.DataFrame, minimum_tail_fraction: float) -> np.ndarray:
+    """Return speed only where an adjacent derivative has sufficient tracked tail."""
+    speed = frames[DETECTOR_SOURCE_COLUMN].to_numpy(dtype=float)
+    coverage = frames[DETECTOR_COVERAGE_COLUMN].to_numpy(dtype=float)
+    supported = (
+        frames["valid_derivative"].to_numpy(dtype=bool)
+        & frames["FrameStep"].eq(1).to_numpy()
+        & np.isfinite(speed)
+        & np.isfinite(coverage)
+        & (coverage >= minimum_tail_fraction)
+    )
+    return np.where(supported, speed, np.nan)
+
+
 def smooth_contiguous_median(
     values: np.ndarray,
     frame_steps: np.ndarray,
@@ -508,7 +522,7 @@ def detect_legacy_envelope_bouts(
     """Detect bouts with the historical four-step envelope rule.
 
     1. Threshold the max-minus-min envelope.
-    2. Merge bouts separated by a gap shorter than the interbout minimum.
+    2. Merge bouts separated by a valid gap at or below the maximum interbout gap.
     3. Drop bouts shorter than the minimum duration.
     4. Drop bouts whose peak instantaneous angular speed is too weak.
 
@@ -531,13 +545,17 @@ def detect_legacy_envelope_bouts(
         raise ValueError("Envelope threshold must be positive and finite.")
     if not np.isfinite(amplitude_threshold) or amplitude_threshold <= 0:
         raise ValueError("Amplitude threshold must be positive and finite.")
+    adjacent = frame_steps == 1
+    if adjacent.size and frame_steps[0] == 0:
+        adjacent[0] = True  # Initial sentinel has no preceding gap to cross.
     valid = (
         np.asarray(valid, dtype=bool)
         & np.isfinite(envelope)
         & np.isfinite(delta_time_ms)
         & (delta_time_ms > 0)
+        & adjacent
     )
-    barriers = ~valid | ((frame_steps != 1) & (frame_steps != 0))
+    barriers = ~valid
 
     active = valid & (envelope >= envelope_threshold)
     active = _merge_short_gaps(
@@ -793,10 +811,7 @@ def build_candidate_movement_state(
         config.envelope_min_window_ms,
         median_interval_ms,
     )
-    base_valid = frames["valid_derivative"].to_numpy(dtype=bool)
-
-    # Smooth within contiguous valid frame runs, then apply the legacy envelope detector.
-    detector_values = frames[DETECTOR_SOURCE_COLUMN].to_numpy(dtype=np.float64)
+    detector_values = supported_detector_speed(frames, config.minimum_valid_tail_fraction)
     smoothed = smooth_contiguous_median(
         detector_values,
         frame_steps,
@@ -808,12 +823,7 @@ def build_candidate_movement_state(
         max_window_samples=envelope_max_samples,
         min_window_samples=envelope_min_samples,
     )
-    coverage = frames[DETECTOR_COVERAGE_COLUMN].to_numpy(dtype=float)
-    valid = (
-        base_valid
-        & np.isfinite(envelope)
-        & (coverage >= config.minimum_valid_tail_fraction)
-    )
+    valid = np.isfinite(envelope)
     moving, bout_ids = detect_legacy_envelope_bouts(
         envelope,
         detector_values,
@@ -831,6 +841,7 @@ def build_candidate_movement_state(
     detector_report: dict[str, Any] = {
         "source_column": DETECTOR_SOURCE_COLUMN,
         "coverage_column": DETECTOR_COVERAGE_COLUMN,
+        "minimum_valid_tail_fraction": config.minimum_valid_tail_fraction,
         "shared_across_metrics": True,
         "applies_to_metrics": sorted(METRIC_IDS.values()),
         "envelope_max_window_samples": envelope_max_samples,
@@ -894,7 +905,8 @@ def build_candidate_movement_state(
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
             "config": asdict(config),
             "metric_source_recipe": source.metric_recipe,
-            **({"capture_clock": candidate_summary["capture_clock"]}
+            **({"capture_clock": candidate_summary["capture_clock"],
+                "tracking_support_version": candidate_summary["tracking_support_version"]}
                if source.metric_recipe == CAPTURE_METRIC_RECIPE else {}),
             "resolved_smoothing_window_samples": smoothing_samples,
             "median_adjacent_frame_interval_ms": median_interval_ms,
@@ -987,9 +999,7 @@ def evaluate_smoothing_sensitivity(
     if adjacent.size == 0:
         raise ValueError("No adjacent frame intervals are available.")
     median_interval_ms = float(np.median(adjacent))
-    base_valid = frames["valid_derivative"].to_numpy(dtype=bool)
-    detector_values = frames[DETECTOR_SOURCE_COLUMN].to_numpy(dtype=np.float64)
-    coverage = frames[DETECTOR_COVERAGE_COLUMN].to_numpy(dtype=float)
+    detector_values = supported_detector_speed(frames, base_config.minimum_valid_tail_fraction)
     results: dict[str, dict[str, Any]] = {}
     for smoothing_ms in smoothing_windows_ms:
         if smoothing_ms < 0:
@@ -1017,11 +1027,7 @@ def evaluate_smoothing_sensitivity(
                 median_interval_ms,
             ),
         )
-        valid = (
-            base_valid
-            & np.isfinite(envelope)
-            & (coverage >= config.minimum_valid_tail_fraction)
-        )
+        valid = np.isfinite(envelope)
         moving, bout_ids = detect_legacy_envelope_bouts(
             envelope,
             detector_values,

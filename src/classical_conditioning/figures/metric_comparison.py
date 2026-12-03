@@ -220,12 +220,12 @@ def _cohort_standardized_figure(
         axis,
         theme=DEFAULT_THEME,
         xlabel="",
-        ylabel="Standardized difference\n(response − baseline) / baseline SD",
+        ylabel="Standardized difference\n(response âˆ’ baseline) / baseline SD",
     )
     axis.legend(frameon=False, loc="best")
     outcome_title = OUTCOME_COLUMNS[outcome_id]
     axis.set_title(
-        f"{trial_type}-aligned {outcome_title} — fish-equal standardized difference"
+        f"{trial_type}-aligned {outcome_title} â€” fish-equal standardized difference"
     )
     return figure, ["A"], artist_mappings
 
@@ -262,11 +262,17 @@ def build_metric_comparison_figure(
     )
     if not recording_path.is_file():
         raise FileNotFoundError(f"Missing recording metric summary: {recording_path}")
-    recording_summary = pq.read_table(recording_path).to_pandas()
     experiment_name = None
     if summary_path.is_file():
         payload = json.loads(summary_path.read_text(encoding="utf-8"))
         experiment_name = payload.get("experiment_name")
+    if route.metric_recipe == "tail-candidate-capture":
+        from classical_conditioning.analysis.candidate_runner import _verify_comparison
+
+        if not summary_path.is_file():
+            raise FileNotFoundError(f"Missing comparison provenance: {summary_path}")
+        _verify_comparison(project_dir, analysis_id, tuple(payload["recording_ids"]), route)
+    recording_summary = pq.read_table(recording_path).to_pandas()
     figure, panel_ids, artist_mappings = _cohort_standardized_figure(
         recording_summary,
         trial_type=trial_type,

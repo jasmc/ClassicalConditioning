@@ -38,6 +38,8 @@ from classical_conditioning.exceptions import (
     ConfigurationError,
     SchemaValidationError,
 )
+from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import TRACKING_SUPPORT_VERSION
+from classical_conditioning.preprocessing.frame_clock import METRIC_RECIPE
 from classical_conditioning.paths import condition_from_recording_name
 
 RECIPE_ID = "candidate-metric-comparison"
@@ -570,6 +572,8 @@ def build_candidate_metric_comparison(
             "scientific_status": route.scientific_status,
             "metric_recipe": route.metric_recipe,
             "temporal_recipe": route.temporal_recipe,
+            **({"tracking_support_version": TRACKING_SUPPORT_VERSION}
+               if route.metric_recipe == METRIC_RECIPE else {}),
             "analysis_id": analysis_id,
             "experiment_name": experiment_name,
             "recording_ids": list(recording_ids),

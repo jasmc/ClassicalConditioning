@@ -42,6 +42,7 @@ from classical_conditioning.exceptions import (
 from classical_conditioning.config.trial_map import require_current_trial_map
 from classical_conditioning.ingestion.protocol_verification import verify_recording_protocol, REPORT_NAME
 from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import (
+    TRACKING_SUPPORT_VERSION,
     build_candidate_activity_metrics_from_corrected,
     verify_capture_metric_clock,
     verify_corrected_preprocess_source,
@@ -250,10 +251,6 @@ def _verify_movement(
             / route.movement_summary_name
         ).read_text(encoding="utf-8")
     )
-    if route.metric_recipe == METRIC_RECIPE_ID:
-        metric_summary = json.loads((project_dir / "Quality checks" / recording_id / route.metric_summary_name).read_text(encoding="utf-8"))
-        if summary.get("capture_clock") != metric_summary.get("capture_clock"):
-            raise ArtifactIntegrityError("Movement state uses a different capture clock.")
     if (
         summary.get("inputs", {})
         .get("candidate_metrics", {})
@@ -263,6 +260,11 @@ def _verify_movement(
         raise ArtifactIntegrityError(
             f"Movement state uses stale candidate metrics for {recording_id}."
         )
+    if route.metric_recipe == METRIC_RECIPE_ID:
+        metric_summary = json.loads((project_dir / "Quality checks" / recording_id / route.metric_summary_name).read_text(encoding="utf-8"))
+        verify_capture_metric_clock(project_dir, recording_id, metric_summary, movement_summary=summary)
+        if summary.get("capture_clock") != metric_summary.get("capture_clock"):
+            raise ArtifactIntegrityError("Movement state uses a different capture clock.")
     return marker_digest
 
 
@@ -323,8 +325,19 @@ def _verify_temporal(
             f"Temporal outcomes use stale candidate inputs for {recording_id}."
         )
     if source.metric_recipe == METRIC_RECIPE_ID:
-        metric_summary = json.loads((project_dir / "Quality checks" / recording_id / source.metric_summary_name).read_text(encoding="utf-8"))
-        clock = verify_capture_metric_clock(project_dir, recording_id, metric_summary, require_alignment=True)
+        qc_dir = project_dir / "Quality checks" / recording_id
+        for filename, marker in (
+            (source.metric_summary_name, candidate_marker),
+            (source.movement_summary_name, movement_marker),
+        ):
+            if marker.get("summary_sha256") != sha256_file(qc_dir / filename):
+                raise ArtifactIntegrityError("Temporal outcomes depend on a changed input summary.")
+        metric_summary = json.loads((qc_dir / source.metric_summary_name).read_text(encoding="utf-8"))
+        movement_summary = json.loads((qc_dir / source.movement_summary_name).read_text(encoding="utf-8"))
+        clock = verify_capture_metric_clock(
+            project_dir, recording_id, metric_summary,
+            require_alignment=True, movement_summary=movement_summary,
+        )
         if summary.get("inputs", {}).get("capture_alignment") != clock["alignment"]["sha256"]:
             raise ArtifactIntegrityError("Temporal outcomes use stale capture alignment.")
         data_dir = project_dir / "Processed data" / recording_id
@@ -371,6 +384,9 @@ def _verify_comparison(
         analysis_id=analysis_id,
         recording_ids=recording_ids,
     )
+    if (source.metric_recipe == METRIC_RECIPE_ID
+            and verified.summary.get("tracking_support_version") != TRACKING_SUPPORT_VERSION):
+        raise ArtifactIntegrityError("Comparison uses stale tracking support; regenerate the analysis.")
     for recording_id in recording_ids:
         temporal_path = (
             project_dir

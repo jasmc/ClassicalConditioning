@@ -33,7 +33,9 @@ from classical_conditioning.artifacts import (
 )
 from classical_conditioning.analysis.movement_state import (
     DETECTOR_COLUMNS,
-    DETECTOR_SOURCE_COLUMN,
+    DETECTOR_COVERAGE_COLUMN,
+    MovementCalibrationConfig,
+    supported_detector_speed,
     METRIC_IDS,
     resolve_candidate_metric_source,
     smooth_contiguous_median,
@@ -259,7 +261,10 @@ def extract_review_traces(
     # The detector reads one signal, so every metric panel is annotated with
     # that same detector input and the same two historical thresholds.
     shared_detector_input = smooth_contiguous_median(
-        frames[DETECTOR_SOURCE_COLUMN].to_numpy(dtype=float),
+        supported_detector_speed(
+            frames,
+            calibration.get("minimum_valid_tail_fraction", MovementCalibrationConfig().minimum_valid_tail_fraction),
+        ),
         frame_steps,
         window_samples=smoothing_window_samples,
     )
@@ -528,7 +533,7 @@ def build_trace_review(
     if route.metric_recipe == CAPTURE_METRIC_RECIPE:
         from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import verify_capture_metric_clock
 
-        capture_clock = verify_capture_metric_clock(project_dir, recording_id, metric_summary)
+        capture_clock = verify_capture_metric_clock(project_dir, recording_id, metric_summary, movement_summary=movement_summary)
         if movement_summary.get("capture_clock") != capture_clock:
             raise ValueError("Trace review inputs have different capture clocks.")
     elif route.requires_corrected_preprocess:
@@ -573,6 +578,8 @@ def build_trace_review(
         *clock_columns,
         "FrameStep",
         *CANDIDATE_COLUMNS,
+        "valid_derivative",
+        DETECTOR_COVERAGE_COLUMN,
     ]
     frames = pq.read_table(metric_path, columns=frame_columns).to_pandas()
     movement_columns = ["FrameID", *clock_columns, *DETECTOR_COLUMNS]

@@ -58,6 +58,7 @@ from classical_conditioning.preprocessing.frame_clock import (
 )
 
 # Versioned output identity and canonical filenames for corrected-route metrics.
+TRACKING_SUPPORT_VERSION = "adjacent-supported-segments-v1"
 RECIPE_ID = "tail-candidate-capture"
 SCIENTIFIC_STATUS = "candidate_development"
 METRICS_NAME = "frame_activity_candidates-capture.parquet"
@@ -137,9 +138,13 @@ def verify_corrected_preprocess_source(
 
 def verify_capture_metric_clock(
     project_dir: Path, recording_id: str, metric_summary: dict[str, Any],
-    *, require_alignment: bool = False,
+    *, require_alignment: bool = False, movement_summary: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Bind the metric clock to the authenticated capture generation."""
+    if metric_summary.get("tracking_support_version") != TRACKING_SUPPORT_VERSION:
+        raise ArtifactIntegrityError("Stale tracking support: regenerate candidate metrics and dependent outputs.")
+    if movement_summary is not None and movement_summary.get("tracking_support_version") != TRACKING_SUPPORT_VERSION:
+        raise ArtifactIntegrityError("Stale movement support: regenerate movement and dependent outputs.")
     capture = verify_corrected_preprocess_source(project_dir, recording_id)
     clock = capture["summary"]["capture_clock"]
     if (metric_summary.get("capture_clock") != clock
@@ -335,6 +340,7 @@ def build_candidate_activity_metrics_from_corrected(
                             b"recipe": RECIPE_ID.encode("ascii"),
                             b"scientific_status": SCIENTIFIC_STATUS.encode("ascii"),
                             b"recording_id": recording_id.encode("utf-8"),
+                            b"tracking_support_version": TRACKING_SUPPORT_VERSION.encode("ascii"),
                             b"clock_recipe": CAPTURE_RECIPE.encode("ascii"),
                             b"source_corrected_sha256": str(
                                 corrected["frames_sha256"]
@@ -425,6 +431,7 @@ def build_candidate_activity_metrics_from_corrected(
             "config": asdict(config),
             "source_recipe": CORRECTED_RECIPE_ID,
             "capture_clock": clock,
+            "tracking_support_version": TRACKING_SUPPORT_VERSION,
             "row_count": row_count,
             "valid_derivative_count": valid_derivative_count,
             "invalid_derivative_count": row_count - valid_derivative_count,

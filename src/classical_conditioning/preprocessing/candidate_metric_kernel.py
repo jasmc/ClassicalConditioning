@@ -36,7 +36,7 @@ CANDIDATE_COLUMNS = (
 
 METRIC_DEFINITIONS = {
     "tail_length_weighted_angular_l1_rad_per_ms": (
-        "Tail-length-weighted mean absolute segment angular speed; an L1 "
+        "Tail-length-weighted mean absolute change in XY-derived segment heading per millisecond; an L1 "
         "summary normalized by represented tail length and therefore less "
         "dependent on tracking-point spacing."
     ),
@@ -321,10 +321,10 @@ def calculate_candidate_metrics(
     xy_mean = xy_mean_px_per_ms / reference_tail_length
 
     orientation_count = config.point_count - 1
-    current_segment_orientation = np.arctan2(
-        np.diff(body_y, axis=1),
-        np.diff(body_x, axis=1),
-    )
+    segment_dx = np.diff(body_x, axis=1)
+    segment_dy = np.diff(body_y, axis=1)
+    current_segment_orientation = np.arctan2(segment_dy, segment_dx)
+    current_segment_orientation[(segment_dx == 0) & (segment_dy == 0)] = np.nan
     if previous is None:
         orientation_delta = np.vstack(
             [
