@@ -22,8 +22,8 @@ The optional technical policy JSON can set `approval_status`,
 `min_matched_frames`, and `min_valid_frame_fraction`. The default is a draft
 evidence audit. An approved policy also requires `approved_by` and
 `approved_at`; the command records its evidence without assigning a primary
-candidate disposition. Only approved label-independent technical evidence can inform the
-reviewed primary manifest. CR strength, US bouts, and learner features cannot.
+candidate disposition. The [author-reviewed US-response rule for future primary cohorts](../decisions.md#2026-12-03--reviewed-us-responsiveness-for-future-primary-cohorts)
+is a separate policy requirement awaiting implementation and review.
 
 | Policy field | Default | Accepted value |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ corrected outcomes. Original pooled-table metadata and window NaN fractions
 are not invented when unavailable. Model-derived learner feature failures remain
 unevaluable until the learner actually runs. An unevaluable rule is
 never silently treated as a pass. Neither this exploratory result nor a
-disabled check can alter the reviewed primary technical cohort. The command
+disabled check can alter a reviewed primary cohort. The command
 never writes or reads active legacy discard lists and never moves files.
 
 Outputs include technical and exploratory fish tables, rule-level statuses,

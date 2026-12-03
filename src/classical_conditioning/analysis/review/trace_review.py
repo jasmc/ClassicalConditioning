@@ -20,7 +20,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from classical_conditioning.preprocessing.frame_clock import (
-    CAPTURE_COLUMNS, CAPTURE_TIME, CAPTURE_EPOCH, METRIC_RECIPE as CAPTURE_METRIC_RECIPE,
+    CAPTURE_COLUMNS, CAPTURE_TIME, CAPTURE_EPOCH, RAW_TAIL_ANGLE, METRIC_RECIPE as CAPTURE_METRIC_RECIPE,
     frame_clock, frame_time_columns, verify_frame_identity,
 )
 
@@ -35,6 +35,7 @@ from classical_conditioning.analysis.movement_state import (
     DETECTOR_COLUMNS,
     DETECTOR_COVERAGE_COLUMN,
     MovementCalibrationConfig,
+    confirmation_speed,
     supported_detector_speed,
     METRIC_IDS,
     resolve_candidate_metric_source,
@@ -260,11 +261,13 @@ def extract_review_traces(
     frame_steps = frames["FrameStep"].to_numpy(dtype=np.int64)
     # The detector reads one signal, so every metric panel is annotated with
     # that same detector input and the same two historical thresholds.
+    speed_for_review = (
+        confirmation_speed if calibration.get("source_column") == RAW_TAIL_ANGLE
+        else supported_detector_speed
+    )
     shared_detector_input = smooth_contiguous_median(
-        supported_detector_speed(
-            frames,
-            calibration.get("minimum_valid_tail_fraction", MovementCalibrationConfig().minimum_valid_tail_fraction),
-        ),
+        speed_for_review(frames, calibration.get(
+            "minimum_valid_tail_fraction", MovementCalibrationConfig().minimum_valid_tail_fraction)),
         frame_steps,
         window_samples=smoothing_window_samples,
     )
@@ -581,6 +584,8 @@ def build_trace_review(
         "valid_derivative",
         DETECTOR_COVERAGE_COLUMN,
     ]
+    if route.metric_recipe == CAPTURE_METRIC_RECIPE:
+        frame_columns.extend([RAW_TAIL_ANGLE, "DeltaTimeMs"])
     frames = pq.read_table(metric_path, columns=frame_columns).to_pandas()
     movement_columns = ["FrameID", *clock_columns, *DETECTOR_COLUMNS]
     movement = pq.read_table(movement_path, columns=movement_columns).to_pandas()

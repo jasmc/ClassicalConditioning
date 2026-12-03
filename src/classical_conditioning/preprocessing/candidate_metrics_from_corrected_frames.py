@@ -53,12 +53,13 @@ from classical_conditioning.preprocessing.corrected_frame_preprocessing import (
     RECIPE_ID as CORRECTED_RECIPE_ID,
     SUMMARY_NAME as CORRECTED_SUMMARY_NAME,
 )
+from classical_conditioning.preprocessing.frame_clock import RAW_TAIL_ANGLE
 from classical_conditioning.preprocessing.frame_clock import (
     CAPTURE_COLUMNS, CAPTURE_EPOCH, CAPTURE_RECIPE, CAPTURE_TIME, CaptureAlignmentUnavailable,
 )
 
 # Versioned output identity and canonical filenames for corrected-route metrics.
-TRACKING_SUPPORT_VERSION = "adjacent-supported-segments-v1"
+TRACKING_SUPPORT_VERSION = "native-raw-bout-boundaries-v1"
 RECIPE_ID = "tail-candidate-capture"
 SCIENTIFIC_STATUS = "candidate_development"
 METRICS_NAME = "frame_activity_candidates-capture.parquet"
@@ -240,6 +241,7 @@ def build_candidate_activity_metrics_from_corrected(
         "FrameStep",
         "DeltaTimeMs",
         "derivative_valid",
+        "frame_valid",
         *_tracking_columns(point_count)[1:],
     ]
     with pq.ParquetFile(frames_path) as frames_file:
@@ -328,6 +330,7 @@ def build_candidate_activity_metrics_from_corrected(
                     np.count_nonzero(before_valid & ~after_valid)
                 )
                 metrics.insert(2, "AbsoluteTime", absolute)
+                metrics[RAW_TAIL_ANGLE] = np.where(frames["frame_valid"], angles.sum(axis=1), np.nan)
                 metrics["ElapsedTime"] = elapsed
                 metrics[list(CAPTURE_COLUMNS)] = frames[list(CAPTURE_COLUMNS)]
 

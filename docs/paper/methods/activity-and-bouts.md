@@ -144,21 +144,12 @@ be logged and are excluded with coverage remaining explicit.
 
 ## Current shared-detector reference
 
-One detector runs per recording because bout segmentation is a property of the
-animal's behaviour, not a property of a metric. It reproduces the historical
-four-step rule from `legacy/modules/my_functions.py`:
+The capture-time pipeline assigns one shared bout ID to each connected, supported swim interval on the original camera frames. All three vigor metrics use the same bout boundaries.
 
-1. Build an envelope: centred rolling **max minus rolling min** of smoothed
-   distal cumulative-angle speed, with 28.6 ms and 571.4 ms windows.
-   Each input derivative must span adjacent frames and have at least 80% angular tail coverage.
-   The median and both envelope windows require full support. A window touching an
-   unsupported speed has unknown movement status and contributes no valid exposure.
-2. Threshold the envelope at **4 deg/ms**.
-3. Merge bouts separated by a valid silent gap of **at most 10/700 s** (about 14.286 ms), then drop bouts shorter than
-   **57.1 ms**.
-4. Drop bouts whose peak instantaneous angular speed never reaches
-   **1 deg/ms**.
+The detector takes a centered 10-native-frame mean of the summed tail angle and computes absolute wrapped angular change per millisecond of reconstructed capture time. Adjacent frames and at least 80% angular coverage are required for an input derivative. A centered 10 ms median and centered rolling maximum minus minimum (28.571 and 571.429 ms windows) require full support. The detector confirms movement at an envelope threshold of 4°/ms, bridges supported silent gaps of at most 10/700 s, requires at least 40/700 s duration and a peak input speed of at least 1°/ms.
 
-The original constants were frame counts at interpolated 700 FPS (20, 400, 10,
-40 frames). The active route applies them as milliseconds of *measured* time
-and converts them to rad/ms; windows never span a tracking discontinuity.
+The first and last moving frames come directly from the original summed tail angles. Within ±5 s of confirmation onset, the detector estimates resting angle and noise from more than 500 supported, unconfirmed samples with envelope below 1°/ms. It uses their median angle and 1.4826 times their median absolute deviation. Four consecutive supported angles on the same side of rest, each more than three noise scales from rest, establish a bend. Bends separated by less than 20 ms of continuously supported samples belong to one excursion. A raw excursion must overlap a confirmation and have observable boundaries. Overlapping supported estimates contribute their union once. Disjoint confirmed excursions have separate IDs.
+
+A missing quiet reference, zero or undefined noise, missing raw match, or censored boundary leaves the affected interval unknown unless another supported estimate establishes movement there. The movement artifact exposes a single valid mask, moving mask and bout ID. The detector summary reports aggregate reasons for unavailable decisions. Vigor is still measured on the original metric samples within the resulting boundaries.
+
+See the [six-recording replay and standard Delay run](../../../records/scientific-evidence/audits/2026-12-03-native-raw-bouts.md) for the detector verification.

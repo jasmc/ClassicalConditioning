@@ -25,7 +25,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from classical_conditioning.preprocessing.frame_clock import (
-    CAPTURE_RECIPE, METRIC_RECIPE as CAPTURE_METRIC_RECIPE, frame_clock, frame_time_columns,
+    RAW_TAIL_ANGLE, CAPTURE_RECIPE, METRIC_RECIPE as CAPTURE_METRIC_RECIPE, frame_clock, frame_time_columns,
 )
 from scipy import ndimage
 
@@ -356,6 +356,21 @@ def supported_detector_speed(frames: pd.DataFrame, minimum_tail_fraction: float)
     return np.where(supported, speed, np.nan)
 
 
+def confirmation_speed(frames, minimum_tail_fraction):
+    """Differentiate the ten-frame mean on each contiguous native frame run."""
+    angle = frames[RAW_TAIL_ANGLE]
+    steps = frames["FrameStep"].to_numpy()
+    segments = (steps != 1).cumsum()
+    mean_angle = angle.groupby(segments, sort=False).transform(
+        lambda group: group.rolling(10, center=True, min_periods=10).mean()
+    )
+    delta = mean_angle.diff().to_numpy()
+    dt = frames["DeltaTimeMs"].to_numpy()
+    valid = np.isfinite(supported_detector_speed(frames, minimum_tail_fraction)) & (dt > 0)
+    return np.divide(np.abs(np.arctan2(np.sin(delta), np.cos(delta))), dt,
+                     out=np.full(len(angle), np.nan), where=valid)
+
+
 def smooth_contiguous_median(
     values: np.ndarray,
     frame_steps: np.ndarray,
@@ -571,6 +586,37 @@ def detect_legacy_envelope_bouts(
     return active, bout_ids.astype(np.int32)
 
 
+def _recording_detector(frames, config, interval_ms, smoothing_samples, *, capture):
+    steps = frames["FrameStep"].to_numpy()
+    dt = frames["DeltaTimeMs"].to_numpy()
+    max_width = _odd_window_samples(config.envelope_max_window_ms, interval_ms)
+    min_width = _odd_window_samples(config.envelope_min_window_ms, interval_ms)
+
+    def envelope_for(values):
+        smoothed = smooth_contiguous_median(values, steps, window_samples=smoothing_samples)
+        return rolling_extreme_envelope(smoothed, steps, max_window_samples=max_width,
+                                        min_window_samples=min_width)
+
+    raw_speed = supported_detector_speed(frames, config.minimum_valid_tail_fraction)
+    speed = confirmation_speed(frames, config.minimum_valid_tail_fraction) if capture else raw_speed
+    envelope = envelope_for(speed)
+    valid = np.isfinite(envelope)
+    moving, ids = detect_legacy_envelope_bouts(
+        envelope, speed, dt, steps, valid,
+        envelope_threshold=config.envelope_threshold_rad_per_ms,
+        amplitude_threshold=config.bout_amplitude_threshold_rad_per_ms,
+        minimum_bout_duration_ms=config.minimum_bout_duration_ms,
+        maximum_interbout_gap_ms=config.maximum_interbout_gap_ms,
+    )
+    if not capture:
+        return valid, moving, ids, {}
+    from classical_conditioning.analysis.raw_bout_boundaries import resolve_raw_bouts
+
+    time, _ = frame_clock(frames)
+    return resolve_raw_bouts(frames[RAW_TAIL_ANGLE].to_numpy(), time, interval_ms,
+                             np.isfinite(envelope_for(raw_speed)), valid, envelope, ids)
+
+
 def _positive_control(
     frame_ids: np.ndarray,
     absolute_time: np.ndarray,
@@ -767,6 +813,8 @@ def build_candidate_movement_state(
         "reference_tail_length_px",
         *CANDIDATE_COLUMNS,
     ]
+    if source.metric_recipe == CAPTURE_METRIC_RECIPE:
+        columns.append(RAW_TAIL_ANGLE)
     frames = pq.read_table(metric_path, columns=columns).to_pandas()
     frame_ids = frames["FrameID"].to_numpy(dtype=np.int64)
     elapsed = frames["ElapsedTime"].to_numpy(dtype=np.float64)
@@ -811,35 +859,16 @@ def build_candidate_movement_state(
         config.envelope_min_window_ms,
         median_interval_ms,
     )
-    detector_values = supported_detector_speed(frames, config.minimum_valid_tail_fraction)
-    smoothed = smooth_contiguous_median(
-        detector_values,
-        frame_steps,
-        window_samples=smoothing_samples,
-    )
-    envelope = rolling_extreme_envelope(
-        smoothed,
-        frame_steps,
-        max_window_samples=envelope_max_samples,
-        min_window_samples=envelope_min_samples,
-    )
-    valid = np.isfinite(envelope)
-    moving, bout_ids = detect_legacy_envelope_bouts(
-        envelope,
-        detector_values,
-        delta_time,
-        frame_steps,
-        valid,
-        envelope_threshold=config.envelope_threshold_rad_per_ms,
-        amplitude_threshold=config.bout_amplitude_threshold_rad_per_ms,
-        minimum_bout_duration_ms=config.minimum_bout_duration_ms,
-        maximum_interbout_gap_ms=config.maximum_interbout_gap_ms,
+    capture = source.metric_recipe == CAPTURE_METRIC_RECIPE
+    valid, moving, bout_ids, reasons = _recording_detector(
+        frames, config, median_interval_ms, smoothing_samples, capture=capture,
     )
     movement["valid"] = valid
     movement["moving"] = moving
     movement["bout_id"] = bout_ids
     detector_report: dict[str, Any] = {
-        "source_column": DETECTOR_SOURCE_COLUMN,
+        "source_column": RAW_TAIL_ANGLE if capture else DETECTOR_SOURCE_COLUMN,
+        "unresolved": reasons,
         "coverage_column": DETECTOR_COVERAGE_COLUMN,
         "minimum_valid_tail_fraction": config.minimum_valid_tail_fraction,
         "shared_across_metrics": True,
@@ -914,12 +943,11 @@ def build_candidate_movement_state(
             "known_limitations": [
                 "One shared detector segments bouts for every metric; bout "
                 "outcomes are metric-independent by construction.",
-                "Thresholds are the historical constants, not values validated "
-                "against video labels on this data.",
+                "Bouts are inferred from tracked angles. Blinded video scoring "
+                "is needed to establish physical onset and offset accuracy.",
                 "Historical windows and durations were frame counts at an "
                 "assumed 700 FPS; here they are applied as milliseconds of "
                 "measured time.",
-                "The detector has not been selected for paper inference.",
                 "Threshold sensitivity and blinded/manual validation remain required.",
             ],
             "artifact": {
@@ -999,7 +1027,7 @@ def evaluate_smoothing_sensitivity(
     if adjacent.size == 0:
         raise ValueError("No adjacent frame intervals are available.")
     median_interval_ms = float(np.median(adjacent))
-    detector_values = supported_detector_speed(frames, base_config.minimum_valid_tail_fraction)
+    capture = "CaptureTimeMs" in frames
     results: dict[str, dict[str, Any]] = {}
     for smoothing_ms in smoothing_windows_ms:
         if smoothing_ms < 0:
@@ -1010,38 +1038,13 @@ def evaluate_smoothing_sensitivity(
             else _odd_window_samples(smoothing_ms, median_interval_ms)
         )
         config = replace(base_config, smoothing_window_ms=smoothing_ms)
-        smoothed = smooth_contiguous_median(
-            detector_values,
-            frame_steps,
-            window_samples=smoothing_samples,
-        )
-        envelope = rolling_extreme_envelope(
-            smoothed,
-            frame_steps,
-            max_window_samples=_odd_window_samples(
-                config.envelope_max_window_ms,
-                median_interval_ms,
-            ),
-            min_window_samples=_odd_window_samples(
-                config.envelope_min_window_ms,
-                median_interval_ms,
-            ),
-        )
-        valid = np.isfinite(envelope)
-        moving, bout_ids = detect_legacy_envelope_bouts(
-            envelope,
-            detector_values,
-            delta_time,
-            frame_steps,
-            valid,
-            envelope_threshold=config.envelope_threshold_rad_per_ms,
-            amplitude_threshold=config.bout_amplitude_threshold_rad_per_ms,
-            minimum_bout_duration_ms=config.minimum_bout_duration_ms,
-            maximum_interbout_gap_ms=config.maximum_interbout_gap_ms,
+        valid, moving, bout_ids, reasons = _recording_detector(
+            frames, config, median_interval_ms, smoothing_samples, capture=capture,
         )
         results[f"{smoothing_ms:g}ms"] = {
             "smoothing_window_samples": smoothing_samples,
-            "detector_source_column": DETECTOR_SOURCE_COLUMN,
+            "detector_source_column": RAW_TAIL_ANGLE if capture else DETECTOR_SOURCE_COLUMN,
+            "unresolved": reasons,
             "valid_fraction": float(np.mean(valid)),
             "movement_fraction": (
                 float(np.mean(moving[valid])) if bool(np.any(valid)) else None
@@ -1134,6 +1137,8 @@ def build_movement_sensitivity_report(
         "reference_tail_length_px",
         *CANDIDATE_COLUMNS,
     ]
+    if source.metric_recipe == CAPTURE_METRIC_RECIPE:
+        columns.append(RAW_TAIL_ANGLE)
     frames = pq.read_table(metric_path, columns=columns).to_pandas()
     protocol = pq.read_table(protocol_path).to_pandas()
     from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import verify_capture_metric_clock

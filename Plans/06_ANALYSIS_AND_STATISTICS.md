@@ -50,6 +50,26 @@ requirements are in the active learner plan.
 7. Which observations are exploratory, and which—if any—remain independent for
    confirmation?
 
+## Deferred discarding questions (rows 17–22)
+
+Resume these questions after reviewing LME, GAMM, response families and the
+simpler fish-level alternatives. Start each candidate with the approved
+cohort for its declared scope. Apply row 16 using the actual model inputs and
+retain each fish's cohort status. Carry separate window evidence for valid
+tracking, usable vigor and bout occurrence from [Plan 02](02_DISCARDING_AND_COHORT_IMPLEMENTATION.md#author-interview-notes-through-row-16--2026-12-03).
+
+| Worksheet row | Question to resolve before selecting the analysis |
+| --- | --- |
+| 17 · Trial and block coverage | Can each model use sparse valid rows, or does the planned contrast need minimum coverage in specific blocks? Compare the legacy six usable rows in any block with requirements based on the blocks that answer the question. Specify units, denominators, and treatment of fish with no rows in a block. |
+| 18 · Local comparison feasibility | For a trial or block contrast, what counts and coverage are sufficient in each condition? Define when to return an unavailable contrast and report the contributing fish and trials. |
+| 19 · Fit warnings and failures | Which convergence, singularity and uncertainty warnings invalidate a result? Define permissible retries or simpler prespecified fits, the evidence to report, and when to return a failed or unavailable result. Preserve the approved cohort during these checks. |
+| 20 · Fish-block summaries | Which fields does each summary actually need, what represents a valid observation, and how many usable trials support a fish-block estimate? Audit the effect of legacy broad `dropna()` on rows with otherwise usable outcomes. |
+| 21 · Between-condition and within-fish comparisons | Identify the independent unit and repeated fish before choosing a test. Compare legacy available fish-block summaries with design-appropriate comparisons and show the actual contributors for each contrast. |
+| 22 · Paired block comparisons | Decide which measurements make a complete pair. Compare coverage in the two blocks being contrasted with the historical requirement for all selected blocks, and justify any broader completeness requirement. |
+
+Use the [Figure 2 comparison plan](03.1_FIGURE_2_ALTERNATIVE_ANALYSES.md#cohort-and-comparison-eligibility)
+to test these decisions on the trial-trajectory and block-level candidates.
+
 ## Non-negotiable analysis rules
 
 - Bout segmentation is shared across all metrics.

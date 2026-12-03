@@ -18,6 +18,7 @@ MAX_TRAILING_EXTRAPOLATION_FRAMES = 700
 CAPTURE_TIME = "CaptureTimeMs"
 CAPTURE_EPOCH = "CaptureEpochMs"
 CAPTURE_COLUMNS = (CAPTURE_TIME, CAPTURE_EPOCH)
+RAW_TAIL_ANGLE = "raw_tail_angle_rad"
 METRIC_RECIPE = "tail-candidate-capture"
 
 

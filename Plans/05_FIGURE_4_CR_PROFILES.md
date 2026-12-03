@@ -1,7 +1,7 @@
 # Figure 4 — CR Profiles
 
 
-**Depends on:** approved metric/outcome contract, frozen primary technical
+**Depends on:** approved metric/outcome contract, frozen reviewed primary
 cohort, and [learner classification](04_FIGURE_3_LEARNER_ANALYSIS.md)
 **Delivers:** one authenticated post-classification analysis run plus focused
 rerender commands for population and learner-stratified outputs
@@ -25,14 +25,14 @@ This plan integrates rather than supersedes:
 
 ## Scientific boundary and execution order
 
-The classifier cannot precede every cohort decision: it needs stable technical
+The classifier cannot precede every cohort decision: it needs stable reviewed
 membership and stable outcome artifacts as inputs. Conversely, the complete
 learner-stratified figure run cannot precede the classifier. Use this order:
 
 ```text
 approved preprocessing + one selected metric
   -> technical assessment, then exploratory legacy-rule screening
-  -> label-independent primary technical cohort
+  -> reviewed primary cohort under Plan 02
   -> authenticated cohort trial outcomes and temporal profiles
   -> frozen learner representation/classification manifest
   -> integrated population + learner-stratified analysis run
@@ -47,9 +47,10 @@ cohort; they never add or remove primary-cohort fish.
 
 ### Primary cohort
 
-The primary cohort uses only prespecified technical criteria that cannot be
-caused by learning. Missing or immobile behavior is represented by outcome or
-classification eligibility, not primary fish exclusion.
+The primary cohort follows [Plan 02](02_DISCARDING_AND_COHORT_IMPLEMENTATION.md),
+including the author-reviewed US-response rule. Valid baseline and
+conditioned-response stillness affect outcome eligibility where appropriate.
+Learner classification and profile coverage are tracked separately.
 
 The two-stage command records technical evidence and a source-linked
 exploratory legacy-rule projection. Learning-onset trial eligibility remains
@@ -150,7 +151,7 @@ Existing behavior is described in [the dated implementation evidence](../records
 
 Still required before the learner workstream can execute:
 
-- approval of the numerical technical policy, reviewed primary cohort, and
+- approval of the operational cohort criteria, reviewed primary cohort, and
   validation of the two-stage audit on paper-scale inputs;
 
 Gated on the learner workstream:
@@ -170,10 +171,11 @@ Gated on the learner workstream:
 - All migrated experiments expose exactly catches 25, 39, 53, 59, and 65.
 - The legacy sensitivity evaluator enforces every component and every block,
   records component reasons, and performs no file moves.
-- Altering response behavior cannot alter primary technical membership.
+- Changing conditioned-response values or profile coverage leaves the approved
+  cohort unchanged. Primary US-response exclusions follow the Plan 02 review.
 - Learner labels cannot alter the primary cohort hash.
 - LME trial eligibility and learner model-derived feature failures remain
-  explicit without changing technical cohort membership.
+  explicit without changing approved cohort membership.
 - Catch/block aggregation is trial-within-fish then equal-fish, with explicit
   coverage and counts.
 - Every table, model, and figure in one integrated run carries identical cohort,

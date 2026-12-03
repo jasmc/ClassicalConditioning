@@ -66,6 +66,9 @@ def pool_equal_fish(fish_bins, condition_by_recording):
     data=fish_bins.copy()
     if 'metric_recipe' in data:
         from classical_conditioning.preprocessing.frame_clock import METRIC_RECIPE
+        from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import TRACKING_SUPPORT_VERSION
+        if 'tracking_support_version' not in data or not data.tracking_support_version.eq(TRACKING_SUPPORT_VERSION).all():
+            raise ValueError('Capture heatmap bins require the current bout detector generation.')
         if data.metric_recipe.isna().any() or not data.metric_recipe.eq(METRIC_RECIPE).all():
             raise ValueError('Pooled heatmap mixes capture and historical bin identities.')
     keys=['fish','acquisition_trial','bin_index']
@@ -78,12 +81,14 @@ def pool_equal_fish(fish_bins, condition_by_recording):
     pooled['coverage_fraction']=pooled.contributing_fish/pooled.cohort_fish
     if "metric_recipe" in data:
         pooled["metric_recipe"] = METRIC_RECIPE
+        pooled["tracking_support_version"] = TRACKING_SUPPORT_VERSION
     return pooled
 
 def analyze_recording(project, fish):
     """Build the paper's one-second direct-log bin inputs from a verified capture run."""
     from classical_conditioning.analysis.movement_state import resolve_candidate_metric_source
     from classical_conditioning.analysis.review.bout_block_review import read_windows as capture_windows
+    from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import TRACKING_SUPPORT_VERSION
     from classical_conditioning.analysis.trial_outcomes import verify_candidate_trial_outcomes
     from classical_conditioning.preprocessing.corrected_frame_preprocessing import ALIGNMENT_NAME
     from classical_conditioning.preprocessing.frame_clock import (
@@ -129,10 +134,11 @@ def analyze_recording(project, fish):
             bin_index=np.arange(40), start_s=bin_start, end_s=bin_start+1,
             eligible_frames=counts, bin_log_vigor=medians, baseline_log_vigor=baseline,
             delta_log_vigor=centred, onset_status=row.status, metric_recipe=METRIC_RECIPE,
+            tracking_support_version=TRACKING_SUPPORT_VERSION,
         )))
     snapshot.check()
     info = dict(fish=fish, experiment=verified.summary['experiment'], metric_recipe=METRIC_RECIPE,
-                sources=snapshot.hashes, bin_estimator='median', logged_cs_count=len(alignment.loc[
+                tracking_support_version=TRACKING_SUPPORT_VERSION, sources=snapshot.hashes, bin_estimator='median', logged_cs_count=len(alignment.loc[
                     (alignment.type == 'Cycle') & (alignment.edge == 'onset')]))
     return np.asarray(matrix), pd.concat(tables, ignore_index=True), info
 

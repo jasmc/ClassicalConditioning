@@ -1,11 +1,34 @@
 # Consolidated scientific and scope decisions
 
+## 2026-12-03 — Confirm swims on averaged angles and locate bends on the original frames
+
+For new behavioral analyses, use one shared bout detector on reconstructed native frames. A centered 10-frame mean of tail angle and a 4°/ms envelope confirm movement. Estimate the first and last bends directly from the observed raw angles. Count each shared raw interval once, including when several peaks confirm it. All downstream outcomes use the final interval and bout ID. See the [detector definition](methods/activity-and-bouts.md#current-shared-detector-reference).
+
 ## 2026-12-03 — Native reconstructed capture time for new behavioral analyses
 
 The author selected reconstructed capture time on original camera frames as the sole clock for new behavioral analyses, subject to audit and implementation verification. Estimate cadence from the camera record. Preserve arrival timestamps as acquisition evidence. Use the same reconstructed timebase for angular derivatives, bout durations, exposure and alignment to logged stimuli. When relative cadence or event alignment lacks support, record which outputs are unavailable. A failed clock assessment is a processing limitation, separate from a decision about fish inclusion.
 
 This decision covers the timebase. The diagnostic 700 Hz interpolation, changes to filtering or detector thresholds, changing the response-window endpoint, and replacement of a previously selected figure each require their own scientific assessment. The [input validation plan](../../Plans/01_PAPER_INPUT_VALIDATION_AND_REPRODUCIBILITY.md) owns verification and paper-scale accounting.
 
+
+## 2026-12-03 — Reviewed US responsiveness for future primary cohorts
+
+For future primary-cohort review, a missed response to the last US or any
+Train or Re-Train US is grounds for exclusion when the author visually
+confirms a full pulse, clean tracking, and no response in the five seconds
+from onset. Possible under-delivery triggers a warning even if the fish
+responds. Preserve earlier evidence when an exclusion follows a Re-Train
+failure so a separately approved Train-scoped analysis can consider it.
+Baseline and conditioned-response stillness affect outcome availability as
+appropriate. Learner status and model failures leave primary membership unchanged.
+
+The reviewed cohort manifest is the sole discard list. Primary paper outputs
+must verify the approved cohort version or stop with an error. This decision
+revises the earlier technical-only boundary for future cohorts. The pulse
+tolerance, evidence of full delivery and clean tracking, and other operational
+criteria remain open. The [Plan 02 interview record](../../Plans/02_DISCARDING_AND_COHORT_IMPLEMENTATION.md#author-interview-notes-through-row-16--2026-12-03)
+owns the working details. Existing cohorts, implementation and frozen results
+retain their recorded status.
 
 ## 2026-10-31 — universal last-US assessment and visual exclusion review
 
@@ -25,7 +48,7 @@ stages, AI recommendations and per-step author input. The inherited 0.4 s and
 review. This author direction establishes assessment/review requirements; it
 does not approve automatic exclusions, freeze membership, claim a completed
 paper-scale check or certify that the dedicated warning/plot workflow is
-already implemented. Current technical-primary boundaries remain in force.
+already implemented. The 3 December decision above governs future primary-cohort review.
 
 ## 2026-10-31 — robust baseline normalization for all heatmaps
 
@@ -112,7 +135,7 @@ into the individual step plans beyond a short pointer.
 | G0 (scope) | Same core claim and same fish/experiments as the original paper. No scope expansion. |
 | T0 (raw tracking semantics) | Raw `angleN` columns are **radians**. Legacy analysis converts them to degrees with `* (180/pi)` before vigor (`data_io.read_tail_tracking_data`, legacy `my_functions`). Candidate metrics keep radians. `angle1..angle14` behave as local intersegment bends (agree with XY-derived segment orientation changes on the pilot); `angle15` is a terminal placeholder. Measured `xN`/`yN` are present and treated as **tracking-image pixels**; absolute µm calibration is **not required** for relative activity metrics. Confidence and independent body-axis fields are absent. Synchronized video remains optional/deferred for blinded validation only. |
 | T1 (activity metric) | **Metric frozen by the author on 2026-10-06: tail bend angular speed** (`legacy_distal_angular_speed`, rad/ms), using the existing corrected measured-time formula. All paper activity analyses, assessments and panels follow this choice. Angular L1 and whole-tail XY remain explicit comparison/sensitivity metrics. Evidence, name, formula, limitations and downstream consequences are in [the selection record](../../records/scientific-evidence/decisions/metric-selection-2026-10-06.md). Shared bout segmentation remains unchanged; detector/smoothing policy approval remains separate. |
-| C0 (cohort inclusion) | **Primary paper policy remains open; boundary decided.** One `assess-discarding` command runs technical assessment, then exploratory source-linked preprocessing checks and a merged learner-input prerequisite. Primary membership may use only approved label-independent technical criteria. Response-window movement, CR strength, and learner status cannot determine it. The exploratory combined status is a projection on the selected metric, not a historical or primary cohort. Normalized-vigor trial/block filtering is deliberately outside this command; LME trial eligibility and learner model-derived feature failures remain explicit in their respective later analyses. See the [current assessment behavior](methods/recording-quality-and-cohorts.md) and [active cohort work](../../Plans/02_DISCARDING_AND_COHORT_IMPLEMENTATION.md). |
+| C0 (cohort inclusion) | **Future criteria partly decided.** Use approved technical evidence plus the [author-reviewed US-response rule](#2026-12-03--reviewed-us-responsiveness-for-future-primary-cohorts). Numerical criteria and reviewed membership remain open. The current [assessment command](methods/recording-quality-and-cohorts.md) records evidence and exploratory projections. The [cohort plan](../../Plans/02_DISCARDING_AND_COHORT_IMPLEMENTATION.md) owns implementation and review. |
 | S (statistics) | **Open in the [analysis and statistics design](../../Plans/06_ANALYSIS_AND_STATISTICS.md).** The existing fish-grouped LME, fish permutation, and fish bootstrap are exploratory engineering scaffolds, not the approved strategy. The primary estimand, outcome family, condition contrast, random-effects structure, diagnostics, uncertainty, multiplicity, and validation status must be decided together. The LME may be improved, demoted to sensitivity, or replaced. The legacy statistical route remains frozen as `legacy-paper` reproduction only—not extended or “fixed.” |
 | L (learner analysis) | **Required paper workstream; method open.** Complete the [learner classification and stratified analysis plan](../../Plans/04_FIGURE_3_LEARNER_ANALYSIS.md). Begin with continuous fish-level effects and heterogeneity and compare continuous, longitudinal, probabilistic, and categorical representations. A binary or multiclass classifier is used only if it adds defensible meaning and avoids circular confirmation. If a hard classifier is rejected, the paper still reports the approved continuous or model-based learner result and the reason classes were not imposed. |
 | F (figures) | Only two figure modes are actively maintained going forward: static PNG and publication SVG/PDF. Interactive local HTML figures are frozen as-is (already implemented, not broken, not deleted) but receive no further investment. |
@@ -189,9 +212,9 @@ artifact-schema registry below.
 - **Categorical learner implementation**: final implementation waits for stable
   preprocessing, cohort, and outcomes, but the learner-method review and design
   are active and required (see Gate L).
-- **Behavior-dependent legacy discard as primary QC**: rejected. Its exact
-  checks remain available only as a named sensitivity analysis under the
-  [integrated cohort/CR-profile plan](../../Plans/05_FIGURE_4_CR_PROFILES.md).
+- **Combined legacy discarding recipe**: retained for historical comparison.
+  The scope of the future primary US-response criterion is recorded in the
+  [3 December decision](#2026-12-03--reviewed-us-responsiveness-for-future-primary-cohorts).
 - **First analysis release**: release main Figures 1–4 when their code, scientific decisions, analysis and evidence are ready. Supplementary composition, tail mechanisms and imaging are separate. Preserve a tagged commit and frozen manifest linking inputs, cohort, configuration, results, and figures; candidate and legacy runs are analysis evidence, not interim releases. See [the final release plan](../../Plans/08_FIRST_RELEASE_FIGURES_1_TO_4.md).
 - **Expansion of legacy characterization**: lower priority because the existing characterization (see [the codebase behavior map](../../records/scientific-evidence/legacy/02_CODEBASE_BEHAVIOR_MAP.md) and [analysis findings](../../records/scientific-evidence/audits/01_ANALYSIS_FINDINGS.md)) is sufficient for the immediate path. Additional characterization remains in scope when required by equivalence testing or a concrete migration risk.
 
@@ -217,7 +240,7 @@ Keep supported pipeline/tests/tools and exact frozen definitions/settings/manife
 
 ## Fish-selection review scope — 2026-10-11
 
-The author requested: “combine all steps of discarding from legacy.... we will review them later”. [Plan 02](../../Plans/02_DISCARDING_AND_COHORT_IMPLEMENTATION.md) is the single owner, before Analysis and Statistics. Its combined legacy review includes preprocessing screening, discard-list propagation, normalized-vigor plotting/model filters, paired-block eligibility and all learner variants. Collection does not authorize applying all rules jointly, change any threshold or freeze paper membership. The label-independent technical primary boundary remains decided; C0 numerical criteria and C1 reviewed paper cohort remain open pending later review.
+The author requested: “combine all steps of discarding from legacy.... we will review them later”. [Plan 02](../../Plans/02_DISCARDING_AND_COHORT_IMPLEMENTATION.md) owns the cohort review. Its combined legacy review includes preprocessing screening, discard-list propagation, normalized-vigor plotting/model filters, paired-block eligibility and all learner variants. The [3 December decision](#2026-12-03--reviewed-us-responsiveness-for-future-primary-cohorts) updates the original technical-only scope. C0 numerical criteria and C1 reviewed membership remain open.
 
 
 ## Training US numbering and protocol verification — 2026-10-31
