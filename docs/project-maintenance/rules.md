@@ -56,12 +56,12 @@ The project skills are [paper-figures](../../.agents/skills/paper-figures/SKILL.
 
 ## Routine checks
 
-From the repository root:
+From the repository root, with the [locked project environment](storage.md#host-configuration-and-verification) activated:
 
 ```sh
-.venv/bin/python scripts/check_repository_structure.py
-.venv/bin/python scripts/check_repository_structure.py --external
-.venv/bin/python -m unittest discover -s tests -p 'test_repository_*.py'
+python scripts/check_repository_structure.py
+python scripts/check_repository_structure.py --external
+python -m unittest discover -s tests -p 'test_repository_*.py'
 ```
 
 The first command checks local organization and direct current bindings. The

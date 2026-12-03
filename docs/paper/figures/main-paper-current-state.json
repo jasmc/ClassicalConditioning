@@ -11,8 +11,8 @@
     }
   ],
   "html": {
-    "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/cross-figure-reviews/main-paper-figures/main-paper-figures.html",
-    "sha256": "de932d238d40a7627cabc4ab2ca75a3e0a4dd3680618b1323ae5de46504419fc"
+    "path": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\shared\\cross-figure-reviews\\main-paper-figures\\main-paper-figures.html",
+    "sha256": "de6f3856c9003ed71d923602d54b470c297e01a03ff712bda8a132d234df00a8"
   },
   "inputs": {
     "scripts/paper/shared/collection.py": "cc9f9445b7d505969ac720ae5764bc0c5c0017abbe2880265009eef07775be76",
@@ -21,49 +21,52 @@
     "src/classical_conditioning/analysis/benchmarks/__init__.py": "712fca356096329bc7359288d95f26da7bc110428a82199e224958931b315d61",
     "src/classical_conditioning/analysis/benchmarks/movement_sensitivity.py": "18987f37651784fe9d5ef1c7c975002f80fd7a6bdbcb60b03e1dee5f39713e1a",
     "src/classical_conditioning/analysis/bout_vigor.py": "5ff31912367946a90a5375009023be8ca2bad9242d62125e926363255a70eaf2",
-    "src/classical_conditioning/analysis/candidate_runner.py": "f77d87d132e52cc414a14ee90002dd8ad9e60d288efea2cfd969b05925809265",
-    "src/classical_conditioning/analysis/cohort_outcomes.py": "2b3ef5104d86946d65f109ffda1fb5a21ec679e9ac5cbacfdebb0cf7e3eea6fe",
+    "src/classical_conditioning/analysis/candidate_runner.py": "8f26ca6249a13ff940036ef1657b1e8815afd8e88b63dced61334daff946b5b7",
+    "src/classical_conditioning/analysis/cohort_outcomes.py": "aa28e07ea60e0faa5534aea7ed1aee7cf98ceef76bf86e31f0b5c2dec5b7a30f",
     "src/classical_conditioning/analysis/cohort_selection.py": "370fbfbe1d8cc2cdc622805faa7e237c50c06c279c1fa6a01a3d7fcd55cf2df6",
     "src/classical_conditioning/analysis/inference/__init__.py": "4b7e5b3a1d044093226bf84d300805f282bdfbc2efe180c70126b54c997f658f",
-    "src/classical_conditioning/analysis/inference/learning_onset.py": "2b35c33483c3150f8ca06b43bbcd3b44e1aa5d646651b8a5dea707332832bb0c",
-    "src/classical_conditioning/analysis/inference/model_input.py": "c73380eb06ba46d6fdb8570a0a675a20e534f89e84954f6214acdc44afb17dc4",
-    "src/classical_conditioning/analysis/metric_comparison.py": "a7260b446e368748f2eb5168a85bf54c88714f83acc06a16ed4c8f073395e60e",
+    "src/classical_conditioning/analysis/inference/learning_onset.py": "4de840f3fc12313396f6a39afe8cd90f2676be55c8f3bdf074c1723d78d16d95",
+    "src/classical_conditioning/analysis/inference/model_input.py": "b48149c73bc044ed1e9bead37a4bdbf3c610982c47f8ebacec8289e05c3d5ecd",
+    "src/classical_conditioning/analysis/metric_comparison.py": "961c91bb75986af460a2cfd7cedb9ec329852428e7e8f8512100d6258429441f",
     "src/classical_conditioning/analysis/movement_state.py": "17738fb83e7dc20d2db11e70099c89724d313f01a285b7d09b65c3277fbedabe",
+    "src/classical_conditioning/analysis/observation.py": "52ebe006ef0801f926a0542b145628c81dae7b88c7d95339e7a3ab3c3124e20f",
     "src/classical_conditioning/analysis/review/__init__.py": "ef79d17a8687094ea1c6f02d0f14566526ac690af81b7d31d42e7efa582f65cc",
     "src/classical_conditioning/analysis/review/trace_review.py": "7b6330c433b85c7b9a0b70707a278e4f97e13edad79462cd6e54d4c3f4be5c6d",
-    "src/classical_conditioning/analysis/temporal_profiles.py": "25dcc7bcf1d0b6e9c0ddd9e6a3e1c118edd83926ff4263c03269518377be205f",
-    "src/classical_conditioning/analysis/trial_outcomes.py": "1184c9f377a73673c802bdcdece3953e5472082dff69a958db3ea1a25337c5fb",
+    "src/classical_conditioning/analysis/temporal_profiles.py": "3d20d9e714f75dc994a04ab37f71d4b2ca4677ec49bedce1be0b5c994b6c0418",
+    "src/classical_conditioning/analysis/trial_outcomes.py": "092e059fa4a6dad1dea514b153488913a513afc072fac8e7efaa42535c857abf",
     "src/classical_conditioning/artifacts.py": "e61d768c13ce7529d1c70e8b769ddbfe868a5d664af9bc16c5475d4c541f692f",
     "src/classical_conditioning/cohort.py": "c0899ae1af5bc2a2ac89f17d86e4285e7708b8f82ffb1526a582dc17f1651d9d",
     "src/classical_conditioning/command_provenance.py": "94540fb5add1a30451265404942b45bf1461b901981beff05e95e1398486bf1c",
     "src/classical_conditioning/config/__init__.py": "d69ea001b57d5e9530d729c90c22c843e04ab0f0458bf82576f745a66f6d38f8",
-    "src/classical_conditioning/config/domain.py": "0b95d73fca9ac1af06ef1ad3bc8c5a6e645304965651efee5bb9ae4d4abea780",
-    "src/classical_conditioning/config/experiments.py": "a83a9fb6400f079cb858f6facc847ddb627fcc002e32334d1d26ed3031291749",
-    "src/classical_conditioning/config/export.py": "adcbb4fae092226c2fcd23665fc7e35a3a14f8f4a59d85bbb09d6aa240997005",
+    "src/classical_conditioning/config/domain.py": "45e7726823b5cb4de8db7d025402a772fbd6523a438fb8d3701cd4cdbeb633d2",
+    "src/classical_conditioning/config/experiments.py": "bc877743543e5c8ce5f9b0fc848c3f20749e4d7a4823513d3eb04fd736fc3151",
+    "src/classical_conditioning/config/export.py": "16446c58e1874ff9411cfa0a5b3cc477b901100e3149639e532b6aaa7f868a09",
     "src/classical_conditioning/config/identity.py": "dadf4f96e388ef32335d19c83d10a11ab43515286b5689c37e566b17a05fe285",
-    "src/classical_conditioning/config/trial_map.py": "ba4e9b3662a5c8d71041eee54c9b2982fb44ca9f5d2530aac45fe83c1a337d76",
+    "src/classical_conditioning/config/protocols.py": "80f623aa3df20d54febfb7a9fa4b369cab878953a402e095249d5ddf0e9e235a",
+    "src/classical_conditioning/config/trial_map.py": "14028f5d6a14d3d1caba955f016cbc6636c1c65d48711ff6d34ab51dbddb1cd7",
     "src/classical_conditioning/exceptions.py": "198de592c33d9a9d62f01efb8096eb250d499b23d198813c34ca7c907939723b",
-    "src/classical_conditioning/external_artifacts.py": "2d478346b05827045eb5aabae5cc14301fe2119d322b1e23f67468cfb375b7f4",
-    "src/classical_conditioning/figure_freeze.py": "0c5b87a85501e3284d702f31fb29be28cfb85e9bf8b603f076a4b7b6943a8723",
-    "src/classical_conditioning/figure_workspace.py": "024a6bceb99d9f74b44315d9c90435492a320629b908238bcbbc037f89644605",
+    "src/classical_conditioning/external_artifacts.py": "c4e824de8c9e16c38728763138bb1d1df5c416962cefe84b7228539487c4b9a2",
+    "src/classical_conditioning/figure_freeze.py": "f3a788cbccabf583c13aa9c03366f5796b02ab768875eb1c6214ee684970e837",
+    "src/classical_conditioning/figure_workspace.py": "0439f627cd969ee127cad35cb529768737bcbc42c93541743faff229d3265e43",
     "src/classical_conditioning/figures/__init__.py": "db9d4d4a85f9292074b2bc0002823bbe541058fc9db36c8092c27a7b290490cc",
     "src/classical_conditioning/figures/cohort_response.py": "19b6263d19e36a7f613641dc58a9aedd395cefbad851c1ce82dc98fe881aa105",
     "src/classical_conditioning/figures/example_traces.py": "1b5a0e8c6de7ea4d324cb4a6ba81d669099687c5aa0bc08593f1c54c68df9638",
     "src/classical_conditioning/figures/export.py": "c44900bf0cad96691f51309f1e723d63cbb0198ef69dd049b72d97d53268be4e",
-    "src/classical_conditioning/figures/layout_frames.py": "6285e8190951d8c2cc9f44ecc0b5da8506a25ecf1553bd4ad57f2260167e8853",
+    "src/classical_conditioning/figures/layout_frames.py": "4cb622088c95bd5847ca3eecf352e3136fd38dede09037b9624435e4e380f5e2",
     "src/classical_conditioning/figures/learning_diagnostics.py": "da29c697cdd2ee7131101f35428a03523f996cd010034019cc3ac72d448f0381",
     "src/classical_conditioning/figures/learning_onset.py": "bed538c0f90753146d9f928cc54bea97767ef506fba53b9dd202afd71b61acd4",
     "src/classical_conditioning/figures/metric_comparison.py": "7cc394abb4631543fb94d16a5b38c5ee043e7e0648f474b5ba8cc11bcae76332",
-    "src/classical_conditioning/figures/presentation_profiles.py": "e440c45ae7482ad3fd50c38445616097edc7bebea14bf87de7f29e3009f79395",
+    "src/classical_conditioning/figures/presentation_profiles.py": "46cd887b7453a8b4594e9cdc528cf2aa39e39df8ff161641ff50d57e4c46abd9",
     "src/classical_conditioning/figures/temporal_profiles.py": "aec438e6b32857270ba72b767dd1fbe68eb1140778c5d57c7ef24bb16956687a",
     "src/classical_conditioning/figures/theme.py": "12dcf95debf20f626e413ab326efb055b35c5f93ad87a938befc71a4433dbe2d",
     "src/classical_conditioning/ingestion/__init__.py": "e54475ad8f9d6cbe3ee807b5793af76a6fff5f8fa2dbc605d31a44280778d3ed",
     "src/classical_conditioning/ingestion/frame_sequence.py": "1d868793cbb289e64e29a34878f1330d29ffa83cb01ba7e47a0ffbf0a64a19c4",
-    "src/classical_conditioning/ingestion/readers.py": "07b0882d46158580cc40e7aa4975b0c1e462841ae79fe4dd141dfdfde153c0cd",
+    "src/classical_conditioning/ingestion/protocol_verification.py": "4186700637ac3d154cd16fd765fe3ff02def7affba3e4e44c6f10e97bee88b05",
+    "src/classical_conditioning/ingestion/readers.py": "4ffe59b96712552ea89ba0d67c4aeabce4b561cb5c19bb1fd5d3e2ee5210955a",
     "src/classical_conditioning/ingestion/schemas.py": "035ac418bad3ada734360f778d6f0c4649b046bd49bc2cb8f5f38fe4b0f77823",
     "src/classical_conditioning/ingestion/tracking_audit.py": "6224ae895e8b08ae0de8e7c61e6b5f786fced5fee820b69cbc7633ebf51d0d07",
-    "src/classical_conditioning/ingestion/validate_raw.py": "4407980b528e0176a3240f7788af890493b253312bc7cff06769453c790deb95",
-    "src/classical_conditioning/intake.py": "5420828516af0132a487fdaddb7a28149864ba20c2682c32e441beeedab269c6",
+    "src/classical_conditioning/ingestion/validate_raw.py": "650f4854d4d5f006421c1cbf9b3350b7e4949056747106c46a595783ee7a82b1",
+    "src/classical_conditioning/intake.py": "3026d5c2c4109fd7078dbbd3392fb78fc0b41b6c7b59d8e4f37c4994563bbd4d",
     "src/classical_conditioning/inventory.py": "d727c89efb3889ed279a331afaa0e1d34557feb1c860cbe58d0e16124b4aeb06",
     "src/classical_conditioning/paths.py": "c8b9be7d29b71f74625b47f4f72361bf559b92f2bfa1c4f155cfd3b9fb4a77b1",
     "src/classical_conditioning/preprocessing/__init__.py": "ea525e5c232e526bac0dc21aba49ac6b7bba3380d3cb732ba5a1b5684e1e1326",
@@ -71,59 +74,50 @@
     "src/classical_conditioning/preprocessing/benchmarks/candidate_metrics_from_intake.py": "4690aa241cffe473b52ddaaa7354c2ed88cb6fa8ecf249d20a0c8e4d52c33963",
     "src/classical_conditioning/preprocessing/candidate_metric_kernel.py": "fee5305da90d1a09655af217ce3a1955ecf95c2cab1884a436e40626bae19a8b",
     "src/classical_conditioning/preprocessing/candidate_metrics_from_corrected_frames.py": "6260bb70657ca94d07b59d7150e4b200159978d85926cee005056e75537a4379",
-    "src/classical_conditioning/preprocessing/corrected_frame_preprocessing.py": "a5e4a7e0bcc632a3df06199b4100b5bee63188b58bb1d8a77ba14e1eee394d7a",
+    "src/classical_conditioning/preprocessing/corrected_frame_preprocessing.py": "ec079817a9da2bc93c97e397d8d130141ada42fa6b5decb100cebe0f9e419ce8",
     "src/classical_conditioning/progress.py": "d018c3814014cb0698eb308d9217d64978744ea19cbadd76656ec39d0742d600",
-    "configs/paper-figures/layout-frames.json": "d77e8b94880f60d255ecd2772043b67414bad0ce7b08a297aeee01e6c632db3c",
-    "src/classical_conditioning/figures/layout_frames_browser.js": "ad2d9fb1ba817f6de6002162cac0c2b927962182f95cdee3f39f9d4b761ecbb9",
-    "docs/paper/figures/figure-01/current-state.json": "b6616db99e119ce3df2c4a001d58061d8b08fdbef97573e8c7acaef6a2ce21cf",
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/current/figure-01-v16-editing.svg": "74d9c2e55479eecc6f4a67ab3c9324d22a1884a1ee70fcfd9ffe400608dd48b0",
-    "docs/paper/figures/figure-01/legend.md": "ad50af4bdd3d8d829bbc22d4d7e354d69fd2ad48f900e9cf0372d68b18a4ae3b",
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/current/figure-01-v16-editing.html": "9bd772caf377d5359a565258e7a91bedd95dc70de38e5f89947decbbb16a577a",
+    "configs/paper-figures/figure-elements.json": "bada9418bad90ef997df548a435ac82cdbbf92862fbe9814a0821060342926b8",
+    "src/classical_conditioning/figures/layout_frames_browser.js": "74fbb3a0b6e0289a95d6852c50edd585fa6c1fbc209946409c638fe5c28cc987",
+    "docs/paper/figures/figure-01/current-state.json": "8d0e8213ed794dae329d7f277241e290af5354fff4386c76658161207adf5025",
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/figure.svg": "fe95502d26c8c5301536192d00a8084dadc8c4271427b64f995e2abdd825a2f1",
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/legend.md": "bec1ae32145b851b6d8578d17a2343c3d94f4540291cb106a86bb243c352b94f",
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/figure.html": "e84e9a91ef53286e96d1ab5a64436f9f4bd57305bcac496bfdf2baeb577033ba",
     "configs/paper-figures/selections/figure1-freeze.json": "201184d22419ef0bcd9de30837097eb3618bc9c6dde7a151aa02b4ac9865fea3",
     "configs/paper-figures/selections/figure1-fgh-historical-one-second-managua-freeze-20261013.json": "6edfd74e8caff40decfab299f6409919cf933fe9d69a0f0a6c9c22be2aa6b3cf",
     "configs/paper-figures/selections/figure1-panel-e-raw-frame-freeze-20261013.json": "ab3b3658040e0a3295a2411b31daf4fda7fb4b0126b1db9641a0f8f1fd9fb281",
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/layout-evidence.json": "4558f9cbd847b4459aaaac8ce0a2794a15cc2b8b3b4d62ec34e6c6023e89b3e9",
-    "docs/paper/figures/figure-02/current-state.json": "0f87f870ce014d4374e02e58a4840e50ed228ffe63a0a65e5373361a59ab4b0b",
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/current/figure2-current-minimal.svg": "77ab024fdd88ff198a4b4ca62666835cff8a019f75145fa57325520a86c66d9c",
-    "docs/paper/figures/figure-02/legend.md": "b60564c6e7abde8691374c6fe4a93de66b68c8c8f505465030df92cc4fe1b139",
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/current/figure2-current-minimal.html": "23ba3b25eb3c81b88ef16b5cb9e299b4b95d20991bf904c999c0a18c74c2fb0e",
+    "configs/paper-figures/selections/figure1-panel-a-arial-freeze-20261113.json": "4947709c5d01361d547168fa265897597138652f1e658bc5db13977b3b4f5125",
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/frame-evidence-20261202.json": "7edb36725f14f2402b92fa28b5a0fed0636e373d66943664dd9d0717a76a6a44",
+    "docs/paper/figures/figure-02/current-state.json": "ca6aa0e2b5a6028d10dc847bbdf9cf775fba44405a0a4582507b4d378bbe83f6",
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-cs-guides-20261031/figure.svg": "07ae96d0e49c1cb8122a93fe6bd897ad7043c52e475ed41da6337e221bf3ae3c",
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-cs-guides-20261031/legend.md": "72316ad3202eff50bedc8c1986560a33a55f052ac887f93fd099c82010b901cf",
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-cs-guides-20261031/figure.html": "1d800a89c2c5ccbabf3845b01bbf36897422a4f1874a1a523e4f510ccb6a73f1",
     "configs/paper-figures/selections/figure2-A-pooled-freeze-20261014.json": "1d21f5d2a4684e689424e5767e6da9bfed1c464c6aa489f3ab853c1c77c30385",
     "configs/paper-figures/selections/figure2-DE-B-freeze-20261009.json": "78c58ed56811bcc46409578418a3c081d7b74a6e48ef14335ef63d3b1463d9cb",
     "configs/paper-figures/selections/figure2-G-logmedian-freeze-20261009.json": "3fab5e0af9a43c811ef6c5388de7fa38f7de8c431e7696aacdb80ed66b472321",
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-stats-separators-20261029/layout-evidence.json": "95de93adc996b4bedc74a758e095bbc371fe3f6a68bc87d9f9883a0dfdf79836"
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-cs-guides-20261031/frame-evidence-20261202.json": "a835106f7cc30f0b60773cae3cb271355b7e94d4ba1ba2da725f0d67cc924d61"
   },
   "provenance": {
     "figures": [
       {
         "id": "fig1",
         "state": {
-          "path": "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/docs/paper/figures/figure-01/current-state.json",
-          "sha256": "b6616db99e119ce3df2c4a001d58061d8b08fdbef97573e8c7acaef6a2ce21cf"
+          "path": "C:\\Users\\joaquim\\Documents\\ClassicalConditioning\\docs\\paper\\figures\\figure-01\\current-state.json",
+          "sha256": "8d0e8213ed794dae329d7f277241e290af5354fff4386c76658161207adf5025"
         },
         "svg": {
-          "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/current/figure-01-v16-editing.svg",
-          "sha256": "74d9c2e55479eecc6f4a67ab3c9324d22a1884a1ee70fcfd9ffe400608dd48b0"
+          "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/figure.svg",
+          "sha256": "fe95502d26c8c5301536192d00a8084dadc8c4271427b64f995e2abdd825a2f1"
         },
         "legend": {
-          "path": "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/docs/paper/figures/figure-01/legend.md",
-          "sha256": "ad50af4bdd3d8d829bbc22d4d7e354d69fd2ad48f900e9cf0372d68b18a4ae3b",
-          "panel_ids": [
-            "A",
-            "B",
-            "C",
-            "D",
-            "E",
-            "F",
-            "G",
-            "H"
-          ]
+          "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/legend.md",
+          "sha256": "bec1ae32145b851b6d8578d17a2343c3d94f4540291cb106a86bb243c352b94f"
         },
         "layout_frames": {
-          "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/layout-evidence.json",
-          "sha256": "4558f9cbd847b4459aaaac8ce0a2794a15cc2b8b3b4d62ec34e6c6023e89b3e9"
+          "path": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\assembly\\versions\\figure-01-arial-panel-a-20261113\\frame-evidence-20261202.json",
+          "sha256": "7edb36725f14f2402b92fa28b5a0fed0636e373d66943664dd9d0717a76a6a44"
         },
         "whole_figure_frozen": false,
-        "embedded_svg_sha256": "650503b4f19c25fb884d2789a869a7c65e3125acae738a6fd798eae26b5f06af",
+        "embedded_svg_sha256": "3c29771e4941c2bcd9d1f700c48ec13448c6f2bac101310cb9546bbc627aa2ea",
         "publication_size_mm": [
           136.0,
           163.69779259402225
@@ -132,34 +126,23 @@
       {
         "id": "fig2",
         "state": {
-          "path": "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/docs/paper/figures/figure-02/current-state.json",
-          "sha256": "0f87f870ce014d4374e02e58a4840e50ed228ffe63a0a65e5373361a59ab4b0b"
+          "path": "C:\\Users\\joaquim\\Documents\\ClassicalConditioning\\docs\\paper\\figures\\figure-02\\current-state.json",
+          "sha256": "ca6aa0e2b5a6028d10dc847bbdf9cf775fba44405a0a4582507b4d378bbe83f6"
         },
         "svg": {
-          "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/current/figure2-current-minimal.svg",
-          "sha256": "77ab024fdd88ff198a4b4ca62666835cff8a019f75145fa57325520a86c66d9c"
+          "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-cs-guides-20261031/figure.svg",
+          "sha256": "07ae96d0e49c1cb8122a93fe6bd897ad7043c52e475ed41da6337e221bf3ae3c"
         },
         "legend": {
-          "path": "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/docs/paper/figures/figure-02/legend.md",
-          "sha256": "b60564c6e7abde8691374c6fe4a93de66b68c8c8f505465030df92cc4fe1b139",
-          "panel_ids": [
-            "A",
-            "B",
-            "C",
-            "D",
-            "E",
-            "F",
-            "G",
-            "H",
-            "I"
-          ]
+          "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-cs-guides-20261031/legend.md",
+          "sha256": "72316ad3202eff50bedc8c1986560a33a55f052ac887f93fd099c82010b901cf"
         },
         "layout_frames": {
-          "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-stats-separators-20261029/layout-evidence.json",
-          "sha256": "95de93adc996b4bedc74a758e095bbc371fe3f6a68bc87d9f9883a0dfdf79836"
+          "path": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\assembly\\versions\\figure-02-cs-guides-20261031\\frame-evidence-20261202.json",
+          "sha256": "a835106f7cc30f0b60773cae3cb271355b7e94d4ba1ba2da725f0d67cc924d61"
         },
         "whole_figure_frozen": false,
-        "embedded_svg_sha256": "392c2b1dc17f4bf1fee5ce3c7df2c5dddb16d412dcd13ad5cda1d0d0844867df",
+        "embedded_svg_sha256": "a3c4c476d0f40be35ea145deb01a0c350c686dbd839a24c21bf8b5ae1c30f5a0",
         "publication_size_mm": [
           159.0,
           156.46844886241664
@@ -167,12 +150,12 @@
       }
     ],
     "builder": {
-      "path": "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/scripts/paper/shared/collection.py",
+      "path": "C:\\Users\\joaquim\\Documents\\ClassicalConditioning\\scripts\\paper\\shared\\collection.py",
       "sha256": "cc9f9445b7d505969ac720ae5764bc0c5c0017abbe2880265009eef07775be76"
     },
     "layout_policy": {
-      "path": "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/configs/paper-figures/layout-frames.json",
-      "sha256": "d77e8b94880f60d255ecd2772043b67414bad0ce7b08a297aeee01e6c632db3c"
+      "path": "C:\\Users\\joaquim\\Documents\\ClassicalConditioning\\configs\\paper-figures\\figure-elements.json",
+      "sha256": "bada9418bad90ef997df548a435ac82cdbbf92862fbe9814a0821060342926b8"
     },
     "scientific_status": "Presentation collection; scope-specific freezes remain authoritative"
   },

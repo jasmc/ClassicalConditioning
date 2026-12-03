@@ -547,7 +547,7 @@ class Catalogue:
 BROWSER_CSS = """
 body{margin:0;background:#f7f5ef;color:#20272b;font:17px/1.5 system-ui,sans-serif}
 main{max-width:1500px;margin:auto;padding:24px}a{color:#125b76}h1{margin:.5em 0}
-.controls{position:sticky;top:0;background:#f7f5ef;padding:12px 0;z-index:2;border-bottom:1px solid #d4d8d5}
+.controls{background:#f7f5ef;padding:12px 0;border-bottom:1px solid #d4d8d5}
 .buttons{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}button,input{font:inherit}
 button{padding:7px 12px;border:1px solid #9eaaa9;border-radius:6px;background:white;color:#20272b;cursor:pointer}
 button[aria-pressed=true]{background:#125b76;color:white;border-color:#125b76}button:focus-visible{outline:3px solid #d58324;outline-offset:2px}
@@ -566,26 +566,38 @@ const scopes=document.getElementById('scopes'),families=document.getElementById(
 const related=document.getElementById('related');
 const art=document.getElementById('artwork'),legend=document.getElementById('legend'),title=document.getElementById('version-title'),status=document.getElementById('status'),sources=document.getElementById('sources');
 const prev=document.getElementById('previous'),next=document.getElementById('next'),current=document.getElementById('current'),search=document.getElementById('search');
-let scope='',family='',selected=null;
+let scope='',family='',selected=null,view='all';
+function displayLabel(value){return /\s/.test(value)?value:value.replace(/_+/g,' ').replace(/(?<=[A-Za-z])-(?=[A-Za-z])/g,' ');}
 function button(label,pressed,action){const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',String(pressed));b.onclick=action;return b;}
-function available(){return data.versions.filter(v=>v.scope===scope&&v.family===family);}
-function filtered(){const q=search.value.trim().toLowerCase();return available().filter(v=>(v.label+' '+v.status).toLowerCase().includes(q));}
+function category(v){return view==='all'||(view==='working'?v.selected:view==='retained'?!v.selected&&v.role==='version':v.role!=='version');}
+function available(){return data.versions.filter(v=>v.scope===scope&&v.family===family&&category(v));}
+function setView(id){view=id;const candidates=data.versions.filter(v=>v.scope===scope&&category(v));if(!candidates.some(v=>v.family===family))family=candidates[0]?.family||'';if(!selected||!candidates.some(v=>v.id===selected.id&&v.family===family))selected=candidates.find(v=>v.family===family)||null;search.value='';render();}
+function filtered(){const q=search.value.trim().toLowerCase();return available().filter(v=>(v.label+' '+displayLabel(v.label)+' '+v.family+' '+displayLabel(v.family)+' '+v.status).toLowerCase().includes(q));}
+function versionLabel(v){const label=displayLabel(v.label);const count=available().filter(x=>displayLabel(x.label)===label).length;return label+(count>1?' · '+v.format+' · '+v.id.slice(0,8):'')+(v.selected?' · working':'');}
 function link(text,href,download=false){const a=document.createElement('a');a.textContent=text;a.href=href;if(download)a.setAttribute('download','');return a;}
 function address(){const p=new URLSearchParams({scope,family});if(selected)p.set('version',selected.id);const hash='#'+p.toString();if(location.hash!==hash)history.pushState(null,'',hash);}
 function render(push=true){
+ document.getElementById('view-filter').replaceChildren(...[['all','All versions'],['working','Working views'],['retained','Retained versions'],['supporting','Supporting and reference views']].map(([id,label])=>button(label,id===view,()=>setView(id))));
  scopes.replaceChildren(...data.scopes.map(s=>button(s.label,s.id===scope,()=>chooseScope(s.id))));
- const fs=[...new Set(data.versions.filter(v=>v.scope===scope).map(v=>v.family))];
- families.replaceChildren(...fs.map(f=>button(f,f===family,()=>{family=f;selected=available().find(v=>v.selected)||null;render();})));
- versions.replaceChildren(...filtered().map(v=>{const b=button(v.label,selected?.id===v.id,()=>{selected=v;render();});b.dataset.version=v.id;return b;}));
+ const fs=[...new Set(data.versions.filter(v=>v.scope===scope&&category(v)).map(v=>v.family))];
+ families.replaceChildren(...fs.map(f=>button(displayLabel(f)+(data.versions.some(v=>v.scope===scope&&v.family===f&&v.selected)?' · working':''),f===family,()=>{family=f;selected=available().find(v=>v.selected)||available()[0]||null;search.value='';render();})));
+ versions.replaceChildren(...filtered().map(v=>{const b=button(versionLabel(v),selected?.id===v.id,()=>{selected=v;render();});b.dataset.version=v.id;return b;}));
  art.replaceChildren();sources.replaceChildren();legend.textContent='';
  related.replaceChildren(...(data.scopes.find(s=>s.id===scope)?.related||[]).map(s=>button('Open joint '+data.scopes.find(x=>x.id===s).label,false,()=>chooseScope(s))));
  if(selected){
-  title.textContent=selected.label;status.textContent=selected.status+' · '+selected.scope_label;
+  title.textContent=displayLabel(selected.label);status.textContent=selected.status+' · '+selected.scope_label;
+  const original=document.createElement('p');original.textContent='Original label: '+selected.label+' · Family: '+selected.family;sources.append(original);
   if(selected.format==='.pdf'){const el=document.createElement('iframe');el.title=selected.label;el.src=selected.url;art.append(el);}
   else{const el=document.createElement('img');el.alt=selected.label;el.src=selected.url;art.append(el);}
-  legend.textContent=selected.legend.text||'No saved legend association was recorded for this view. The exact original is linked below.';
-  sources.append(link('Original source',selected.source_url),document.createTextNode(' · '),link('Download saved artwork',selected.url,true));
+  legend.textContent=selected.legend.text||'No saved legend association was recorded for this view.';
+  if(selected.source_url)sources.append(link('Original source',selected.source_url),document.createTextNode(' · '));
+  else sources.append(document.createTextNode(selected.source.unavailable_reason+' · '));
+  sources.append(link('Download saved artwork',selected.url,true));
   if(selected.legend_url)sources.append(document.createTextNode(' · '),link('Legend source',selected.legend_url));
+  else if(selected.legend.text){
+   const caption=link('Download saved caption','data:text/plain;charset=utf-8,'+encodeURIComponent(selected.legend.text));
+   caption.download=selected.id+'-caption.txt';sources.append(document.createTextNode(' · '),caption);
+  }
   const small=document.createElement('small');small.textContent=' Source identity '+selected.source.sha256+'; artwork '+selected.artifact_sha256+'.';sources.append(document.createElement('br'),small);
  }else{title.textContent='Choose a saved version';status.textContent='No working version is selected for this family. Browsing does not select science.';}
  const list=filtered(),i=selected?list.findIndex(v=>v.id===selected.id):-1;prev.disabled=i<=0;next.disabled=i<0||i>=list.length-1;
@@ -593,13 +605,13 @@ function render(push=true){
  document.getElementById('count').textContent=filtered().length+' version buttons in this family';
  if(push)address();
 }
-function chooseScope(s){scope=s;const vs=data.versions.filter(v=>v.scope===scope);selected=vs.find(v=>v.selected)||null;family=selected?.family||vs[0]?.family||'';search.value='';render();}
+function chooseScope(s){scope=s;view='all';const vs=data.versions.filter(v=>v.scope===scope);selected=vs.find(v=>v.selected)||null;family=selected?.family||vs[0]?.family||'';search.value='';render();}
 function move(n){const list=filtered(),i=selected?list.findIndex(v=>v.id===selected.id):-1;if(i>=0&&i+n>=0&&i+n<list.length){selected=list[i+n];render();versions.querySelector('[aria-pressed=true]')?.focus();}}
 prev.onclick=()=>move(-1);next.onclick=()=>move(1);
-current.onclick=()=>{selected=data.versions.find(v=>v.scope===scope&&v.selected)||null;if(selected)family=selected.family;search.value='';render();};
+current.onclick=()=>{view='all';selected=data.versions.find(v=>v.scope===scope&&v.selected)||null;if(selected)family=selected.family;search.value='';render();};
 search.oninput=()=>render(false);
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowRight'?1:-1);}});
-function restore(){const p=new URLSearchParams(location.hash.slice(1));scope=data.scopes.some(s=>s.id===p.get('scope'))?p.get('scope'):(data.scopes[0]?.id||'assembly');
+function restore(){view='all';search.value='';const p=new URLSearchParams(location.hash.slice(1));scope=data.scopes.some(s=>s.id===p.get('scope'))?p.get('scope'):(data.scopes[0]?.id||'assembly');
  const vs=data.versions.filter(v=>v.scope===scope),wanted=vs.find(v=>v.id===p.get('version'));
  selected=wanted||(!p.has('family')?vs.find(v=>v.selected):null)||null;
  family=selected?.family||(vs.some(v=>v.family===p.get('family'))?p.get('family'):vs[0]?.family||'');render(false);}
@@ -617,22 +629,38 @@ def scope_label(value):
 def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=()):
     page_path=outputs/f'figures/figure-{number:02}/INDEX.html' if number else outputs/'shared/INDEX.html'
     def url(path):
-        logical_root = Path('/Volumes/JOAQUIM')
-        if os.name == 'nt' and path.is_relative_to(logical_root):
-            path = joaquim_root() / path.relative_to(logical_root)
+        reference = normalized_reference(path)
+        if reference == '/Volumes/JOAQUIM' or reference.startswith('/Volumes/JOAQUIM/'):
+            path = relocated_external_directory(reference)
         elif os.name == 'nt' and not path.is_absolute():
-            reference = Path(normalized_reference(path))
+            reference = Path(reference)
             path = reference.absolute() if reference.anchor else REPOSITORY / reference
         if path.drive and path.drive.casefold() != page_path.drive.casefold():
             return path.as_uri()
         return quote(Path(os.path.relpath(path, page_path.parent)).as_posix(), safe='/._-')
+    # An HTML view may reuse a different version's original SVG as its preview.
+    # A moved source is usable for that view only at its recorded artwork hash.
+    recovered_previews = {(v['source']['path'], v['source']['sha256']): v['source']['recovered_path']
+                          for v in catalogue['versions'] if v['source'].get('recovered_path')}
     entries=[]
     for entry in catalogue['versions']:
         if (number and number not in entry['figures']) or (not number and entry['figures']):continue
         e=dict(entry);preview=Path(e['preview'])
-        if not preview.is_absolute():preview=outputs/'review-library'/preview
-        e.update(url=url(preview),source_url=url(Path(e['source']['path'])),scope_label=scope_label(e['scope']),
-                 legend_url=url(Path(e['legend']['path'])) if e['legend'].get('path') else None)
+        source = e['source']
+        source_path = (resolve_artifact(source['recovered_path'], expected_sha256=source['sha256'], allow_historical=False)
+                       if source.get('recovered_path') else source['path'])
+        legend = e['legend']
+        legend_path = (resolve_artifact(legend['recovered_path'], expected_sha256=legend['sha256'], allow_historical=False)
+                       if legend.get('recovered_path') else legend.get('path'))
+        recovered_preview = recovered_previews.get((e['preview'], e['artifact_sha256']))
+        if recovered_preview:
+            preview = resolve_artifact(recovered_preview, expected_sha256=e['artifact_sha256'], allow_historical=False)
+        elif preview == Path(source['path']):
+            preview = Path(source_path)
+        elif not preview.anchor:
+            preview = outputs/'review-library'/preview
+        e.update(url=url(preview), source_url=None if source.get('unavailable_reason') else url(Path(source_path)),
+                 scope_label=scope_label(e['scope']), legend_url=url(Path(legend_path)) if legend_path else None)
         entries.append(e)
     scope_set={e['scope'] for e in entries}
     for s in list(scope_set):
@@ -641,13 +669,21 @@ def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=())
     metadata=dict(figure=number,scopes=[dict(id=s,label=scope_label(s),related=[g for g in scopes if s.startswith('panel-') and g.startswith('panels-') and s[6:] in g[7:].split('-')]) for s in scopes],versions=entries)
     nav=' · '.join(f'<a href="{url(outputs/f"figures/figure-{n:02}/INDEX.html")}">Figure {n}</a>' for n in figure_links)
     # All files remain discoverable, including sources that are not artwork versions.
-    inventory=[]
+    inventory=[]; archive_groups={}
     for row in catalogue['inventory']:
         if not row.get('path') or 'relative_path' not in row:continue
         p=Path(row['path'])
         if number and f'figure-{number:02}' not in p.parts:continue
         if not number and 'shared' not in p.parts:continue
-        inventory.append('<li><a href="'+url(p)+'">'+html.escape(row['relative_path'])+'</a> <small>'+html.escape(row['role'])+'</small></li>')
+        if row.get('archive_member'):
+            archive_groups.setdefault(row['archive_path'],[]).append(row)
+            continue
+        target=Path(row.get('archive_path',row['path']))
+        member=('; ZIP member: '+row['archive_member']) if row.get('archive_member') else ''
+        inventory.append('<li><a href="'+url(target)+'">'+html.escape(row['relative_path'])+'</a> <small>'+html.escape(row['role']+member)+'</small></li>')
+    for archive_path,rows in archive_groups.items():
+        members=''.join('<li>'+html.escape(r['archive_member'])+' <small>SHA-256 '+html.escape(r['sha256'])+'</small></li>' for r in rows)
+        inventory.append('<li><a href="'+url(Path(archive_path))+'">Supporting archive ZIP</a> <details><summary>'+str(len(rows))+' archived members</summary><ul>'+members+'</ul></details></li>')
     gaps=[r for r in catalogue['documented_gaps'] if r['figure']==number]
     gap_html=''.join('<li>'+html.escape(r['label']+': '+r['reason'])+'</li>' for r in gaps)
     issues=[]
@@ -657,11 +693,13 @@ def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=())
             issues.append('<li>'+html.escape(row.get('reason',row.get('role','Unresolved'))+': '+row.get('source',row.get('original',''))+((' #'+row['locator']) if row.get('locator') else ''))+'</li>')
     encoded=json.dumps(metadata,ensure_ascii=False).replace('<','\\u003c')
     page_title='Figure '+str(number) if number else 'Shared and reference artwork'
+    from scripts.reviews.frozen_navigation import frozen_navigation
     content=f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{page_title} · versions and panels</title><style>{BROWSER_CSS}</style>
 <main><nav><a href="{url(outputs/'START-HERE.html')}">All figures</a> · {nav}</nav><h1>{page_title}</h1>
-<p>Choose a scope, family and saved version. One version is shown at a time; current artwork remains controlled by scoped repository state.</p>
+<p>Choose a scope, family and saved version. Working views are marked; retained versions and supporting or reference views can be filtered separately. Original labels are searchable and shown with the sources. Current artwork remains controlled by scoped repository state.</p>
+{frozen_navigation(number,catalogue['versions'],REPOSITORY,url)}
 <div class="controls"><div id="scopes" class="buttons" role="group" aria-label="Figure scope"></div><div id="families" class="buttons" role="group" aria-label="Version family"></div>
-<label>Find a version <input id="search" type="search"></label><div id="versions" class="buttons version-buttons" role="group" aria-label="Saved versions"></div>
+<div id="view-filter" class="buttons" role="group" aria-label="Working and retained versions"></div><label>Find a version <input id="search" type="search"></label><div id="versions" class="buttons version-buttons" role="group" aria-label="Saved versions"></div>
 <button id="previous" type="button">Previous version</button> <button id="next" type="button">Next version</button> <button id="current" type="button">Selected working view</button> <small id="count" aria-live="polite"></small></div>
 <div id="related" class="buttons" aria-label="Related joint-panel versions"></div><section class="workspace" aria-label="Selected version"><h2 id="version-title"></h2><p id="status"></p><div id="artwork"></div><h3>Associated legend / saved context</h3><div id="legend"></div><details><summary>Original and downloads</summary><p id="sources"></p></details></section>
 {reading_html}<details><summary>All retained files for this figure</summary><ul>{''.join(inventory)}</ul></details>

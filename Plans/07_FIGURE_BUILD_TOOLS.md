@@ -319,6 +319,8 @@ repository Actions disabled; all relevant checks are local.
 
 #### Immediate verification and delivery follow-up
 
+Steps 1–2 below were completed on 28 October 2026. The [28 October publication record](../records/figure-reviews/figure-02/canvas-visibility-publication-20261028.json) documents their verification and publication. Continue with step 3.
+
 1. Resolve the [canvas-overdraw candidate](../records/figure-reviews/figure-02/canvas-overdraw-20261025.json)
    through its manifest and [supported preparation/measurement route](../docs/running-analysis/figure2-canvas-repair.md).
    Authenticate current state, candidate and source hashes. Collect fresh exact

@@ -30,6 +30,32 @@ def browser(data):
 
 
 class LayoutFrameTests(unittest.TestCase):
+    def test_frame_refresh_guards_state_and_measured_artwork(self):
+        from scripts.paper.shared.refresh_frame_evidence import refresh
+        s=spec();s['calibration']=False;s['inset_mm']=1.0;data=svg(s)
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);art=root/'figure.svg';art.write_bytes(data)
+            old=root/'old.json';old.write_text('{}')
+            state_path=root/'state.json'
+            state={'default_display':'draft','draft':{'working_svg':{'path':str(art),'sha256':f.sha(data)},
+                   'layout_frames':{'path':str(old),'sha256':f.sha(old.read_bytes())}}}
+            state_path.write_text(json.dumps(state));start=f.sha(state_path.read_bytes())
+            measured=root/'browser.json';measured.write_text(json.dumps(browser(data)))
+            output=root/'fresh.json'
+            with self.assertRaisesRegex(ValueError,'Starting figure state changed'):
+                refresh(state_path,'0'*64,measured,output)
+            wrong=browser(data);wrong['artifact_sha256']='0'*64;measured.write_text(json.dumps(wrong))
+            with self.assertRaisesRegex(ValueError,'Stale/mismatched browser artifact_sha256'):
+                refresh(state_path,start,measured,output)
+            self.assertFalse(output.exists());self.assertEqual(f.sha(state_path.read_bytes()),start)
+            measured.write_text(json.dumps(browser(data)))
+            refresh(state_path,start,measured,output)
+            saved=json.loads(state_path.read_bytes())
+            self.assertEqual(saved['draft']['working_svg'],state['draft']['working_svg'])
+            self.assertEqual(saved['draft']['frame_evidence_refreshes'][0]['previous'],state['draft']['layout_frames'])
+            self.assertEqual(json.loads(output.read_bytes())['status'],'passed')
+            self.assertEqual(art.read_bytes(),data)
+
     def test_spacing_requires_equal_measured_gaps_even_when_margins_pass(self):
         s=spec();s['data_axes']=[{'id':p,'element_id':p} for p in ('A','B','C')]
         s['spacing_groups']=[dict(id='related-ABC',target='data_axes',axis='x',ids=['A','B','C'],minimum_gap_mm=2)]

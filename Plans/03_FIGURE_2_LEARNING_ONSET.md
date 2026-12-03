@@ -93,6 +93,8 @@ onset designs remain in Git history; this plan owns the current exit gate.
 
 ## GAMM exploration — 2026-10-18
 
+For the author reading order, panel-specific evidence and choices across G/H/I, see [Plan 3.1](03.1_FIGURE_2_ALTERNATIVE_ANALYSES.md#author-reading-order-and-decision). The Delay pilot below supplies the starting comparison.
+
 **Purpose:** test whether a hierarchical generalized additive mixed model
 (GAMM) improves population inference for Delay versus Control, particularly
 around rapid acquisition and the Training–Test transition. This is a bounded

@@ -17,6 +17,7 @@ class ResolutionSession:
     """Operation-local parsed metadata; final checks always read fresh bytes."""
     def __init__(self):
         self.metadata = {}
+        self.parsed_indexes = {}
 
     def __enter__(self):
         self.token = _resolution_session.set(self)
@@ -160,6 +161,17 @@ def _external_directories(index: str, mtime_ns: int, size: int):
             _read_json(Path(index)).get('external_directory_moves', {}).items()}
 
 
+def _session_index(kind, index, info):
+    session = _resolution_session.get()
+    function = _external_directories if kind == 'directories' else _external_moves
+    if session is None:
+        return function(str(index), info.st_mtime_ns, info.st_size)
+    key = (kind, str(index.resolve()))
+    if key not in session.parsed_indexes:
+        session.parsed_indexes[key] = function.__wrapped__(str(index), info.st_mtime_ns, info.st_size)
+    return session.parsed_indexes[key]
+
+
 def relocated_external_directory(value: str | Path, *, repo: Path = REPOSITORY) -> Path:
     """Translate a recorded directory for supported readers/output defaults.
 
@@ -175,7 +187,7 @@ def relocated_external_directory(value: str | Path, *, repo: Path = REPOSITORY) 
     if not index.is_file():
         return _host_external(text)
     info = index.stat()
-    moves = (_external_directories.__wrapped__(str(index), info.st_mtime_ns, info.st_size) if _resolution_session.get() is not None else _external_directories(str(index), info.st_mtime_ns, info.st_size))
+    moves = _session_index('directories', index, info)
     return _host_external(relocate_directory_reference(text, moves))
 
 
@@ -186,8 +198,14 @@ def relocate_directory_reference(text, moves):
         if text in seen:
             raise ValueError('External directory relocation cycle: ' + text)
         seen.add(text)
-        old = next((p for p in sorted(moves, key=len, reverse=True)
-                    if text == p or text.startswith(p + '/')), None)
+        # A matching prefix must end at a path boundary. Walk ancestors from
+        # longest to shortest rather than sorting the complete move map for
+        # every item in a large browser inventory.
+        old = text
+        while old and old not in moves:
+            old = old.rpartition('/')[0]
+        if not old:
+            old = None
         if old is None:
             return text
         target = PurePosixPath(moves[old])
@@ -214,8 +232,8 @@ def relocated_external_path(value: str | Path, *, repo: Path = REPOSITORY,
     if not index.is_file():
         return _host_external(text)
     info = index.stat()
-    moves = (_external_moves.__wrapped__(str(index), info.st_mtime_ns, info.st_size) if _resolution_session.get() is not None else _external_moves(str(index), info.st_mtime_ns, info.st_size))
-    directories = (_external_directories.__wrapped__(str(index), info.st_mtime_ns, info.st_size) if _resolution_session.get() is not None else _external_directories(str(index), info.st_mtime_ns, info.st_size))
+    moves = _session_index('moves', index, info)
+    directories = _session_index('directories', index, info)
     seen = set()
     identity, size = expected_sha256, None
     while True:
@@ -268,8 +286,11 @@ def resolve_artifact(value: str | Path, *, expected_sha256: str | None = None,
             relative = Path(entry['relative_path'])
             if relative.is_absolute() or PureWindowsPath(entry['relative_path']).drive or '..' in PurePosixPath(entry['relative_path'].replace('\\', '/')).parts:
                 raise ValueError('Invalid verified artifact location')
-            exact = relocated_external_path(Path(entry['archive_root']) / relative,
-                                            repo=repo, expected_sha256=expected_sha256)
+            recorded = normalized_reference(Path(entry['archive_root']) / relative, repo)
+            target = Path(recorded)
+            if not PurePosixPath(recorded).is_absolute() and not PureWindowsPath(recorded).drive:
+                target = repo / target
+            exact = relocated_external_path(target, repo=repo, expected_sha256=expected_sha256)
             if not exact.is_file():
                 raise FileNotFoundError(f'Artifact unavailable: {value}, SHA-256 {expected_sha256}. Connect JOAQUIM; the verified version is at {exact}.')
             if sha256(exact) != expected_sha256:
@@ -283,7 +304,7 @@ def resolve_artifact(value: str | Path, *, expected_sha256: str | None = None,
         for entry in studies['entries']:
             if key != entry['reference']:
                 continue
-            root = _host_external(studies['root'])
+            root = relocated_external_directory(studies['root'], repo=repo)
             relative = Path(entry['path'])
             candidate = relocated_external_path(str(PurePosixPath(studies['root']) / relative.as_posix()), repo=repo,
                                                   expected_sha256=expected_sha256 or entry['sha256'])
@@ -390,7 +411,7 @@ def external_output(relative: str | Path) -> Path:
     if not part.parts or part.is_absolute() or PureWindowsPath(relative).drive or '..' in part.parts:
         raise ValueError('Output name must be a relative path without parent traversal')
     configured = os.environ.get('CLASSICAL_CONDITIONING_ARTIFACT_ROOT')
-    root = Path(configured).expanduser().resolve() if configured else _host_external('/Volumes/JOAQUIM/ClassicalConditioning Outputs/current')
+    root = Path(configured).expanduser().resolve() if configured else relocated_external_directory('/Volumes/JOAQUIM/ClassicalConditioning Outputs/current')
     if root == REPOSITORY or REPOSITORY in root.parents:
         raise ValueError('Permanent outputs must be outside the repository')
     # An explicitly configured root must already exist: an unavailable volume is not fabricated.

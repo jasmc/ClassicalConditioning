@@ -1,6 +1,6 @@
 # External storage and archive procedure
 
-Open `ClassicalConditioning/START-HERE.html` from the JOAQUIM drive entry for all five storage roles. Its figure-library link opens the generated version browser. Follow the linked physical roots when resolving existing records.
+Open `Analysis + Paper/START-HERE.html` on JOAQUIM for all five storage roles. Its figure-library link opens the generated version browser. Follow the linked physical roots when resolving existing records.
 
 Permanent media, HTML reviews, numerical payloads and superseded candidate code belong on JOAQUIM. One self-contained review embeds requested versions, legends and provenance; one recorded working SVG per frozen/draft state is permitted by the figure workflow. Temporary previews are removed after verification.
 
@@ -23,7 +23,11 @@ historical material and recovery evidence. Existing frozen and path-bound
 dependencies remain protected. The [pipeline directory contract](../running-analysis/outputs-and-provenance.md#directory-contract)
 defines the contents of each processed project.
 
-The figure-led destination is `ClassicalConditioning Outputs/figures/figure-NN/`.
+Author SSD disposition, 2 December 2026. Keep the 14 increasing-trace recordings (historical `Raw Data/incTrace`, 42 acquisition files) off JOAQUIM, including during restores and synchronization. This applies only to JOAQUIM. Historical manifests identify the recordings. Fixed 3sTrace and fixed 10sTrace are distinct protocols.
+
+The physical role folders are under `Analysis + Paper/`. Historical volume-root references resolve through the recorded directory relocations; the environment variable below identifies the volume root, not the project folder. Direct readers that bypass the resolver need their own path update and verification.
+
+The figure-led destination is `Analysis + Paper/ClassicalConditioning Outputs/figures/figure-NN/`.
 Each populated assembly, individual panel or inseparable joint-panel scope owns
 `current/`, `versions/` and `studies/` as needed. Shared studies and cross-figure
 reviews live under `Outputs/shared/`. Scoped repository state still selects
@@ -60,6 +64,14 @@ or corrupt payloads fail. The transfer inventories stay immutable, and
 audit exceptions cannot weaken those mutation safeguards.
 
 ## Figure-led storage and lifecycle
+
+For a new saved trial, use its figure and panel or assembly folder, then name
+the version for the change being compared. For example, a new Figure 2 G trial
+comparing confidence bands could live under
+`figures/figure-02/panel-g/versions/2026-12-02-confidence-bands/`.
+Keep its artwork, legend and inputs identifiable together using the owning
+figure procedure. Historical names and browser IDs remain valid references.
+Record a change of working or frozen status in its scoped state or selection.
 
 Author approved these conventions on 27 October 2026:
 

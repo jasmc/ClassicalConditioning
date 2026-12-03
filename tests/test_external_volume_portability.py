@@ -44,6 +44,23 @@ class ExternalVolumePortabilityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'mismatch'):
             resolve_artifact(r'J:\old.svg', repo=self.repo, expected_sha256=digest)
 
+    def test_project_home_roles_keep_volume_root_and_historical_chains(self):
+        roles = ('Raw Data', 'Digested Data', 'ClassicalConditioning Outputs', 'ClassicalConditioning-Archive')
+        moves = {f'/Volumes/JOAQUIM/{role}': f'/Volumes/JOAQUIM/Analysis + Paper/{role}' for role in roles}
+        moves['/Volumes/JOAQUIM/ClassicalConditioning Outputs/old'] = '/Volumes/JOAQUIM/ClassicalConditioning Outputs/current'
+        self.write_index(external_directory_moves=moves)
+        for role in roles:
+            with self.subTest(role=role):
+                target = self.volume / 'Analysis + Paper' / role / 'item'
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b'role')
+                for ref in (f'/Volumes/JOAQUIM/{role}/item', f'J:/{role}/item', str(target)):
+                    self.assertEqual(resolve_artifact(ref, repo=self.repo, expected_sha256=artifacts.sha256(target)), target)
+        self.assertEqual(relocated_external_directory('/Volumes/JOAQUIM/ClassicalConditioning Outputs/old', repo=self.repo),
+                         self.volume / 'Analysis + Paper/ClassicalConditioning Outputs/current')
+        with self.assertRaisesRegex(ValueError, 'mismatch'):
+            resolve_artifact('J:/Raw Data/item', repo=self.repo, expected_sha256='0' * 64)
+
     def test_directory_only_chains_and_historical_pc_alias(self):
         dest = self.volume / 'figures/current/file.svg'
         dest.parent.mkdir(parents=True)
@@ -139,6 +156,21 @@ class ExternalVolumePortabilityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Active artifact'):
             resolve_artifact('working.svg', expected_sha256=expected, repo=self.repo, allow_historical=False)
         self.assertEqual(active.read_bytes(), b'manual edit')
+
+    def test_verified_location_in_historical_checkout_uses_current_repo(self):
+        original = self.repo / 'records/saved.svg'
+        original.write_bytes(b'original')
+        expected = artifacts.sha256(original)
+        policy = self.repo / 'docs/project-maintenance/structure-policy.json'
+        policy.parent.mkdir(parents=True)
+        policy.write_text(json.dumps({'recorded_repository_roots': ['/old/Analysis']}))
+        (self.index.parent / 'verified-artifact-locations.json').write_text(json.dumps({'entries': [{
+            'references': ['panel.svg'], 'sha256': expected,
+            'archive_root': '/old/Analysis/records', 'relative_path': 'saved.svg'}]}))
+        self.assertEqual(resolve_artifact('panel.svg', repo=self.repo, expected_sha256=expected), original)
+        original.write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, 'mismatch'):
+            resolve_artifact('panel.svg', repo=self.repo, expected_sha256=expected)
 
     def test_windows_reference_can_request_exact_historical_mac_identity(self):
         original = self.volume / 'original.svg'

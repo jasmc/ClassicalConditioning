@@ -163,6 +163,8 @@ calibration gates; it does not select a new primary model.
 
 ### 2.5 Match models to outcome families
 
+For Figure 2 G/H/I, use the [outcome and model comparison](03.1_FIGURE_2_ALTERNATIVE_ANALYSES.md#author-reading-order-and-decision) to distinguish smoothing choices from response-family choices and to document any change of estimand before Gate S.
+
 - Continuous positive activity/intensity: assess log-normal, Gamma, or another
   justified positive model; a Gaussian LME requires acceptable residuals.
 - Movement probability/occupancy: use binomial information with fish clustering

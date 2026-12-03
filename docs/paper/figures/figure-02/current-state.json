@@ -871,8 +871,8 @@
       "A_native_scale": 1
     },
     "layout_frames": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-stats-separators-20261029/layout-evidence.json",
-      "sha256": "95de93adc996b4bedc74a758e095bbc371fe3f6a68bc87d9f9883a0dfdf79836"
+      "path": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\assembly\\versions\\figure-02-cs-guides-20261031\\frame-evidence-20261202.json",
+      "sha256": "a835106f7cc30f0b60773cae3cb271355b7e94d4ba1ba2da725f0d67cc924d61"
     },
     "effective_presentation": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-cs-guides-20261031/effective-presentation.json",
@@ -1310,7 +1310,18 @@
         "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-cs-guides-20261031/starting-state.json",
         "sha256": "01d60fb757358c4cf42293f6d4fd2f4d5efa3d4b9c1eb41a54cd9c5317860537"
       }
-    }
+    },
+    "frame_evidence_refreshes": [
+      {
+        "previous": {
+          "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-stats-separators-20261029/layout-evidence.json",
+          "sha256": "95de93adc996b4bedc74a758e095bbc371fe3f6a68bc87d9f9883a0dfdf79836"
+        },
+        "svg_sha256": "07ae96d0e49c1cb8122a93fe6bd897ad7043c52e475ed41da6337e221bf3ae3c",
+        "browser_report_sha256": "9ee7497b265918ed9d78d78f864118ba3700a8d728b48472aae7bace8760dd59",
+        "scope": "Frame measurements only; no artwork or scientific selection changed"
+      }
+    ]
   },
   "presentation_lock": {
     "status": "unlocked-new-scientific-draft",

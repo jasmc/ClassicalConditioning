@@ -19,7 +19,7 @@ preserved. It neither recalculates science nor repacks the artwork.
 
 ## Saved candidate and evidence
 
-The [candidate review](</Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v02/review.html>)
+The [candidate review](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v02/review.html>)
 and matching editable SVG live on JOAQUIM under
 `ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/`.
 That directory holds the pre-edit ticket, exact original history, implementation

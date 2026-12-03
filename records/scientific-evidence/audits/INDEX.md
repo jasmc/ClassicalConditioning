@@ -5,6 +5,7 @@ These records establish observations and evidence, not new author approval or cu
 | Record | Evidence |
 |---|---|
 | [Native capture time, 3 December 2026](2026-12-03-native-capture-clock.md) | Recording suitability, Figure 1G replay, boundary checks, regeneration and limitations |
+| [Current and legacy behavioral analysis, 3 December 2026](2026-12-03-behavioral-code/README.md) | Source routes, eligibility, estimators and handoffs for all nine numbered scripts |
 | [Major Analysis Issues](01_ANALYSIS_FINDINGS.md) | Findings, scientific limitations or reproduction/schema reference |
 | [Analysis Issues: Notes, Evidence, and Plan Traceability](02_ISSUE_REGISTER.md) | Findings, scientific limitations or reproduction/schema reference |
 | [Critique of the Inherited Imaging Pipeline](03_IMAGING_PIPELINE_CRITIQUE.md) | Findings, scientific limitations or reproduction/schema reference |

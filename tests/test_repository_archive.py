@@ -29,7 +29,7 @@ class ArchiveTests(unittest.TestCase):
         return archive.transfer(self.manifest,self.repo,self.dest,check_mount=False)
 
     def test_missing_drive_changes_nothing(self):
-        with patch.object(archive.os.path,'ismount',return_value=False):
+        with patch.dict('os.environ', {'CLASSICAL_CONDITIONING_JOAQUIM_ROOT': ''}), patch.object(archive.os.path,'ismount',return_value=False):
             with self.assertRaises(FileNotFoundError): archive.transfer(self.manifest,self.repo,self.dest)
         self.assertTrue(self.source.exists()); self.assertFalse(self.dest.parent.exists())
 

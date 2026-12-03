@@ -58,6 +58,7 @@ def check(catalogue, repo=ROOT, outputs=OUTPUTS, archive=ARCHIVE, *, external=Fa
             return {'issues': [str(error)], 'groups': 0, 'entries': 0, 'checked': [], 'external': True}
     roots = {"repo": repo, "outputs": outputs, "archive": archive}
     issues, checked, ids = [], [], set()
+    historical_gaps = []
     groups = set()
     for group in catalogue["groups"]:
         if group["id"] in groups:
@@ -90,19 +91,28 @@ def check(catalogue, repo=ROOT, outputs=OUTPUTS, archive=ARCHIVE, *, external=Fa
                 issues.append(entry["id"] + ": " + str(error))
     if external and catalogue.get('version_browser') == 1:
         from scripts.reviews.ordered_library import verify_package
-        issues.extend(verify_package(outputs, sources=check_browser_sources))
+        issues.extend(verify_package(outputs, sources=check_browser_sources, historical_gaps=historical_gaps))
         model_path = outputs / 'review-library/versions.json'
         if check_browser_sources and model_path.is_file():
             from scripts.reviews.versions import source_files, GENERATED
-            from classical_conditioning.external_artifacts import normalized_reference
+            from classical_conditioning.external_artifacts import normalized_reference, resolve_artifact
             model = json.loads(model_path.read_bytes())
+            for row in model['inventory']:
+                if row.get('classification') and not row.get('archive_member'):
+                    try:
+                        target = resolve_artifact(row['path'], repo=repo, expected_sha256=row['sha256'],
+                                                  allow_historical=False)
+                        if target.stat().st_size != row['bytes']:
+                            raise ValueError('Classified size differs')
+                    except (KeyError, OSError, ValueError) as error:
+                        issues.append('Classified supporting file changed: ' + row['path'] + ' (' + str(error) + ')')
             def identity(storage, path):
                 value = normalized_reference(path, repo)
                 if value.startswith('/Volumes/JOAQUIM'):
                     value = str(relocated_external_directory(value, repo=repo))
                 return storage, value.replace('\\', '/')
             recorded = {identity(r['storage'], r['path']) for r in model['inventory']
-                        if r.get('storage') and r.get('path') and Path(r['path']).name not in GENERATED}
+                        if r.get('storage') and r.get('path') and not r.get('archive_member') and Path(r['path']).name not in GENERATED}
             observed = {identity(storage, str(path)) for storage, path in source_files(outputs.resolve(), archive.resolve())
                         if path.name not in GENERATED}
             for _, path in sorted(observed - recorded):
@@ -110,7 +120,7 @@ def check(catalogue, repo=ROOT, outputs=OUTPUTS, archive=ARCHIVE, *, external=Fa
             for _, path in sorted(recorded - observed):
                 issues.append('Inventoried browser source missing: ' + path)
     return {"issues": issues, "groups": len(groups), "entries": len(ids),
-            "checked": checked, "external": external}
+            "checked": checked, "external": external, "historical_gaps": historical_gaps}
 
 
 CSS = """body{font:17px/1.6 system-ui,sans-serif;color:#20272b;background:#f7f5ef;
@@ -269,18 +279,48 @@ def build(catalogue, output_root, archive_root=ARCHIVE, repo=ROOT):
     return publication
 
 
+def reconcile_request(request_path, output_root, archive_root):
+    """Apply one reviewed request to its authenticated starting publication."""
+    from classical_conditioning.external_artifacts import resolve_artifact
+    from scripts.reviews.incremental import reconcile_browser
+    request = json.loads(request_path.read_bytes())
+    source = resolve_artifact(request['classification_source'],
+                              expected_sha256=request['classification_sha256'], allow_historical=False)
+    classification = json.loads(source.read_bytes())['entries'] + request['additional_classifications']
+    rows = [dict(row, path=str(relocated_external_directory(row['path']))) for row in classification]
+    return reconcile_browser(
+        output_root, archive_root, ROOT, rows, request['transitions'], request['current_sources'],
+        relocated_external_directory(request['prior_model_path']),
+        [relocated_external_directory(path) for path in request['extra_views']],
+        classification_source=source, expected_publication_sha256=request['expected_publication_sha256'],
+        classification_sha256=request['classification_sha256'])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["check", "build"])
+    parser.add_argument("command", choices=["check", "build", "reconcile"])
+    parser.add_argument("--request", type=Path, help="Reviewed reconciliation request JSON")
     parser.add_argument("--catalogue", type=Path, default=CATALOGUE)
     parser.add_argument("--output-root", type=Path, default=OUTPUTS)
     parser.add_argument("--archive-root", type=Path, default=ARCHIVE)
     parser.add_argument("--external", action="store_true")
+    parser.add_argument("--pages-only", action="store_true", help="Refresh viewer pages from the authenticated existing model")
     parser.add_argument("--changed",type=Path,action="append",default=[])
     parser.add_argument("--scope",action="append",default=[])
     args = parser.parse_args()
     catalogue = json.loads(args.catalogue.read_text(encoding='utf-8'))
-    if args.changed:
+    if (args.command == 'reconcile') != bool(args.request):
+        parser.error('reconcile requires --request, which applies only to reconcile')
+    if args.pages_only and (args.command != 'build' or args.changed or args.scope or args.request):
+        parser.error('--pages-only applies to build without other update arguments')
+    if args.pages_only:
+        from scripts.reviews.incremental import republish_pages
+        result=republish_pages(relocated_external_directory(args.output_root), relocated_external_directory(args.archive_root), ROOT)
+    elif args.command == 'reconcile':
+        if args.changed or args.scope:
+            parser.error('reconcile takes its affected sources and scopes from the request')
+        result = reconcile_request(args.request, args.output_root, args.archive_root)
+    elif args.changed:
         if args.command!="build":parser.error("--changed applies to build")
         from scripts.reviews.incremental import build_changed
         result=build_changed(args.output_root,args.archive_root,ROOT,args.changed,args.scope)

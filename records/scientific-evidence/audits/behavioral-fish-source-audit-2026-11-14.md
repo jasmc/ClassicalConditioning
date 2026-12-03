@@ -16,3 +16,9 @@ The bundle is in `/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-
 | `revisions/Historical experiment and fish inventory.xlsx` | 469777 | `8acee5e316d268af4dc5e1fe28c0378838334957cf780a9473b6adc327541e11` |
 
 The destination files matched these sizes and SHA-256 hashes. The supported incremental browser builder registered the document links and an accompanying workbook preview. The four entries above cover the delivered documents.
+
+## Historical catalog correction, 2 December 2026
+
+The corrected workbook is `Historical experiment and fish inventory - corrected 2026-12-02.xlsx` beside the November workbook, under `Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/studies/behavioral-fish-source-audit-2026-11-14/` on JOAQUIM. Its verified SHA-256 is `d171f844e68bb7c4cfa76598cecd1806236ddce1ed31193bd5720f2d29d40c3b`.
+
+The targeted reconciliation yields 2,194 catalog entries. All experiment and condition counts reconcile to the fish rows. The revision links 120 early laser logs, separates age-distinct c-Fos acquisitions, adds the recovered June MK-801 recording and distinguishes numbered sessions, retraining and alternate files. The Log evidence and Open concerns sheets identify the source choices and remaining questions. The paper cohort sheet retains its November membership snapshot. Some entries still have uncertain animal identity or incomplete phase evidence.

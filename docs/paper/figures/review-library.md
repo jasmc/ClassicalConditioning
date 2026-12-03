@@ -1,10 +1,16 @@
 # Review library
 
-Open [the SSD review library](</Volumes/JOAQUIM/ClassicalConditioning Outputs/START-HERE.html>)
-or its [Markdown index](</Volumes/JOAQUIM/ClassicalConditioning Outputs/REVIEW-LIBRARY.md>).
+Open [the SSD review library](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html>)
+or its [Markdown index](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/REVIEW-LIBRARY.md>).
 It presents Figures 1–4 in numerical order. Each figure has one browsing page
 with ordered panel, family and version buttons; one version is visible at a time.
 Shared discussions and complete file accounting follow the four figures.
+
+Use **Frozen panels** for an accepted panel, and the working families for
+the selected drafts. Use the retained-version filter to revisit saved alternatives.
+The browser preserves the original label, source and version ID behind the
+readable name. The complete view also includes supporting illustrations and
+reference artwork. A missing legend association is shown explicitly.
 
 The [catalogue](review-library.json) binds reading identities. The
 [study-source registry](../study-sources.json) identifies canonical editable Markdown.
@@ -15,7 +21,11 @@ Historical originals and notebook identities remain protected. Browsing does not
 select science or artwork. The version inventory records hashes, source bindings,
 reading derivatives, documented gaps and unresolved coverage.
 
-Run `.venv/bin/python scripts/review_library.py check --external` with JOAQUIM connected;
+With JOAQUIM connected, use the [project interpreter](../../project-maintenance/analysis-and-paper.md#set-up-either-computer)
+to run `scripts/review_library.py check --external`.
+After changing only the viewer layout or navigation, use
+`scripts/review_library.py build --pages-only` to refresh it from the
+authenticated version catalogue.
 `build` discovers retained artwork and embedded HTML/archive views, authenticates
 scoped state, and publishes the figure pages, inventory and reading snapshot under
 publication guards. It preserves existing source guides and artwork. Generated
@@ -34,22 +44,31 @@ multiple bundles/scopes. Existing registered sources cannot be rebound silently;
 exact historical recovery is required before accepting changed sources. Incremental coverage retains the
 last full snapshot identity and does not claim a new global audit.
 
+When a registered path advances, review the prior and current hashes and locate
+the exact historical bytes. Use `scripts/review_library.py reconcile --request <request.json>`
+for a reviewed set of transitions. The request names the starting publication hash,
+classification file and hash, additional classified rows, prior model, current
+sources and extra views. The browser keeps existing version IDs. Where the
+original container is unavailable, the saved artwork and caption remain available
+and the viewer labels the missing original. The external check reports those
+historical gaps separately.
+
 Portability verification checks the existing SSD package; it does not request a
 navigation refresh or artwork regeneration.
 
 Storage and revision ownership follow [the artifact policy](../../project-maintenance/review-artifacts.md).
 
 <a id="figure-2-g"></a>
-Figure 2 G: [guide and alternatives](</Volumes/JOAQUIM/ClassicalConditioning Outputs/START-HERE.html#figure-2-g>).
+Figure 2 G: [guide and alternatives](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html#figure-2-g>).
 
 <a id="figure-2-h"></a>
-Figure 2 H: [sources and alternatives](</Volumes/JOAQUIM/ClassicalConditioning Outputs/START-HERE.html#figure-2-h>).
+Figure 2 H: [sources and alternatives](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html#figure-2-h>).
 
 <a id="figure-2-i"></a>
-Figure 2 I: [sources and alternatives](</Volumes/JOAQUIM/ClassicalConditioning Outputs/START-HERE.html#figure-2-i>).
+Figure 2 I: [sources and alternatives](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html#figure-2-i>).
 
 <a id="figure-3"></a>
-Figure 3: [explanation and discussions](</Volumes/JOAQUIM/ClassicalConditioning Outputs/START-HERE.html#figure-3>).
+Figure 3: [explanation and discussions](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html#figure-3>).
 
 <a id="figure-4"></a>
-Figure 4: [discussion and approaches](</Volumes/JOAQUIM/ClassicalConditioning Outputs/START-HERE.html#figure-4>).
+Figure 4: [discussion and approaches](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html#figure-4>).

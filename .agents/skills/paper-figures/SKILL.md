@@ -17,7 +17,7 @@ for the actual request; read only relevant sections and consumed evidence.
    real external storage; filenames, caches and open tabs do not select work.
    Disposable saved-input previews need no paper-state bootstrap.
 3. Follow the guide's route and use supported tools from the repository root with
-   `.venv/bin/python`. Query `nature-main` roles from the unified contract for new
+   the [host-specific project interpreter](../../../docs/project-maintenance/storage.md#host-configuration-and-verification). Query `nature-main` roles from the unified contract for new
    styling; use the scoped mapping-aware tools for data-bearing coordinate edits.
 4. Preserve manual work and complete SVG/resource bundles. Inspect the exact saved
    view before claiming an open. For publication capture starting hashes and use

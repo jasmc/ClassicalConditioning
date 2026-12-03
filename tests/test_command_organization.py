@@ -35,7 +35,7 @@ class MetricStorage(unittest.TestCase):
         self.assertFalse((self.root / 'missing').exists())
 
     def test_unmounted_volume_is_not_created(self):
-        with patch.object(storage.os.path, 'ismount', return_value=False):
+        with patch.dict(os.environ, {'CLASSICAL_CONDITIONING_JOAQUIM_ROOT': str(self.root / 'absent')}):
             with self.assertRaisesRegex(FileNotFoundError, 'volume unavailable'):
                 storage.workspace('/Volumes/JOAQUIM/unavailable/review')
 

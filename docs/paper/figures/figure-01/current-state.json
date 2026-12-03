@@ -1477,8 +1477,8 @@
       "sha256": "69457d4b4c5a8563c32ce99ec7dc5745c1385fdc6397ece728015b4bbb2edf6a"
     },
     "layout_frames": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/layout-frames.json",
-      "sha256": "fb267246b5cb13b408fe1313434367e9a470a9792f7a0bab851020543564e0cd"
+      "path": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\assembly\\versions\\figure-01-arial-panel-a-20261113\\frame-evidence-20261202.json",
+      "sha256": "7edb36725f14f2402b92fa28b5a0fed0636e373d66943664dd9d0717a76a6a44"
     },
     "assembly_scale": {
       "final_width_mm": 136,
@@ -1828,7 +1828,18 @@
         "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/evidence.json",
         "sha256": "a04d802c2254f2f07df5a30360d2e0de620b1487113ee222346752c9fa9edcc8"
       }
-    }
+    },
+    "frame_evidence_refreshes": [
+      {
+        "previous": {
+          "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/layout-frames.json",
+          "sha256": "fb267246b5cb13b408fe1313434367e9a470a9792f7a0bab851020543564e0cd"
+        },
+        "svg_sha256": "fe95502d26c8c5301536192d00a8084dadc8c4271427b64f995e2abdd825a2f1",
+        "browser_report_sha256": "8999b05ce90f00e8deb1945ded88db28d99fea7b43ec1b1e8bc30709fd4625b1",
+        "scope": "Frame measurements only; no artwork or scientific selection changed"
+      }
+    ]
   },
   "outstanding_questions": [],
   "verification": {

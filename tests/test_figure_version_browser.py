@@ -2,6 +2,7 @@ import base64
 from copy import deepcopy
 import io
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -16,6 +17,19 @@ SVG=b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 10"><path d="M0 0L
 PNG=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=')
 
 class FigureVersions(unittest.TestCase):
+    def test_full_discovery_preserves_supporting_archive_member_identities(self):
+        from scripts.reviews.ordered_library import carry_archived_support
+        path='/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/pilot.zip'
+        current=dict(path=path,storage='archive',sha256='zip-hash',bytes=500,role='supporting file')
+        previous=[dict(current,archive_control_sha256='manifest-hash'),
+                  dict(path='old/source',archive_path=path,archive_member='source',sha256='member-hash')]
+        fresh=[dict(current)]
+        carry_archived_support(fresh,previous)
+        self.assertEqual(fresh,previous)
+        for inventory in ([],[dict(current,sha256='other')]):
+            with self.assertRaisesRegex(ValueError,'missing or changed'):
+                carry_archived_support(inventory,previous)
+
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
         base=Path(self.temp.name);self.repo=base/'repo';self.outputs=base/'outputs';self.archive=base/'archive';self.stage=base/'stage'
@@ -33,6 +47,203 @@ class FigureVersions(unittest.TestCase):
         scopes=['panels-c-f-i','panel-i','panel-a','assembly','panels-a-b-c']
         self.assertEqual(sorted(scopes,key=scope_key),['assembly','panel-a','panel-i','panels-a-b-c','panels-c-f-i'])
         self.assertEqual(sorted([12,'v2','02'],key=natural),['02',12,'v2'])
+    def test_page_only_republication_guards_and_preserves_old_pages(self):
+        from scripts.reviews.incremental import republish_pages
+        review=self.outputs/'review-library';review.mkdir()
+        model=review/'versions.json';model.write_text('{"versions": []}')
+        rows=[]
+        for number in [1,2,3,4,0]:
+            target=self.outputs/(f'figures/figure-{number:02}/INDEX.html' if number else 'shared/INDEX.html')
+            target.parent.mkdir(parents=True,exist_ok=True);target.write_text('old '+str(number))
+            rows.append(dict(path=target.relative_to(self.outputs).as_posix(),sha256=sha(target.read_bytes())))
+        control=review/'catalogue-publication.json'
+        control.write_text(json.dumps(dict(versions=dict(path='review-library/versions.json',sha256=sha(model.read_bytes())),generated_pages=rows)))
+        locations=self.repo/'records/repository-archive/verified-artifact-locations.json'
+        locations.parent.mkdir(parents=True);locations.write_text('{"entries": []}')
+        history=self.archive/'repository-history/incremental-browser/navigation-originals';history.mkdir(parents=True)
+        with patch('scripts.reviews.incremental.figure_page',return_value=b'new viewer'):
+            result=republish_pages(self.outputs,self.archive,self.repo)
+        self.assertEqual(result['pages'],5)
+        self.assertEqual(len(json.loads(locations.read_text())['entries']),5)
+        self.assertEqual(len(list(history.iterdir())),5)
+        self.assertEqual(model.read_text(),'{"versions": []}')
+        before=locations.read_bytes()
+        with patch('scripts.reviews.incremental.figure_page',return_value=b'new viewer'):
+            self.assertEqual(republish_pages(self.outputs,self.archive,self.repo)['status'],'unchanged')
+        self.assertEqual(locations.read_bytes(),before)
+        self.assertEqual(len(list(history.iterdir())),5)
+        target.write_text('manual edit')
+        with patch('scripts.reviews.incremental.figure_page',return_value=b'other'):
+            with self.assertRaises(Exception):republish_pages(self.outputs,self.archive,self.repo)
+        self.assertEqual(target.read_text(),'manual edit')
+
+    def test_readable_browsing_preserves_original_identities_and_labels(self):
+        (self.scope/'technical_version-1.svg').write_bytes(SVG)
+        data=self.discover()
+        original=deepcopy(data['versions'])
+        page=figure_page(1,data,self.outputs).decode()
+        model=json.loads(page.split('id="version-catalogue">',1)[1].split('</script>',1)[0])
+        self.assertEqual(model['versions'][0]['id'],original[0]['id'])
+        self.assertEqual(model['versions'][0]['label'],original[0]['label'])
+        self.assertIn('Original label: ',page)
+        self.assertIn('displayLabel(v.label)',page)
+        self.assertIn('v.label+',page)
+        self.assertNotIn('position:sticky',page)
+        self.assertIn('v.selected?',page)
+
+    def test_figure_page_maps_historical_external_links_to_current_project_home(self):
+        (self.scope/'v1.svg').write_bytes(SVG)
+        (self.scope/'legend.md').write_text('Saved legend')
+        catalogue=self.discover()
+        entry=catalogue['versions'][0]
+        entry['source']['path']='/Volumes/JOAQUIM/ClassicalConditioning Outputs/old.svg'
+        destination=self.outputs/'old.svg'
+        with patch('scripts.reviews.versions.relocated_external_directory', return_value=destination) as relocate:
+            page=figure_page(1,catalogue,self.outputs)
+        relocate.assert_any_call('/Volumes/JOAQUIM/ClassicalConditioning Outputs/old.svg')
+        self.assertIn(b'../../old.svg',page)
+
+    def test_missing_historical_source_never_links_to_replacement(self):
+        (self.scope/'v1.svg').write_bytes(SVG)
+        (self.scope/'legend.md').write_text('Saved legend')
+        catalogue=self.discover()
+        catalogue['versions'][0]['source']['unavailable_reason']='Original HTML unavailable'
+        page=figure_page(1,catalogue,self.outputs)
+        self.assertIn(b'"source_url": null',page)
+        self.assertIn(b'Original HTML unavailable',page)
+
+    def test_classified_supporting_files_require_complete_exact_set(self):
+        from scripts.reviews.incremental import classified_supporting_rows
+        from classical_conditioning.figure_workspace import sha
+        source=self.outputs/'study.csv';source.write_bytes(b'data')
+        row=dict(path=str(source),size=4,sha256=sha(b'data'),classification='study data')
+        result=classified_supporting_rows([row],self.outputs,self.archive,[('outputs',source)],[])
+        self.assertEqual(result[0]['role'],'supporting file')
+        self.assertEqual(result[0]['sha256'],sha(b'data'))
+        with self.assertRaisesRegex(ValueError,'unclassified'):
+            classified_supporting_rows([],self.outputs,self.archive,[('outputs',source)],[])
+        source.write_bytes(b'else')
+        with self.assertRaisesRegex(ValueError,'changed'):
+            classified_supporting_rows([row],self.outputs,self.archive,[('outputs',source)],[])
+
+    def test_historical_view_links_to_recovered_source_and_legend(self):
+        (self.scope/'v1.svg').write_bytes(SVG)
+        (self.scope/'legend.md').write_text('Saved legend')
+        catalogue = self.discover()
+        entry = catalogue['versions'][0]
+        (self.scope/'history').mkdir()
+        (self.scope/'history'/'saved.svg').write_bytes(SVG)
+        (self.scope/'history'/'saved.md').write_text('Saved legend')
+        entry['source']['recovered_path'] = str(self.scope/'history'/'saved.svg')
+        entry['legend']['recovered_path'] = str(self.scope/'history'/'saved.md')
+        entry['preview'] = entry['source']['path']
+        embedded = deepcopy(entry)
+        embedded.update(id='embedded', source={'path':str(self.scope/'wrapper.html'), 'sha256':sha(b'html')})
+        catalogue['versions'].append(embedded)
+        page = figure_page(1, catalogue, self.outputs).decode()
+        model = json.loads(page.split('id="version-catalogue">',1)[1].split('</script>',1)[0])
+        view = model['versions'][0]
+        self.assertEqual(view['url'], view['source_url'])
+        self.assertTrue(view['source_url'].endswith('/history/saved.svg'))
+        self.assertTrue(view['legend_url'].endswith('/history/saved.md'))
+        self.assertEqual(view['legend']['path'], entry['legend']['path'])
+        self.assertEqual(model['versions'][-1]['url'], view['url'])
+        self.assertTrue(model['versions'][-1]['source_url'].endswith('/wrapper.html'))
+
+    def test_binding_reconciliation_preserves_identity_and_authenticates_recovery(self):
+        from scripts.reviews.incremental import reconcile_version_bindings
+        from classical_conditioning.figure_workspace import sha
+        saved=self.outputs/'old-legend.md';saved.write_bytes(b'old')
+        original=[dict(id='retained',source=dict(path='missing.html',sha256='1'*64),
+                       legend=dict(path='legend.md',sha256=sha(b'old')))]
+        transitions=[dict(kind='source',path='missing.html',sha256='1'*64,unavailable_reason='Exact source unavailable'),
+                     dict(kind='legend',path='legend.md',sha256=sha(b'old'),recovered_path=str(saved))]
+        updated,guards=reconcile_version_bindings(original,transitions)
+        self.assertEqual(updated[0]['id'],'retained')
+        self.assertEqual(updated[0]['source']['unavailable_reason'],'Exact source unavailable')
+        self.assertEqual(Path(updated[0]['legend']['recovered_path']),saved.resolve())
+        self.assertEqual(original[0]['legend'].get('recovered_path'),None)
+        self.assertEqual(guards[0]['sha256'],sha(b'old'))
+        saved.write_bytes(b'bad')
+        with self.assertRaisesRegex(ValueError,'SHA-256 mismatch'):
+            reconcile_version_bindings(original,transitions)
+
+    def test_logical_recovered_references_round_trip_through_resolver(self):
+        from scripts.reviews.incremental import reconcile_version_bindings
+        saved=self.scope/'recovered.svg';saved.write_bytes(SVG)
+        logical='/Volumes/JOAQUIM/Analysis + Paper/Outputs/recovered.svg'
+        original=[dict(id='retained',source=dict(path='old.svg',sha256=sha(SVG)),legend={})]
+        transitions=[dict(kind='source',path='old.svg',sha256=sha(SVG),recovered_path=str(saved))]
+        with patch('scripts.reviews.incremental.normalized_reference',return_value=logical):
+            updated,guards=reconcile_version_bindings(original,transitions)
+        self.assertEqual(updated[0]['source']['recovered_path'],logical)
+        self.assertEqual(guards[0]['path'],str(saved.resolve()))
+        catalogue={'inventory':[], 'documented_gaps':[], 'issues':[], 'versions':[{**updated[0], 'figures':[1], 'scope':'assembly', 'artifact_sha256':sha(SVG),
+                    'preview':'old.svg', 'label':'old', 'family':'Saved artwork',
+                    'status':'Retained', 'role':'artwork'}]}
+        with patch('scripts.reviews.versions.resolve_artifact',return_value=saved) as resolve:
+            page=figure_page(1,catalogue,self.outputs)
+        self.assertTrue(resolve.call_count >= 1)
+        resolve.assert_any_call(logical,expected_sha256=sha(SVG),allow_historical=False)
+        self.assertIn(b'recovered.svg',page)
+
+    def test_external_recovery_serializes_volume_reference_and_resolves_on_host(self):
+        from scripts.reviews.incremental import reconcile_version_bindings
+        saved=self.scope/'recovered.svg';saved.write_bytes(SVG)
+        original=[dict(id='retained',source=dict(path='old.svg',sha256=sha(SVG)),legend={})]
+        transitions=[dict(kind='source',path='old.svg',sha256=sha(SVG),recovered_path=str(saved))]
+        with patch.dict(os.environ, {'CLASSICAL_CONDITIONING_JOAQUIM_ROOT': self.temp.name}):
+            updated,_=reconcile_version_bindings(original,transitions,repo=self.repo)
+            logical=updated[0]['source']['recovered_path']
+            self.assertTrue(logical.startswith('/Volumes/JOAQUIM/'))
+            from classical_conditioning.external_artifacts import resolve_artifact
+            self.assertEqual(resolve_artifact(logical,expected_sha256=sha(SVG),repo=self.repo),saved.resolve())
+
+    def test_reconciled_history_checks_both_generations(self):
+        from scripts.reviews.ordered_library import reconciled_history
+        live = self.scope / 'mutable.html'
+        live.write_bytes(b'current')
+        old = dict(path=str(live), sha256=sha(b'prior'), bytes=5)
+        def record(name, data):
+            raw = json.dumps(data).encode()
+            (self.outputs/name).write_bytes(raw)
+            return sha(raw)
+        receipt = dict(prior_ledger_path='old-ledger.json', prior_model_path='old-model.json',
+                       transitions=[dict(old, kind='source', unavailable_reason='Historical wrapper unavailable')],
+                       current_sources=[dict(path=str(live), sha256=sha(b'current'), bytes=7)])
+        receipt['prior_ledger_sha256'] = record('old-ledger.json', [old])
+        receipt['prior_model_sha256'] = record('old-model.json', {'versions':[]})
+        publication = dict(reconciliation=dict(path='receipt.json',sha256=record('receipt.json',receipt)))
+        self.assertEqual(reconciled_history(self.outputs, publication), {(str(live),sha(b'prior'))})
+        live.write_bytes(b'manual edit')
+        with self.assertRaises(ValueError):
+            reconciled_history(self.outputs, publication)
+        live.write_bytes(b'current')
+        receipt['transitions'][0]['sha256'] = sha(b'other')
+        publication['reconciliation']['sha256'] = record('receipt.json', receipt)
+        with self.assertRaisesRegex(ValueError, 'both source generations'):
+            reconciled_history(self.outputs, publication)
+
+    def test_guarded_reconciliation_preserves_prior_version_ids(self):
+        from scripts.reviews.incremental import reconcile_browser
+        image=self.scope/'v1.svg';image.write_bytes(SVG);(self.scope/'legend.md').write_text('Saved legend')
+        cat=self.catalogue();library.build(cat,self.outputs,self.archive,self.repo)
+        publication=json.loads((self.outputs/'review-library/catalogue-publication.json').read_bytes())
+        prior_path=self.outputs/publication['versions']['path'];prior_raw=prior_path.read_bytes()
+        prior=json.loads(prior_raw);original={v['id'] for v in prior['versions']}
+        preserved=self.outputs/'review-library/prior-model.json';preserved.write_bytes(prior_raw)
+        history=self.archive/'repository-history/incremental-browser/navigation-originals';history.mkdir(parents=True)
+        registry=self.repo/'records/repository-archive/verified-artifact-locations.json';registry.parent.mkdir(parents=True);registry.write_text('{"entries":[]}')
+        classification=self.repo/'classification.json';classification.write_text('{"entries":[]}')
+        fresh=self.scope/'fresh.html';fresh.write_bytes(b'<figure>'+SVG+b'<figcaption>Fresh caption</figcaption></figure>')
+        extra=[dict(path=str(fresh),size=fresh.stat().st_size,sha256=sha(fresh.read_bytes()),classification='retained view')]
+        result=reconcile_browser(self.outputs,self.archive,self.repo,extra,[],[],preserved,[image,fresh],classification_source=classification)
+        self.assertEqual(result['status'],'published')
+        model=json.loads(prior_path.read_bytes())
+        self.assertTrue(original.issubset({v['id'] for v in model['versions']}))
+        self.assertEqual(preserved.read_bytes(),prior_raw)
+        self.assertEqual(verify_package(self.outputs),[])
+
     def test_html_parser_handles_nested_svg_and_ignores_script_markup(self):
         d=SavedHTML('<h2>V2</h2><script id="fake">const x="<img src=\'bad\'>";</script><svg><svg><path/></svg></svg><figure><img src="x.png"><figcaption>Exact caption</figcaption></figure>')
         self.assertEqual(len(d.visuals),2);self.assertEqual(d.visuals[0]['raw'],b'<svg><svg><path/></svg></svg>')

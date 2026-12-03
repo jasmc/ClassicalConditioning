@@ -6,6 +6,29 @@ selections. That checkout may be named `Analysis` on another computer.
 `ClassicalConditioningPaper` owns manuscript text, bibliography and the LaTeX
 build. Each repository has its own branches and commits.
 
+## AI workflow
+
+```mermaid
+flowchart TD
+    A["Author's request"] --> B["Primary agent identifies the scope and reads the owning instructions"]
+    B --> C{"What work is needed?"}
+    C -->|Analysis or claim| D["Check methods, decisions, saved results and run evidence"]
+    C -->|Figure or legend| E["Use paper-figures with the scoped selection and artwork"]
+    C -->|Substantial study| F["Use analysis-review-guide with authenticated sources"]
+    C -->|Manuscript| G["Follow Paper instructions and active TeX inputs"]
+    C -->|Maintenance| H["Follow the rules map and inspect affected consumers"]
+    D & E & F & G & H --> I["Primary agent verifies the result against the request"]
+    B -. Independent investigations .-> S["Temporary specialists return evidence and gaps"]
+    S -.-> I
+    I -->|Routine work| J["Deliver result and verification"]
+    I -->|Scientific milestone or consequential inference| K["Review statistical design and evidence; use an independent reviewer when available and authorized"]
+    K --> L["Primary agent reconciles findings"]
+    L -->|Scientific choice needed| M["Author decides"]
+    L -->|Evidence resolves question| J
+    M --> N["Record the decision for its exact scope"]
+    N --> J
+```
+
 ## Start with the requested work
 
 | Request | Start here |
@@ -26,6 +49,16 @@ their assumptions against current scoped evidence. Personal preferences live in
 the local Codex profile. The notebook file at the former personal skill path
 preserves historical study bindings.
 
+## Independent review at scientific milestones
+
+One primary agent handles routine work. Independent statistical review is most valuable before adopting a new or materially changed estimand, cohort, learner definition, inferential method or scientific freeze, and when a consequential claim rests on uncertain assumptions or conflicting evidence. A routine display or transcription check does not by itself reopen an accepted scoped decision. Use a fresh reviewer when available and authorized; otherwise the primary agent performs and reports the review, including the lack of independent review. Independence improves scrutiny; it is not scientific approval.
+
+Give the reviewer the proposal, exact scope, source references and a question that could overturn the conclusion. Withhold the drafting conversation. Ask them to reconstruct the contrast from saved inputs and execution records. For a treatment effect, for example, they should identify the unit assigned to treatment, trace repeated trials and bouts to their fish, and check which level supplies the uncertainty estimate. They should also check eligibility, missingness, model diagnostics, multiple comparisons and sensitivity where those choices affect the claim. The [statistics design](../../Plans/06_ANALYSIS_AND_STATISTICS.md) owns open design questions. The [output-review checklist](../running-analysis/outputs-and-provenance.md#output-review-checklist) owns saved-claim tracing.
+
+The reviewer returns source locations, findings, limitations and any unresolved choices. The primary agent reconciles disagreements against the evidence and reports whether the proposed interpretation is supported, contradicted or insufficiently supported. The author decides scientific choices and approvals; record any decision in its owning record for its exact scope. Review does not change a standing decision, select a new analysis or authorize a freeze.
+
+Before adding a skill, test repeated cases against a single-agent baseline, including wrong-panel and clean controls. Record false alarms, missed errors, time and available token counts across agents.
+
 ## Set up either computer
 
 1. Open a local **Analysis + Paper** project, attach the two existing Git
@@ -33,9 +66,9 @@ preserves historical study bindings.
    commit from its own checkout. Codex discovers repository instructions and
    skills from the primary folder, so read Paper’s instructions explicitly
    before manuscript work.
-2. Keep local Codex memory off for this workflow. The checked-in instructions
-   and project records support a fresh chat. Configure the app and credentials
-   on each computer.
+2. Choose local Codex memory per machine for personal preferences and orientation.
+   Verify current scientific choices, artwork and execution against project records.
+   A fresh chat can recover the work from those records.
 3. For analysis, use the [locked Python setup](storage.md#host-configuration-and-verification).
    For the manuscript, use the computer’s LaTeX toolchain to build `main.tex`
    from the Paper root with its bibliography. When `latexmk` is available,

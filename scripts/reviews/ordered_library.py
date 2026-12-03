@@ -1,6 +1,6 @@
 """Guarded publication of the ordered figure browser and its reading catalogue."""
 from contextlib import ExitStack
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from collections import defaultdict
 import hashlib
 import html
@@ -13,7 +13,7 @@ from urllib.parse import quote
 from scripts.reviews.versions import Catalogue, figure_page, natural, packed, sha, scope_key, source_files, GENERATED
 from scripts.maintenance.storage_migration import publish_controls, digest
 from classical_conditioning.figure_workspace import state_lock
-from classical_conditioning.external_artifacts import resolve_artifact, relocated_external_directory
+from classical_conditioning.external_artifacts import normalized_reference, resolve_artifact, relocated_external_directory
 
 
 def ordered_groups(catalogue):
@@ -40,7 +40,56 @@ def ordered_groups(catalogue):
     return result
 
 
-def verify_package(outputs, *, sources=True):
+def reconciled_history(outputs, publication, *, historical_gaps=None):
+    """Authenticate explicit historical dispositions and the replacement live bytes."""
+    if 'reconciliation' not in publication:
+        return set()
+    ref = publication['reconciliation']
+    def read_bound(path, expected):
+        path = Path(path)
+        # Stored control and recovery paths may come from the other host.
+        path = resolve_artifact(path if path.anchor or PureWindowsPath(path).drive else outputs / path,
+                                expected_sha256=expected)
+        raw = path.read_bytes()
+        if sha(raw) != expected:
+            raise ValueError('Reconciliation record changed: ' + str(path))
+        return json.loads(raw)
+    receipt = read_bound(ref['path'], ref['sha256'])
+    rows = read_bound(receipt['prior_ledger_path'], receipt['prior_ledger_sha256'])
+    previous = read_bound(receipt['prior_model_path'], receipt['prior_model_sha256'])
+    identities = {(r['path'], r['sha256']) for r in rows}
+    for entry in previous['versions']:
+        for old in [entry['source'], entry.get('legend'), entry.get('state'), *entry.get('source_bindings', [])]:
+            if old and old.get('path') and old.get('sha256'):
+                identities.add((old['path'], old['sha256']))
+    current = set()
+    for row in receipt['current_sources']:
+        path = resolve_artifact(row['path'], expected_sha256=row['sha256'], allow_historical=False)
+        if path.stat().st_size != row['bytes']:
+            raise ValueError('Reconciled source size changed: ' + str(path))
+        current.add(path.resolve())
+    history = set()
+    gaps = []
+    for row in receipt['transitions']:
+        identity = (row['path'], row['sha256'])
+        if identity not in identities or resolve_artifact(row['path'], allow_historical=False).resolve() not in current:
+            raise ValueError('Reconciliation does not bind both source generations: ' + row['path'])
+        recovery = row.get('recovered_path')
+        if bool(recovery) == bool(row.get('unavailable_reason')):
+            raise ValueError('Historical transition needs an exact recovery or a recorded gap')
+        if recovery:
+            resolve_artifact(recovery, expected_sha256=row['sha256'], allow_historical=False)
+        elif row['kind'] == 'legend':
+            raise ValueError('Recovered legend required for this transition')
+        elif identity not in history:
+            gaps.append({key: row[key] for key in ('path', 'sha256', 'unavailable_reason')})
+        history.add(identity)
+    if historical_gaps is not None:
+        historical_gaps.extend(gaps)
+    return history
+
+
+def verify_package(outputs, *, sources=True, historical_gaps=None):
     """Authenticate the generated browser and its exact declared source identities."""
     outputs=relocated_external_directory(outputs);control=outputs/'review-library/catalogue-publication.json'
     if not control.is_file():return []
@@ -56,16 +105,46 @@ def verify_package(outputs, *, sources=True):
         for item in data.get('versions',[]):
             if item['id'] in seen:issues.append('Duplicate version identity: '+item['id'])
             seen.add(item['id'])
+        if sources:
+            import zipfile
+            archives=defaultdict(list)
+            for item in data.get('inventory',[]):
+                if item.get('archive_member'):
+                    archives[item.get('archive_path')].append(item)
+            for name,rows in archives.items():
+                try:
+                    matches=[r for r in data['inventory'] if r.get('path')==name and r.get('storage')=='archive']
+                    if len(matches)!=1:raise ValueError('Missing unique ZIP inventory identity')
+                    archive=resolve_artifact(name,expected_sha256=matches[0]['sha256'],allow_historical=False)
+                    if archive.stat().st_size!=matches[0]['bytes']:raise ValueError('ZIP size mismatch')
+                    with zipfile.ZipFile(archive) as z:
+                        names=z.namelist(); declared=[r['archive_member'] for r in rows]
+                        if len(names)!=len(set(names)) or len(declared)!=len(set(declared)) or set(names)!=set(declared)|{'MANIFEST.json'}:
+                            raise ValueError('ZIP member set differs from catalogue')
+                        if sha(z.read('MANIFEST.json'))!=matches[0].get('archive_control_sha256'):
+                            raise ValueError('ZIP control member changed')
+                        for row in rows:
+                            raw=z.read(row['archive_member'])
+                            if len(raw)!=row['bytes'] or sha(raw)!=row['sha256']:
+                                raise ValueError('ZIP member identity changed: '+row['archive_member'])
+                except (ValueError, KeyError, OSError, zipfile.BadZipFile) as exc:
+                    issues.append('Archived supporting files changed: '+str(exc))
         for row in publication.get('payloads',[]):
             p=outputs/row['path']
             if not p.is_file() or digest(p)!=row['sha256']:issues.append('Generated artwork payload changed: '+str(p))
         if sources:
             guard=publication['source_guards'];p=outputs/guard['path']
             if not p.is_file() or digest(p)!=guard['sha256']:issues.append('Source identity ledger changed');return issues
-            refs={r['path']:r for r in json.loads(p.read_bytes())}
+            try:
+                history = reconciled_history(outputs, publication, historical_gaps=historical_gaps)
+            except (ValueError, KeyError, OSError) as exc:
+                return issues + ['Browser reconciliation verification failed: ' + str(exc)]
+            refs={(r['path'], r['sha256']):r for r in json.loads(p.read_bytes())
+                  if (r['path'], r['sha256']) not in history}
             for version in data['versions']:
-                for ref in [version.get('legend',{}),version.get('state') or {},*version.get('source_bindings',[])]:
-                    if ref.get('path') and ref.get('sha256'):refs[ref['path']]=ref
+                for ref in [version['source'],version.get('legend',{}),version.get('state') or {},*version.get('source_bindings',[])]:
+                    if ref.get('path') and ref.get('sha256') and (ref['path'], ref['sha256']) not in history:
+                        refs.setdefault((ref['path'], ref['sha256']), ref)
             for item in refs.values():
                 try:
                     p=resolve_artifact(item['path'],expected_sha256=item['sha256'])
@@ -86,6 +165,10 @@ def verify_previous_sources(outputs, catalogue, repo):
     if not control.is_file():return
     publication=json.loads(control.read_bytes());guard=publication.get('source_guards')
     if not guard:return
+    model_ref=publication.get('versions')
+    if model_ref:
+        model_path=outputs/model_ref['path']
+        if digest(model_path)!=model_ref['sha256']:raise ValueError('Version model changed')
     p=outputs/guard['path']
     if not p.is_file() or digest(p)!=guard['sha256']:raise ValueError('Source identity ledger changed')
     allowed={}
@@ -107,11 +190,33 @@ def verify_previous_sources(outputs, catalogue, repo):
     for group in catalogue['groups']:
         for entry in group['entries']:
             if entry.get('sha256') and entry.get('kind')!='generated_navigation' and entry['storage']=='outputs':allowed[str(outputs/entry['path'])]=entry['sha256']
+    history = reconciled_history(outputs, publication)
     for row in json.loads((outputs/guard['path']).read_bytes()):
+        if (row['path'], row['sha256']) in history:
+            continue
         target=resolve_artifact(row['path'])
         if not target.is_file():raise ValueError('Browser source missing: '+str(target))
         observed=digest(target)
         if observed!=row['sha256'] and observed!=allowed.get(str(target)):raise ValueError('Historical browser source changed; preserve and reconcile: '+str(target))
+
+
+def carry_archived_support(inventory, prior_inventory):
+    """Reattach historic member identities only to the same rediscovered ZIP bytes."""
+    members = [r for r in prior_inventory if r.get('archive_member')]
+    if not members:
+        return
+    old_containers = {r['path']:r for r in prior_inventory if r.get('archive_control_sha256')}
+    current = {normalized_reference(r['path']).casefold():r for r in inventory
+               if r.get('storage') == 'archive' and r.get('path', '').lower().endswith('.zip')}
+    mappings = {}
+    for path in {r['archive_path'] for r in members}:
+        old = old_containers.get(path)
+        new = current.get(normalized_reference(path).casefold())
+        if not old or not new or (old['sha256'], old['bytes']) != (new['sha256'], new['bytes']):
+            raise ValueError('Archived supporting ZIP missing or changed: ' + path)
+        new.update(archive_control_sha256=old['archive_control_sha256'], role=old['role'])
+        mappings[path] = new['path']
+    inventory.extend(dict(row, archive_path=mappings[row['archive_path']]) for row in members)
 
 
 def build(catalogue, output_root, archive_root, repo, *, check, page):
@@ -140,6 +245,11 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
         for p in [Path(__file__),Path(__file__).with_name('library.py'),Path(__file__).with_name('versions.py'),Path(__file__).parents[1]/'maintenance/storage_migration.py',repo/'docs/paper/figures/review-library.json']:
             if p.is_file():discovery.read(p)
         data=discovery.discover()
+        if prior.get('supporting_archive'):
+            old_model = before_pages[review/'versions.json']
+            if old_model is None or sha(old_model) != prior['versions']['sha256']:
+                raise ValueError('Archived supporting inventory advanced before preparation')
+            carry_archived_support(data['inventory'], json.loads(old_model)['inventory'])
         initial_sources=discovery.source_names
         roots={'repo':repo,'outputs':outputs,'archive':archive}
         snapshot_files={};reading={};cards=[];markdown=['# Figure and review library','',catalogue['purpose'],'']
@@ -159,13 +269,13 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
                         if target.suffix=='.md':
                             # @SNAPSHOT@ is substituted only after the snapshot identity is known.
                             canonical=quote(Path(os.path.relpath(target,(outputs/'review-library/@SNAPSHOT@'/key).parent)).as_posix(),safe='/._-')
-                            snapshot_files[key+'.html']=page(entry['title'],f'<h1>{html.escape(entry["title"])}</h1><p><a href="{canonical}">Canonical editable source</a> · <a href="{quote(target.name)}">Read-only Markdown snapshot</a></p><pre>{html.escape(raw.decode())}</pre>')
+                            snapshot_files[key+'.html']=page(entry['title'],f'<h1>{html.escape(entry["title"])}</h1><p><a href="{canonical}">Canonical editable source</a> Â· <a href="{quote(target.name)}">Read-only Markdown snapshot</a></p><pre>{html.escape(raw.decode())}</pre>')
                             key+='.html'
                         href='review-library/@SNAPSHOT@/'+key
                     else:href=Path(os.path.relpath(target,outputs)).as_posix()
                 escaped=quote(href,safe='/._-@');title=html.escape(entry['title']);description=html.escape(entry['description'])
                 sections.append(f'<article data-search><span class="status">{html.escape(entry["status"])}</span><h3><a href="{escaped}">{title}</a></h3><p>{description}</p></article>')
-                markdown.append(f'- [{entry["title"]}]({escaped}) — {entry["status"]}')
+                markdown.append(f'- [{entry["title"]}]({escaped}) â€” {entry["status"]}')
             reading[group.get('figure')]=''.join(sections)
             alias=''
             # Preserve previous topic anchors beneath their owning figure.
@@ -205,7 +315,7 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
         # Complete file accounting is linked after the four figure sections.
         all_links=[]
         for item in data['inventory']:
-            if item.get('path') and item.get('relative_path'):
+            if item.get('path') and item.get('relative_path') and not item.get('archive_member'):
                 target=Path(item['path']);href=quote(Path(os.path.relpath(target,snapshot)).as_posix(),safe='/._-')
                 all_links.append('<li data-search><a href="'+href+'">'+html.escape(item['relative_path'])+'</a> <small>'+html.escape(item['role'])+'</small></li>')
         snapshot_files['ALL-REVIEWS.html']=page('All retained files','<h1>All retained files and source roles</h1><p><a href="../../START-HERE.html">Figure library</a></p><label>Filter files <input id="search"></label><ul>'+''.join(all_links)+'</ul><script>document.querySelector("input").oninput=e=>document.querySelectorAll("[data-search]").forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(e.target.value.toLowerCase()))</script>')
@@ -219,9 +329,9 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
             stage=temp/'snapshot';stage.mkdir()
             for name,raw in snapshot_files.items():p=stage/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
             os.replace(stage,snapshot)
-        navigation=' · '.join('<a href="#'+g['id']+'">'+g['title']+'</a>' for g in groups)
-        shared='<section><h2>Shared inventory and recovery</h2><p><a href="shared/INDEX.html">Browse shared/reference artwork</a> · <a href="'+relative+'/ALL-REVIEWS.html">All retained files, source illustrations and recovery material</a> · <a href="'+relative+'/versions.json">Version coverage and exceptions</a></p><p>'+str(len(data['versions']))+' source-bound artwork views; '+str(len(data['issues']))+' recorded coverage exceptions. Viewing does not select science.</p></section>'
-        home=page('Classical Conditioning — figures and versions','<h1>Classical Conditioning<br>Figures and versions</h1><p>'+html.escape(catalogue['purpose'])+'</p><nav>'+navigation+'</nav><label>Find a topic <input id="search" type="search"></label>'+''.join(cards)+shared+'<script>document.querySelector("input").oninput=e=>document.querySelectorAll("[data-search]").forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(e.target.value.toLowerCase()))</script>')
+        navigation=' Â· '.join('<a href="#'+g['id']+'">'+g['title']+'</a>' for g in groups)
+        shared='<section><h2>Shared inventory and recovery</h2><p><a href="shared/INDEX.html">Browse shared/reference artwork</a> Â· <a href="'+relative+'/ALL-REVIEWS.html">All retained files, source illustrations and recovery material</a> Â· <a href="'+relative+'/versions.json">Version coverage and exceptions</a></p><p>'+str(len(data['versions']))+' source-bound artwork views; '+str(len(data['issues']))+' recorded coverage exceptions. Viewing does not select science.</p></section>'
+        home=page('Classical Conditioning â€” figures and versions','<h1>Classical Conditioning<br>Figures and versions</h1><p>'+html.escape(catalogue['purpose'])+'</p><nav>'+navigation+'</nav><label>Find a topic <input id="search" type="search"></label>'+''.join(cards)+shared+'<script>document.querySelector("input").oninput=e=>document.querySelectorAll("[data-search]").forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(e.target.value.toLowerCase()))</script>')
         generated=dict(viewer_pages);generated[review/'versions.json']=model
         generated[outputs/'REVIEW-LIBRARY.md']=('\n'.join(markdown)+'\n').encode()
         generated[outputs/'START-HERE.html']=home
@@ -230,6 +340,8 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
             versions=dict(path='review-library/versions.json',sha256=sha(model)),
             source_guards=dict(path=relative+'/source-guards.json',sha256=sha(snapshot_files['source-guards.json'])),payloads=generated_assets,
             generated_pages=[dict(path=p.relative_to(outputs).as_posix(),sha256=sha(raw)) for p,raw in generated.items()])
+        if prior.get('supporting_archive'):
+            publication['supporting_archive'] = prior['supporting_archive']
         generated[control]=packed(publication)
         # Preserve replaced navigation identities for exact historical requests.
         locations=repo/'records/repository-archive/verified-artifact-locations.json';location_before=None

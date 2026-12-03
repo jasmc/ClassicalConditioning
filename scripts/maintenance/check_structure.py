@@ -63,6 +63,7 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
     repo = repo.resolve()
     issues: list[str] = []
     unavailable: list[str] = []
+    historical_gaps = []
     issues.extend(check_study_sources(repo, external=external))
     policy = json.loads((repo / 'docs/project-maintenance/structure-policy.json').read_text(encoding='utf-8'))
     aliases = policy.get('recorded_repository_roots', [])
@@ -73,6 +74,7 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
         spec.loader.exec_module(library)
         reading_report = library.check(json.loads(reading_catalogue.read_text(encoding='utf-8')), repo, external=external)
         issues.extend('Review library: ' + issue for issue in reading_report['issues'])
+        historical_gaps = reading_report.get('historical_gaps', [])
     exceptions = set(policy['compatibility_files'])
     for path in (repo / 'docs').rglob('*'):
         if not path.is_file():
@@ -87,6 +89,8 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
                 if any(heading.casefold().startswith(prefix.casefold()) for prefix in policy.get('future_work_headings', [])):
                     issues.append('Future work/progress in operational guide: ' + key + ' -> ' + heading)
     for path in (repo / 'Plans').rglob('*'):
+        if path.is_relative_to(repo / 'Plans' / 'extra'):
+            continue
         if path.is_file() and path.name not in {'README.md', 'IMPLEMENTATION_STEP_INDEX.md'} and not re.fullmatch(r'\d{2}(?:\.\d+)?_[A-Z0-9_]+\.md', path.name):
             issues.append('Misplaced plan material: ' + path.name)
     for key in policy['forbidden_paths']:
@@ -177,6 +181,10 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
                 continue
             target, _, fragment = target.partition('#')
             target = unquote(target)
+            if PureWindowsPath(target).drive:
+                logical = normalized_reference(target, repo)
+                if logical.startswith('/Volumes/JOAQUIM/'):
+                    target = logical
             if target.startswith('/Volumes/'):
                 if external:
                     try:
@@ -330,6 +338,7 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
                 except ValueError as error:
                     issues.append(str(error))
     return {'issues': sorted(set(issues)), 'unavailable_external_evidence': sorted(set(unavailable)),
+            'historical_browser_gaps': historical_gaps,
             'protected_files_checked': len(checked), 'current_states_checked': len(state_paths),
             'verified_transactions': verified_transactions,
             'external_verification': 'not-requested' if not external else 'incomplete' if unavailable else 'passed' if not issues else 'failed'}

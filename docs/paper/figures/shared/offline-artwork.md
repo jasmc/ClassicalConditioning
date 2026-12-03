@@ -9,9 +9,9 @@ The package contained 47 files and no draft work. All 44 inventoried files and
 both inventory bindings matched their saved hashes. It is a dated source cache,
 not an active presentation or scientific selection.
 
-- [Figure 1 snapshot](</Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/offline-layout-20261015/figure-01.html>)
+- [Figure 1 snapshot](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/offline-layout-20261015/figure-01.html>)
   and its matching editable SVG, legend, state snapshot and manifest share that folder.
-- [Figure 2 snapshot](</Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/offline-layout-20261015/figure-02.html>)
+- [Figure 2 snapshot](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/offline-layout-20261015/figure-02.html>)
   retains the same five source roles. Its historical C/F/I placeholders are preserved.
 - Exact duplicate frozen SVGs reuse their existing SSD source homes. Dated selection
   and freeze-record copies remain in each figure's archive sources.

@@ -61,4 +61,12 @@ Additional retired completed-report paths at the same preservation commit:
 
 The G/H/I and BLUP historical guide manifests bind `~/.codex/skills/analysis-review-guide/assets/review-notebook.js` (SHA-256 `a218c508cf20877828378e8486c3f463504aa64f3be5e7e10d3b537a6e51b036`). Only this compatibility asset remains at the old location. The original package, personal instructions and hashes are in `JOAQUIM/ClassicalConditioning-Archive/workflow-20261121/`. New builds use the repository asset. For recovery compare the inventory first and restore the package and corresponding instructions together if rolling back discovery.
 
-The [evidence-review pilot](</Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/workflow-20261121/pilot.json>) traced three saved claims and detected two altered fixture claims. Nine reader/source tests passed, both builders rejected an incorrect notebook hash, and both historical notebook bindings verified. The local structure check retained its two previously uncatalogued scripts. Scientific, rendered-reader and manuscript release checks retain their own scopes.
+The [evidence-review pilot](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/shared/workflow-20261121/pilot.json>) traced three saved claims and detected two altered fixture claims. Nine reader/source tests passed, both builders rejected an incorrect notebook hash, and both historical notebook bindings verified. The local structure check retained its two previously uncatalogued scripts. Scientific, rendered-reader and manuscript release checks retain their own scopes.
+
+The pilot's 329 protocol schemas, 44 validator runtime files and seven skill
+snapshot files are recoverable from the [pilot dependency ZIP](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/repository-history/workflow-pilot-20261121/pilot-dependencies.zip>).
+Its embedded manifest records the original relative paths, hashes and filesystem
+metadata. To restore the historical environment, run the [restore tool](</Volumes/JOAQUIM/Analysis + Paper/Maintenance/repository-history/2026-12-02-pilot-dependency-cleanup/restore.py>)
+with the ZIP path and a new destination directory. The [transfer manifest](</Volumes/JOAQUIM/Analysis + Paper/Maintenance/repository-history/2026-12-02-pilot-dependency-cleanup/manifest.json>)
+also records the independent Windows backup. The pilot results, fixtures and
+discovery records remain readable in their original study folder.

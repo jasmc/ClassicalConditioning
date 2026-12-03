@@ -44,6 +44,13 @@ class StructureChecks(unittest.TestCase):
         catalogue.write_text('[build](paper/figure_01/panel_a/build.py)')
         self.assertEqual(structure.check(self.repo)['issues'], [])
 
+    def test_author_notes_are_exempt_only_inside_plans_extra(self):
+        for folder in ('extra/later', 'elsewhere/extra'):
+            path = self.repo / 'Plans' / folder
+            path.mkdir(parents=True)
+            (path / 'future note').touch()
+        self.assertEqual(structure.check(self.repo)['issues'], ['Misplaced plan material: future note'])
+
     def test_minimal_layout_passes_without_external_access(self):
         report = structure.check(self.repo)
         self.assertEqual(report['issues'], [])
@@ -141,6 +148,18 @@ class StructureChecks(unittest.TestCase):
     def test_broken_active_link_is_reported(self):
         (self.repo / 'docs/paper/README.md').write_text('[Figure](figures/missing.md)')
         self.assertTrue(any('Broken active link' in issue for issue in structure.check(self.repo)['issues']))
+
+    def test_windows_study_link_uses_mounted_volume_on_either_host(self):
+        study = self.repo / 'volume' / 'Analysis + Paper' / 'study.html'
+        study.parent.mkdir(parents=True)
+        study.write_text('study')
+        (self.repo / 'docs/paper/README.md').write_text('[Study](<J:/Analysis + Paper/study.html>)')
+        with mock.patch.dict(structure.check.__globals__,
+                             joaquim_root=mock.Mock(return_value=self.repo/'volume'),
+                             relocated_external_directory=mock.Mock(side_effect=FileNotFoundError)):
+            report = structure.check(self.repo, external=True)
+        self.assertEqual(report['issues'], [])
+        self.assertFalse(any('study.html' in item for item in report['unavailable_external_evidence']))
 
     def test_protected_external_links_resolve_exact_bytes_while_active_links_stay_direct(self):
         old = '/Volumes/JOAQUIM/retired-test-location/exact-source.py'

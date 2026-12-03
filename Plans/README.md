@@ -52,13 +52,26 @@ implementation index.
 
 ## Placement and lifecycle
 
+`Plans/extra/` holds the author’s personal notes for later. Preserve its contents and filenames, including nested notes. Numbered plan naming applies elsewhere.
+
 Add a numbered plan only for remaining implementation work; do not reuse a
 retired number. Keep goals, dependencies, tasks and acceptance in their owning
-plan, with workstream progress only in the implementation index. When work is
-complete, retain its evidence in records and its operating rules in docs,
-updating active references before retiring the plan. Split mixed completed and
-future material without losing unresolved tasks. Dated historical statements
-do not serve as current status or scientific approval.
+plan, with workstream progress only in the implementation index.
+
+Retire a numbered plan in the same change that verifies its final acceptance
+criterion. Apply this to decimal subplans independently of their parents.
+
+1. Check each promised deliverable against implementation and validation evidence,
+   including any author decision the plan requires. If work remains, keep the
+   plan active and identify the remaining step in its implementation-index row.
+2. Preserve the exact final plan, including local edits. Record a recoverable
+   Git commit and path, or a verified archival copy when Git lacks those bytes.
+   Keep operating rules in their maintained docs and link existing completion
+   evidence from the completed section of the [implementation index](IMPLEMENTATION_STEP_INDEX.md).
+3. Update active references and remove the verified plan from the active listing
+   and folder. Check links and retrieve the preserved plan before closing the
+   task. Preserve historical records, dependencies and author holds under the
+   [folder policy](../docs/project-maintenance/structure.md).
 
 See the [folder policy](../docs/project-maintenance/structure.md) for shared preservation and ownership rules.
 

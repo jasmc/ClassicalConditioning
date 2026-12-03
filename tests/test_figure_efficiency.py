@@ -112,6 +112,13 @@ class EfficiencyTests(unittest.TestCase):
             identity=lambda v:(v['id'],v['artifact_sha256'],v['legend']['text'])
             self.assertEqual({identity(v) for v in recorded['versions']},{identity(v) for v in full['versions']})
             self.assertFalse(any('incremental-browser' in str(p) for _,p in source_files(out,archive)))
+            workbook=bundle/'study.xlsx';workbook.write_bytes(b'workbook bytes')
+            self.assertEqual(build_changed(out,archive,repo,[workbook],['figure-01'])['added_versions'],0)
+            updated=json.loads(mp.read_bytes())
+            self.assertEqual(updated['versions'],recorded['versions'])
+            self.assertEqual(updated['inventory'][-1]['sha256'],sha(workbook.read_bytes()))
+            self.assertIn(b'study.xlsx',page.read_bytes())
+            self.assertEqual(build_changed(out,archive,repo,[workbook],['figure-01'])['status'],'unchanged')
 
 
     def test_compact_packaging_removes_only_identical_font_rules(self):

@@ -1,7 +1,6 @@
 # Remaining work and execution order
 
-Author-requested coordination plan, 25 October 2026. The scope is completion
-of the current Figure 2 correction, research-review delivery and the first
+Author-requested coordination plan, 25 October 2026. The scope covers research-review delivery and the first
 Figures 1–4 release. Detailed tasks and acceptance stay in the owning plans
 below; progress stays only in the [implementation index](IMPLEMENTATION_STEP_INDEX.md).
 This roadmap does not approve a scientific choice, select a candidate or request
@@ -11,20 +10,14 @@ a new freeze, reflow, deletion or hosted CI.
 
 | Order | Remaining work | Owning plan | Dependency and completion evidence |
 |---|---|---|---|
-| 1 | Verify and publish the prepared Figure 2 canvas-overdraw correction | [07: immediate verification follow-up](07_FIGURE_BUILD_TOOLS.md#immediate-verification-and-delivery-follow-up) | Authenticate the recorded candidate and current inputs; collect fresh exact browser frame/visual evidence; resolve affected coverage; publish through supported scoped guards and refresh the collection last. Preserve geometry and scientific data. |
-| 2 | Close source/runtime provenance gaps and validate the paper input denominator | [01: provenance follow-up](01_PAPER_INPUT_VALIDATION_AND_REPRODUCIBILITY.md#saved-analysis-provenance-follow-up) | Recover exact historical sources/runtime identities where possible; distinguish an independently reproduced candidate from original-run evidence. Reconcile every expected recording and timing/processing case. Missing evidence remains explicit. |
-| 3 | Approve the primary technical cohort and defensible outcomes/inference | [02](02_DISCARDING_AND_COHORT_IMPLEMENTATION.md), [06: statistical follow-up](06_ANALYSIS_AND_STATISTICS.md#saved-ghi-statistics-scientific-follow-up), then [03](03_FIGURE_2_LEARNING_ONSET.md) | Establish label-independent C0/C1 membership, outcome/model/claim choices and applicable calibration, dependence, missingness and influence evidence. Run the approved analysis on authenticated inputs. Arithmetic agreement does not close these decisions. |
-| 4 | Select and validate one Figure 3 individual-learning representation | [04](04_FIGURE_3_LEARNER_ANALYSIS.md) | Review the completed BLUP comparison and unchanged legacy comparators. Resolve Gate L, information/uncertainty requirements and permitted claims; complete applicable assay validation. Keep acquisition, recovery and any extinction claim distinct; categories remain a scientific choice. |
-| 5 | Finish Figure 4 using the approved representation and common cohort | [05](05_FIGURE_4_CR_PROFILES.md) | Use approved inputs/outcomes and the Figure 3 representation; complete within- and across-experiment comparisons with valid controls, joins, eligibility and non-circular interpretation. Adapt outputs if categories are declined. |
-| 6 | Finish figure production and review-artifact verification | [07 H02–H10](07_FIGURE_BUILD_TOOLS.md#6-nature-completion-handoff-2026-10-17), [12: reader verification](12_STUDY_ARTIFACT_STORAGE.md#reader-verification-follow-up) | Complete scientific/element mappings, applicable style/accessibility checks, actual vector/PDF font/resource inspection, standalone/collection equivalence, responsive and print review. Exercise the newly delivered studies' notebook controls without touching personal notes. |
-| 7 | Assemble and approve the first release | [08 R01–R10](08_FIRST_RELEASE_FIGURES_1_TO_4.md#release-preparation-and-acceptance-gates) | Reconcile all applicable scientific and production evidence, exact selections, captions, source tables and reproduction identities. Prepare the immutable release manifest; publish an authorized release/tag only after its gates pass. |
+| 1 | Close source/runtime provenance gaps and validate the paper input denominator | [01: provenance follow-up](01_PAPER_INPUT_VALIDATION_AND_REPRODUCIBILITY.md#saved-analysis-provenance-follow-up) | Recover exact historical sources/runtime identities where possible; distinguish an independently reproduced candidate from original-run evidence. Reconcile every expected recording and timing/processing case. Missing evidence remains explicit. |
+| 2 | Approve the primary technical cohort and defensible outcomes/inference | [02](02_DISCARDING_AND_COHORT_IMPLEMENTATION.md), [06: statistical follow-up](06_ANALYSIS_AND_STATISTICS.md#saved-ghi-statistics-scientific-follow-up), then [03](03_FIGURE_2_LEARNING_ONSET.md) | Establish label-independent C0/C1 membership, outcome/model/claim choices and applicable calibration, dependence, missingness and influence evidence. Run the approved analysis on authenticated inputs. Arithmetic agreement does not close these decisions. |
+| 3 | Select and validate one Figure 3 individual-learning representation | [04](04_FIGURE_3_LEARNER_ANALYSIS.md) | Review the completed BLUP comparison and unchanged legacy comparators. Resolve Gate L, information/uncertainty requirements and permitted claims; complete applicable assay validation. Keep acquisition, recovery and any extinction claim distinct; categories remain a scientific choice. |
+| 4 | Finish Figure 4 using the approved representation and common cohort | [05](05_FIGURE_4_CR_PROFILES.md) | Use approved inputs/outcomes and the Figure 3 representation; complete within- and across-experiment comparisons with valid controls, joins, eligibility and non-circular interpretation. Adapt outputs if categories are declined. |
+| 5 | Finish figure production and review-artifact verification | [07 H02–H10](07_FIGURE_BUILD_TOOLS.md#6-nature-completion-handoff-2026-10-17), [12: reader verification](12_STUDY_ARTIFACT_STORAGE.md#reader-verification-follow-up) | Complete scientific/element mappings, applicable style/accessibility checks, actual vector/PDF font/resource inspection, standalone/collection equivalence, responsive and print review. Exercise the newly delivered studies' notebook controls without touching personal notes. |
+| 6 | Assemble and approve the first release | [08 R01–R10](08_FIRST_RELEASE_FIGURES_1_TO_4.md#release-preparation-and-acceptance-gates) | Reconcile all applicable scientific and production evidence, exact selections, captions, source tables and reproduction identities. Prepare the immutable release manifest; publish an authorized release/tag only after its gates pass. |
 
 ## Work that can proceed together
-
-Start the exact-browser check and provenance recovery independently. If browser
-access or storage is unavailable, preserve the prepared candidate and record
-the missing evidence; continue source/documentation work. Do not substitute old
-browser measurements or regenerate artwork to make a check pass.
 
 Paper input validation precedes final cohort-dependent inference. Scientific
 review can use the existing studies while inputs are being authenticated, but
@@ -39,9 +32,7 @@ Do not implicitly add Figures 3/4 to the selected main-paper collection.
 
 ## Evidence to reuse
 
-- [Canvas correction record](../records/figure-reviews/figure-02/canvas-overdraw-20261025.json):
-  the correction is prepared and native-reviewed; fresh browser verification
-  and guarded selection remain necessary.
+- The [28 October publication record](../records/figure-reviews/figure-02/canvas-visibility-publication-20261028.json) documents the completed Figure 2 canvas repair and collection refresh.
 - [G/H/I saved-statistics audit](../records/scientific-evidence/analyses/figure-02-ghi-statistical-audit.json):
   numerical reconciliation and exact recovery aliases already exist. Its open
   source/runtime and scientific limitations are the follow-up scope.

@@ -59,7 +59,7 @@ alignment evidence, not reusable current outcomes. Their stored Windows paths
 also require supported provenance/path resolution before normal authenticated
 loading on this Mac; do not rewrite historical manifests to bypass guards.
 
-Real fixed-10sTrace validation was unavailable in the checked raw location.
+The October check lacked real fixed-10sTrace inputs at the raw location inspected. On 2 December the JOAQUIM processed working copy at `Analysis + Paper/Digested Data/all10sTrace-full-v1/` was verified to contain six saved tables for each of 63 entries (32 control, 17 labelled 10sfixedtrace, 14 labelled 10strace). All 189 camera, stimulus and tracking source paths in their manifests resolve under `D:/2023 03_3-s vs 10-s fixed trace/Raw data/` on the Windows workstation. The 63 historical outcome sets remain available for comparison. Their rebuilt trial and temporal outcomes are in `Analysis + Paper/Digested Data/all10sTrace-trial-map-20261202/`. All 63 pass the current trial loader. The 189 D: source hashes, observed event identities, current block labels and the partial recording 20250715_08 (53 CS, 54 US) are documented in `Maintenance/repository-history/2026-12-02-fixed10-trial-map/verification.json` and its raw-check ledger. Paper cohort and protocol-timing review remain open. The saved Figure 2I fit used 61 fish. The transfer and per-recording checks live under `Analysis + Paper/Maintenance/repository-history/2026-12-02-digested-working-copy/`.
 The generator was not found in the inspected code tree. Resolve its location,
 versions, intended schedules, seeds and batch assignments before generator-based
 inference. Specifically resolve whether 46 CSs were randomized with four fixed
@@ -292,6 +292,11 @@ It is not another general repository/SSD cleanup audit.
 ## Acceptance
 
 The expected recording inventory, source/stage identities, code/configuration/environment, timing reconciliation and preprocessing/detector validation evidence are mutually traceable at paper scale. Every unresolved case has a disposition and owner. Existing evidence is reused where authenticated; this plan does not authorize recomputation or refreezing during repository cleanup. Progress is tracked only in the [implementation index](IMPLEMENTATION_STEP_INDEX.md); enduring rules live in [governance](../docs/project-maintenance/governance.md).
+
+## Source audit follow-up
+
+During paper-scale input verification, distinguish acquired, detector-valid silence from absence of valid tracking in response coverage reasons. Check the reason against valid sample counts, exposure, movement and finite bout vigor before interpreting historical missingness. Trace the effect of clock and filter choices on those same masks under Gate P. See the [completed current/legacy source audit](../records/scientific-evidence/audits/2026-12-03-behavioral-code/README.md).
+
 
 ## Native capture-time acceptance for new analyses
 

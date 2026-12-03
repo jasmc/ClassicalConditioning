@@ -209,3 +209,5 @@ The work is complete when Gate C0 is approved, a reviewed immutable C1 cohort
 is frozen, all population consumers authenticate that cohort, and the sample
 flow reconciles. Earlier detailed cohort plans remain in Git history; this
 plan owns the current requirements.
+
+When evaluating paper-scale eligibility, reconcile response missingness reasons with valid exposure and bout counts. A tracked quiet window can carry the label `no_detector_valid_samples`. Record whether any membership or contribution decision used that reason alone. [Source trace](../records/scientific-evidence/audits/2026-12-03-behavioral-code/README.md)

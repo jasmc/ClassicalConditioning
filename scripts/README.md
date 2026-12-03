@@ -28,6 +28,7 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [populate_figure2_available.py](populate_figure2_available.py) | Stable compatibility facade |
 | [repository_archive.py](repository_archive.py) | Stable compatibility facade |
 | [review_library.py](review_library.py) | Stable compatibility facade |
+| [reviews/archive_supporting.py](reviews/archive_supporting.py) | Guarded, recoverable publication of a classified supporting-file ZIP into the existing browser; preserves artwork views and per-member identities. |
 
 ## Maintenance
 
@@ -69,6 +70,7 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [paper/figure_04/exports/full_window.py](paper/figure_04/exports/full_window.py) | Authenticate saved full-window trial tables, recompute fish summaries and refit six-df spline models with whole-fish bootstrap over [-20,20); separate render and guarded provisional publication stages. |
 | [paper/figure_04/exports/finish_full_window.py](paper/figure_04/exports/finish_full_window.py) | Attach scoped invisible frames and create the lossless PNG-based PDF at 600 effective dpi using bundled PDF dependencies. |
 | [paper/figure_04/exports/verify_full_window.py](paper/figure_04/exports/verify_full_window.py) | Check all saved plotted point centers, curve vertices and band polygons against full-window numerical outputs and common axes. |
+| [paper/figure_04/exports/with_legend.py](paper/figure_04/exports/with_legend.py) | Retained ticket-bound Figure 4 caption/export recipe: prepare a new version from saved artwork; `--visual-review` publishes the inspected PDF and presentation state. Requires its recorded inputs and Mac font paths; no scientific recomputation or freeze. |
 | [paper/figure_04/exports/compare_splines.R](paper/figure_04/exports/compare_splines.R) and [runner](paper/figure_04/exports/run_spline_comparison.mjs) | Bounded full-window `nlme`/`mgcv` comparison of fixed splines, REML penalized GAMMs and AR(1); identical saved inputs and whole-fish folds. The runner uses a supplied local WebR extraction and writes exclusive numerical outputs; no paper-state publication. |
 | [paper/figure_04/exports/summarize_spline_comparison.py](paper/figure_04/exports/summarize_spline_comparison.py) and [preview](paper/figure_04/exports/render_spline_comparison.py) | Equal-fish CV errors, residual/basis diagnostics, independent reference reproduction, failed-fit accounting and source-bound SVG/PNG comparison. Incomplete candidates are not ranked; no model is automatically adopted. |
 | [paper/figure_02/panel_a/reproduction/build_pooled_heatmaps.py](paper/figure_02/panel_a/reproduction/build_pooled_heatmaps.py) | Build scoped Figure 2 A with the selected Figure 1 F–H pipeline and styles. |
@@ -115,10 +117,12 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [paper/shared/measure_packing.cjs](paper/shared/measure_packing.cjs) | Retained technical workflow helper |
 | [paper/shared/publish_axis_geometry.py](paper/shared/publish_axis_geometry.py) | Guarded publication of measured axis presentation corrections; no science edits. |
 | [paper/shared/refine_composition.cjs](paper/shared/refine_composition.cjs) | Retained technical workflow helper |
+| [paper/shared/refresh_frame_evidence.py](paper/shared/refresh_frame_evidence.py) | Bind passing fresh browser measurements to an unchanged selected draft under state and source guards; preserves earlier evidence and scientific selection. |
 | [paper/shared/reconcile_saved_draft.py](paper/shared/reconcile_saved_draft.py) | Reconcile authenticated saved artwork, caption and scoped state through existing guards; preserve SVG/HTML and frozen selections. |
 | [paper/shared/register_axes.py](paper/shared/register_axes.py) | Extend existing draft registries with explicit axis identities; never edit SVGs. |
 | [paper/shared/stage_annotations.py](paper/shared/stage_annotations.py) | Stage author-requested legend/heading semantics on measured axis candidates. |
 | [paper/shared/stage_nature.py](paper/shared/stage_nature.py) | Stage and guard the selected main-paper SVG presentation migration. |
+| [paper/shared/strengthen_heatmap_cs_guides.py](paper/shared/strengthen_heatmap_cs_guides.py) | Retained dated Figure 1/2 CS-guide presentation recipe with fixed 2026-10-31 destinations. `prepare` stages candidates; publication requires matching visual-review evidence and updates scoped states. Preserve existing versions; not a general styling command. |
 | [paper/shared/style_nature_presentation.cjs](paper/shared/style_nature_presentation.cjs) | Explicit profile-bound candidate styling; counterpart verify_nature_presentation.cjs verifies saved artwork |
 | [paper/shared/verify_annotations.cjs](paper/shared/verify_annotations.cjs) | Retained technical workflow helper |
 | [paper/shared/verify_axis_geometry.cjs](paper/shared/verify_axis_geometry.cjs) | Retained technical workflow helper |
@@ -167,6 +171,8 @@ The dated audit is assessment evidence; this catalogue describes the current phy
   catalogue, reading-snapshot and recovery publication through review_library.py.
 - [Version discovery](reviews/versions.py): source-bound saved-artwork inventory,
   embedded payload adapters, declared panel views and single-version controls.
+- [Frozen panel navigation](reviews/frozen_navigation.py) matches the artwork hashes
+  in scoped scientific selection records to saved browser views.
 
 ## Figure 4 local exploratory model pilots
 

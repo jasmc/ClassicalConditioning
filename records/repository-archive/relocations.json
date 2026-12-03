@@ -109050,6 +109050,10 @@
     }
   },
   "external_directory_moves": {
+    "/Volumes/JOAQUIM/Raw Data": "/Volumes/JOAQUIM/Analysis + Paper/Raw Data",
+    "/Volumes/JOAQUIM/Digested Data": "/Volumes/JOAQUIM/Analysis + Paper/Digested Data",
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs",
+    "/Volumes/JOAQUIM/ClassicalConditioning-Archive": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive",
     "/Volumes/JOAQUIM/ClassicalConditioning Maintenance": "/Volumes/JOAQUIM/Analysis + Paper/Maintenance",
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/baseline-window-review": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/baseline-window-review",
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/baseline-window-review/figure1-pre15": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/baseline-window-review/figure1-pre15",

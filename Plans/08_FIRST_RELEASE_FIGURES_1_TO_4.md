@@ -58,6 +58,15 @@ each gate's artifact/evidence references and unresolved dependencies explicitly.
 | R09 — Scoped acceptance/freezes | Any new scientific freeze is explicitly requested and passes the existing complete element/role/source gate. Existing accepted records stay immutable; unresolved decisions cannot be inferred from release packaging. | Exact scoped approval and `freeze_figure.py` check/output references where a new freeze is requested. A presentation draft can pass styling while remaining ineligible for a final scientific release. |
 | R10 — Immutable release and recovery | Assemble, verify and review a complete manifest; only then publish the authorized immutable release/tag using the existing release/repository procedures. Verify external artifacts and reproduction/recovery references. | All applicable R01–R09 evidence; exact repository revision/environment and external payload hashes. No archive/deletion permission follows; later changes require a distinct release. |
 
+### Deferred manuscript review under R06
+
+Resume when the author schedules manuscript work. Outline each claim, trace its evidence, then make targeted edits after reconciliation.
+
+- Map Figure 1 E and F–H to the trace and heatmap selections.
+- Check Figure 2 ratios versus response-minus-baseline log medians, eligibility and correction families against the intended panel version.
+- Reconcile the manuscript vigor definition with the selected distal tail-bend angular-speed metric.
+- Check 3sTrace protocol timing, matched controls and evidence for predictive timing, extinction and the 10sTrace boundary claim.
+
 ### Known decisions that must remain explicit
 
 - Figure 2 C/F/I are populated in the reconciled working draft. The

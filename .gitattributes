@@ -1,6 +1,8 @@
 # Exact bytes for protection inventories and authenticated repository inputs.
 "/.gitattributes" -text
-"/configs/paper-figures/layout-frames.json" -text
+"/records/figure-history/shared/contracts/2026-10-31/configs/paper-figures/figure-elements.json" -text
+"/records/figure-history/shared/contracts/2026-10-31/configs/paper-figures/nature-main.json" -text
+"/records/figure-history/shared/contracts/2026-10-31/configs/paper-figures/layout-frames.json" -text
 "/configs/paper-figures/selections/figure1-fgh-full-bout-correction-20261009.json" -text
 "/configs/paper-figures/selections/figure1-fgh-historical-one-second-managua-freeze-20261013.json" -text
 "/configs/paper-figures/selections/figure1-fgh-version12-freeze-20261009.json" -text
