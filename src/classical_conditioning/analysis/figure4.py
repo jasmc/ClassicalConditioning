@@ -13,6 +13,8 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from classical_conditioning.preprocessing.frame_clock import frame_time_columns
+
 from classical_conditioning.analysis.metric_comparison import _verify_temporal_profiles
 from classical_conditioning.analysis.movement_state import resolve_candidate_metric_source
 from classical_conditioning.analysis.trial_outcomes import _verify_inputs
@@ -44,6 +46,16 @@ def _require_id(value: str) -> None:
 
 
 def load_classification_manifest(path: Path, metric_id: str, experiment_ids: tuple[str, ...] = EXPERIMENTS) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Authenticate labels for a new capture-clock figure."""
+    return _load_classification_manifest(path, metric_id, experiment_ids, "tail-candidate-capture")
+
+
+def load_historical_classification_manifest(path: Path, metric_id: str, experiment_ids: tuple[str, ...] = EXPERIMENTS) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Authenticate saved arrival-clock labels for the version-specific paper replays."""
+    return _load_classification_manifest(path, metric_id, experiment_ids, "tail-candidate-corrected")
+
+
+def _load_classification_manifest(path: Path, metric_id: str, experiment_ids: tuple[str, ...], metric_recipe: str) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Load a frozen table plus its hash-bound classifier metadata."""
     path = path.resolve()
     metadata_path = path.with_suffix(".manifest.json")
@@ -65,7 +77,7 @@ def load_classification_manifest(path: Path, metric_id: str, experiment_ids: tup
                 or assessment_summary.get("selected_metric") != metric_id
                 or assessment_summary.get("input_identity", {}).get("experiment") != experiment_id
                 or assessment_summary.get("input_identity", {}).get("metric_id") != metric_id
-                or assessment_summary.get("input_identity", {}).get("metric_recipe") != "tail-candidate-corrected"):
+                or assessment_summary.get("input_identity", {}).get("metric_recipe") != metric_recipe):
             raise ConfigurationError(f"{experiment_id}: selection assessment identity differs from the classifier.")
         filenames = {"technical": "technical-assessment.parquet",
                      "exploratory": "exploratory-assessment.parquet",
@@ -241,8 +253,9 @@ def _read_recording(project_dir: Path, recording_id: str, metric_id: str, metric
     _, metric_path, movement_path, protocol_path, _, _ = _verify_inputs(
         project_dir, recording_id, metric_recipe=metric_recipe
     )
-    metrics = pq.read_table(metric_path, columns=["FrameID", "AbsoluteTime", METRIC_COLUMNS[metric_id]]).to_pandas()
-    movement = pq.read_table(movement_path, columns=["FrameID", "AbsoluteTime", "valid", "moving", "bout_id"]).to_pandas()
+    clock_columns = frame_time_columns(source.metric_recipe)
+    metrics = pq.read_table(metric_path, columns=["FrameID", *clock_columns, METRIC_COLUMNS[metric_id]]).to_pandas()
+    movement = pq.read_table(movement_path, columns=["FrameID", *clock_columns, "valid", "moving", "bout_id"]).to_pandas()
     protocol = pq.read_table(protocol_path).to_pandas()
     cycles = protocol.loc[protocol["Type"].astype(str).eq("Cycle")].sort_values(
         "Beg", kind="stable"
@@ -300,7 +313,7 @@ def analyze_figure4(
         cohort = _load_primary_cohort(root, cohort_ids[experiment_id])
         if cohort.experiment_id != experiment_id or classifier["cohort_hashes"][experiment_id] != cohort.cohort_hash:
             raise ConfigurationError(f"{experiment_id}: learner manifest and authenticated cohort disagree.")
-        if cohort.metric_recipe != "tail-candidate-corrected":
+        if cohort.metric_recipe != "tail-candidate-capture":
             raise ConfigurationError("Figure 4 requires corrected candidate metrics.")
         cohorts[experiment_id] = (root, cohort)
         spec = get_experiment_spec(experiment_id)

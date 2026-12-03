@@ -179,7 +179,7 @@ def build_candidate_fish_bootstrap(
     recording_ids: Iterable[str],
     *,
     analysis_id: str,
-    metric_recipe: str = "tail-candidate-corrected",
+    metric_recipe: str = "tail-candidate-capture",
     config: FishBootstrapConfig = FishBootstrapConfig(),
     overwrite: bool = False,
 ) -> FishBootstrapResult:

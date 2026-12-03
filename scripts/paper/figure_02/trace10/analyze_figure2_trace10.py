@@ -19,7 +19,7 @@ import pandas as pd
 from classical_conditioning.artifacts import sha256_file
 from classical_conditioning.figure_workspace import Snapshot
 from classical_conditioning.preprocessing.acquisition_timing import estimate_camera_cadence
-from classical_conditioning.figures.pooled_log_heatmap import analyze_recording,pool_equal_fish
+from classical_conditioning.figures.pooled_log_heatmap import reproduce_historical_recording,pool_equal_fish
 from classical_conditioning.analysis.trial_outcomes import verify_candidate_trial_outcomes
 from classical_conditioning.analysis.review.bout_block_review import calculate_trials,read_windows,COL
 from scripts.paper.figure_02.trace3 import build_figure2_trace3_panels as reference
@@ -124,7 +124,7 @@ def fish(rid):
         record.update(heatmap='review-required',heatmap_error='preflight timing/coverage gate; no schedule padding or silent exclusion')
     else:
         try:
-            matrix,bins,info=analyze_recording(PROJECT,rid,'','all10sTrace',row['condition'])
+            matrix,bins,info=reproduce_historical_recording(PROJECT,rid,'','all10sTrace',row['condition'])
             bins.to_parquet(cache/(rid+'-bins.parquet'),index=False)
             record.update(heatmap='complete',heatmap_provenance=info)
             record['outputs'].append(ref(cache/(rid+'-bins.parquet')))

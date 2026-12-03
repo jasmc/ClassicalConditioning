@@ -25,6 +25,8 @@ from matplotlib.ticker import MaxNLocator
 import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
+
+from classical_conditioning.preprocessing.frame_clock import (CAPTURE_COLUMNS, CAPTURE_EPOCH, CAPTURE_TIME, frame_clock, verify_frame_identity)
 from scipy.stats import mannwhitneyu, wilcoxon, skew, binomtest
 from statsmodels.stats.multitest import multipletests
 
@@ -63,27 +65,36 @@ def stars(p):
 
 def read_windows(path, columns, intervals):
     """Prune row groups and retain original floating-point measured timestamps."""
-    parquet = pq.ParquetFile(path)
-    index = parquet.schema.names.index("AbsoluteTime")
-    pieces = []
-    for i in range(parquet.num_row_groups):
-        stats = parquet.metadata.row_group(i).column(index).statistics
-        assert stats is not None and stats.min is not None
-        overlap = [(a,b) for a,b in intervals if stats.max >= a and stats.min < b]
-        if not overlap: continue
-        d = parquet.read_row_group(i, columns=columns).to_pandas()
-        times = d.AbsoluteTime.to_numpy(dtype=float)
-        keep = np.zeros(len(d), bool)
-        for a,b in overlap: keep |= (times >= a) & (times < b)
-        pieces.append(d.loc[keep])
-    assert pieces
+    with pq.ParquetFile(path) as parquet:
+        capture = set(CAPTURE_COLUMNS).intersection(parquet.schema.names)
+        time_key = CAPTURE_TIME if capture else "AbsoluteTime"
+        if capture:
+            anchor = parquet.read_row_group(0, columns=[CAPTURE_EPOCH]).column(0)[0].as_py()
+            intervals = [(int(a)-anchor, int(b)-anchor) for a,b in intervals]
+            columns = list(dict.fromkeys([*(c for c in columns if c != "AbsoluteTime"), *CAPTURE_COLUMNS]))
+        index = parquet.schema.names.index(time_key)
+        pieces = []
+        for i in range(parquet.num_row_groups):
+            stats = parquet.metadata.row_group(i).column(index).statistics
+            assert stats is not None and stats.min is not None
+            overlap = [(a,b) for a,b in intervals if stats.max >= a and stats.min < b]
+            if not overlap:
+                continue
+            d = parquet.read_row_group(i, columns=columns).to_pandas()
+            times = d[time_key].to_numpy(dtype=float)
+            keep = np.zeros(len(d), bool)
+            for a,b in overlap:
+                keep |= (times >= a) & (times < b)
+            pieces.append(d.loc[keep])
+        if not pieces:
+            return parquet.schema_arrow.empty_table().select(columns).to_pandas()
     return pd.concat(pieces, ignore_index=True)
 
 
 def calculate_trials(metrics, movement, cycles, trial_ids, end):
     """Legacy median(log positive moving vigor) difference, with measured-time windows."""
-    assert np.array_equal(metrics[["FrameID", "AbsoluteTime"]].to_numpy(), movement[["FrameID", "AbsoluteTime"]].to_numpy())
-    absolute = metrics.AbsoluteTime.to_numpy(dtype=float)
+    verify_frame_identity(metrics, movement)
+    absolute, epoch_ms = frame_clock(metrics)
     assert np.all(np.diff(absolute) >= 0)
     raw = metrics[COL].to_numpy(dtype=float)
     eligible = movement.valid.to_numpy(bool) & movement.moving.to_numpy(bool) & np.isfinite(raw) & (raw > 0)
@@ -91,7 +102,7 @@ def calculate_trials(metrics, movement, cycles, trial_ids, end):
     logged[eligible] = np.log(raw[eligible])
     rows = []
     for trial in trial_ids:
-        onset = float(cycles.iloc[trial - 1].Beg)
+        onset = int(cycles.iloc[trial - 1].Beg) - epoch_ms if CAPTURE_TIME in metrics else float(cycles.iloc[trial - 1].Beg)
         masks = [(absolute >= onset - 15000) & (absolute < onset), (absolute >= onset) & (absolute < onset + end * 1000)]
         samples = [logged[m][np.isfinite(logged[m])] for m in masks]
         medians = [float(np.median(x)) if len(x) else np.nan for x in samples]

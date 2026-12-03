@@ -276,6 +276,8 @@ def _panel_scale(
 
 def figure_route_suffix(source: CandidateMetricSource) -> str:
     """Keep the direct-intake benchmark distinct from routine figure paths."""
+    if source.metric_recipe == "tail-candidate-capture":
+        return "-capture"
     return "" if source.requires_corrected_preprocess else "-benchmark"
 
 
@@ -319,6 +321,10 @@ def _load_profiles(
         or summary.get("recipe") != source.temporal_recipe
     ):
         raise ValueError("Candidate temporal summary identity is invalid.")
+    if source.metric_recipe == "tail-candidate-capture":
+        from classical_conditioning.analysis.candidate_runner import _verify_temporal
+
+        _verify_temporal(project_dir, recording_id, summary["experiment"], source)
     profiles = pq.read_table(profiles_path).to_pandas()
     if (
         profile_state

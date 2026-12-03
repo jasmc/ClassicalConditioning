@@ -29,8 +29,8 @@ class BoutVigorPolicyTests(unittest.TestCase):
 
     def test_temporal_means_and_scaling_ignore_rest_before_calculation(self):
         times = np.arange(-20000, 2000, 100)
-        frames = pd.DataFrame({"AbsoluteTime": times, "FrameStep": 1, "DeltaTimeMs": 100., **{column: np.where(np.arange(len(times))%2, 1e99, np.linspace(1., 4., len(times))) for column in CANDIDATE_COLUMNS}})
-        movement = pd.DataFrame({"AbsoluteTime": times, "valid": True, "moving": np.arange(len(times))%2 == 0, "bout_id": np.where(np.arange(len(times))%2 == 0, np.arange(len(times))+1, 0)})
+        frames = pd.DataFrame({"FrameID": np.arange(len(times)), "AbsoluteTime": times, "FrameStep": 1, "DeltaTimeMs": 100., **{column: np.where(np.arange(len(times))%2, 1e99, np.linspace(1., 4., len(times))) for column in CANDIDATE_COLUMNS}})
+        movement = pd.DataFrame({"FrameID": np.arange(len(times)), "AbsoluteTime": times, "valid": True, "moving": np.arange(len(times))%2 == 0, "bout_id": np.where(np.arange(len(times))%2 == 0, np.arange(len(times))+1, 0)})
         protocol = pd.DataFrame({"Type": ["Cycle"], "Beg": [0], "End": [100]})
         config = TemporalProfileConfig(window_start_s=-20, window_end_s=2, bin_width_s=.5)
         a = aggregate_event_profiles(frames, protocol, config=config, movement_state=movement)

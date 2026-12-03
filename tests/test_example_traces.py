@@ -12,6 +12,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from classical_conditioning.exceptions import ConfigurationError
 from classical_conditioning.artifacts import sha256_file
 from classical_conditioning.cli import build_parser
 from classical_conditioning.figures.example_traces import (
@@ -130,18 +131,31 @@ class ExampleTraceTests(unittest.TestCase):
             project = Path(temporary)
             root = project / "Processed data" / "fish-1"
             root.mkdir(parents=True)
-            corrected_path = root / "frame_preprocessed_corrected.parquet"
-            metrics_path = root / "frame_activity_candidates-corrected.parquet"
+            for table in (corrected, metrics):
+                table["CaptureTimeMs"] = table["AbsoluteTime"].astype(float)
+                table["CaptureEpochMs"] = 0
+            corrected_path = root / "frame_preprocessed_capture.parquet"
+            metrics_path = root / "frame_activity_candidates-capture.parquet"
             protocol_path = root / "stimulus_events.parquet"
-            movement_path = root / "movement.parquet"
-            _all_bout_state(metrics).to_parquet(movement_path, index=False)
+            quality = project / "Quality checks" / "fish-1"
+            quality.mkdir(parents=True)
+            (quality / "candidate-capture_activity_summary.json").write_text("{}", encoding="utf-8")
+            movement_path = root / "movement_state_candidates-capture.parquet"
+            metrics[["FrameID", "AbsoluteTime", "CaptureTimeMs", "CaptureEpochMs"]].assign(valid=True, moving=True, bout_id=1).to_parquet(movement_path, index=False)
             for path, frame in (
                 (corrected_path, corrected), (metrics_path, metrics),
                 (protocol_path, protocol),
             ):
                 pq.write_table(pa.Table.from_pandas(frame, preserve_index=False), path)
+            alignment_path = root / "capture_stimulus_alignment.parquet"
+            onsets = pd.DataFrame({"type": ["Cycle"]*2, "event": [1, 2],
+                                   "edge": ["onset"]*2, "status": ["supported"]*2})
+            onsets.to_parquet(alignment_path, index=False)
+            receipt = {"path": str(alignment_path), "sha256": sha256_file(alignment_path)}
             with (
-                patch("classical_conditioning.figures.example_traces.verified_movement_path", return_value=movement_path),
+                patch("classical_conditioning.figures.example_traces._verify_movement"),
+                patch("classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames.verify_capture_metric_clock",
+                      return_value={"alignment": receipt}),
                 patch("classical_conditioning.figures.example_traces._verify_corrected_preprocess"),
                 patch("classical_conditioning.figures.example_traces._verify_metrics"),
                 patch("classical_conditioning.figures.example_traces.load_and_verify_source_manifest",
@@ -152,11 +166,19 @@ class ExampleTraceTests(unittest.TestCase):
                     metric_id=METRIC, experiment="allDelay",
                     tail_point=1, mode=FigureMode.STATIC,
                 )
+                onsets.loc[onsets.event == 1, "status"] = "tracking_gap"
+                onsets.to_parquet(alignment_path, index=False)
+                with self.assertRaisesRegex(ConfigurationError, "CS 1.*tracking_gap"):
+                    build_example_trace_figure(
+                        project, "fish-1", trial_numbers=(1,), metric_id=METRIC,
+                        experiment="allDelay", tail_point=1, mode=FigureMode.STATIC,
+                    )
             self.assertTrue(result.outputs[0].is_file())
             sidecar = json.loads(result.sidecar.read_text(encoding="utf-8"))
             self.assertIn("trace__c_trial_2", sidecar["artist_registry"])
             self.assertIn("trace__d_trial_1", sidecar["artist_registry"])
-            self.assertEqual(len(sidecar["input_artifacts"]), 4)
+            self.assertEqual(len(sidecar["input_artifacts"]), 5)
+            self.assertIn(receipt, sidecar["input_artifacts"])
 
 
 if __name__ == "__main__":

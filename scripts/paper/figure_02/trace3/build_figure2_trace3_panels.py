@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 from classical_conditioning.artifacts import sha256_file
 from classical_conditioning.figure_workspace import Snapshot, publish_state
-from classical_conditioning.figures.pooled_log_heatmap import analyze_recording, pool_equal_fish
+from classical_conditioning.figures.pooled_log_heatmap import reproduce_historical_recording, pool_equal_fish
 from classical_conditioning.analysis.trial_outcomes import verify_candidate_trial_outcomes
 from classical_conditioning.analysis.review.bout_block_review import calculate_trials, read_windows, COL
 from scripts.paper.figure_02.panel_g.reproduction.render_legacy_metric_lme import bootstrap_trajectories
@@ -177,7 +177,7 @@ def calculate(limit=None):
         del metrics, movement
         gc.collect()
         try:
-            matrix, bins, info = analyze_recording(PROJECT, rid, '', 'all3sTrace', condition)
+            matrix, bins, info = reproduce_historical_recording(PROJECT, rid, '', 'all3sTrace', condition)
             bin_path = cache/(rid+'-bins.parquet')
             bins.to_parquet(bin_path, index=False)
             record.update(heatmap='complete', heatmap_provenance=info)

@@ -27,7 +27,7 @@ from classical_conditioning.artifacts import (
     sha256_file,
     write_json_atomic,
 )
-from classical_conditioning.exceptions import ConfigurationError
+from classical_conditioning.exceptions import ClassicalConditioningError, ConfigurationError
 
 # Versioned manifest identity and permitted work-selection filters.
 RECIPE_ID = "batch-work-manifest"
@@ -84,10 +84,10 @@ def corrected_or_development_stages(
     if source.requires_corrected_preprocess:
         stages.append(
             BatchStage(
-                stage="corrected-preprocess",
-                recipe="corrected-preprocess",
-                expected_output="frame_preprocessed_corrected.parquet",
-                marker_suffix="corrected-preprocess_complete.json",
+                stage="capture-preprocess",
+                recipe="capture-preprocess",
+                expected_output="frame_preprocessed_capture.parquet",
+                marker_suffix="capture-preprocess_complete.json",
             )
         )
     # The remaining stages always follow this frozen metric-to-outcome order.
@@ -122,7 +122,9 @@ def corrected_or_development_stages(
     return tuple(stages)
 
 
-def _marker_status(project_dir: Path, recording_id: str, stage: BatchStage) -> str:
+def _marker_status(
+    project_dir: Path, recording_id: str, stage: BatchStage, source: CandidateMetricSource,
+) -> str:
     # A stage is complete only when marker and expected output agree on identity.
     marker = project_dir / "Metadata" / f"{recording_id}_{stage.marker_suffix}"
     output = (
@@ -139,6 +141,27 @@ def _marker_status(project_dir: Path, recording_id: str, stage: BatchStage) -> s
             and payload.get("recipe") == stage.recipe
             and payload.get("recording_id") == recording_id
         ):
+            if source.metric_recipe == "tail-candidate-capture":
+                from classical_conditioning.analysis.candidate_runner import (
+                    _verify_corrected_preprocess, _verify_metrics, _verify_movement, _verify_temporal,
+                )
+                from classical_conditioning.analysis.trial_outcomes import verify_candidate_trial_outcomes
+
+                try:
+                    if stage.stage == "capture-preprocess":
+                        _verify_corrected_preprocess(project_dir, recording_id)
+                    elif stage.stage == "activity-metrics":
+                        _verify_metrics(project_dir, recording_id, source)
+                    elif stage.stage == "movement-state":
+                        _verify_movement(project_dir, recording_id, source)
+                    elif stage.stage == "temporal-profiles":
+                        summary_path = project_dir / "Quality checks" / recording_id / source.temporal_summary_name
+                        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+                        _verify_temporal(project_dir, recording_id, summary["experiment"], source)
+                    else:
+                        verify_candidate_trial_outcomes(project_dir, recording_id, metric_recipe=source.metric_recipe)
+                except (ClassicalConditioningError, KeyError, OSError, ValueError):
+                    return "failed"
             return "complete"
         return "failed"
     # A lone marker/output indicates interrupted or inconsistent prior work.
@@ -151,7 +174,7 @@ def plan_batch_work(
     project_dir: Path,
     recording_ids: Iterable[str],
     *,
-    metric_recipe: str = "tail-candidate-corrected",
+    metric_recipe: str = "tail-candidate-capture",
     selection: SelectionMode = "all",
 ) -> pd.DataFrame:
     """Build a deterministic work table from frozen route stages and local markers."""
@@ -173,7 +196,7 @@ def plan_batch_work(
     # Status comes from locally expected output/marker pairs, not inferred execution.
     for recording_id in recording_ids:
         for stage in stages:
-            status = _marker_status(project_dir, recording_id, stage)
+            status = _marker_status(project_dir, recording_id, stage, source)
             rows.append(
                 {
                     "recording_id": recording_id,
@@ -204,7 +227,7 @@ def write_batch_work_manifest(
     recording_ids: Iterable[str],
     *,
     batch_id: str,
-    metric_recipe: str = "tail-candidate-corrected",
+    metric_recipe: str = "tail-candidate-capture",
     selection: SelectionMode = "all",
     overwrite: bool = False,
 ) -> BatchWorkManifestResult:
@@ -336,7 +359,7 @@ def execute_batch_work(
     recording_ids: Iterable[str],
     *,
     batch_id: str,
-    metric_recipe: str = "tail-candidate-corrected",
+    metric_recipe: str = "tail-candidate-capture",
     selection: SelectionMode = "pending",
     analysis_id: str | None = None,
     experiment_name: str = "allDelay",

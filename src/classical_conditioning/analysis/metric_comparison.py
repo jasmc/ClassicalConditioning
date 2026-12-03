@@ -42,7 +42,7 @@ from classical_conditioning.paths import condition_from_recording_name
 
 RECIPE_ID = "candidate-metric-comparison"
 SOURCE_RECIPE_ID = "candidate-temporal-outcomes"
-CORRECTED_RECIPE_ID = "candidate-metric-comparison-corrected"
+CORRECTED_RECIPE_ID = "candidate-metric-comparison-capture"
 OUTCOME_COLUMNS = {
     "total-activity": "Conditional intensity mean",
     "movement-probability": "Movement probability",
@@ -177,6 +177,10 @@ def _verify_temporal_profiles(
         )
     from classical_conditioning.config.trial_map import require_current_trial_map
     require_current_trial_map(summary, summary.get("experiment"))
+    if source.metric_recipe == "tail-candidate-capture":
+        from classical_conditioning.analysis.candidate_runner import _verify_temporal
+
+        _verify_temporal(project_dir, recording_id, summary["experiment"], source)
     stat = path.stat()
     return _VerifiedTemporalProfiles(
         path=path,

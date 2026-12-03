@@ -1,4 +1,4 @@
-"""Figure 1 F–H frame pipeline adapted to equal-fish population heatmaps.
+"""Historical paper-panel reproduction of the Figure 1 F–H population heatmap method.
 
 The recording stage ports the named cadence/metric/detector computation from
 render_figure1_best_learners_version08.analyze, used by the selected F–H
@@ -33,6 +33,9 @@ def read_windows(path, columns, intervals):
     """Read the same row-group-filtered frame windows as the example renderer."""
     import pyarrow.parquet as pq
     parquet=pq.ParquetFile(path);parts=[]
+    if {'CaptureTimeMs','CaptureEpochMs'}.intersection(parquet.schema.names):
+        parquet.close()
+        raise ValueError('Historical panel window reader received a capture-clock artifact.')
     time_index=parquet.schema.names.index('AbsoluteTime')
     for i in range(parquet.metadata.num_row_groups):
         stats=parquet.metadata.row_group(i).column(time_index).statistics
@@ -61,6 +64,10 @@ def direct_log_bins(seconds, raw_vigor):
 def pool_equal_fish(fish_bins, condition_by_recording):
     """Average each fish's centred trial/bin value with equal weight per fish."""
     data=fish_bins.copy()
+    if 'metric_recipe' in data:
+        from classical_conditioning.preprocessing.frame_clock import METRIC_RECIPE
+        if data.metric_recipe.isna().any() or not data.metric_recipe.eq(METRIC_RECIPE).all():
+            raise ValueError('Pooled heatmap mixes capture and historical bin identities.')
     keys=['fish','acquisition_trial','bin_index']
     if data.duplicated(keys).any():raise ValueError('Duplicate fish/trial/bin')
     data['condition_id']=data.fish.map(condition_by_recording)
@@ -69,9 +76,69 @@ def pool_equal_fish(fish_bins, condition_by_recording):
     totals=pd.Series(condition_by_recording).value_counts()
     pooled['cohort_fish']=pooled.condition_id.map(totals)
     pooled['coverage_fraction']=pooled.contributing_fish/pooled.cohort_fish
+    if "metric_recipe" in data:
+        pooled["metric_recipe"] = METRIC_RECIPE
     return pooled
 
-def analyze_recording(project, fish, suffix, experiment, condition):
+def analyze_recording(project, fish):
+    """Build the paper's one-second direct-log bin inputs from a verified capture run."""
+    from classical_conditioning.analysis.movement_state import resolve_candidate_metric_source
+    from classical_conditioning.analysis.review.bout_block_review import read_windows as capture_windows
+    from classical_conditioning.analysis.trial_outcomes import verify_candidate_trial_outcomes
+    from classical_conditioning.preprocessing.corrected_frame_preprocessing import ALIGNMENT_NAME
+    from classical_conditioning.preprocessing.frame_clock import (
+        CAPTURE_COLUMNS, METRIC_RECIPE, frame_clock, verify_frame_identity,
+    )
+
+    project = Path(project)
+    verified = verify_candidate_trial_outcomes(project, fish, metric_recipe=METRIC_RECIPE)
+    source = resolve_candidate_metric_source(metric_recipe=METRIC_RECIPE)
+    proc = project / 'Processed data' / fish
+    paths = {
+        'candidate_frames': proc / source.metrics_name,
+        'movement_state': proc / source.movement_artifact_name,
+        'protocol': proc / 'stimulus_events.parquet',
+        'capture_alignment': proc / ALIGNMENT_NAME,
+    }
+    inputs = verified.summary['inputs']
+    snapshot = StreamingSnapshot({str(path): inputs[key] for key, path in paths.items()})
+    alignment = pd.read_parquet(paths['capture_alignment'])
+    cycles = alignment.loc[(alignment.type == 'Cycle') & (alignment.edge == 'onset')
+                           & alignment.event.between(5, 94)].sort_values('event')
+    if cycles.empty:
+        raise ValueError(f'{fish}: no logged CSs in the display range.')
+    intervals = [(int(t)-20000, int(t)+20000) for t in cycles.logged_event_absolute_ms]
+    metric = 'legacy_distal_angular_speed_rad_per_ms'
+    frames = capture_windows(paths['candidate_frames'], ['FrameID', *CAPTURE_COLUMNS, metric], intervals)
+    movement = capture_windows(paths['movement_state'], ['FrameID', *CAPTURE_COLUMNS, 'valid', 'moving', 'bout_id'], intervals)
+    verify_frame_identity(frames, movement)
+    times, epoch = frame_clock(frames)
+    values = frames[metric].to_numpy(dtype=float)
+    eligible = movement.valid.to_numpy(bool) & movement.moving.to_numpy(bool) & movement.bout_id.gt(0).to_numpy()
+    bin_start = np.arange(-20, 20)
+    tables, matrix = [], []
+    for row in cycles.itertuples(index=False):
+        onset = int(row.logged_event_absolute_ms) - epoch
+        first, end = np.searchsorted(times, (onset-20000, onset+20000))
+        keep = eligible[first:end] & (row.status == 'supported')
+        seconds = (times[first:end][keep] - onset) / 1000
+        medians, baseline, centred, counts = direct_log_bins(seconds, values[first:end][keep])
+        matrix.append(centred)
+        tables.append(pd.DataFrame(dict(
+            fish=fish, acquisition_trial=row.event, display_trial=row.event-4,
+            bin_index=np.arange(40), start_s=bin_start, end_s=bin_start+1,
+            eligible_frames=counts, bin_log_vigor=medians, baseline_log_vigor=baseline,
+            delta_log_vigor=centred, onset_status=row.status, metric_recipe=METRIC_RECIPE,
+        )))
+    snapshot.check()
+    info = dict(fish=fish, experiment=verified.summary['experiment'], metric_recipe=METRIC_RECIPE,
+                sources=snapshot.hashes, bin_estimator='median', logged_cs_count=len(alignment.loc[
+                    (alignment.type == 'Cycle') & (alignment.edge == 'onset')]))
+    return np.asarray(matrix), pd.concat(tables, ignore_index=True), info
+
+
+def reproduce_historical_recording(project, fish, suffix, experiment, condition):
+    """Replay the selected historical panel from its named acquisition and corrected artifacts."""
     direct_medians, bin_width_s = True, 1
     proc = project / 'Processed data' / fish
     metadata = project / 'Metadata'

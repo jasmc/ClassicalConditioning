@@ -19,6 +19,11 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from classical_conditioning.preprocessing.frame_clock import (
+    CAPTURE_COLUMNS, CAPTURE_TIME, CAPTURE_EPOCH, METRIC_RECIPE as CAPTURE_METRIC_RECIPE,
+    frame_clock, frame_time_columns, verify_frame_identity,
+)
+
 from classical_conditioning.artifacts import (
     artifact_staging,
     load_and_verify_source_manifest,
@@ -57,6 +62,13 @@ class TraceReviewResult:
     window_count: int
 
 
+def _verify_review_frame_identity(frames: pd.DataFrame, movement: pd.DataFrame) -> None:
+    if set(CAPTURE_COLUMNS).intersection(frames.columns) or set(CAPTURE_COLUMNS).intersection(movement.columns) or "AbsoluteTime" in movement:
+        verify_frame_identity(frames, movement)
+    elif not np.array_equal(frames["FrameID"], movement["FrameID"]):
+        raise ValueError("Historical trace frames and movement IDs do not align.")
+
+
 def select_review_windows(
     frames: pd.DataFrame,
     movement: pd.DataFrame,
@@ -65,10 +77,9 @@ def select_review_windows(
     half_window_ms: float = 2_000.0,
 ) -> pd.DataFrame:
     """Select deterministic quiet, strong, disagreement, and US windows."""
-    if not np.array_equal(frames["FrameID"], movement["FrameID"]):
-        raise ValueError("Candidate and movement frames do not align.")
-    absolute = frames["AbsoluteTime"].to_numpy(dtype=np.int64)
-    elapsed = frames["ElapsedTime"].to_numpy(dtype=float)
+    _verify_review_frame_identity(frames, movement)
+    absolute, epoch_ms = frame_clock(frames)
+    elapsed = absolute if CAPTURE_TIME in frames else frames["ElapsedTime"].to_numpy(dtype=float)
     xy_mean = frames[
         "whole_tail_xy_mean_speed_tail_lengths_per_ms"
     ].to_numpy(dtype=float)
@@ -91,11 +102,13 @@ def select_review_windows(
         .groupby("second", sort=True)["value"]
         .median()
     )
-    quiet_candidates: list[int] = []
+    valid_positions = np.flatnonzero(jointly_valid)
+    quiet_candidates = []
     for quiet_second in quiet_median.sort_values(kind="stable").index:
-        candidates = np.flatnonzero((second == quiet_second) & jointly_valid)
-        if candidates.size:
-            quiet_candidates.append(int(candidates[len(candidates) // 2]))
+        lo, hi = np.searchsorted(second, [quiet_second, quiet_second + 1])
+        a, b = np.searchsorted(valid_positions, [lo, hi])
+        if b > a:
+            quiet_candidates.append(int(valid_positions[(a + b) // 2]))
 
     strong_valid_indices = np.flatnonzero(xy_valid)
     top_count = min(1_000, len(strong_valid_indices))
@@ -126,13 +139,14 @@ def select_review_windows(
         .sum()
     )
     boundary_candidates: list[int] = []
+    transitions = np.flatnonzero(jointly_valid & transition)
     for boundary_second in transition_count.sort_values(
         ascending=False,
         kind="stable",
     ).index:
-        candidates = np.flatnonzero(
-            (second == boundary_second) & jointly_valid & transition
-        )
+        lo, hi = np.searchsorted(second, [boundary_second, boundary_second + 1])
+        a, b = np.searchsorted(transitions, [lo, hi])
+        candidates = transitions[a:b]
         # Offer every transition in the interval, so a boundary window can
         # still be placed when the first choice sits too close to a US window.
         boundary_candidates.extend(int(index) for index in candidates)
@@ -144,6 +158,7 @@ def select_review_windows(
         .to_numpy(dtype=np.int64)
     )
     if us_events.size:
+        us_events = us_events - epoch_ms
         eligible_events = us_events[
             (us_events >= absolute[0] + half_window_ms)
             & (us_events <= absolute[-1] - half_window_ms)
@@ -163,7 +178,7 @@ def select_review_windows(
                     requests.append(
                         (
                             label,
-                            f"US event at {center}",
+                            f"US event at {center + epoch_ms}",
                             [frame_index],
                             order,
                         )
@@ -204,7 +219,7 @@ def select_review_windows(
                 index
                 for index in frame_indices
                 if all(
-                    abs(int(absolute[index]) - used) >= minimum_center_distance
+                    abs(absolute[index] - used) >= minimum_center_distance
                     for used in used_centers
                 )
             ),
@@ -213,15 +228,16 @@ def select_review_windows(
         if selected_index is None:
             continue
         frame_index = int(selected_index)
-        center = int(absolute[frame_index])
+        center = absolute[frame_index]
         used_centers.append(center)
         rows.append(
             {
                 "Window ID": label,
                 "Selection reason": reason,
                 "Center frame ID": int(frames["FrameID"].iloc[frame_index]),
-                "Center absolute time (ms)": center,
+                "Center absolute time (ms)": center if CAPTURE_TIME not in frames else center + epoch_ms,
                 "Display order": order,
+                **({CAPTURE_EPOCH: epoch_ms, CAPTURE_TIME: center} if CAPTURE_TIME in frames else {}),
             }
         )
     return pd.DataFrame(rows).sort_values("Display order").reset_index(drop=True)
@@ -237,7 +253,8 @@ def extract_review_traces(
     smoothing_window_samples: int = 7,
 ) -> pd.DataFrame:
     """Extract long-form normalized traces around selected review centers."""
-    absolute = frames["AbsoluteTime"].to_numpy(dtype=np.int64)
+    _verify_review_frame_identity(frames, movement)
+    absolute, epoch_ms = frame_clock(frames)
     frame_steps = frames["FrameStep"].to_numpy(dtype=np.int64)
     # The detector reads one signal, so every metric panel is annotated with
     # that same detector input and the same two historical thresholds.
@@ -249,8 +266,8 @@ def extract_review_traces(
     high = float(calibration["envelope_threshold_rad_per_ms"])
     low = float(calibration["bout_amplitude_threshold_rad_per_ms"])
     pieces: list[pd.DataFrame] = []
-    for window in windows.itertuples(index=False):
-        center = int(getattr(window, "_3"))
+    for _, window in windows.iterrows():
+        center = window[CAPTURE_TIME] if CAPTURE_TIME in frames else window["Center absolute time (ms)"]
         start = int(np.searchsorted(absolute, center - half_window_ms, side="left"))
         end = int(np.searchsorted(absolute, center + half_window_ms, side="left"))
         for source_column, metric_id in METRIC_IDS.items():
@@ -259,15 +276,16 @@ def extract_review_traces(
             pieces.append(
                 pd.DataFrame(
                     {
-                        "Window ID": getattr(window, "_0"),
-                        "Selection reason": getattr(window, "_1"),
-                        "Center absolute time (ms)": center,
+                        "Window ID": window["Window ID"],
+                        "Selection reason": window["Selection reason"],
+                        "Center absolute time (ms)": window["Center absolute time (ms)"],
+                        **({CAPTURE_EPOCH: epoch_ms, CAPTURE_TIME: absolute[start:end]} if CAPTURE_TIME in frames else {}),
                         "FrameID": frames["FrameID"].iloc[start:end].to_numpy(
                             dtype=np.int64
                         ),
                         "Relative time (ms)": (
                             absolute[start:end] - center
-                        ).astype(np.int32),
+                        ),
                         "Metric ID": metric_id,
                         "Value": values,
                         "Detector input": detector_input,
@@ -439,7 +457,7 @@ def build_trace_review(
     project_dir: Path,
     recording_id: str,
     *,
-    metric_recipe: str = "tail-candidate-development",
+    metric_recipe: str = CAPTURE_METRIC_RECIPE,
     overwrite: bool = False,
 ) -> TraceReviewResult:
     """Build local review data, figures, and an annotation template."""
@@ -506,7 +524,14 @@ def build_trace_review(
         project_dir,
         recording_id,
     )
-    if route.requires_corrected_preprocess:
+    capture_clock = None
+    if route.metric_recipe == CAPTURE_METRIC_RECIPE:
+        from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import verify_capture_metric_clock
+
+        capture_clock = verify_capture_metric_clock(project_dir, recording_id, metric_summary)
+        if movement_summary.get("capture_clock") != capture_clock:
+            raise ValueError("Trace review inputs have different capture clocks.")
+    elif route.requires_corrected_preprocess:
         corrected = project_dir / "Processed data" / recording_id / "frame_preprocessed_corrected.parquet"
         if metric_summary["input_artifacts"]["corrected_preprocess"]["sha256"] != sha256_file(corrected):
             raise ValueError("Candidate metrics were built from stale corrected frames.")
@@ -520,7 +545,8 @@ def build_trace_review(
         raise ValueError("Protocol artifact differs from the source manifest.")
 
     output_dir = (
-        project_dir / "Quality checks" / recording_id / "Trace review"
+        project_dir / "Quality checks" / recording_id
+        / ("Capture trace review" if route.metric_recipe == CAPTURE_METRIC_RECIPE else "Trace review")
     )
     traces_path = output_dir / "trace_review_windows.parquet"
     manifest_path = output_dir / "trace_review_manifest.json"
@@ -540,15 +566,16 @@ def build_trace_review(
     # Human annotations are never overwritten by automatic rerendering.
     annotation_exists = annotation_path.exists()
 
+    clock_columns = frame_time_columns(route.metric_recipe)
     frame_columns = [
         "FrameID",
         "ElapsedTime",
-        "AbsoluteTime",
+        *clock_columns,
         "FrameStep",
         *CANDIDATE_COLUMNS,
     ]
     frames = pq.read_table(metric_path, columns=frame_columns).to_pandas()
-    movement_columns = ["FrameID", *DETECTOR_COLUMNS]
+    movement_columns = ["FrameID", *clock_columns, *DETECTOR_COLUMNS]
     movement = pq.read_table(movement_path, columns=movement_columns).to_pandas()
     protocol = pq.read_table(protocol_path).to_pandas()
     metric_state = (metric_path.stat().st_size, metric_path.stat().st_mtime_ns)
@@ -556,7 +583,12 @@ def build_trace_review(
         movement_path.stat().st_size,
         movement_path.stat().st_mtime_ns,
     )
+    alignment_unavailable = capture_clock is not None and capture_clock["alignment"]["status"] != "available"
+    if alignment_unavailable:
+        protocol = protocol.iloc[:0]
     windows = select_review_windows(frames, movement, protocol)
+    if alignment_unavailable:
+        windows["Center absolute time (ms)"] = np.nan
     traces = extract_review_traces(
         frames,
         movement,
@@ -606,7 +638,7 @@ def build_trace_review(
             config={"displaylogo": False},
         )
         manifest = {
-            "recipe": "trace-review",
+            "recipe": "trace-review-capture" if capture_clock is not None else "trace-review",
             "scientific_status": route.scientific_status,
             "recording_id": recording_id,
             "window_count": len(windows),
@@ -630,6 +662,7 @@ def build_trace_review(
                     "sha256": movement_marker["summary_sha256"],
                 },
                 "protocol": intake_artifacts["protocol"],
+                **({"capture_alignment": capture_clock["alignment"]} if capture_clock is not None else {}),
             },
             "outputs": {
                 "traces": {

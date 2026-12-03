@@ -13,7 +13,7 @@ and their trust boundaries for manual review.
 cli.py -> run_config.py -> pipeline.py
   -> inventory.py                  all raw groups, source SHA-256
   -> intake.py                     verified/rebuilt triplet, QC, durable status
-  -> analysis/candidate_runner.py  corrected three-metric recipe family
+  -> analysis/candidate_runner.py  native capture-time three-metric recipe family
        -> corrected_frame_preprocessing.py
        -> candidate_metrics_from_corrected_frames.py
        -> analysis/movement_state.py
@@ -32,10 +32,9 @@ cli.py -> run_config.py -> pipeline.py
 ```
 
 The direct-from-intake candidate calculation in
-`preprocessing/benchmarks/candidate_metrics_from_intake.py` is a separately
-selected development benchmark, not an alternative routine JSON route.
+`preprocessing/benchmarks/candidate_metrics_from_intake.py` is retained for historical reproduction. All supported stage commands select capture-time recipes.
 The focused `figure-example-traces` command renders selected Figure 1 D/E
-trial traces from authenticated corrected artifacts; it is not scheduled by
+trial traces from authenticated capture-time artifacts; it is not scheduled by
 `run-pipeline`. See the [figure guide](rendering.md).
 
 ## Trust boundaries

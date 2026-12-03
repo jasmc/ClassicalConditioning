@@ -21,7 +21,7 @@ from classical_conditioning.run_config import load_pipeline_run_config
 class PipelineRunConfigTests(unittest.TestCase):
     @staticmethod
     def _write_two_trial_raw_fixture(raw: Path) -> None:
-        """Write a 100-Hz, 16-point triplet covering complete CS/US windows."""
+        """Include a stable startup and complete post-reference CS/US windows at 100 Hz."""
         name = "20260101_01_delay_black-1_test_6dpf"
         camera = ["FrameID ElapsedTime AbsoluteTime"]
         fields = ["FrameID"] + [
@@ -29,7 +29,7 @@ class PipelineRunConfigTests(unittest.TestCase):
             for field in (f"x{point}", f"y{point}", f"angle{point}")
         ]
         tracking = [" ".join(fields)]
-        for frame in range(9001):
+        for frame in range(23001):
             time_ms = frame * 10
             camera.append(f"{frame + 1} {time_ms} {time_ms}")
             wave = math.sin(frame / 5)
@@ -40,8 +40,8 @@ class PipelineRunConfigTests(unittest.TestCase):
         (raw / f"{name}_cam.txt").write_text("\n".join(camera) + "\n", encoding="utf-8")
         (raw / f"{name}_mp tail tracking.txt").write_text("\n".join(tracking) + "\n", encoding="utf-8")
         (raw / f"{name}_stim control.txt").write_text(
-            "Type Beg End\nCycle 25000 35000\nReinforcer 34000 34100\n"
-            "Cycle 65000 75000\nReinforcer 74000 74100\n",
+            "Type Beg End\nCycle 165000 175000\nReinforcer 174000 174100\n"
+            "Cycle 205000 215000\nReinforcer 214000 214100\n",
             encoding="utf-8",
         )
 
@@ -147,7 +147,7 @@ class PipelineRunConfigTests(unittest.TestCase):
         self.assertEqual(args.config, Path("configs/example-run.json"))
         self.assertFalse(args.quiet)
 
-    def test_cli_uses_friendly_preprocessing_mode_labels(self) -> None:
+    def test_cli_uses_capture_time_for_both_stages(self) -> None:
         parser = build_parser()
         preprocess = parser.parse_args(
             [
@@ -157,7 +157,7 @@ class PipelineRunConfigTests(unittest.TestCase):
                 "--recording-id",
                 "recording-a",
                 "--recipe",
-                "corrected",
+                "capture",
             ]
         )
         metrics = parser.parse_args(
@@ -168,12 +168,12 @@ class PipelineRunConfigTests(unittest.TestCase):
                 "--recording-id",
                 "recording-a",
                 "--recipe",
-                "development",
+                "capture",
             ]
         )
 
-        self.assertEqual(preprocess.recipe, "corrected-preprocess")
-        self.assertEqual(metrics.recipe, "tail-candidate-development")
+        self.assertEqual(preprocess.recipe, "capture-preprocess")
+        self.assertEqual(metrics.recipe, "tail-candidate-capture")
 
     def test_show_progress_defaults_true(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -343,7 +343,7 @@ class PipelineRunConfigTests(unittest.TestCase):
                 cohort_id="frozen-fixture", policy_id="fixture-policy",
             )
             cohort_hash = sha256_file(cohort.manifest_path)
-            corrected = save / "Processed data" / "20260101_01" / "frame_preprocessed_corrected.parquet"
+            corrected = save / "Processed data" / "20260101_01" / "frame_preprocessed_capture.parquet"
             stable_path = corrected.resolve()
             expected_corrected_hash = sha256_file(corrected)
             with corrected.open("ab") as stream:

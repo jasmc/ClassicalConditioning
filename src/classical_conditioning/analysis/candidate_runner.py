@@ -43,23 +43,22 @@ from classical_conditioning.config.trial_map import require_current_trial_map
 from classical_conditioning.ingestion.protocol_verification import verify_recording_protocol, REPORT_NAME
 from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import (
     build_candidate_activity_metrics_from_corrected,
+    verify_capture_metric_clock,
+    verify_corrected_preprocess_source,
 )
 from classical_conditioning.preprocessing.candidate_metric_kernel import (
     CANDIDATE_COLUMNS,
 )
-from classical_conditioning.preprocessing.benchmarks.candidate_metrics_from_intake import (
-    build_candidate_activity_metrics,
-)
 from classical_conditioning.preprocessing.corrected_frame_preprocessing import (
-    RECIPE_ID as CORRECTED_PREPROCESS_RECIPE_ID,
     build_corrected_preprocessing,
+    MARKER_SUFFIX as CAPTURE_MARKER_SUFFIX,
 )
 
-RUNNER_RECIPE_ID = "candidate-development-runner"
-CORRECTED_RUNNER_RECIPE_ID = "candidate-corrected-runner"
-METRIC_RECIPE_ID = "tail-candidate-development"
-MOVEMENT_RECIPE_ID = "movement-candidate"
-TEMPORAL_RECIPE_ID = "candidate-temporal-outcomes"
+RUNNER_RECIPE_ID = "candidate-capture-runner"
+CORRECTED_RUNNER_RECIPE_ID = "candidate-capture-runner"
+METRIC_RECIPE_ID = "tail-candidate-capture"
+MOVEMENT_RECIPE_ID = "movement-candidate-capture"
+TEMPORAL_RECIPE_ID = "candidate-temporal-outcomes-capture"
 
 
 # Report the candidate manifest and status of each requested recording step.
@@ -127,38 +126,17 @@ def _verify_single_artifact(
     return sha256_file(marker_path)
 
 
-def _verify_corrected_preprocess(project_dir: Path, recording_id: str) -> str:
-    # Verify corrected-frame lineage when the selected route requires it.
-    marker_digest = _verify_single_artifact(
-        data_path=project_dir
-        / "Processed data"
-        / recording_id
-        / "frame_preprocessed_corrected.parquet",
-        summary_path=project_dir
-        / "Quality checks"
-        / recording_id
-        / "corrected_preprocessing_summary.json",
-        marker_path=project_dir
-        / "Metadata"
-        / f"{recording_id}_corrected-preprocess_complete.json",
-        recipe=CORRECTED_PREPROCESS_RECIPE_ID,
-        recording_id=recording_id,
-        marker_hash_key="frames_sha256",
-    )
+def _verify_corrected_preprocess(
+    project_dir: Path, recording_id: str, experiment_name: str | None = None,
+) -> str:
+    verified = verify_corrected_preprocess_source(project_dir, recording_id)
+    if experiment_name is not None and verified["summary"]["experiment"] != experiment_name:
+        raise ArtifactIntegrityError("Capture preprocessing uses a different experiment.")
     _, source_artifacts, _ = load_and_verify_source_manifest(project_dir, recording_id)
-    summary = json.loads(
-        (project_dir / "Quality checks" / recording_id / "corrected_preprocessing_summary.json")
-        .read_text(encoding="utf-8")
-    )
-    if any(
-        summary.get("input_artifacts", {}).get(kind, {}).get("sha256")
-        != artifact["sha256"]
-        for kind, artifact in source_artifacts.items()
-    ):
-        raise ArtifactIntegrityError(
-            f"Corrected preprocessing uses stale intake for {recording_id}."
-        )
-    return marker_digest
+    if any(verified["summary"]["input_artifacts"][kind]["sha256"] != artifact["sha256"]
+           for kind, artifact in source_artifacts.items()):
+        raise ArtifactIntegrityError(f"Capture preprocessing uses stale intake for {recording_id}.")
+    return sha256_file(verified["marker_path"])
 
 
 def _verify_metrics(
@@ -196,6 +174,9 @@ def _verify_metrics(
             "Candidate metric artifact uses the superseded metric set for "
             f"{recording_id}; rebuild it with overwrite enabled."
         )
+    if source.metric_recipe == METRIC_RECIPE_ID:
+        verify_capture_metric_clock(project_dir, recording_id, summary)
+        return marker_digest
     if source.requires_corrected_preprocess:
         corrected_marker = json.loads(
             (
@@ -269,6 +250,10 @@ def _verify_movement(
             / route.movement_summary_name
         ).read_text(encoding="utf-8")
     )
+    if route.metric_recipe == METRIC_RECIPE_ID:
+        metric_summary = json.loads((project_dir / "Quality checks" / recording_id / route.metric_summary_name).read_text(encoding="utf-8"))
+        if summary.get("capture_clock") != metric_summary.get("capture_clock"):
+            raise ArtifactIntegrityError("Movement state uses a different capture clock.")
     if (
         summary.get("inputs", {})
         .get("candidate_metrics", {})
@@ -337,6 +322,18 @@ def _verify_temporal(
         raise ArtifactIntegrityError(
             f"Temporal outcomes use stale candidate inputs for {recording_id}."
         )
+    if source.metric_recipe == METRIC_RECIPE_ID:
+        metric_summary = json.loads((project_dir / "Quality checks" / recording_id / source.metric_summary_name).read_text(encoding="utf-8"))
+        clock = verify_capture_metric_clock(project_dir, recording_id, metric_summary, require_alignment=True)
+        if summary.get("inputs", {}).get("capture_alignment") != clock["alignment"]["sha256"]:
+            raise ArtifactIntegrityError("Temporal outcomes use stale capture alignment.")
+        data_dir = project_dir / "Processed data" / recording_id
+        for filename, marker, key in (
+            (source.metrics_name, candidate_marker, "metrics_sha256"),
+            (source.movement_artifact_name, movement_marker, "movement_sha256"),
+        ):
+            if marker.get(key) != sha256_file(data_dir / filename):
+                raise ArtifactIntegrityError("Temporal outcomes depend on a changed frame artifact.")
     require_current_trial_map(summary, experiment_name)
     return marker_digest
 
@@ -451,16 +448,16 @@ def _run_recording_candidate_stages(
         preprocess_marker = (
             project_dir
             / "Metadata"
-            / f"{recording_id}_corrected-preprocess_complete.json"
+            / f"{recording_id}_{CAPTURE_MARKER_SUFFIX}"
         )
         if reusable(
             preprocess_marker,
-            lambda: _verify_corrected_preprocess(project_dir, recording_id),
+            lambda: _verify_corrected_preprocess(project_dir, recording_id, experiment_name),
         ):
-            progress.step("corrected-preprocess", status="existing")
+            progress.step("capture-preprocess", status="existing")
             state = "existing"
         else:
-            with progress.step_timer("corrected-preprocess"):
+            with progress.step_timer("capture-preprocess"):
                 build_corrected_preprocessing(
                     project_dir,
                     recording_id,
@@ -471,9 +468,9 @@ def _run_recording_candidate_stages(
             state = "completed"
             changed = True
         lineage[f"{recording_id}:corrected-preprocess"] = (
-            _verify_corrected_preprocess(project_dir, recording_id)
+            _verify_corrected_preprocess(project_dir, recording_id, experiment_name)
         )
-        steps[recording_id]["corrected-preprocess"] = state
+        steps[recording_id]["capture-preprocess"] = state
 
     metric_marker = (
         project_dir / "Metadata" / f"{recording_id}_{route.metric_marker_suffix}"
@@ -483,20 +480,9 @@ def _run_recording_candidate_stages(
         state = "existing"
     else:
         with progress.step_timer("activity-metrics"):
-            if route.requires_corrected_preprocess:
-                build_candidate_activity_metrics_from_corrected(
-                    project_dir,
-                    recording_id,
-                    batch_size=batch_size,
-                    overwrite=True,
-                )
-            else:
-                build_candidate_activity_metrics(
-                    project_dir,
-                    recording_id,
-                    batch_size=batch_size,
-                    overwrite=True,
-                )
+            build_candidate_activity_metrics_from_corrected(
+                project_dir, recording_id, batch_size=batch_size, overwrite=True,
+            )
         state = "completed"
         changed = True
     lineage[f"{recording_id}:activity-metrics"] = _verify_metrics(
@@ -615,6 +601,8 @@ def run_candidate_development_pipeline(
         metric_recipe=metric_recipe,
         runner_recipe=runner_recipe,
     )
+    if route.metric_recipe != METRIC_RECIPE_ID:
+        raise ConfigurationError("New candidate runs require the native capture recipe. Use the archived checkout for arrival-clock reproduction.")
     project_dir = project_dir.resolve()
     manifest_path = (
         project_dir
@@ -658,6 +646,7 @@ def run_candidate_development_pipeline(
             if not continue_on_error:
                 raise
             steps[recording_id]["failed"] = str(error)
+            steps[recording_id]["failure_type"] = type(error).__name__
 
     # The discarding assessment runs here, once per invocation, after all
     # per-recording outcomes and before any cohort comparison is built.

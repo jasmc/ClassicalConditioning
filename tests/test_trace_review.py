@@ -42,6 +42,7 @@ class TraceReviewTests(unittest.TestCase):
         self.movement = pd.DataFrame(
             {
                 "FrameID": np.arange(rows),
+                "AbsoluteTime": self.frames["AbsoluteTime"],
                 "valid": np.ones(rows, dtype=bool),
                 "moving": moving,
                 "bout_id": bout_id,

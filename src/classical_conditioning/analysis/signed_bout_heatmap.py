@@ -5,6 +5,10 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from classical_conditioning.preprocessing.frame_clock import (
+    CAPTURE_TIME, event_edge_status, frame_clock, verify_frame_identity,
+)
+
 from classical_conditioning.analysis.temporal_profiles import _signed_bout_log_vigor
 from classical_conditioning.analysis.movement_state import METRIC_COLUMNS
 
@@ -30,14 +34,11 @@ def calculate_fish_heatmaps(
     metric_ids = tuple(METRIC_COLUMNS) if metric_ids is None else metric_ids
     if not metric_ids or any(metric not in METRIC_COLUMNS for metric in metric_ids):
         raise ValueError("At least one known metric is required")
-    absolute = metrics["AbsoluteTime"].to_numpy(dtype=np.int64)
+    absolute, epoch_ms = frame_clock(metrics)
     if np.any(np.diff(absolute) < 0):
         raise ValueError(f"Nonchronological frame times for {recording_id}")
-    if len(metrics) != len(movement) or not np.array_equal(
-        metrics[["FrameID", "AbsoluteTime"]].to_numpy(),
-        movement[["FrameID", "AbsoluteTime"]].to_numpy(),
-    ):
-        raise ValueError(f"Metric and movement frames do not align for {recording_id}")
+    verify_frame_identity(metrics, movement)
+    frame_ids = metrics["FrameID"].to_numpy(dtype=np.int64)
     detector_valid = movement["valid"].to_numpy(dtype=bool)
     moving = movement["moving"].to_numpy(dtype=bool)
     bout_ids = movement["bout_id"].to_numpy(dtype=np.int32)
@@ -48,9 +49,14 @@ def calculate_fish_heatmaps(
     bins = np.arange(WINDOW_S[0], WINDOW_S[1], BIN_WIDTH_S) + BIN_WIDTH_S / 2
     rows = []
     for trial in range(5, 95):
-        onset = int(cycles.iloc[trial - 1]["Beg"])
+        event = cycles.iloc[trial - 1]
+        onset = int(event["Beg"]) - epoch_ms
         start = np.searchsorted(absolute, onset + int(WINDOW_S[0] * 1000), side="left")
         stop = np.searchsorted(absolute, onset + int(WINDOW_S[1] * 1000), side="left")
+        if CAPTURE_TIME in metrics:
+            status, _ = event_edge_status(frame_ids, absolute, onset)
+            if status != "supported" or int(event["End"]) <= int(event["Beg"]):
+                stop = start
         seconds = (absolute[start:stop] - onset) / 1000.0
         indices = np.floor((seconds - WINDOW_S[0]) / BIN_WIDTH_S).astype(np.int32)
         in_window = (indices >= 0) & (indices < len(bins))

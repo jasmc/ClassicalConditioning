@@ -45,7 +45,7 @@ def selection_assessments(root: Path, metric: str) -> dict[str, dict[str, str]]:
             "assessment_hash": f"assessment-{experiment}",
             "selected_metric": metric,
             "input_identity": {"experiment": experiment, "metric_id": metric,
-                               "metric_recipe": "tail-candidate-corrected"},
+                               "metric_recipe": "tail-candidate-capture"},
             "artifacts": artifacts,
         }))
         result[experiment] = {"path": str(path), "sha256": sha256_file(path),
@@ -199,12 +199,12 @@ class Figure4AnalysisTests(unittest.TestCase):
             movement_path = root / "movement.parquet"
             protocol_path = root / "protocol.parquet"
             profile_path = root / "profiles.parquet"
-            metrics = {"FrameID": range(4), "AbsoluteTime": times}
+            metrics = {"FrameID": range(4), "AbsoluteTime": times, "CaptureTimeMs": times, "CaptureEpochMs": [0]*4}
             for scale, column in enumerate(METRIC_COLUMNS.values(), start=1):
                 metrics[column] = np.array([1., 1., 2., 4.]) * scale
             pq.write_table(pa.Table.from_pandas(pd.DataFrame(metrics)), metric_path)
             pq.write_table(pa.Table.from_pandas(pd.DataFrame({
-                "FrameID": range(4), "AbsoluteTime": times,
+                "FrameID": range(4), "AbsoluteTime": times, "CaptureTimeMs": times, "CaptureEpochMs": [0]*4,
                 "valid": True, "moving": True, "bout_id": range(1, 5),
             })), movement_path)
             cycle_times = [-1_000_000, -800_000, -600_000, -400_000, 0]
@@ -231,7 +231,7 @@ class Figure4AnalysisTests(unittest.TestCase):
                            return_value=SimpleNamespace(path=profile_path)), \
                      patch("classical_conditioning.analysis.figure4._verify_inputs",
                            return_value=("fish", metric_path, movement_path, protocol_path, {}, None)):
-                    bins, _, _, _ = _read_recording(root, "fish", metric, "tail-candidate-corrected")
+                    bins, _, _, _ = _read_recording(root, "fish", metric, "tail-candidate-capture")
                     masked = bins.loc[bins["trial_number"].eq(5) & bins["time_s"].eq(1.25)].iloc[0]
                     self.assertTrue(np.isnan(masked["signed_log_vigor"]))
                     self.assertTrue(np.isnan(masked["movement_probability"]))
@@ -305,7 +305,7 @@ class Figure4AnalysisTests(unittest.TestCase):
                 recordings = (f"{experiment}-conditioned", f"{experiment}-control")
                 fake_cohorts[experiment] = SimpleNamespace(
                     cohort_id=f"cohort-{experiment}", cohort_hash=f"hash-{experiment}",
-                    experiment_id=experiment, metric_recipe="tail-candidate-corrected",
+                    experiment_id=experiment, metric_recipe="tail-candidate-capture",
                     recording_ids=recordings,
                     fish_by_recording={item: item for item in recordings},
                     condition_by_recording={recordings[0]: conditioned, recordings[1]: "control"},

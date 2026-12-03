@@ -9,6 +9,16 @@ archived tail and metric-selection plans. It describes what exists and which
 scientific choices remain open; it is not a substitute for the decision
 register or an implementation plan.
 
+## Frame clock for new analyses
+
+Each retained observation has its native camera frame ID. Fit the camera cadence on stable runs of logged elapsed arrival time after the startup interval. For frame ID `i`, capture time relative to the reference frame is `(i − reference_id) × interval_ms`. This yields a fractional time in milliseconds. Use differences on this clock for angular speed, bout and exposure duration. An intake timestamp is still the measured time the host received a frame. A pause followed by rapid arrivals with consecutive IDs is evidence of buffering.
+
+For an event window, subtract the camera reference epoch from the logged stimulus epoch before comparing the boundary with native capture offsets. Record pre-reference and out-of-support events explicitly. Camera cadence and alignment to the logged stimulus clock have separate checks. The latency from physical exposure to the reference arrival, and from a logged stimulus command to physical light or shock, can remain unknown. Analyses requiring that physical latency need independent synchronization evidence.
+
+The [3 December decision](../decisions.md#2026-12-03--native-reconstructed-capture-time-for-new-behavioral-analyses) applies to new analyses. Stage markers bind source, fitted clock and output generation. The [pipeline guide](../../running-analysis/run-pipeline.md) gives the supported commands. Historical panels retain their recorded clock and estimator.
+
+See the [recording suitability and Figure 1G validation](../../../records/scientific-evidence/audits/2026-12-03-native-capture-clock.md) for the numerical gates, boundary checks and regeneration scope.
+
 ## Frozen paper metric
 
 As of 2026-10-06 the author selected **tail bend angular speed**
@@ -23,9 +33,9 @@ The candidate pipeline carries exactly three activity metrics:
 1. **Tail-length-weighted angular L1** — absolute local-angle change weighted
    by represented tail length.
 2. **Tail-length-normalized whole-tail XY mean speed** — measured tracking-point
-   displacement normalized by represented tail length and measured time.
+   displacement normalized by represented tail length and elapsed capture time for new analyses.
 3. **Legacy-derived distal cumulative-angle speed** — the historical distal
-   cumulative-angle formula evaluated on measured time as a benchmark.
+   cumulative-angle formula evaluated on elapsed capture time for new analyses.
 
 The legacy-derived metric is now the selected paper metric.
 The manuscript's unweighted segment-speed sum and the retired RMS/curvature
@@ -72,7 +82,7 @@ frozen scientific method.
 ## Implemented and documented behavior
 
 - The three-metric fixture pipeline exists for the two local real recordings.
-- Both corrected input routes use the shared candidate-metric kernel.
+- New behavioral analyses reach the shared candidate-metric kernel through native capture-time preprocessing.
 - Shared bout segmentation is implemented and is the decided architecture.
 - Temporal and trial outcomes can be generated for all three candidates.
 - Synthetic and local-fixture tests establish important plumbing and selected

@@ -464,20 +464,29 @@ def _read_chunks(
         dtypes = source_dtype_names
 
     # Stream whitespace-delimited raw files at caller-selected row boundaries.
-    chunks = pd.read_csv(
-        path,
-        sep=r"\s+",
-        dtype=dtypes,
-        chunksize=chunk_rows,
-        engine="c",
-    )
-    # Normalize camera aliases after parsing, then yield canonical chunk columns.
-    for frame in chunks:
-        if kind == "camera":
-            frame.columns = normalize_camera_columns(
-                [str(column) for column in frame.columns]
-            )
-        yield frame
+    try:
+        with pd.read_csv(
+            path,
+            sep=r"\s+",
+            dtype=dtypes,
+            chunksize=chunk_rows,
+            engine="c",
+        ) as chunks:
+            for frame in chunks:
+                if kind == "camera":
+                    frame.columns = normalize_camera_columns(
+                        [str(column) for column in frame.columns]
+                    )
+                    if not np.isfinite(frame["ElapsedTime"]).all():
+                        raise ValueError("ElapsedTime contains a missing or nonfinite value.")
+                yield frame
+    except ValueError as error:
+        if kind != "camera":
+            raise
+        raise ValueError(
+            f"Malformed camera log {path.name}. Each row requires FrameID, "
+            f"ElapsedTime and an integer AbsoluteTime: {error}"
+        ) from error
 
 
 def _new_logical_digest(schema: pa.Schema) -> hashlib._Hash:
@@ -683,6 +692,9 @@ def _read_protocol(
         overwrite=overwrite,
     )
     protocol = pq.read_table(output_path).to_pandas()
+    from classical_conditioning.preprocessing.frame_clock import stimulus_timestamp_resolution
+
+    summary["source"]["event_timestamp_quantum_ms"] = stimulus_timestamp_resolution(source_path)
     # Invalid timing is evidence for review, not a silent deletion rule.
     invalid_duration = protocol["Beg"] >= protocol["End"]
     summary["statistics"]["event_counts"] = {
@@ -715,7 +727,10 @@ def _plot_camera(
     axes[0, 0].plot(frame_axis, sampled_interval, color="black", linewidth=0.5)
     axes[0, 0].set(title="Sampled interval per frame", ylabel="Milliseconds")
     finite = sampled_interval[np.isfinite(sampled_interval)]
-    axes[0, 1].hist(finite, bins=100, color="#4696FF")
+    bins = 100
+    if finite.size and np.ptp(finite) <= bins * abs(np.spacing(np.max(np.abs(finite)))):
+        bins = 1  # Avoid splitting a numerically constant interval into rounded bin edges.
+    axes[0, 1].hist(finite, bins=bins, color="#4696FF")
     axes[0, 1].set(title="Inter-frame interval distribution", xlabel="Milliseconds")
     effective_rate = np.full(sampled_interval.shape, np.nan, dtype=float)
     positive_interval = sampled_interval > 0

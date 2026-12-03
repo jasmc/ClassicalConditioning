@@ -176,6 +176,12 @@ def run_pipeline(
     mode = FigureMode(config.figure_mode)
     config.save_dir.mkdir(parents=True, exist_ok=True)
     summary_path = config.save_dir / "Metadata" / f"{config.analysis_id}_pipeline_run.json"
+    if summary_path.is_file():
+        prior_run = json.loads(summary_path.read_text(encoding="utf-8"))
+        if prior_run.get("behavior_clock") != "native-capture-clock-v1":
+            candidate_status = prior_run.get("candidate_runner_status") or ""
+            if not candidate_status.endswith("_candidate-capture-runner_manifest.json"):
+                raise ConfigurationError("This analysis ID belongs to an earlier clock. Choose a new analysis ID.")
     selected: tuple[str, ...] = ()
     active: tuple[str, ...] = ()
     intake: IntakeBatchResult | None = None
@@ -274,7 +280,7 @@ def run_pipeline(
                         build_trace_review,
                         config.save_dir,
                         recording_id,
-                        metric_recipe="tail-candidate-corrected",
+                        metric_recipe="tail-candidate-capture",
                         overwrite=True,
                     )
                 if stage == "temporal-profiles":
@@ -288,7 +294,7 @@ def run_pipeline(
                                 mode=mode,
                                 trial_type=alignment,
                                 figure_id=figure_id,
-                                metric_recipe="tail-candidate-corrected",
+                                metric_recipe="tail-candidate-capture",
                                 overwrite=True,
                             )
 
@@ -333,7 +339,7 @@ def run_pipeline(
 
             if active:
                 try:
-                    with progress.stage_timer("Corrected three-metric analysis"):
+                    with progress.stage_timer("Native capture three-metric analysis"):
                         runner = run_candidate_development_pipeline(
                             config.save_dir,
                             active,
@@ -341,8 +347,8 @@ def run_pipeline(
                             experiment_name=config.experiment,
                             batch_size=config.batch_size,
                             overwrite=config.overwrite,
-                            metric_recipe="tail-candidate-corrected",
-                            runner_recipe="candidate-corrected-runner",
+                            metric_recipe="tail-candidate-capture",
+                            runner_recipe="candidate-capture-runner",
                             continue_on_error=config.continue_on_error,
                             on_stage_ready=stage_ready,
                             before_comparison=assess_after_fish,
@@ -406,7 +412,7 @@ def run_pipeline(
                             key, build_metric_comparison_figure,
                             config.save_dir, config.analysis_id,
                             mode=mode, trial_type=alignment, outcome_id=outcome,
-                            comparison_recipe="candidate-metric-comparison-corrected",
+                            comparison_recipe="candidate-metric-comparison-capture",
                             overwrite=True,
                         )
                     else:
@@ -422,7 +428,7 @@ def run_pipeline(
                     build_cohort_trial_outcomes(
                         config.save_dir,
                         cohort_id=config.cohort_id,
-                        metric_recipe="tail-candidate-corrected",
+                        metric_recipe="tail-candidate-capture",
                         overwrite=True,
                     )
                     cohort_ready = True
@@ -556,6 +562,7 @@ def run_pipeline(
                 figures[key] = {"status": "failed", "reason": str(error), "outputs": []}
                 stage_errors.append(f"figure {key}: {error}")
         write_json_atomic(summary_path, {
+            "behavior_clock": "native-capture-clock-v1",
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
             "status": "failed" if stage_errors else "complete",
             "config": pipeline_config_to_dict(config),

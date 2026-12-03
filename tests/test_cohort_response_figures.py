@@ -161,7 +161,7 @@ class CohortResponseFigureSummaryTests(unittest.TestCase):
             for recording_id, activity in (("control-fish", 0.2), ("delay-fish", 0.4)):
                 path = (
                     project / "Processed data" / recording_id
-                    / "candidate_temporal_outcomes-corrected.parquet"
+                    / "candidate_temporal_outcomes-capture.parquet"
                 )
                 path.parent.mkdir(parents=True)
                 frame = pd.DataFrame([{
@@ -175,7 +175,7 @@ class CohortResponseFigureSummaryTests(unittest.TestCase):
                 pq.write_table(pa.Table.from_pandas(frame, preserve_index=False), path)
             cohort = SimpleNamespace(
                 cohort_id="frozen", cohort_hash="cohort-hash",
-                experiment_id="allDelay", metric_recipe="tail-candidate-corrected",
+                experiment_id="allDelay", metric_recipe="tail-candidate-capture",
                 recording_ids=("control-fish", "delay-fish"),
                 condition_by_recording={"control-fish": "control", "delay-fish": "delay"},
                 fish_by_recording={"control-fish": "control-fish", "delay-fish": "delay-fish"},

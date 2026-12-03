@@ -1,0 +1,204 @@
+"""Native capture clock fields and stimulus alignment for behavior artifacts."""
+from dataclasses import dataclass
+from decimal import Decimal
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from classical_conditioning.exceptions import ArtifactIntegrityError, ScientificValidationError
+from classical_conditioning.preprocessing.acquisition_timing import (
+    CameraCadence,
+    estimate_camera_cadence,
+)
+
+CAPTURE_RECIPE = "native-capture-clock-v1"
+CAPTURE_STARTUP_ROWS = 13_999
+MAX_TRAILING_EXTRAPOLATION_FRAMES = 700
+CAPTURE_TIME = "CaptureTimeMs"
+CAPTURE_EPOCH = "CaptureEpochMs"
+CAPTURE_COLUMNS = (CAPTURE_TIME, CAPTURE_EPOCH)
+METRIC_RECIPE = "tail-candidate-capture"
+
+
+class CaptureClockUnavailable(ScientificValidationError, ValueError):
+    """The recording cannot support the reconstructed behavioral timebase."""
+
+
+class CaptureAlignmentUnavailable(ScientificValidationError, ValueError):
+    """Relative capture timing exists but events cannot be aligned to it."""
+
+
+@dataclass(frozen=True)
+class NativeCaptureClock:
+    cadence: CameraCadence
+    epoch_ms: int
+    reference_row: int
+    reference_arrival_elapsed_ms: float
+    last_supported_frame_id: int
+    checkpoints: tuple[dict, ...]
+    epoch_issues: tuple[str, ...]
+
+    def offsets(self, frame_ids: np.ndarray) -> np.ndarray:
+        return (frame_ids - self.cadence.reference_frame_id) * self.cadence.interval_ms
+
+
+def fit_native_capture_clock(camera: pd.DataFrame) -> NativeCaptureClock:
+    """Fit the legacy-derived clock under the production startup and loss rules."""
+    ids = camera["FrameID"].to_numpy(dtype=np.int64)
+    elapsed = camera["ElapsedTime"].to_numpy(dtype=float)
+    epoch = camera["AbsoluteTime"].to_numpy(dtype=np.int64)
+    if len(camera) <= CAPTURE_STARTUP_ROWS + 6:
+        raise CaptureClockUnavailable("Insufficient camera rows after the 13,999-row startup skip.")
+    if np.any(np.diff(ids) != 1):
+        raise CaptureClockUnavailable("Camera FrameIDs are discontinuous or unordered.")
+    if not np.isfinite(elapsed).all() or np.any(np.diff(elapsed) <= 0):
+        raise CaptureClockUnavailable("Camera elapsed arrival time must be finite and increasing.")
+    epoch_issues = []
+    if np.any(np.diff(epoch) < 0):
+        epoch_issues.append("camera_absolute_epoch_reversal")
+    try:
+        cadence = estimate_camera_cadence(camera.iloc[CAPTURE_STARTUP_ROWS:])
+    except ValueError as error:
+        raise CaptureClockUnavailable(str(error)) from error
+    if cadence.end_position - cadence.reference_position < 6:
+        raise CaptureClockUnavailable("Two separated stable cadence anchors are required.")
+    if cadence.has_frame_loss_evidence:
+        raise CaptureClockUnavailable("Camera frame-loss or buffer-capacity evidence invalidates the capture fit.")
+    row = CAPTURE_STARTUP_ROWS + cadence.reference_position
+    end = CAPTURE_STARTUP_ROWS + cadence.end_position
+    intervals = np.diff(elapsed[CAPTURE_STARTUP_ROWS:])
+    near = np.abs(intervals - np.median(intervals)) <= .005
+    stable = np.flatnonzero(near[:-2] & near[1:-1] & near[2:]) + CAPTURE_STARTUP_ROWS
+    checkpoints = []
+    block_edges = np.linspace(row, end, 13)
+    for lo, hi in zip(block_edges[:-1], block_edges[1:], strict=True):
+        middle = (lo + hi) / 2
+        eligible = stable[np.searchsorted(stable, lo + 1):np.searchsorted(stable, hi - 3)]
+        if not len(eligible):
+            raise CaptureClockUnavailable("Capture fit lacks an independent stable triplet in one of 12 recording blocks.")
+        at = int(eligible[np.argmin(np.abs(eligible - middle))])
+        elapsed_delta = elapsed[at] - elapsed[row]
+        capture_delta = (ids[at] - ids[row]) * cadence.interval_ms
+        elapsed_residual = float(elapsed_delta - capture_delta)
+        epoch_residual = float((epoch[at] - epoch[row]) - elapsed_delta)
+        if abs(elapsed_residual) > cadence.interval_ms:
+            raise CaptureClockUnavailable("Held-out stable cadence residual exceeds one fitted frame interval.")
+        checkpoints.append({"frame_id": int(ids[at]), "elapsed_residual_ms": elapsed_residual,
+                            "epoch_residual_ms": epoch_residual})
+    if any(abs(point["epoch_residual_ms"]) > 2.0 for point in checkpoints):
+        epoch_issues.append("camera_absolute_elapsed_disagreement_at_stable_checkpoint")
+    supported_end = min(int(ids[-1]), int(ids[end]) + MAX_TRAILING_EXTRAPOLATION_FRAMES)
+    return NativeCaptureClock(
+        cadence, int(epoch[row]), row, float(elapsed[row]), supported_end,
+        tuple(checkpoints), tuple(epoch_issues),
+    )
+
+
+def stimulus_timestamp_resolution(path: Path) -> dict[str, int | float]:
+    """Measure timestamp quantum from the original protocol log lexemes."""
+    resolution: dict[str, int | float] = {"Beg": 0, "End": 0}
+    with path.open(encoding="utf-8-sig") as stream:
+        header = next(stream).split()
+        columns = {name: header.index(name) for name in ("Type", "Beg", "End")}
+        for line in stream:
+            fields = line.split()
+            if not fields or fields[columns["Type"]] not in {"Cycle", "Reinforcer"}:
+                continue
+            for name in resolution:
+                token = Decimal(fields[columns[name]])
+                exponent = token.as_tuple().exponent
+                if not token.is_finite() or not isinstance(exponent, int):
+                    raise ValueError(f"Invalid event time token {fields[columns[name]]!r}.")
+                resolution[name] = max(resolution[name], 10 ** exponent)
+    return resolution
+
+
+def frame_time_columns(metric_recipe: str) -> tuple[str, ...]:
+    """Select clock columns for an explicitly identified source recipe."""
+    return CAPTURE_COLUMNS if metric_recipe == METRIC_RECIPE else ("AbsoluteTime",)
+
+
+def frame_clock(frame: pd.DataFrame) -> tuple[np.ndarray, int]:
+    """Return coordinates and integer event origin, including for historical inputs."""
+    if set(CAPTURE_COLUMNS).intersection(frame.columns):
+        if not set(CAPTURE_COLUMNS).issubset(frame.columns):
+            raise ArtifactIntegrityError("Incomplete native capture clock columns.")
+        anchor = frame[CAPTURE_EPOCH].to_numpy(dtype=np.int64)
+        if len(anchor) and np.any(anchor != anchor[0]):
+            raise ArtifactIntegrityError("Native capture epoch varies within a recording.")
+        times = frame[CAPTURE_TIME].to_numpy(dtype=float)
+        if not np.isfinite(times).all() or np.any(np.diff(times) <= 0):
+            raise ArtifactIntegrityError("Native capture offsets must be finite and strictly increasing.")
+        return times, int(anchor[0]) if len(anchor) else 0
+    return frame["AbsoluteTime"].to_numpy(), 0
+
+
+def verify_frame_identity(left: pd.DataFrame, right: pd.DataFrame) -> None:
+    """Require the same ordered native IDs and the same clock kind, origin and offsets."""
+    left_capture = bool(set(CAPTURE_COLUMNS).intersection(left.columns))
+    right_capture = bool(set(CAPTURE_COLUMNS).intersection(right.columns))
+    left_time, left_epoch = frame_clock(left)
+    right_time, right_epoch = frame_clock(right)
+    left_has_ids, right_has_ids = "FrameID" in left, "FrameID" in right
+    ids_match = False
+    if left_has_ids and right_has_ids:
+        ids = left["FrameID"].to_numpy(dtype=np.int64)
+        ids_match = np.array_equal(ids, right["FrameID"]) and (
+            not left_capture or np.all(np.diff(ids) > 0)
+        )
+    elif not left_capture and not right_capture and not left_has_ids and not right_has_ids:
+        # Legacy in-memory analysis helpers accepted paired timestamp arrays.
+        ids_match = True
+    if (left_capture != right_capture or left_epoch != right_epoch
+            or not ids_match or not np.array_equal(left_time, right_time)):
+        raise ArtifactIntegrityError("Frame IDs and analysis clocks do not align.")
+
+
+def event_edge_status(ids: np.ndarray, offsets: np.ndarray, offset_ms: int) -> tuple[str, int]:
+    index = int(np.searchsorted(offsets, offset_ms, side="left"))
+    if offset_ms < offsets[0]:
+        return "before_support", index
+    if index == len(offsets):
+        return "after_support", index
+    if index and ids[index] - ids[index - 1] > 1 and offsets[index] != offset_ms:
+        return "tracking_gap", index
+    return "supported", index
+
+
+def event_alignment(
+    protocol: pd.DataFrame, ids: np.ndarray, offsets: np.ndarray, epoch_ms: int,
+    *, cs_baseline_start_ms: int, cs_response_end_ms: int | None,
+    alignment_issues: tuple[str, ...] = (),
+) -> pd.DataFrame:
+    """Locate stimulus edges on native frames and retain unsupported edges explicitly."""
+    relevant = protocol.loc[protocol["Type"].isin(("Cycle", "Reinforcer"))].sort_values("Beg", kind="stable")
+    numbers = {"Cycle": 0, "Reinforcer": 0}
+    rows = []
+    for event in relevant.itertuples(index=False):
+        numbers[event.Type] += 1
+        edges = [("onset", event.Beg), ("end", event.End)]
+        if event.Type == "Cycle" and cs_response_end_ms is not None:
+            edges.extend((("baseline_start", event.Beg + cs_baseline_start_ms),
+                          ("response_end", event.Beg + cs_response_end_ms)))
+        for label, stamp in edges:
+            relative = int(stamp) - epoch_ms
+            status, index = event_edge_status(ids, offsets, relative)
+            if alignment_issues:
+                status = "alignment_unavailable"
+            elif event.Beg >= event.End:
+                status = "invalid_logged_event_interval"
+            supported = status == "supported"
+            rows.append({
+                "type": event.Type, "event": numbers[event.Type], "edge": label,
+                "logged_event_absolute_ms": int(stamp), "status": status,
+                "capture_first_id": int(ids[index]) if supported else None,
+                "native_capture_first_after_ms": float(offsets[index] - relative) if supported else None,
+            })
+    result = pd.DataFrame(rows, columns=[
+        "type", "event", "edge", "logged_event_absolute_ms", "status",
+        "capture_first_id", "native_capture_first_after_ms",
+    ])
+    result["capture_first_id"] = pd.array(result["capture_first_id"], dtype="Int64")
+    result["native_capture_first_after_ms"] = result["native_capture_first_after_ms"].astype(float)
+    return result

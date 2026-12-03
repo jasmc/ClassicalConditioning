@@ -15,7 +15,7 @@ mpl.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from classical_conditioning.analysis.figure4 import load_classification_manifest,assign_plot_strata,summarize_trial_bins,STRATA
+from classical_conditioning.analysis.figure4 import load_historical_classification_manifest,assign_plot_strata,summarize_trial_bins,STRATA
 from classical_conditioning.figures.figure4 import COLORS,STYLES
 from classical_conditioning.figures.presentation_profiles import load_presentation_profile
 from classical_conditioning.figures.theme import apply_theme,style_axes
@@ -32,7 +32,7 @@ def main():
         ticket=read(DEST/'start-ticket.json')
         for x in [ticket['parent_state'],ticket['protected_figure3'],*ticket['inputs']]:verify(x)
         source=PROJECT/'Processed data/Analyses/figure4-3strace-window13-legacy-59fish'
-        labels,meta=load_classification_manifest(source/'learner-labels.csv','legacy_distal_angular_speed',('all3sTrace',))
+        labels,meta=load_historical_classification_manifest(source/'learner-labels.csv','legacy_distal_angular_speed',('all3sTrace',))
         verify({'path':meta['source_comparison'],'sha256':meta['source_comparison_sha256']})
         comparison=read(meta['source_comparison'])
         for key,sha_key in [('cohort_path','cohort_sha256'),('outcomes_path','outcomes_sha256')]:verify({'path':comparison[key],'sha256':comparison[sha_key]})

@@ -8,7 +8,6 @@ from unittest.mock import patch
 
 from classical_conditioning.analysis.candidate_runner import (
     CORRECTED_RUNNER_RECIPE_ID,
-    RUNNER_RECIPE_ID,
     _verify_movement,
     run_candidate_development_pipeline,
 )
@@ -26,6 +25,11 @@ class CandidateRunnerTests(unittest.TestCase):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(json.dumps({"status": "warn"}))
             return {"status": "warn"}
+        self.preprocess = self.enterContext(patch(
+            "classical_conditioning.analysis.candidate_runner.build_corrected_preprocessing"))
+        self.enterContext(patch(
+            "classical_conditioning.analysis.candidate_runner._verify_corrected_preprocess",
+            return_value="verified-capture-clock"))
         self.protocol_audit = self.enterContext(patch(
             "classical_conditioning.analysis.candidate_runner.verify_recording_protocol",
             side_effect=audit))
@@ -63,7 +67,7 @@ class CandidateRunnerTests(unittest.TestCase):
         "classical_conditioning.analysis.candidate_runner.build_candidate_movement_state"
     )
     @patch(
-        "classical_conditioning.analysis.candidate_runner.build_candidate_activity_metrics"
+        "classical_conditioning.analysis.candidate_runner.build_candidate_activity_metrics_from_corrected"
     )
     def test_runs_each_recording_then_one_cohort_comparison(
         self,
@@ -87,6 +91,7 @@ class CandidateRunnerTests(unittest.TestCase):
                 analysis_id="candidate-a",
             )
 
+            self.assertEqual(self.preprocess.call_count, 2)
             self.assertEqual(mock_metrics.call_count, 2)
             self.assertEqual(mock_movement.call_count, 2)
             self.assertEqual(mock_temporal.call_count, 2)
@@ -134,7 +139,7 @@ class CandidateRunnerTests(unittest.TestCase):
         "classical_conditioning.analysis.candidate_runner.build_candidate_movement_state"
     )
     @patch(
-        "classical_conditioning.analysis.candidate_runner.build_candidate_activity_metrics"
+        "classical_conditioning.analysis.candidate_runner.build_candidate_activity_metrics_from_corrected"
     )
     def test_resume_verifies_markers_without_rebuilding(
         self,
@@ -154,11 +159,12 @@ class CandidateRunnerTests(unittest.TestCase):
             metadata = project_dir / "Metadata"
             metadata.mkdir()
             for name in (
-                "recording-a_candidate_complete.json",
-                "recording-a_movement-candidate_complete.json",
-                "recording-a_candidate-temporal-outcomes_complete.json",
-                "recording-a_candidate-trial-outcomes_complete.json",
-                "candidate-a_candidate-metric-comparison_complete.json",
+                "recording-a_capture-preprocess_complete.json",
+                "recording-a_candidate-capture_complete.json",
+                "recording-a_movement-candidate-capture_complete.json",
+                "recording-a_candidate-temporal-outcomes-capture_complete.json",
+                "recording-a_candidate-trial-outcomes-capture_complete.json",
+                "candidate-a_candidate-metric-comparison-capture_complete.json",
             ):
                 (metadata / name).write_text("{}", encoding="utf-8")
 
@@ -168,6 +174,7 @@ class CandidateRunnerTests(unittest.TestCase):
                 analysis_id="candidate-a",
             )
 
+            self.assertEqual(self.preprocess.call_count, 0)
             self.assertEqual(mock_metrics.call_count, 0)
             self.assertEqual(mock_movement.call_count, 0)
             self.assertEqual(mock_temporal.call_count, 0)
@@ -177,6 +184,7 @@ class CandidateRunnerTests(unittest.TestCase):
                 result.step_status["recording-a"],
                 {
                     "protocol-verification": "warn",
+                    "capture-preprocess": "existing",
                     "activity-metrics": "existing",
                     "movement-state": "existing",
                     "temporal-profiles": "existing",
@@ -200,7 +208,7 @@ class CandidateRunnerTests(unittest.TestCase):
         self.assertEqual(args.recipe, CORRECTED_RUNNER_RECIPE_ID)
         self.assertEqual(args.recording_id, ["recording-a"])
 
-    def test_cli_exposes_corrected_candidate_runner(self) -> None:
+    def test_cli_exposes_capture_candidate_runner(self) -> None:
         args = build_parser().parse_args(
             [
                 "candidate-runner",
@@ -211,19 +219,20 @@ class CandidateRunnerTests(unittest.TestCase):
                 "--analysis-id",
                 "candidate-corrected",
                 "--recipe",
-                "candidate-corrected-runner",
+                "candidate-capture-runner",
             ]
         )
 
         self.assertEqual(args.recipe, CORRECTED_RUNNER_RECIPE_ID)
 
-    def test_direct_intake_benchmark_requires_explicit_recipe(self) -> None:
-        args = build_parser().parse_args([
-            "candidate-runner", "--project-dir", "paper",
-            "--recording-id", "recording-a", "--analysis-id", "benchmark",
-            "--recipe", RUNNER_RECIPE_ID,
-        ])
-        self.assertEqual(args.recipe, RUNNER_RECIPE_ID)
+    def test_cli_rejects_arrival_time_runner(self) -> None:
+        for recipe in ("candidate-development-runner", "candidate-corrected-runner"):
+            with self.subTest(recipe=recipe), self.assertRaises(SystemExit):
+                build_parser().parse_args([
+                    "candidate-runner", "--project-dir", "paper",
+                    "--recording-id", "recording-a", "--analysis-id", "benchmark",
+                    "--recipe", recipe,
+                ])
 
     def test_resume_rejects_stale_cross_stage_lineage(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
@@ -236,15 +245,16 @@ class CandidateRunnerTests(unittest.TestCase):
             quality.mkdir(parents=True)
             metadata.mkdir(parents=True)
 
-            movement_path = processed / "movement_state_candidates.parquet"
+            movement_path = processed / "movement_state_candidates-capture.parquet"
             movement_path.write_bytes(b"movement")
             movement_hash = sha256_file(movement_path)
-            movement_summary = quality / "movement-candidate_summary.json"
+            movement_summary = quality / "movement-candidate-capture_summary.json"
             movement_summary.write_text(
                 json.dumps(
                     {
-                        "recipe": "movement-candidate",
+                        "recipe": "movement-candidate-capture",
                         "recording_id": recording_id,
+                        "capture_clock": "fixture",
                         "artifact": {"sha256": movement_hash},
                         "inputs": {
                             "candidate_metrics": {"sha256": "stale-metric"}
@@ -254,12 +264,12 @@ class CandidateRunnerTests(unittest.TestCase):
                 encoding="utf-8",
             )
             (
-                metadata / f"{recording_id}_movement-candidate_complete.json"
+                metadata / f"{recording_id}_movement-candidate-capture_complete.json"
             ).write_text(
                 json.dumps(
                     {
                         "status": "complete",
-                        "recipe": "movement-candidate",
+                        "recipe": "movement-candidate-capture",
                         "recording_id": recording_id,
                         "movement_sha256": movement_hash,
                         "summary_sha256": sha256_file(movement_summary),
@@ -268,12 +278,13 @@ class CandidateRunnerTests(unittest.TestCase):
                 encoding="utf-8",
             )
             (
-                metadata / f"{recording_id}_candidate_complete.json"
+                metadata / f"{recording_id}_candidate-capture_complete.json"
             ).write_text(
                 json.dumps({"metrics_sha256": "current-metric"}),
                 encoding="utf-8",
             )
 
+            (quality / "candidate-capture_activity_summary.json").write_text(json.dumps({"capture_clock": "fixture"}))
             with self.assertRaisesRegex(ArtifactIntegrityError, "stale"):
                 _verify_movement(project_dir, recording_id)
 

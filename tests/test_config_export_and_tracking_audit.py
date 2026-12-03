@@ -75,12 +75,12 @@ class ResolvedConfigExportTests(unittest.TestCase):
             self.assertEqual(payload["config_hash"], result.config_hash)
             self.assertEqual(
                 payload["resolved"]["runner_recipe"],
-                "candidate-corrected-runner",
+                "candidate-capture-runner",
             )
             trial_map = json.loads(result.trial_map_path.read_text(encoding="utf-8"))
             self.assertEqual(trial_map["experiment_id"], "allDelay")
             source = json.loads(result.source_report_path.read_text(encoding="utf-8"))
-            self.assertEqual(source["recipe_id"], "candidate-corrected-runner")
+            self.assertEqual(source["recipe_id"], "candidate-capture-runner")
 
             with self.assertRaises(FileExistsError):
                 export_resolved_config(project_dir, overwrite=False)
@@ -102,7 +102,7 @@ class ResolvedConfigExportTests(unittest.TestCase):
             self.assertTrue(
                 (
                     metadata
-                    / "resolved_config_candidate-corrected-runner_allDelay.json"
+                    / "resolved_config_candidate-capture-runner_allDelay.json"
                 ).is_file()
             )
 

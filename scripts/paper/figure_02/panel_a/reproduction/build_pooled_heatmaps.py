@@ -24,7 +24,7 @@ sys.path.insert(0,str(ROOT/'src'))
 from classical_conditioning.artifacts import sha256_file
 from classical_conditioning.command_provenance import command_sources
 from classical_conditioning.figure_workspace import Snapshot, sha, tag, measured_presentation, publish_state
-from classical_conditioning.figures.pooled_log_heatmap import analyze_recording, pool_equal_fish, StreamingSnapshot
+from classical_conditioning.figures.pooled_log_heatmap import reproduce_historical_recording, pool_equal_fish, StreamingSnapshot
 from scripts.paper.figure_02.panels_a_d_g.reproduction.render_saved_delay import _verify_cohort
 from classical_conditioning.figures.review_html import svg_editing_page, figure_font_paths
 
@@ -63,7 +63,7 @@ def prepare(project):
             table=pd.read_parquet(data_path)
         else:
             print(f'Analyzing {i}/{len(cohort)} {row.condition_id} {rid}',flush=True)
-            matrix,table,record=analyze_recording(project,rid,'-v1','allDelay',str(row.condition_id))
+            matrix,table,record=reproduce_historical_recording(project,rid,'-v1','allDelay',str(row.condition_id))
             table.to_parquet(data_path,index=False)
             record.update(calculation_sha256=module_hash,data_sha256=sha256_file(data_path))
             write(record_path,record)

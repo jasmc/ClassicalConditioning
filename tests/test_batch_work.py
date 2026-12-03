@@ -26,36 +26,35 @@ class BatchWorkTests(unittest.TestCase):
             processed.mkdir(parents=True)
 
             (
-                metadata / f"{recording_id}_corrected-preprocess_complete.json"
+                metadata / f"{recording_id}_capture-preprocess_complete.json"
             ).write_text(
                 json.dumps(
                     {
                         "status": "complete",
-                        "recipe": "corrected-preprocess",
+                        "recipe": "capture-preprocess",
                         "recording_id": recording_id,
                     }
                 ),
                 encoding="utf-8",
             )
-            (processed / "frame_preprocessed_corrected.parquet").write_bytes(b"x")
+            (processed / "frame_preprocessed_capture.parquet").write_bytes(b"x")
 
-            work = plan_batch_work(
-                project_dir,
-                [recording_id],
-                metric_recipe="tail-candidate-corrected",
-            )
+            unauthenticated = plan_batch_work(project_dir, [recording_id], selection="failed")
+            self.assertEqual(unauthenticated["stage"].tolist(), ["capture-preprocess"])
+
+            with patch(
+                "classical_conditioning.analysis.candidate_runner._verify_corrected_preprocess",
+                return_value="verified-marker-sha256",
+            ) as verify:
+                work = plan_batch_work(project_dir, [recording_id])
+                pending = plan_batch_work(project_dir, [recording_id], selection="pending")
+                self.assertEqual(verify.call_count, 2)
+                verify.assert_called_with(project_dir.resolve(), recording_id)
             statuses = dict(zip(work["stage"], work["status"]))
-            self.assertEqual(statuses["corrected-preprocess"], "complete")
+            self.assertEqual(statuses["capture-preprocess"], "complete")
             self.assertEqual(statuses["activity-metrics"], "pending")
             self.assertEqual(len(work), 5)
-
-            pending = plan_batch_work(
-                project_dir,
-                [recording_id],
-                metric_recipe="tail-candidate-corrected",
-                selection="pending",
-            )
-            self.assertEqual(set(pending["stage"]), set(statuses) - {"corrected-preprocess"})
+            self.assertEqual(set(pending["stage"]), set(statuses) - {"capture-preprocess"})
 
     def test_write_batch_manifest_and_cli(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
@@ -64,7 +63,7 @@ class BatchWorkTests(unittest.TestCase):
                 project_dir,
                 ["recording-a", "recording-b"],
                 batch_id="fixture-batch",
-                metric_recipe="tail-candidate-corrected",
+                metric_recipe="tail-candidate-capture",
             )
             summary = json.loads(result.summary_path.read_text(encoding="utf-8"))
             self.assertEqual(summary["recipe"], RECIPE_ID)
@@ -83,7 +82,7 @@ class BatchWorkTests(unittest.TestCase):
                 "fixture-batch",
             ]
         )
-        self.assertEqual(args.metric_recipe, "tail-candidate-corrected")
+        self.assertEqual(args.metric_recipe, "tail-candidate-capture")
         self.assertEqual(args.selection, "all")
 
     @patch(

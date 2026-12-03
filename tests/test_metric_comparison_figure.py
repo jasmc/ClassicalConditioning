@@ -110,7 +110,7 @@ class MetricComparisonFigureTests(unittest.TestCase):
             self.assertTrue(pngs[0].is_file())
             self.assertIn("Analyses", str(pngs[0]))
 
-    def test_cli_exposes_corrected_comparison_recipe(self) -> None:
+    def test_cli_exposes_capture_comparison_recipe(self) -> None:
         parser = build_parser()
         args = parser.parse_args(
             [
@@ -125,7 +125,7 @@ class MetricComparisonFigureTests(unittest.TestCase):
         )
         self.assertEqual(
             args.recipe,
-            "candidate-metric-comparison-corrected",
+            "candidate-metric-comparison-capture",
         )
         profile = parser.parse_args(
             [
@@ -137,12 +137,12 @@ class MetricComparisonFigureTests(unittest.TestCase):
                 "--mode",
                 "static",
                 "--recipe",
-                "candidate-temporal-outcomes-corrected",
+                "candidate-temporal-outcomes-capture",
             ]
         )
         self.assertEqual(
             profile.recipe,
-            "candidate-temporal-outcomes-corrected",
+            "candidate-temporal-outcomes-capture",
         )
 
 

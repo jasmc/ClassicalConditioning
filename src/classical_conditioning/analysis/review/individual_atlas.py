@@ -84,7 +84,7 @@ def bin_trial(times, values, valid, moving, duration_ms, onset_ms):
 
 def read_windows(path, columns, intervals):
     """Retain the helper import surface without selecting a backend on import."""
-    from classical_conditioning.figures.pooled_log_heatmap import read_windows as read
+    from classical_conditioning.analysis.review.bout_block_review import read_windows as read
     return read(path, columns, intervals)
 
 
@@ -123,8 +123,10 @@ def prepare(g_root, output):
         frames = read_windows(Path(frame["path"]), ["FrameID", "AbsoluteTime", "FrameStep",
             "DeltaTimeMs", "legacy_distal_angular_speed_rad_per_ms"], intervals)
         moves = read_windows(Path(movement["path"]), ["FrameID", "AbsoluteTime", "valid", "moving"], intervals)
-        np.testing.assert_array_equal(frames[["FrameID", "AbsoluteTime"]], moves[["FrameID", "AbsoluteTime"]])
-        time = frames.AbsoluteTime.to_numpy(np.int64)
+        from classical_conditioning.preprocessing.frame_clock import frame_clock, verify_frame_identity
+
+        verify_frame_identity(frames, moves)
+        time, epoch_ms = frame_clock(frames)
         if np.any(np.diff(time) < 0):
             raise ValueError("Nonchronological time: " + fish)
         value = frames.legacy_distal_angular_speed_rad_per_ms.to_numpy(float)
@@ -136,7 +138,8 @@ def prepare(g_root, output):
         heat, occurrence, coverage, counts = [], [], [], []
         fish_max_error = 0.
         for trial in data.itertuples(index=False):
-            onset = int(trial.event_start_absolute_time_ms)
+            event_epoch = int(trial.event_start_absolute_time_ms)
+            onset = event_epoch - epoch_ms
             a, b = np.searchsorted(time, [onset-15000, onset+25000])
             h, o, c, n, centre = bin_trial(time[a:b], value[a:b], valid[a:b], moving[a:b], duration[a:b], onset)
             heat.append(h); occurrence.append(o); coverage.append(c); counts.append(n)
@@ -159,8 +162,8 @@ def prepare(g_root, output):
                 row[prefix+"_bout_mean"] = mean
             row["classifier_ratio"] = (row["response_bout_mean"] / row["baseline_bout_mean"]
                 if np.isfinite(row["baseline_bout_mean"]) and row["baseline_bout_mean"] > 0 else np.nan)
-            row["actual_us_s"] = json.dumps([round(float(x-onset)/1000, 4)
-                for x in us.Beg if onset-15000 <= x < onset+25000])
+            row["actual_us_s"] = json.dumps([round(float(x-event_epoch)/1000, 4)
+                for x in us.Beg if event_epoch-15000 <= x < event_epoch+25000])
             details.append(row)
         for key, array in [("heat", heat), ("moving", occurrence), ("coverage", coverage), ("counts", counts)]:
             matrices[fish+"__"+key] = np.asarray(array)

@@ -118,7 +118,7 @@ def build_population_heatmap_figure(
         raise ConfigurationError("Population heatmaps support static or publication mode.")
     project_dir = project_dir.resolve()
     cohort = _load_primary_cohort(project_dir, cohort_id)
-    if cohort.metric_recipe != "tail-candidate-corrected":
+    if cohort.metric_recipe != "tail-candidate-capture":
         raise ConfigurationError("Population heatmap requires corrected cohort outcomes.")
     source = resolve_candidate_metric_source(metric_recipe=cohort.metric_recipe)
     frames: list[pd.DataFrame] = []

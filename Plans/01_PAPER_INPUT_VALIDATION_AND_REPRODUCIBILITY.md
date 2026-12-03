@@ -292,3 +292,9 @@ It is not another general repository/SSD cleanup audit.
 ## Acceptance
 
 The expected recording inventory, source/stage identities, code/configuration/environment, timing reconciliation and preprocessing/detector validation evidence are mutually traceable at paper scale. Every unresolved case has a disposition and owner. Existing evidence is reused where authenticated; this plan does not authorize recomputation or refreezing during repository cleanup. Progress is tracked only in the [implementation index](IMPLEMENTATION_STEP_INDEX.md); enduring rules live in [governance](../docs/project-maintenance/governance.md).
+
+## Native capture-time acceptance for new analyses
+
+Use the [3 December timebase decision](../docs/paper/decisions.md#2026-12-03--native-reconstructed-capture-time-for-new-behavioral-analyses) for the clock component of Gate P. Authenticate the expected camera logs and report relative cadence, support interval and alignment to logged stimuli separately for each recording. Preserve nominal trial boundaries for the clock comparison. A paired US logged slightly before the nominal response endpoint can leave post-US samples in that window.
+
+Verify buffered arrivals, actual missing IDs, resets, drift, coarse epochs, pre-reference events, chunk continuity and an interrupted/resumed run. Trace the same native clock identity through the analysis and each figure input. Reconcile results against the fixed-row and reconstructed-window Figure 1G replays; the fixed-row comparison holds membership and detector sample widths fixed, and the production comparison uses the fitted cadence for time-to-sample conversion. The [clock audit and per-recording ledger](../records/scientific-evidence/audits/2026-12-03-native-capture-clock.md) record the completed timebase verification and the cases requiring new evidence. Later filter, detector, window and cohort decisions retain their existing owners.

@@ -75,7 +75,7 @@ def write_authenticated_trial_outcomes(
     config: dict | None = None,
 ) -> None:
     route = resolve_candidate_metric_source(
-        metric_recipe="tail-candidate-corrected"
+        metric_recipe="tail-candidate-capture"
     )
     outcomes_path = (
         project_dir / "Processed data" / recording_id / route.trial_outcomes_name
@@ -192,7 +192,7 @@ class AnalysisEligibilityTests(unittest.TestCase):
                 cohort_outcomes_fixture().drop(columns=["cohort_id", "cohort_hash"]),
             )
             build_cohort_trial_outcomes(project_dir, cohort_id="paper")
-            route = resolve_candidate_metric_source(metric_recipe="tail-candidate-corrected")
+            route = resolve_candidate_metric_source(metric_recipe="tail-candidate-capture")
             summary_path = (
                 project_dir / "Quality checks" / "recording-a" / route.trial_summary_name
             )

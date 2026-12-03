@@ -37,7 +37,7 @@ The command reports named stages on stderr. A normal candidate run performs:
 ```text
 full source inventory and hashed status ledger
   -> intake (one raw triplet per recording)
-  -> corrected preprocessing
+  -> native-frame capture-time preprocessing
   -> candidate activity metrics
   -> shared movement/bout state
   -> temporal profiles
@@ -64,7 +64,7 @@ these directories and markers.
 ## Automatic protocol verification
 
 Every routine candidate run audits authenticated stimulus events before analysis,
-including resumed runs and the direct-intake benchmark. Standalone `preprocess`
+including resumed runs. Standalone `preprocess`
 also audits; supply `--experiment allDelay`, `all3sTrace` or `all10sTrace` for
 explicit context. Without it, only unambiguous filename labels resolve an assay.
 
@@ -225,17 +225,22 @@ null or automatic randomness/learnability verdict is implemented.
 Run individual stages only for a bounded diagnostic, controlled comparison, or
 partial rebuild. Their required order is:
 
-1. `preprocess --recipe corrected-preprocess`
-2. `activity-metrics --recipe tail-candidate-corrected`
+1. `preprocess`
+2. `activity-metrics`
 3. `movement-state`
 4. `temporal-profiles`
 5. `candidate-trial-outcomes`
 6. `compare-candidate-metrics`
 
-The benchmark direct-intake metrics route is active but comparison-only; do not
-mix its outputs with the normal corrected route. The pipeline prevents many
-incompatible combinations through recipe/marker checks, but a human review
-should also compare recipe identifiers before interpreting tables.
+All stages use the native capture clock for new analysis. Use a fresh output directory for a new scientific generation. The camera, tracking and protocol intake records retain their original identities. Capture-specific frame, movement, temporal and trial tables carry distinct identities. Existing arrival-clock runs and frozen figure inputs remain historical evidence.
+
+For timing QC, inspect the capture preprocessing summary for the reference frame, cadence, supported range and held-out fit checks. Check the stimulus-alignment sidecar for event membership before interpreting event-aligned results. A poor relative fit prevents clock-dependent analysis. A usable cadence can still have insufficient alignment evidence for a stimulus window. The [scientific clock definition](../paper/methods/activity-and-bouts.md#frame-clock-for-new-analyses) explains the distinction.
+
+### Capture-clock inputs for pooled paper heatmaps
+
+The supported population heatmap command reads the verified temporal profiles for the selected cohort. For the paper panel's direct one-second log-vigor bin estimator, use `classical_conditioning.figures.pooled_log_heatmap.analyze_recording(project, recording_id)` on a completed capture run. It returns the displayed CS-by-bin matrix, eligible frame counts and source hashes. Pass the bin tables to `pool_equal_fish` to give each contributing fish equal weight in a bin. This operation pools measurements by elapsed seconds and works with native camera rates.
+
+The version-specific paper reproduction scripts call `reproduce_historical_recording` with their archived recipe and source names. Use new capture run and figure identities when regenerating scientific results.
 
 ## Where to continue reading
 

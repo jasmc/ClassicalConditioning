@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from classical_conditioning.analysis.figure4 import load_classification_manifest
+from classical_conditioning.analysis.figure4 import load_historical_classification_manifest
 from classical_conditioning.artifacts import sha256_file
 from classical_conditioning.cohort import load_cohort_manifest, logical_cohort_hash
 from scripts.workflows.trace.reproduction.cohort_and_legacy_labels import METRIC, classify, freeze
@@ -84,7 +84,7 @@ class TraceExploratoryFinalizeTests(unittest.TestCase):
                 assessment_summary=assessment_path,
                 classifier_execution_id="legacy-wip-3strace-tail-l1-window13-exploratory",
             )
-            labels, identity = load_classification_manifest(manifest_path, METRIC, ("all3sTrace",))
+            labels, identity = load_historical_classification_manifest(manifest_path, METRIC, ("all3sTrace",))
             self.assertEqual(set(labels["classifier_label"]), {"Learner", "Non-learner"})
             self.assertEqual(identity["classifier_execution_id"], "legacy-wip-3strace-tail-l1-window13-exploratory")
 
@@ -119,7 +119,7 @@ class TraceExploratoryFinalizeTests(unittest.TestCase):
                 classifier_execution_id="legacy-wip-3strace-legacy-preview",
                 metric_id=legacy_metric,
             )
-            legacy_labels, legacy_identity = load_classification_manifest(
+            legacy_labels, legacy_identity = load_historical_classification_manifest(
                 legacy_manifest, legacy_metric, ("all3sTrace",)
             )
             self.assertEqual(set(legacy_labels["input_metric_id"]), {legacy_metric})

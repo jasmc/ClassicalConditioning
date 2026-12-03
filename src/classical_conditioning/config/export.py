@@ -63,7 +63,7 @@ def export_resolved_config(
     project_dir: Path,
     *,
     experiment_name: str = "allDelay",
-    runner_recipe: str = "candidate-corrected-runner",
+    runner_recipe: str = "candidate-capture-runner",
     overwrite: bool = False,
 ) -> ResolvedConfigExport:
     """Write a reproducible description of the supported candidate route."""

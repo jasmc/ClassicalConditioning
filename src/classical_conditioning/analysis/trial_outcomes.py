@@ -17,7 +17,11 @@ import numpy as np
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
-from classical_conditioning.analysis.bout_vigor import mask_bout_vigor, VIGOR_SAMPLE_POLICY
+
+from classical_conditioning.preprocessing.frame_clock import (
+    CAPTURE_TIME, METRIC_RECIPE as CAPTURE_METRIC_RECIPE, event_edge_status, frame_clock, verify_frame_identity,
+)
+from classical_conditioning.analysis.bout_vigor import VIGOR_SAMPLE_POLICY
 
 from classical_conditioning.analysis.movement_state import (
     CandidateMetricSource,
@@ -167,11 +171,10 @@ def aggregate_trial_outcomes(
     experiment_name: str,
     config: TrialOutcomeConfig | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Calculate exact trial windows without population aggregation."""
+    """Calculate half-open native capture windows without population aggregation."""
     config = config or trial_outcome_config_for_experiment(experiment_name)
     required_frames = {
         "FrameID",
-        "AbsoluteTime",
         "FrameStep",
         "DeltaTimeMs",
         *CANDIDATE_COLUMNS,
@@ -181,22 +184,16 @@ def aggregate_trial_outcomes(
         raise SchemaValidationError(
             f"Candidate frames are missing columns: {sorted(missing_frames)}"
         )
-    required_movement = {"FrameID", "AbsoluteTime", *DETECTOR_COLUMNS}
+    required_movement = {"FrameID", *DETECTOR_COLUMNS}
     missing_movement = required_movement.difference(movement.columns)
     if missing_movement:
         raise SchemaValidationError(
             f"Movement state is missing columns: {sorted(missing_movement)}"
         )
-    if not np.array_equal(
-        frames["FrameID"].to_numpy(dtype=np.int64),
-        movement["FrameID"].to_numpy(dtype=np.int64),
-    ) or not np.array_equal(
-        frames["AbsoluteTime"].to_numpy(dtype=np.int64),
-        movement["AbsoluteTime"].to_numpy(dtype=np.int64),
-    ):
-        raise SchemaValidationError(
-            "Candidate frame and movement-state identities do not align."
-        )
+    try:
+        verify_frame_identity(frames, movement)
+    except ArtifactIntegrityError as error:
+        raise SchemaValidationError("Candidate frame and movement-state identities do not align.") from error
     required_protocol = {"Type", "Beg", "End"}
     missing_protocol = required_protocol.difference(protocol.columns)
     if missing_protocol:
@@ -209,7 +206,8 @@ def aggregate_trial_outcomes(
         (trial.alignment.value, trial.trial_number): trial
         for trial in experiment.analysis_trials
     }
-    absolute_time = frames["AbsoluteTime"].to_numpy(dtype=np.int64)
+    time_ms, epoch_ms = frame_clock(frames)
+    frame_ids = frames["FrameID"].to_numpy(dtype=np.int64)
     delta_time = frames["DeltaTimeMs"].to_numpy(dtype=float)
     adjacent = frames["FrameStep"].to_numpy(dtype=np.int64) == 1
     event_types = {"Cycle": "CS", "Reinforcer": "US"}
@@ -220,59 +218,65 @@ def aggregate_trial_outcomes(
     relevant = protocol.loc[
         protocol["Type"].astype(str).isin(event_types)
     ].sort_values("Beg", kind="stable")
+    valid = movement["valid"].to_numpy(dtype=bool)
+    moving = movement["moving"].to_numpy(dtype=bool)
+    bout_ids = movement["bout_id"].to_numpy(dtype=np.int64)
+    bout_start = (bout_ids > 0) & np.r_[True, bout_ids[1:] != bout_ids[:-1]]
+    eligible = valid & adjacent
+    duration_rows = eligible & np.isfinite(delta_time)
+    duration_by_bout = np.bincount(bout_ids[duration_rows], weights=delta_time[duration_rows],
+                                   minlength=int(bout_ids.max(initial=0)) + 1)
+    measured = {column: frames[column].to_numpy(dtype=float) for column in METRIC_IDS}
+
+    def event_slice(stamp: int, window: tuple[float, float]) -> slice:
+        offsets = [stamp - epoch_ms + int(round(limit * 1000)) for limit in window]
+        lo, hi = np.searchsorted(time_ms, offsets, side="left")
+        return slice(lo, hi)
+
     for event in relevant.itertuples(index=False):
         alignment = event_types[str(event.Type)]
         counters[alignment] += 1
         trial_number = counters[alignment]
         event_start = int(event.Beg)
-        baseline_mask = _window_mask(
-            absolute_time,
-            event_start,
-            config.baseline_window_s,
-        )
-        response_mask = _window_mask(
-            absolute_time,
-            event_start,
-            config.response_window_s,
-        )
+        missing_alignment = None
+        if CAPTURE_TIME in frames:
+            status, _ = event_edge_status(frame_ids, time_ms, event_start - epoch_ms)
+            if int(event.End) <= event_start:
+                missing_alignment = "invalid_logged_event_interval"
+            elif status != "supported":
+                missing_alignment = f"stimulus_onset_{status}"
+        if missing_alignment is None:
+            baseline = event_slice(event_start, config.baseline_window_s)
+            response = event_slice(event_start, config.response_window_s)
+        else:
+            baseline = response = slice(0, 0)
         trial_spec = trial_specs.get((alignment, trial_number))
         event_id = f"{alignment}-{trial_number:03d}-{event_start}"
         trial_id = f"{identity['recording_id']}:{alignment}:{trial_number:03d}"
 
-        # The detector is shared, so validity, movement, and bout identity are
-        # read once and reused for every metric.
-        valid = movement["valid"].to_numpy(dtype=bool)
-        moving = movement["moving"].to_numpy(dtype=bool)
-        bout_ids = movement["bout_id"].to_numpy(dtype=np.int64)
+        response_valid = eligible[response]
+        response_moving = response_valid & moving[response]
+        baseline_valid = eligible[baseline]
+        baseline_moving = baseline_valid & moving[baseline]
+        response_dt = delta_time[response]
+        response_duration_ms = float(np.sum(response_dt[response_valid & np.isfinite(response_dt)]))
+        bout_count = int(np.count_nonzero(bout_start[response]))
+        response_bout_ids = bout_ids[response]
+        bout_durations = duration_by_bout[np.unique(response_bout_ids[response_moving & (response_bout_ids > 0)])]
         for source_column, metric_id in METRIC_IDS.items():
-            values = mask_bout_vigor(frames[source_column].to_numpy(dtype=float), valid & adjacent, moving)
-            bout_start = (bout_ids > 0) & np.concatenate(
-                ([True], bout_ids[1:] != bout_ids[:-1])
-            )
-            response_valid = response_mask & valid & adjacent
-            response_moving = response_valid & moving
-            baseline_valid = baseline_mask & valid & adjacent
-            baseline_moving = baseline_valid & moving
-            response_duration_ms = float(
-                np.sum(delta_time[response_valid & np.isfinite(delta_time)])
-            )
-            bout_count = int(np.count_nonzero(response_mask & bout_start))
-            response_bout_ids = np.unique(bout_ids[response_moving & (bout_ids > 0)])
-            bout_durations = [
-                float(
-                    np.sum(
-                        delta_time[
-                            (bout_ids == bout_id)
-                            & valid
-                            & adjacent
-                            & np.isfinite(delta_time)
-                        ]
-                    )
-                )
-                for bout_id in response_bout_ids
-            ]
-            valid_response_values = response_valid & np.isfinite(values)
-            conditional_values = response_moving & np.isfinite(values)
+            baseline_values = measured[source_column][baseline]
+            response_values = measured[source_column][response]
+            conditional_values = response_moving & np.isfinite(response_values)
+            if response.stop == response.start:
+                missing_reason = missing_alignment or "no_acquisition_samples"
+            elif not response_valid.any():
+                missing_reason = "no_detector_valid_samples"
+            elif not response_moving.any():
+                missing_reason = "no_detected_movement"
+            elif not conditional_values.any():
+                missing_reason = "no_finite_moving_metric"
+            else:
+                missing_reason = None
             rows.append(
                 {
                     **identity,
@@ -297,30 +301,30 @@ def aggregate_trial_outcomes(
                     "detector_id": SHARED_DETECTOR_ID,
                     "vigor_sample_policy": VIGOR_SAMPLE_POLICY,
                     "baseline_total_activity": _finite_mean(
-                        values,
+                        baseline_values,
                         baseline_moving,
                     ),
                     "baseline_conditional_intensity": _finite_mean(
-                        values,
+                        baseline_values,
                         baseline_moving,
                     ),
                     "response_total_activity": _finite_mean(
-                        values,
+                        response_values,
                         response_moving,
                     ),
                     "movement_probability": (
-                        float(np.mean(moving[response_valid]))
+                        float(np.mean(moving[response][response_valid]))
                         if np.any(response_valid)
                         else np.nan
                     ),
                     "fraction_time_moving": _weighted_fraction(
-                        moving,
-                        valid,
-                        delta_time,
-                        response_mask & adjacent,
+                        moving[response],
+                        valid[response],
+                        response_dt,
+                        adjacent[response],
                     ),
                     "conditional_intensity": (
-                        float(np.mean(values[conditional_values]))
+                        float(np.mean(response_values[conditional_values]))
                         if np.any(conditional_values)
                         else np.nan
                     ),
@@ -332,7 +336,7 @@ def aggregate_trial_outcomes(
                     ),
                     "mean_bout_duration_ms": (
                         float(np.mean(bout_durations))
-                        if bout_durations
+                        if bout_durations.size
                         else np.nan
                     ),
                     "baseline_valid_sample_count": int(
@@ -354,37 +358,29 @@ def aggregate_trial_outcomes(
                     "trial_number": trial_number,
                     "metric_id": metric_id,
                     "baseline_sample_count": int(
-                        np.count_nonzero(baseline_mask)
+                        baseline.stop - baseline.start
                     ),
                     "baseline_valid_sample_count": int(
                         np.count_nonzero(baseline_valid)
                     ),
                     "baseline_valid_fraction": (
-                        float(np.mean(valid[baseline_mask]))
-                        if np.any(baseline_mask)
+                        float(np.mean(valid[baseline]))
+                        if baseline.stop > baseline.start
                         else 0.0
                     ),
                     "response_sample_count": int(
-                        np.count_nonzero(response_mask)
+                        response.stop - response.start
                     ),
                     "response_valid_sample_count": int(
                         np.count_nonzero(response_valid)
                     ),
                     "response_valid_fraction": (
-                        float(np.mean(valid[response_mask]))
-                        if np.any(response_mask)
+                        float(np.mean(valid[response]))
+                        if response.stop > response.start
                         else 0.0
                     ),
                     "response_valid_duration_ms": response_duration_ms,
-                    "missing_reason": (
-                        None
-                        if np.any(valid_response_values)
-                        else (
-                            "no_acquisition_samples"
-                            if not np.any(response_mask)
-                            else "no_detector_valid_samples"
-                        )
-                    ),
+                    "missing_reason": missing_reason,
                 }
             )
     outcomes = pd.DataFrame(rows)
@@ -399,7 +395,7 @@ def _verify_inputs(
     project_dir: Path,
     recording_id: str,
     *,
-    metric_recipe: str = "tail-candidate-development",
+    metric_recipe: str = CAPTURE_METRIC_RECIPE,
 ) -> tuple[str, Path, Path, Path, dict[str, str], CandidateMetricSource]:
     # Authenticate the metric and movement artifacts before deriving trial-level
     # outcomes from them.
@@ -466,6 +462,14 @@ def _verify_inputs(
         raise ArtifactIntegrityError(
             f"Candidate trial inputs have invalid lineage for {recording_id}."
         )
+    capture_clock = {}
+    if source.metric_recipe == CAPTURE_METRIC_RECIPE:
+        from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import verify_capture_metric_clock
+
+        clock = verify_capture_metric_clock(project_dir, recording_id, candidate_summary, require_alignment=True)
+        if movement_summary.get("capture_clock") != clock:
+            raise ArtifactIntegrityError("Movement and metric artifacts use different capture clocks.")
+        capture_clock = {"capture_alignment": clock["alignment"]["sha256"]}
     return (
         recording_name,
         frame_path,
@@ -478,6 +482,7 @@ def _verify_inputs(
             "metric_recipe": source.metric_recipe,
             "movement_recipe": source.movement_recipe,
             "trial_recipe": source.trial_recipe,
+            **capture_clock,
         },
         source,
     )
@@ -487,7 +492,7 @@ def verify_candidate_trial_outcomes(
     project_dir: Path,
     recording_id: str,
     *,
-    metric_recipe: str = "tail-candidate-development",
+    metric_recipe: str = CAPTURE_METRIC_RECIPE,
 ) -> VerifiedArtifactSet:
     """Authenticate trial outputs and bind them to current upstream artifacts."""
     project_dir = project_dir.resolve()
@@ -544,7 +549,7 @@ def build_candidate_trial_outcomes(
     *,
     experiment_name: str = "allDelay",
     config: TrialOutcomeConfig | None = None,
-    metric_recipe: str = "tail-candidate-development",
+    metric_recipe: str = CAPTURE_METRIC_RECIPE,
     overwrite: bool = False,
 ) -> TrialOutcomeResult:
     """Publish exact candidate trial outcomes and coverage."""

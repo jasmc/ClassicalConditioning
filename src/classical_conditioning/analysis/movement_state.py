@@ -23,6 +23,10 @@ import numpy as np
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
+
+from classical_conditioning.preprocessing.frame_clock import (
+    CAPTURE_RECIPE, METRIC_RECIPE as CAPTURE_METRIC_RECIPE, frame_clock, frame_time_columns,
+)
 from scipy import ndimage
 
 from classical_conditioning.artifacts import (
@@ -134,6 +138,29 @@ CANDIDATE_METRIC_SOURCES: dict[str, CandidateMetricSource] = {
         scientific_status="candidate_corrected",
         requires_corrected_preprocess=True,
     ),
+    "tail-candidate-capture": CandidateMetricSource(
+        metric_recipe="tail-candidate-capture",
+        metrics_name="frame_activity_candidates-capture.parquet",
+        metric_summary_name="candidate-capture_activity_summary.json",
+        metric_marker_suffix="candidate-capture_complete.json",
+        movement_recipe="movement-candidate-capture",
+        movement_artifact_name="movement_state_candidates-capture.parquet",
+        movement_summary_name="movement-candidate-capture_summary.json",
+        movement_marker_suffix="movement-candidate-capture_complete.json",
+        temporal_recipe="candidate-temporal-outcomes-capture",
+        temporal_artifact_name="candidate_temporal_outcomes-capture.parquet",
+        temporal_summary_name="candidate-capture_temporal_outcomes_summary.json",
+        temporal_marker_suffix="candidate-temporal-outcomes-capture_complete.json",
+        trial_recipe="candidate-trial-outcomes-capture",
+        trial_outcomes_name="candidate-trial-outcomes-capture.parquet",
+        trial_coverage_name="candidate-trial-outcomes-capture_coverage.parquet",
+        trial_summary_name="candidate-trial-outcomes-capture_summary.json",
+        trial_marker_suffix="candidate-trial-outcomes-capture_complete.json",
+        comparison_recipe="candidate-metric-comparison-capture",
+        runner_recipe="candidate-capture-runner",
+        scientific_status="candidate_capture",
+        requires_corrected_preprocess=True,
+    ),
 }
 
 MOVEMENT_RECIPE_TO_METRIC_SOURCE = {
@@ -181,7 +208,7 @@ def resolve_candidate_metric_source(
         if value is not None
     ]
     if not selectors:
-        return CANDIDATE_METRIC_SOURCES["tail-candidate-development"]
+        return CANDIDATE_METRIC_SOURCES[CAPTURE_METRIC_RECIPE]
 
     source: CandidateMetricSource | None = None
     if metric_recipe is not None:
@@ -533,6 +560,7 @@ def _positive_control(
     valid: np.ndarray,
     protocol: pd.DataFrame,
     config: MovementCalibrationConfig,
+    *, epoch_ms: int = 0,
 ) -> dict[str, float | int | None]:
     # Evaluate a known motion-positive interval as a transparent detector sanity
     # check rather than treating its score as a model-estimation result.
@@ -543,9 +571,9 @@ def _positive_control(
     baseline_total = 0
     post_evaluated_events = 0
     baseline_evaluated_events = 0
-    acquisition_start = int(absolute_time[0])
-    acquisition_end = int(absolute_time[-1])
-    for start in us_events.to_numpy(dtype=np.int64):
+    acquisition_start = absolute_time[0]
+    acquisition_end = absolute_time[-1]
+    for start in us_events.to_numpy(dtype=np.int64) - epoch_ms:
         post_window_end = start + config.positive_control_window_ms
         baseline_window_start = start + config.control_baseline_start_ms
         baseline_window_end = start + config.control_baseline_end_ms
@@ -557,6 +585,9 @@ def _positive_control(
                 post_window_end,
                 side="left",
             )
+            if post_start == post_end:
+                post_evaluated_events -= 1
+                continue
             post_total += int(
                 frame_ids[post_end - 1] - frame_ids[post_start] + 1
             )
@@ -577,6 +608,9 @@ def _positive_control(
                 baseline_window_end,
                 side="left",
             )
+            if baseline_start == baseline_end:
+                baseline_evaluated_events -= 1
+                continue
             baseline_total += int(
                 frame_ids[baseline_end - 1]
                 - frame_ids[baseline_start]
@@ -621,7 +655,7 @@ def build_candidate_movement_state(
     recording_id: str,
     *,
     config: MovementCalibrationConfig | None = None,
-    metric_recipe: str = "tail-candidate-development",
+    metric_recipe: str = CAPTURE_METRIC_RECIPE,
     overwrite: bool = False,
 ) -> MovementStateResult:
     """Calibrate and apply exploratory movement detectors to all candidates."""
@@ -676,6 +710,12 @@ def build_candidate_movement_state(
                 f"Candidate metrics were built from a different {kind} artifact."
             )
 
+    clock = None
+    if source.metric_recipe == CAPTURE_METRIC_RECIPE:
+        from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import verify_capture_metric_clock
+
+        clock = verify_capture_metric_clock(project_dir, recording_id, candidate_summary)
+
     output_path = source_dir / source.movement_artifact_name
     summary_path = (
         project_dir
@@ -694,11 +734,13 @@ def build_candidate_movement_state(
     if existing and not overwrite:
         raise FileExistsError(f"Movement candidate outputs already exist: {existing}")
 
+    clock_columns = frame_time_columns(source.metric_recipe)
     # Read only detector inputs after verifying the upstream candidate artifact.
     columns = [
         "FrameID",
         "ElapsedTime",
         "AbsoluteTime",
+        *[column for column in clock_columns if column != "AbsoluteTime"],
         "FrameStep",
         "DeltaTimeMs",
         "valid_derivative",
@@ -710,7 +752,7 @@ def build_candidate_movement_state(
     frames = pq.read_table(metric_path, columns=columns).to_pandas()
     frame_ids = frames["FrameID"].to_numpy(dtype=np.int64)
     elapsed = frames["ElapsedTime"].to_numpy(dtype=np.float64)
-    absolute = frames["AbsoluteTime"].to_numpy(dtype=np.int64)
+    absolute, epoch_ms = frame_clock(frames)
     frame_steps = frames["FrameStep"].to_numpy(dtype=np.int64)
     delta_time = frames["DeltaTimeMs"].to_numpy(dtype=np.float64)
     if (
@@ -736,10 +778,12 @@ def build_candidate_movement_state(
         {
             "FrameID": frame_ids,
             "ElapsedTime": elapsed,
-            "AbsoluteTime": absolute,
+            "AbsoluteTime": frames["AbsoluteTime"],
             "FrameStep": frame_steps,
         }
     )
+    if source.metric_recipe == CAPTURE_METRIC_RECIPE:
+        movement[list(clock_columns)] = frames[list(clock_columns)]
     protocol = pq.read_table(protocol_path).to_pandas()
     envelope_max_samples = _odd_window_samples(
         config.envelope_max_window_ms,
@@ -807,7 +851,9 @@ def build_candidate_movement_state(
             valid,
             protocol,
             config,
-        ),
+            epoch_ms=epoch_ms,
+        ) if clock is None or clock["alignment"]["status"] == "available"
+        else {"status": "alignment_unavailable", "issues": clock["alignment"]["issues"]},
     }
 
     metric_state = (metric_path.stat().st_size, metric_path.stat().st_mtime_ns)
@@ -848,6 +894,8 @@ def build_candidate_movement_state(
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
             "config": asdict(config),
             "metric_source_recipe": source.metric_recipe,
+            **({"capture_clock": candidate_summary["capture_clock"]}
+               if source.metric_recipe == CAPTURE_METRIC_RECIPE else {}),
             "resolved_smoothing_window_samples": smoothing_samples,
             "median_adjacent_frame_interval_ms": median_interval_ms,
             "detector": detector_report,
@@ -923,7 +971,7 @@ def evaluate_smoothing_sensitivity(
     base_config = base_config or MovementCalibrationConfig()
     frame_ids = frames["FrameID"].to_numpy(dtype=np.int64)
     elapsed = frames["ElapsedTime"].to_numpy(dtype=np.float64)
-    absolute = frames["AbsoluteTime"].to_numpy(dtype=np.int64)
+    absolute, epoch_ms = frame_clock(frames)
     frame_steps = frames["FrameStep"].to_numpy(dtype=np.int64)
     delta_time = frames["DeltaTimeMs"].to_numpy(dtype=np.float64)
     if (
@@ -1000,6 +1048,7 @@ def evaluate_smoothing_sensitivity(
                 valid,
                 protocol,
                 config,
+                epoch_ms=epoch_ms,
             ),
         }
     return results
@@ -1015,26 +1064,28 @@ def build_movement_sensitivity_report(
     """Write a compact smoothing sensitivity report for candidate detectors."""
     project_dir = project_dir.resolve()
     source_dir = project_dir / "Processed data" / recording_id
-    metric_path = source_dir / "frame_activity_candidates.parquet"
+    source = CANDIDATE_METRIC_SOURCES[CAPTURE_METRIC_RECIPE]
+    clock_columns = frame_time_columns(source.metric_recipe)
+    metric_path = source_dir / source.metrics_name
     protocol_path = source_dir / "stimulus_events.parquet"
-    marker_path = project_dir / "Metadata" / f"{recording_id}_candidate_complete.json"
+    marker_path = project_dir / "Metadata" / f"{recording_id}_{source.metric_marker_suffix}"
     summary_path = (
         project_dir
         / "Quality checks"
         / recording_id
-        / "movement-smoothing-sensitivity.json"
+        / "movement-smoothing-sensitivity-capture.json"
     )
     completion_path = (
         project_dir
         / "Metadata"
-        / f"{recording_id}_movement-smoothing-sensitivity_complete.json"
+        / f"{recording_id}_movement-smoothing-sensitivity-capture_complete.json"
     )
     if any(path.exists() for path in (summary_path, completion_path)) and not overwrite:
         raise FileExistsError("Movement smoothing sensitivity output already exists.")
     marker = json.loads(marker_path.read_text(encoding="utf-8"))
     if (
         marker.get("status") != "complete"
-        or marker.get("recipe") != "tail-candidate-development"
+        or marker.get("recipe") != source.metric_recipe
         or marker.get("recording_id") != recording_id
         or sha256_file(metric_path) != marker.get("metrics_sha256")
     ):
@@ -1043,7 +1094,7 @@ def build_movement_sensitivity_report(
         project_dir
         / "Quality checks"
         / recording_id
-        / "candidate_activity_summary.json"
+        / source.metric_summary_name
     )
     if (
         not candidate_summary_path.is_file()
@@ -1068,6 +1119,7 @@ def build_movement_sensitivity_report(
         "FrameID",
         "ElapsedTime",
         "AbsoluteTime",
+        *[column for column in clock_columns if column != "AbsoluteTime"],
         "FrameStep",
         "DeltaTimeMs",
         "valid_derivative",
@@ -1078,9 +1130,13 @@ def build_movement_sensitivity_report(
     ]
     frames = pq.read_table(metric_path, columns=columns).to_pandas()
     protocol = pq.read_table(protocol_path).to_pandas()
+    from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import verify_capture_metric_clock
+
+    clock = verify_capture_metric_clock(project_dir, recording_id, candidate_summary)
+    aligned_protocol = protocol if clock["alignment"]["status"] == "available" else protocol.iloc[:0]
     results = evaluate_smoothing_sensitivity(
         frames,
-        protocol,
+        aligned_protocol,
         smoothing_windows_ms=smoothing_windows_ms,
     )
     if sha256_file(metric_path) != marker["metrics_sha256"]:
@@ -1094,7 +1150,7 @@ def build_movement_sensitivity_report(
         raise RuntimeError("Protocol artifact changed during sensitivity analysis.")
 
     payload = {
-        "recipe": "movement-smoothing-sensitivity",
+        "recipe": "movement-smoothing-sensitivity-capture",
         "scientific_status": "candidate_development",
         "recording_id": recording_id,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -1125,7 +1181,7 @@ def build_movement_sensitivity_report(
             staged_completion,
             {
                 "status": "complete",
-                "recipe": "movement-smoothing-sensitivity",
+                "recipe": "movement-smoothing-sensitivity-capture",
                 "recording_id": recording_id,
                 "summary_sha256": summary_hash,
             },

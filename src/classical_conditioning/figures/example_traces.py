@@ -15,11 +15,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
+
+from classical_conditioning.preprocessing.frame_clock import (
+    CAPTURE_TIME, event_edge_status, frame_clock, frame_time_columns, verify_frame_identity,
+)
 from classical_conditioning.analysis.bout_vigor import mask_bout_vigor, VIGOR_SAMPLE_POLICY
 
 from classical_conditioning.analysis.candidate_runner import (
     _verify_corrected_preprocess,
     _verify_metrics,
+    _verify_movement,
 )
 from classical_conditioning.analysis.movement_state import (
     METRIC_IDS,
@@ -87,8 +92,8 @@ def prepare_example_trace_data(
     if cs_duration_s <= 0 or window_s[1] <= cs_duration_s:
         raise ConfigurationError("Trace window must include the complete CS.")
     angle_columns = [f"angle{index}" for index in range(tail_point + 1)]
-    required_corrected = {"FrameID", "AbsoluteTime", *angle_columns}
-    required_metrics = {"FrameID", "AbsoluteTime", METRIC_COLUMNS[metric_id]}
+    required_corrected = {"FrameID", *angle_columns}
+    required_metrics = {"FrameID", METRIC_COLUMNS[metric_id]}
     required_protocol = {"Type", "Beg", "End"}
     for name, data, required in (
         ("Corrected frames", corrected, required_corrected),
@@ -98,13 +103,8 @@ def prepare_example_trace_data(
         absent = required.difference(data.columns)
         if absent:
             raise ConfigurationError(f"{name} lack columns: {sorted(absent)}.")
-    if len(corrected) != len(metrics) or not np.array_equal(
-        corrected["FrameID"].to_numpy(), metrics["FrameID"].to_numpy()
-    ) or not np.array_equal(
-        corrected["AbsoluteTime"].to_numpy(), metrics["AbsoluteTime"].to_numpy()
-    ):
-        raise ConfigurationError("Corrected and vigor frames do not align exactly.")
-    absolute = corrected["AbsoluteTime"].to_numpy(dtype=np.int64)
+    verify_frame_identity(corrected, metrics)
+    absolute, epoch_ms = frame_clock(corrected)
     # The camera can record multiple frames within one millisecond; the intake
     # clock stores integer milliseconds, so equal adjacent timestamps are valid.
     if np.any(np.diff(absolute) < 0):
@@ -114,8 +114,7 @@ def prepare_example_trace_data(
     vigor = pd.to_numeric(metrics[METRIC_COLUMNS[metric_id]], errors="coerce").to_numpy(dtype=float)
     if movement_state is None:
         raise ConfigurationError("Bout-only vigor traces require shared movement state")
-    if not np.array_equal(metrics[["FrameID", "AbsoluteTime"]].to_numpy(), movement_state[["FrameID", "AbsoluteTime"]].to_numpy()):
-        raise ConfigurationError("Vigor and movement frames do not align exactly")
+    verify_frame_identity(metrics, movement_state)
     vigor = mask_bout_vigor(vigor, movement_state["valid"], movement_state["moving"])
     cycles = protocol.loc[protocol["Type"].astype(str).eq("Cycle")].sort_values(
         "Beg", kind="stable"
@@ -130,7 +129,12 @@ def prepare_example_trace_data(
     frames: list[pd.DataFrame] = []
     events: list[dict[str, float | int | str]] = []
     for trial in trials:
-        onset_ms = int(cycles.iloc[trial - 1]["Beg"])
+        event = cycles.iloc[trial - 1]
+        onset_ms = int(event["Beg"]) - epoch_ms
+        if CAPTURE_TIME in corrected:
+            status, _ = event_edge_status(corrected["FrameID"].to_numpy(), absolute, onset_ms)
+            if status != "supported" or int(event["End"]) <= int(event["Beg"]):
+                raise ConfigurationError(f"CS trial {trial} has no supported stimulus onset.")
         start = int(np.searchsorted(absolute, onset_ms + window_s[0] * 1000, side="left"))
         stop = int(np.searchsorted(absolute, onset_ms + window_s[1] * 1000, side="right"))
         if stop <= start:
@@ -153,7 +157,7 @@ def prepare_example_trace_data(
             {"Trial number": trial, "Event": "CS offset", "Time (s)": cs_duration_s},
         ))
         for us in us_events.itertuples(index=False):
-            relative = (int(us.Beg) - onset_ms) / 1000.0
+            relative = (int(us.Beg) - epoch_ms - onset_ms) / 1000.0
             if window_s[0] <= relative <= window_s[1]:
                 events.append({
                     "Trial number": trial, "Event": "actual US onset",
@@ -260,26 +264,38 @@ def build_example_trace_figure(
     if tail_point < 0 or tail_point > 15:
         raise ConfigurationError("Tail point must be between 0 and 15.")
     project_dir = project_dir.resolve()
-    source = resolve_candidate_metric_source(metric_recipe="tail-candidate-corrected")
+    source = resolve_candidate_metric_source(metric_recipe="tail-candidate-capture")
     _verify_corrected_preprocess(project_dir, recording_id)
     _verify_metrics(project_dir, recording_id, source)
     _, intake, _ = load_and_verify_source_manifest(project_dir, recording_id)
     root = project_dir / "Processed data" / recording_id
-    corrected_path = root / "frame_preprocessed_corrected.parquet"
+    corrected_path = root / "frame_preprocessed_capture.parquet"
     metrics_path = root / source.metrics_name
     protocol_path = root / "stimulus_events.parquet"
     if sha256_file(protocol_path) != intake["protocol"]["sha256"]:
         raise ConfigurationError("Protocol differs from the authenticated intake.")
     angle_columns = [f"angle{index}" for index in range(tail_point + 1)]
+    clock_columns = frame_time_columns(source.metric_recipe)
     corrected = pq.read_table(
-        corrected_path, columns=["FrameID", "AbsoluteTime", *angle_columns]
+        corrected_path, columns=["FrameID", *clock_columns, *angle_columns]
     ).to_pandas()
     metrics = pq.read_table(
-        metrics_path, columns=["FrameID", "AbsoluteTime", METRIC_COLUMNS[metric_id]]
+        metrics_path, columns=["FrameID", *clock_columns, METRIC_COLUMNS[metric_id]]
     ).to_pandas()
     protocol = pq.read_table(protocol_path).to_pandas()
-    movement_path = verified_movement_path(project_dir, recording_id)
-    movement = pq.read_table(movement_path, columns=["FrameID", "AbsoluteTime", "valid", "moving"]).to_pandas()
+    _verify_movement(project_dir, recording_id, source)
+    movement_path = root / source.movement_artifact_name
+    from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import verify_capture_metric_clock
+
+    metric_summary = json.loads((project_dir / "Quality checks" / recording_id / source.metric_summary_name).read_text(encoding="utf-8"))
+    clock = verify_capture_metric_clock(project_dir, recording_id, metric_summary, require_alignment=True)
+    alignment = pd.read_parquet(clock["alignment"]["path"], columns=["type", "event", "edge", "status"])
+    onsets = alignment.loc[(alignment["type"] == "Cycle") & (alignment["edge"] == "onset")].set_index("event")
+    for number in trial_numbers:
+        status = onsets["status"].get(number, "missing_onset")
+        if status != "supported":
+            raise ConfigurationError(f"{recording_id}: CS {number} capture alignment unavailable ({status}).")
+    movement = pq.read_table(movement_path, columns=["FrameID", *clock_columns, "valid", "moving"]).to_pandas()
     frames, events = prepare_example_trace_data(
         corrected, metrics, protocol, trial_numbers=trial_numbers,
         metric_id=metric_id, tail_point=tail_point, window_s=window_s,
@@ -293,18 +309,19 @@ def build_example_trace_figure(
     output_base = (
         project_dir / "Figures"
         / ("Publication" if mode == FigureMode.PUBLICATION else "PNG")
-        / recording_id / f"example-traces_{metric_id}_{'-'.join(map(str, trial_numbers))}"
+        / recording_id / f"example-traces-capture_{metric_id}_{'-'.join(map(str, trial_numbers))}"
     )
     inputs = tuple({
         "path": str(path), "sha256": sha256_file(path)
     } for path in (corrected_path, metrics_path, protocol_path, movement_path))
+    inputs += ({"path": clock["alignment"]["path"], "sha256": clock["alignment"]["sha256"]},)
     source_file = Path(__file__).resolve()
     try:
         return export_matplotlib_figure(
             figure, output_base,
             FigureProvenance(
-                figure_id="figure-1-DE-example-traces",
-                analysis_recipe="selected-fish-corrected-example-traces",
+                figure_id="example-traces-capture",
+                analysis_recipe=source.metric_recipe,
                 source_file=str(source_file),
                 source_symbol="build_example_trace_figure",
                 source_hash=sha256_file(source_file),

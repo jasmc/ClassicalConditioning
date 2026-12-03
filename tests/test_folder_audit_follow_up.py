@@ -97,7 +97,7 @@ assert dict(mpl.rcParams)==before
     def test_atlas_source_retains_lazy_window_reader_compatibility(self):
         from classical_conditioning.analysis.review import individual_atlas as source
         sentinel=object()
-        with patch('classical_conditioning.figures.pooled_log_heatmap.read_windows',return_value=sentinel) as read:
+        with patch('classical_conditioning.analysis.review.bout_block_review.read_windows',return_value=sentinel) as read:
             self.assertIs(source.read_windows('source',['column'],[(0,1)]),sentinel)
             read.assert_called_once_with('source',['column'],[(0,1)])
 

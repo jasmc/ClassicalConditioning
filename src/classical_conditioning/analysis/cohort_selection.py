@@ -50,7 +50,7 @@ def load_primary_cohort(project_dir: Path, cohort_id: str) -> FrozenCohortSelect
     )
     artifacts = tuple(
         {
-            "recipe": "cohort-trial-outcomes",
+            "recipe": str(summary["recipe"]),
             "path": str(record["path"]),
             "sha256": str(record["sha256"]),
         }

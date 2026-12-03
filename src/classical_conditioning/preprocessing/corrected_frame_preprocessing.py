@@ -1,21 +1,10 @@
-"""Frozen camera-arrival-time preprocessing contract (Step 06 foundation).
-
-Distinct from the archived historical preprocessing route. This recipe preserves logged camera-arrival
-timestamps (not hardware exposure times), does not apply the legacy startup discard / uniform 700 Hz grid /
-AbsoluteTime rebuild, and records explicit validity masks. Interpolation and
-filtering remain disabled until separately versioned policies are approved
-(Gate P). Body rotation is explicitly ``none`` when no independent body axis
-exists (Gate T0).
-
-Review note: this stage preserves acquired frame values while adding explicit
-time, gap, and derivative-validity fields. Unsupported correction policies are
-guarded so outputs remain bound to this frozen recipe.
-"""
+"""Prepare native frames and an authenticated reconstructed capture clock."""
 
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
+import json
 from pathlib import Path
 from typing import Any
 
@@ -31,25 +20,36 @@ from classical_conditioning.artifacts import (
     sha256_file as _sha256_file,
     write_json_atomic as _write_json_atomic,
 )
+from classical_conditioning.preprocessing.frame_clock import (
+    CAPTURE_EPOCH,
+    CAPTURE_RECIPE,
+    CAPTURE_STARTUP_ROWS,
+    CAPTURE_TIME,
+    CaptureClockUnavailable,
+    event_alignment,
+    fit_native_capture_clock,
+    stimulus_timestamp_resolution,
+)
 
 # Versioned output identity and canonical artifact filenames for this stage.
-RECIPE_ID = "corrected-preprocess"
+RECIPE_ID = "capture-preprocess"
 SCIENTIFIC_STATUS = "candidate_development"
-ARTIFACT_NAME = "frame_preprocessed_corrected.parquet"
-SUMMARY_NAME = "corrected_preprocessing_summary.json"
-MARKER_SUFFIX = "corrected-preprocess_complete.json"
+ARTIFACT_NAME = "frame_preprocessed_capture.parquet"
+SUMMARY_NAME = "capture_preprocessing_summary.json"
+MARKER_SUFFIX = "capture-preprocess_complete.json"
+ALIGNMENT_NAME = "capture_stimulus_alignment.parquet"
 
 
 # Frozen settings: altering one requires a new recipe/artifact identity.
 @dataclass(frozen=True)
 class CorrectedPreprocessConfig:
-    """Frozen policy set for ``corrected-preprocess``.
+    """Frozen policy set for capture preprocessing.
 
     Changing any field requires a new recipe identity.
     """
 
     point_count: int = 16
-    time_source: str = "camera_elapsed_time_ms"
+    time_source: str = CAPTURE_RECIPE
     frame_gap_policy: str = "invalidate_cross_gap_derivative"
     maximum_valid_derivative_interval_ms: float = 10.0
     long_gap_policy: str = "invalidate"
@@ -64,7 +64,7 @@ class CorrectedPreprocessConfig:
     body_translation_correction: str = "subtract_tail_base"
     body_rotation_correction: str = "none"
     minimum_valid_point_fraction: float = 0.8
-    drop_initial_camera_rows: int = 0
+    drop_initial_camera_rows: int = CAPTURE_STARTUP_ROWS
     drop_trailing_tracking_summary_row: bool = False
     coordinate_source: str = "measured"
 
@@ -194,6 +194,7 @@ def calculate_corrected_frames(
     *,
     config: CorrectedPreprocessConfig,
     previous: dict[str, Any] | None = None,
+    capture_interval_ms: float | None = None,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Build one corrected frame table chunk with explicit validity masks."""
     # The frozen route rejects interpolation/filter/rotation alternatives.
@@ -302,6 +303,9 @@ def calculate_corrected_frames(
             [np.array([False]), timestamp_valid[:-1] & frame_valid[:-1]]
         )
 
+    if capture_interval_ms is not None:
+        delta_time_for_rows = frame_step_for_rows * capture_interval_ms
+        delta_time_for_rows[frame_step_for_rows == 0] = np.nan
     frame_id_contiguous = frame_step_for_rows == 1
     interval_ok = (
         np.isfinite(delta_time_for_rows)
@@ -369,7 +373,7 @@ def build_corrected_preprocessing(
     batch_size: int = 250_000,
     overwrite: bool = False,
 ) -> CorrectedPreprocessResult:
-    """Build the corrected measured-time frame artifact for one recording."""
+    """Build the native capture-time frame artifact for one recording."""
     config = config or CorrectedPreprocessConfig()
     # Accept only the recipe's frozen default configuration and a positive batch size.
     if config != CorrectedPreprocessConfig():
@@ -379,10 +383,6 @@ def build_corrected_preprocessing(
         )
     if batch_size <= 0:
         raise ValueError("batch_size must be positive.")
-    if config.drop_initial_camera_rows != 0:
-        raise ValueError(
-            "corrected-preprocess does not discard initial camera rows."
-        )
     if config.drop_trailing_tracking_summary_row:
         raise ValueError(
             "corrected-preprocess does not drop a trailing tracking row; "
@@ -398,21 +398,50 @@ def build_corrected_preprocessing(
         if not path.is_file():
             raise FileNotFoundError(f"Missing intake artifact: {path}")
 
-    recording_name, input_artifacts, _input_state = _load_and_verify_source_manifest(
+    recording_name, input_artifacts, input_state = _load_and_verify_source_manifest(
         project_dir,
         recording_id,
     )
 
     from classical_conditioning.ingestion.protocol_verification import verify_recording_protocol
-    verify_recording_protocol(project_dir, recording_id, experiment_name=experiment_name)
+    audit = verify_recording_protocol(project_dir, recording_id, experiment_name=experiment_name)
+    resolved_experiment = audit["resolved_experiment"]
+    from classical_conditioning.config.experiments import get_experiment_spec
+
+    alignment_issues = []
+    response_end_ms = None
+    if resolved_experiment is None:
+        alignment_issues.append("unresolved_experiment")
+    else:
+        response_end_ms = int(round(
+            get_experiment_spec(resolved_experiment).conditioned_response_window.end_s * 1000
+        ))
+    if any(finding["code"] == "filename_experiment_mismatch" for finding in audit["findings"]):
+        alignment_issues.append("recording_experiment_mismatch")
+    source_manifest = project_dir / "Metadata" / f"{recording_id}_source_manifest.json"
+    manifest_hash = _sha256_file(source_manifest)
+    raw_protocol = json.loads(source_manifest.read_text(encoding="utf-8"))["sources"]["protocol"]
+    event_resolution = raw_protocol.get("event_timestamp_quantum_ms")
+    if event_resolution is None:
+        raw_path = Path(raw_protocol["path"])
+        if raw_path.is_file() and _sha256_file(raw_path) == raw_protocol["sha256"]:
+            event_resolution = stimulus_timestamp_resolution(raw_path)
+            if _sha256_file(raw_path) != raw_protocol["sha256"]:
+                raise CaptureClockUnavailable("Raw stimulus log changed during precision verification.")
+    if event_resolution is None:
+        alignment_issues.append("stimulus_timestamp_precision_unavailable")
+    elif any(not (0 < event_resolution.get(name, 0) <= 1) for name in ("Beg", "End")):
+        alignment_issues.append("stimulus_timestamp_precision_coarser_than_ms")
 
     frames_path = source_dir / ARTIFACT_NAME
     summary_path = (
         project_dir / "Quality checks" / recording_id / SUMMARY_NAME
     )
     marker_path = project_dir / "Metadata" / f"{recording_id}_{MARKER_SUFFIX}"
+    alignment_path = source_dir / ALIGNMENT_NAME
     existing = [
-        path for path in (frames_path, summary_path, marker_path) if path.exists()
+        path for path in (frames_path, alignment_path, summary_path, marker_path)
+        if path.exists()
     ]
     if existing and not overwrite:
         raise FileExistsError(
@@ -425,26 +454,16 @@ def build_corrected_preprocessing(
     ).to_pandas()
     camera_ids = camera["FrameID"].to_numpy(dtype=np.int64)
     camera_elapsed = camera["ElapsedTime"].to_numpy(dtype=np.float64)
-    camera_absolute = camera["AbsoluteTime"].to_numpy(dtype=np.float64)
-    _validate_strictly_increasing_ids(
-        camera_ids,
-        previous_frame_id=None,
-        label="Camera",
-    )
-    if np.any(np.diff(camera_elapsed) <= 0):
-        raise ValueError(
-            "Camera ElapsedTime must be strictly increasing "
-            "(nonmonotonic_timestamp_policy=reject)."
-        )
+    camera_absolute = camera["AbsoluteTime"].to_numpy(dtype=np.int64)
+    clock = fit_native_capture_clock(camera)
+    alignment_issues.extend(clock.epoch_issues)
 
     protocol = pq.read_table(protocol_path).to_pandas()
-    protocol_timing = summarize_protocol_timing(
-        protocol,
-        camera_ids,
-        camera_absolute,
-    )
+    if "camera_absolute_epoch_reversal" in clock.epoch_issues:
+        arrival_protocol_timing = {"status": "unavailable", "reason": "camera_absolute_epoch_reversal"}
+    else:
+        arrival_protocol_timing = summarize_protocol_timing(protocol, camera_ids, camera_absolute)
 
-    tracking_file = pq.ParquetFile(tracking_path)
     point_count = config.point_count
     columns = _tracking_columns(point_count)
     state: dict[str, Any] | None = None
@@ -456,6 +475,7 @@ def build_corrected_preprocessing(
     matched_frame_count = 0
     tracking_frame_count = 0
     delta_time_samples: list[float] = []
+    retained_ids: list[np.ndarray] = []
 
     # Stream corrected frames, QC summaries, and marker into staging before publish.
     with artifact_staging(
@@ -465,7 +485,9 @@ def build_corrected_preprocessing(
         staged_frames = staging_root / ARTIFACT_NAME
         staged_summary = staging_root / SUMMARY_NAME
         staged_marker = staging_root / MARKER_SUFFIX
+        staged_alignment = staging_root / ALIGNMENT_NAME
         writer: pq.ParquetWriter | None = None
+        tracking_file = pq.ParquetFile(tracking_path)
         try:
             for batch in tracking_file.iter_batches(
                 batch_size=batch_size,
@@ -484,6 +506,8 @@ def build_corrected_preprocessing(
                 matched[matched] &= (
                     camera_ids[camera_indices[matched]] == frame_ids[matched]
                 )
+                matched &= camera_indices >= clock.reference_row
+                matched &= frame_ids <= clock.last_supported_frame_id
                 if not np.any(matched):
                     continue
                 tracking = tracking.loc[matched].reset_index(drop=True)
@@ -491,19 +515,26 @@ def build_corrected_preprocessing(
                 frame_ids = frame_ids[matched]
                 elapsed = camera_elapsed[camera_indices]
                 absolute = camera_absolute[camera_indices]
+                capture_ms = clock.offsets(frame_ids)
+                retained_ids.append(frame_ids)
                 x, y, angles = _extract_arrays(tracking, point_count)
                 matched_frame_count += int(len(frame_ids))
 
                 frames, state = calculate_corrected_frames(
                     frame_ids,
-                    elapsed,
+                    capture_ms,
                     absolute,
                     x,
                     y,
                     angles,
                     config=config,
                     previous=state,
+                    capture_interval_ms=clock.cadence.interval_ms,
                 )
+                frames["ElapsedTime"] = elapsed
+                frames["AbsoluteTime"] = absolute
+                frames[CAPTURE_TIME] = capture_ms
+                frames[CAPTURE_EPOCH] = clock.epoch_ms
                 row_count += int(len(frames))
                 derivative_valid_count += int(frames["derivative_valid"].sum())
                 long_gap_count += int(frames["long_gap_invalid"].sum())
@@ -528,6 +559,7 @@ def build_corrected_preprocessing(
                             b"recipe": RECIPE_ID.encode("ascii"),
                             b"scientific_status": SCIENTIFIC_STATUS.encode("ascii"),
                             b"recording_id": recording_id.encode("utf-8"),
+                            b"clock_recipe": CAPTURE_RECIPE.encode("ascii"),
                             b"source_tracking_sha256": input_artifacts["tracking"][
                                 "sha256"
                             ].encode("ascii"),
@@ -550,6 +582,7 @@ def build_corrected_preprocessing(
                 )
                 writer.write_table(table)
         finally:
+            tracking_file.close()
             if writer is not None:
                 writer.close()
 
@@ -559,6 +592,18 @@ def build_corrected_preprocessing(
                 "corrected preprocessing."
             )
 
+        ids = np.concatenate(retained_ids)
+        alignment = event_alignment(
+            protocol, ids, clock.offsets(ids), clock.epoch_ms,
+            cs_baseline_start_ms=-15_000, cs_response_end_ms=response_end_ms,
+            alignment_issues=tuple(alignment_issues),
+        )
+        if not alignment_issues and not (
+            alignment["edge"].eq("onset") & alignment["status"].eq("supported")
+        ).any():
+            alignment_issues.append("no_supported_stimulus_onset")
+        alignment.to_parquet(staged_alignment, compression="zstd", index=False)
+        alignment_sha256 = _sha256_file(staged_alignment)
         delta_array = np.asarray(delta_time_samples, dtype=np.float64)
         if delta_array.size:
             median_dt = float(np.median(delta_array))
@@ -580,6 +625,7 @@ def build_corrected_preprocessing(
             "paper_approved": False,
             "recording_id": recording_id,
             "recording_name": recording_name,
+            "experiment": resolved_experiment,
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
             "config": asdict(config),
             "row_count": row_count,
@@ -596,14 +642,28 @@ def build_corrected_preprocessing(
                 "sampled_delta_count": int(delta_array.size),
                 "sampled_jitter_exceedances": jitter_exceed_count,
             },
-            "protocol_timing": protocol_timing,
+            "arrival_protocol_timing": arrival_protocol_timing,
+            "capture_clock": {
+                "recipe": CAPTURE_RECIPE,
+                **asdict(clock),
+                "event_timestamp_quantum_ms": event_resolution,
+                "alignment": {
+                    "path": str(alignment_path),
+                    "sha256": alignment_sha256,
+                    "status": "unavailable" if alignment_issues else "available",
+                    "issues": alignment_issues,
+                    "status_counts": alignment["status"].value_counts().to_dict(),
+                    "onset_status_counts": alignment.loc[alignment["edge"].eq("onset"), "status"].value_counts().to_dict(),
+                },
+            },
             "policies": {
                 "interpolation": "disabled",
                 "temporal_filter": "disabled",
                 "spatial_filter": "disabled",
                 "body_translation": config.body_translation_correction,
                 "body_rotation": config.body_rotation_correction,
-                "legacy_startup_discard": False,
+                "camera_fit_startup_rows": CAPTURE_STARTUP_ROWS,
+                "pre_reference_frames_retained": False,
                 "legacy_trailing_tracking_discard": False,
                 "legacy_uniform_700hz_grid": False,
             },
@@ -611,15 +671,15 @@ def build_corrected_preprocessing(
                 "Interpolation is disabled; long gaps invalidate derivatives only.",
                 "No temporal or spatial filtering is applied in this recipe.",
                 "Body-axis rotation is not corrected (field absent; Gate T0).",
-                "Gate P has not approved this contract for paper results.",
-                "Candidate metrics still read intake Parquet until an adapter "
-                "switches them onto this artifact.",
+                "The stable arrival epoch retains unknown hardware latency.",
+                "The inferred clock does not establish exposure-level accuracy.",
             ],
             "input_artifacts": {
                 "camera": input_artifacts["camera"],
                 "tracking": input_artifacts["tracking"],
                 "protocol": input_artifacts["protocol"],
             },
+            "source_manifest_sha256": manifest_hash,
             "artifact": {
                 "path": str(frames_path),
                 "sha256": _sha256_file(staged_frames),
@@ -633,12 +693,22 @@ def build_corrected_preprocessing(
                 "recipe": RECIPE_ID,
                 "recording_id": recording_id,
                 "frames_sha256": summary["artifact"]["sha256"],
+                "clock_recipe": CAPTURE_RECIPE,
+                "alignment_sha256": alignment_sha256,
+                "source_protocol_sha256": input_artifacts["protocol"]["sha256"],
                 "summary_sha256": _sha256_file(staged_summary),
             },
         )
+        for kind, path in (("camera", camera_path), ("tracking", tracking_path), ("protocol", protocol_path)):
+            stat = path.stat()
+            if (stat.st_size, stat.st_mtime_ns) != input_state[kind]:
+                raise CaptureClockUnavailable(f"Intake {kind} changed during capture preprocessing.")
+        if _sha256_file(source_manifest) != manifest_hash:
+            raise CaptureClockUnavailable("Intake manifest changed during capture preprocessing.")
         _publish_transaction(
             (
                 (staged_frames, frames_path),
+                (staged_alignment, alignment_path),
                 (staged_summary, summary_path),
                 (staged_marker, marker_path),
             ),

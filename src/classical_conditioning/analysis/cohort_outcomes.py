@@ -46,7 +46,8 @@ from classical_conditioning.exceptions import (
     SchemaValidationError,
 )
 
-RECIPE_ID = "cohort-trial-outcomes"
+RECIPE_ID = "cohort-trial-outcomes-capture"
+HISTORICAL_RECIPE_ID = "cohort-trial-outcomes"
 ELIGIBILITY_RECIPE_ID = "analysis-eligibility"
 SUPPORTED_ELIGIBILITY_OUTCOMES = {
     "total-activity": ("conditional_intensity", "baseline_conditional_intensity"),
@@ -98,20 +99,20 @@ def _write_parquet(path: Path, frame: pd.DataFrame) -> dict[str, Any]:
     return write_parquet_table(path, frame)
 
 
-def _cohort_paths(project_dir: Path, cohort_id: str) -> tuple[Path, Path, Path, Path]:
+def _cohort_paths(project_dir: Path, cohort_id: str, recipe: str) -> tuple[Path, Path, Path, Path]:
     # The reviewed manifest is immutable; this applied outcome set is derived
     # and can be atomically refreshed at the same four canonical paths.
     root = project_dir / "Processed data" / "Cohorts" / cohort_id
-    outcomes = root / f"{RECIPE_ID}.parquet"
-    sample_flow = root / "cohort-sample-flow.parquet"
+    outcomes = root / f"{recipe}.parquet"
+    sample_flow = root / ("cohort-sample-flow-capture.parquet" if recipe == RECIPE_ID else "cohort-sample-flow.parquet")
     summary = (
         project_dir
         / "Quality checks"
         / "Cohorts"
         / cohort_id
-        / f"{RECIPE_ID}_summary.json"
+        / f"{recipe}_summary.json"
     )
-    marker = project_dir / "Metadata" / f"{cohort_id}_{RECIPE_ID}_complete.json"
+    marker = project_dir / "Metadata" / f"{cohort_id}_{recipe}_complete.json"
     return outcomes, sample_flow, summary, marker
 
 
@@ -179,11 +180,12 @@ def build_cohort_trial_outcomes(
     project_dir: Path,
     *,
     cohort_id: str,
-    metric_recipe: str = "tail-candidate-corrected",
+    metric_recipe: str = "tail-candidate-capture",
     overwrite: bool = False,
 ) -> CohortTrialOutcomesResult:
     """Apply a frozen cohort once and publish its canonical population table."""
     _validate_identifier(cohort_id, "Cohort ID")
+    recipe = RECIPE_ID if metric_recipe == "tail-candidate-capture" else HISTORICAL_RECIPE_ID
     project_dir = project_dir.resolve()
     manifest = load_cohort_manifest(project_dir, cohort_id)
     cohort_hash = logical_cohort_hash(manifest)
@@ -251,7 +253,7 @@ def build_cohort_trial_outcomes(
     sample_flow = pd.DataFrame(flow_rows)
 
     outcomes_path, flow_path, summary_path, marker_path = _cohort_paths(
-        project_dir, cohort_id
+        project_dir, cohort_id, recipe
     )
     existing_outputs = [
         path
@@ -259,12 +261,12 @@ def build_cohort_trial_outcomes(
         if path.exists()
     ]
     if existing_outputs and not overwrite:
-        raise FileExistsError(f"{RECIPE_ID} outputs already exist: {existing_outputs}")
+        raise FileExistsError(f"{recipe} outputs already exist: {existing_outputs}")
     outcomes_path.parent.mkdir(parents=True, exist_ok=True)
 
     with artifact_staging(
         project_dir,
-        prefix=f".{cohort_id}-{RECIPE_ID}-",
+        prefix=f".{cohort_id}-{recipe}-",
     ) as staging_root:
         staged_outcomes = staging_root / outcomes_path.name
         staged_flow = staging_root / flow_path.name
@@ -288,10 +290,10 @@ def build_cohort_trial_outcomes(
         from classical_conditioning.analysis.observation import observe_tables
         summary = {
             "observation": observe_tables(
-                project_dir, outcomes_path.parent / "observations" / RECIPE_ID,
+                project_dir, outcomes_path.parent / "observations" / recipe,
                 tables={"sample-flow": sample_flow},
                 identity={"cohort_hash": cohort_hash, "inputs": inputs}),
-            "recipe": RECIPE_ID,
+            "recipe": recipe,
             "scientific_status": "cohort_population_boundary",
             "paper_approved": False,
             "cohort_id": cohort_id,
@@ -310,7 +312,7 @@ def build_cohort_trial_outcomes(
             staged_marker,
             {
                 "status": "complete",
-                "recipe": RECIPE_ID,
+                "recipe": recipe,
                 "cohort_id": cohort_id,
                 "cohort_hash": cohort_hash,
                 "artifact_sha256": {
@@ -348,11 +350,13 @@ def load_cohort_trial_outcomes(
     # Load only after marker/summary/table hashes and cohort identity agree.
     project_dir: Path,
     cohort_id: str,
+    *, metric_recipe: str = "tail-candidate-capture",
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Load the cohort population boundary after authenticating all outputs."""
+    recipe = RECIPE_ID if metric_recipe == "tail-candidate-capture" else HISTORICAL_RECIPE_ID
     project_dir = project_dir.resolve()
     outcomes_path, flow_path, summary_path, marker_path = _cohort_paths(
-        project_dir, cohort_id
+        project_dir, cohort_id, recipe
     )
     missing = [
         path
@@ -370,11 +374,12 @@ def load_cohort_trial_outcomes(
         "sample_flow": sha256_file(flow_path),
     }
     if (
-        summary.get("recipe") != RECIPE_ID
+        summary.get("recipe") != recipe
+        or summary.get("metric_recipe") != metric_recipe
         or summary.get("cohort_id") != cohort_id
         or summary.get("cohort_hash") != cohort_hash
         or marker.get("status") != "complete"
-        or marker.get("recipe") != RECIPE_ID
+        or marker.get("recipe") != recipe
         or marker.get("cohort_id") != cohort_id
         or marker.get("cohort_hash") != cohort_hash
         or marker.get("artifact_sha256") != expected

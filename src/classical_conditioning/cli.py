@@ -22,31 +22,29 @@ def _preprocess_recipe(value: str) -> str:
     """Resolve a user-facing preprocessing mode to its internal recipe ID."""
     # Keep the user-facing mode short while resolving one frozen recipe identity.
     aliases = {
-        "corrected": "corrected-preprocess",
-        "corrected-preprocess": "corrected-preprocess",
+        "capture": "capture-preprocess",
+        "capture-preprocess": "capture-preprocess",
     }
     try:
         return aliases[value.strip().lower()]
     except KeyError as error:
         raise argparse.ArgumentTypeError(
-            "preprocessing mode must be 'corrected'."
+            "preprocessing mode must be 'capture'."
         ) from error
 
 
 def _activity_metric_recipe(value: str) -> str:
     """Resolve a user-facing metric source to its internal recipe ID."""
-    # Map friendly development/corrected labels to compatible metric recipe IDs.
+    # Accept the public short name and versioned metric recipe ID.
     aliases = {
-        "development": "tail-candidate-development",
-        "corrected": "tail-candidate-corrected",
-        "tail-candidate-development": "tail-candidate-development",
-        "tail-candidate-corrected": "tail-candidate-corrected",
+        "capture": "tail-candidate-capture",
+        "tail-candidate-capture": "tail-candidate-capture",
     }
     try:
         return aliases[value.strip().lower()]
     except KeyError as error:
         raise argparse.ArgumentTypeError(
-            "metric source must be 'development' or 'corrected'."
+            "metric source must be 'capture'."
         ) from error
 
 
@@ -141,18 +139,18 @@ def build_parser() -> argparse.ArgumentParser:
 
     preprocess = subparsers.add_parser(
         "preprocess",
-        help="Prepare corrected frames from intake Parquet.",
+        help="Prepare native capture-time frames from intake Parquet.",
     )
     preprocess.add_argument("--project-dir", type=Path, required=True)
     preprocess.add_argument("--recording-id", required=True)
     preprocess.add_argument(
         "--recipe",
         type=_preprocess_recipe,
-        default="corrected-preprocess",
-        metavar="corrected",
-        help="Corrected frame preparation (the only supported preprocessing mode).",
+        default="capture-preprocess",
+        metavar="capture",
+        help="Use the native capture-time recipe.",
     )
-    preprocess.add_argument("--experiment", help="Assay context for protocol verification; omitted means filename-only checks.")
+    preprocess.add_argument("--experiment", help="Assay context for stimulus alignment; required when the filename is ambiguous.")
     preprocess.add_argument("--batch-size", type=int, default=250_000)
     preprocess.add_argument("--overwrite", action="store_true")
 
@@ -175,12 +173,9 @@ def build_parser() -> argparse.ArgumentParser:
     activity.add_argument(
         "--recipe",
         type=_activity_metric_recipe,
-        default="tail-candidate-development",
-        metavar="{development,corrected}",
-        help=(
-            "Metric input lineage: corrected is the normal gap-aware route; "
-            "development reads intake artifacts directly for benchmarking."
-        ),
+        default="tail-candidate-capture",
+        metavar="capture",
+        help="Native capture-time metric recipe.",
     )
     activity.add_argument("--batch-size", type=int, default=250_000)
     activity.add_argument("--overwrite", action="store_true")
@@ -193,11 +188,8 @@ def build_parser() -> argparse.ArgumentParser:
     profiles.add_argument("--recording-id", required=True)
     profiles.add_argument(
         "--recipe",
-        choices=(
-            "candidate-temporal-outcomes",
-            "candidate-temporal-outcomes-corrected",
-        ),
-        default="candidate-temporal-outcomes",
+        choices=("candidate-temporal-outcomes-capture",),
+        default="candidate-temporal-outcomes-capture",
     )
     profiles.add_argument("--experiment", default="allDelay")
     profiles.add_argument("--overwrite", action="store_true")
@@ -232,11 +224,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     figure_profiles.add_argument(
         "--recipe",
-        choices=(
-            "candidate-temporal-outcomes",
-            "candidate-temporal-outcomes-corrected",
-        ),
-        default="candidate-temporal-outcomes",
+        choices=("candidate-temporal-outcomes-capture",),
+        default="candidate-temporal-outcomes-capture",
     )
     figure_profiles.add_argument("--overwrite", action="store_true")
 
@@ -280,11 +269,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     figure_metric_comparison.add_argument(
         "--recipe",
-        choices=(
-            "candidate-metric-comparison",
-            "candidate-metric-comparison-corrected",
-        ),
-        default="candidate-metric-comparison-corrected",
+        choices=("candidate-metric-comparison-capture",),
+        default="candidate-metric-comparison-capture",
     )
     figure_metric_comparison.add_argument(
         "--mode",
@@ -311,8 +297,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     figure_selected_block_ratio.add_argument(
         "--metric-recipe",
-        choices=("tail-candidate-corrected", "tail-candidate-development"),
-        default="tail-candidate-corrected",
+        choices=("tail-candidate-capture",),
+        default="tail-candidate-capture",
     )
     figure_selected_block_ratio.add_argument(
         "--mode", choices=("publication", "static"), default="static"
@@ -334,8 +320,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     figure_trial_ratio.add_argument(
         "--metric-recipe",
-        choices=("tail-candidate-corrected", "tail-candidate-development"),
-        default="tail-candidate-corrected",
+        choices=("tail-candidate-capture",),
+        default="tail-candidate-capture",
     )
     figure_trial_ratio.add_argument(
         "--mode", choices=("publication", "static"), default="static"
@@ -360,8 +346,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     figure_event_aligned_ratio.add_argument(
         "--metric-recipe",
-        choices=("tail-candidate-corrected", "tail-candidate-development"),
-        default="tail-candidate-corrected",
+        choices=("tail-candidate-capture",),
+        default="tail-candidate-capture",
     )
     figure_event_aligned_ratio.add_argument(
         "--mode", choices=("publication", "static"), default="static"
@@ -385,8 +371,8 @@ def build_parser() -> argparse.ArgumentParser:
         profile_parser.add_argument("--metric", default=PAPER_METRIC_ID)
         profile_parser.add_argument(
             "--metric-recipe",
-            choices=("tail-candidate-corrected", "tail-candidate-development"),
-            default="tail-candidate-corrected",
+            choices=("tail-candidate-capture",),
+            default="tail-candidate-capture",
         )
         profile_parser.add_argument(
             "--mode", choices=("publication", "static"), default="static"
@@ -404,8 +390,8 @@ def build_parser() -> argparse.ArgumentParser:
     movement.add_argument("--recording-id", required=True)
     movement.add_argument(
         "--recipe",
-        choices=("movement-candidate", "movement-candidate-corrected"),
-        default="movement-candidate",
+        choices=("movement-candidate-capture",),
+        default="movement-candidate-capture",
     )
     movement.add_argument("--overwrite", action="store_true")
 
@@ -439,36 +425,30 @@ def build_parser() -> argparse.ArgumentParser:
     metric_comparison.add_argument("--analysis-id", required=True)
     metric_comparison.add_argument(
         "--recipe",
-        choices=(
-            "candidate-metric-comparison",
-            "candidate-metric-comparison-corrected",
-        ),
-        default="candidate-metric-comparison",
+        choices=("candidate-metric-comparison-capture",),
+        default="candidate-metric-comparison-capture",
     )
     metric_comparison.add_argument("--experiment", default="allDelay")
     metric_comparison.add_argument("--overwrite", action="store_true")
 
     candidate_runner = subparsers.add_parser(
         "candidate-runner",
-        help="Run the corrected candidate pipeline or an explicitly selected direct-intake benchmark.",
+        help="Run the native capture candidate pipeline.",
     )
     candidate_runner.add_argument("--project-dir", type=Path, required=True)
     candidate_runner.add_argument(
         "--recording-id",
         action="append",
         required=True,
-        help="Authenticated recording ID; repeat for every development recording.",
+        help="Authenticated recording ID; repeat for every recording.",
     )
     candidate_runner.add_argument("--analysis-id", required=True)
     candidate_runner.add_argument("--experiment", default="allDelay")
     candidate_runner.add_argument("--batch-size", type=int, default=250_000)
     candidate_runner.add_argument(
         "--recipe",
-        choices=(
-            "candidate-development-runner",
-            "candidate-corrected-runner",
-        ),
-        default="candidate-corrected-runner",
+        choices=("candidate-capture-runner",),
+        default="candidate-capture-runner",
     )
     candidate_runner.add_argument("--overwrite", action="store_true")
     candidate_runner.add_argument(
@@ -486,11 +466,8 @@ def build_parser() -> argparse.ArgumentParser:
     trial_outcomes.add_argument("--experiment", default="allDelay")
     trial_outcomes.add_argument(
         "--recipe",
-        choices=(
-            "candidate-trial-outcomes",
-            "candidate-trial-outcomes-corrected",
-        ),
-        default="candidate-trial-outcomes",
+        choices=("candidate-trial-outcomes-capture",),
+        default="candidate-trial-outcomes-capture",
     )
     trial_outcomes.add_argument("--overwrite", action="store_true")
 
@@ -545,8 +522,8 @@ def build_parser() -> argparse.ArgumentParser:
     cohort_outcomes.add_argument("--cohort-id", required=True)
     cohort_outcomes.add_argument(
         "--metric-recipe",
-        choices=("tail-candidate-corrected", "tail-candidate-development"),
-        default="tail-candidate-corrected",
+        choices=("tail-candidate-capture",),
+        default="tail-candidate-capture",
     )
     cohort_outcomes.add_argument("--overwrite", action="store_true")
 
@@ -787,11 +764,8 @@ def build_parser() -> argparse.ArgumentParser:
     plan_batch.add_argument("--batch-id", required=True)
     plan_batch.add_argument(
         "--metric-recipe",
-        choices=(
-            "tail-candidate-corrected",
-            "tail-candidate-development",
-        ),
-        default="tail-candidate-corrected",
+        choices=("tail-candidate-capture",),
+        default="tail-candidate-capture",
     )
     plan_batch.add_argument(
         "--selection",
@@ -818,11 +792,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     execute_batch.add_argument(
         "--metric-recipe",
-        choices=(
-            "tail-candidate-corrected",
-            "tail-candidate-development",
-        ),
-        default="tail-candidate-corrected",
+        choices=("tail-candidate-capture",),
+        default="tail-candidate-capture",
     )
     execute_batch.add_argument(
         "--selection",
@@ -856,11 +827,8 @@ def build_parser() -> argparse.ArgumentParser:
     mixed_effects.add_argument("--analysis-id", required=True)
     mixed_effects.add_argument(
         "--metric-recipe",
-        choices=(
-            "tail-candidate-corrected",
-            "tail-candidate-development",
-        ),
-        default="tail-candidate-corrected",
+        choices=("tail-candidate-capture",),
+        default="tail-candidate-capture",
     )
     mixed_effects.add_argument("--overwrite", action="store_true")
 
@@ -878,11 +846,8 @@ def build_parser() -> argparse.ArgumentParser:
     fish_permutation.add_argument("--analysis-id", required=True)
     fish_permutation.add_argument(
         "--metric-recipe",
-        choices=(
-            "tail-candidate-corrected",
-            "tail-candidate-development",
-        ),
-        default="tail-candidate-corrected",
+        choices=("tail-candidate-capture",),
+        default="tail-candidate-capture",
     )
     fish_permutation.add_argument("--overwrite", action="store_true")
 
@@ -900,11 +865,8 @@ def build_parser() -> argparse.ArgumentParser:
     fish_bootstrap.add_argument("--analysis-id", required=True)
     fish_bootstrap.add_argument(
         "--metric-recipe",
-        choices=(
-            "tail-candidate-corrected",
-            "tail-candidate-development",
-        ),
-        default="tail-candidate-corrected",
+        choices=("tail-candidate-capture",),
+        default="tail-candidate-capture",
     )
     fish_bootstrap.add_argument("--overwrite", action="store_true")
 
@@ -922,11 +884,8 @@ def build_parser() -> argparse.ArgumentParser:
     model_input.add_argument("--analysis-id", required=True)
     model_input.add_argument(
         "--metric-recipe",
-        choices=(
-            "tail-candidate-corrected",
-            "tail-candidate-development",
-        ),
-        default="tail-candidate-corrected",
+        choices=("tail-candidate-capture",),
+        default="tail-candidate-capture",
     )
     model_input.add_argument("--overwrite", action="store_true")
 
@@ -937,8 +896,8 @@ def build_parser() -> argparse.ArgumentParser:
     resolve_config.add_argument("--project-dir", type=Path, required=True)
     resolve_config.add_argument(
         "--runner-recipe",
-        choices=("candidate-corrected-runner", "candidate-development-runner"),
-        default="candidate-corrected-runner",
+        choices=("candidate-capture-runner",),
+        default="candidate-capture-runner",
     )
     resolve_config.add_argument("--experiment", default="allDelay")
     resolve_config.add_argument("--overwrite", action="store_true")
@@ -1014,7 +973,7 @@ def build_parser() -> argparse.ArgumentParser:
     discarding.add_argument("--experiment", required=True)
     discarding.add_argument("--metric", default=PAPER_METRIC_ID)
     discarding.add_argument(
-        "--metric-recipe", type=_activity_metric_recipe, default="tail-candidate-corrected"
+        "--metric-recipe", type=_activity_metric_recipe, default="tail-candidate-capture"
     )
     discarding.add_argument("--technical-policy", type=Path)
     discarding.add_argument("--disable-check", action="append", default=[])
@@ -2163,30 +2122,16 @@ def main(argv: Sequence[str] | None = None) -> None:
         return
 
     if args.command == "activity-metrics":
-        if args.recipe == "tail-candidate-development":
-            from classical_conditioning.preprocessing.benchmarks.candidate_metrics_from_intake import (
-                build_candidate_activity_metrics,
-            )
+        from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import (
+            build_candidate_activity_metrics_from_corrected,
+        )
 
-            result = build_candidate_activity_metrics(
-                args.project_dir,
-                args.recording_id,
-                batch_size=args.batch_size,
-                overwrite=args.overwrite,
-            )
-        elif args.recipe == "tail-candidate-corrected":
-            from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import (
-                build_candidate_activity_metrics_from_corrected,
-            )
-
-            result = build_candidate_activity_metrics_from_corrected(
-                args.project_dir,
-                args.recording_id,
-                batch_size=args.batch_size,
-                overwrite=args.overwrite,
-            )
-        else:
-            raise ValueError(f"Unsupported activity-metrics recipe: {args.recipe}")
+        result = build_candidate_activity_metrics_from_corrected(
+            args.project_dir,
+            args.recording_id,
+            batch_size=args.batch_size,
+            overwrite=args.overwrite,
+        )
         print(f"Recording: {result.recording_id}")
         print(f"Recipe: {args.recipe}")
         print(f"Rows: {result.row_count:,}")

@@ -178,7 +178,7 @@ class TrialOutcomeTests(unittest.TestCase):
             ]
         )
 
-        self.assertEqual(args.recipe, "candidate-trial-outcomes")
+        self.assertEqual(args.recipe, "candidate-trial-outcomes-capture")
 
     @patch(
         "classical_conditioning.analysis.trial_outcomes._verify_inputs",

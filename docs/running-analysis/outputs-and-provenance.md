@@ -19,7 +19,7 @@ and rendered figures so that each can be reviewed and regenerated safely.
 
 For `<recording-id>`, intake writes lossless `camera.parquet`, `tracking.parquet`,
 and `stimulus_events.parquet` below `Processed data/<recording-id>/`. The normal
-corrected route then creates a corrected frame table, candidate metrics, shared
+capture-time route then creates a native-frame table with fractional capture offsets and a reference epoch, candidate metrics, shared
 movement/bout state, temporal profiles, and trial outcomes in the same folder.
 
 Every stage also writes two independent forms of evidence:
@@ -61,7 +61,7 @@ preserve the evidence, diagnose the mismatch, and rebuild deliberately with
 Trial-outcome summaries record the selected experiment and resolved
 `config.response_window_s`. Verification compares that saved window with the
 current experiment definition. Older Trace outcomes made with a 9 s response
-window are rejected by per-fish and cohort loaders; rerun the corrected route
+window are rejected by per-fish and cohort loaders; rerun the capture-time route
 before rebuilding downstream cohort, LME, and ratio-figure artifacts.
 
 ## Output-review checklist

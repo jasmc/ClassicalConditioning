@@ -135,9 +135,9 @@ def guards():
 
 
 def membership():
-    from classical_conditioning.analysis.figure4 import load_classification_manifest
+    from classical_conditioning.analysis.figure4 import load_historical_classification_manifest
     prior = load(ATLAS / 'figure4-classified-preliminary/analysis.json')
-    labels, meta = load_classification_manifest(Path(prior['classifier_table']['path']), METRIC, ('all3sTrace',))
+    labels, meta = load_historical_classification_manifest(Path(prior['classifier_table']['path']), METRIC, ('all3sTrace',))
     if meta['classifier_execution_id'] != 'legacy-wip-3strace-distal-window13-59fish':
         raise ValueError('Unexpected classifier identity')
     verify(prior['classifier_table']); verify(prior['classifier_manifest'])

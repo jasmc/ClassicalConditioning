@@ -72,7 +72,7 @@ class FishBootstrapTests(unittest.TestCase):
                 "boot-a",
             ]
         )
-        self.assertEqual(args.metric_recipe, "tail-candidate-corrected")
+        self.assertEqual(args.metric_recipe, "tail-candidate-capture")
 
 
 if __name__ == "__main__":

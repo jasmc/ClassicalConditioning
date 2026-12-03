@@ -11,7 +11,7 @@ import pyarrow.parquet as pq
 
 from classical_conditioning.analysis.metric_comparison import (
     OUTCOME_COLUMNS,
-    RECIPE_ID,
+    CORRECTED_RECIPE_ID,
     build_candidate_metric_comparison,
     summarize_candidate_metric_cohort,
     summarize_candidate_metric_windows,
@@ -178,10 +178,13 @@ class MetricComparisonTests(unittest.TestCase):
                 encoding="utf-8",
             )
 
+            with self.assertRaises(FileNotFoundError):
+                build_candidate_metric_comparison(project_dir, [recording_id], analysis_id="capture")
             result = build_candidate_metric_comparison(
                 project_dir,
                 [recording_id],
                 analysis_id="candidate-pilot",
+                metric_recipe="tail-candidate-development",
             )
 
             summary = json.loads(result.summary_path.read_text(encoding="utf-8"))
@@ -211,7 +214,7 @@ class MetricComparisonTests(unittest.TestCase):
             ]
         )
 
-        self.assertEqual(args.recipe, RECIPE_ID)
+        self.assertEqual(args.recipe, CORRECTED_RECIPE_ID)
         self.assertEqual(args.recording_id, ["recording-a"])
 
 

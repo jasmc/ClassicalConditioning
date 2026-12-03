@@ -63,7 +63,7 @@ def _camera_evidence(chunks):
 
 
 def _processed_markers(project, rid, metadata, raw_hash, protocol_hash, watch):
-    """Compare explicitly supplied marker tables or the current corrected outcome family."""
+    """Compare explicit historical markers or the native capture alignment ledger."""
     supplied = metadata.get("processed_markers")
     if supplied:
         path = Path(supplied["path"]).expanduser().resolve()
@@ -80,10 +80,32 @@ def _processed_markers(project, rid, metadata, raw_hash, protocol_hash, watch):
                     raise ValueError("Processed marker times must be finite milliseconds")
         return markers, {"label_status": "explicit marker table; labels retained separately", "limitation": "Correspondence uses declared row/number identity, not nearest-time matching."}
     from classical_conditioning.analysis.movement_state import resolve_candidate_metric_source
-    source = resolve_candidate_metric_source(metric_recipe="tail-candidate-corrected")
+    from classical_conditioning.preprocessing.corrected_frame_preprocessing import ALIGNMENT_NAME, MARKER_SUFFIX, SUMMARY_NAME
+    source = resolve_candidate_metric_source(metric_recipe="tail-candidate-capture")
+    alignment_file = project/"Processed data"/rid/ALIGNMENT_NAME
+    alignment_marker = project/"Metadata"/f"{rid}_{MARKER_SUFFIX}"
+    alignment_status = {}
+    if alignment_file.is_file() and alignment_marker.is_file():
+        watch(alignment_marker)
+        capture_marker = json.loads(alignment_marker.read_text(encoding="utf-8"))
+        digest = watch(alignment_file)
+        capture_summary_path = project/"Quality checks"/rid/SUMMARY_NAME
+        summary_digest = watch(capture_summary_path)
+        capture_summary = json.loads(capture_summary_path.read_text(encoding="utf-8"))
+        if (capture_marker.get("status") != "complete"
+                or capture_marker.get("recording_id") != rid
+                or capture_marker.get("alignment_sha256") != digest
+                or capture_marker.get("summary_sha256") != summary_digest
+                or capture_summary.get("input_artifacts", {}).get("protocol", {}).get("sha256") != protocol_hash):
+            raise ArtifactIntegrityError("Capture alignment ledger does not authenticate against this protocol")
+        edges = pq.read_table(alignment_file).to_pandas()
+        alignment_status = {
+            "capture_alignment_sha256": digest,
+            "capture_edge_counts": edges["status"].value_counts().to_dict(),
+        }
     summary_path = project/"Quality checks"/rid/source.trial_summary_name
     if not summary_path.is_file():
-        return None, {"limitation": "Current corrected trial outcomes unavailable; no historical filename fallback."}
+        return None, {**alignment_status, "limitation": "Native capture-aligned trial outcomes are unavailable."}
     summary = json.loads(summary_path.read_text())
     watch(summary_path)
     marker_path = project/"Metadata"/f"{rid}_{source.trial_recipe}_complete.json"
@@ -107,8 +129,8 @@ def _processed_markers(project, rid, metadata, raw_hash, protocol_hash, watch):
         current = summary.get("trial_map_sha256") == trial_map_sha256(summary.get("experiment"))
     except ConfigurationError:
         current = False
-    return markers, {"label_status": "current trial-map fingerprint" if current else "stale_or_missing_trial_map_fingerprint",
-                     "limitation": "Saved outcome anchors originate in stimulus timestamps; equality does not test camera registration. Processed offsets unavailable."}
+    return markers, {**alignment_status, "label_status": "current trial-map fingerprint" if current else "stale_or_missing_trial_map_fingerprint",
+                     "limitation": "Saved outcome anchors originate in the log. Capture edge counts come from the separate native frame alignment ledger."}
 
 
 def _page(title: str, images: list[Path], *, prefix="") -> str:
@@ -235,6 +257,8 @@ def run_protocol_timing(project_dir: Path, recording_ids=None, *, experiment_nam
                         bounds, gaps, camera_issues = _camera_evidence(batch.to_pandas() for batch in camera.iter_batches(columns=["FrameID", "AbsoluteTime"], batch_size=250000))
                     except (ValueError, KeyError, TypeError) as error:
                         camera_issues = [f"camera_coverage_unavailable: {error}"]
+                    finally:
+                        camera.close()
                 elif raw_dir:
                     camera_path = path.with_name(name+"_cam.txt")
                     if camera_path.is_file():

@@ -19,6 +19,8 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
+from classical_conditioning.preprocessing.frame_clock import frame_clock
+
 from classical_conditioning.analysis.candidate_runner import (
     _verify_corrected_preprocess,
     _verify_temporal,
@@ -144,7 +146,7 @@ def evaluate_legacy_bouts(
     movement: pd.DataFrame, protocol: pd.DataFrame, *, experiment: str,
 ) -> tuple[dict[str, tuple[str, str]], list[dict[str, Any]]]:
     """Project executable preprocessing checks onto authenticated bouts."""
-    times = movement["AbsoluteTime"].to_numpy(dtype=np.int64)
+    times, epoch_ms = frame_clock(movement)
     moving = movement["moving"].to_numpy(dtype=bool) & movement["valid"].to_numpy(dtype=bool)
     events = protocol.loc[protocol["Type"].astype(str).isin(["Cycle", "Reinforcer"])].sort_values("Beg", kind="stable")
     us = events.loc[events["Type"].astype(str).eq("Reinforcer")].reset_index(drop=True)
@@ -160,7 +162,7 @@ def evaluate_legacy_bouts(
         last = us.iloc[-1]
         end_value = pd.to_numeric(last["End"], errors="coerce")
         end_s = (float(end_value) - float(last["Beg"])) / 1000.0
-        has_bout = _bout_in_window(times, moving, int(last["Beg"]), 0, 5)
+        has_bout = _bout_in_window(times, moving, int(last["Beg"]) - epoch_ms, 0, 5)
         result["last_us"] = (
             ("pass", "") if np.isfinite(end_s) and end_s >= 0.4 and has_bout
             else ("fail", "last_us_end_missing_or_short" if not np.isfinite(end_s) or end_s < 0.4 else "last_us_no_bout")
@@ -179,7 +181,7 @@ def evaluate_legacy_bouts(
             result[rule] = ("pass", "") if rule == "retrain_us" else ("fail", "no_train_us")
             continue
         missing_bout = [number for number, event in observed
-                        if not _bout_in_window(times, moving, int(event["Beg"]), 0, 5)]
+                        if not _bout_in_window(times, moving, int(event["Beg"]) - epoch_ms, 0, 5)]
         result[rule] = ("fail", f"no_bout_trials:{','.join(map(str, missing_bout))}") if missing_bout else ("pass", "")
         details.extend({"rule_id": rule, "trial_number": number,
                         "bout_present": number not in missing_bout} for number, _ in observed)
@@ -197,7 +199,7 @@ def evaluate_legacy_bouts(
             for block, numbers in QC_BLOCKS.items():
                 observed = [(number, cs.iloc[number - 1]) for number in sorted(numbers) if number <= len(cs)]
                 bouts = [number for number, event in observed
-                         if _bout_in_window(times, moving, int(event["Beg"]), start, end)]
+                         if _bout_in_window(times, moving, int(event["Beg"]) - epoch_ms, start, end)]
                 details.append({"rule_id": rule, "block": block, "bout_trial_count": len(bouts),
                                 "observed_trial_count": len(observed)})
                 if len(bouts) < 3:
@@ -287,12 +289,13 @@ def _technical_row(
             if source.requires_corrected_preprocess:
                 lineage["corrected_preprocess"] = _verify_corrected_preprocess(project_dir, recording_id)
                 summary = json.loads((project_dir / "Quality checks" / recording_id /
-                                      "corrected_preprocessing_summary.json").read_text(encoding="utf-8"))
+                                      "capture_preprocessing_summary.json").read_text(encoding="utf-8"))
                 matched = int(summary["matched_frame_count"])
                 valid_fraction = float(summary["frame_valid_count"]) / matched if matched else 0.0
-                timing = summary.get("protocol_timing", {})
-                protocol_event_count = int(timing.get("event_count", 0))
-                protocol_outside_count = int(timing.get("events_outside_acquisition", 0))
+                timing = summary["capture_clock"]["alignment"]
+                onset_counts = timing.get("onset_status_counts", {})
+                protocol_event_count = int(sum(onset_counts.values()))
+                protocol_outside_count = int(onset_counts.get("before_support", 0) + onset_counts.get("after_support", 0))
         except (ClassicalConditioningError, FileNotFoundError, ValueError, KeyError, OSError) as error:
             reasons.append("missing_or_invalid_derived_artifact")
             lineage["preprocess_error"] = str(error)
@@ -341,7 +344,7 @@ def _technical_row(
 
 def assess_discarding(
     raw_dir: Path, project_dir: Path, *, analysis_id: str, experiment: str,
-    metric_id: str, metric_recipe: str = "tail-candidate-corrected",
+    metric_id: str, metric_recipe: str = "tail-candidate-capture",
     technical_policy_path: Path | None = None,
     disabled_rules: Iterable[str] = (),
     recording_ids: Iterable[str] | None = None,
@@ -361,6 +364,12 @@ def assess_discarding(
     if metric_id not in METRIC_IDS.values():
         raise ConfigurationError(f"Unknown assessment metric: {metric_id}")
     source = resolve_candidate_metric_source(metric_recipe=metric_recipe)
+    output_dir = project_dir / "Processed data" / "Discarding" / analysis_id
+    prior_summary = output_dir / "assessment-summary.json"
+    if prior_summary.is_file():
+        existing_recipe = json.loads(prior_summary.read_text(encoding="utf-8")).get("input_identity", {}).get("metric_recipe")
+        if existing_recipe != metric_recipe:
+            raise ConfigurationError("This assessment ID belongs to another clock recipe. Choose a new analysis ID.")
     disabled = frozenset(disabled_rules)
     if disabled - set(RULE_ORDER):
         raise ConfigurationError(f"Unknown disabled checks: {sorted(disabled - set(RULE_ORDER))}")
@@ -472,7 +481,7 @@ def assess_discarding(
     from classical_conditioning.analysis.observation import try_observation
     from classical_conditioning.analysis.selection_observation import publish_selection_observation
     observation = try_observation(lambda: publish_selection_observation(
-        project_dir, project_dir / "Processed data" / "Discarding" / analysis_id,
+        project_dir, output_dir,
         inventory=pd.DataFrame(technical_rows), historical_rules=pd.DataFrame(rule_rows),
         details=pd.DataFrame(details) if details else pd.DataFrame(columns=["recording_name", "rule_id"]),
         outcomes_by_recording=observed_outcomes, metric_id=metric_id, identity=source_identity,
@@ -481,7 +490,6 @@ def assess_discarding(
     assessment_hash = _digest(source_identity)
     # Input identity lives in the summary, not in a path suffix. A changed
     # assessment replaces the same derived paths; reviewed cohorts stay separate.
-    output_dir = project_dir / "Processed data" / "Discarding" / analysis_id
     paths = {
         "technical": output_dir / "technical-assessment.parquet",
         "exploratory": output_dir / "exploratory-assessment.parquet",

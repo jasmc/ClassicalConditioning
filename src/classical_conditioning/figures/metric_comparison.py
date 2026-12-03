@@ -52,6 +52,8 @@ CONDITION_DISPLAY = {
 
 def _figure_route_suffix(comparison_recipe: str) -> str:
     # Separate the direct-intake benchmark without stamping routine revisions.
+    if comparison_recipe.endswith("-capture"):
+        return "-capture"
     return "" if comparison_recipe.endswith("-corrected") else "-benchmark"
 
 

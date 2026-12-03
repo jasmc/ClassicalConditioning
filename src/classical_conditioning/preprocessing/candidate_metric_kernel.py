@@ -242,6 +242,7 @@ def calculate_candidate_metrics(
     config: CandidateMetricConfig,
     reference_tail_length: float | None = None,
     previous: dict[str, np.ndarray | float | int] | None = None,
+    capture_interval_ms: float | None = None,
 ) -> tuple[pd.DataFrame, dict[str, np.ndarray | float | int]]:
     """Calculate candidate metrics for one ordered chunk with carry state."""
     # Validate vectorized input geometry before calculating all three outputs.
@@ -284,6 +285,8 @@ def calculate_candidate_metrics(
 
     frame_steps = np.diff(frame_with_previous)
     delta_time = np.diff(time_with_previous)
+    if capture_interval_ms is not None:
+        delta_time = frame_steps * capture_interval_ms
     derivative_valid = (frame_steps == 1) & np.isfinite(delta_time) & (delta_time > 0)
     if previous is None:
         frame_step_for_rows = np.concatenate([[0], frame_steps])

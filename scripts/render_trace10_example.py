@@ -21,7 +21,7 @@ from matplotlib.font_manager import FontProperties,findfont
 import numpy as np
 from classical_conditioning.artifacts import sha256_file
 from classical_conditioning.figure_workspace import Snapshot,publish_state,tag,sha
-from classical_conditioning.figures.pooled_log_heatmap import analyze_recording
+from classical_conditioning.figures.pooled_log_heatmap import reproduce_historical_recording
 from classical_conditioning.figures.presentation_profiles import load_presentation_profile
 from classical_conditioning.figures.theme import apply_theme,style_axes
 from classical_conditioning.figures.layout_frames import load_policy
@@ -48,7 +48,7 @@ def main():
     for p in LEGACY:
         if FISH not in p.read_text(encoding='utf-8'):raise ValueError('Legacy example identity is no longer present')
     print('AUTHENTICATE AND CALCULATE '+FISH,flush=True)
-    matrix,bins,info=analyze_recording(PROJECT,FISH,'','all10sTrace','trace')
+    matrix,bins,info=reproduce_historical_recording(PROJECT,FISH,'','all10sTrace','trace')
     snap.hashes.update(info['sources'])
     if matrix.shape!=(90,40) or info['paired_training_trials']!=46:raise ValueError('Unexpected fish protocol/matrix')
     profile=load_presentation_profile('nature-main')

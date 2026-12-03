@@ -1,5 +1,12 @@
 # Consolidated scientific and scope decisions
 
+## 2026-12-03 — Native reconstructed capture time for new behavioral analyses
+
+The author selected reconstructed capture time on original camera frames as the sole clock for new behavioral analyses, subject to audit and implementation verification. Estimate cadence from the camera record. Preserve arrival timestamps as acquisition evidence. Use the same reconstructed timebase for angular derivatives, bout durations, exposure and alignment to logged stimuli. When relative cadence or event alignment lacks support, record which outputs are unavailable. A failed clock assessment is a processing limitation, separate from a decision about fish inclusion.
+
+This decision covers the timebase. The diagnostic 700 Hz interpolation, changes to filtering or detector thresholds, changing the response-window endpoint, and replacement of a previously selected figure each require their own scientific assessment. The [input validation plan](../../Plans/01_PAPER_INPUT_VALIDATION_AND_REPRODUCIBILITY.md) owns verification and paper-scale accounting.
+
+
 ## 2026-10-31 — universal last-US assessment and visual exclusion review
 
 Author direction: assess last-US timing and the bout response after the last US

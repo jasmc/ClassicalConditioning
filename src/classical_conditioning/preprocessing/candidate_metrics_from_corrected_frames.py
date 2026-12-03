@@ -47,18 +47,22 @@ from classical_conditioning.preprocessing.candidate_metric_kernel import (
     reference_tail_length_from_parquet,
 )
 from classical_conditioning.preprocessing.corrected_frame_preprocessing import (
+    ALIGNMENT_NAME,
     ARTIFACT_NAME as CORRECTED_ARTIFACT_NAME,
     MARKER_SUFFIX as CORRECTED_MARKER_SUFFIX,
     RECIPE_ID as CORRECTED_RECIPE_ID,
     SUMMARY_NAME as CORRECTED_SUMMARY_NAME,
 )
+from classical_conditioning.preprocessing.frame_clock import (
+    CAPTURE_COLUMNS, CAPTURE_EPOCH, CAPTURE_RECIPE, CAPTURE_TIME, CaptureAlignmentUnavailable,
+)
 
 # Versioned output identity and canonical filenames for corrected-route metrics.
-RECIPE_ID = "tail-candidate-corrected"
+RECIPE_ID = "tail-candidate-capture"
 SCIENTIFIC_STATUS = "candidate_development"
-METRICS_NAME = "frame_activity_candidates-corrected.parquet"
-SUMMARY_NAME = "candidate-corrected_activity_summary.json"
-MARKER_SUFFIX = "candidate-corrected_complete.json"
+METRICS_NAME = "frame_activity_candidates-capture.parquet"
+SUMMARY_NAME = "candidate-capture_activity_summary.json"
+MARKER_SUFFIX = "candidate-capture_complete.json"
 
 
 def verify_corrected_preprocess_source(
@@ -75,8 +79,10 @@ def verify_corrected_preprocess_source(
     marker_path = (
         project_dir / "Metadata" / f"{recording_id}_{CORRECTED_MARKER_SUFFIX}"
     )
+    alignment_path = source_dir / ALIGNMENT_NAME
     missing = [
-        path for path in (frames_path, summary_path, marker_path) if not path.is_file()
+        path for path in (frames_path, alignment_path, summary_path, marker_path)
+        if not path.is_file()
     ]
     if missing:
         raise ArtifactNotFoundError(
@@ -105,6 +111,17 @@ def verify_corrected_preprocess_source(
         or marker.get("frames_sha256") != frames_hash
         or marker.get("summary_sha256") != _sha256_file(summary_path)
         or summary.get("artifact", {}).get("sha256") != frames_hash
+        or summary.get("source_manifest_sha256") != _sha256_file(
+            project_dir / "Metadata" / f"{recording_id}_source_manifest.json"
+        )
+        or marker.get("clock_recipe") != CAPTURE_RECIPE
+        or summary.get("capture_clock", {}).get("recipe") != CAPTURE_RECIPE
+        or summary.get("capture_clock", {}).get("alignment", {}).get("status")
+        not in {"available", "unavailable"}
+        or summary.get("capture_clock", {}).get("last_supported_frame_id") is None
+        or marker.get("alignment_sha256") != _sha256_file(alignment_path)
+        or summary.get("capture_clock", {}).get("alignment", {}).get("sha256")
+        != marker.get("alignment_sha256")
     ):
         raise ArtifactIntegrityError(
             f"Completed {CORRECTED_RECIPE_ID} lineage is invalid for {recording_id}."
@@ -116,6 +133,24 @@ def verify_corrected_preprocess_source(
         "summary": summary,
         "frames_sha256": frames_hash,
     }
+
+
+def verify_capture_metric_clock(
+    project_dir: Path, recording_id: str, metric_summary: dict[str, Any],
+    *, require_alignment: bool = False,
+) -> dict[str, Any]:
+    """Bind the metric clock to the authenticated capture generation."""
+    capture = verify_corrected_preprocess_source(project_dir, recording_id)
+    clock = capture["summary"]["capture_clock"]
+    if (metric_summary.get("capture_clock") != clock
+            or metric_summary.get("input_artifacts", {}).get("corrected_preprocess", {})
+            .get("sha256") != capture["frames_sha256"]):
+        raise ArtifactIntegrityError("Candidate metrics use a stale or incompatible capture fit.")
+    if require_alignment and clock["alignment"]["status"] != "available":
+        raise CaptureAlignmentUnavailable(
+            f"{recording_id}: stimulus alignment unavailable: {', '.join(clock['alignment']['issues'])}."
+        )
+    return clock
 
 
 def apply_corrected_validity_mask(
@@ -171,6 +206,11 @@ def build_candidate_activity_metrics_from_corrected(
         recording_id,
     )
     corrected = verify_corrected_preprocess_source(project_dir, recording_id)
+    for kind, artifact in input_artifacts.items():
+        if corrected["summary"]["input_artifacts"][kind]["sha256"] != artifact["sha256"]:
+            raise ArtifactIntegrityError(f"Capture preprocessing uses stale {kind} input.")
+    clock = corrected["summary"]["capture_clock"]
+    cadence_ms = float(clock["cadence"]["interval_ms"])
     frames_path = Path(corrected["frames_path"])
 
     metrics_path = source_dir / METRICS_NAME
@@ -191,18 +231,19 @@ def build_candidate_activity_metrics_from_corrected(
         "FrameID",
         "ElapsedTime",
         "AbsoluteTime",
+        *CAPTURE_COLUMNS,
         "FrameStep",
         "DeltaTimeMs",
         "derivative_valid",
         *_tracking_columns(point_count)[1:],
     ]
-    frames_file = pq.ParquetFile(frames_path)
-    reference_tail_length = reference_tail_length_from_parquet(
-        frames_file,
-        point_count=point_count,
-        batch_size=batch_size,
-        minimum_valid_tail_fraction=config.minimum_valid_tail_fraction,
-    )
+    with pq.ParquetFile(frames_path) as frames_file:
+        reference_tail_length = reference_tail_length_from_parquet(
+            frames_file,
+            point_count=point_count,
+            batch_size=batch_size,
+            minimum_valid_tail_fraction=config.minimum_valid_tail_fraction,
+        )
     state: dict[str, np.ndarray | float | int] | None = None
     previous_frame_id: int | None = None
     row_count = 0
@@ -225,6 +266,7 @@ def build_candidate_activity_metrics_from_corrected(
         staged_summary = staging_root / SUMMARY_NAME
         staged_marker = staging_root / MARKER_SUFFIX
         writer: pq.ParquetWriter | None = None
+        frames_file = pq.ParquetFile(frames_path)
         try:
             for batch in frames_file.iter_batches(
                 batch_size=batch_size,
@@ -237,7 +279,12 @@ def build_candidate_activity_metrics_from_corrected(
                     previous_frame_id,
                 )
                 elapsed = frames["ElapsedTime"].to_numpy(dtype=np.float64)
-                absolute = frames["AbsoluteTime"].to_numpy(dtype=np.float64)
+                absolute = frames["AbsoluteTime"].to_numpy(dtype=np.int64)
+                offsets = frames[CAPTURE_TIME].to_numpy(dtype=float)
+                if (not frames[CAPTURE_EPOCH].eq(clock["epoch_ms"]).all()
+                        or not np.array_equal(
+                            offsets, (frame_ids - clock["cadence"]["reference_frame_id"]) * cadence_ms)):
+                    raise ArtifactIntegrityError("Capture frame epoch or offsets do not match the fitted clock.")
                 corrected_valid = frames["derivative_valid"].to_numpy(dtype=bool)
                 corrected_step = frames["FrameStep"].to_numpy(dtype=np.int64)
                 corrected_delta = frames["DeltaTimeMs"].to_numpy(dtype=np.float64)
@@ -255,13 +302,14 @@ def build_candidate_activity_metrics_from_corrected(
 
                 metrics, state = calculate_candidate_metrics(
                     frame_ids,
-                    elapsed,
+                    offsets,
                     x,
                     y,
                     angles,
                     config=config,
                     reference_tail_length=reference_tail_length,
                     previous=state,
+                    capture_interval_ms=cadence_ms,
                 )
                 before_valid = metrics["valid_derivative"].to_numpy(dtype=bool)
                 metrics = apply_corrected_validity_mask(
@@ -275,6 +323,8 @@ def build_candidate_activity_metrics_from_corrected(
                     np.count_nonzero(before_valid & ~after_valid)
                 )
                 metrics.insert(2, "AbsoluteTime", absolute)
+                metrics["ElapsedTime"] = elapsed
+                metrics[list(CAPTURE_COLUMNS)] = frames[list(CAPTURE_COLUMNS)]
 
                 if writer is None:
                     schema = pa.Table.from_pandas(
@@ -285,6 +335,7 @@ def build_candidate_activity_metrics_from_corrected(
                             b"recipe": RECIPE_ID.encode("ascii"),
                             b"scientific_status": SCIENTIFIC_STATUS.encode("ascii"),
                             b"recording_id": recording_id.encode("utf-8"),
+                            b"clock_recipe": CAPTURE_RECIPE.encode("ascii"),
                             b"source_corrected_sha256": str(
                                 corrected["frames_sha256"]
                             ).encode("ascii"),
@@ -325,6 +376,7 @@ def build_candidate_activity_metrics_from_corrected(
                             metric_maxima[column], float(np.max(finite))
                         )
         finally:
+            frames_file.close()
             if writer is not None:
                 writer.close()
 
@@ -372,6 +424,7 @@ def build_candidate_activity_metrics_from_corrected(
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
             "config": asdict(config),
             "source_recipe": CORRECTED_RECIPE_ID,
+            "capture_clock": clock,
             "row_count": row_count,
             "valid_derivative_count": valid_derivative_count,
             "invalid_derivative_count": row_count - valid_derivative_count,
@@ -447,6 +500,7 @@ def build_candidate_activity_metrics_from_corrected(
                 "status": "complete",
                 "recipe": RECIPE_ID,
                 "recording_id": recording_id,
+                "clock_recipe": CAPTURE_RECIPE,
                 "metrics_sha256": metric_hash,
                 "summary_sha256": summary_hash,
             },

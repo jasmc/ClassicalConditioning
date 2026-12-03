@@ -18,6 +18,11 @@ import numpy as np
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
+
+from classical_conditioning.preprocessing.frame_clock import (
+    CAPTURE_TIME, METRIC_RECIPE as CAPTURE_METRIC_RECIPE, event_edge_status,
+    frame_clock, frame_time_columns, verify_frame_identity,
+)
 from classical_conditioning.analysis.bout_vigor import mask_bout_vigor, VIGOR_SAMPLE_POLICY
 
 from classical_conditioning.artifacts import (
@@ -206,7 +211,6 @@ def aggregate_event_profiles(
             "candidate-temporal-outcomes uses left-closed, right-open bins."
         )
     required_frame_columns = {
-        "AbsoluteTime",
         "FrameStep",
         "DeltaTimeMs",
         *CANDIDATE_COLUMNS,
@@ -221,7 +225,8 @@ def aggregate_event_profiles(
             f"Protocol is missing columns: {sorted(missing_protocol)}"
         )
 
-    absolute_time = frames["AbsoluteTime"].to_numpy(dtype=np.int64)
+    absolute_time, epoch_ms = frame_clock(frames)
+    frame_ids = frames["FrameID"].to_numpy(dtype=np.int64) if CAPTURE_TIME in frames else None
     if np.any(np.diff(absolute_time) < 0):
         raise ValueError("Candidate frame AbsoluteTime must be monotonic.")
     if movement_state is None:
@@ -236,11 +241,7 @@ def aggregate_event_profiles(
     # intensity averaged inside those bouts differs.
     shared_movement: dict[str, np.ndarray] | None = None
     if movement_state is not None:
-        if not np.array_equal(
-            frames["AbsoluteTime"].to_numpy(dtype=np.int64),
-            movement_state["AbsoluteTime"].to_numpy(dtype=np.int64),
-        ):
-            raise ValueError("Movement-state rows do not align with candidate frames.")
+        verify_frame_identity(frames, movement_state)
         delta_time_all = frames["DeltaTimeMs"].to_numpy(dtype=np.float64)
         missing_detector = [
             column
@@ -309,12 +310,17 @@ def aggregate_event_profiles(
         counters[trial_type] += 1
         trial_number = counters[trial_type]
         event_start_ms = int(event.Beg)
-        window_start_ms = event_start_ms + int(config.window_start_s * 1_000)
-        window_end_ms = event_start_ms + int(config.window_end_s * 1_000)
+        event_offset_ms = event_start_ms - epoch_ms
+        window_start_ms = event_offset_ms + int(config.window_start_s * 1_000)
+        window_end_ms = event_offset_ms + int(config.window_end_s * 1_000)
         start_index = int(np.searchsorted(absolute_time, window_start_ms, side="left"))
         end_index = int(np.searchsorted(absolute_time, window_end_ms, side="left"))
+        if CAPTURE_TIME in frames:
+            status, _ = event_edge_status(frame_ids, absolute_time, event_offset_ms)
+            if status != "supported" or int(event.End) <= event_start_ms:
+                end_index = start_index
         relative_seconds = (
-            absolute_time[start_index:end_index] - event_start_ms
+            absolute_time[start_index:end_index] - event_offset_ms
         ) / 1_000
         bin_indices = np.floor(
             (relative_seconds - config.window_start_s) / config.bin_width_s
@@ -568,7 +574,7 @@ def build_candidate_temporal_profiles(
     *,
     experiment_name: str = "allDelay",
     config: TemporalProfileConfig | None = None,
-    metric_recipe: str = "tail-candidate-development",
+    metric_recipe: str = CAPTURE_METRIC_RECIPE,
     overwrite: bool = False,
 ) -> TemporalProfileResult:
     """Build candidate temporal profiles from the candidate frame artifact."""
@@ -690,15 +696,24 @@ def build_candidate_temporal_profiles(
         raise FileExistsError(f"Candidate temporal outputs already exist: {existing}")
 
     # Align authenticated frame metrics and movement state before event binning.
+    capture_inputs = {}
+    if source.metric_recipe == CAPTURE_METRIC_RECIPE:
+        from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import verify_capture_metric_clock
+
+        clock = verify_capture_metric_clock(project_dir, recording_id, candidate_summary, require_alignment=True)
+        if movement_summary.get("capture_clock") != clock:
+            raise ValueError("Movement and temporal inputs use different capture clocks.")
+        capture_inputs["capture_alignment"] = clock["alignment"]["sha256"]
+    clock_columns = frame_time_columns(source.metric_recipe)
     frame_columns = [
         "FrameID",
-        "AbsoluteTime",
+        *clock_columns,
         "FrameStep",
         "DeltaTimeMs",
         *CANDIDATE_COLUMNS,
     ]
     frames = pq.read_table(frame_path, columns=frame_columns).to_pandas()
-    movement_columns = ["FrameID", "AbsoluteTime", *DETECTOR_COLUMNS]
+    movement_columns = ["FrameID", *clock_columns, *DETECTOR_COLUMNS]
     movement_state = pq.read_table(
         movement_path,
         columns=movement_columns,
@@ -707,11 +722,7 @@ def build_candidate_temporal_profiles(
         movement_path.stat().st_size,
         movement_path.stat().st_mtime_ns,
     )
-    if not np.array_equal(
-        frames["FrameID"].to_numpy(dtype=np.int64),
-        movement_state["FrameID"].to_numpy(dtype=np.int64),
-    ):
-        raise ValueError("Candidate movement-state FrameID values do not align.")
+    verify_frame_identity(frames, movement_state)
     protocol = pq.read_table(protocol_path).to_pandas()
     # Aggregate around the protocol events using the shared trial mapping.
     profiles = aggregate_event_profiles(
@@ -788,6 +799,7 @@ def build_candidate_temporal_profiles(
                 "compression_lossless": True,
             },
             "inputs": {
+                **capture_inputs,
                 "candidate_frames": {
                     "path": str(frame_path),
                     "sha256": marker["metrics_sha256"],
