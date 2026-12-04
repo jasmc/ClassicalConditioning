@@ -10,6 +10,18 @@ and the figure-specific model plans listed below.
 
 ## Boundary and evidence
 
+Automatically pass a straightforward terminal check when the identified pulse is longer than 400 ms, onset is supported, all five seconds have valid tracking and bout activity overlaps the window. Retain the trace and result without placing that case in the author's review queue solely for the terminal check.
+
+For personal review of flagged fish, the author selected the unsmoothed tail-angle trace. Include pre-onset context and mark the logged pulse, detected bouts and tracking gaps on the same time axis. A replay of tracked tail points is optional if a particular trace raises a question.
+
+- [ ] **Author review — clear terminal-window movement followed by a tracking gap.** For any fish matching this pattern, keep the whole-fish decision pending personal review even when the observed bout is unambiguous. Show the corrected terminal pulse, bout timing, and start and end of the gap on the same trace. A clear bout followed by missing tracking does not automatically pass or fail the fish.
+
+- [ ] **Author review — shortened fixed-10-s recordings 20250715_08, 20250716_05 and 20250716_07.** No terminal viability pulse has been identified in their corrected logs. Bring each fish's phase map, last logged events and available end-of-recording tracking to the author at roster review. Record the author's whole-fish decision and reason for each. All three are pending personal review.
+
+- [ ] **20230425_02 — control, corrected stimulus log.** Revisit with the author at roster review. In the selected working log, CS 17 spans 102 ms and US 20 spans 10,015 ms. Confirm whether a later corrected file exists and record the authoritative path and hash. If the anomaly persists, bring the whole fish to the author for disposition. Status: pending roster review.
+
+- [ ] At the roster interview, ask the author for the exact control fish IDs for fixed 3 s Trace and fixed 10 s Trace. Reconcile each list against the catalog and read back the shared and comparison-specific IDs for confirmation before producing primary plots. Count a shared acquisition once within each applicable comparison and once in any total of distinct fish.
+
 The [selection inventory](../records/scientific-evidence/audits/EXCLUSION_AND_SELECTION_INVENTORY.csv) records
 active, legacy, and deferred selection operations. The implemented
 [`assess-discarding` guide](../docs/paper/methods/recording-quality-and-cohorts.md) specifies
@@ -22,7 +34,7 @@ seconds from US onset requires the author's visual confirmation of a full
 pulse, clean tracking, and no response. Baseline silence, conditioned-response
 silence or strength, learner status, and imaging availability leave membership
 unchanged. Processing limitations and outcome eligibility are recorded at their
-own scope. Keep phase-specific evidence for a separately approved Train analysis.
+own scope. Preserve phase-specific evidence to explain the whole-fish disposition.
 Record the US decision as observed responsiveness under the assay conditions.
 When pulse evidence or tracking is inadequate, retain an unevaluable status and
 the reason for review. Keep any independent evidence about fish health explicit.
@@ -38,7 +50,7 @@ cohort ID. Preserve source files for review and scoped analyses.
 
 ### Author decisions on candidate scope, 4 December 2026
 
-For the three shortened fixed-10-s recordings, review supported trials after phase mapping and keep terminal-check eligibility pending. The [approved pulse ranges](../docs/paper/decisions.md#us-pulse-duration-review--4-december-2026) are 90–110 ms (Train) and 490–510 ms (terminal) for the three standard full schedules. Review full delivery and tracking before adjudicating any apparent miss.
+For the three shortened fixed-10-s recordings, map the logged trials for diagnosis. Keep terminal-check evidence and whole-fish disposition pending. Apply the [pulse QC decisions](../docs/paper/decisions.md#us-pulse-duration-review--4-december-2026) when adjudicating an apparent miss.
 
 Review tracking gaps by the affected window without an automatic whole-fish percentage cutoff. On 4 December the author authorized current-detector QC-only batches on F: after source and protocol checks. Primary fits, figures and cohort publication await sign-off.
 
@@ -65,10 +77,10 @@ application still require separate review and instruction.
 | --- | --- |
 | 01 · Processed input | Flag an unreadable processed file and wait for the author's rebuild decision. Keep the case pending and record the failure and raw-input availability. |
 | 02 · Technical coverage | Even one tracking gap puts overall fish eligibility up for review. Record the affected trials and windows. Coverage thresholds remain open. |
-| 03 · Last-US duration | Warn about possible under-delivery even when the fish responds. Set the warning cutoff from the expected duration for the protocol. Confirm those durations and tolerances. Assess every fish and share one tail-angle plot with row 04 when either check is flagged and the trace is available. |
-| 04 · Last-US response | Exclude from the primary cohort if the author visually confirms a full pulse, clean tracking, and no response in the five-second window from onset. Assess every fish and flag unevaluable cases for review. The evidence needed to establish full delivery and clean tracking still needs an operational definition. |
+| 03 · Last-US duration | Identify the terminal check from the protocol. Apply the sole terminal duration criterion of logged duration >400 ms. Exactly 400 ms or a missing/uncertain terminal check leaves viability unresolved. Assess every fish and share one tail-angle plot with row 04 when available. Clear ongoing movement in the five-second window counts toward viability; record whether a new bout starts separately. |
+| 04 · Last-US response | Exclude the whole fish for visually confirmed stillness throughout the five seconds from onset of an identified, plausible terminal pulse logged at >400 ms with clean tracking throughout. A plausible corrected log suffices for stimulus evidence. Record failure of the terminal check and leave its biological or hardware cause unknown. Visually review apparent detector misses. Flag unevaluable checks separately. |
 | 05 · Train US response | A visually confirmed missed response to even one full Train US with clean tracking is grounds for primary exclusion, even if the fish responds to the last US. Explicitly flag the fish and trial and show the pulse and tracking evidence. |
-| 06 · Re-Train US response | Apply the same reviewed five-second rule to Re-Train. Record which trial and phase failed and preserve earlier data and phase-specific eligibility evidence for a possible Train-scoped analysis. Distinguish a protocol without Re-Train from missing expected Re-Train evidence. |
+| 06 · Re-Train US response | Apply the same reviewed five-second rule to Re-Train. Record the trial and phase and preserve earlier evidence for whole-fish adjudication. Distinguish a protocol without Re-Train from missing expected Re-Train evidence. |
 | 07 · Baseline bouts | Keep the fish eligible when baselines are quiet with valid tracking. Record valid stillness and mark the affected trials unavailable only for comparisons requiring baseline bout intensity. |
 | 08 · Response-window bouts | Keep the fish in the primary cohort when response windows are quiet with valid tracking. Record valid stillness for movement analyses and mark the affected windows unavailable for comparisons requiring response bout intensity. |
 | 09 · Discard record and enforcement | Use the reviewed cohort manifest as the only discard list. Derive exclusion reports from it and retain the source files. Every primary paper output must stop with an error if it cannot verify that it used the approved cohort version. |

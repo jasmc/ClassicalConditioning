@@ -1,8 +1,34 @@
 # Consolidated scientific and scope decisions
 
+## Corrected stimulus logs — 4 December 2026
+
+When the author has supplied a corrected stimulus log, use that version for analysis and bind its path and hash to the acquisition. An older copy kept as an original is provenance. The author attributes the historical issue to Arduino message flushing and subsequent C# handling. Reconstructing that failure is outside the present analysis. Ask the author when the corrected version is ambiguous or has an obvious unresolved event anomaly. Keep the affected fish pending review; do not silently swap event labels or fall back to the superseded log.
+
+## Figure 1 example trials — 4 December 2026
+
+For fixed-3-s Trace fish 20230419_10, the author selected one representative trial from each of five predefined phases: Pre-Train, early Train, late Train, early Test and late Test. In that order the displayed trials are 6, 13, 59, 62 and 89 (acquisition CS 10, 17, 63, 66 and 93).
+
+The author sought recordings with clear movement across trials and few prolonged stretches without evident activity. The two conditioned fish illustrate good learners and the control was chosen as a representative control. These were qualitative choices for illustration. Final legend wording can wait.
+
+## Whole-fish inclusion and experiment assignment — 4 December 2026
+
+The author accepts or excludes the entire fish for the primary analysis. Inspect individual files, clock intervals, trials and phases to diagnose a problem and determine whether the recording can be recovered as a whole. Selecting only usable files, intervals or phases from a failed fish is outside the approved analysis. An unresolved fish stays pending until adjudicated. Preserve its raw evidence. An undefined measurement in an accepted fish remains missing or undefined according to the outcome definition.
+
+Review the experiment roster with the author before primary analysis. For each acquisition, document source experiment, protocol actually run, condition, treatment/dose, proposed paper comparison(s), and evidence for shared controls or disputed assignments. Record source identity and eligibility separately.
+
+An eligible fish may contribute to multiple plots under the same acquisition ID. The author recalls controls shared between fixed 3 s and fixed 10 s Trace, as well as controls specific to fixed 3 s Trace. Exact assignments remain provisional until the author supplies the fish IDs for each comparison.
+
 ## US pulse-duration review — 4 December 2026
 
-For full standard untreated Delay, fixed 3-s Trace and fixed 10-s Trace sessions, the author selected inclusive logged-duration ranges of **90–110 ms for Train US** and **490–510 ms for the terminal check**. Flag durations outside these bounds for visual review. Confirm the pulse type before applying the range to a nonstandard or shortened schedule. Keep the 50-ms pulses and CS–US pairing tolerance separate. Excluding a fish for a missed response requires visual confirmation of full delivery, clean tracking and absence of a response during the five seconds after onset. Preserve unresolved cases in the review inventory.
+**Automatic terminal pass for straightforward cases.** An identified terminal pulse with logged duration strictly greater than 400 ms, with supported onset, valid tracking throughout the five-second window and detected bout activity in that window, passes the terminal check automatically. This includes a bout already in progress at onset. Retain the evidence for audit. This pass resolves only the terminal check.
+
+**Terminal nonresponse.** Exclude the whole fish when the corrected log identifies a plausible terminal pulse longer than 400 ms, tracking is clean throughout the five seconds from logged onset, and visual inspection confirms no movement. The logged pulse is sufficient stimulus evidence for this decision. Record the reason as failure of the terminal viability check; both an unresponsive animal and a failure of physical stimulus delivery remain possible. A detector miss alone requires visual review. This clarification concerns the terminal check.
+
+**Order of decisions.** Complete the clock reconstruction and validate event alignment before settling training US and CS durations, other training timing windows, or latency criteria (including CS-to-US and stimulus-to-movement timing). Retain the available logged measurements and existing diagnostic flags for review. At the timing review, distinguish alignment to host-received messages from independently verified physical stimulus timing. The terminal viability floor below is already decided.
+
+**Terminal viability floor, author clarification.** For an identified terminal viability check, use logged `End − Beg > 400 ms`. Exactly 400 ms fails the duration criterion. 500 ms describes the programmed duration. A duration above 400 ms clears the duration check with no upper cutoff. Assess clean tracking and clear movement in the five seconds from logged onset, including movement already underway and continuing into the window. Record ongoing activity separately from a new bout. A missing, short, uncertain or unobservable check leaves viability unresolved. Apply the previously agreed visual adjudication rule to a credible full pulse with clear tracking and no movement. Revising the Train duration tolerance is deferred. The existing Train warning band continues to describe current QC.
+
+For full standard untreated Delay, fixed 3-s Trace and fixed 10-s Trace sessions, the historical review used inclusive logged-duration ranges of **90–110 ms for Train US** and **490–510 ms for the terminal check**. The terminal band above is superseded by the strict >400 ms rule. The Train band remains provisional pending clock review. Confirm the pulse type before applying the range to a nonstandard or shortened schedule. Keep the 50-ms pulses and CS–US pairing tolerance separate. Excluding a fish for a missed response requires visual confirmation of full delivery, clean tracking and absence of a response during the five seconds after onset. Preserve unresolved cases in the review inventory.
 
 Review gaps by the affected outcome window, without an automatic whole-fish percentage cutoff. Keep the fish pending when a gap compromises the five-second US check. Review supported trials after phase mapping for the three shortened fixed-10-s recordings. Their terminal-check eligibility stays pending. [Cohort review decisions](../../Plans/02_DISCARDING_AND_COHORT_IMPLEMENTATION.md)
 
