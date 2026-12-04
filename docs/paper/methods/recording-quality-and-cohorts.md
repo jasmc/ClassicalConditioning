@@ -122,8 +122,7 @@ counts. Legacy learner workers additionally observe preparation/coverage/feature
 calls and record model failures without rerunning those operations.
 
 Observers run on copies or already-calculated results and cannot replace analysis
-inputs. Failures are recorded as observation failures. A failed pipeline assessment
-does not block population comparisons or change their recording list. Existing
+inputs. Failures are recorded as observation failures. A failed pipeline assessment or fish-evidence publication leaves candidate numerical outputs available, marks the run failed, and blocks its reviewed population outputs. When inventory discovery fails, the run receipt identifies explicitly requested and expected fish as unevaluable. Existing
 analytical masks, scientific definitions and reviewed cohorts retain their
 recorded behavior. No paper-scale assessment, policy review or new cohort freeze
 is implied by these engineering changes.

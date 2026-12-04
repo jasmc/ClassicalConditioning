@@ -7,6 +7,7 @@
 "/configs/paper-figures/selections/figure1-fgh-historical-one-second-managua-freeze-20261013.json" -text
 "/configs/paper-figures/selections/figure1-fgh-version12-freeze-20261009.json" -text
 "/configs/paper-figures/selections/figure1-freeze.json" -text
+"/configs/paper-figures/selections/figure1-panel-a-arial-freeze-20261113.json" -text
 "/configs/paper-figures/selections/figure1-panel-e-heatmap-rows-freeze-20261009.json" -text
 "/configs/paper-figures/selections/figure1-panel-e-raw-frame-freeze-20261013.json" -text
 "/configs/paper-figures/selections/figure2-A-pooled-freeze-20261014.json" -text
@@ -520,3 +521,4 @@
 "/records/frozen-analyses/shared/bout-detector-20261204/verification.json" -text
 "/records/scientific-evidence/audits/2026-12-04-butterworth-bout-pipeline.md" -text
 "/scripts/workflows/metrics/verify_butterworth_bout_freeze.py" -text
+"/legacy/helpers/analysis_utils.py" -text

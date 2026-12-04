@@ -205,6 +205,44 @@ class ObservationOnlyTests(unittest.TestCase):
             with self.assertRaises(ConfigurationError):
                 load_pipeline_run_config(path)
 
+    def test_empty_inventory_records_expected_fish_before_reporting_run_failure(self):
+        from classical_conditioning.pipeline import run_pipeline
+        from classical_conditioning.run_config import PipelineRunConfig
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            raw, save = root / "raw", root / "save"
+            raw.mkdir()
+            config = PipelineRunConfig(raw, save, "allDelay", "audit-test", show_progress=False,
+                                       expected_recording_ids=("missing",))
+            with self.assertRaisesRegex(ConfigurationError, "Pipeline finished"):
+                run_pipeline(config)
+            summary = json.loads((save / "Metadata/audit-test_pipeline_run.json").read_text())
+            self.assertEqual(summary["status"], "failed")
+            self.assertEqual(summary["assessment_status"]["status"], "complete")
+            evidence = Path(summary["assessment_status"]["observation"]["path"]).parent
+            records = pd.read_parquet(evidence / "inventory.parquet")
+            self.assertEqual(records.recording_id.tolist(), ["missing"])
+            self.assertEqual(records.decision_status.tolist(), ["pending_review"])
+
+    def test_unavailable_inventory_preserves_known_ids_without_claiming_absence(self):
+        from classical_conditioning.pipeline import run_pipeline
+        from classical_conditioning.run_config import PipelineRunConfig
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            save = root / "save"
+            config = PipelineRunConfig(root / "absent", save, "allDelay", "audit-test",
+                                       recording_ids=("a",), expected_recording_ids=("a", "b"),
+                                       show_progress=False)
+            with self.assertRaisesRegex(ConfigurationError, "Pipeline finished"):
+                run_pipeline(config)
+            summary = json.loads((save / "Metadata/audit-test_pipeline_run.json").read_text())
+            assessment = summary["assessment_status"]
+            self.assertEqual(assessment["status"], "failed")
+            self.assertEqual([r["recording_id"] for r in assessment["recordings"]], ["a", "b"])
+            self.assertTrue(all(r["reason"] == "inventory_unavailable" for r in assessment["recordings"]))
+
     def test_pipeline_requires_assessment_and_preserves_numbers_after_failure(self):
         from tests.test_run_pipeline import PipelineRunConfigTests
         from classical_conditioning.pipeline import run_pipeline
@@ -229,6 +267,14 @@ class ObservationOnlyTests(unittest.TestCase):
             self.assertEqual(first.recording_ids, enabled.recording_ids)
             for path, frame in before.items():
                 pd.testing.assert_frame_equal(frame, pd.read_parquet(path))
+            with patch("classical_conditioning.analysis.selection_observation.publish_selection_observation",
+                       side_effect=OSError("fixture observation failure")):
+                with self.assertRaisesRegex(ConfigurationError, "Pipeline finished"):
+                    run_pipeline(config)
+            summary = json.loads(first.summary_path.read_text())
+            self.assertEqual(summary["assessment_status"]["status"], "failed")
+            self.assertEqual(summary["assessment_status"]["observation"]["status"], "failed")
+            self.assertTrue(any("fixture observation failure" in message for message in summary["stage_errors"]))
             with patch("classical_conditioning.pipeline.assess_discarding", side_effect=OSError("fixture assessment failure")):
                 with self.assertRaisesRegex(ConfigurationError, "Pipeline finished"):
                     run_pipeline(config)

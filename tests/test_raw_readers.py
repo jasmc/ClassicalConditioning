@@ -173,6 +173,15 @@ class RawReaderTests(unittest.TestCase):
         repeated_time_report = validate_frame_sequence(repeated_time)
         self.assertEqual(repeated_time_report.nonmonotonic_elapsed_count, 1)
 
+    def test_protocol_accepts_blank_trailing_fields_and_rejects_extra_data(self):
+        self.protocol.write_text("Type Beg End  \nCycle 1000 1100     \n", encoding="utf-8-sig")
+        self.assertEqual(read_protocol(self.protocol).frame.iloc[0].End, 1100)
+        for extra in ("5", "NA", "nan", "NULL"):
+            with self.subTest(extra=extra):
+                self.protocol.write_text(f"Type Beg End  \nCycle 1000 1100 {extra}\n", encoding="utf-8")
+                with self.assertRaises(SchemaValidationError):
+                    read_protocol(self.protocol)
+
     def test_validate_raw_triplet_cli(self) -> None:
         output = self.root / "raw_validation.json"
         result = validate_raw_triplet(self.raw, output=output, overwrite=True)

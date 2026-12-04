@@ -213,7 +213,13 @@ def read_protocol(path: Path) -> ProtocolReadResult:
     """Read stimulus-control events with explicit duration checks."""
     # Protocol values use the normal decimal convention and strict header schema.
     source = _require_file(path)
-    frame, _, _ = _read_whitespace_table(source, decimal=".")
+    # Acquisition logs use runs of spaces or tabs, including trailing padding.
+    try:
+        frame = pd.read_csv(source, sep=r"\s+", encoding="utf-8-sig")
+    except (pd.errors.ParserError, pd.errors.EmptyDataError) as error:
+        raise SchemaValidationError(f"Could not parse protocol table {source}: {error}") from error
+    if not isinstance(frame.index, pd.RangeIndex):
+        raise SchemaValidationError("Protocol rows contain unexpected extra fields.")
     columns = [str(column) for column in frame.columns]
     validate_protocol_columns(columns)
     # Select canonical fields and convert event times/labels to explicit types.

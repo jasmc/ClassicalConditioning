@@ -201,6 +201,46 @@ def run_pipeline(
     def blocked(key: str, reason: str) -> None:
         figures[key] = {"status": "blocked", "reason": reason, "outputs": []}
 
+    def assess_after_fish(
+        _successful: tuple[str, ...],
+        steps: dict[str, dict[str, str]],
+    ) -> None:
+        nonlocal selection_assessment, assessment_status
+        try:
+            ledger = (json.loads(intake.ledger_path.read_text(encoding="utf-8"))
+                      if intake is not None else {"recordings": {}})
+            statuses = {
+                name: value.get("status", "unknown")
+                for name, value in ledger["recordings"].items()
+            }
+            for name, stage in steps.items():
+                if stage.get("failed"):
+                    statuses[name] = "candidate_failed"
+            with progress.stage_timer("Observation-only fish assessment"):
+                assessment = assess_discarding(
+                    config.raw_dir, config.save_dir,
+                    analysis_id=config.analysis_id, experiment=config.experiment,
+                    metric_id=config.assessment_metric or config.metric or DEFAULT_METRIC,
+                    technical_policy_path=config.technical_policy,
+                    disabled_rules=config.disabled_discard_checks,
+                    recording_ids=selected, inventory=inventory,
+                    processing_statuses=statuses,
+                    expected_recording_ids=config.expected_recording_ids,
+                    observation_only=config.observation_only,
+                )
+            selection_assessment = assessment.summary_path
+            if assessment.observation["status"] != "complete":
+                assessment_status = {"status": "failed", "mode": "observation_only",
+                                     "observation": assessment.observation}
+                stage_errors.append(f"discarding assessment observation: {assessment.observation.get('error')}")
+                return
+            assessment_status = {"status": "complete", "mode": "observation_only",
+                                 "observation": assessment.observation}
+        except Exception as error:
+            stage_errors.append(f"discarding assessment: {error}")
+            assessment_status = {"status": "failed", "mode": "observation_only",
+                                 "error": f"{type(error).__name__}: {error}"}
+
     try:
         paper_panels = _paper_panel_statuses()
         for alignment in ("CS", "US"):
@@ -301,40 +341,6 @@ def run_pipeline(
 
             runner_ok = False
             # Include per-fish processing failures before assessing cohort eligibility.
-            def assess_after_fish(
-                _successful: tuple[str, ...],
-                steps: dict[str, dict[str, str]],
-            ) -> None:
-                nonlocal selection_assessment, assessment_status
-                try:
-                    ledger = json.loads(intake.ledger_path.read_text(encoding="utf-8"))
-                    statuses = {
-                        name: value.get("status", "unknown")
-                        for name, value in ledger["recordings"].items()
-                    }
-                    for name, stage in steps.items():
-                        if stage.get("failed"):
-                            statuses[name] = "candidate_failed"
-                    with progress.stage_timer("Observation-only fish assessment"):
-                        assessment = assess_discarding(
-                            config.raw_dir, config.save_dir,
-                            analysis_id=config.analysis_id, experiment=config.experiment,
-                            metric_id=config.assessment_metric or config.metric or DEFAULT_METRIC,
-                            technical_policy_path=config.technical_policy,
-                            disabled_rules=config.disabled_discard_checks,
-                            recording_ids=selected, inventory=inventory,
-                            processing_statuses=statuses,
-                            expected_recording_ids=config.expected_recording_ids,
-                            observation_only=config.observation_only,
-                        )
-                    selection_assessment = assessment.summary_path
-                    assessment_status = {"status": "complete", "mode": "observation_only",
-                                         "observation": assessment.observation}
-                except Exception as error:
-                    stage_errors.append(f"discarding assessment: {error}")
-                    assessment_status = {"status": "failed", "mode": "observation_only",
-                                         "error": f"{type(error).__name__}: {error}"}
-
             if active:
                 try:
                     with progress.stage_timer("700 Hz capture-time three-metric analysis"):
@@ -542,6 +548,21 @@ def run_pipeline(
     except Exception as error:
         stage_errors.append(f"pipeline: {error}")
     finally:
+        if inventory is None and assessment_status["status"] == "not_run":
+            # An unreadable inventory cannot establish absence or authenticate
+            # old outputs. Preserve the known roster and the discovery error.
+            assessment_status = {
+                "status": "failed", "mode": "observation_only",
+                "error": stage_errors[-1] if stage_errors else "Inventory unavailable",
+                "recordings": [
+                    {"recording_id": rid, "status": "not_evaluable", "reason": "inventory_unavailable"}
+                    for rid in dict.fromkeys((*(config.recording_ids or ()), *config.expected_recording_ids))
+                ],
+            }
+        elif assessment_status["status"] == "not_run":
+            # Preserve inventoried and explicitly expected cases after early
+            # selection or intake failure, before publishing the run receipt.
+            assess_after_fish((), {})
         # An invocation is auditable even if inventory, intake, analysis, or
         # rendering stops before all downstream artifacts become available.
         # The pool has exited here, so every submitted render has a final
