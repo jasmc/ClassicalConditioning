@@ -54,7 +54,9 @@ def calculate_fish_heatmaps(
         start = np.searchsorted(absolute, onset + int(WINDOW_S[0] * 1000), side="left")
         stop = np.searchsorted(absolute, onset + int(WINDOW_S[1] * 1000), side="left")
         if CAPTURE_TIME in metrics:
-            status, _ = event_edge_status(frame_ids, absolute, onset)
+            status = event.get("GridOnsetStatus")
+            if status is None:
+                status, _ = event_edge_status(frame_ids, absolute, onset)
             if status != "supported" or int(event["End"]) <= int(event["Beg"]):
                 stop = start
         seconds = (absolute[start:stop] - onset) / 1000.0

@@ -80,7 +80,7 @@ class MixedEffectsTests(unittest.TestCase):
                 "mixed-a",
             ]
         )
-        self.assertEqual(args.metric_recipe, "tail-candidate-capture")
+        self.assertEqual(args.metric_recipe, "tail-candidate-grid700")
 
 
 if __name__ == "__main__":

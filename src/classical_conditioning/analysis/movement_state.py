@@ -1,9 +1,8 @@
 """Shared, metric-independent bout detection for the candidate route.
 
-One detector runs per recording, on the distal cumulative-angle speed, using
-the historical envelope rule and thresholds. Every candidate metric inherits
-that segmentation, so bout-derived outcomes describe the animal's behavior
-rather than the metric used to measure it.
+The 700 Hz producer calculates the frozen Butterworth mask and within-bout SG
+vigor together on supported runs. This stage publishes those exact IDs to all
+consumers. Earlier envelope and raw-boundary helpers support historical analyses.
 
 Review note: detector validity, smoothing gaps, and threshold decisions are
 recorded explicitly. The detector runs once per recording and is reused by
@@ -26,6 +25,10 @@ import pyarrow.parquet as pq
 
 from classical_conditioning.preprocessing.frame_clock import (
     RAW_TAIL_ANGLE, CAPTURE_RECIPE, METRIC_RECIPE as CAPTURE_METRIC_RECIPE, frame_clock, frame_time_columns,
+)
+from classical_conditioning.preprocessing.bout_detector import (
+    BOUT_ID_COLUMN, DETECTOR_SETTINGS, DETECTOR_VALID_COLUMN, ENVELOPE_COLUMN,
+    RAW_DISTAL_SPEED_COLUMN, SELECTED_SPEED_COLUMN, TRACKING_SUPPORT_VERSION,
 )
 from scipy import ndimage
 
@@ -52,15 +55,16 @@ METRIC_IDS = {
 
 METRIC_COLUMNS = {metric_id: column for column, metric_id in METRIC_IDS.items()}
 
-# Bout detection is a property of the animal's behavior, not of the metric used
-# to describe it. One detector runs on the distal cumulative-angle speed, which
-# is the signal the historical pipeline used, and every metric shares its
-# segmentation.
+# The historical detector uses this speed directly. The capture detector also
+# uses it to check tracking support for the averaged and original angles.
 DETECTOR_SOURCE_COLUMN = "legacy_distal_angular_speed_rad_per_ms"
 DETECTOR_COVERAGE_COLUMN = "angular_valid_tail_fraction"
 DETECTOR_COLUMNS = ("valid", "moving", "bout_id")
 # Stable provenance label for every output derived from this shared detector.
-SHARED_DETECTOR_ID = "legacy-envelope-shared"
+LEGACY_DETECTOR_ID = "legacy-envelope-shared"
+SHARED_DETECTOR_ID = TRACKING_SUPPORT_VERSION
+CONFIRMATION_AUDIT_NAME = "bout_confirmations-grid700.parquet"
+CONFIRMATION_AUDIT_RECIPE = "grid700-bout-confirmation-audit-v1"
 
 _DEGREES_TO_RADIANS = np.pi / 180.0
 
@@ -138,27 +142,27 @@ CANDIDATE_METRIC_SOURCES: dict[str, CandidateMetricSource] = {
         scientific_status="candidate_corrected",
         requires_corrected_preprocess=True,
     ),
-    "tail-candidate-capture": CandidateMetricSource(
-        metric_recipe="tail-candidate-capture",
-        metrics_name="frame_activity_candidates-capture.parquet",
-        metric_summary_name="candidate-capture_activity_summary.json",
-        metric_marker_suffix="candidate-capture_complete.json",
-        movement_recipe="movement-candidate-capture",
-        movement_artifact_name="movement_state_candidates-capture.parquet",
-        movement_summary_name="movement-candidate-capture_summary.json",
-        movement_marker_suffix="movement-candidate-capture_complete.json",
-        temporal_recipe="candidate-temporal-outcomes-capture",
-        temporal_artifact_name="candidate_temporal_outcomes-capture.parquet",
-        temporal_summary_name="candidate-capture_temporal_outcomes_summary.json",
-        temporal_marker_suffix="candidate-temporal-outcomes-capture_complete.json",
-        trial_recipe="candidate-trial-outcomes-capture",
-        trial_outcomes_name="candidate-trial-outcomes-capture.parquet",
-        trial_coverage_name="candidate-trial-outcomes-capture_coverage.parquet",
-        trial_summary_name="candidate-trial-outcomes-capture_summary.json",
-        trial_marker_suffix="candidate-trial-outcomes-capture_complete.json",
-        comparison_recipe="candidate-metric-comparison-capture",
-        runner_recipe="candidate-capture-runner",
-        scientific_status="candidate_capture",
+    "tail-candidate-grid700": CandidateMetricSource(
+        metric_recipe="tail-candidate-grid700",
+        metrics_name="frame_activity_candidates-grid700.parquet",
+        metric_summary_name="candidate-grid700_activity_summary.json",
+        metric_marker_suffix="candidate-grid700_complete.json",
+        movement_recipe="movement-candidate-grid700",
+        movement_artifact_name="movement_state_candidates-grid700.parquet",
+        movement_summary_name="movement-candidate-grid700_summary.json",
+        movement_marker_suffix="movement-candidate-grid700_complete.json",
+        temporal_recipe="candidate-temporal-outcomes-grid700",
+        temporal_artifact_name="candidate_temporal_outcomes-grid700.parquet",
+        temporal_summary_name="candidate-grid700_temporal_outcomes_summary.json",
+        temporal_marker_suffix="candidate-temporal-outcomes-grid700_complete.json",
+        trial_recipe="candidate-trial-outcomes-grid700",
+        trial_outcomes_name="candidate-trial-outcomes-grid700.parquet",
+        trial_coverage_name="candidate-trial-outcomes-grid700_coverage.parquet",
+        trial_summary_name="candidate-trial-outcomes-grid700_summary.json",
+        trial_marker_suffix="candidate-trial-outcomes-grid700_complete.json",
+        comparison_recipe="candidate-metric-comparison-grid700",
+        runner_recipe="candidate-grid700-runner",
+        scientific_status="candidate_grid700",
         requires_corrected_preprocess=True,
     ),
 }
@@ -344,7 +348,10 @@ def _odd_window_samples(window_ms: float, median_interval_ms: float) -> int:
 
 def supported_detector_speed(frames: pd.DataFrame, minimum_tail_fraction: float) -> np.ndarray:
     """Return speed only where an adjacent derivative has sufficient tracked tail."""
-    speed = frames[DETECTOR_SOURCE_COLUMN].to_numpy(dtype=float)
+    # Current grid metrics reserve the analytical distal-speed column for SG
+    # vigor. Historical comparisons explicitly consume the raw diagnostic.
+    source = RAW_DISTAL_SPEED_COLUMN if RAW_DISTAL_SPEED_COLUMN in frames else DETECTOR_SOURCE_COLUMN
+    speed = frames[source].to_numpy(dtype=float)
     coverage = frames[DETECTOR_COVERAGE_COLUMN].to_numpy(dtype=float)
     supported = (
         frames["valid_derivative"].to_numpy(dtype=bool)
@@ -357,7 +364,7 @@ def supported_detector_speed(frames: pd.DataFrame, minimum_tail_fraction: float)
 
 
 def confirmation_speed(frames, minimum_tail_fraction):
-    """Differentiate the ten-frame mean on each contiguous native frame run."""
+    """Differentiate the ten-frame mean on each contiguous sample run."""
     angle = frames[RAW_TAIL_ANGLE]
     steps = frames["FrameStep"].to_numpy()
     segments = (steps != 1).cumsum()
@@ -586,7 +593,8 @@ def detect_legacy_envelope_bouts(
     return active, bout_ids.astype(np.int32)
 
 
-def _recording_detector(frames, config, interval_ms, smoothing_samples, *, capture):
+def _recording_detector(frames, config, interval_ms, smoothing_samples, *, capture,
+                        audit=None):
     steps = frames["FrameStep"].to_numpy()
     dt = frames["DeltaTimeMs"].to_numpy()
     max_width = _odd_window_samples(config.envelope_max_window_ms, interval_ms)
@@ -614,7 +622,39 @@ def _recording_detector(frames, config, interval_ms, smoothing_samples, *, captu
 
     time, _ = frame_clock(frames)
     return resolve_raw_bouts(frames[RAW_TAIL_ANGLE].to_numpy(), time, interval_ms,
-                             np.isfinite(envelope_for(raw_speed)), valid, envelope, ids)
+                             np.isfinite(envelope_for(raw_speed)), valid, envelope, ids,
+                             audit=audit)
+
+
+def confirmation_audit_table(frame_ids, capture_times, final_ids, matches):
+    """Keep each confirmation-to-excursion link, using inclusive sample IDs on the detector grid."""
+    schema = pa.schema([
+        ("confirmation_first_frame", pa.int64()),
+        ("confirmation_last_frame", pa.int64()),
+        ("confirmation_first_capture_ms", pa.float64()),
+        ("confirmation_last_capture_ms", pa.float64()),
+        ("raw_first_frame", pa.int64()),
+        ("raw_last_frame", pa.int64()),
+        ("raw_first_capture_ms", pa.float64()),
+        ("raw_last_capture_ms", pa.float64()),
+        ("status", pa.string()),
+        ("final_bout_id", pa.int32()),
+    ], metadata={b"recipe": CONFIRMATION_AUDIT_RECIPE.encode()})
+    rows = []
+    for start, end, raw_start, raw_end, status in matches:
+        rows.append({
+            "confirmation_first_frame": frame_ids[start],
+            "confirmation_last_frame": frame_ids[end - 1],
+            "confirmation_first_capture_ms": capture_times[start],
+            "confirmation_last_capture_ms": capture_times[end - 1],
+            "raw_first_frame": frame_ids[raw_start] if raw_start is not None else None,
+            "raw_last_frame": frame_ids[raw_end - 1] if raw_end is not None else None,
+            "raw_first_capture_ms": capture_times[raw_start] if raw_start is not None else None,
+            "raw_last_capture_ms": capture_times[raw_end - 1] if raw_end is not None else None,
+            "status": status,
+            "final_bout_id": final_ids[raw_start] if status == "resolved" else None,
+        })
+    return pa.Table.from_pylist(rows, schema=schema)
 
 
 def _positive_control(
@@ -714,6 +754,42 @@ def _positive_control(
     }
 
 
+def selected_detector_settings() -> dict[str, Any]:
+    """Return the settings of the selected grid detector for public reports."""
+    return dict(DETECTOR_SETTINGS)
+
+
+def _selected_movement(frames: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Check that the producer's one ID ledger, support, envelope and SG agree."""
+    valid = frames[DETECTOR_VALID_COLUMN].to_numpy()
+    ids = frames[BOUT_ID_COLUMN].to_numpy()
+    if valid.dtype != np.bool_ or not np.issubdtype(ids.dtype, np.integer) or np.any(ids < 0):
+        raise ValueError("Invalid selected detector support or bout IDs.")
+    if not np.array_equal(valid, np.isfinite(frames[ENVELOPE_COLUMN].to_numpy())):
+        raise ValueError("Detector support differs from the frozen envelope.")
+    moving = ids > 0
+    if np.any(moving & ~valid):
+        raise ValueError("A selected bout contains unsupported nodes.")
+    starts = moving.copy()
+    starts[1:] &= ids[1:] != ids[:-1]
+    if not np.array_equal(ids[starts], np.arange(1, starts.sum() + 1)):
+        raise ValueError("Selected bout IDs must be unique contiguous runs in recording order.")
+    indices = frames["FrameID"].to_numpy()
+    if np.any(np.diff(indices) <= 0):
+        raise ValueError("Selected grid indices must increase across the recording.")
+    if np.any((np.diff(indices) != 1) & moving[1:] & (ids[1:] == ids[:-1])):
+        raise ValueError("A selected bout crosses a break in the grid.")
+
+    # The SG difference at i uses the two fits centered at i-1 and i.
+    # Their eight-node footprint must lie in this one continuous bout.
+    expected = np.zeros(len(ids), dtype=bool)
+    expected[4:-3] = (ids[:-7] > 0) & (ids[:-7] == ids[7:])
+    vigor = frames[SELECTED_SPEED_COLUMN].to_numpy()
+    if not np.array_equal(expected, np.isfinite(vigor)) or np.any(vigor < 0) or np.any(np.isinf(vigor)):
+        raise ValueError("Selected SG vigor disagrees with the within-bout support.")
+    return valid, moving, ids.astype(np.int32, copy=False)
+
+
 def build_candidate_movement_state(
     project_dir: Path,
     recording_id: str,
@@ -722,7 +798,7 @@ def build_candidate_movement_state(
     metric_recipe: str = CAPTURE_METRIC_RECIPE,
     overwrite: bool = False,
 ) -> MovementStateResult:
-    """Calibrate and apply exploratory movement detectors to all candidates."""
+    """Publish shared movement from the selected producer or an explicit legacy source."""
     config = config or MovementCalibrationConfig()
     if config != MovementCalibrationConfig():
         raise ValueError(
@@ -792,8 +868,10 @@ def build_candidate_movement_state(
         / "Metadata"
         / f"{recording_id}_{source.movement_marker_suffix}"
     )
+    capture = source.metric_recipe == CAPTURE_METRIC_RECIPE
+    output_paths = [output_path, summary_path, completion_path]
     existing = [
-        path for path in (output_path, summary_path, completion_path) if path.exists()
+        path for path in output_paths if path.exists()
     ]
     if existing and not overwrite:
         raise FileExistsError(f"Movement candidate outputs already exist: {existing}")
@@ -801,26 +879,21 @@ def build_candidate_movement_state(
     clock_columns = frame_time_columns(source.metric_recipe)
     # Read only detector inputs after verifying the upstream candidate artifact.
     columns = [
-        "FrameID",
-        "ElapsedTime",
-        "AbsoluteTime",
+        "FrameID", "ElapsedTime", "AbsoluteTime", "FrameStep", "DeltaTimeMs",
         *[column for column in clock_columns if column != "AbsoluteTime"],
-        "FrameStep",
-        "DeltaTimeMs",
-        "valid_derivative",
-        "xy_valid_tail_fraction",
-        "angular_valid_tail_fraction",
-        "reference_tail_length_px",
-        *CANDIDATE_COLUMNS,
     ]
-    if source.metric_recipe == CAPTURE_METRIC_RECIPE:
-        columns.append(RAW_TAIL_ANGLE)
+    if capture:
+        generation = (pq.read_schema(metric_path).metadata or {}).get(b"tracking_support_version")
+        if generation != TRACKING_SUPPORT_VERSION.encode("ascii"):
+            raise ValueError("Metric Parquet has stale detector support. Regenerate the grid metrics.")
+        columns.extend([DETECTOR_VALID_COLUMN, BOUT_ID_COLUMN, ENVELOPE_COLUMN, SELECTED_SPEED_COLUMN])
+    else:
+        columns.extend(["valid_derivative", DETECTOR_COVERAGE_COLUMN, DETECTOR_SOURCE_COLUMN])
     frames = pq.read_table(metric_path, columns=columns).to_pandas()
     frame_ids = frames["FrameID"].to_numpy(dtype=np.int64)
     elapsed = frames["ElapsedTime"].to_numpy(dtype=np.float64)
     absolute, epoch_ms = frame_clock(frames)
     frame_steps = frames["FrameStep"].to_numpy(dtype=np.int64)
-    delta_time = frames["DeltaTimeMs"].to_numpy(dtype=np.float64)
     if (
         not np.all(np.isfinite(elapsed))
         or np.any(np.diff(elapsed) <= 0)
@@ -835,11 +908,6 @@ def build_candidate_movement_state(
         "DeltaTimeMs",
     ].to_numpy(dtype=float)
     median_interval_ms = float(np.median(adjacent_interval))
-    smoothing_samples = _odd_window_samples(
-        config.smoothing_window_ms,
-        median_interval_ms,
-    )
-
     movement = pd.DataFrame(
         {
             "FrameID": frame_ids,
@@ -851,34 +919,31 @@ def build_candidate_movement_state(
     if source.metric_recipe == CAPTURE_METRIC_RECIPE:
         movement[list(clock_columns)] = frames[list(clock_columns)]
     protocol = pq.read_table(protocol_path).to_pandas()
-    envelope_max_samples = _odd_window_samples(
-        config.envelope_max_window_ms,
-        median_interval_ms,
-    )
-    envelope_min_samples = _odd_window_samples(
-        config.envelope_min_window_ms,
-        median_interval_ms,
-    )
-    capture = source.metric_recipe == CAPTURE_METRIC_RECIPE
-    valid, moving, bout_ids, reasons = _recording_detector(
-        frames, config, median_interval_ms, smoothing_samples, capture=capture,
-    )
+    if capture:
+        valid, moving, bout_ids = _selected_movement(frames)
+        settings = selected_detector_settings()
+        detector_report = {"id": SHARED_DETECTOR_ID, **settings, "source_column": ENVELOPE_COLUMN}
+    else:
+        smoothing_samples = _odd_window_samples(config.smoothing_window_ms, median_interval_ms)
+        valid, moving, bout_ids, reasons = _recording_detector(
+            frames, config, median_interval_ms, smoothing_samples, capture=False,
+        )
+        settings = asdict(config)
+        detector_report = {
+            "id": LEGACY_DETECTOR_ID, "source_column": DETECTOR_SOURCE_COLUMN,
+            "unresolved": reasons, "coverage_column": DETECTOR_COVERAGE_COLUMN,
+            "minimum_valid_tail_fraction": config.minimum_valid_tail_fraction,
+            "envelope_max_window_samples": _odd_window_samples(config.envelope_max_window_ms, median_interval_ms),
+            "envelope_min_window_samples": _odd_window_samples(config.envelope_min_window_ms, median_interval_ms),
+            "envelope_threshold_rad_per_ms": config.envelope_threshold_rad_per_ms,
+            "bout_amplitude_threshold_rad_per_ms": config.bout_amplitude_threshold_rad_per_ms,
+        }
     movement["valid"] = valid
     movement["moving"] = moving
     movement["bout_id"] = bout_ids
-    detector_report: dict[str, Any] = {
-        "source_column": RAW_TAIL_ANGLE if capture else DETECTOR_SOURCE_COLUMN,
-        "unresolved": reasons,
-        "coverage_column": DETECTOR_COVERAGE_COLUMN,
-        "minimum_valid_tail_fraction": config.minimum_valid_tail_fraction,
+    detector_report.update({
         "shared_across_metrics": True,
         "applies_to_metrics": sorted(METRIC_IDS.values()),
-        "envelope_max_window_samples": envelope_max_samples,
-        "envelope_min_window_samples": envelope_min_samples,
-        "envelope_threshold_rad_per_ms": config.envelope_threshold_rad_per_ms,
-        "bout_amplitude_threshold_rad_per_ms": (
-            config.bout_amplitude_threshold_rad_per_ms
-        ),
         "movement_fraction": (
             float(np.mean(moving[valid])) if bool(np.any(valid)) else None
         ),
@@ -894,7 +959,7 @@ def build_candidate_movement_state(
             epoch_ms=epoch_ms,
         ) if clock is None or clock["alignment"]["status"] == "available"
         else {"status": "alignment_unavailable", "issues": clock["alignment"]["issues"]},
-    }
+    })
 
     metric_state = (metric_path.stat().st_size, metric_path.stat().st_mtime_ns)
     if (
@@ -918,6 +983,11 @@ def build_candidate_movement_state(
         staged_summary = staging_root / summary_path.name
         staged_completion = staging_root / completion_path.name
         table = pa.Table.from_pandas(movement, preserve_index=False)
+        if capture:
+            table = table.replace_schema_metadata({
+                **(table.schema.metadata or {}),
+                b"tracking_support_version": TRACKING_SUPPORT_VERSION.encode("ascii"),
+            })
         pq.write_table(
             table,
             staged_output,
@@ -928,16 +998,16 @@ def build_candidate_movement_state(
         output_hash = sha256_file(staged_output)
         summary = {
             "recipe": source.movement_recipe,
-            "scientific_status": "candidate_development",
+            "scientific_status": "selected_shared_detector" if capture else "candidate_development",
             "paper_approved": False,
             "recording_id": recording_id,
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-            "config": asdict(config),
+            "config": settings,
             "metric_source_recipe": source.metric_recipe,
             **({"capture_clock": candidate_summary["capture_clock"],
                 "tracking_support_version": candidate_summary["tracking_support_version"]}
                if source.metric_recipe == CAPTURE_METRIC_RECIPE else {}),
-            "resolved_smoothing_window_samples": smoothing_samples,
+            **({} if capture else {"resolved_smoothing_window_samples": smoothing_samples}),
             "median_adjacent_frame_interval_ms": median_interval_ms,
             "detector": detector_report,
             "known_limitations": [
@@ -945,10 +1015,7 @@ def build_candidate_movement_state(
                 "outcomes are metric-independent by construction.",
                 "Bouts are inferred from tracked angles. Blinded video scoring "
                 "is needed to establish physical onset and offset accuracy.",
-                "Historical windows and durations were frame counts at an "
-                "assumed 700 FPS; here they are applied as milliseconds of "
-                "measured time.",
-                "Threshold sensitivity and blinded/manual validation remain required.",
+                "Numerically supported tracking can include rapid excursions of the reconstructed tail.",
             ],
             "artifact": {
                 "path": str(output_path.resolve()),
@@ -962,10 +1029,12 @@ def build_candidate_movement_state(
                     "path": str(metric_path),
                     "sha256": marker["metrics_sha256"],
                     "recipe": source.metric_recipe,
+                    "summary_sha256": marker["summary_sha256"],
                 },
                 "protocol": intake_artifacts["protocol"],
             },
         }
+        staged_files = [(staged_output, output_path)]
         write_json_atomic(staged_summary, summary)
         summary_hash = sha256_file(staged_summary)
         write_json_atomic(
@@ -978,12 +1047,16 @@ def build_candidate_movement_state(
                 "summary_sha256": summary_hash,
             },
         )
+        if (json.loads(candidate_marker_path.read_text(encoding="utf-8")) != marker
+                or sha256_file(candidate_summary_path) != marker["summary_sha256"]
+                or (metric_path.stat().st_size, metric_path.stat().st_mtime_ns) != metric_state):
+            raise RuntimeError("Candidate metric generation changed during movement publication.")
         publish_transaction(
-            (
-                (staged_output, output_path),
+            [
+                *staged_files,
                 (staged_summary, summary_path),
                 (staged_completion, completion_path),
-            ),
+            ],
             staging_root,
             overwrite=overwrite,
         )
@@ -1082,12 +1155,12 @@ def build_movement_sensitivity_report(
         project_dir
         / "Quality checks"
         / recording_id
-        / "movement-smoothing-sensitivity-capture.json"
+        / "movement-smoothing-sensitivity-grid700.json"
     )
     completion_path = (
         project_dir
         / "Metadata"
-        / f"{recording_id}_movement-smoothing-sensitivity-capture_complete.json"
+        / f"{recording_id}_movement-smoothing-sensitivity-grid700_complete.json"
     )
     if any(path.exists() for path in (summary_path, completion_path)) and not overwrite:
         raise FileExistsError("Movement smoothing sensitivity output already exists.")
@@ -1138,7 +1211,8 @@ def build_movement_sensitivity_report(
         *CANDIDATE_COLUMNS,
     ]
     if source.metric_recipe == CAPTURE_METRIC_RECIPE:
-        columns.append(RAW_TAIL_ANGLE)
+        columns.extend([RAW_TAIL_ANGLE, RAW_DISTAL_SPEED_COLUMN, DETECTOR_VALID_COLUMN,
+                        BOUT_ID_COLUMN, ENVELOPE_COLUMN])
     frames = pq.read_table(metric_path, columns=columns).to_pandas()
     protocol = pq.read_table(protocol_path).to_pandas()
     from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import verify_capture_metric_clock
@@ -1150,6 +1224,14 @@ def build_movement_sensitivity_report(
         aligned_protocol,
         smoothing_windows_ms=smoothing_windows_ms,
     )
+    valid, moving, bout_ids = _selected_movement(frames)
+    selected = {
+        "id": SHARED_DETECTOR_ID,
+        "settings": selected_detector_settings(),
+        "valid_fraction": float(np.mean(valid)),
+        "movement_fraction": float(np.mean(moving[valid])) if np.any(valid) else None,
+        "bout_count": int(bout_ids.max()),
+    }
     if sha256_file(metric_path) != marker["metrics_sha256"]:
         raise RuntimeError("Candidate metric artifact changed during sensitivity analysis.")
     protocol_stat = protocol_path.stat()
@@ -1161,16 +1243,18 @@ def build_movement_sensitivity_report(
         raise RuntimeError("Protocol artifact changed during sensitivity analysis.")
 
     payload = {
-        "recipe": "movement-smoothing-sensitivity-capture",
+        "recipe": "movement-smoothing-sensitivity-grid700",
         "scientific_status": "candidate_development",
         "recording_id": recording_id,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "smoothing_windows_ms": list(smoothing_windows_ms),
+        "selected_reference": selected,
+        "comparison_detector_id": LEGACY_DETECTOR_ID,
         "results": results,
         "interpretation_limits": [
-            "Thresholds are recalibrated independently for each smoothing variant.",
+            "The smoothing windows vary the earlier raw-boundary detector with its historical thresholds.",
             "This report measures sensitivity, not metric accuracy.",
-            "One fish cannot determine the approved smoothing or detector.",
+            "The selected reference uses the frozen 40 Hz detector on the same recording.",
         ],
         "inputs": {
             "candidate_metrics": {
@@ -1192,7 +1276,7 @@ def build_movement_sensitivity_report(
             staged_completion,
             {
                 "status": "complete",
-                "recipe": "movement-smoothing-sensitivity-capture",
+                "recipe": "movement-smoothing-sensitivity-grid700",
                 "recording_id": recording_id,
                 "summary_sha256": summary_hash,
             },

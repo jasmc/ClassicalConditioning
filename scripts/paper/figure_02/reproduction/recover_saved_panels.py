@@ -75,7 +75,7 @@ def load_delay(project: Path):
 
 
 def load_trace(project: Path):
-    outcomes, summary = load_cohort_trial_outcomes(project, "all3sTrace-full-exploratory")
+    outcomes, summary = load_cohort_trial_outcomes(project, "all3sTrace-full-exploratory", metric_recipe="tail-candidate-corrected")
     cohort = load_cohort_manifest(project, "all3sTrace-full-exploratory")
     cohort = cohort.loc[cohort.primary_included.eq(True)].copy()
     inputs = [artifact(project / "Processed data/Cohorts/all3sTrace-full-exploratory/cohort-trial-outcomes.parquet")]

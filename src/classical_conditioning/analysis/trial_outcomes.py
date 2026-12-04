@@ -19,13 +19,14 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from classical_conditioning.preprocessing.frame_clock import (
-    CAPTURE_TIME, METRIC_RECIPE as CAPTURE_METRIC_RECIPE, event_edge_status, frame_clock, verify_frame_identity,
+    CAPTURE_TIME, METRIC_RECIPE as CAPTURE_METRIC_RECIPE, attach_grid_onset_status, event_edge_status, frame_clock, verify_frame_identity,
 )
 from classical_conditioning.analysis.bout_vigor import VIGOR_SAMPLE_POLICY
 
 from classical_conditioning.analysis.movement_state import (
     CandidateMetricSource,
     DETECTOR_COLUMNS,
+    LEGACY_DETECTOR_ID,
     METRIC_IDS,
     SHARED_DETECTOR_ID,
     resolve_candidate_metric_source,
@@ -170,8 +171,9 @@ def aggregate_trial_outcomes(
     identity: dict[str, str],
     experiment_name: str,
     config: TrialOutcomeConfig | None = None,
+    detector_id: str = SHARED_DETECTOR_ID,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Calculate half-open native capture windows without population aggregation."""
+    """Calculate half-open capture-time windows without population aggregation."""
     config = config or trial_outcome_config_for_experiment(experiment_name)
     required_frames = {
         "FrameID",
@@ -240,7 +242,9 @@ def aggregate_trial_outcomes(
         event_start = int(event.Beg)
         missing_alignment = None
         if CAPTURE_TIME in frames:
-            status, _ = event_edge_status(frame_ids, time_ms, event_start - epoch_ms)
+            status = getattr(event, "GridOnsetStatus", None)
+            if status is None:
+                status, _ = event_edge_status(frame_ids, time_ms, event_start - epoch_ms)
             if int(event.End) <= event_start:
                 missing_alignment = "invalid_logged_event_interval"
             elif status != "supported":
@@ -298,7 +302,7 @@ def aggregate_trial_outcomes(
                         trial_spec.catch if trial_spec is not None else None
                     ),
                     "metric_id": metric_id,
-                    "detector_id": SHARED_DETECTOR_ID,
+                    "detector_id": detector_id,
                     "vigor_sample_policy": VIGOR_SAMPLE_POLICY,
                     "baseline_total_activity": _finite_mean(
                         baseline_values,
@@ -469,7 +473,8 @@ def _verify_inputs(
         clock = verify_capture_metric_clock(project_dir, recording_id, candidate_summary, require_alignment=True, movement_summary=movement_summary)
         if movement_summary.get("capture_clock") != clock:
             raise ArtifactIntegrityError("Movement and metric artifacts use different capture clocks.")
-        capture_clock = {"capture_alignment": clock["alignment"]["sha256"]}
+        capture_clock = {"capture_alignment": clock["alignment"]["sha256"],
+                         "tracking_support_version": SHARED_DETECTOR_ID}
     return (
         recording_name,
         frame_path,
@@ -584,6 +589,11 @@ def build_candidate_trial_outcomes(
     frames = pq.read_table(frame_path).to_pandas()
     movement = pq.read_table(movement_path).to_pandas()
     protocol = pq.read_table(protocol_path).to_pandas()
+    if "capture_alignment" in input_hashes:
+        from classical_conditioning.preprocessing.corrected_frame_preprocessing import ALIGNMENT_NAME
+
+        protocol = attach_grid_onset_status(protocol, protocol_path.with_name(ALIGNMENT_NAME),
+                                            input_hashes["capture_alignment"])
     # Derive trial metrics and their coverage from the same verified inputs.
     outcomes, coverage = aggregate_trial_outcomes(
         frames,
@@ -592,6 +602,7 @@ def build_candidate_trial_outcomes(
         identity=identity,
         experiment_name=experiment_name,
         config=config,
+        detector_id=SHARED_DETECTOR_ID if source.metric_recipe == CAPTURE_METRIC_RECIPE else LEGACY_DETECTOR_ID,
     )
 
     output_dir = project_dir / "Processed data" / recording_id

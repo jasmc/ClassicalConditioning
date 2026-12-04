@@ -37,7 +37,7 @@ The command reports named stages on stderr. A normal candidate run performs:
 ```text
 full source inventory and hashed status ledger
   -> intake (one raw triplet per recording)
-  -> native-frame capture-time preprocessing
+  -> per-fish reconstructed capture time and common 700 Hz grid
   -> candidate activity metrics
   -> shared movement/bout state
   -> temporal profiles
@@ -232,15 +232,26 @@ partial rebuild. Their required order is:
 5. `candidate-trial-outcomes`
 6. `compare-candidate-metrics`
 
-All stages use the native capture clock for new analysis. Use a fresh output directory for a new scientific generation. The camera, tracking and protocol intake records retain their original identities. Capture-specific frame, movement, temporal and trial tables carry distinct identities. Existing arrival-clock runs and frozen figure inputs remain historical evidence.
+New runs fit the native capture clock and interpolate tracking geometry on a per-recording 700 Hz grid before calculating derivatives and bouts. The grid phase stays fixed across trials and gaps. Grid rows carry their interpolation support. Logged CS and US timestamps retain their recorded values. Use a fresh output directory for a new scientific generation. The camera, tracking and protocol intake records retain their original identities. Grid-specific frame, movement, temporal and trial tables carry distinct identities from native capture runs. Existing arrival-clock runs and frozen figure inputs remain historical evidence.
+
+Standard recording runs score the [frozen 40 Hz bout detector and within-bout SG vigor](../paper/methods/activity-and-bouts.md#standard-recording-bout-detector) on continuous tracking across processing batches. Quiet or unsupported frames have undefined reported vigor. Detector-valid time supplies the denominator for movement occupancy.
 
 For timing QC, inspect the capture preprocessing summary for the reference frame, cadence, supported range and held-out fit checks. Check the stimulus-alignment sidecar for event membership before interpreting event-aligned results. A poor relative fit prevents clock-dependent analysis. A usable cadence can still have insufficient alignment evidence for a stimulus window. The [scientific clock definition](../paper/methods/activity-and-bouts.md#frame-clock-for-new-analyses) explains the distinction.
 
+The movement stage writes a generation-specific bout-confirmation ledger beside
+the movement table. Each row links a confirmation to a candidate raw interval
+or gives the reason it could not be resolved. Frame and capture-time endpoints
+are inclusive. Confirmations can share a final bout ID, and a confirmation can
+link to several raw intervals. Join that ID to the movement table for the
+final bout extent. The movement summary binds the ledger's recipe and hash.
+Resume verifies the ledger and rebuilds the movement stage if it is missing or
+changed.
+
 ### Capture-clock inputs for pooled paper heatmaps
 
-The supported population heatmap command reads the verified temporal profiles for the selected cohort. For the paper panel's direct one-second log-vigor bin estimator, use `classical_conditioning.figures.pooled_log_heatmap.analyze_recording(project, recording_id)` on a completed capture run. It returns the displayed CS-by-bin matrix, eligible frame counts and source hashes. Pass the bin tables to `pool_equal_fish` to give each contributing fish equal weight in a bin. This operation pools measurements by elapsed seconds and works with native camera rates.
+The supported population heatmap command reads the verified temporal profiles for the selected cohort. For the paper panel's direct one-second log-vigor bin estimator, use `classical_conditioning.figures.pooled_log_heatmap.analyze_recording(project, recording_id)` on a completed grid run. It returns the displayed CS-by-bin matrix, eligible frame counts and source hashes. Pass the bin tables to `pool_equal_fish` to give each contributing fish equal weight in a bin. See the [panel reminder](../paper/figures/figure-02/current-methods.md#bring-up-when-reviewing-panels-ac) for the intensity denominator and contributing fish.
 
-The version-specific paper reproduction scripts call `reproduce_historical_recording` with their archived recipe and source names. Use new capture run and figure identities when regenerating scientific results.
+The version-specific paper reproduction scripts call `reproduce_historical_recording` with their archived recipe and source names. Use new grid run and figure identities when regenerating scientific results.
 
 ## Where to continue reading
 

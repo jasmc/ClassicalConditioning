@@ -1,4 +1,4 @@
-"""Associate smoothed-angle movement confirmations with native raw-angle excursions."""
+"""Associate smoothed-angle movement confirmations with unsmoothed angle excursions."""
 
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ def raw_groups(deviation, supported, time, interval_ms, noise):
 
 
 def resolve_raw_bouts(angle, time, interval_ms, raw_valid, confirmation_valid,
-                      envelope, confirmation_ids):
+                      envelope, confirmation_ids, *, audit=None):
     """Count connected supported raw excursions once, regardless of confirming peaks."""
     starts, ends = runs(confirmation_ids > 0)
     quiet = confirmation_valid & (envelope < np.deg2rad(1)) & (confirmation_ids == 0)
@@ -49,12 +49,16 @@ def resolve_raw_bouts(angle, time, interval_ms, raw_valid, confirmation_valid,
         if rest.size <= 500:
             unknown[start:end] = True
             reasons["insufficient_quiet"] += 1
+            if audit is not None:
+                audit.append((start, end, None, None, "insufficient_quiet"))
             continue
         center = np.median(rest)
         noise = 1.4826 * np.median(np.abs(rest - center))
         if not np.isfinite(noise) or noise <= 0:
             unknown[start:end] = True
             reasons["undefined_noise"] += 1
+            if audit is not None:
+                audit.append((start, end, None, None, "undefined_noise"))
             continue
         groups = raw_groups(angle[lo:hi] - center, raw_valid[lo:hi],
                             time[lo:hi], interval_ms, noise)
@@ -63,6 +67,8 @@ def resolve_raw_bouts(angle, time, interval_ms, raw_valid, confirmation_valid,
         if not matches:
             unknown[start:end] = True
             reasons["no_raw_match"] += 1
+            if audit is not None:
+                audit.append((start, end, None, None, "no_raw_match"))
             continue
         for a, b in matches:
             if (a - lo < margin or hi - b < margin or end > hi
@@ -70,8 +76,12 @@ def resolve_raw_bouts(angle, time, interval_ms, raw_valid, confirmation_valid,
                     or not confirmation_valid[a:b].all()):
                 unknown[min(a, start):max(b, end)] = True
                 reasons["censored_interval"] += 1
+                status = "censored_interval"
             else:
                 moving[a:b] = True
+                status = "resolved"
+            if audit is not None:
+                audit.append((start, end, a, b, status))
 
     # Resolve the union first. An incomplete local estimate cannot erase a
     # supported raw interval supplied by another confirmation of the same swim.

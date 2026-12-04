@@ -134,20 +134,20 @@ class ExampleTraceTests(unittest.TestCase):
             for table in (corrected, metrics):
                 table["CaptureTimeMs"] = table["AbsoluteTime"].astype(float)
                 table["CaptureEpochMs"] = 0
-            corrected_path = root / "frame_preprocessed_capture.parquet"
-            metrics_path = root / "frame_activity_candidates-capture.parquet"
+            corrected_path = root / "frame_preprocessed_grid700.parquet"
+            metrics_path = root / "frame_activity_candidates-grid700.parquet"
             protocol_path = root / "stimulus_events.parquet"
             quality = project / "Quality checks" / "fish-1"
             quality.mkdir(parents=True)
-            (quality / "candidate-capture_activity_summary.json").write_text("{}", encoding="utf-8")
-            movement_path = root / "movement_state_candidates-capture.parquet"
+            (quality / "candidate-grid700_activity_summary.json").write_text("{}", encoding="utf-8")
+            movement_path = root / "movement_state_candidates-grid700.parquet"
             metrics[["FrameID", "AbsoluteTime", "CaptureTimeMs", "CaptureEpochMs"]].assign(valid=True, moving=True, bout_id=1).to_parquet(movement_path, index=False)
             for path, frame in (
                 (corrected_path, corrected), (metrics_path, metrics),
                 (protocol_path, protocol),
             ):
                 pq.write_table(pa.Table.from_pandas(frame, preserve_index=False), path)
-            alignment_path = root / "capture_stimulus_alignment.parquet"
+            alignment_path = root / "grid700_stimulus_alignment.parquet"
             onsets = pd.DataFrame({"type": ["Cycle"]*2, "event": [1, 2],
                                    "edge": ["onset"]*2, "status": ["supported"]*2})
             onsets.to_parquet(alignment_path, index=False)

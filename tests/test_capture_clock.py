@@ -13,6 +13,7 @@ from classical_conditioning.intake import _read_chunks, _schema_for, intake_reco
 from classical_conditioning.preprocessing.candidate_metric_kernel import CANDIDATE_COLUMNS
 from classical_conditioning.preprocessing.corrected_frame_preprocessing import (
     CorrectedPreprocessConfig,
+    build_corrected_preprocessing,
     calculate_corrected_frames,
 )
 from classical_conditioning.preprocessing.frame_clock import (
@@ -136,6 +137,63 @@ class CaptureClockTests(unittest.TestCase):
             with self.assertRaises(ArtifactIntegrityError):
                 verify_frame_identity(frame, replacement)
 
+    def test_grid_preprocessing_keeps_one_phase_across_chunks_and_tracking_gaps(self):
+        with tempfile.TemporaryDirectory() as root:
+            raw, output = Path(root) / "raw", Path(root) / "output"
+            raw.mkdir()
+            name, record = "20221115_07_delay_blue-1_test_6dpf", "20221115_07"
+            cam = camera().iloc[:CAPTURE_STARTUP_ROWS + 4_000]
+            fitted = fit_native_capture_clock(cam)
+            cam.to_csv(raw / f"{name}_cam.txt", index=False, sep=" ")
+            ids = cam.FrameID.to_numpy()
+            removed = ids[-2_010:-2_000]
+            available = ids[~np.isin(ids, removed)]
+            value = (available - ids[0]) / 100_000.0
+            tracking = {"FrameID": available}
+            for point in range(16):
+                tracking.update({f"x{point}": point, f"y{point}": point * value,
+                                 f"angle{point}": value})
+            pd.DataFrame(tracking).to_csv(raw / f"{name}_mp tail tracking.txt", index=False, sep=" ")
+            gap_stamp = int(cam.AbsoluteTime.iloc[-2_005])
+            (raw / f"{name}_stim control.txt").write_text(
+                f"Type Beg End\nCycle {gap_stamp} {gap_stamp + 200}\n"
+            )
+            intake = intake_recordings(raw, output, recording_ids=(record,))
+            self.assertEqual(intake.completed, (record,), intake.failed)
+            data = output / "Processed data" / record
+            native_path = data / "frame_preprocessed_capture.parquet"
+            native_path.write_bytes(b"existing native generation")
+            def read_grid(batch_size, overwrite):
+                result = build_corrected_preprocessing(output, record, experiment_name="allDelay",
+                                                      batch_size=batch_size, overwrite=overwrite)
+                return pd.read_parquet(result.frames_path, columns=[
+                    "FrameID", CAPTURE_TIME, "SourceFrameLeft", "SourceFrameRight",
+                    "SourceRightWeight", "angle0", "y1", "derivative_valid",
+                ])
+            grid = read_grid(1_071, False)
+            pd.testing.assert_frame_equal(grid, read_grid(703, True), check_exact=True)
+            self.assertEqual(native_path.read_bytes(), b"existing native generation")
+            times = grid[CAPTURE_TIME].to_numpy()
+            np.testing.assert_allclose(times, grid.FrameID.to_numpy() * (1_000 / 700),
+                                       atol=1e-10, rtol=0)
+            left = grid.SourceFrameLeft.to_numpy()
+            right = grid.SourceFrameRight.to_numpy()
+            weight = grid.SourceRightWeight.to_numpy()
+            self.assertTrue(np.isin(left, available).all() and np.isin(right, available).all())
+            self.assertTrue(np.isin(right - left, [0, 1]).all())
+            self.assertTrue(((0 <= weight) & (weight <= 1)).all())
+            self.assertGreater(np.count_nonzero((weight > 0) & (weight < 1)), 100)
+            expected_time = fitted.offsets(left) + weight * (right - left) * fitted.cadence.interval_ms
+            np.testing.assert_allclose(times, expected_time, rtol=0, atol=1e-8)
+            expected_value = ((left - ids[0]) + weight * (right - left)) / 100_000
+            np.testing.assert_allclose(grid.angle0, expected_value, atol=1e-7)
+            np.testing.assert_allclose(grid.y1, expected_value, atol=1e-7)
+            gaps = np.flatnonzero(np.diff(grid.FrameID) > 1)
+            self.assertEqual(len(gaps), 1)
+            self.assertFalse(grid.derivative_valid.iloc[gaps[0] + 1])
+            ledger = pd.read_parquet(data / "grid700_stimulus_alignment.parquet")
+            self.assertEqual(ledger.loc[ledger.edge.eq("onset"), "status"].item(), "tracking_gap")
+
     def test_truncated_camera_tail_aborts_intake_with_recording_identity(self):
         with tempfile.TemporaryDirectory() as root:
             location = Path(root)
@@ -195,12 +253,12 @@ class CaptureClockTests(unittest.TestCase):
             with self.assertRaisesRegex(CaptureAlignmentUnavailable, "stimulus_timestamp_precision_coarser_than_ms"):
                 run_candidate_development_pipeline(output, (record,), analysis_id="coarse")
             data = output / "Processed data" / record
-            self.assertTrue((data / "frame_activity_candidates-capture.parquet").is_file())
-            self.assertTrue((data / "movement_state_candidates-capture.parquet").is_file())
-            self.assertFalse((data / "candidate_temporal_outcomes-capture.parquet").exists())
-            self.assertFalse((data / "candidate-trial-outcomes-capture.parquet").exists())
-            ledger = pd.read_parquet(data / "capture_stimulus_alignment.parquet")
+            self.assertTrue((data / "frame_activity_candidates-grid700.parquet").is_file())
+            self.assertTrue((data / "movement_state_candidates-grid700.parquet").is_file())
+            self.assertFalse((data / "candidate_temporal_outcomes-grid700.parquet").exists())
+            self.assertFalse((data / "candidate-trial-outcomes-grid700.parquet").exists())
+            ledger = pd.read_parquet(data / "grid700_stimulus_alignment.parquet")
             self.assertTrue(ledger["status"].eq("alignment_unavailable").all())
             self.assertTrue(ledger["capture_first_id"].isna().all())
-            meta = json.loads((output / "Quality checks" / record / "capture_preprocessing_summary.json").read_text())
+            meta = json.loads((output / "Quality checks" / record / "grid700_preprocessing_summary.json").read_text())
             self.assertEqual(meta["capture_clock"]["alignment"]["status"], "unavailable")

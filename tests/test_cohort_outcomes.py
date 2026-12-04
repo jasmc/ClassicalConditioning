@@ -22,8 +22,8 @@ from classical_conditioning.analysis.inference.model_input import load_authentic
 from classical_conditioning.analysis.trial_outcomes import trial_outcome_settings_for_experiment
 from classical_conditioning.artifacts import sha256_file
 from classical_conditioning.config.trial_map import trial_map_sha256
-from classical_conditioning.cohort import freeze_cohort_manifest
-from classical_conditioning.exceptions import ArtifactIntegrityError
+from classical_conditioning.cohort import freeze_cohort_manifest, load_cohort_manifest, logical_cohort_hash
+from classical_conditioning.exceptions import ArtifactIntegrityError, ConfigurationError
 
 
 METRIC = "tail_length_weighted_angular_l1"
@@ -75,7 +75,7 @@ def write_authenticated_trial_outcomes(
     config: dict | None = None,
 ) -> None:
     route = resolve_candidate_metric_source(
-        metric_recipe="tail-candidate-capture"
+        metric_recipe="tail-candidate-grid700"
     )
     outcomes_path = (
         project_dir / "Processed data" / recording_id / route.trial_outcomes_name
@@ -138,6 +138,49 @@ def cohort_outcomes_fixture() -> pd.DataFrame:
 
 
 class AnalysisEligibilityTests(unittest.TestCase):
+    def test_existing_native_cohort_is_readable_only_by_its_explicit_recipe(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            project = Path(temporary_directory)
+            freeze_cohort_manifest(project, reviewed_cohort(), cohort_id="paper", policy_id="technical")
+            cohort_hash = logical_cohort_hash(load_cohort_manifest(project, "paper"))
+            outputs = project / "Processed data" / "Cohorts" / "paper"
+            qc = project / "Quality checks"
+            meta = project / "Metadata"
+            source = project / "Processed data" / "recording-a"
+            source.mkdir(parents=True)
+            (qc / "recording-a").mkdir(parents=True)
+            trial = "candidate-trial-outcomes-capture"
+            cohort = "cohort-trial-outcomes-capture"
+            metric_recipe = "tail-candidate-capture"
+            rows = cohort_outcomes_fixture().assign(cohort_hash=cohort_hash)
+            rows.to_parquet(source / f"{trial}.parquet")
+            rows.to_parquet(outputs / f"{cohort}.parquet")
+            pd.DataFrame({"fish_id": ["fish-a", "fish-b"]}).to_parquet(outputs / "cohort-sample-flow-capture.parquet")
+            source_hash = sha256_file(source / f"{trial}.parquet")
+            source_summary = qc / "recording-a" / f"{trial}_summary.json"
+            source_summary.write_text(json.dumps({
+                "recipe": trial, "experiment": "allDelay", "artifacts": {"outcomes": {"sha256": source_hash}},
+                "trial_map_sha256": trial_map_sha256("allDelay"), "config": trial_outcome_settings_for_experiment("allDelay"),
+            }))
+            (meta / f"recording-a_{trial}_complete.json").write_text(json.dumps({
+                "status": "complete", "recipe": trial, "recording_id": "recording-a",
+                "artifact_sha256": {"outcomes": source_hash}, "summary_sha256": sha256_file(source_summary),
+            }))
+            summary_path = qc / "Cohorts" / "paper" / f"{cohort}_summary.json"
+            identity = {"cohort_id": "paper", "cohort_hash": cohort_hash, "recipe": cohort}
+            summary_path.write_text(json.dumps({**identity, "metric_recipe": metric_recipe,
+                "inputs": {"recording-a": {"recipe": trial, "sha256": source_hash}}}))
+            (meta / f"paper_{cohort}_complete.json").write_text(json.dumps({
+                **identity, "status": "complete", "summary_sha256": sha256_file(summary_path),
+                "artifact_sha256": {"outcomes": sha256_file(outputs / f"{cohort}.parquet"),
+                                    "sample_flow": sha256_file(outputs / "cohort-sample-flow-capture.parquet")},
+            }))
+            loaded, _ = load_cohort_trial_outcomes(project, "paper", metric_recipe=metric_recipe)
+            self.assertEqual(list(loaded.trial_number), list(rows.trial_number))
+            with self.assertRaises(FileNotFoundError):
+                load_cohort_trial_outcomes(project, "paper")
+            with self.assertRaisesRegex(ConfigurationError, "producing revision"):
+                build_cohort_trial_outcomes(project, cohort_id="paper", metric_recipe=metric_recipe, overwrite=True)
     def test_cohort_boundary_excludes_fish_once_and_preserves_flow(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             project_dir = Path(temporary_directory)
@@ -192,7 +235,7 @@ class AnalysisEligibilityTests(unittest.TestCase):
                 cohort_outcomes_fixture().drop(columns=["cohort_id", "cohort_hash"]),
             )
             build_cohort_trial_outcomes(project_dir, cohort_id="paper")
-            route = resolve_candidate_metric_source(metric_recipe="tail-candidate-capture")
+            route = resolve_candidate_metric_source(metric_recipe="tail-candidate-grid700")
             summary_path = (
                 project_dir / "Quality checks" / "recording-a" / route.trial_summary_name
             )

@@ -1,0 +1,77 @@
+{
+  "id": "shared-routine-swim-bouts-40hz-20261204",
+  "date": "2026-12-04",
+  "status": "author-selected and frozen",
+  "scope": "Shared offline bout segmentation for routine larval swimming on the supported 700 Hz grid; within-bout SG follows the existing vigor lock.",
+  "author_instruction": "let’s keep 40 Hz, 2°/ms and merge 20.",
+  "selected_column_hz": 40,
+  "settings": {
+    "effective_lowpass_hz": 40,
+    "threshold_deg_per_ms": 2,
+    "gap_first_minus_previous_last_strictly_less_than": 20,
+    "minimum_last_minus_first": 40,
+    "min_internal_peak_deg_per_ms": 1,
+    "grid_hz": 700,
+    "spatial_distal_radians": "(H15 + mean(H13,H14,H15))/2 on valid tracking, cumulative headings zero-based",
+    "butterworth_order_per_pass": 3,
+    "passes": "forward and backward, SOS, degrees",
+    "effective_cutoff_definition": "two-pass half power",
+    "one_pass_hz": 46.1615474512,
+    "odd_pad_nodes": 12,
+    "minimum_filterable_run_nodes": 14,
+    "speed": "float32 filtered angle, absolute adjacent difference times 0.7; first speed zero",
+    "envelope": "centered full maximum, i-10 through i+9, no baseline subtraction",
+    "boundaries": "first and last eligible nodes forced inactive; final accepted envelope runs; no secondary refinement",
+    "vigor": "separate cubic 7-node SG on spatial radians, wrapped first difference, rad/ms; require supported i-4 through i+3 inside same bout"
+  },
+  "software": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1"
+  },
+  "repository_sha256": {
+    "records/frozen-analyses/shared/bout-detector-20261204/detector.py": "cdf25d4a4e753acd411ccc0c2ec224c92a388689cd01c60c7fcc077ae175ddba",
+    "records/frozen-analyses/shared/bout-detector-20261204/verification.json": "ad9df69afbda5c8d4cc8c262851b72ac47fdf370f7a30bb000a2df86c6f1d3f9",
+    "records/scientific-evidence/audits/2026-12-04-butterworth-bout-pipeline.md": "4276d19352f986f66ff954265e4eed60b1d5509a9a5a33e15e2dda27798ffe43",
+    "scripts/workflows/metrics/verify_butterworth_bout_freeze.py": "f4aab2ecb935a09c4fcea447b459e0a4b1721a9cd1099cfbc9a61c4cbf99a2c1"
+  },
+  "evidence": {
+    "volume": "JOAQUIM",
+    "snapshot": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\shared\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+    "inventory_sha256": "a78757bc7b219c2fdcd27da69ebcd53f1ff8290e6b2f3e6257195a4e33683fbc",
+    "review_html": "bw60-max-only-merge-10-vs-20/index.html",
+    "selected_outputs": "selected-full-blocks/*.npz",
+    "replay": "Use the project Python environment to run scripts/workflows/metrics/verify_butterworth_bout_freeze.py with the snapshot directory as its argument."
+  },
+  "verification": {
+    "extent": "five full blocks and all 26 review excerpts",
+    "excerpt_groups": {
+      "Other original": {
+        "moving": 10462,
+        "supported": 32200,
+        "clear": 1669,
+        "baseline": 0,
+        "sg_vigor_nodes": 10128,
+        "unique_events": 53
+      },
+      "Noise": {
+        "moving": 507,
+        "supported": 2800,
+        "clear": 0,
+        "baseline": 0,
+        "sg_vigor_nodes": 486,
+        "unique_events": 3
+      },
+      "Synthetic gap": {
+        "moving": 247,
+        "supported": 1308,
+        "clear": 0,
+        "baseline": 0,
+        "sg_vigor_nodes": 237,
+        "unique_events": 2
+      }
+    },
+    "production_regression_tests": "31 unit tests passed for grid, capture clock, earlier raw boundaries and trial outcomes"
+  },
+  "limitations": "Four fish; selected excerpts; 12 and 17 are author-identified noise, 26 a synthetic gap. Biological accuracy and paper-scale performance remain unestablished. Production migration, cohort decisions and panel regeneration are outside this method freeze."
+}

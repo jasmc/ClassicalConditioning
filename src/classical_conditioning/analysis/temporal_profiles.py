@@ -20,7 +20,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from classical_conditioning.preprocessing.frame_clock import (
-    CAPTURE_TIME, METRIC_RECIPE as CAPTURE_METRIC_RECIPE, event_edge_status,
+    CAPTURE_TIME, METRIC_RECIPE as CAPTURE_METRIC_RECIPE, attach_grid_onset_status, event_edge_status,
     frame_clock, frame_time_columns, verify_frame_identity,
 )
 from classical_conditioning.analysis.bout_vigor import mask_bout_vigor, VIGOR_SAMPLE_POLICY
@@ -34,6 +34,7 @@ from classical_conditioning.artifacts import (
 )
 from classical_conditioning.analysis.movement_state import (
     DETECTOR_COLUMNS,
+    LEGACY_DETECTOR_ID,
     METRIC_IDS,
     SHARED_DETECTOR_ID,
     resolve_candidate_metric_source,
@@ -41,6 +42,7 @@ from classical_conditioning.analysis.movement_state import (
 from classical_conditioning.config import get_trial_block_lookup
 from classical_conditioning.config.trial_map import trial_map_sha256
 from classical_conditioning.preprocessing.candidate_metric_kernel import CANDIDATE_COLUMNS
+from classical_conditioning.preprocessing.bout_detector import RAW_DISTAL_SPEED_COLUMN, SELECTED_SPEED_COLUMN
 
 @dataclass(frozen=True)
 class TemporalProfileConfig:
@@ -200,6 +202,7 @@ def aggregate_event_profiles(
     config: TemporalProfileConfig,
     block_lookup: dict[tuple[str, int], str] | None = None,
     movement_state: pd.DataFrame | None = None,
+    detector_id: str = SHARED_DETECTOR_ID,
 ) -> pd.DataFrame:
     """Aggregate continuous candidate activity into trial-relative time bins."""
     if config.window_start_s >= config.window_end_s:
@@ -235,7 +238,11 @@ def aggregate_event_profiles(
         column: frames[column].to_numpy(dtype=np.float64)
         for column in CANDIDATE_COLUMNS
     }
-    physical_metric_values = {column: values.copy() for column, values in metric_values.items()}
+    physical_metric_values = dict(metric_values)
+    if RAW_DISTAL_SPEED_COLUMN in frames:
+        # A supported quiet frame has no reported bout vigor. Its physical
+        # coverage still contributes to the denominator used for recording QC.
+        physical_metric_values[SELECTED_SPEED_COLUMN] = frames[RAW_DISTAL_SPEED_COLUMN].to_numpy(dtype=float)
     # One shared segmentation serves every metric, so bout-derived outcomes are
     # metric-independent: they differ across metric rows only in that the raw
     # intensity averaged inside those bouts differs.
@@ -316,7 +323,9 @@ def aggregate_event_profiles(
         start_index = int(np.searchsorted(absolute_time, window_start_ms, side="left"))
         end_index = int(np.searchsorted(absolute_time, window_end_ms, side="left"))
         if CAPTURE_TIME in frames:
-            status, _ = event_edge_status(frame_ids, absolute_time, event_offset_ms)
+            status = getattr(event, "GridOnsetStatus", None)
+            if status is None:
+                status, _ = event_edge_status(frame_ids, absolute_time, event_offset_ms)
             if status != "supported" or int(event.End) <= event_start_ms:
                 end_index = start_index
         relative_seconds = (
@@ -504,7 +513,7 @@ def aggregate_event_profiles(
                         ),
                         "Metric ID": metric_id,
                         "Movement detector ID": (
-                            SHARED_DETECTOR_ID
+                            detector_id
                             if shared_movement is not None
                             else None
                         ),
@@ -712,6 +721,8 @@ def build_candidate_temporal_profiles(
         "DeltaTimeMs",
         *CANDIDATE_COLUMNS,
     ]
+    if source.metric_recipe == CAPTURE_METRIC_RECIPE:
+        frame_columns.append(RAW_DISTAL_SPEED_COLUMN)
     frames = pq.read_table(frame_path, columns=frame_columns).to_pandas()
     movement_columns = ["FrameID", *clock_columns, *DETECTOR_COLUMNS]
     movement_state = pq.read_table(
@@ -724,6 +735,11 @@ def build_candidate_temporal_profiles(
     )
     verify_frame_identity(frames, movement_state)
     protocol = pq.read_table(protocol_path).to_pandas()
+    if "capture_alignment" in capture_inputs:
+        from classical_conditioning.preprocessing.corrected_frame_preprocessing import ALIGNMENT_NAME
+
+        protocol = attach_grid_onset_status(protocol, protocol_path.with_name(ALIGNMENT_NAME),
+                                            capture_inputs["capture_alignment"])
     # Aggregate around the protocol events using the shared trial mapping.
     profiles = aggregate_event_profiles(
         frames,
@@ -731,6 +747,7 @@ def build_candidate_temporal_profiles(
         config=config,
         block_lookup=_block_lookup(experiment_name),
         movement_state=movement_state,
+        detector_id=SHARED_DETECTOR_ID if source.metric_recipe == CAPTURE_METRIC_RECIPE else LEGACY_DETECTOR_ID,
     )
     profiles.insert(0, "Recording ID", recording_id)
     profiles["Trial type"] = profiles["Trial type"].astype("category")
@@ -777,6 +794,7 @@ def build_candidate_temporal_profiles(
             "paper_approved": False,
             "metric_source_recipe": source.metric_recipe,
             "movement_source_recipe": source.movement_recipe,
+            **({"tracking_support_version": SHARED_DETECTOR_ID} if source.metric_recipe == CAPTURE_METRIC_RECIPE else {}),
             "recording_id": recording_id,
             "experiment": experiment_name,
             "trial_map_sha256": trial_map_sha256(experiment_name),
@@ -786,7 +804,8 @@ def build_candidate_temporal_profiles(
             "trial_counts": {"CS": cs_trials, "US": us_trials},
             "metric_ids": list(METRIC_IDS.values()),
             "output_semantics": (
-                "Continuous total activity includes valid zeros. Movement "
+                "Activity means use finite within-bout samples. Physical coverage and eligible "
+                "bout-vigor counts have separate denominators. Movement "
                 "probability, time moving, conditional intensity, and bout "
                 f"outcomes use {source.movement_recipe}. Signed log vigor "
                 "uses positive moving frames, per-trial pre-stimulus median "

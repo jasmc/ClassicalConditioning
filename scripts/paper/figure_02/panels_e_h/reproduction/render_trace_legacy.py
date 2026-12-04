@@ -128,7 +128,7 @@ def main() -> None:
     parser.add_argument("--cohort-id", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    outcomes, summary = load_cohort_trial_outcomes(args.project_dir, args.cohort_id)
+    outcomes, summary = load_cohort_trial_outcomes(args.project_dir, args.cohort_id, metric_recipe="tail-candidate-corrected")
     blocks, trials = _prepare(outcomes)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     e_path = args.output_dir / "figure-2E_legacy-distal-angular-speed.png"

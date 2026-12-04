@@ -159,12 +159,12 @@ class CandidateRunnerTests(unittest.TestCase):
             metadata = project_dir / "Metadata"
             metadata.mkdir()
             for name in (
-                "recording-a_capture-preprocess_complete.json",
-                "recording-a_candidate-capture_complete.json",
-                "recording-a_movement-candidate-capture_complete.json",
-                "recording-a_candidate-temporal-outcomes-capture_complete.json",
-                "recording-a_candidate-trial-outcomes-capture_complete.json",
-                "candidate-a_candidate-metric-comparison-capture_complete.json",
+                "recording-a_grid700-preprocess_complete.json",
+                "recording-a_candidate-grid700_complete.json",
+                "recording-a_movement-candidate-grid700_complete.json",
+                "recording-a_candidate-temporal-outcomes-grid700_complete.json",
+                "recording-a_candidate-trial-outcomes-grid700_complete.json",
+                "candidate-a_candidate-metric-comparison-grid700_complete.json",
             ):
                 (metadata / name).write_text("{}", encoding="utf-8")
 
@@ -184,7 +184,7 @@ class CandidateRunnerTests(unittest.TestCase):
                 result.step_status["recording-a"],
                 {
                     "protocol-verification": "warn",
-                    "capture-preprocess": "existing",
+                    "grid700-preprocess": "existing",
                     "activity-metrics": "existing",
                     "movement-state": "existing",
                     "temporal-profiles": "existing",
@@ -219,7 +219,7 @@ class CandidateRunnerTests(unittest.TestCase):
                 "--analysis-id",
                 "candidate-corrected",
                 "--recipe",
-                "candidate-capture-runner",
+                "candidate-grid700-runner",
             ]
         )
 
@@ -245,14 +245,14 @@ class CandidateRunnerTests(unittest.TestCase):
             quality.mkdir(parents=True)
             metadata.mkdir(parents=True)
 
-            movement_path = processed / "movement_state_candidates-capture.parquet"
+            movement_path = processed / "movement_state_candidates-grid700.parquet"
             movement_path.write_bytes(b"movement")
             movement_hash = sha256_file(movement_path)
-            movement_summary = quality / "movement-candidate-capture_summary.json"
+            movement_summary = quality / "movement-candidate-grid700_summary.json"
             movement_summary.write_text(
                 json.dumps(
                     {
-                        "recipe": "movement-candidate-capture",
+                        "recipe": "movement-candidate-grid700",
                         "recording_id": recording_id,
                         "capture_clock": "fixture",
                         "artifact": {"sha256": movement_hash},
@@ -264,12 +264,12 @@ class CandidateRunnerTests(unittest.TestCase):
                 encoding="utf-8",
             )
             (
-                metadata / f"{recording_id}_movement-candidate-capture_complete.json"
+                metadata / f"{recording_id}_movement-candidate-grid700_complete.json"
             ).write_text(
                 json.dumps(
                     {
                         "status": "complete",
-                        "recipe": "movement-candidate-capture",
+                        "recipe": "movement-candidate-grid700",
                         "recording_id": recording_id,
                         "movement_sha256": movement_hash,
                         "summary_sha256": sha256_file(movement_summary),
@@ -278,13 +278,13 @@ class CandidateRunnerTests(unittest.TestCase):
                 encoding="utf-8",
             )
             (
-                metadata / f"{recording_id}_candidate-capture_complete.json"
+                metadata / f"{recording_id}_candidate-grid700_complete.json"
             ).write_text(
                 json.dumps({"metrics_sha256": "current-metric"}),
                 encoding="utf-8",
             )
 
-            (quality / "candidate-capture_activity_summary.json").write_text(json.dumps({"capture_clock": "fixture"}))
+            (quality / "candidate-grid700_activity_summary.json").write_text(json.dumps({"capture_clock": "fixture"}))
             with self.assertRaisesRegex(ArtifactIntegrityError, "stale"):
                 _verify_movement(project_dir, recording_id)
 

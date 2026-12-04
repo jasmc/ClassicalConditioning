@@ -1,4 +1,4 @@
-"""Prepare native frames and an authenticated reconstructed capture clock."""
+"""Prepare 700 Hz tracking geometry using an authenticated native capture clock."""
 
 from __future__ import annotations
 
@@ -31,13 +31,17 @@ from classical_conditioning.preprocessing.frame_clock import (
     stimulus_timestamp_resolution,
 )
 
+from classical_conditioning.preprocessing.uniform_tracking_grid import (
+    INTERVAL_MS as GRID_INTERVAL_MS, RATE_HZ as GRID_RATE_HZ, UniformTrackingGrid,
+)
+
 # Versioned output identity and canonical artifact filenames for this stage.
-RECIPE_ID = "capture-preprocess"
+RECIPE_ID = "grid700-preprocess"
 SCIENTIFIC_STATUS = "candidate_development"
-ARTIFACT_NAME = "frame_preprocessed_capture.parquet"
-SUMMARY_NAME = "capture_preprocessing_summary.json"
-MARKER_SUFFIX = "capture-preprocess_complete.json"
-ALIGNMENT_NAME = "capture_stimulus_alignment.parquet"
+ARTIFACT_NAME = "frame_preprocessed_grid700.parquet"
+SUMMARY_NAME = "grid700_preprocessing_summary.json"
+MARKER_SUFFIX = "grid700-preprocess_complete.json"
+ALIGNMENT_NAME = "grid700_stimulus_alignment.parquet"
 
 
 # Frozen settings: altering one requires a new recipe/artifact identity.
@@ -53,8 +57,9 @@ class CorrectedPreprocessConfig:
     frame_gap_policy: str = "invalidate_cross_gap_derivative"
     maximum_valid_derivative_interval_ms: float = 10.0
     long_gap_policy: str = "invalidate"
-    interpolation_enabled: bool = False
-    interpolation_method: str = "none"
+    interpolation_enabled: bool = True
+    interpolation_method: str = "linear-on-contiguous-capture-frames"
+    target_rate_hz: int = GRID_RATE_HZ
     timestamp_jitter_tolerance_ms: float = 0.5
     duplicate_frame_policy: str = "reject"
     nonmonotonic_timestamp_policy: str = "reject"
@@ -66,7 +71,7 @@ class CorrectedPreprocessConfig:
     minimum_valid_point_fraction: float = 0.8
     drop_initial_camera_rows: int = CAPTURE_STARTUP_ROWS
     drop_trailing_tracking_summary_row: bool = False
-    coordinate_source: str = "measured"
+    coordinate_source: str = "grid700-from-tracked-points"
 
 
 # Final paths and counts returned only after staged artifact publication succeeds.
@@ -197,12 +202,7 @@ def calculate_corrected_frames(
     capture_interval_ms: float | None = None,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Build one corrected frame table chunk with explicit validity masks."""
-    # The frozen route rejects interpolation/filter/rotation alternatives.
-    if config.interpolation_enabled:
-        raise ValueError(
-            "corrected-preprocess keeps interpolation_enabled=False until "
-            "Gate P freezes an interpolation policy."
-        )
+    # Interpolation precedes this frame-local coordinate and validity calculation.
     if config.temporal_filter_enabled or config.spatial_filter_enabled:
         raise ValueError(
             "corrected-preprocess keeps filtering disabled until Gate P "
@@ -373,7 +373,7 @@ def build_corrected_preprocessing(
     batch_size: int = 250_000,
     overwrite: bool = False,
 ) -> CorrectedPreprocessResult:
-    """Build the native capture-time frame artifact for one recording."""
+    """Build a phase-anchored 700 Hz frame artifact for one recording."""
     config = config or CorrectedPreprocessConfig()
     # Accept only the recipe's frozen default configuration and a positive batch size.
     if config != CorrectedPreprocessConfig():
@@ -453,7 +453,6 @@ def build_corrected_preprocessing(
         columns=["FrameID", "ElapsedTime", "AbsoluteTime"],
     ).to_pandas()
     camera_ids = camera["FrameID"].to_numpy(dtype=np.int64)
-    camera_elapsed = camera["ElapsedTime"].to_numpy(dtype=np.float64)
     camera_absolute = camera["AbsoluteTime"].to_numpy(dtype=np.int64)
     clock = fit_native_capture_clock(camera)
     alignment_issues.extend(clock.epoch_issues)
@@ -476,6 +475,9 @@ def build_corrected_preprocessing(
     tracking_frame_count = 0
     delta_time_samples: list[float] = []
     retained_ids: list[np.ndarray] = []
+    output_ids: list[np.ndarray] = []
+    grid = UniformTrackingGrid(clock, config.minimum_valid_point_fraction)
+    previous_grid_segment = None
 
     # Stream corrected frames, QC summaries, and marker into staging before publish.
     with artifact_staging(
@@ -511,30 +513,32 @@ def build_corrected_preprocessing(
                 if not np.any(matched):
                     continue
                 tracking = tracking.loc[matched].reset_index(drop=True)
-                camera_indices = camera_indices[matched]
                 frame_ids = frame_ids[matched]
-                elapsed = camera_elapsed[camera_indices]
-                absolute = camera_absolute[camera_indices]
-                capture_ms = clock.offsets(frame_ids)
                 retained_ids.append(frame_ids)
+                matched_frame_count += len(frame_ids)
                 x, y, angles = _extract_arrays(tracking, point_count)
-                matched_frame_count += int(len(frame_ids))
-
+                chunk = grid.append(frame_ids, x, y, angles)
+                if not len(chunk.indices):
+                    continue
+                capture_ms = chunk.indices * GRID_INTERVAL_MS
+                absolute = clock.epoch_ms + np.rint(capture_ms).astype(np.int64)
                 frames, state = calculate_corrected_frames(
-                    frame_ids,
-                    capture_ms,
-                    absolute,
-                    x,
-                    y,
-                    angles,
-                    config=config,
-                    previous=state,
-                    capture_interval_ms=clock.cadence.interval_ms,
+                    chunk.indices, capture_ms, absolute, chunk.x, chunk.y, chunk.angles,
+                    config=config, previous=state, capture_interval_ms=GRID_INTERVAL_MS,
                 )
-                frames["ElapsedTime"] = elapsed
+                segment_break = np.r_[False, chunk.segment[1:] != chunk.segment[:-1]]
+                if previous_grid_segment is not None:
+                    segment_break[0] = previous_grid_segment != chunk.segment[0]
+                previous_grid_segment = chunk.segment[-1]
+                frames.loc[segment_break, "derivative_valid"] = False
+                frames["ElapsedTime"] = clock.reference_arrival_elapsed_ms + capture_ms
                 frames["AbsoluteTime"] = absolute
                 frames[CAPTURE_TIME] = capture_ms
                 frames[CAPTURE_EPOCH] = clock.epoch_ms
+                frames["SourceFrameLeft"] = chunk.left_id
+                frames["SourceFrameRight"] = chunk.right_id
+                frames["SourceRightWeight"] = chunk.weight
+                output_ids.append(chunk.indices)
                 row_count += int(len(frames))
                 derivative_valid_count += int(frames["derivative_valid"].sum())
                 long_gap_count += int(frames["long_gap_invalid"].sum())
@@ -598,6 +602,18 @@ def build_corrected_preprocessing(
             cs_baseline_start_ms=-15_000, cs_response_end_ms=response_end_ms,
             alignment_issues=tuple(alignment_issues),
         )
+        grid_ids = np.concatenate(output_ids)
+        grid_edges = event_alignment(
+            protocol, grid_ids, grid_ids * GRID_INTERVAL_MS, clock.epoch_ms,
+            cs_baseline_start_ms=-15_000, cs_response_end_ms=response_end_ms,
+            alignment_issues=tuple(alignment_issues),
+        )
+        alignment["native_status"] = alignment["status"]
+        native_supported = alignment["native_status"].eq("supported")
+        alignment.loc[native_supported, "status"] = grid_edges.loc[native_supported, "status"]
+        supported = alignment["status"].eq("supported")
+        alignment["grid_first_id"] = grid_edges["capture_first_id"].where(supported)
+        alignment["grid_first_after_ms"] = grid_edges["native_capture_first_after_ms"].where(supported)
         if not alignment_issues and not (
             alignment["edge"].eq("onset") & alignment["status"].eq("supported")
         ).any():
@@ -646,6 +662,10 @@ def build_corrected_preprocessing(
             "capture_clock": {
                 "recipe": CAPTURE_RECIPE,
                 **asdict(clock),
+                "grid": {"rate_hz": GRID_RATE_HZ, "interval_ms": GRID_INTERVAL_MS,
+                         "origin": "capture_reference", "origin_index": 0,
+                         "first_index": int(grid_ids[0]), "last_index": int(grid_ids[-1]),
+                         "domain": "first_matched_inclusive_last_matched_exclusive"},
                 "event_timestamp_quantum_ms": event_resolution,
                 "alignment": {
                     "path": str(alignment_path),
@@ -657,7 +677,7 @@ def build_corrected_preprocessing(
                 },
             },
             "policies": {
-                "interpolation": "disabled",
+                "interpolation": config.interpolation_method,
                 "temporal_filter": "disabled",
                 "spatial_filter": "disabled",
                 "body_translation": config.body_translation_correction,
@@ -665,10 +685,11 @@ def build_corrected_preprocessing(
                 "camera_fit_startup_rows": CAPTURE_STARTUP_ROWS,
                 "pre_reference_frames_retained": False,
                 "legacy_trailing_tracking_discard": False,
-                "legacy_uniform_700hz_grid": False,
+                "analysis_grid_hz": GRID_RATE_HZ,
             },
             "known_limitations": [
-                "Interpolation is disabled; long gaps invalidate derivatives only.",
+                "Grid FrameID is a lattice index; original source IDs are the recorded brackets.",
+                "Raw host arrival times remain in the authenticated camera intake.",
                 "No temporal or spatial filtering is applied in this recipe.",
                 "Body-axis rotation is not corrected (field absent; Gate T0).",
                 "The stable arrival epoch retains unknown hardware latency.",

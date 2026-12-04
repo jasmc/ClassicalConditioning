@@ -133,7 +133,7 @@ def load_authenticated_trial_outcomes(
     project_dir: Path,
     recording_ids: Iterable[str],
     *,
-    metric_recipe: str = "tail-candidate-capture",
+    metric_recipe: str = "tail-candidate-grid700",
 ) -> tuple[pd.DataFrame, dict[str, dict[str, str]], str]:
     """Load and authenticate candidate trial-outcome Parquet for many recordings."""
     recording_ids = tuple(dict.fromkeys(recording_ids))
@@ -387,7 +387,7 @@ def build_candidate_model_input_artifact(
     recording_ids: Iterable[str],
     *,
     analysis_id: str,
-    metric_recipe: str = "tail-candidate-capture",
+    metric_recipe: str = "tail-candidate-grid700",
     config: ModelInputConfig = ModelInputConfig(),
     overwrite: bool = False,
 ) -> ModelInputArtifactResult:

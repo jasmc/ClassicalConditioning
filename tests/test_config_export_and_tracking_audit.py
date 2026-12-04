@@ -73,14 +73,19 @@ class ResolvedConfigExportTests(unittest.TestCase):
             payload = json.loads(result.config_path.read_text(encoding="utf-8"))
             self.assertEqual(payload["artifact_kind"], "resolved-candidate-config")
             self.assertEqual(payload["config_hash"], result.config_hash)
+            detector = payload["resolved"]["movement"]
+            self.assertEqual(detector["effective_cutoff_hz"], 40)
+            self.assertEqual(detector["envelope_threshold_deg_per_ms"], 2)
+            self.assertEqual(detector["merge_gap_intervals_exclusive"], 20)
+            self.assertEqual(detector["min_duration_intervals"], 40)
             self.assertEqual(
                 payload["resolved"]["runner_recipe"],
-                "candidate-capture-runner",
+                "candidate-grid700-runner",
             )
             trial_map = json.loads(result.trial_map_path.read_text(encoding="utf-8"))
             self.assertEqual(trial_map["experiment_id"], "allDelay")
             source = json.loads(result.source_report_path.read_text(encoding="utf-8"))
-            self.assertEqual(source["recipe_id"], "candidate-capture-runner")
+            self.assertEqual(source["recipe_id"], "candidate-grid700-runner")
 
             with self.assertRaises(FileExistsError):
                 export_resolved_config(project_dir, overwrite=False)
@@ -102,7 +107,7 @@ class ResolvedConfigExportTests(unittest.TestCase):
             self.assertTrue(
                 (
                     metadata
-                    / "resolved_config_candidate-capture-runner_allDelay.json"
+                    / "resolved_config_candidate-grid700-runner_allDelay.json"
                 ).is_file()
             )
 

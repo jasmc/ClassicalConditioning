@@ -6,6 +6,32 @@ Authenticate the paper-scale inputs and reproducible processing state for the fi
 
 ## Remaining evidence
 
+### Panel discussion before behavioral reanalysis
+
+Author discussion, 4 December 2026. Revisit these proposals with the author when
+working on the relevant panel. The existing [decisions](../docs/paper/decisions.md)
+identify the selected methods. Resolve new choices together before the paper-wide run.
+
+| Panel or task | What to bring to the author |
+|---|---|
+| Figure 1 D–H, and movement inputs to Figures 2–4 | The author selected a common 700 Hz grid on 4 December. Compare versioned grid outputs with native-frame evidence over the same supported time spans when reviewing replacements. Inspect grid-origin sensitivity, gaps, CS alignment, bout counts and interval overlap with the actual candidate detector. The prior 1,954 versus 1,102 Delay comparison used an intermediate detector. The ledger’s 517 supported entries span 702.549–702.572 Hz. |
+| Figure 1 angle traces, vigor and heatmaps; Figures 2–4 vigor outcomes | Separate the angle used to confirm movement, the signal used to place its boundaries and the speed reported inside it. The [frozen 40 Hz detector](../records/frozen-analyses/shared/bout-detector-20261204/manifest.json) sets the boundaries. The [standard recording route](../records/scientific-evidence/audits/2026-12-04-butterworth-bout-production.md) implements the detector and locked seven-sample cubic SG vigor. Verify their downstream consequences on the next paper generation. Check matched masks, resting jitter, weak bends, split/merged intervals and timing shifts. |
+| Figure 2 A–C pooled heatmaps | Bring up the [worked A–C pooling example](../docs/paper/figures/figure-02/current-methods.md#bring-up-when-reviewing-panels-ac). Show the exact fish → trial → second calculation and the contributing fish / eligible cohort for each cell. Compare equal-fish conditional vigor with a movement or exposure view. Pooling individual frames would give more influence to fish supplying more bout frames. Confirm which biological question the author wants the colour to answer. |
+| CR/baseline ratio in behavioral panels | Apply the [100 ms primary margin and 0 ms sensitivity check](../docs/paper/decisions.md#crbaseline-timing-margin--4-december-2026). Verify resolved windows, eligible exposure, defined trial counts and within-trial changes. Preserve logged paired US identities (training 19–64), assay-matched catch/control endpoints and flags for unrelated pulses. Keep log-median differences and heatmap normalization scoped to their own methods. |
+| All behavioral panels | Distinguish observed quiet, unobservable tracking and undefined moving-only vigor. Review false positives in noisy tracks, missed weak movements and quiet intervals sampled independently of detection. Detector agreement and replay establish computational behavior; biological accuracy requires separate evidence. |
+| Before replacing results | Review the resolved configuration **with the author**, including per-assay windows, clock/grid, filtering, detector, gap rules and units. Reconcile the fish catalogue together from acquisition/protocol provenance, raw triplet identity, duplicate/shared controls, partial sessions, eligibility and ambiguous assignments. Use Plan 02 for reviewed cohort membership. Generate versioned outputs from authenticated inputs, trace downstream changes through panels, fits and labels, then review proposed replacements against the selected versions. |
+
+The [reported-vigor lock](../docs/paper/decisions.md#within-bout-angular-vigor-on-the-700-hz-grid--4-december-2026) follows the fixed-bout and non-bout reviews. Verify the selected estimator on the final reviewed boundaries when producing new downstream inputs. The [700 Hz Delay audit](../records/scientific-evidence/audits/2026-12-04-grid700-delay.md) also compares 0, 250, 350 and 500 ms margins. The author clarified that the margin addresses timestamp uncertainty. Bouts can cross CS onset.
+
+Use the [capture-clock audit](../records/scientific-evidence/audits/2026-12-03-native-capture-clock.md),
+[raw-boundary replay](../records/scientific-evidence/audits/2026-12-03-native-raw-bouts.md),
+[matched angle study](<J:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/studies/2026-12-03-step2-tail-angle-vigor/study.md>)
+and [Figure 2 working methods](../docs/paper/figures/figure-02/current-methods.md).
+
+### Paper-scale evidence
+
+Use the [three-stream review record](../records/scientific-evidence/audits/2026-12-04-behavioral-method-decisions.md) for the selected ratio margin and the separate vigor and detector reviews.
+
 1. Produce the expected paper recording inventory by experiment/condition, with source paths/hashes and missing, incomplete, ambiguous and unavailable cases. Reconcile all raw triplets against that denominator; keep external source data in place.
 2. Identify the exact code revision, locked environment and resolved input/processing configuration for the reference run. Authenticate existing outputs before scheduling any regeneration; record source, configuration, stage and output fingerprints.
 3. Validate corrected measured-time preprocessing, synchronization/frame gaps and shared detector behavior across the paper inputs. Use the author-selected tail bend angular speed metric and approved bout-only vigor sampling; detector/smoothing validation does not reopen the selected metric or historical panel freezes.

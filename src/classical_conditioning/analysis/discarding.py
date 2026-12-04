@@ -289,7 +289,7 @@ def _technical_row(
             if source.requires_corrected_preprocess:
                 lineage["corrected_preprocess"] = _verify_corrected_preprocess(project_dir, recording_id)
                 summary = json.loads((project_dir / "Quality checks" / recording_id /
-                                      "capture_preprocessing_summary.json").read_text(encoding="utf-8"))
+                                      "grid700_preprocessing_summary.json").read_text(encoding="utf-8"))
                 matched = int(summary["matched_frame_count"])
                 valid_fraction = float(summary["frame_valid_count"]) / matched if matched else 0.0
                 timing = summary["capture_clock"]["alignment"]
@@ -344,7 +344,7 @@ def _technical_row(
 
 def assess_discarding(
     raw_dir: Path, project_dir: Path, *, analysis_id: str, experiment: str,
-    metric_id: str, metric_recipe: str = "tail-candidate-capture",
+    metric_id: str, metric_recipe: str = "tail-candidate-grid700",
     technical_policy_path: Path | None = None,
     disabled_rules: Iterable[str] = (),
     recording_ids: Iterable[str] | None = None,

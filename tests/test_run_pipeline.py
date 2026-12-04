@@ -32,10 +32,17 @@ class PipelineRunConfigTests(unittest.TestCase):
         for frame in range(23001):
             time_ms = frame * 10
             camera.append(f"{frame + 1} {time_ms} {time_ms}")
-            wave = math.sin(frame / 5)
             values = [str(frame + 1)]
+            bend = 0.0
+            if 165_100 <= time_ms < 165_500 or 205_200 <= time_ms < 205_600:
+                bend = 0.10 * math.sin(2 * math.pi * 15 * time_ms / 1000)
+            x = y = heading = 0.0
             for point in range(16):
-                values.extend((str(point), f"{point * wave * 0.01:.6f}", "0.000000"))
+                local_angle = bend if 1 <= point <= 14 else 0.0
+                values.extend((f"{x:.6f}", f"{y:.6f}", f"{local_angle:.6f}"))
+                heading += local_angle
+                x += math.cos(heading)
+                y += math.sin(heading)
             tracking.append(" ".join(values))
         (raw / f"{name}_cam.txt").write_text("\n".join(camera) + "\n", encoding="utf-8")
         (raw / f"{name}_mp tail tracking.txt").write_text("\n".join(tracking) + "\n", encoding="utf-8")
@@ -157,7 +164,7 @@ class PipelineRunConfigTests(unittest.TestCase):
                 "--recording-id",
                 "recording-a",
                 "--recipe",
-                "capture",
+                "grid700",
             ]
         )
         metrics = parser.parse_args(
@@ -168,12 +175,12 @@ class PipelineRunConfigTests(unittest.TestCase):
                 "--recording-id",
                 "recording-a",
                 "--recipe",
-                "capture",
+                "grid700",
             ]
         )
 
-        self.assertEqual(preprocess.recipe, "capture-preprocess")
-        self.assertEqual(metrics.recipe, "tail-candidate-capture")
+        self.assertEqual(preprocess.recipe, "grid700-preprocess")
+        self.assertEqual(metrics.recipe, "tail-candidate-grid700")
 
     def test_show_progress_defaults_true(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -290,7 +297,11 @@ class PipelineRunConfigTests(unittest.TestCase):
             self.assertTrue(summary["stage_errors"])
 
     def test_end_to_end_twice_reuses_intake_and_refreshes_stable_derived_paths(self) -> None:
+        import runpy
+        import numpy as np
         import pandas as pd
+        from classical_conditioning.analysis.candidate_runner import run_candidate_development_pipeline
+        from classical_conditioning.preprocessing.bout_detector import TRACKING_SUPPORT_VERSION
 
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -343,7 +354,76 @@ class PipelineRunConfigTests(unittest.TestCase):
                 cohort_id="frozen-fixture", policy_id="fixture-policy",
             )
             cohort_hash = sha256_file(cohort.manifest_path)
-            corrected = save / "Processed data" / "20260101_01" / "frame_preprocessed_capture.parquet"
+            corrected = save / "Processed data" / "20260101_01" / "frame_preprocessed_grid700.parquet"
+            samples = pd.read_parquet(corrected, columns=["FrameID", "CaptureTimeMs", "derivative_valid"])
+            self.assertTrue(samples.FrameID.diff().dropna().eq(1).all())
+            self.assertLess((samples.CaptureTimeMs.diff().dropna() - 1_000 / 700).abs().max(), 1e-8)
+            self.assertGreater(len(samples), 50_000)  # Native input fixture runs at 100 Hz.
+            angles = pd.read_parquet(corrected, columns=[f"angle{j}" for j in range(16)]).to_numpy()
+            headings = angles.cumsum(axis=1)
+            # The frozen spatial endpoint update on the last three headings.
+            spatial = (headings[:, -1] + headings[:, -3:].mean(axis=1)) / 2
+            spatial[~samples.derivative_valid.to_numpy()] = np.nan
+            kernel = Path(__file__).resolve().parents[1] / "records/frozen-analyses/shared/bout-detector-20261204/detector.py"
+            frozen = runpy.run_path(str(kernel))["detect_bouts"](samples.FrameID.to_numpy(), spatial)
+            self.assertEqual(len(frozen.intervals), 2)
+            movement = pd.read_parquet(corrected.with_name("movement_state_candidates-grid700.parquet"))
+            metrics = pd.read_parquet(corrected.with_name("frame_activity_candidates-grid700.parquet"))
+            np.testing.assert_array_equal(movement.valid, frozen.detector_valid)
+            np.testing.assert_array_equal(movement.bout_id, frozen.bout_id)
+            np.testing.assert_array_equal(movement.moving, frozen.bout_id > 0)
+            np.testing.assert_allclose(metrics.legacy_distal_angular_speed_rad_per_ms,
+                                       frozen.sg_vigor_rad_per_ms, rtol=0, atol=1e-12)
+            self.assertEqual(first_summary["tracking_support_version"], TRACKING_SUPPORT_VERSION)
+            results = pd.read_parquet(corrected.with_name("candidate-trial-outcomes-grid700.parquet"))
+            delay_response = results.loc[(results.alignment == "CS") &
+                                         (results.metric_id == "legacy_distal_angular_speed")]
+            self.assertEqual(len(delay_response), 2)
+            self.assertTrue(delay_response.response_valid_sample_count.le(9 * 700).all())
+            self.assertTrue(delay_response.detector_id.eq(TRACKING_SUPPORT_VERSION).all())
+            self.assertTrue(delay_response.bout_count.eq(1).all())
+            for row in delay_response.itertuples():
+                start = row.event_start_absolute_time_ms
+                stamp = movement["CaptureTimeMs"] + metrics["CaptureEpochMs"]
+                window = (stamp >= start) & (stamp < start + 9000)
+                self.assertAlmostEqual(row.conditional_intensity, np.nanmean(frozen.sg_vigor_rad_per_ms[window]))
+            profiles = pd.read_parquet(corrected.with_name("candidate_temporal_outcomes-grid700.parquet"))
+            distal = profiles[profiles["Metric ID"] == "legacy_distal_angular_speed"]
+            quiet = distal[(distal["Movement probability"] == 0) & (distal["Valid sample count"] > 0)]
+            self.assertFalse(quiet.empty)
+            self.assertTrue(quiet["Bout vigor sample count"].eq(0).all())
+            self.assertTrue(quiet["Conditional intensity mean"].isna().all())
+            # Downgrade the authentic movement summary and re-sign its marker:
+            # byte integrity alone must not make stale scientific settings current.
+            qc = save / "Quality checks" / "20260101_01"
+            metadata = save / "Metadata"
+            movement_summary = qc / "movement-candidate-grid700_summary.json"
+            movement_marker = metadata / "20260101_01_movement-candidate-grid700_complete.json"
+            legacy = json.loads(movement_summary.read_text(encoding="utf-8"))
+            legacy["detector"]["id"] = "legacy-envelope-shared"
+            movement_summary.write_text(json.dumps(legacy), encoding="utf-8")
+            marker = json.loads(movement_marker.read_text(encoding="utf-8"))
+            marker["summary_sha256"] = sha256_file(movement_summary)
+            movement_marker.write_text(json.dumps(marker), encoding="utf-8")
+            rebuilt = run_candidate_development_pipeline(save, ["20260101_01"], analysis_id="fixture")
+            self.assertEqual(rebuilt.step_status["20260101_01"]["activity-metrics"], "existing")
+            for stage in ("movement-state", "temporal-profiles", "trial-outcomes"):
+                self.assertEqual(rebuilt.step_status["20260101_01"][stage], "completed")
+            metric_summary = qc / "candidate-grid700_activity_summary.json"
+            metric_marker = metadata / "20260101_01_candidate-grid700_complete.json"
+            old_metrics = json.loads(metric_summary.read_text(encoding="utf-8"))
+            old_metrics["tracking_support_version"] = "grid700-raw-bout-boundaries-v1"
+            metric_summary.write_text(json.dumps(old_metrics), encoding="utf-8")
+            marker = json.loads(metric_marker.read_text(encoding="utf-8"))
+            marker["summary_sha256"] = sha256_file(metric_summary)
+            metric_marker.write_text(json.dumps(marker), encoding="utf-8")
+            rebuilt = run_candidate_development_pipeline(save, ["20260101_01"], analysis_id="fixture")
+            self.assertEqual(rebuilt.step_status["20260101_01"]["grid700-preprocess"], "existing")
+            for stage in ("activity-metrics", "movement-state", "temporal-profiles", "trial-outcomes"):
+                self.assertEqual(rebuilt.step_status["20260101_01"][stage], "completed")
+            resumed = run_candidate_development_pipeline(save, ["20260101_01"], analysis_id="fixture")
+            for stage in ("activity-metrics", "movement-state", "temporal-profiles", "trial-outcomes"):
+                self.assertEqual(resumed.step_status["20260101_01"][stage], "existing")
             stable_path = corrected.resolve()
             expected_corrected_hash = sha256_file(corrected)
             with corrected.open("ab") as stream:

@@ -264,12 +264,12 @@ def build_example_trace_figure(
     if tail_point < 0 or tail_point > 15:
         raise ConfigurationError("Tail point must be between 0 and 15.")
     project_dir = project_dir.resolve()
-    source = resolve_candidate_metric_source(metric_recipe="tail-candidate-capture")
+    source = resolve_candidate_metric_source(metric_recipe="tail-candidate-grid700")
     _verify_corrected_preprocess(project_dir, recording_id)
     _verify_metrics(project_dir, recording_id, source)
     _, intake, _ = load_and_verify_source_manifest(project_dir, recording_id)
     root = project_dir / "Processed data" / recording_id
-    corrected_path = root / "frame_preprocessed_capture.parquet"
+    corrected_path = root / "frame_preprocessed_grid700.parquet"
     metrics_path = root / source.metrics_name
     protocol_path = root / "stimulus_events.parquet"
     if sha256_file(protocol_path) != intake["protocol"]["sha256"]:
@@ -309,7 +309,7 @@ def build_example_trace_figure(
     output_base = (
         project_dir / "Figures"
         / ("Publication" if mode == FigureMode.PUBLICATION else "PNG")
-        / recording_id / f"example-traces-capture_{metric_id}_{'-'.join(map(str, trial_numbers))}"
+        / recording_id / f"example-traces-grid700_{metric_id}_{'-'.join(map(str, trial_numbers))}"
     )
     inputs = tuple({
         "path": str(path), "sha256": sha256_file(path)
@@ -320,7 +320,7 @@ def build_example_trace_figure(
         return export_matplotlib_figure(
             figure, output_base,
             FigureProvenance(
-                figure_id="example-traces-capture",
+                figure_id="example-traces-grid700",
                 analysis_recipe=source.metric_recipe,
                 source_file=str(source_file),
                 source_symbol="build_example_trace_figure",

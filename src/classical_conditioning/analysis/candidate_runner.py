@@ -55,11 +55,11 @@ from classical_conditioning.preprocessing.corrected_frame_preprocessing import (
     MARKER_SUFFIX as CAPTURE_MARKER_SUFFIX,
 )
 
-RUNNER_RECIPE_ID = "candidate-capture-runner"
-CORRECTED_RUNNER_RECIPE_ID = "candidate-capture-runner"
-METRIC_RECIPE_ID = "tail-candidate-capture"
-MOVEMENT_RECIPE_ID = "movement-candidate-capture"
-TEMPORAL_RECIPE_ID = "candidate-temporal-outcomes-capture"
+RUNNER_RECIPE_ID = "candidate-grid700-runner"
+CORRECTED_RUNNER_RECIPE_ID = "candidate-grid700-runner"
+METRIC_RECIPE_ID = "tail-candidate-grid700"
+MOVEMENT_RECIPE_ID = "movement-candidate-grid700"
+TEMPORAL_RECIPE_ID = "candidate-temporal-outcomes-grid700"
 
 
 # Report the candidate manifest and status of each requested recording step.
@@ -261,7 +261,10 @@ def _verify_movement(
             f"Movement state uses stale candidate metrics for {recording_id}."
         )
     if route.metric_recipe == METRIC_RECIPE_ID:
-        metric_summary = json.loads((project_dir / "Quality checks" / recording_id / route.metric_summary_name).read_text(encoding="utf-8"))
+        metric_summary_path = project_dir / "Quality checks" / recording_id / route.metric_summary_name
+        if sha256_file(metric_summary_path) != candidate_marker.get("summary_sha256"):
+            raise ArtifactIntegrityError("Movement state depends on a changed metric summary.")
+        metric_summary = json.loads(metric_summary_path.read_text(encoding="utf-8"))
         verify_capture_metric_clock(project_dir, recording_id, metric_summary, movement_summary=summary)
         if summary.get("capture_clock") != metric_summary.get("capture_clock"):
             raise ArtifactIntegrityError("Movement state uses a different capture clock.")
@@ -325,6 +328,8 @@ def _verify_temporal(
             f"Temporal outcomes use stale candidate inputs for {recording_id}."
         )
     if source.metric_recipe == METRIC_RECIPE_ID:
+        if summary.get("tracking_support_version") != TRACKING_SUPPORT_VERSION:
+            raise ArtifactIntegrityError("Temporal outcomes use a superseded detector or vigor definition.")
         qc_dir = project_dir / "Quality checks" / recording_id
         for filename, marker in (
             (source.metric_summary_name, candidate_marker),
@@ -470,10 +475,10 @@ def _run_recording_candidate_stages(
             preprocess_marker,
             lambda: _verify_corrected_preprocess(project_dir, recording_id, experiment_name),
         ):
-            progress.step("capture-preprocess", status="existing")
+            progress.step("grid700-preprocess", status="existing")
             state = "existing"
         else:
-            with progress.step_timer("capture-preprocess"):
+            with progress.step_timer("grid700-preprocess"):
                 build_corrected_preprocessing(
                     project_dir,
                     recording_id,
@@ -486,7 +491,7 @@ def _run_recording_candidate_stages(
         lineage[f"{recording_id}:corrected-preprocess"] = (
             _verify_corrected_preprocess(project_dir, recording_id, experiment_name)
         )
-        steps[recording_id]["capture-preprocess"] = state
+        steps[recording_id]["grid700-preprocess"] = state
 
     metric_marker = (
         project_dir / "Metadata" / f"{recording_id}_{route.metric_marker_suffix}"
@@ -618,7 +623,7 @@ def run_candidate_development_pipeline(
         runner_recipe=runner_recipe,
     )
     if route.metric_recipe != METRIC_RECIPE_ID:
-        raise ConfigurationError("New candidate runs require the native capture recipe. Use the archived checkout for arrival-clock reproduction.")
+        raise ConfigurationError("New candidate runs require the 700 Hz capture-time recipe. Use the producing revision to replay an older method.")
     project_dir = project_dir.resolve()
     manifest_path = (
         project_dir
@@ -719,6 +724,7 @@ def run_candidate_development_pipeline(
             "experiment_name": experiment_name,
             "recording_ids": list(recording_ids),
             "metric_recipe": route.metric_recipe,
+            "tracking_support_version": TRACKING_SUPPORT_VERSION,
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
             "status": "complete",
             "steps": steps,

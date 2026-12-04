@@ -4,6 +4,30 @@
   "policy": "Canonical current study sources; change hashes only after reviewing actual source revisions. Exact originals resolve separately.",
   "entries": [
     {
+      "reference": "records/scientific-evidence/audits/2026-12-04-behavioral-method-decisions.md#100-ms-pilot",
+      "path": "shared/studies/2026-12-04-stimulus-timing-margins/100ms-three-assays/study.md",
+      "sha256": "b31e4d2cc32ca57b9b8f42e9fda5060a7e06cd97b7232fefdf543875aeb83a52",
+      "role": "editable three-assay timing-margin pilot"
+    },
+    {
+      "reference": "records/scientific-evidence/audits/2026-12-04-behavioral-method-decisions.md#stimulus-log-intervals",
+      "path": "shared/studies/2026-12-04-stimulus-log-intervals/study.md",
+      "sha256": "93a8a7e39e6b7004d80ab49a3c5486cdf1795d8bedd4f4e78c68310545d3d9f3",
+      "role": "editable stimulus-log interval study"
+    },
+    {
+      "reference": "records/scientific-evidence/audits/2026-12-04-behavioral-method-decisions.md",
+      "path": "shared/studies/2026-12-04-stimulus-timing-margins/study.md",
+      "sha256": "1311b6a2f0797916bbc6b3800e8a033bf38ba25dc9e214542e8655eca277c2ce",
+      "role": "editable stimulus timing review source"
+    },
+    {
+      "reference": "records/scientific-evidence/audits/2026-12-04-figures-1-2-native-bout-pilot.md",
+      "path": "figures/figure-01/panels-f-g-h/studies/2026-12-03-figures-1-2-native-bout-rebuild/study.md",
+      "sha256": "83621b4c846fa40a1a59de99512b73d4c4a225b1a4ef7acce63004bf848b2486",
+      "role": "editable pilot review source"
+    },
+    {
       "reference": "docs/paper/figures/figure-02/panel-g/analysis-guide.md",
       "path": "figures/figure-02/panel-g/studies/analysis-guide/study.md",
       "sha256": "49097862d9f1c6f187c48b0c9b8099ff043975403e8689d1289df1449dd5d0c8",

@@ -52,8 +52,8 @@ CONDITION_DISPLAY = {
 
 def _figure_route_suffix(comparison_recipe: str) -> str:
     # Separate the direct-intake benchmark without stamping routine revisions.
-    if comparison_recipe.endswith("-capture"):
-        return "-capture"
+    if comparison_recipe.endswith("-grid700"):
+        return "-grid700"
     return "" if comparison_recipe.endswith("-corrected") else "-benchmark"
 
 
@@ -266,7 +266,7 @@ def build_metric_comparison_figure(
     if summary_path.is_file():
         payload = json.loads(summary_path.read_text(encoding="utf-8"))
         experiment_name = payload.get("experiment_name")
-    if route.metric_recipe == "tail-candidate-capture":
+    if route.metric_recipe == "tail-candidate-grid700":
         from classical_conditioning.analysis.candidate_runner import _verify_comparison
 
         if not summary_path.is_file():

@@ -513,3 +513,10 @@
 "/src/classical_conditioning/analysis/signed_bout_heatmap.py" -text
 "/tests/test_repository_retention.py" -text
 "/records/repository-archive/repository-organization-20261029/receipt.json" -text
+
+# Author-selected 40 Hz bout detector and its exact verification inputs (4 December 2026).
+"/records/frozen-analyses/shared/bout-detector-20261204/detector.py" -text
+"/records/frozen-analyses/shared/bout-detector-20261204/manifest.json" -text
+"/records/frozen-analyses/shared/bout-detector-20261204/verification.json" -text
+"/records/scientific-evidence/audits/2026-12-04-butterworth-bout-pipeline.md" -text
+"/scripts/workflows/metrics/verify_butterworth_bout_freeze.py" -text

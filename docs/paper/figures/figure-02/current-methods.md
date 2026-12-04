@@ -36,6 +36,25 @@ State binds the saved normalized data and verification. All six pooled
 heatmaps have defined baseline scales. D–I retain their existing outcomes,
 units, inference and source bytes; accepted historical A is preserved.
 
+### Bring up when reviewing panels A–C
+
+Take the Delay cell for CS trial 40, 2–3 seconds after CS onset. Each fish
+supplies the median log vigor of its eligible positive bout frames in that
+second, centred on its own baseline for that trial. Average the defined
+fish values with equal weight. Apply the pooled row's baseline median/MAD
+normalization for display. Only the first step bins time.
+[Binning and pooling implementation](../../../../src/classical_conditioning/figures/pooled_log_heatmap.py).
+
+Suppose A swims for 800 ms, B for 50 ms, and C is well observed but stays
+still. A and B have equal weight for conditional intensity. C contributes
+observed stillness to a movement outcome and has no within-bout intensity.
+Pooling their bout frames directly would give A about 16 times B's weight
+on a common 700 Hz grid. At the next panel review, ask which question the
+colour should answer. For vigor during swimming, show contributing fish over
+the eligible cohort or pair the intensity heatmap with a movement heatmap.
+For whole-group movement, use an outcome that includes observed stillness
+and retains tracking gaps as unknown.
+
 ## Outcome, aggregation and uncertainty
 
 G/H/I use the selected tail-bend angular-speed metric. Within each fish/trial,

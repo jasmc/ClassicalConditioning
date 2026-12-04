@@ -231,7 +231,7 @@ def build_candidate_fish_permutation(
     recording_ids: Iterable[str],
     *,
     analysis_id: str,
-    metric_recipe: str = "tail-candidate-capture",
+    metric_recipe: str = "tail-candidate-grid700",
     config: FishPermutationConfig = FishPermutationConfig(),
     overwrite: bool = False,
 ) -> FishPermutationResult:

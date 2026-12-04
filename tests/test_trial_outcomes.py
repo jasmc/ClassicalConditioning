@@ -24,6 +24,7 @@ from classical_conditioning.exceptions import (
     ConfigurationError,
     SchemaValidationError,
 )
+from classical_conditioning.preprocessing.frame_clock import CAPTURE_EPOCH, CAPTURE_TIME
 
 
 class TrialOutcomeTests(unittest.TestCase):
@@ -109,6 +110,26 @@ class TrialOutcomeTests(unittest.TestCase):
         self.assertTrue(outcomes["response_total_activity"].isna().all())
         self.assertTrue(outcomes["baseline_total_activity"].isna().all())
 
+    def test_native_bout_crossing_cs_and_us_contributes_without_a_new_start(self) -> None:
+        epoch = 1_700_000_000_000
+        clock = {CAPTURE_TIME: self.frames.AbsoluteTime, CAPTURE_EPOCH: epoch}
+        frames = self.frames.assign(**clock)
+        movement = self.movement.assign(**clock, valid=True, moving=True, bout_id=1)
+        protocol = pd.DataFrame({
+            "Type": ["Cycle", "Reinforcer"],
+            "Beg": [epoch + 1_000, epoch + 1_600],
+            "End": [epoch + 1_100, epoch + 1_700],
+        })
+        outcomes, _ = aggregate_trial_outcomes(
+            frames, movement, protocol, identity=self.identity,
+            experiment_name="allDelay", config=self.config,
+        )
+        selected = outcomes[outcomes.metric_id.eq(next(iter(METRIC_IDS.values())))].set_index("alignment")
+        self.assertEqual(selected.loc["CS", "bout_count"], 0)
+        self.assertEqual(selected.loc["US", "bout_count"], 0)
+        self.assertEqual(selected.loc["CS", "conditional_intensity"], 2.0)
+        self.assertEqual(selected.loc["US", "conditional_intensity"], 8.0)
+
     def test_rejects_duplicate_movement_rows(self) -> None:
         duplicated = pd.concat(
             [self.movement, self.movement.iloc[[0]]],
@@ -178,7 +199,7 @@ class TrialOutcomeTests(unittest.TestCase):
             ]
         )
 
-        self.assertEqual(args.recipe, "candidate-trial-outcomes-capture")
+        self.assertEqual(args.recipe, "candidate-trial-outcomes-grid700")
 
     @patch(
         "classical_conditioning.analysis.trial_outcomes._verify_inputs",

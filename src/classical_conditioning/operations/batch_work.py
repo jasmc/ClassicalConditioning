@@ -84,10 +84,10 @@ def corrected_or_development_stages(
     if source.requires_corrected_preprocess:
         stages.append(
             BatchStage(
-                stage="capture-preprocess",
-                recipe="capture-preprocess",
-                expected_output="frame_preprocessed_capture.parquet",
-                marker_suffix="capture-preprocess_complete.json",
+                stage="grid700-preprocess",
+                recipe="grid700-preprocess",
+                expected_output="frame_preprocessed_grid700.parquet",
+                marker_suffix="grid700-preprocess_complete.json",
             )
         )
     # The remaining stages always follow this frozen metric-to-outcome order.
@@ -141,14 +141,14 @@ def _marker_status(
             and payload.get("recipe") == stage.recipe
             and payload.get("recording_id") == recording_id
         ):
-            if source.metric_recipe == "tail-candidate-capture":
+            if source.metric_recipe == "tail-candidate-grid700":
                 from classical_conditioning.analysis.candidate_runner import (
                     _verify_corrected_preprocess, _verify_metrics, _verify_movement, _verify_temporal,
                 )
                 from classical_conditioning.analysis.trial_outcomes import verify_candidate_trial_outcomes
 
                 try:
-                    if stage.stage == "capture-preprocess":
+                    if stage.stage == "grid700-preprocess":
                         _verify_corrected_preprocess(project_dir, recording_id)
                     elif stage.stage == "activity-metrics":
                         _verify_metrics(project_dir, recording_id, source)
@@ -174,7 +174,7 @@ def plan_batch_work(
     project_dir: Path,
     recording_ids: Iterable[str],
     *,
-    metric_recipe: str = "tail-candidate-capture",
+    metric_recipe: str = "tail-candidate-grid700",
     selection: SelectionMode = "all",
 ) -> pd.DataFrame:
     """Build a deterministic work table from frozen route stages and local markers."""
@@ -227,7 +227,7 @@ def write_batch_work_manifest(
     recording_ids: Iterable[str],
     *,
     batch_id: str,
-    metric_recipe: str = "tail-candidate-capture",
+    metric_recipe: str = "tail-candidate-grid700",
     selection: SelectionMode = "all",
     overwrite: bool = False,
 ) -> BatchWorkManifestResult:
@@ -359,7 +359,7 @@ def execute_batch_work(
     recording_ids: Iterable[str],
     *,
     batch_id: str,
-    metric_recipe: str = "tail-candidate-capture",
+    metric_recipe: str = "tail-candidate-grid700",
     selection: SelectionMode = "pending",
     analysis_id: str | None = None,
     experiment_name: str = "allDelay",

@@ -46,8 +46,22 @@ from classical_conditioning.exceptions import (
     SchemaValidationError,
 )
 
-RECIPE_ID = "cohort-trial-outcomes-capture"
+RECIPE_ID = "cohort-trial-outcomes-grid700"
 HISTORICAL_RECIPE_ID = "cohort-trial-outcomes"
+NATIVE_METRIC_RECIPE = "tail-candidate-capture"
+NATIVE_COHORT_RECIPE = "cohort-trial-outcomes-capture"
+
+
+def _cohort_recipe(metric_recipe: str) -> str:
+    if metric_recipe == "tail-candidate-grid700":
+        return RECIPE_ID
+    if metric_recipe in {"tail-candidate-development", "tail-candidate-corrected"}:
+        return HISTORICAL_RECIPE_ID
+    if metric_recipe == NATIVE_METRIC_RECIPE:
+        return NATIVE_COHORT_RECIPE
+    raise ConfigurationError(f"Unknown cohort metric recipe {metric_recipe!r}.")
+
+
 ELIGIBILITY_RECIPE_ID = "analysis-eligibility"
 SUPPORTED_ELIGIBILITY_OUTCOMES = {
     "total-activity": ("conditional_intensity", "baseline_conditional_intensity"),
@@ -104,7 +118,8 @@ def _cohort_paths(project_dir: Path, cohort_id: str, recipe: str) -> tuple[Path,
     # and can be atomically refreshed at the same four canonical paths.
     root = project_dir / "Processed data" / "Cohorts" / cohort_id
     outcomes = root / f"{recipe}.parquet"
-    sample_flow = root / ("cohort-sample-flow-capture.parquet" if recipe == RECIPE_ID else "cohort-sample-flow.parquet")
+    suffix = recipe.removeprefix(HISTORICAL_RECIPE_ID)
+    sample_flow = root / f"cohort-sample-flow{suffix}.parquet"
     summary = (
         project_dir
         / "Quality checks"
@@ -123,6 +138,14 @@ def _trial_artifact_paths(
     *,
     metric_recipe: str,
 ) -> tuple[Path, Path, Path]:
+    if metric_recipe == NATIVE_METRIC_RECIPE:
+        # Native generation is read-only. Keep its saved source paths out of
+        # the resolver used by new numerical stages.
+        return (
+            project_dir / "Processed data" / recording_id / "candidate-trial-outcomes-capture.parquet",
+            project_dir / "Quality checks" / recording_id / "candidate-trial-outcomes-capture_summary.json",
+            project_dir / "Metadata" / f"{recording_id}_candidate-trial-outcomes-capture_complete.json",
+        )
     route = resolve_candidate_metric_source(metric_recipe=metric_recipe)
     return (
         project_dir / "Processed data" / recording_id / route.trial_outcomes_name,
@@ -180,12 +203,14 @@ def build_cohort_trial_outcomes(
     project_dir: Path,
     *,
     cohort_id: str,
-    metric_recipe: str = "tail-candidate-capture",
+    metric_recipe: str = "tail-candidate-grid700",
     overwrite: bool = False,
 ) -> CohortTrialOutcomesResult:
     """Apply a frozen cohort once and publish its canonical population table."""
     _validate_identifier(cohort_id, "Cohort ID")
-    recipe = RECIPE_ID if metric_recipe == "tail-candidate-capture" else HISTORICAL_RECIPE_ID
+    recipe = _cohort_recipe(metric_recipe)
+    if recipe == NATIVE_COHORT_RECIPE:
+        raise ConfigurationError("Use the producing revision to rebuild native capture cohort outcomes.")
     project_dir = project_dir.resolve()
     manifest = load_cohort_manifest(project_dir, cohort_id)
     cohort_hash = logical_cohort_hash(manifest)
@@ -350,10 +375,10 @@ def load_cohort_trial_outcomes(
     # Load only after marker/summary/table hashes and cohort identity agree.
     project_dir: Path,
     cohort_id: str,
-    *, metric_recipe: str = "tail-candidate-capture",
+    *, metric_recipe: str = "tail-candidate-grid700",
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Load the cohort population boundary after authenticating all outputs."""
-    recipe = RECIPE_ID if metric_recipe == "tail-candidate-capture" else HISTORICAL_RECIPE_ID
+    recipe = _cohort_recipe(metric_recipe)
     project_dir = project_dir.resolve()
     outcomes_path, flow_path, summary_path, marker_path = _cohort_paths(
         project_dir, cohort_id, recipe
@@ -391,7 +416,10 @@ def load_cohort_trial_outcomes(
     # A cohort table may still hash correctly after the code/config contract
     # changes. Check each source trial summary before an LME or figure reuses it.
     try:
-        route = resolve_candidate_metric_source(metric_recipe=summary["metric_recipe"])
+        if metric_recipe == NATIVE_METRIC_RECIPE:
+            trial_recipe = "candidate-trial-outcomes-capture"
+        else:
+            trial_recipe = resolve_candidate_metric_source(metric_recipe=metric_recipe).trial_recipe
         source_inputs = summary["inputs"]
         if not isinstance(source_inputs, dict):
             raise KeyError("inputs")
@@ -404,12 +432,8 @@ def load_cohort_trial_outcomes(
                         f"Cohort trial outcomes lack an included source for {recording_id}."
                     )
                 continue
-            source_path = project_dir / "Processed data" / recording_id / route.trial_outcomes_name
-            source_summary_path = (
-                project_dir / "Quality checks" / recording_id / route.trial_summary_name
-            )
-            source_marker_path = (
-                project_dir / "Metadata" / f"{recording_id}_{route.trial_marker_suffix}"
+            source_path, source_summary_path, source_marker_path = _trial_artifact_paths(
+                project_dir, recording_id, metric_recipe=metric_recipe,
             )
             source_summary = json.loads(source_summary_path.read_text(encoding="utf-8"))
             source_marker = json.loads(source_marker_path.read_text(encoding="utf-8"))
@@ -417,10 +441,10 @@ def load_cohort_trial_outcomes(
             from classical_conditioning.config.trial_map import require_current_trial_map
             require_current_trial_map(source_summary, str(row.experiment_id))
             if (
-                source.get("recipe") != route.trial_recipe
+                source.get("recipe") != trial_recipe
                 or source.get("sha256") != sha256_file(source_path)
                 or source_marker.get("status") != "complete"
-                or source_marker.get("recipe") != route.trial_recipe
+                or source_marker.get("recipe") != trial_recipe
                 or source_marker.get("recording_id") != recording_id
                 or source_marker.get("artifact_sha256", {}).get("outcomes") != source["sha256"]
                 or source_marker.get("summary_sha256") != sha256_file(source_summary_path)

@@ -69,6 +69,8 @@ similar.
 
 ## New descriptive ratio figures
 
+For future CR/baseline ratio reanalysis, apply the [author-selected 100 ms primary windows and 0 ms sensitivity windows](../decisions.md#crbaseline-timing-margin--4-december-2026).
+
 The new figures deliberately use a third, explicitly fish-weighted
 aggregation. They require an authenticated frozen `cohort_id` and derive
 population membership from `cohort-trial-outcomes`, where the primary cohort

@@ -19,6 +19,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from classical_conditioning.preprocessing.bout_detector import ENVELOPE_COLUMN
 from classical_conditioning.preprocessing.frame_clock import (
     CAPTURE_COLUMNS, CAPTURE_TIME, CAPTURE_EPOCH, RAW_TAIL_ANGLE, METRIC_RECIPE as CAPTURE_METRIC_RECIPE,
     frame_clock, frame_time_columns, verify_frame_identity,
@@ -258,21 +259,24 @@ def extract_review_traces(
     """Extract long-form normalized traces around selected review centers."""
     _verify_review_frame_identity(frames, movement)
     absolute, epoch_ms = frame_clock(frames)
-    frame_steps = frames["FrameStep"].to_numpy(dtype=np.int64)
-    # The detector reads one signal, so every metric panel is annotated with
-    # that same detector input and the same two historical thresholds.
-    speed_for_review = (
-        confirmation_speed if calibration.get("source_column") == RAW_TAIL_ANGLE
-        else supported_detector_speed
-    )
-    shared_detector_input = smooth_contiguous_median(
-        speed_for_review(frames, calibration.get(
-            "minimum_valid_tail_fraction", MovementCalibrationConfig().minimum_valid_tail_fraction)),
-        frame_steps,
-        window_samples=smoothing_window_samples,
-    )
-    high = float(calibration["envelope_threshold_rad_per_ms"])
-    low = float(calibration["bout_amplitude_threshold_rad_per_ms"])
+    if calibration.get("source_column") == ENVELOPE_COLUMN:
+        shared_detector_input = np.deg2rad(frames[ENVELOPE_COLUMN].to_numpy(dtype=float))
+        high = np.deg2rad(calibration["envelope_threshold_deg_per_ms"])
+        # The internal step-speed gate applies to another signal.
+        low = np.nan
+    else:
+        speed_for_review = (
+            confirmation_speed if calibration.get("source_column") == RAW_TAIL_ANGLE
+            else supported_detector_speed
+        )
+        shared_detector_input = smooth_contiguous_median(
+            speed_for_review(frames, calibration.get(
+                "minimum_valid_tail_fraction", MovementCalibrationConfig().minimum_valid_tail_fraction)),
+            frames["FrameStep"].to_numpy(dtype=np.int64),
+            window_samples=smoothing_window_samples,
+        )
+        high = float(calibration["envelope_threshold_rad_per_ms"])
+        low = float(calibration["bout_amplitude_threshold_rad_per_ms"])
     pieces: list[pd.DataFrame] = []
     for _, window in windows.iterrows():
         center = window[CAPTURE_TIME] if CAPTURE_TIME in frames else window["Center absolute time (ms)"]
@@ -342,13 +346,15 @@ def _static_figure(traces: pd.DataFrame, windows: pd.DataFrame) -> plt.Figure:
                 linewidth=theme.lines_linewidth,
                 label=str(metric_id),
             )
-            axis.axhline(
-                float(group["Low / high threshold"].iloc[0]),
-                color=colors[str(metric_id)],
-                linestyle=":",
-                linewidth=theme.lines_linewidth,
-                alpha=0.5,
-            )
+            low_ratio = float(group["Low / high threshold"].iloc[0])
+            if np.isfinite(low_ratio):
+                axis.axhline(
+                    low_ratio,
+                    color=colors[str(metric_id)],
+                    linestyle=":",
+                    linewidth=theme.lines_linewidth,
+                    alpha=0.5,
+                )
             moving = group["Moving"].to_numpy(dtype=bool)
             axis.fill_between(
                 group["Relative time (ms)"] / 1_000,
@@ -387,7 +393,7 @@ def _static_figure(traces: pd.DataFrame, windows: pd.DataFrame) -> plt.Figure:
             show_xticks=is_last,
             show_yticks=True,
             xlabel="Time from selected center (s)",
-            ylabel="Metric / high threshold",
+            ylabel="Detector input / threshold",
         )
         axis.set_title(
             f"{window_id}: {getattr(window, '_1')}",
@@ -554,7 +560,7 @@ def build_trace_review(
 
     output_dir = (
         project_dir / "Quality checks" / recording_id
-        / ("Capture trace review" if route.metric_recipe == CAPTURE_METRIC_RECIPE else "Trace review")
+        / ("700 Hz trace review" if route.metric_recipe == CAPTURE_METRIC_RECIPE else "Trace review")
     )
     traces_path = output_dir / "trace_review_windows.parquet"
     manifest_path = output_dir / "trace_review_manifest.json"
@@ -585,7 +591,7 @@ def build_trace_review(
         DETECTOR_COVERAGE_COLUMN,
     ]
     if route.metric_recipe == CAPTURE_METRIC_RECIPE:
-        frame_columns.extend([RAW_TAIL_ANGLE, "DeltaTimeMs"])
+        frame_columns.append(ENVELOPE_COLUMN)
     frames = pq.read_table(metric_path, columns=frame_columns).to_pandas()
     movement_columns = ["FrameID", *clock_columns, *DETECTOR_COLUMNS]
     movement = pq.read_table(movement_path, columns=movement_columns).to_pandas()
@@ -606,9 +612,8 @@ def build_trace_review(
         movement,
         windows,
         movement_summary["detector"],
-        smoothing_window_samples=int(
-            movement_summary["resolved_smoothing_window_samples"]
-        ),
+        **({"smoothing_window_samples": int(movement_summary["resolved_smoothing_window_samples"])}
+           if capture_clock is None else {}),
     )
     annotations = windows.copy()
     annotations["Reviewer"] = ""
@@ -650,7 +655,7 @@ def build_trace_review(
             config={"displaylogo": False},
         )
         manifest = {
-            "recipe": "trace-review-capture" if capture_clock is not None else "trace-review",
+            "recipe": "trace-review-grid700" if capture_clock is not None else "trace-review",
             "scientific_status": route.scientific_status,
             "recording_id": recording_id,
             "window_count": len(windows),

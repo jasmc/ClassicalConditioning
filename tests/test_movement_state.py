@@ -8,12 +8,17 @@ import pandas as pd
 from classical_conditioning.analysis.movement_state import (
     MovementCalibrationConfig,
     _positive_control,
+    _selected_movement,
     detect_legacy_envelope_bouts,
     evaluate_smoothing_sensitivity,
     resolve_candidate_metric_source,
     rolling_extreme_envelope,
     smooth_contiguous_median,
     supported_detector_speed,
+)
+from classical_conditioning.preprocessing.bout_detector import (
+    BOUT_ID_COLUMN, DETECTOR_VALID_COLUMN, ENVELOPE_COLUMN, RAW_DISTAL_SPEED_COLUMN,
+    SELECTED_SPEED_COLUMN,
 )
 from classical_conditioning.preprocessing.candidate_metric_kernel import CANDIDATE_COLUMNS
 
@@ -44,6 +49,37 @@ def _detector_frame(rows: int, elapsed: np.ndarray | None = None) -> pd.DataFram
 
 
 class MovementStateTests(unittest.TestCase):
+    def test_selected_masks_keep_producer_ids_and_interior_vigor(self):
+        frames = pd.DataFrame({
+            "FrameID": np.arange(120), BOUT_ID_COLUMN: np.zeros(120, dtype=np.int32),
+            DETECTOR_VALID_COLUMN: np.ones(120, dtype=bool), ENVELOPE_COLUMN: np.zeros(120),
+            SELECTED_SPEED_COLUMN: np.full(120, np.nan),
+        })
+        for start, bout in [(5, 1), (64, 2)]:
+            frames.loc[start:start + 40, BOUT_ID_COLUMN] = bout
+            frames.loc[start + 4:start + 37, SELECTED_SPEED_COLUMN] = 0.031
+        valid, moving, ids = _selected_movement(frames)
+        self.assertEqual(int(valid.sum()), 120)
+        self.assertEqual(int(moving.sum()), 82)
+        np.testing.assert_array_equal(ids, frames[BOUT_ID_COLUMN])
+        for column, index, value, message in [
+            (SELECTED_SPEED_COLUMN, 6, 0.0, "within-bout support"),
+            (SELECTED_SPEED_COLUMN, 70, np.nan, "within-bout support"),
+            (DETECTOR_VALID_COLUMN, 6, False, "envelope"),
+            (BOUT_ID_COLUMN, 10, 0, "bout IDs"),
+        ]:
+            with self.subTest(column=column, index=index):
+                invalid = frames.copy()
+                invalid.loc[index, column] = value
+                with self.assertRaisesRegex(ValueError, message):
+                    _selected_movement(invalid)
+
+    def test_legacy_comparison_uses_raw_diagnostic_on_selected_metrics(self):
+        frames = _detector_frame(100)
+        frames[RAW_DISTAL_SPEED_COLUMN] = 9.0
+        frames[SELECTED_SPEED_COLUMN] = np.nan
+        np.testing.assert_array_equal(supported_detector_speed(frames, 0.8)[1:], 9.0)
+
     def test_metric_movement_recipe_pairing_is_frozen(self) -> None:
         development = resolve_candidate_metric_source(
             metric_recipe="tail-candidate-development"

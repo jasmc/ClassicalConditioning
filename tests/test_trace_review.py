@@ -12,6 +12,7 @@ from classical_conditioning.analysis.review.trace_review import (
     select_review_windows,
 )
 from classical_conditioning.preprocessing.candidate_metric_kernel import CANDIDATE_COLUMNS
+from classical_conditioning.preprocessing.bout_detector import ENVELOPE_COLUMN
 
 
 class TraceReviewTests(unittest.TestCase):
@@ -95,6 +96,18 @@ class TraceReviewTests(unittest.TestCase):
         self.assertIn("Detector input / high threshold", traces)
         self.assertIn("Moving", traces)
         self.assertIn("Bout ID", traces)
+
+    def test_selected_detector_review_displays_the_saved_envelope(self) -> None:
+        self.frames[ENVELOPE_COLUMN] = 3.0
+        windows = select_review_windows(self.frames, self.movement, self.protocol,
+                                        half_window_ms=200).iloc[:1]
+        traces = extract_review_traces(
+            self.frames, self.movement, windows,
+            {"source_column": ENVELOPE_COLUMN, "envelope_threshold_deg_per_ms": 2.0},
+            half_window_ms=100,
+        )
+        np.testing.assert_allclose(traces["Detector input / high threshold"], 1.5)
+        self.assertTrue(traces["Low threshold"].isna().all())
 
     def test_static_figure_uses_theme_size_and_spines(self) -> None:
         windows = select_review_windows(

@@ -85,7 +85,7 @@ class FishPermutationTests(unittest.TestCase):
                 "perm-a",
             ]
         )
-        self.assertEqual(args.metric_recipe, "tail-candidate-capture")
+        self.assertEqual(args.metric_recipe, "tail-candidate-grid700")
 
 
 if __name__ == "__main__":

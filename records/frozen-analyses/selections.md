@@ -36,3 +36,9 @@ Current E selection: [unbinned raw-baseline-scaled black traces, 0–5, exact cu
 Earlier single-fish heatmap reviews, input cache and candidate code were archived on 2026-10-13. [Archive and recovery record](/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/records/repository-archive/singlefish-heatmaps-20261013/README.md). Current Figure 1 and its selected F/G/H freeze remain active.
 
 Current Figure 2 A: [pooled one-second direct log-frame medians, compact six-heatmap row](../../configs/paper-figures/selections/figure2-A-pooled-freeze-20261014.json). A only; previous wider A freeze remains preserved. B retains earlier data; B/C pipeline adoption remains pending.
+
+## Shared behavioral methods
+
+| Scope | Frozen record | Author decision |
+|---|---|---|
+| Routine-swim bout segmentation on the supported 700 Hz grid | [40 Hz detector manifest](shared/bout-detector-20261204/manifest.json), SHA-256 `d6420ba50eb897f882d0b7c1cd5edffbf8504638feb9d27740d2e3fc1c75c2ec` | 4 December 2026. Effective 40 Hz Butterworth, 2°/ms, strict 20-interval merge; paired with locked within-bout SG vigor. |

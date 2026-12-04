@@ -244,11 +244,11 @@ class ProtocolIntegrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             write_authenticated_trial_outcomes(root, "recording-a", cohort_outcomes_fixture())
-            path = root / "Quality checks/recording-a/candidate-trial-outcomes-capture_summary.json"
+            path = root / "Quality checks/recording-a/candidate-trial-outcomes-grid700_summary.json"
             summary = json.loads(path.read_text())
             summary.pop("trial_map_sha256")
             path.write_text(json.dumps(summary))
-            marker_path = root / "Metadata/recording-a_candidate-trial-outcomes-capture_complete.json"
+            marker_path = root / "Metadata/recording-a_candidate-trial-outcomes-grid700_complete.json"
             marker = json.loads(marker_path.read_text())
             marker["summary_sha256"] = sha256_file(path)
             marker_path.write_text(json.dumps(marker))

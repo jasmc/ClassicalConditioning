@@ -13,6 +13,7 @@ the corrected derivative-validity policy to every metric value.
 from __future__ import annotations
 
 import json
+from contextlib import ExitStack
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,6 +34,19 @@ from classical_conditioning.artifacts import (
 from classical_conditioning.exceptions import (
     ArtifactIntegrityError,
     ArtifactNotFoundError,
+)
+from classical_conditioning.preprocessing.bout_detector import (
+    BOUT_ID_COLUMN,
+    DETECTOR_SETTINGS,
+    DETECTOR_VALID_COLUMN,
+    ENVELOPE_COLUMN,
+    RAW_DISTAL_SPEED_COLUMN,
+    RESULT_DTYPE,
+    SELECTED_SPEED_COLUMN,
+    TRACKING_SUPPORT_VERSION,
+    score_recording,
+    spatial_distal_angle,
+    temporary_array,
 )
 from classical_conditioning.preprocessing.candidate_metric_kernel import (
     CANDIDATE_COLUMNS,
@@ -59,12 +73,11 @@ from classical_conditioning.preprocessing.frame_clock import (
 )
 
 # Versioned output identity and canonical filenames for corrected-route metrics.
-TRACKING_SUPPORT_VERSION = "native-raw-bout-boundaries-v1"
-RECIPE_ID = "tail-candidate-capture"
+RECIPE_ID = "tail-candidate-grid700"
 SCIENTIFIC_STATUS = "candidate_development"
-METRICS_NAME = "frame_activity_candidates-capture.parquet"
-SUMMARY_NAME = "candidate-capture_activity_summary.json"
-MARKER_SUFFIX = "candidate-capture_complete.json"
+METRICS_NAME = "frame_activity_candidates-grid700.parquet"
+SUMMARY_NAME = "candidate-grid700_activity_summary.json"
+MARKER_SUFFIX = "candidate-grid700_complete.json"
 
 
 def verify_corrected_preprocess_source(
@@ -118,6 +131,8 @@ def verify_corrected_preprocess_source(
         )
         or marker.get("clock_recipe") != CAPTURE_RECIPE
         or summary.get("capture_clock", {}).get("recipe") != CAPTURE_RECIPE
+        or summary.get("capture_clock", {}).get("grid", {}).get("rate_hz") != 700
+        or summary.get("capture_clock", {}).get("grid", {}).get("interval_ms") != 1000 / 700
         or summary.get("capture_clock", {}).get("alignment", {}).get("status")
         not in {"available", "unavailable"}
         or summary.get("capture_clock", {}).get("last_supported_frame_id") is None
@@ -144,7 +159,10 @@ def verify_capture_metric_clock(
     """Bind the metric clock to the authenticated capture generation."""
     if metric_summary.get("tracking_support_version") != TRACKING_SUPPORT_VERSION:
         raise ArtifactIntegrityError("Stale tracking support: regenerate candidate metrics and dependent outputs.")
-    if movement_summary is not None and movement_summary.get("tracking_support_version") != TRACKING_SUPPORT_VERSION:
+    if movement_summary is not None and (
+        movement_summary.get("tracking_support_version") != TRACKING_SUPPORT_VERSION
+        or movement_summary.get("detector", {}).get("id") != TRACKING_SUPPORT_VERSION
+    ):
         raise ArtifactIntegrityError("Stale movement support: regenerate movement and dependent outputs.")
     capture = verify_corrected_preprocess_source(project_dir, recording_id)
     clock = capture["summary"]["capture_clock"]
@@ -186,6 +204,34 @@ def apply_corrected_validity_mask(
     return out
 
 
+def _score_corrected_frames(path, workspace, scratch, *, batch_size, point_count):
+    """Reduce only the supported scalar angle in a first pass; join by source row in the writer."""
+    angle_columns = [f"angle{index}" for index in range(point_count)]
+    columns = ["FrameID", "FrameStep", "frame_valid", "derivative_valid", *angle_columns]
+    with pq.ParquetFile(path) as source:
+        rows = source.metadata.num_rows
+        result = scratch.enter_context(temporary_array(workspace, rows, RESULT_DTYPE))
+        with temporary_array(workspace, rows, np.float64) as spatial:
+            offset = 0
+            previous = None
+            for batch in source.iter_batches(batch_size=batch_size, columns=columns):
+                frame = batch.to_pandas()
+                ids = frame["FrameID"].to_numpy(dtype=np.int64)
+                previous_id = previous
+                previous = _validate_frame_order(ids, previous)
+                adjacent = np.diff(ids, prepend=ids[0] if previous_id is None else previous_id) == 1
+                support = (frame["frame_valid"].to_numpy(dtype=bool)
+                           & frame["derivative_valid"].to_numpy(dtype=bool)
+                           & frame["FrameStep"].eq(1).to_numpy() & adjacent)
+                spatial[offset:offset+len(frame)] = spatial_distal_angle(
+                    frame[angle_columns].to_numpy(dtype=np.float64), support)
+                offset += len(frame)
+            if offset != rows:
+                raise ArtifactIntegrityError("Corrected angle pass returned an unexpected row count.")
+            score_recording(spatial, result, workspace, chunk_size=batch_size)
+    return result
+
+
 def build_candidate_activity_metrics_from_corrected(
     project_dir: Path,
     recording_id: str,
@@ -216,7 +262,7 @@ def build_candidate_activity_metrics_from_corrected(
         if corrected["summary"]["input_artifacts"][kind]["sha256"] != artifact["sha256"]:
             raise ArtifactIntegrityError(f"Capture preprocessing uses stale {kind} input.")
     clock = corrected["summary"]["capture_clock"]
-    cadence_ms = float(clock["cadence"]["interval_ms"])
+    grid_interval_ms = float(clock["grid"]["interval_ms"])
     frames_path = Path(corrected["frames_path"])
 
     metrics_path = source_dir / METRICS_NAME
@@ -268,10 +314,12 @@ def build_candidate_activity_metrics_from_corrected(
     with artifact_staging(
         project_dir,
         prefix=f".{recording_id}-candidate-corrected-",
-    ) as staging_root:
+    ) as staging_root, ExitStack() as scratch:
         staged_metrics = staging_root / METRICS_NAME
         staged_summary = staging_root / SUMMARY_NAME
         staged_marker = staging_root / MARKER_SUFFIX
+        detector = _score_corrected_frames(
+            frames_path, staging_root, scratch, batch_size=batch_size, point_count=point_count)
         writer: pq.ParquetWriter | None = None
         frames_file = pq.ParquetFile(frames_path)
         try:
@@ -290,8 +338,8 @@ def build_candidate_activity_metrics_from_corrected(
                 offsets = frames[CAPTURE_TIME].to_numpy(dtype=float)
                 if (not frames[CAPTURE_EPOCH].eq(clock["epoch_ms"]).all()
                         or not np.array_equal(
-                            offsets, (frame_ids - clock["cadence"]["reference_frame_id"]) * cadence_ms)):
-                    raise ArtifactIntegrityError("Capture frame epoch or offsets do not match the fitted clock.")
+                            offsets, frame_ids * grid_interval_ms)):
+                    raise ArtifactIntegrityError("Grid sample epoch or offsets do not match the 700 Hz lattice.")
                 corrected_valid = frames["derivative_valid"].to_numpy(dtype=bool)
                 corrected_step = frames["FrameStep"].to_numpy(dtype=np.int64)
                 corrected_delta = frames["DeltaTimeMs"].to_numpy(dtype=np.float64)
@@ -316,7 +364,7 @@ def build_candidate_activity_metrics_from_corrected(
                     config=config,
                     reference_tail_length=reference_tail_length,
                     previous=state,
-                    capture_interval_ms=cadence_ms,
+                    capture_interval_ms=grid_interval_ms,
                 )
                 before_valid = metrics["valid_derivative"].to_numpy(dtype=bool)
                 metrics = apply_corrected_validity_mask(
@@ -331,6 +379,10 @@ def build_candidate_activity_metrics_from_corrected(
                 )
                 metrics.insert(2, "AbsoluteTime", absolute)
                 metrics[RAW_TAIL_ANGLE] = np.where(frames["frame_valid"], angles.sum(axis=1), np.nan)
+                metrics[RAW_DISTAL_SPEED_COLUMN] = metrics[SELECTED_SPEED_COLUMN]
+                scored = detector[row_count:row_count+len(metrics)]
+                for column in (SELECTED_SPEED_COLUMN, DETECTOR_VALID_COLUMN, BOUT_ID_COLUMN, ENVELOPE_COLUMN):
+                    metrics[column] = scored[column]
                 metrics["ElapsedTime"] = elapsed
                 metrics[list(CAPTURE_COLUMNS)] = frames[list(CAPTURE_COLUMNS)]
 
@@ -435,6 +487,7 @@ def build_candidate_activity_metrics_from_corrected(
             "source_recipe": CORRECTED_RECIPE_ID,
             "capture_clock": clock,
             "tracking_support_version": TRACKING_SUPPORT_VERSION,
+            "detector": DETECTOR_SETTINGS,
             "row_count": row_count,
             "valid_derivative_count": valid_derivative_count,
             "invalid_derivative_count": row_count - valid_derivative_count,
@@ -442,7 +495,11 @@ def build_candidate_activity_metrics_from_corrected(
             "corrected_mask_extra_invalid_count": corrected_mask_extra_invalid,
             "reference_tail_length_px": reference_tail_length,
             "active_metric_columns": list(CANDIDATE_COLUMNS),
-            "metric_definitions": METRIC_DEFINITIONS,
+            "metric_definitions": {
+                **METRIC_DEFINITIONS,
+                RAW_DISTAL_SPEED_COLUMN: METRIC_DEFINITIONS[SELECTED_SPEED_COLUMN],
+                SELECTED_SPEED_COLUMN: DETECTOR_SETTINGS["within_bout_vigor"],
+            },
             "metric_ranges": {
                 column: {
                     "minimum": (
@@ -472,17 +529,16 @@ def build_candidate_activity_metrics_from_corrected(
                 ),
                 "terminal_angle_nonzero_count": terminal_angle_nonzero_count,
                 "interpretation": (
-                    "Metrics are calculated on corrected-preprocess "
-                    "body-translated measured XY; derivative validity is the "
-                    "intersection of candidate adjacency rules and corrected "
-                    "gap/long-interval masks."
+                    "Metrics are calculated from tracked angles and body-translated XY on "
+                    "the common 700 Hz capture-time grid. Derivatives require two "
+                    "adjacent supported grid samples."
                 ),
             },
             "known_limitations": [
-                "Exploratory; not paper-approved.",
-                "Depends on corrected-preprocess (interpolation/filtering still disabled).",
+                "The bout detector and within-bout SG vigor are frozen; other candidate metrics remain exploratory.",
+                "Interpolated positions and angles can change derivatives and bout boundaries.",
                 "Does not replace tail-candidate-development intake-sourced outputs.",
-                "Paired downstream recipes use the corrected-* route IDs.",
+                "Downstream grid700 stages use this grid and its source tracking support.",
             ],
             "input_artifacts": {
                 "corrected_preprocess": {
@@ -511,6 +567,7 @@ def build_candidate_activity_metrics_from_corrected(
                 "recipe": RECIPE_ID,
                 "recording_id": recording_id,
                 "clock_recipe": CAPTURE_RECIPE,
+                "tracking_support_version": TRACKING_SUPPORT_VERSION,
                 "metrics_sha256": metric_hash,
                 "summary_sha256": summary_hash,
             },

@@ -16,6 +16,11 @@ rewrite selected/frozen artwork or turn a display request into recomputation.
 
 ## Task routes
 
+When opening scientific work on an individual behavioral panel, bring the author
+the applicable [panel discussion points from 4 December](../../../../Plans/01_PAPER_INPUT_VALIDATION_AND_REPRODUCIBILITY.md#panel-discussion-before-behavioral-reanalysis).
+Name the recipe that produced that panel, the open choice that could change it
+and the evidence available for that choice.
+
 For selected artwork, read **Two separate current states** and resolve only the
 requested scope's state, scientific selections, legend and consumed bindings.
 For a disposable preview from explicit saved inputs, start with **Lightweight work**.

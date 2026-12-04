@@ -125,7 +125,7 @@ class MetricComparisonFigureTests(unittest.TestCase):
         )
         self.assertEqual(
             args.recipe,
-            "candidate-metric-comparison-capture",
+            "candidate-metric-comparison-grid700",
         )
         profile = parser.parse_args(
             [
@@ -137,12 +137,12 @@ class MetricComparisonFigureTests(unittest.TestCase):
                 "--mode",
                 "static",
                 "--recipe",
-                "candidate-temporal-outcomes-capture",
+                "candidate-temporal-outcomes-grid700",
             ]
         )
         self.assertEqual(
             profile.recipe,
-            "candidate-temporal-outcomes-capture",
+            "candidate-temporal-outcomes-grid700",
         )
 
 

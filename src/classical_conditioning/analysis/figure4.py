@@ -13,7 +13,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from classical_conditioning.preprocessing.frame_clock import frame_time_columns
+from classical_conditioning.preprocessing.frame_clock import attach_grid_onset_status, frame_time_columns
 
 from classical_conditioning.analysis.metric_comparison import _verify_temporal_profiles
 from classical_conditioning.analysis.movement_state import resolve_candidate_metric_source
@@ -47,7 +47,7 @@ def _require_id(value: str) -> None:
 
 def load_classification_manifest(path: Path, metric_id: str, experiment_ids: tuple[str, ...] = EXPERIMENTS) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Authenticate labels for a new capture-clock figure."""
-    return _load_classification_manifest(path, metric_id, experiment_ids, "tail-candidate-capture")
+    return _load_classification_manifest(path, metric_id, experiment_ids, "tail-candidate-grid700")
 
 
 def load_historical_classification_manifest(path: Path, metric_id: str, experiment_ids: tuple[str, ...] = EXPERIMENTS) -> tuple[pd.DataFrame, dict[str, Any]]:
@@ -250,13 +250,18 @@ def summarize_trial_bins(trial_bins: pd.DataFrame, experiment_id: str) -> tuple[
 def _read_recording(project_dir: Path, recording_id: str, metric_id: str, metric_recipe: str, *, include_unmasked: bool = False) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, list[dict[str, str]]]:
     source = resolve_candidate_metric_source(metric_recipe=metric_recipe)
     verified = _verify_temporal_profiles(project_dir, recording_id, source)
-    _, metric_path, movement_path, protocol_path, _, _ = _verify_inputs(
+    _, metric_path, movement_path, protocol_path, input_hashes, _ = _verify_inputs(
         project_dir, recording_id, metric_recipe=metric_recipe
     )
     clock_columns = frame_time_columns(source.metric_recipe)
     metrics = pq.read_table(metric_path, columns=["FrameID", *clock_columns, METRIC_COLUMNS[metric_id]]).to_pandas()
     movement = pq.read_table(movement_path, columns=["FrameID", *clock_columns, "valid", "moving", "bout_id"]).to_pandas()
     protocol = pq.read_table(protocol_path).to_pandas()
+    if "capture_alignment" in input_hashes:
+        from classical_conditioning.preprocessing.corrected_frame_preprocessing import ALIGNMENT_NAME
+
+        protocol = attach_grid_onset_status(protocol, protocol_path.with_name(ALIGNMENT_NAME),
+                                            input_hashes["capture_alignment"])
     cycles = protocol.loc[protocol["Type"].astype(str).eq("Cycle")].sort_values(
         "Beg", kind="stable"
     ).reset_index(drop=True)
@@ -313,7 +318,7 @@ def analyze_figure4(
         cohort = _load_primary_cohort(root, cohort_ids[experiment_id])
         if cohort.experiment_id != experiment_id or classifier["cohort_hashes"][experiment_id] != cohort.cohort_hash:
             raise ConfigurationError(f"{experiment_id}: learner manifest and authenticated cohort disagree.")
-        if cohort.metric_recipe != "tail-candidate-capture":
+        if cohort.metric_recipe != "tail-candidate-grid700":
             raise ConfigurationError("Figure 4 requires corrected candidate metrics.")
         cohorts[experiment_id] = (root, cohort)
         spec = get_experiment_spec(experiment_id)

@@ -19,6 +19,7 @@ from classical_conditioning.analysis.metric_comparison import (
 from classical_conditioning.analysis.movement_state import (
     RUNNER_RECIPE_TO_METRIC_SOURCE,
     MovementCalibrationConfig,
+    selected_detector_settings,
     resolve_candidate_metric_source,
 )
 from classical_conditioning.analysis.temporal_profiles import TemporalProfileConfig
@@ -30,6 +31,7 @@ from classical_conditioning.config.trial_map import get_experiment_trial_map
 from classical_conditioning.exceptions import ConfigurationError
 from classical_conditioning.preprocessing.candidate_metric_kernel import CandidateMetricConfig
 from classical_conditioning.preprocessing.corrected_frame_preprocessing import CorrectedPreprocessConfig
+from classical_conditioning.preprocessing.frame_clock import METRIC_RECIPE
 
 
 # Return paths and identity together so a CLI caller can report all three files.
@@ -63,7 +65,7 @@ def export_resolved_config(
     project_dir: Path,
     *,
     experiment_name: str = "allDelay",
-    runner_recipe: str = "candidate-capture-runner",
+    runner_recipe: str = "candidate-grid700-runner",
     overwrite: bool = False,
 ) -> ResolvedConfigExport:
     """Write a reproducible description of the supported candidate route."""
@@ -87,7 +89,10 @@ def export_resolved_config(
             "filename_aliases": condition_aliases(experiment_name),
             "corrected_preprocess": CorrectedPreprocessConfig(),
             "candidate_metrics": CandidateMetricConfig(),
-            "movement": MovementCalibrationConfig(),
+            "movement": (
+                selected_detector_settings() if route.metric_recipe == METRIC_RECIPE
+                else MovementCalibrationConfig()
+            ),
             "temporal_profiles": TemporalProfileConfig(),
             "trial_outcomes": trial_outcome_config_for_experiment(experiment_name),
             "metric_comparison": comparison_config_for_experiment(experiment_name),

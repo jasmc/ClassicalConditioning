@@ -43,7 +43,7 @@ def _authenticate_inputs(cohort_path: Path, outcomes_path: Path, outcomes: pd.Da
     project_dir = cohort_path.parent.parent.parent.parent
     summary_dir = project_dir / "Quality checks" / "Cohorts" / cohort_path.parent.name
     cohort_summary = summary_dir / "cohort-manifest_summary.json"
-    if outcomes_path.stem not in {"cohort-trial-outcomes", "cohort-trial-outcomes-capture"}:
+    if outcomes_path.stem not in {"cohort-trial-outcomes", "cohort-trial-outcomes-capture", "cohort-trial-outcomes-grid700"}:
         raise ScientificValidationError("Unrecognized cohort outcome recipe.")
     outcome_summary = summary_dir / f"{outcomes_path.stem}_summary.json"
     if not cohort_summary.is_file() or not outcome_summary.is_file():

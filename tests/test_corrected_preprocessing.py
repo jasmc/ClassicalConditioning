@@ -186,21 +186,10 @@ class CorrectedPreprocessTests(unittest.TestCase):
         self.assertEqual(summary["events_on_observed_frames"], 1)
         self.assertEqual(summary["events_between_observed_frames"], 1)
 
-    def test_frozen_config_rejects_enabled_interpolation(self) -> None:
-        bad = CorrectedPreprocessConfig(
-            point_count=4,
-            interpolation_enabled=True,
-        )
-        with self.assertRaisesRegex(ValueError, "interpolation_enabled=False"):
-            calculate_corrected_frames(
-                self.frame_ids,
-                self.elapsed,
-                self.absolute,
-                self.x,
-                self.y,
-                self.angles,
-                config=bad,
-            )
+    def test_grid_configuration_uses_supported_geometry_interpolation(self) -> None:
+        self.assertTrue(self.config.interpolation_enabled)
+        self.assertEqual(self.config.target_rate_hz, 700)
+        self.assertEqual(self.config.interpolation_method, "linear-on-contiguous-capture-frames")
 
 
 if __name__ == "__main__":

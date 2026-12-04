@@ -258,7 +258,7 @@ def build_candidate_mixed_effects(
     recording_ids: Iterable[str],
     *,
     analysis_id: str,
-    metric_recipe: str = "tail-candidate-capture",
+    metric_recipe: str = "tail-candidate-grid700",
     config: MixedEffectsConfig = MixedEffectsConfig(),
     overwrite: bool = False,
 ) -> MixedEffectsResult:

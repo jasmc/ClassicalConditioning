@@ -1,5 +1,7 @@
 """Native capture clock fields and stimulus alignment for behavior artifacts."""
 from dataclasses import dataclass
+from hashlib import sha256
+from io import BytesIO
 from decimal import Decimal
 from pathlib import Path
 
@@ -19,7 +21,7 @@ CAPTURE_TIME = "CaptureTimeMs"
 CAPTURE_EPOCH = "CaptureEpochMs"
 CAPTURE_COLUMNS = (CAPTURE_TIME, CAPTURE_EPOCH)
 RAW_TAIL_ANGLE = "raw_tail_angle_rad"
-METRIC_RECIPE = "tail-candidate-capture"
+METRIC_RECIPE = "tail-candidate-grid700"
 
 
 class CaptureClockUnavailable(ScientificValidationError, ValueError):
@@ -203,3 +205,23 @@ def event_alignment(
     result["capture_first_id"] = pd.array(result["capture_first_id"], dtype="Int64")
     result["native_capture_first_after_ms"] = result["native_capture_first_after_ms"].astype(float)
     return result
+
+
+def attach_grid_onset_status(protocol: pd.DataFrame, alignment: Path, expected_sha256: str) -> pd.DataFrame:
+    """Bind event identity and support on both original and grid brackets to each onset."""
+    payload = alignment.read_bytes()
+    if sha256(payload).hexdigest() != expected_sha256:
+        raise ArtifactIntegrityError("Grid alignment changed before reading protocol onsets.")
+    ledger = pd.read_parquet(BytesIO(payload))
+    onsets = ledger.loc[ledger.edge.eq("onset")].set_index(["type", "event"])
+    data = protocol.copy()
+    rows = data.loc[data.Type.isin(["Cycle", "Reinforcer"])].sort_values("Beg", kind="stable")
+    expected = pd.MultiIndex.from_arrays([rows.Type, rows.groupby("Type").cumcount() + 1])
+    if not onsets.index.is_unique or len(expected) != len(onsets) or not expected.isin(onsets.index).all():
+        raise ArtifactIntegrityError("Grid alignment onset identities differ from the protocol.")
+    ordered = onsets.reindex(expected)
+    if not np.array_equal(ordered.logged_event_absolute_ms, rows.Beg) or ordered.status.isna().any():
+        raise ArtifactIntegrityError("Grid alignment event times or support do not match the protocol.")
+    data["GridOnsetStatus"] = pd.Series(index=data.index, dtype="object")
+    data.loc[rows.index, "GridOnsetStatus"] = ordered.status.to_numpy()
+    return data

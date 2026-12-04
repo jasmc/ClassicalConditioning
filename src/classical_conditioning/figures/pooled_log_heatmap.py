@@ -51,7 +51,7 @@ def read_windows(path, columns, intervals):
     return pd.concat(parts,ignore_index=True)
 
 def direct_log_bins(seconds, raw_vigor):
-    """Direct original-frame log medians; baseline-bin medians each get one vote."""
+    """Direct sample log medians; each defined baseline-bin median gets one vote."""
     seconds=np.asarray(seconds,float);raw_vigor=np.asarray(raw_vigor,float)
     good=np.isfinite(seconds)&np.isfinite(raw_vigor)&(raw_vigor>0)&(seconds>=-20)&(seconds<20)
     indices=np.searchsorted(np.arange(-20,21),seconds[good],side='right')-1

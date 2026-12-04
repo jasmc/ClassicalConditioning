@@ -63,7 +63,7 @@ def _camera_evidence(chunks):
 
 
 def _processed_markers(project, rid, metadata, raw_hash, protocol_hash, watch):
-    """Compare explicit historical markers or the native capture alignment ledger."""
+    """Compare explicit historical markers or the 700 Hz capture alignment ledger."""
     supplied = metadata.get("processed_markers")
     if supplied:
         path = Path(supplied["path"]).expanduser().resolve()
@@ -81,7 +81,7 @@ def _processed_markers(project, rid, metadata, raw_hash, protocol_hash, watch):
         return markers, {"label_status": "explicit marker table; labels retained separately", "limitation": "Correspondence uses declared row/number identity, not nearest-time matching."}
     from classical_conditioning.analysis.movement_state import resolve_candidate_metric_source
     from classical_conditioning.preprocessing.corrected_frame_preprocessing import ALIGNMENT_NAME, MARKER_SUFFIX, SUMMARY_NAME
-    source = resolve_candidate_metric_source(metric_recipe="tail-candidate-capture")
+    source = resolve_candidate_metric_source(metric_recipe="tail-candidate-grid700")
     alignment_file = project/"Processed data"/rid/ALIGNMENT_NAME
     alignment_marker = project/"Metadata"/f"{rid}_{MARKER_SUFFIX}"
     alignment_status = {}
@@ -105,7 +105,7 @@ def _processed_markers(project, rid, metadata, raw_hash, protocol_hash, watch):
         }
     summary_path = project/"Quality checks"/rid/source.trial_summary_name
     if not summary_path.is_file():
-        return None, {**alignment_status, "limitation": "Native capture-aligned trial outcomes are unavailable."}
+        return None, {**alignment_status, "limitation": "700 Hz capture-aligned trial outcomes are unavailable."}
     summary = json.loads(summary_path.read_text())
     watch(summary_path)
     marker_path = project/"Metadata"/f"{rid}_{source.trial_recipe}_complete.json"
@@ -130,7 +130,7 @@ def _processed_markers(project, rid, metadata, raw_hash, protocol_hash, watch):
     except ConfigurationError:
         current = False
     return markers, {**alignment_status, "label_status": "current trial-map fingerprint" if current else "stale_or_missing_trial_map_fingerprint",
-                     "limitation": "Saved outcome anchors originate in the log. Capture edge counts come from the separate native frame alignment ledger."}
+                     "limitation": "Saved outcome anchors originate in the log. Capture edge counts come from the separate grid alignment ledger."}
 
 
 def _page(title: str, images: list[Path], *, prefix="") -> str:

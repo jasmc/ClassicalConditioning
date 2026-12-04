@@ -1,8 +1,38 @@
 # Consolidated scientific and scope decisions
 
+## Shared routine-swim bout detector — 4 December 2026
+
+The author selected and froze the **40 Hz effective Butterworth low-pass, 2°/ms envelope threshold, 20-interval merge limit** for routine swim bouts on the supported 700 Hz grid. The centered 20-frame maximum of angular speed supplies the envelope and the final boundaries. The selected run retains a 40-interval minimum duration and a 1°/ms internal peak requirement. Within-bout vigor follows the separate SG lock below. The [frozen detector record](../../records/frozen-analyses/shared/bout-detector-20261204/manifest.json) binds the numerical implementation and reviewed evidence. The [pipeline audit](../../records/scientific-evidence/audits/2026-12-04-butterworth-bout-pipeline.md) distinguishes this method selection from deployment in the recording pipeline and regeneration of paper outcomes.
+
+## Within-bout angular vigor on the 700 Hz grid — 4 December 2026
+
+**Author locked after review of bouts and non-bout intervals.** Use legacy spatial filtering of distal tail angle followed by a centered seven-sample cubic Savitzky–Golay temporal smoother for reported within-bout vigor. Compute angular speed as the absolute wrapped first difference of that filtered angle divided by 1000/700 ms, assigned to the later grid node. Use only consecutive supported observations within the same bout. Full legacy spatial filtering plus the ten-sample temporal mean supplies the sensitivity comparison. The raw grid angle supplies the visual reference. The [exact filter and support rules](methods/activity-and-bouts.md#locked-within-bout-angular-vigor) define this selection.
+
+The [three-trace pilot](https://chatgpt.com/space/page_37a19c36f6b08191b9b2b5dd507a4a49) applies this choice to fixed pilot bouts. For the matched comparison all three traces use the established common interior. Bout detection has its own decision process, and replacement of published panel inputs requires a separately reviewed generation.
+
+## CR/baseline timing margin — 4 December 2026
+
+For reanalysis of the arithmetic CR/baseline vigor ratio in Delay, 3 s Trace and 10 s Trace, the author selected a **100 ms primary margin** and a **0 ms sensitivity check**. Use seconds relative to logged CS onset. Let E be the logged paired US onset, or the assay-matched endpoint for catches and unpaired trials (9, 13 or 20 s respectively).
+
+| Analysis | Baseline window (s) | CR window (s) |
+|---|---|---|
+| Primary | [−15, −0.10) | [+0.10, E − 0.10) |
+| Sensitivity | [−15, 0) | [0, E) |
+
+Use the same fish, trials, bout mask and vigor definition for both calculations. A bout crossing an edge contributes its eligible samples inside each window. Report defined trial counts under each margin and compare ratios on trials defined under both. Flag unrelated US pulses overlapping control windows. The margin allows for uncertainty in stimulus placement on the tracking clock. [Stimulus-log evidence and three-assay pilot](../../records/scientific-evidence/audits/2026-12-04-behavioral-method-decisions.md#100-ms-pilot)
+
+## 2026-12-04 — Common 700 Hz grid for new behavioral processing
+
+The author selected per-recording interpolation of tracked geometry onto
+a common 700 Hz time grid before deriving vigor and detecting bouts.
+The reconstructed capture clock supplies the source timestamps. Preserve
+native frame identities, missing support, logged event times, historical runs
+and the scientific identity of each selected panel. This supersedes the
+native-only analysis grid in the 3 December clock decision. The reported-vigor filter was subsequently locked above. Detector settings and the future paper roster have their own decision records.
+
 ## 2026-12-03 — Confirm swims on averaged angles and locate bends on the original frames
 
-For new behavioral analyses, use one shared bout detector on reconstructed native frames. A centered 10-frame mean of tail angle and a 4°/ms envelope confirm movement. Estimate the first and last bends directly from the observed raw angles. Count each shared raw interval once, including when several peaks confirm it. All downstream outcomes use the final interval and bout ID. See the [detector definition](methods/activity-and-bouts.md#current-shared-detector-reference).
+For new behavioral analyses, use one shared bout detector on reconstructed native frames. A centered 10-frame mean of tail angle and a 4°/ms envelope confirm movement. Estimate the first and last bends directly from the observed raw angles. Count each shared raw interval once, including when several peaks confirm it. All downstream outcomes use the final interval and bout ID. See the [detector definition](methods/activity-and-bouts.md#earlier-raw-boundary-detector-reference).
 
 ## 2026-12-03 — Native reconstructed capture time for new behavioral analyses
 

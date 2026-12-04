@@ -4,6 +4,11 @@ These records establish observations and evidence, not new author approval or cu
 
 | Record | Evidence |
 |---|---|
+| [40 Hz standard recording pipeline](2026-12-04-butterworth-bout-production.md) | Production method and parity against frozen full-grid results. |
+| [40 Hz shared detector pipeline audit](2026-12-04-butterworth-bout-pipeline.md) | Reviewed detector, production differences and downstream scope. |
+| [Three behavioral method decisions, 4 December 2026](2026-12-04-behavioral-method-decisions.md) | Guided vigor and detector reviews, physical timing evidence and CR/baseline sensitivity |
+| [Common 700 Hz processing, 4 December 2026](2026-12-04-grid700-delay.md) | Figure 1 Delay fish, native and grid bout counts, moving exposure and window-margin sensitivity |
+| [Figures 1 and 2 native-bout pilot, 4 December 2026](2026-12-04-figures-1-2-native-bout-pilot.md) | Matched four-fish replay, confirmation provenance, draft Figure 1 and Figure 2 cohort reconciliation |
 | [Native capture time, 3 December 2026](2026-12-03-native-capture-clock.md) | Recording suitability, Figure 1G replay, boundary checks, regeneration and limitations |
 | [Current and legacy behavioral analysis, 3 December 2026](2026-12-03-behavioral-code/README.md) | Source routes, eligibility, estimators and handoffs for all nine numbered scripts |
 | [Major Analysis Issues](01_ANALYSIS_FINDINGS.md) | Findings, scientific limitations or reproduction/schema reference |
