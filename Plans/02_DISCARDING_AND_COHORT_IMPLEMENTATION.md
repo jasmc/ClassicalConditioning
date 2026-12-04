@@ -36,6 +36,14 @@ report and overview from it. Primary outputs fail if the approved cohort version
 cannot be verified. A change to an approved frozen decision requires a new
 cohort ID. Preserve source files for review and scoped analyses.
 
+### Author decisions on candidate scope, 4 December 2026
+
+For the three shortened fixed-10-s recordings, review supported trials after phase mapping and keep terminal-check eligibility pending. The [approved pulse ranges](../docs/paper/decisions.md#us-pulse-duration-review--4-december-2026) are 90–110 ms (Train) and 490–510 ms (terminal) for the three standard full schedules. Review full delivery and tracking before adjudicating any apparent miss.
+
+Review tracking gaps by the affected window without an automatic whole-fish percentage cutoff. On 4 December the author authorized current-detector QC-only batches on F: after source and protocol checks. Primary fits, figures and cohort publication await sign-off.
+
+Review zero-dose fish alongside the untreated behavioral candidates and retain their source experiment. Review the 37 partially reinforced fixed-3-s assignments for the primary cohort and retain the actual reinforcement schedule. These decisions establish review eligibility. Individual inclusion and phase-specific eligibility require review. The [catalog reconciliation](../records/scientific-evidence/audits/2026-12-04-develop-reanalysis-ledger.md) records the denominators.
+
 ## Current automation and historical plan
 
 Automatic assessment already exists: the corrected `run-pipeline` route invokes `assess-discarding` after per-fish processing and before exploratory comparison. A focused assessment command is also available. These technical/exploratory tables do not remove raw/processed files, publish an approved cohort or silently authorize paper exclusions. Frozen-cohort application is a separate downstream operation. Whether a job is currently running requires its run ledger; code presence alone does not establish an active job.
@@ -256,4 +264,4 @@ is frozen, all population consumers authenticate that cohort, and the sample
 flow reconciles. Earlier detailed cohort plans remain in Git history; this
 plan owns the current requirements.
 
-When evaluating paper-scale eligibility, reconcile response missingness reasons with valid exposure and bout counts. A tracked quiet window can carry the label `no_detector_valid_samples`. Record whether any membership or contribution decision used that reason alone. [Source trace](../records/scientific-evidence/audits/2026-12-03-behavioral-code/README.md)
+When reviewing historical outputs, reconcile the recorded reason with detector-valid exposure. The earlier product could label an observed quiet window `no_detector_valid_samples`. The current trial table reports `no_detected_movement` for observed silence and an undefined count when valid exposure is zero. Record whether any historical decision used the reason alone. [Source trace](../records/scientific-evidence/audits/2026-12-03-behavioral-code/README.md)

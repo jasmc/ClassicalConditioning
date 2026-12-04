@@ -1,5 +1,11 @@
 # Consolidated scientific and scope decisions
 
+## US pulse-duration review — 4 December 2026
+
+For full standard untreated Delay, fixed 3-s Trace and fixed 10-s Trace sessions, the author selected inclusive logged-duration ranges of **90–110 ms for Train US** and **490–510 ms for the terminal check**. Flag durations outside these bounds for visual review. Confirm the pulse type before applying the range to a nonstandard or shortened schedule. Keep the 50-ms pulses and CS–US pairing tolerance separate. Excluding a fish for a missed response requires visual confirmation of full delivery, clean tracking and absence of a response during the five seconds after onset. Preserve unresolved cases in the review inventory.
+
+Review gaps by the affected outcome window, without an automatic whole-fish percentage cutoff. Keep the fish pending when a gap compromises the five-second US check. Review supported trials after phase mapping for the three shortened fixed-10-s recordings. Their terminal-check eligibility stays pending. [Cohort review decisions](../../Plans/02_DISCARDING_AND_COHORT_IMPLEMENTATION.md)
+
 ## Shared routine-swim bout detector — 4 December 2026
 
 The author selected and froze the **40 Hz effective Butterworth low-pass, 2°/ms envelope threshold, 20-interval merge limit** for routine swim bouts on the supported 700 Hz grid. The centered 20-frame maximum of angular speed supplies the envelope and the final boundaries. The selected run retains a 40-interval minimum duration and a 1°/ms internal peak requirement. Within-bout vigor follows the separate SG lock below. The [frozen detector record](../../records/frozen-analyses/shared/bout-detector-20261204/manifest.json) binds the numerical implementation and reviewed evidence. The [pipeline audit](../../records/scientific-evidence/audits/2026-12-04-butterworth-bout-pipeline.md) records the freeze-time state. The [later production audit](../../records/scientific-evidence/audits/2026-12-04-butterworth-bout-production.md) verifies deployment on a Delay crop.
