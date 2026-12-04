@@ -20,7 +20,7 @@ Set these in [`configs/example-run.json`](../../configs/example-run.json) and ru
 | `recording_ids` | all matching | Explicit fish subset. |
 | `expected_recording_ids` | empty | Additional expected recording IDs retained in assessment even if absent; does not select them for processing. |
 | `protocol_timing_config` | `null` | Optional stimulus-diagnostic JSON matching the assay; absent uses its approved built-in timing definition. See [timing plots](run-pipeline.md#stimulus-timing-plots). |
-| `assessment_enabled` | `true` | Run observation-only fish assessment. Disabling it leaves analysis membership and calculations unchanged. |
+| `assessment_enabled` | `true` | Required for routine processing. Assessment records review evidence for the inventory. A failed assessment marks the run incomplete. |
 | `observation_only` | `true` | Only `true` is accepted; this infrastructure cannot activate exclusions. |
 | `overwrite` | `false` | Rebuild otherwise reusable derived stages. |
 | `continue_on_error` | `true` | Continue other fish after an individual failure; required-stage failure still fails the invocation. |
@@ -62,7 +62,7 @@ These are current code defaults, **not independent `run-pipeline` parameters**. 
 | [Metric comparison](../../src/classical_conditioning/analysis/metric_comparison.py) `MetricComparisonConfig` | Baseline [−15, 0) s; response end follows the assay; left-closed windows; equal trial weight within recording and equal recording weight across the cohort. |
 | [Cohort aggregation](../paper/methods/population-aggregation.md) | Reviewed fish membership from frozen manifest; form per-fish values first and summarize fish equally. Preserve sample and contributing-fish coverage. No routine figure star is an approved test. |
 
-The discarding stage uses `assessment_metric`, `technical_policy`, and `disabled_discard_checks` above; its rule order, thresholds, and distinction from a frozen cohort are in [04](../paper/methods/recording-quality-and-cohorts.md). The sole production runner is `candidate-capture-runner`. Historical direct-intake code is retained for reproduction.
+The discarding stage uses `assessment_metric`, `technical_policy`, and `disabled_discard_checks` above; its rule order, thresholds, and distinction from a frozen cohort are in [04](../paper/methods/recording-quality-and-cohorts.md). The production runner is `candidate-grid700-runner`. Historical direct-intake code is retained for reproduction.
 
 ### Exact fixed recipe fields
 

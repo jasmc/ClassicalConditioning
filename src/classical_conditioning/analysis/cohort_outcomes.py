@@ -27,6 +27,7 @@ from classical_conditioning.analysis.movement_state import (
     resolve_candidate_metric_source,
 )
 from classical_conditioning.analysis.trial_outcomes import (
+    require_trial_generation,
     trial_outcome_settings_for_experiment,
 )
 from classical_conditioning.artifacts import (
@@ -378,6 +379,21 @@ def load_cohort_trial_outcomes(
     *, metric_recipe: str = "tail-candidate-grid700",
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Load the cohort population boundary after authenticating all outputs."""
+    return _load_cohort_trial_outcomes(project_dir, cohort_id, metric_recipe=metric_recipe)
+
+
+def load_historical_grid_cohort(project_dir: Path, cohort_id: str, *, summary_sha256: str):
+    """Read an explicitly pinned earlier grid cohort for historical comparisons."""
+    return _load_cohort_trial_outcomes(
+        project_dir, cohort_id, metric_recipe="tail-candidate-grid700",
+        historical_summary_sha256=summary_sha256,
+    )
+
+
+def _load_cohort_trial_outcomes(
+    project_dir: Path, cohort_id: str, *, metric_recipe: str,
+    historical_summary_sha256: str | None = None,
+) -> tuple[pd.DataFrame, dict[str, Any]]:
     recipe = _cohort_recipe(metric_recipe)
     project_dir = project_dir.resolve()
     outcomes_path, flow_path, summary_path, marker_path = _cohort_paths(
@@ -390,6 +406,8 @@ def load_cohort_trial_outcomes(
     ]
     if missing:
         raise FileNotFoundError(f"Missing cohort trial-outcome artifacts: {missing}")
+    if historical_summary_sha256 is not None and sha256_file(summary_path) != historical_summary_sha256:
+        raise ArtifactIntegrityError("Historical cohort differs from its pinned summary hash.")
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     marker = json.loads(marker_path.read_text(encoding="utf-8"))
     manifest = load_cohort_manifest(project_dir, cohort_id)
@@ -440,6 +458,8 @@ def load_cohort_trial_outcomes(
             expected_config = trial_outcome_settings_for_experiment(str(row.experiment_id))
             from classical_conditioning.config.trial_map import require_current_trial_map
             require_current_trial_map(source_summary, str(row.experiment_id))
+            if historical_summary_sha256 is None:
+                require_trial_generation(project_dir, source_summary, metric_recipe, recording_id)
             if (
                 source.get("recipe") != trial_recipe
                 or source.get("sha256") != sha256_file(source_path)

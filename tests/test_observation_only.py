@@ -205,7 +205,7 @@ class ObservationOnlyTests(unittest.TestCase):
             with self.assertRaises(ConfigurationError):
                 load_pipeline_run_config(path)
 
-    def test_pipeline_population_and_numbers_unchanged_on_off_and_after_failure(self):
+    def test_pipeline_requires_assessment_and_preserves_numbers_after_failure(self):
         from tests.test_run_pipeline import PipelineRunConfigTests
         from classical_conditioning.pipeline import run_pipeline
         from classical_conditioning.run_config import PipelineRunConfig
@@ -216,10 +216,12 @@ class ObservationOnlyTests(unittest.TestCase):
             raw.mkdir()
             PipelineRunConfigTests._write_two_trial_raw_fixture(raw)
             config = PipelineRunConfig(raw, save, "allDelay", "audit-test", show_progress=False,
-                                       assessment_enabled=False, overwrite=True)
+                                       overwrite=True)
+            with self.assertRaisesRegex(ConfigurationError, "requires discarding assessment"):
+                replace(config, assessment_enabled=False)
             first = run_pipeline(config)
             before = {path: pd.read_parquet(path) for path in (save / "Processed data").rglob("*.parquet")
-                      if "observations" not in path.parts and "evidence" not in path.parts}
+                      if not {"observations", "evidence", "Discarding"}.intersection(path.parts)}
             enabled = run_pipeline(replace(config, assessment_enabled=True))
             status = json.loads(enabled.summary_path.read_text())["assessment_status"]
             self.assertEqual(status["status"], "complete", status)
@@ -228,11 +230,12 @@ class ObservationOnlyTests(unittest.TestCase):
             for path, frame in before.items():
                 pd.testing.assert_frame_equal(frame, pd.read_parquet(path))
             with patch("classical_conditioning.pipeline.assess_discarding", side_effect=OSError("fixture assessment failure")):
-                failed_audit = run_pipeline(replace(config, assessment_enabled=True))
-            summary = json.loads(failed_audit.summary_path.read_text())
-            self.assertEqual(summary["status"], "complete")
+                with self.assertRaisesRegex(ConfigurationError, "Pipeline finished"):
+                    run_pipeline(config)
+            summary = json.loads(first.summary_path.read_text())
+            self.assertEqual(summary["status"], "failed")
             self.assertEqual(summary["assessment_status"]["status"], "failed")
-            self.assertFalse(summary["stage_errors"])
+            self.assertIn("discarding assessment: fixture assessment failure", summary["stage_errors"])
             for path, frame in before.items():
                 pd.testing.assert_frame_equal(frame, pd.read_parquet(path))
 

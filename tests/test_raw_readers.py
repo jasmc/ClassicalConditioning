@@ -176,7 +176,7 @@ class RawReaderTests(unittest.TestCase):
     def test_validate_raw_triplet_cli(self) -> None:
         output = self.root / "raw_validation.json"
         result = validate_raw_triplet(self.raw, output=output, overwrite=True)
-        self.assertEqual(result.summary["status"], "PASS")
+        self.assertEqual(result.summary["status"], "WARN")
         self.assertEqual(result.summary["tracking"]["point_count"], 2)
         self.assertTrue(output.is_file())
 

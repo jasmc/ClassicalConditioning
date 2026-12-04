@@ -573,7 +573,7 @@ class PipelineRunConfigTests(unittest.TestCase):
                 )),
                 patch("classical_conditioning.pipeline.run_candidate_development_pipeline", side_effect=candidate),
                 patch("classical_conditioning.pipeline.assess_discarding", return_value=SimpleNamespace(
-                    summary_path=save / "assessment.json"
+                    summary_path=save / "assessment.json", observation={"status": "complete"}
                 )),
                 patch("classical_conditioning.pipeline.build_cohort_trial_outcomes"),
                 patch("classical_conditioning.pipeline.load_cohort_manifest", side_effect=RuntimeError("manifest unavailable")),

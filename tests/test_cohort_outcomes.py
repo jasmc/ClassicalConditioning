@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import numpy as np
@@ -14,11 +15,13 @@ from classical_conditioning.analysis.cohort_outcomes import (
     build_analysis_eligibility,
     build_cohort_trial_outcomes,
     load_cohort_trial_outcomes,
+    load_historical_grid_cohort,
 )
 from classical_conditioning.analysis.movement_state import (
     resolve_candidate_metric_source,
 )
 from classical_conditioning.analysis.inference.model_input import load_authenticated_trial_outcomes
+from classical_conditioning.analysis.trial_outcomes import TRIAL_COUNT_POLICY, SHARED_DETECTOR_ID
 from classical_conditioning.analysis.trial_outcomes import trial_outcome_settings_for_experiment
 from classical_conditioning.artifacts import sha256_file
 from classical_conditioning.config.trial_map import trial_map_sha256
@@ -96,6 +99,7 @@ def write_authenticated_trial_outcomes(
         "recording_id": recording_id,
         "experiment": experiment,
         "trial_map_sha256": trial_map_sha256(experiment),
+        "inputs": {"tracking_support_version": SHARED_DETECTOR_ID, "trial_count_policy": TRIAL_COUNT_POLICY},
         "config": config or trial_outcome_settings_for_experiment(experiment),
         "artifacts": {"outcomes": {"sha256": digest}},
     }
@@ -138,6 +142,15 @@ def cohort_outcomes_fixture() -> pd.DataFrame:
 
 
 class AnalysisEligibilityTests(unittest.TestCase):
+    def setUp(self):
+        # The cohort fixtures model authenticated upstream artifacts. Recording
+        # integration tests exercise _verify_inputs against real stage bytes.
+        inputs = {"tracking_support_version": SHARED_DETECTOR_ID, "trial_count_policy": TRIAL_COUNT_POLICY}
+        verifier = patch("classical_conditioning.analysis.trial_outcomes._verify_inputs",
+                         return_value=(None, None, None, None, inputs, None))
+        verifier.start()
+        self.addCleanup(verifier.stop)
+
     def test_existing_native_cohort_is_readable_only_by_its_explicit_recipe(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             project = Path(temporary_directory)
@@ -222,6 +235,31 @@ class AnalysisEligibilityTests(unittest.TestCase):
             )
             with self.assertRaises(ArtifactIntegrityError):
                 load_authenticated_trial_outcomes(project_dir, ("recording-a",))
+
+    def test_intact_earlier_grid_cohort_requires_explicit_historical_reader(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            project = Path(temporary)
+            freeze_cohort_manifest(project, reviewed_cohort(), cohort_id="paper", policy_id="technical")
+            rows = cohort_outcomes_fixture().drop(columns=["cohort_id", "cohort_hash"])
+            write_authenticated_trial_outcomes(project, "recording-a", rows)
+            cohort = build_cohort_trial_outcomes(project, cohort_id="paper")
+            route = resolve_candidate_metric_source(metric_recipe="tail-candidate-grid700")
+            summary_path = project / "Quality checks" / "recording-a" / route.trial_summary_name
+            marker_path = project / "Metadata" / f"recording-a_{route.trial_marker_suffix}"
+            source = json.loads(summary_path.read_bytes())
+            source["inputs"].pop("tracking_support_version")
+            source["inputs"].pop("trial_count_policy")
+            summary_path.write_text(json.dumps(source), encoding="utf-8")
+            marker = json.loads(marker_path.read_bytes())
+            marker["summary_sha256"] = sha256_file(summary_path)
+            marker_path.write_text(json.dumps(marker), encoding="utf-8")
+            with self.assertRaisesRegex(ArtifactIntegrityError, "Stale detector/vigor"):
+                load_cohort_trial_outcomes(project, "paper")
+            with self.assertRaisesRegex(ArtifactIntegrityError, "Stale detector/vigor"):
+                load_authenticated_trial_outcomes(project, ("recording-a",))
+            historical, _ = load_historical_grid_cohort(
+                project, "paper", summary_sha256=sha256_file(cohort.summary_path))
+            self.assertEqual(historical.trial_number.tolist(), rows.trial_number.tolist())
 
     def test_cohort_loader_rejects_stale_source_window(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:

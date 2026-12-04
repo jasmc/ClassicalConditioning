@@ -13,7 +13,8 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from classical_conditioning.preprocessing.frame_clock import attach_grid_onset_status, frame_time_columns
+from classical_conditioning.preprocessing.bout_detector import TRACKING_SUPPORT_VERSION
+from classical_conditioning.preprocessing.frame_clock import METRIC_RECIPE, attach_grid_onset_status, frame_time_columns
 
 from classical_conditioning.analysis.metric_comparison import _verify_temporal_profiles
 from classical_conditioning.analysis.movement_state import resolve_candidate_metric_source
@@ -73,6 +74,9 @@ def _load_classification_manifest(path: Path, metric_id: str, experiment_ids: tu
         if sha256_file(assessment_path) != assessment.get("sha256"):
             raise ConfigurationError(f"{experiment_id}: selection assessment summary hash is invalid.")
         assessment_summary = json.loads(assessment_path.read_text(encoding="utf-8"))
+        if (metric_recipe == METRIC_RECIPE
+                and assessment_summary.get("input_identity", {}).get("tracking_support_version") != TRACKING_SUPPORT_VERSION):
+            raise ConfigurationError(f"{experiment_id}: classifier assessment uses a stale detector/vigor generation.")
         if (assessment_summary.get("assessment_hash") != assessment.get("assessment_hash")
                 or assessment_summary.get("selected_metric") != metric_id
                 or assessment_summary.get("input_identity", {}).get("experiment") != experiment_id

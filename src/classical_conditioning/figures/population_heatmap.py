@@ -2,8 +2,7 @@
 
 These are descriptive Figure 2 precursors, not approved manuscript panels.
 Each fish contributes at most one value per trial/time bin. The displayed
-signal is 0–1 scaled *total activity across valid frames*, including valid
-inactivity; it is not vigor conditional on movement.
+signal is 0–1 scaled vigor from finite measurements within supported bouts.
 """
 
 from __future__ import annotations
@@ -27,6 +26,7 @@ from classical_conditioning.artifacts import (
     sha256_file,
     write_json_atomic,
 )
+from classical_conditioning.config.experiments import matched_condition_pair
 from classical_conditioning.exceptions import ConfigurationError, SchemaValidationError
 from classical_conditioning.figures.cohort_response import _load_primary_cohort, _metric_slug
 from classical_conditioning.figures.export import (
@@ -88,7 +88,7 @@ def summarize_population_heatmap(
     )
     group["Total cohort fish"] = group["condition_id"].map(totals).astype(int)
     group["Fish coverage fraction"] = group["Contributing fish"] / group["Total cohort fish"]
-    group["Signal semantics"] = "scaled_total_activity_all_valid_frames_including_zero"
+    group["Signal semantics"] = "scaled_vigor_finite_within_bout_samples"
     group["Metric ID"] = metric_id
     group["Minimum valid-frame fraction"] = minimum_coverage
     return group
@@ -146,11 +146,9 @@ def build_population_heatmap_figure(
     data = data.loc[data["Time bin center (s)"].between(-20, 20)].copy()
     if data.empty:
         raise ConfigurationError("No population heatmap bins fall in the ±20-s CS window.")
-    conditions = tuple(dict.fromkeys(cohort.condition_by_recording.values()))
-    paired = tuple(condition for condition in conditions if condition != "control")
-    if "control" not in conditions or len(paired) != 1:
+    ordered = matched_condition_pair(cohort.experiment_id, set(cohort.condition_by_recording.values()))
+    if ordered is None:
         raise ConfigurationError("Population heatmap requires exactly one paired condition and its matched control.")
-    ordered = ("control", paired[0])
     panel_data = (
         project_dir / "Processed data" / "Analyses" / analysis_id
         / f"population-heatmap_{_metric_slug(metric_id)}.parquet"
@@ -162,6 +160,7 @@ def build_population_heatmap_figure(
     )
     metric_definition_hash = hashlib.sha256(
         metric_id.encode("utf-8") + b"\0" + metric_code.read_bytes()
+        + b"\0" + metric_code.with_name("bout_detector.py").read_bytes()
     ).hexdigest()
     with artifact_staging(panel_data.parent, prefix=f".{panel_data.stem}-") as staging:
         staged_data = staging / panel_data.name
@@ -173,7 +172,7 @@ def build_population_heatmap_figure(
             "cohort_hash": cohort.cohort_hash,
             "metric_id": metric_id,
             "metric_sha256": metric_definition_hash,
-            "signal_semantics": "scaled_total_activity_all_valid_frames_including_zero",
+            "signal_semantics": "scaled_vigor_finite_within_bout_samples",
             "aggregation": "one bin per fish, then equal-fish mean",
             "minimum_valid_frame_fraction": minimum_coverage,
             "panel_data_sha256": sha256_file(staged_data),
@@ -216,7 +215,7 @@ def build_population_heatmap_figure(
                 "value_field": "Mean scaled total activity",
                 "coverage_field": "Contributing fish",
                 "x_field": "Time bin center (s)", "y_field": "Trial number",
-                "units": "0–1 scaled activity across all valid frames",
+                "units": "0–1 scaled within-bout vigor",
                 "cmap": main_image.get_cmap().name,
                 "display_scale": "linear, fixed [0, 1]",
                 "cohort_hash": cohort.cohort_hash,
@@ -236,7 +235,7 @@ def build_population_heatmap_figure(
                 "cmap": coverage_image.get_cmap().name,
             }
             fish_count = int(subset["Total cohort fish"].iloc[0])
-            axes[0, index].set_title(f"{condition} (n={fish_count}) — scaled total activity")
+            axes[0, index].set_title(f"{condition} (n={fish_count}) — scaled within-bout vigor")
             axes[1, index].set_title("Contributing-fish coverage")
             axes[1, index].set_xlabel("Time relative to CS onset (s)")
             for axis in axes[:, index]:
@@ -246,7 +245,7 @@ def build_population_heatmap_figure(
             style_axes(axes[1, index], theme=theme, show_yticks=index == 0)
         axes[0, 0].set_ylabel("Global CS trial")
         axes[1, 0].set_ylabel("Global CS trial")
-        figure.colorbar(main_image, ax=axes[0, :], label="Mean scaled total activity (0–1)")
+        figure.colorbar(main_image, ax=axes[0, :], label="Mean scaled within-bout vigor (0–1)")
         figure.colorbar(coverage_image, ax=axes[1, :], label="Fish coverage fraction")
         output_base = (
             project_dir / "Figures"
@@ -273,7 +272,7 @@ def build_population_heatmap_figure(
                 artist_mappings=mappings,
             ),
             mode=mode,
-            panel_ids=["control", paired[0], "control-coverage", f"{paired[0]}-coverage", "activity-colorbar", "coverage-colorbar"],
+            panel_ids=[*ordered, *(f"{condition}-coverage" for condition in ordered), "activity-colorbar", "coverage-colorbar"],
             overwrite=overwrite,
         )
     finally:

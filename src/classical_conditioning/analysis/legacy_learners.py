@@ -54,6 +54,9 @@ def _authenticate_inputs(cohort_path: Path, outcomes_path: Path, outcomes: pd.Da
         raise ScientificValidationError("Cohort manifest SHA-256 does not match its summary")
     if outcome_meta["artifacts"]["outcomes"]["sha256"] != _sha256(outcomes_path):
         raise ScientificValidationError("Trial outcomes SHA-256 does not match its summary")
+    if outcomes_path.stem == "cohort-trial-outcomes-grid700":
+        from classical_conditioning.analysis.cohort_outcomes import load_cohort_trial_outcomes
+        load_cohort_trial_outcomes(project_dir, cohort_path.parent.name)
     expected_hash = cohort_meta["logical_content_sha256"]
     if outcome_meta["cohort_hash"] != expected_hash:
         raise ScientificValidationError("Cohort and outcome summary hashes disagree")

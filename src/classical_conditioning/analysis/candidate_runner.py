@@ -266,6 +266,9 @@ def _verify_movement(
             raise ArtifactIntegrityError("Movement state depends on a changed metric summary.")
         metric_summary = json.loads(metric_summary_path.read_text(encoding="utf-8"))
         verify_capture_metric_clock(project_dir, recording_id, metric_summary, movement_summary=summary)
+        if (metric_summary["capture_clock"]["alignment"]["status"] == "available"
+                and "unsupported_event_count" not in summary.get("detector", {}).get("positive_control", {})):
+            raise ArtifactIntegrityError("Movement QC lacks per-event onset support.")
         if summary.get("capture_clock") != metric_summary.get("capture_clock"):
             raise ArtifactIntegrityError("Movement state uses a different capture clock.")
     return marker_digest

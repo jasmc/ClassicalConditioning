@@ -54,6 +54,29 @@ DEFAULT_TRIAL_RECIPE_ID = "candidate-trial-outcomes"
 RECIPE_ID = DEFAULT_TRIAL_RECIPE_ID  # retained for development-route callers
 
 
+TRIAL_COUNT_POLICY = "undefined-without-detector-exposure-v1"
+
+
+def require_trial_generation(
+    project_dir: Path, summary: dict, metric_recipe: str, recording_id: str,
+) -> None:
+    """Check the producer's authenticated detector, vigor and count semantics."""
+    if metric_recipe != CAPTURE_METRIC_RECIPE:
+        return
+    inputs = summary.get("inputs") or {}
+    generation = inputs.get("tracking_support_version")
+    if generation != SHARED_DETECTOR_ID:
+        raise ArtifactIntegrityError(
+            f"Stale detector/vigor generation for {recording_id}: "
+            f"{generation!r}, expected {SHARED_DETECTOR_ID!r}."
+        )
+    if inputs.get("trial_count_policy") != TRIAL_COUNT_POLICY:
+        raise ArtifactIntegrityError(f"Stale trial bout-count policy for {recording_id}.")
+    _, _, _, _, current_inputs, _ = _verify_inputs(project_dir, recording_id, metric_recipe=metric_recipe)
+    if inputs != current_inputs:
+        raise ArtifactIntegrityError(f"Stale trial upstream lineage for {recording_id}.")
+
+
 @dataclass(frozen=True)
 class TrialOutcomeConfig:
     # The baseline is shared; the response window is resolved from the selected
@@ -224,8 +247,8 @@ def aggregate_trial_outcomes(
     moving = movement["moving"].to_numpy(dtype=bool)
     bout_ids = movement["bout_id"].to_numpy(dtype=np.int64)
     bout_start = (bout_ids > 0) & np.r_[True, bout_ids[1:] != bout_ids[:-1]]
-    eligible = valid & adjacent
-    duration_rows = eligible & np.isfinite(delta_time)
+    eligible = valid & adjacent & np.isfinite(delta_time) & (delta_time > 0)
+    duration_rows = eligible
     duration_by_bout = np.bincount(bout_ids[duration_rows], weights=delta_time[duration_rows],
                                    minlength=int(bout_ids.max(initial=0)) + 1)
     measured = {column: frames[column].to_numpy(dtype=float) for column in METRIC_IDS}
@@ -264,7 +287,10 @@ def aggregate_trial_outcomes(
         baseline_moving = baseline_valid & moving[baseline]
         response_dt = delta_time[response]
         response_duration_ms = float(np.sum(response_dt[response_valid & np.isfinite(response_dt)]))
-        bout_count = int(np.count_nonzero(bout_start[response]))
+        bout_count = (
+            int(np.count_nonzero(bout_start[response] & response_valid))
+            if response_duration_ms > 0 else np.nan
+        )
         response_bout_ids = bout_ids[response]
         bout_durations = duration_by_bout[np.unique(response_bout_ids[response_moving & (response_bout_ids > 0)])]
         for source_column, metric_id in METRIC_IDS.items():
@@ -474,7 +500,8 @@ def _verify_inputs(
         if movement_summary.get("capture_clock") != clock:
             raise ArtifactIntegrityError("Movement and metric artifacts use different capture clocks.")
         capture_clock = {"capture_alignment": clock["alignment"]["sha256"],
-                         "tracking_support_version": SHARED_DETECTOR_ID}
+                         "tracking_support_version": SHARED_DETECTOR_ID,
+                         "trial_count_policy": TRIAL_COUNT_POLICY}
     return (
         recording_name,
         frame_path,

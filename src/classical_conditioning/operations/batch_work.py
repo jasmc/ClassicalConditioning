@@ -124,6 +124,7 @@ def corrected_or_development_stages(
 
 def _marker_status(
     project_dir: Path, recording_id: str, stage: BatchStage, source: CandidateMetricSource,
+    experiment_name: str | None,
 ) -> str:
     # A stage is complete only when marker and expected output agree on identity.
     marker = project_dir / "Metadata" / f"{recording_id}_{stage.marker_suffix}"
@@ -148,8 +149,15 @@ def _marker_status(
                 from classical_conditioning.analysis.trial_outcomes import verify_candidate_trial_outcomes
 
                 try:
+                    if experiment_name and stage.stage in {"grid700-preprocess", "temporal-profiles", "trial-outcomes"}:
+                        name = {"grid700-preprocess": "grid700_preprocessing_summary.json",
+                                "temporal-profiles": source.temporal_summary_name,
+                                "trial-outcomes": source.trial_summary_name}[stage.stage]
+                        receipt = project_dir / "Quality checks" / recording_id / name
+                        if json.loads(receipt.read_bytes()).get("experiment") != experiment_name:
+                            return "pending"
                     if stage.stage == "grid700-preprocess":
-                        _verify_corrected_preprocess(project_dir, recording_id)
+                        _verify_corrected_preprocess(project_dir, recording_id, experiment_name)
                     elif stage.stage == "activity-metrics":
                         _verify_metrics(project_dir, recording_id, source)
                     elif stage.stage == "movement-state":
@@ -157,9 +165,11 @@ def _marker_status(
                     elif stage.stage == "temporal-profiles":
                         summary_path = project_dir / "Quality checks" / recording_id / source.temporal_summary_name
                         summary = json.loads(summary_path.read_text(encoding="utf-8"))
-                        _verify_temporal(project_dir, recording_id, summary["experiment"], source)
+                        _verify_temporal(project_dir, recording_id, experiment_name or summary["experiment"], source)
                     else:
-                        verify_candidate_trial_outcomes(project_dir, recording_id, metric_recipe=source.metric_recipe)
+                        verified = verify_candidate_trial_outcomes(project_dir, recording_id, metric_recipe=source.metric_recipe)
+                        if experiment_name and verified.summary["experiment"] != experiment_name:
+                            return "failed"
                 except (ClassicalConditioningError, KeyError, OSError, ValueError):
                     return "failed"
             return "complete"
@@ -175,6 +185,7 @@ def plan_batch_work(
     recording_ids: Iterable[str],
     *,
     metric_recipe: str = "tail-candidate-grid700",
+    experiment_name: str | None = None,
     selection: SelectionMode = "all",
 ) -> pd.DataFrame:
     """Build a deterministic work table from frozen route stages and local markers."""
@@ -196,7 +207,7 @@ def plan_batch_work(
     # Status comes from locally expected output/marker pairs, not inferred execution.
     for recording_id in recording_ids:
         for stage in stages:
-            status = _marker_status(project_dir, recording_id, stage, source)
+            status = _marker_status(project_dir, recording_id, stage, source, experiment_name)
             rows.append(
                 {
                     "recording_id": recording_id,
@@ -228,6 +239,7 @@ def write_batch_work_manifest(
     *,
     batch_id: str,
     metric_recipe: str = "tail-candidate-grid700",
+    experiment_name: str | None = None,
     selection: SelectionMode = "all",
     overwrite: bool = False,
 ) -> BatchWorkManifestResult:
@@ -240,6 +252,7 @@ def write_batch_work_manifest(
         project_dir,
         recording_ids,
         metric_recipe=metric_recipe,
+        experiment_name=experiment_name,
         selection=selection,
     )
     output_dir = project_dir / "Processed data" / "Batches" / batch_id
@@ -285,6 +298,7 @@ def write_batch_work_manifest(
             "batch_id": batch_id,
             "metric_recipe": source.metric_recipe,
             "runner_recipe": source.runner_recipe,
+            "experiment": experiment_name,
             "selection": selection,
             "recording_ids": list(dict.fromkeys(recording_ids)),
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -395,6 +409,7 @@ def execute_batch_work(
         project_dir,
         recording_ids,
         metric_recipe=metric_recipe,
+        experiment_name=experiment_name,
         selection="all",
     )
     before_pending = int((before["status"] == "pending").sum())
@@ -459,6 +474,7 @@ def execute_batch_work(
             recording_ids,
             batch_id=batch_id,
             metric_recipe=metric_recipe,
+            experiment_name=experiment_name,
             selection="all",
             overwrite=True,
         )
@@ -467,6 +483,7 @@ def execute_batch_work(
         project_dir,
         recording_ids,
         metric_recipe=metric_recipe,
+        experiment_name=experiment_name,
         selection="all",
     )
     return BatchExecuteResult(

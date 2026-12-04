@@ -668,7 +668,12 @@ def _positive_control(
 ) -> dict[str, float | int | None]:
     # Evaluate a known motion-positive interval as a transparent detector sanity
     # check rather than treating its score as a model-estimation result.
-    us_events = protocol.loc[protocol["Type"].astype(str) == "Reinforcer", "Beg"]
+    us_rows = protocol.loc[protocol["Type"].astype(str) == "Reinforcer"]
+    if "GridOnsetStatus" in us_rows:
+        supported = us_rows.GridOnsetStatus.eq("supported") & us_rows.End.gt(us_rows.Beg)
+        us_events = us_rows.loc[supported, "Beg"]
+    else:
+        us_events = us_rows["Beg"]
     post_values: list[np.ndarray] = []
     baseline_values: list[np.ndarray] = []
     post_total = 0
@@ -733,7 +738,8 @@ def _positive_control(
     post_fraction = float(np.mean(post)) if post.size else None
     baseline_fraction = float(np.mean(baseline)) if baseline.size else None
     return {
-        "event_count": int(len(us_events)),
+        "event_count": len(us_rows),
+        "unsupported_event_count": len(us_rows) - len(us_events),
         "post_us_evaluated_event_count": post_evaluated_events,
         "pre_us_baseline_evaluated_event_count": baseline_evaluated_events,
         "post_us_moving_fraction": post_fraction,
@@ -920,6 +926,11 @@ def build_candidate_movement_state(
         movement[list(clock_columns)] = frames[list(clock_columns)]
     protocol = pq.read_table(protocol_path).to_pandas()
     if capture:
+        if clock["alignment"]["status"] == "available":
+            from classical_conditioning.preprocessing.corrected_frame_preprocessing import ALIGNMENT_NAME
+            from classical_conditioning.preprocessing.frame_clock import attach_grid_onset_status
+            protocol = attach_grid_onset_status(
+                protocol, protocol_path.with_name(ALIGNMENT_NAME), clock["alignment"]["sha256"])
         valid, moving, bout_ids = _selected_movement(frames)
         settings = selected_detector_settings()
         detector_report = {"id": SHARED_DETECTOR_ID, **settings, "source_column": ENVELOPE_COLUMN}

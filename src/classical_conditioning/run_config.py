@@ -88,6 +88,10 @@ class PipelineRunConfig:
     expected_recording_ids: tuple[str, ...] = ()
     protocol_timing_config: Path | None = None
 
+    def __post_init__(self) -> None:
+        if not self.assessment_enabled:
+            raise ConfigurationError("Routine processing requires discarding assessment.")
+
     # Expose the current raw directory under the older input-dir API name.
     @property
     def input_dir(self) -> Path:

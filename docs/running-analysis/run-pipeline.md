@@ -63,7 +63,7 @@ these directories and markers.
 
 ## Automatic protocol verification
 
-Every routine candidate run audits authenticated stimulus events before analysis,
+Every routine candidate run requires discarding assessment and audits authenticated stimulus events before analysis,
 including resumed runs. Standalone `preprocess`
 also audits; supply `--experiment allDelay`, `all3sTrace` or `all10sTrace` for
 explicit context. Without it, only unambiguous filename labels resolve an assay.

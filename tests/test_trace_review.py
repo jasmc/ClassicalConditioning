@@ -74,6 +74,13 @@ class TraceReviewTests(unittest.TestCase):
             len(windows),
         )
 
+    def test_us_windows_require_observable_onsets_and_positive_pulse_duration(self):
+        protocol = self.protocol.assign(GridOnsetStatus=["tracking_gap", "supported", "supported"])
+        protocol.loc[1, "End"] = protocol.loc[1, "Beg"]
+        windows = select_review_windows(self.frames, self.movement, protocol, half_window_ms=200)
+        us = windows.loc[windows["Window ID"].str.startswith("us-")]
+        self.assertEqual(us["Center absolute time (ms)"].tolist(), [4500])
+
     def test_extracts_all_metrics_with_threshold_context(self) -> None:
         windows = select_review_windows(
             self.frames,

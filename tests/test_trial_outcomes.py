@@ -110,6 +110,32 @@ class TrialOutcomeTests(unittest.TestCase):
         self.assertTrue(outcomes["response_total_activity"].isna().all())
         self.assertTrue(outcomes["baseline_total_activity"].isna().all())
 
+    def test_count_requires_detector_exposure_and_retains_observed_silence(self):
+        epoch = 1_700_000_000_000
+        clock = {CAPTURE_TIME: self.frames.AbsoluteTime, CAPTURE_EPOCH: epoch}
+        frames = self.frames.assign(**clock)
+        movement = self.movement.assign(**clock, valid=True, moving=False, bout_id=0)
+        for status, valid, expected_reason in (
+            ("tracking_gap", True, "stimulus_onset_tracking_gap"),
+            ("supported", False, "no_detector_valid_samples"),
+            ("supported", True, "no_detected_movement"),
+        ):
+            with self.subTest(status=status, valid=valid):
+                protocol = self.protocol.assign(Beg=epoch + 1000, End=epoch + 1100, GridOnsetStatus=status)
+                outcomes, coverage = aggregate_trial_outcomes(
+                    frames, movement.assign(valid=valid), protocol, identity=self.identity,
+                    experiment_name="allDelay", config=self.config,
+                )
+                observed = valid and status == "supported"
+                self.assertTrue(coverage.missing_reason.eq(expected_reason).all())
+                self.assertTrue(coverage.response_valid_duration_ms.eq(1000 if observed else 0).all())
+                if observed:
+                    self.assertTrue(outcomes.bout_count.eq(0).all())
+                    self.assertTrue(outcomes.bout_rate_per_minute.eq(0).all())
+                else:
+                    self.assertTrue(outcomes.bout_count.isna().all())
+                    self.assertTrue(outcomes.bout_rate_per_minute.isna().all())
+
     def test_native_bout_crossing_cs_and_us_contributes_without_a_new_start(self) -> None:
         epoch = 1_700_000_000_000
         clock = {CAPTURE_TIME: self.frames.AbsoluteTime, CAPTURE_EPOCH: epoch}

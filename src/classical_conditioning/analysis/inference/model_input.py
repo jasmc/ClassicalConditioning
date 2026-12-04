@@ -1,7 +1,7 @@
 """Shared frozen model-input tables for candidate population inference.
 
 Both the exploratory LME scaffold and the fish-permutation alternative consume
-the same authenticated trial-outcome → model-input transform (Step 10.2).
+the same authenticated trial-outcome â†’ model-input transform (Step 10.2).
 
 Review note: freezing this common table prevents alternate inference routes from
 quietly applying different cohort, window, or outcome transformations.
@@ -27,6 +27,7 @@ from classical_conditioning.analysis.movement_state import (
     resolve_candidate_metric_source,
 )
 from classical_conditioning.analysis.trial_outcomes import (
+    require_trial_generation,
     trial_outcome_settings_for_experiment,
 )
 from classical_conditioning.artifacts import (
@@ -202,6 +203,7 @@ def load_authenticated_trial_outcomes(
             )
         from classical_conditioning.config.trial_map import require_current_trial_map
         require_current_trial_map(summary, experiment_name)
+        require_trial_generation(project_dir, summary, metric_recipe, recording_id)
         from classical_conditioning.analysis.bout_vigor import bout_only_trial_outcomes
         frames.append(bout_only_trial_outcomes(pq.read_table(outcomes_path).to_pandas()))
         inputs[recording_id] = {

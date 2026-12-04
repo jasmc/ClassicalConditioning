@@ -212,7 +212,11 @@ class PresentationProfileTests(unittest.TestCase):
         legacy = ROOT / "records/figure-history/shared/contracts/2026-10-31"
         old = load_presentation_profile(root=legacy)
         current = load_presentation_profile()
-        for key in ("roles", "styles", "typography", "colors", "plot_families"):
+        expected_roles = copy.deepcopy(old.contract["roles"])
+        expected_roles["stimulus.symbol"]["artist_types"].insert(2, "SVG.line")
+        expected_roles["schematic.preparation"]["artist_types"][2:2] = ["SVG.line", "SVG.polygon"]
+        self.assertEqual(current.contract["roles"], expected_roles)
+        for key in ("styles", "typography", "colors", "plot_families"):
             self.assertEqual(old.contract[key], current.contract[key])
         self.assertEqual(old.layout, current.layout)
         self.assertEqual(old.theme_parameters(), current.theme_parameters())

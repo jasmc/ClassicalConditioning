@@ -26,6 +26,9 @@ from classical_conditioning.figures.export import (
 from classical_conditioning.figures.paper_panels import build_render_plan
 
 
+from classical_conditioning.preprocessing.bout_detector import TRACKING_SUPPORT_VERSION
+
+
 def selection_assessments(root: Path, metric: str) -> dict[str, dict[str, str]]:
     result = {}
     for experiment in EXPERIMENTS:
@@ -45,7 +48,7 @@ def selection_assessments(root: Path, metric: str) -> dict[str, dict[str, str]]:
             "assessment_hash": f"assessment-{experiment}",
             "selected_metric": metric,
             "input_identity": {"experiment": experiment, "metric_id": metric,
-                               "metric_recipe": "tail-candidate-grid700"},
+                               "metric_recipe": "tail-candidate-grid700", "tracking_support_version": TRACKING_SUPPORT_VERSION},
             "artifacts": artifacts,
         }))
         result[experiment] = {"path": str(path), "sha256": sha256_file(path),

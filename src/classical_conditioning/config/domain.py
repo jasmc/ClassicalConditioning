@@ -78,6 +78,7 @@ class ConditionSpec:
     role: ConditionRole
     color_rgb_255: tuple[int, int, int]
     us_latency_s: tuple[float, ...] = ()
+    dose_um: int | None = None
 
     def __post_init__(self) -> None:
         # Require enum values rather than arbitrary strings to prevent misspelled

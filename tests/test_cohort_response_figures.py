@@ -153,7 +153,7 @@ class CohortResponseFigureSummaryTests(unittest.TestCase):
         self.assertEqual(row["Total cohort fish"], 2)
         self.assertAlmostEqual(row["Fish coverage fraction"], 0.5)
         self.assertAlmostEqual(row["Mean scaled total activity"], 0.2)
-        self.assertEqual(row["Signal semantics"], "scaled_total_activity_all_valid_frames_including_zero")
+        self.assertEqual(row["Signal semantics"], "scaled_vigor_finite_within_bout_samples")
 
     def test_population_heatmap_writes_panel_data_and_semantic_sidecar(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -210,7 +210,7 @@ class CohortResponseFigureSummaryTests(unittest.TestCase):
             self.assertIn("heatmap__control__fish-coverage", sidecar["artist_registry"])
             self.assertEqual(
                 sidecar["artist_registry"]["heatmap__delay__scaled-total-activity"]["units"],
-                "0–1 scaled activity across all valid frames",
+                "0–1 scaled within-bout vigor",
             )
             self.assertEqual(
                 sidecar["artist_registry"]["heatmap__delay__scaled-total-activity"]["cmap"],

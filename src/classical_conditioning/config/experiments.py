@@ -175,6 +175,7 @@ def _mk801_experiment(
             condition_id=condition.source_name + suffix,
             source_name=condition.source_name + suffix,
             display_name=f"{condition.display_name} {dose} µM",
+            dose_um=dose,
         )
         for dose, suffix in dose_tokens
         for condition in parent.conditions
@@ -205,6 +206,18 @@ def get_experiment_spec(experiment_name: str) -> ExperimentSpec:
         raise ConfigurationError(
             f"Experiment {experiment_name!r} is not yet migrated to package config."
         ) from error
+
+
+def matched_condition_pair(experiment_name: str, condition_ids: set[str]) -> tuple[str, str] | None:
+    """Resolve a single matched control and conditioned group in one assay."""
+    spec = get_experiment_spec(experiment_name)
+    conditions = [c for c in spec.conditions if c.condition_id in condition_ids]
+    if len(condition_ids) != 2 or len(conditions) != 2:
+        return None
+    by_role = {c.role: c for c in conditions}
+    if len(by_role) != 2 or conditions[0].dose_um != conditions[1].dose_um:
+        return None
+    return by_role[ConditionRole.CONTROL].condition_id, by_role[ConditionRole.CONDITIONED].condition_id
 
 
 def get_trial_block_lookup(experiment_name: str) -> dict[tuple[str, int], str]:

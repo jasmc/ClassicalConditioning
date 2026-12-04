@@ -49,7 +49,7 @@ class BatchWorkTests(unittest.TestCase):
                 work = plan_batch_work(project_dir, [recording_id])
                 pending = plan_batch_work(project_dir, [recording_id], selection="pending")
                 self.assertEqual(verify.call_count, 2)
-                verify.assert_called_with(project_dir.resolve(), recording_id)
+                verify.assert_called_with(project_dir.resolve(), recording_id, None)
             statuses = dict(zip(work["stage"], work["status"]))
             self.assertEqual(statuses["grid700-preprocess"], "complete")
             self.assertEqual(statuses["activity-metrics"], "pending")

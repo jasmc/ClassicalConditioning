@@ -19,7 +19,8 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-from classical_conditioning.preprocessing.frame_clock import frame_clock
+from classical_conditioning.preprocessing.frame_clock import METRIC_RECIPE, attach_grid_onset_status, frame_clock
+from classical_conditioning.preprocessing.bout_detector import TRACKING_SUPPORT_VERSION
 
 from classical_conditioning.analysis.candidate_runner import (
     _verify_corrected_preprocess,
@@ -154,6 +155,20 @@ def evaluate_legacy_bouts(
     result: dict[str, tuple[str, str]] = {}
     details: list[dict[str, Any]] = []
 
+    valid = movement["valid"].to_numpy(dtype=bool)
+
+    def bout_in_event(event, start, end):
+        onset = int(event["Beg"]) - epoch_ms
+        if "GridOnsetStatus" in event:
+            if event["GridOnsetStatus"] != "supported" or event["End"] <= event["Beg"]:
+                return None
+            first = np.searchsorted(times, onset + start * 1000)
+            last = np.searchsorted(times, onset + end * 1000, side="right")
+            if not valid[first:last].any():
+                return None
+            return bool(moving[first:last].any())
+        return _bout_in_window(times, moving, onset, start, end)
+
     # Source: 1_Preprocessing...Discarding.py::check_viability. The final
     # observed US event is used, not a fabricated scheduled event.
     if us.empty:
@@ -162,9 +177,10 @@ def evaluate_legacy_bouts(
         last = us.iloc[-1]
         end_value = pd.to_numeric(last["End"], errors="coerce")
         end_s = (float(end_value) - float(last["Beg"])) / 1000.0
-        has_bout = _bout_in_window(times, moving, int(last["Beg"]) - epoch_ms, 0, 5)
+        has_bout = bout_in_event(last, 0, 5)
         result["last_us"] = (
-            ("pass", "") if np.isfinite(end_s) and end_s >= 0.4 and has_bout
+            ("not_evaluable", "unobservable_us_window") if has_bout is None
+            else ("pass", "") if np.isfinite(end_s) and end_s >= 0.4 and has_bout
             else ("fail", "last_us_end_missing_or_short" if not np.isfinite(end_s) or end_s < 0.4 else "last_us_no_bout")
         )
         details.append({"rule_id": "last_us", "trial_number": len(us), "observed_end_s": end_s,
@@ -180,11 +196,16 @@ def evaluate_legacy_bouts(
         if not observed:
             result[rule] = ("pass", "") if rule == "retrain_us" else ("fail", "no_train_us")
             continue
-        missing_bout = [number for number, event in observed
-                        if not _bout_in_window(times, moving, int(event["Beg"]) - epoch_ms, 0, 5)]
-        result[rule] = ("fail", f"no_bout_trials:{','.join(map(str, missing_bout))}") if missing_bout else ("pass", "")
-        details.extend({"rule_id": rule, "trial_number": number,
-                        "bout_present": number not in missing_bout} for number, _ in observed)
+        evidence = {number: bout_in_event(event, 0, 5) for number, event in observed}
+        missed = [str(n) for n, value in evidence.items() if value is False]
+        if missed:
+            result[rule] = ("fail", "no_bout_trials:" + ",".join(missed))
+        elif None in evidence.values():
+            result[rule] = ("not_evaluable", "unobservable_us_window")
+        else:
+            result[rule] = ("pass", "")
+        details.extend({"rule_id": rule, "trial_number": n, "bout_present": value}
+                       for n, value in evidence.items())
 
     # Sources: check_baseline/check_cr and their empty-data guards. With no
     # selected CS rows the original script skipped both checks.
@@ -196,15 +217,23 @@ def evaluate_legacy_bouts(
         cr_end_s = get_experiment_spec(experiment).conditioned_response_window.end_s
         for rule, start, end in (("baseline_bouts", -15.0, 0.0), ("cr_bouts", 0.0, cr_end_s)):
             low_blocks = []
+            unknown_blocks = []
             for block, numbers in QC_BLOCKS.items():
                 observed = [(number, cs.iloc[number - 1]) for number in sorted(numbers) if number <= len(cs)]
-                bouts = [number for number, event in observed
-                         if _bout_in_window(times, moving, int(event["Beg"]) - epoch_ms, start, end)]
-                details.append({"rule_id": rule, "block": block, "bout_trial_count": len(bouts),
+                evidence = [bout_in_event(event, start, end) for _, event in observed]
+                present = evidence.count(True)
+                details.append({"rule_id": rule, "block": block, "bout_trial_count": present, "unobservable_trial_count": evidence.count(None),
                                 "observed_trial_count": len(observed)})
-                if len(bouts) < 3:
+                if present < 3 <= present + evidence.count(None):
+                    unknown_blocks.append(block)
+                elif present < 3:
                     low_blocks.append(block)
-            result[rule] = ("fail", "fewer_than_three:" + ",".join(low_blocks)) if low_blocks else ("pass", "")
+            if low_blocks:
+                result[rule] = ("fail", "fewer_than_three:" + ",".join(low_blocks))
+            elif unknown_blocks:
+                result[rule] = ("not_evaluable", "unobservable_cs_windows:" + ",".join(unknown_blocks))
+            else:
+                result[rule] = ("pass", "")
     return result, details
 
 
@@ -291,7 +320,8 @@ def _technical_row(
                 summary = json.loads((project_dir / "Quality checks" / recording_id /
                                       "grid700_preprocessing_summary.json").read_text(encoding="utf-8"))
                 matched = int(summary["matched_frame_count"])
-                valid_fraction = float(summary["frame_valid_count"]) / matched if matched else 0.0
+                grid_rows = int(summary["row_count"])
+                valid_fraction = float(summary["frame_valid_count"]) / grid_rows if grid_rows else 0.0
                 timing = summary["capture_clock"]["alignment"]
                 onset_counts = timing.get("onset_status_counts", {})
                 protocol_event_count = int(sum(onset_counts.values()))
@@ -309,6 +339,8 @@ def _technical_row(
         try:
             verified = verify_candidate_trial_outcomes(project_dir, recording_id, metric_recipe=metric_recipe)
             lineage["trial_outcomes"] = sha256_file(verified.marker_path)
+            if metric_recipe == METRIC_RECIPE:
+                lineage["capture_alignment"] = verified.summary["inputs"]["capture_alignment"]
         except (ClassicalConditioningError, FileNotFoundError, ValueError, KeyError, OSError) as error:
             reasons.append("missing_or_invalid_derived_artifact")
             lineage["outcomes_error"] = str(error)
@@ -416,6 +448,9 @@ def assess_discarding(
                 observed_outcomes[str(rid)] = outcomes
                 movement = pq.read_table(base / source.movement_artifact_name).to_pandas()
                 protocol = pq.read_table(base / "stimulus_events.parquet").to_pandas()
+                if "capture_alignment" in hashes:
+                    from classical_conditioning.preprocessing.corrected_frame_preprocessing import ALIGNMENT_NAME
+                    protocol = attach_grid_onset_status(protocol, base / ALIGNMENT_NAME, hashes["capture_alignment"])
                 checks, bout_details = evaluate_legacy_bouts(movement, protocol, experiment=experiment)
                 details.extend({"recording_name": record["recording_name"], **item} for item in bout_details)
             except (ClassicalConditioningError, FileNotFoundError, ValueError, KeyError, OSError) as error:
@@ -472,6 +507,7 @@ def assess_discarding(
     source_identity = {
         "analysis_id": analysis_id, "experiment": experiment, "metric_id": metric_id,
         "metric_recipe": metric_recipe, "policy": policy,
+        **({"tracking_support_version": TRACKING_SUPPORT_VERSION} if metric_recipe == METRIC_RECIPE else {}),
         "disabled_rules": sorted(disabled),
         "inventory_hash": inventory["records_sha256"], "lineage": lineage,
         "selected_recording_ids": sorted(selected), "processing_statuses": statuses,

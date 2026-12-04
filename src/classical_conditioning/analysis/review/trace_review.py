@@ -156,8 +156,11 @@ def select_review_windows(
         boundary_candidates.extend(int(index) for index in candidates)
 
     requests: list[tuple[str, str, list[int], int]] = []
+    us_mask = protocol["Type"].astype(str) == "Reinforcer"
+    if "GridOnsetStatus" in protocol:
+        us_mask &= protocol.GridOnsetStatus.eq("supported") & protocol.End.gt(protocol.Beg)
     us_events = (
-        protocol.loc[protocol["Type"].astype(str) == "Reinforcer", "Beg"]
+        protocol.loc[us_mask, "Beg"]
         .sort_values(kind="stable")
         .to_numpy(dtype=np.int64)
     )
@@ -604,6 +607,11 @@ def build_trace_review(
     alignment_unavailable = capture_clock is not None and capture_clock["alignment"]["status"] != "available"
     if alignment_unavailable:
         protocol = protocol.iloc[:0]
+    elif capture_clock is not None:
+        from classical_conditioning.preprocessing.corrected_frame_preprocessing import ALIGNMENT_NAME
+        from classical_conditioning.preprocessing.frame_clock import attach_grid_onset_status
+        protocol = attach_grid_onset_status(
+            protocol, protocol_path.with_name(ALIGNMENT_NAME), capture_clock["alignment"]["sha256"])
     windows = select_review_windows(frames, movement, protocol)
     if alignment_unavailable:
         windows["Center absolute time (ms)"] = np.nan

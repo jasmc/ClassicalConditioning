@@ -22,7 +22,7 @@ from classical_conditioning.analysis.metric_comparison import OUTCOME_COLUMNS
 from classical_conditioning.analysis.review.trace_review import build_trace_review
 from classical_conditioning.artifacts import sha256_file, write_json_atomic
 from classical_conditioning.cohort import load_cohort_manifest
-from classical_conditioning.config.experiments import get_experiment_spec
+from classical_conditioning.config.experiments import matched_condition_pair
 from classical_conditioning.exceptions import ConfigurationError
 from classical_conditioning.metric_policy import PAPER_METRIC_ID, require_paper_metric
 from classical_conditioning.figures.cohort_response import (
@@ -306,9 +306,6 @@ def run_pipeline(
                 steps: dict[str, dict[str, str]],
             ) -> None:
                 nonlocal selection_assessment, assessment_status
-                if not config.assessment_enabled:
-                    assessment_status = {"status": "disabled", "mode": "observation_only"}
-                    return
                 try:
                     ledger = json.loads(intake.ledger_path.read_text(encoding="utf-8"))
                     statuses = {
@@ -334,7 +331,7 @@ def run_pipeline(
                     assessment_status = {"status": "complete", "mode": "observation_only",
                                          "observation": assessment.observation}
                 except Exception as error:
-                    # Audit failure is visible, but must not suppress comparison.
+                    stage_errors.append(f"discarding assessment: {error}")
                     assessment_status = {"status": "failed", "mode": "observation_only",
                                          "error": f"{type(error).__name__}: {error}"}
 
@@ -424,7 +421,9 @@ def run_pipeline(
             # manifest and every included fish's trial outcome marker.
             cohort_ready = False
             cohort_error: str | None = None
-            if config.cohort_id and config.metric:
+            if config.cohort_id and assessment_status["status"] != "complete":
+                cohort_error = "required discarding assessment did not complete"
+            elif config.cohort_id and config.metric:
                 try:
                     build_cohort_trial_outcomes(
                         config.save_dir,
@@ -456,11 +455,13 @@ def run_pipeline(
                         if cohort_error else "requires a reviewed cohort_id and selected metric",
                     )
 
+            matched_pair = None
             if cohort_ready:
                 manifest = load_cohort_manifest(config.save_dir, config.cohort_id)
                 included = manifest.loc[manifest["primary_included"].astype(bool)]
                 conditions = set(included["condition_id"].astype(str))
-                if "control" in conditions and len(conditions - {"control"}) == 1:
+                matched_pair = matched_condition_pair(config.experiment, conditions)
+                if matched_pair:
                     schedule(
                         "cohort:population-heatmap", build_population_heatmap_figure,
                         config.save_dir, cohort_id=config.cohort_id,
@@ -475,19 +476,15 @@ def run_pipeline(
             elif cohort_error:
                 blocked("cohort:population-heatmap", f"cohort outcomes unavailable: {cohort_error}")
 
-            if cohort_ready:
+            if matched_pair:
                 try:
-                    conditioned = next(
-                        item.condition_id
-                        for item in get_experiment_spec(config.experiment).conditions
-                        if item.condition_id != "control"
-                    )
+                    control, conditioned = matched_pair
                     build_learning_onset_analysis(
                         config.save_dir,
                         cohort_id=config.cohort_id,
                         analysis_id=config.analysis_id,
                         config=LearningOnsetConfig(
-                            metric_id=config.metric, test_condition=conditioned
+                            metric_id=config.metric, test_condition=conditioned, control_condition=control
                         ),
                         overwrite=True,
                     )
@@ -514,7 +511,7 @@ def run_pipeline(
             else:
                 reason = (
                     f"cohort outcomes unavailable: {cohort_error}"
-                    if cohort_error else "requires a reviewed cohort and selected metric"
+                    if cohort_error else "requires one reviewed conditioned group and its matched control"
                 )
                 blocked("learning:diagnostics", reason)
                 blocked("learning:onset", reason)
