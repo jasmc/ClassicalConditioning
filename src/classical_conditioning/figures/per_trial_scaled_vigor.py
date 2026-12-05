@@ -4,7 +4,7 @@ The signal is corrected conditional movement intensity: each temporal bin
 summarizes metric values only while the shared detector reports movement.
 Within each fish, metric, and CS trial, baseline bins before -15 s define
 P10 and P90. All eligible bins are scaled against those two numbers. The
-single-fish display clips to 0-1; the pooled legacy-order route first keeps
+single-fish display clips to 0-1; the corrected pooled route first keeps
 the unbounded values, averages fish, then applies a second pooled-trial
 pre-CS P10/P90 scaling and clips. Missing or degenerate baselines stay missing.
 """
@@ -35,7 +35,7 @@ def scale_per_trial_conditional_vigor(
 
     Reference quantiles use finite, covered pre-baseline bins from the full
     profile window. Display cropping to ±20 s happens after this function.
-    Set ``clip=False`` before the pooled legacy-order aggregation.
+    Set ``clip=False`` before applying the pooled trial's second scale.
     """
     missing = REQUIRED_COLUMNS.difference(profiles.columns)
     if missing:
@@ -74,7 +74,9 @@ def scale_per_trial_conditional_vigor(
     ]
     grouped = baseline.groupby(keys, observed=True)["Eligible vigor"]
     quantiles = grouped.quantile([0.1, 0.9]).unstack(level=-1)
-    quantiles.columns = ["Baseline P10", "Baseline P90"]
+    quantiles = quantiles.reindex(columns=[0.1, 0.9]).set_axis(
+        ["Baseline P10", "Baseline P90"], axis=1
+    )
     quantiles["Baseline bins"] = grouped.size()
     selected = selected.merge(quantiles.reset_index(), on=keys, how="left", validate="many_to_one")
     low = selected["Baseline P10"].to_numpy(dtype=float)
@@ -132,10 +134,10 @@ def summarize_legacy_pooled_scaled_vigor(
 ) -> pd.DataFrame:
     """Pool unbounded fish-scaled vigor, then rescale each pooled trial.
 
-    The historical pooled script first averaged movement-only fish values in
-    each trial/time bin, then applied a second P10/P90 scale across the pooled
-    pre-CS bins of that trial. This corrected-profile analogue preserves that
-    operation order. It uses fish bin means rather than old frame/bin medians.
+    Historical stage 4 pooled scaled samples by taking the median at each
+    exact trial time, then averaged those medians within each time bin. This
+    helper gives each contributing fish one vote per bin. Both recipes apply
+    the second P10/P90 scale to pooled pre-CS bins within the trial.
     """
     if minimum_baseline_bins < 2:
         raise ValueError("At least two baseline bins are required")
@@ -166,7 +168,9 @@ def summarize_legacy_pooled_scaled_vigor(
     ]
     grouped = baseline.groupby(baseline_keys, observed=True)["Pooled pre-rescale vigor"]
     quantiles = grouped.quantile([0.1, 0.9]).unstack(level=-1)
-    quantiles.columns = ["Pooled baseline P10", "Pooled baseline P90"]
+    quantiles = quantiles.reindex(columns=[0.1, 0.9]).set_axis(
+        ["Pooled baseline P10", "Pooled baseline P90"], axis=1
+    )
     quantiles["Pooled baseline bins"] = grouped.size()
     pooled = pooled.merge(quantiles.reset_index(), on=baseline_keys, how="left", validate="many_to_one")
     low = pooled["Pooled baseline P10"].to_numpy(dtype=float)

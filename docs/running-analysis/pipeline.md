@@ -33,9 +33,8 @@ cli.py -> run_config.py -> pipeline.py
 
 The direct-from-intake candidate calculation in
 `preprocessing/benchmarks/candidate_metrics_from_intake.py` is retained for historical reproduction. All supported stage commands select capture-time recipes.
-The focused `figure-example-traces` command renders selected Figure 1 D/E
-trial traces from authenticated capture-time artifacts; it is not scheduled by
-`run-pipeline`. See the [figure guide](rendering.md).
+Run `figure-example-traces` separately to render ordered CS trials or
+US pulses from authenticated capture-time artifacts. See the [figure guide](rendering.md).
 
 ## Trust boundaries
 

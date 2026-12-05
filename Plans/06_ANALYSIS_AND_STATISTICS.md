@@ -313,3 +313,10 @@ agree or their disagreement is explained; all model choices are traceable; and
 any learner-stratified claim is clearly labeled descriptive or uses independent
 validation. The learner-plan exit gate must also pass before the paper's learner
 claims or learner figure are designated final.
+
+For the historical population comparison, verify both aggregation orders on
+the [unequal-contribution and endpoint fixtures](../records/scientific-evidence/audits/2026-12-05-legacy-grouping-learners.md).
+On source-bound historical data, compare exact-time pooled medians followed
+by a bin mean against one bin value per fish. Report samples per fish and
+contributing fish in their own units. Trace observations at 0 and 9 seconds
+through both window definitions before interpreting fish-level differences.

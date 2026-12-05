@@ -184,6 +184,8 @@ class ProtocolVerificationTests(unittest.TestCase):
             self.assertEqual(resolve_condition("all3sTrace", token), "trace")
         result = audit()
         self.assertEqual([p["us_ids"][0] for p in result["training_pairs"] if not p["catch"]], list(range(19,65)))
+        pairs = {p["cs"]: p["us_ids"] for p in result["training_pairs"]}
+        self.assertEqual([pairs[cs] for cs in (15, 16, 63, 64)], [[19], [20], [63], [64]])
         us = [e for e in result["events"] if e["type"] == "US"]
         self.assertEqual(us[0]["event_number"], 1)
         self.assertEqual(len(us), 79)

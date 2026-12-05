@@ -1,5 +1,11 @@
 # Consolidated scientific and scope decisions
 
+## Training US review and startup support — 5 December 2026
+
+For behavioral US-response review, assess the identified training shocks (US 19–64 in the standard full schedule). Preserve early priming US rows and their support status for provenance. A problem confined to an initial US outside training does not by itself hold the fish for author review. Check whether the same timing problem affects any training window. The previously agreed terminal viability check remains separate. Shortened or partially reinforced recordings require their actual phase and pairing map.
+
+Use the current reconstructed native capture clock, its post-startup reference and the common 700 Hz grid. Keep validated work moving while listing fish with unresolved source, clock, training-response, terminal or assignment issues for later review. An acquisition's completed processing and the author's whole-fish decision have separate records.
+
 ## Corrected stimulus logs — 4 December 2026
 
 When the author has supplied a corrected stimulus log, use that version for analysis and bind its path and hash to the acquisition. An older copy kept as an original is provenance. The author attributes the historical issue to Arduino message flushing and subsequent C# handling. Reconstructing that failure is outside the present analysis. Ask the author when the corrected version is ambiguous or has an obvious unresolved event anomaly. Keep the affected fish pending review; do not silently swap event labels or fall back to the superseded log.

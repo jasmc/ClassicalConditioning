@@ -89,6 +89,29 @@ The figure and provenance sidecar are saved under
 worktree meets the existing clean-tree requirement. The selected fish, trial
 order, metric, and source hashes travel with the export.
 
+### Inspect a US pulse by acquisition number
+
+Use `--alignment US`. Each repeated `--trial` selects a one-based Reinforcer
+event in logged onset order, including unpaired and terminal pulses. The order
+of the arguments sets the row order. For the paired example and terminal check
+in the fixed-3-s Trace recording:
+
+```powershell
+uv run classical-conditioning figure-example-traces `
+  --project-dir "<SAVE>" --recording-id 20230419_10 --experiment all3sTrace `
+  --alignment US --trial 21 --trial 79 --window-start -2 --window-end 5 `
+  --metric legacy_distal_angular_speed --mode static
+```
+
+Zero is the logged US onset on the verified capture clock. A dashed marker
+shows the logged end when that edge is supported and inside the window. An
+unsupported onset stops the request. Both columns use the same frames. Vigor
+uses valid bout samples, so a blank vigor interval can also represent rest.
+Angle is centered on the finite, valid pre-US samples in the selected window.
+Without that reference, the angle row stays blank.
+The sidecar records the requested events, logged times, edge support, window
+and source hashes. CS remains the default alignment.
+
 ## How to interpret the five figure families
 
 `total-activity-raw` combines whether a fish moved and how strongly it moved.

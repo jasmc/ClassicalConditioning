@@ -231,13 +231,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     example_traces = subparsers.add_parser(
         "figure-example-traces",
-        help="Plot matched tail-angle and selected-vigor traces for one fish and CS trials.",
+        help="Plot matched tail-angle and selected-vigor traces for one fish and selected stimulus events.",
     )
     example_traces.add_argument("--project-dir", type=Path, required=True)
     example_traces.add_argument("--recording-id", required=True)
     example_traces.add_argument("--experiment", choices=("allDelay", "all3sTrace", "all10sTrace"), required=True)
+    example_traces.add_argument("--alignment", choices=("CS", "US"), default="CS",
+                                help="Stimulus onset to align to (default: CS).")
     example_traces.add_argument("--trial", type=int, action="append", required=True,
-                                help="Global CS trial number; repeat to choose multiple rows.")
+                                help="One-based acquisition event number within the selected stimulus type. Repeat to select multiple rows.")
     example_traces.add_argument("--metric", choices=(
         "tail_length_weighted_angular_l1",
         "whole_tail_xy_mean_speed_normalized",
@@ -1919,6 +1921,7 @@ def main(argv: Sequence[str] | None = None) -> None:
             trial_numbers=args.trial,
             metric_id=args.metric,
             experiment=args.experiment,
+            alignment=args.alignment,
             mode=FigureMode(args.mode),
             tail_point=args.tail_point,
             window_s=(args.window_start, args.window_end),

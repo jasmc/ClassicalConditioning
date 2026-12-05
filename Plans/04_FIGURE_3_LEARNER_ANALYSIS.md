@@ -85,3 +85,23 @@ validation. The final estimand/representation, adequate information, meaningful
 margin if used, primary cohort and permitted claims still require explicit
 scientific choices using this evidence. The existing single-path draft is not
 automatically replaced.
+
+## Historical learner coverage for Gate L
+
+- [ ] On an authenticated same-cohort comparison, reconcile trial and fish IDs through input translation, preparation, finite model rows, fit or fallback, and classification for each of the four supported variants. Exercise zero baseline, zero response, undefined ratios and missing features at the three-per-block and six-per-epoch boundaries. Distinguish an unclassified fish from a classified negative. The [matched two-fish fixture](../records/scientific-evidence/audits/2026-12-05-legacy-grouping-learners.md) supplies a known attrition case.
+
+### Can we reproduce the fifth learner classifier?
+
+The February 14 source at `2f63ef4:6_LearnersQuantification_LogMedian.py`
+uses `extract_change_feature` to model change across epochs in each fish’s
+median log vigor during the response minus its median log vigor at baseline.
+The four archived variants in the current adapter use other input contracts.
+
+- [ ] Authenticate the original LogMedian stage-5 pooled table and its producer,
+  configuration, assay, cohort and trial keys. Check the baseline and response
+  columns against the recorded windows and transformation order.
+- [ ] Replay the fifth source in isolation. Compare eligible fish, retained
+  trial IDs, model-used rows, epoch features and final labels with a bound
+  original result. Report unresolved identities or unavailable outputs.
+  Keep any run on reconstructed inputs explicitly identified as a new
+  comparison. [Source digests and variant evidence](../records/scientific-evidence/audits/2026-12-05-legacy-grouping-learners.md)

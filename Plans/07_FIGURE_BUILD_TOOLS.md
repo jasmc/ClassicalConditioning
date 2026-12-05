@@ -561,3 +561,14 @@ existing selected artwork through the new preview path automatically.
 Validate new routes with synthetic integrity/failure tests, focused existing
 publication/browser tests, local structure checks and bounded read-only display
 benchmarks. Keep progress only in the implementation index.
+
+## Selected-US inspection after first-release input QC
+
+- Use the [selected-US trace command](../docs/running-analysis/rendering.md#inspect-a-us-pulse-by-acquisition-number)
+  to review the supporting frames and logged event edges for the heatmap design.
+- [ ] For a requested US signed-vigor heatmap, first settle baseline support,
+  scale and which pulses belong in the view. March used a stimulus-specific
+  display range and a cropped reference window. Test actual US-relative bins,
+  missing baseline, quiet bins and provenance before enabling that view.
+  The [capability audit](../records/scientific-evidence/audits/2026-12-05-february-march-capabilities.md)
+  identifies current CS, US-profile and diagnostic alternatives.

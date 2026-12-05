@@ -14,6 +14,8 @@ Automatically pass a straightforward terminal check when the identified pulse is
 
 For personal review of flagged fish, the author selected the unsmoothed tail-angle trace. Include pre-onset context and mark the logged pulse, detected bouts and tracking gaps on the same time axis. A replay of tracked tail points is optional if a particular trace raises a question.
 
+Use the [deferred personal review list with trace links](<F:/Digested Data/behavioral-reanalysis-review-20261204/training-first-20261205/fish-for-review.html>) for the [training-US review scope](../docs/paper/decisions.md#training-us-review-and-startup-support--5-december-2026). The [acquisition queue](<F:/Digested Data/behavioral-reanalysis-review-20261204/training-first-20261205/fish-review-queue.csv>) records source, clock, training and terminal evidence alongside processing availability. Preserve source-order event identities when startup timestamps are coarse.
+
 - [ ] **Author review — clear terminal-window movement followed by a tracking gap.** For any fish matching this pattern, keep the whole-fish decision pending personal review even when the observed bout is unambiguous. Show the corrected terminal pulse, bout timing, and start and end of the gap on the same trace. A clear bout followed by missing tracking does not automatically pass or fail the fish.
 
 - [ ] **Author review — shortened fixed-10-s recordings 20250715_08, 20250716_05 and 20250716_07.** No terminal viability pulse has been identified in their corrected logs. Bring each fish's phase map, last logged events and available end-of-recording tracking to the author at roster review. Record the author's whole-fish decision and reason for each. All three are pending personal review.
