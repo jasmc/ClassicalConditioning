@@ -75,6 +75,13 @@ scientific definitions or create several competing “latest” manifests.
 
 ## Display and working formats
 
+Reuse a verified figure whenever it already answers the request. For a new
+plot with no format requirement, render a single PNG (`FigureMode.STATIC`).
+When the task requires editable paper artwork, go straight to SVG
+(`formats=("svg",)` in publication mode). Use HTML when interaction or a
+managed review requires it, and PDF when requested or required for delivery.
+Keep the legend and provenance. Skip intermediate previews and extra exports.
+
 Follow the scoped state's `default_display` and `default_display_format`.
 Figure 1's author-selected single-draft policy maintains one active SVG and
 matching review; update that pair through guarded presentation publication.
@@ -127,7 +134,7 @@ supported generator and review them before publishing a new candidate. Do not
 silently regenerate over an edited copy. Authentic raster data inside a vector
 SVG, such as heatmap cells, stays intact.
 
-Use one active minimal HTML view and its matching working SVG. Include only
+For scopes with a managed HTML review, use one active minimal HTML view and its matching working SVG. Include only
 the scoped associated legend; retain provenance as nonvisual metadata. Produce
 expanded review/comparison HTML only when explicitly requested. Figure 1’s
 single-author-selected-draft policy permits only the active working SVG; frozen

@@ -9,6 +9,18 @@ A, D/E B and G LogMedian have accepted scoped freezes. B/C/F/H/I remain proposed
 - [Selected working-draft methods and historical differences](current-methods.md)
 - [Fish and source-experiment provenance audit](../../../../records/scientific-evidence/audits/behavioral-fish-source-audit-2026-11-14.md)
 
+### Historical Delay previews
+
+| Scope | Saved reader and matching evidence |
+|---|---|
+| D, 54-fish preview | [Panel D](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/panel-d/versions/delay-54-c68ec860/figure2-delay-D-preview.svg>) · [Legend](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/panel-d/versions/delay-54-c68ec860/legend.txt>) · [File identities](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/panel-d/versions/delay-54-c68ec860/storage-manifest.json>) |
+| A/D/G, 56-fish assembly | [Assembly and legend](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-delay-reanalysis-9edb7b2b8bc9/figure.html>) · [Snapshot and inputs](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-delay-reanalysis-9edb7b2b8bc9/evidence.json>) |
+| Later D statistics comparison | [Assembly review](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-delay-D-statistics-20261205-81029c7f57a8/figure.html>) · [Panel D Holm18 statistics](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-delay-D-statistics-20261205-81029c7f57a8/D-statistics-Holm18.csv>) |
+
+The [source comparison](../../../../records/repository-history/2026-12-06-delay-preview-comparison.md) explains the cohort differences. The joint D/E version B freeze has its own scientific selection.
+
+The [Trace comparison](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-trace-reanalysis-20261206-93e6432da2ba/figure.html>) binds B/E/H to the fixed-3s column and C/F/I to the fixed-10s column. Its two assay-specific source folders remain together in the saved comparison.
+
 Scientific authority: [scoped selection index](../../../../records/frozen-analyses/selections.md). Shared definitions: [methods](../../methods/README.md).
 
 ## Figure 2 D/E

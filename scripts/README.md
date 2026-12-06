@@ -53,6 +53,7 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [paper/figure_01/panels_e_f_g_h/reproduction/audit_legacy_cadence.py](paper/figure_01/panels_e_f_g_h/reproduction/audit_legacy_cadence.py) | Compare arrival-clock and legacy presumed-cadence processing for Figure 1. |
 | [paper/figure_01/panels_e_f_g_h/reproduction/audit_vigor_alignment.py](paper/figure_01/panels_e_f_g_h/reproduction/audit_vigor_alignment.py) | Reproduce Figure 1E/F frame, detector and bin alignment without changing panels. |
 | [paper/figure_01/panels_f_g_h/build_version_comparison.py](paper/figure_01/panels_f_g_h/build_version_comparison.py) | Assemble a self-contained, unselected F–H history comparison without re-analysis. |
+| [paper/figure_01/panels_f_g_h/build_us_companion.py](paper/figure_01/panels_f_g_h/build_us_companion.py) | Build the supplementary US-aligned review for the three recordings bound to the 4 December Figure 1 draft. |
 | [paper/figure_01/panels_f_g_h/apply_robust_normalization.py](paper/figure_01/panels_f_g_h/apply_robust_normalization.py) | Prepare and guard publication of robust-normalized Figure 1 heatmaps and linked E bands. Scientific draft work, not a presentation-only edit or freeze. |
 | [paper/figure_01/panels_f_g_h/recolor_trace10_comparison.py](paper/figure_01/panels_f_g_h/recolor_trace10_comparison.py) | Change the standalone 10sTrace shortlist comparison's shared heatmap scale from authenticated numerical caches; exact raster reconstruction, staged review and guarded publication. |
 | [paper/figure_01/panels_f_g_h/reproduction/build_legacy_heatmaps.py](paper/figure_01/panels_f_g_h/reproduction/build_legacy_heatmaps.py) | Build matching, fully vector Figure 1 single-fish legacy-vigor heatmaps. |
@@ -180,6 +181,13 @@ The dated audit is assessment evidence; this catalogue describes the current phy
   for browsing and keeps each historical view searchable by its original identity.
 - [Frozen panel navigation](reviews/frozen_navigation.py) matches the artwork hashes
   in scoped scientific selection records to saved browser views.
+- [PC figure workspace](reviews/pc_landing.py) publishes the current presentation links, panel selections and searchable catalogue on F:.
+- [Historical preview routes](reviews/folder_routes.py) verifies the two early Delay packages and adds their navigation to the PC reader. Run `python -m scripts.reviews.folder_routes` on the enrolled PC. A repeat verifies the same committed files.
+- [Delay publication pilot](reviews/delay_inventory_publication.py) builds the inventory export and study and can recover a missing receipt from its committed digest. The [publication hook](reviews/publication_hook.py) checks these known publishers for the initiating session.
+- Figure 3's [Delay builder](paper/figure_03/build_delay_scores.py) uses the [individual score inputs](paper/figure_03/delay_score_inputs.py) and [renderer](paper/figure_03/render_delay_scores.py) for its pinned observational draft.
+- Figure 4's [reprocessed catch draft](paper/figure_04/exports/reprocessed_catches.py) uses the [December catch inputs](paper/figure_04/exports/catch_inputs.py) and [shock-overlap check](paper/figure_04/exports/catch_shock_overlap.py).
+- Shared numerical verification includes the [stimulus review](workflows/metrics/delay_stimulus_review.py), [stimulus-gate replay](workflows/metrics/replay_stimulus_gates.py) and [pooled Delay replay](workflows/metrics/verify_pooled_delay.py).
+- [Historical browser repair](reviews/pc_browser_repair.py) updates navigation for files moved to F: while preserving the original browser records.
 - [PC review reconstruction](reviews/reconstruct_pc_review.py) builds an isolated,
   verified temporary union of a historical JOAQUIM review and its enrolled F:
   members. On the Windows PC, supply the project-home-relative page and package:

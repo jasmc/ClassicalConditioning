@@ -4,6 +4,12 @@ A–E have a single-path main-paper draft; individual-learning method and valida
 The [scoped draft state](current-state.json) selects its SVG, HTML and legend.
 Reproduction and limitations are in the [main-paper draft guide](../../../running-analysis/figure3-main-paper-draft.md).
 
+For the December observational expression comparison, A–E share one
+[assembly and legend](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html>).
+Follow [fish scores](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/fish.csv>),
+the [individual atlas](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/atlas.pdf>)
+and [bound inputs](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/input-provenance.json>) from that version.
+
 Author direction, 2026-10-15: Figure 3 uses only tail bend angular speed
 (`legacy_distal_angular_speed`). The historical 59-fish and 53-fish 3sTrace
 legacy-metric drafts remain available. The angular-L1 Figure 3 draft and its

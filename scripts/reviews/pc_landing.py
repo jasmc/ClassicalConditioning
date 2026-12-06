@@ -21,7 +21,7 @@ from urllib.parse import quote
 
 from classical_conditioning.external_artifacts import resolve_artifact
 from classical_conditioning.figure_workspace import state_lock
-from classical_conditioning.pc_working_storage import activation
+from classical_conditioning.pc_working_storage import activation, canonical_pc_reference
 from scripts.maintenance.storage_migration import publish_controls
 from scripts.reviews.panel_defaults import PANELS, panel_defaults
 
@@ -116,7 +116,7 @@ def build(home, source, repo=REPO):
         raise FileNotFoundError(catalogue_input)
     bind({str(catalogue_input): sha(catalogue_input)})
     pc_catalogue = home / 'Maintenance/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html'
-    data = home.parent / 'Digested Data'
+    data = canonical_pc_reference(home.parent / 'Digested Data')
     if not data.is_dir():
         raise FileNotFoundError(data)
     freshness_script = repo / 'scripts/paper/figure_02/check_provisional_freshness.py'
@@ -134,10 +134,17 @@ def build(home, source, repo=REPO):
         raise ValueError('Figure 2 freshness evidence no longer supports the landing label')
     index = cohort / 'index.html'
     bind({str(index): checked['producer_index_sha256'], str(freshness_script): sha(freshness_script)})
+    state_path = repo / 'docs/paper/figures/figure-02/current-state.json'
+    state_bytes = state_path.read_bytes()
+    presentation = json.loads(state_bytes)['presentation_lock']
+    review = presentation['review']
+    review_path = resolve_artifact(review['path'], repo=repo, expected_sha256=review['sha256'])
+    bind({str(state_path): hashlib.sha256(state_bytes).hexdigest(), str(review_path): review['sha256']})
     recent = [
+        ('Figure 2 selected presentation · ' + presentation['scope'], review_path),
         ('Figure 2 provisional review · 7 gate-cleared fish / 8 assay entries; whole-fish review pending', home / 'ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-latest-pipeline-20261206-v1/Figure-2.html'),
         ('Figure 3 Delay expression review', home / 'ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html'),
-        ('Figure 1 December example review', data / 'behavioral-reanalysis-review-20261204/figure-01-example-20261204/index.html'),
+        ('Figure 1 December example review', home / 'ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-december-reanalysis-20261206-1533/Figure-1.html'),
     ]
     recent_links = []
     for label, path in recent:
@@ -152,8 +159,12 @@ def build(home, source, repo=REPO):
 <style>body{{max-width:90rem;margin:2rem auto;padding:0 1rem;font:1rem/1.5 system-ui;color:#183037}}a{{color:#075968}}table{{border-collapse:collapse;width:100%}}td,th{{border:1px solid #ccd8d8;padding:.5rem;text-align:left;vertical-align:top}}section{{overflow-x:auto}}details pre{{white-space:pre-wrap}}</style>
 <h1>Analysis + Paper · current work</h1><p>Windows entry point. The selections and scientific decisions remain in the project records. Copies on F: are linked only when their bytes match the authenticated retained source. Historical versions and recovery remain on JOAQUIM.</p>
 <nav><a href="#panels">Current panels</a> · <a href="#studies">Studies</a> · <a href="{html.escape(url(data), quote=True)}">Processed data on F:</a> · <a href="{html.escape(url(pc_catalogue), quote=True)}">Dated cross-drive catalogue</a> · <a href="{html.escape(url(copied_catalogue), quote=True)}">Original dated catalogue on F:</a></nav>
-<section><h2>Recent reviews</h2><ul>{''.join(recent_links)}</ul><p>Figure 2 selected inputs were unchanged at {html.escape(checked['checked_at_utc'])}; the provisional subset is not the full current cohort. Producer snapshot: <code>{html.escape(checked['current_snapshot_sha256'])}</code>. Recheck before interpreting as current.</p></section><main id="panels">{panels}</main><section id="studies"><h2>Studies and comparisons</h2><ul>{''.join(studies)}</ul></section></html>'''
-    return page.encode('utf-8'), routes, catalogue_input, (index, checked['producer_index_sha256'])
+<section><h2>Recent reviews</h2><ul>{''.join(recent_links)}</ul><p>The seven-fish draft inputs matched the producer snapshot at {html.escape(checked['checked_at_utc'])}. Snapshot <code>{html.escape(checked['current_snapshot_sha256'])}</code>.</p></section><main id="panels">{panels}</main><section id="studies"><h2>Studies and comparisons</h2><ul>{''.join(studies)}</ul></section></html>'''
+    from scripts.reviews.folder_routes import ADG56, annotate
+    raw_page = page.encode('utf-8')
+    if (home / ADG56 / 'storage-manifest.json').is_file():
+        raw_page = annotate(raw_page, home)
+    return raw_page, routes, catalogue_input, (index, checked['producer_index_sha256'])
 
 
 def pc_catalogue(source, routes):

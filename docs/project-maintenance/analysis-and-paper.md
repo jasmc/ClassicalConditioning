@@ -87,6 +87,8 @@ Before adding a skill, test repeated cases against a single-agent baseline, incl
 
 ## Fresh-chat handoff
 
+The PC landing page links the folder tree, frozen Figure 1 F/G/H source, two historical Figure 2 Delay previews and the editable Delay inventory study. Choose the [output owner](structure.md#routing-generated-outputs) before creating a folder. The Codex and Claude project hook configurations call the same advisory [receipt checker](../../scripts/reviews/publication_hook.py). It handles the named inventory study and export, verifies a committed digest for the initiating session, and reports a missing receipt at close. Other producers still use their publication manifest and the receipt skill. In Claude Code, pass the initiating session ID as `CODEX_THREAD_ID` for the pilot producer. Codex requires review and trust of the installed project hook in its own client.
+
 When the author asks to start fresh or prepare a handoff after a long discussion, give them a short, paste-ready brief: the goal, decisions and their sources, verified work, open questions and the next action. Include any uncommitted work the next chat needs to preserve. Carry forward triggered review findings.
 
 ## Resume on the other computer

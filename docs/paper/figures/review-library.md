@@ -1,5 +1,7 @@
 # Review library
 
+The [Delay inventory publication pilot](<F:/Analysis + Paper/ClassicalConditioning Outputs/shared/studies/delay-inventory-publication-20261206-v1/study.html>) opens the offline study. Its editable Markdown and publication manifest are linked at the foot of the page. The [companion numerical export](<F:/Digested Data/paper-behavioral-reanalysis/delay-inventory-export-20261206-v1/status-counts.csv>) reports recording counts by processing status for the pinned inventory.
+
 Open [the SSD review library](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html>)
 or its [Markdown index](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/REVIEW-LIBRARY.md>).
 The **Current panels** links on the landing page open Figures 1–4. Each panel row

@@ -1,5 +1,14 @@
 # Figure 1 F/G/H
 
+## Historical reader routes on the PC
+
+- [Retained F/G/H working review](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/figure-01-panels-fgh-current/figure-01-panels-fgh-current.html>)
+- [One-second frozen source artwork](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/figure-01-fgh-historical-one-second-managua-freeze-2026-10-13/selected-original.svg>)
+- [Bout versus bin comparison manifest](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_c_bout_vs_bins_20261008/outputs/manifest.json>)
+- [Complete-bout baseline samples](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_full_bouts_baseline_samples_20261009/PanelF_complete_bout_sample_data.parquet>)
+
+For earlier colour, binning, V1 and V7–V10 layout experiments, search their original `fgh_` names in the [dated catalogue](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html>). The corresponding local `reviews/fgh_*` folders held only cached Python bytecode at inspection. Use the selection below to map historical F/G/H source labels onto displayed panels.
+
 ## Frozen scientific definition
 
 Current scoped freeze: 2026-10-13, 1 s direct natural-log frame medians; subtract

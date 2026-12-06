@@ -27,6 +27,17 @@ From the Analysis checkout, the project resolver checked the recorded SHA-256 fo
 
 ## Panel-level crosswalk
 
+### Reading the artwork by fish-processing generation
+
+| Processing evidence | Artwork to review together | Why the distinction matters for disposition |
+|---|---|---|
+| Protocol drawings | Figure 1 A–C | These illustrate the apparatus and schedule. A fish-processing cutoff does not date a drawing. |
+| Earlier processed inputs | Earlier Figure 1 D–H, Figure 2 assay families, Figure 3 learner drafts, Figure 4 historical exports and model pilots | Keep selected examples, frozen evidence, manual edits and dependencies identifiable. The October 59-fish Figure 4 export family and the separate 179-fish fixed-3s pilot have different scopes. An old artwork date proves an upper bound on when its inputs existed, but cannot identify its exact producer. |
+| December example processing | Figure 1 D–H example comparison | F–H identify three specific recordings. The 4 December review documents the detector and capture grid. Check the applicable 5 December refinements before reusing a measurement. [Example run](<F:/Digested Data/behavioral-reanalysis-review-20261204/figure-01-example-20261204/review-selection.json>) |
+| Mixed-generation artwork | Earlier Figure 2 presentation with December Delay and historical Trace results | Keep the binding for each panel. Rebuilding the assembly on 6 December did not reprocess every fish. |
+| December per-fish reruns, distinct Figure 2 versions | Seven-fish provisional assembly, Trace comparison and 289-fish v2 presentation | These have separate rosters and purposes. The 289-fish roster has 314 assay entries because 25 controls contribute twice. A/D/G have 75/68/75 fish contributing observations, B/E/H have 192/190/192, and C/F/I have 47/46/47. Block eligibility accounts for the smaller middle-row groups. Each entry identifies its producing run time, processing route, assay and panel contributions. [Exact v2 contributions](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-presentation-289-20261206-v2/provenance/fish-panel-contributions.csv>) |
+| December pooled Delay snapshot | Figure 3 exploratory expression draft | Its source inventory held 94 acquisitions, with 81 passing observational QC at the pinned snapshot. Use the per-fish output and per-panel eligibility before counting contributors. The older learner drafts use separate inputs. [Saved fish scores](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/fish.csv>) · [Bound input paths and hashes](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/input-provenance.json>) |
+
 The [source selection files](../../configs/paper-figures/selections/) and [frozen records](../frozen-analyses/README.md) identify accepted inputs and historical definitions. The [Figure 1](../../scripts/paper/figure_01/), [Figure 2](../../scripts/paper/figure_02/), [Figure 3](../../scripts/paper/figure_03/) and [Figure 4](../../scripts/paper/figure_04/) code directories below refer to Analysis. Shared assembly utilities, numerical implementations and historical drivers are also catalogued in [scripts](../../scripts/README.md), [src](../../src/README.md) and [figure history](../figure-history/README.md).
 
 | Panel | What exists and what to preserve | Code or shared source family |

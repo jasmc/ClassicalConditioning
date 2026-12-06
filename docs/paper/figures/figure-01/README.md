@@ -2,6 +2,8 @@
 
 A–D, E and F/G/H 1 s medians (2026-10-13) have accepted scoped freezes. The whole figure is not frozen.
 
+The [6 December reanalysis review](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-december-reanalysis-20261206-1533/Figure-1.html>) shows the selected example fish against the 15:33 acquisition snapshot. It includes the matched legend, an editable SVG, a print PDF and the day's per-fish processing comparison.
+
 Resolve the sole active working SVG and its matching minimal HTML/legend
 from [current presentation state](current-state.json), using
 `scripts/figure_working_copy.py display-target`. Display that selected pair for

@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const c=require('node:child_process'),p=require('node:path'),f=require('node:fs'),r=c.execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(),exe=p.join(r,process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/python');if(f.existsSync(exe)){process.exitCode=c.spawnSync(exe,['-m','scripts.reviews.publication_hook'],{cwd:r,stdio:'inherit'}).status??1}else{console.log('{}')}\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const c=require('node:child_process'),p=require('node:path'),f=require('node:fs'),r=c.execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(),exe=p.join(r,process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/python');if(f.existsSync(exe)){process.exitCode=c.spawnSync(exe,['-m','scripts.reviews.publication_hook'],{cwd:r,stdio:'inherit'}).status??1}else{console.log('{}')}\"",
+            "timeout": 20
+          }
+        ],
+        "matcher": "Bash|exec_command"
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const c=require('node:child_process'),p=require('node:path'),f=require('node:fs'),r=c.execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(),exe=p.join(r,process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/python');if(f.existsSync(exe)){process.exitCode=c.spawnSync(exe,['-m','scripts.reviews.publication_hook'],{cwd:r,stdio:'inherit'}).status??1}else{console.log('{}')}\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

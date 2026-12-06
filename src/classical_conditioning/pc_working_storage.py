@@ -66,6 +66,34 @@ def _unredirected(candidate):
     return candidate
 
 
+def canonical_pc_reference(path):
+    """Translate only this PC's exact working-root junctions, rejecting nested redirects."""
+    path = Path(path)
+    if on_working_pc():
+        checkout = 'ClassicalConditioning'
+        aliases = ((PC_HOME.parent / DIGESTED, PC_HOME / DIGESTED),
+                   (Path('C:/Users/joaquim/Documents') / checkout, PC_HOME / checkout))
+        for former, current in aliases:
+            if not path.is_relative_to(former) or not former.is_junction():
+                continue
+            target = Path(os.readlink(former).removeprefix('\\\\?\\'))
+            if target != current or _volume_guid(PC_HOME.anchor) != PC_VOLUME_GUID:
+                raise ValueError(f'Unexpected working-root junction: {former}')
+            suffix = path.relative_to(former)
+            if '..' in suffix.parts:
+                raise ValueError(f'Invalid working-root reference: {path}')
+            candidate = current / suffix
+            for part in reversed((candidate, *candidate.parents)):
+                try:
+                    flags = part.lstat().st_file_attributes
+                except FileNotFoundError:
+                    break
+                if flags & 1024:
+                    raise ValueError(f'Redirected working-root component: {part}')
+            return _unredirected(candidate)
+    return _unredirected(path)
+
+
 def _file_identities(rows, roles):
     files = {}
     for row in rows:
@@ -158,7 +186,7 @@ def pc_destination(value, *, write=False, directory=False, read_pointer=None,
     key = relative.as_posix().casefold()
     if role_name == DIGESTED:
         if key in existing and not explicit:
-            return _dependency(_unredirected(PC_HOME.parent.joinpath(*relative.parts)), existing[key])
+            return _dependency(canonical_pc_reference(PC_HOME.parent.joinpath(*relative.parts)), existing[key])
         return None
     if role_name == ARCHIVE:
         if key in files:

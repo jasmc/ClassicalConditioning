@@ -2,6 +2,10 @@
 
 A–C remain proposed; downstream profiles depend on approved cohort and individual-learning choices.
 
+Browse the assay-specific evidence from [A, Delay](delay-model-draft-state.json),
+[B, fixed 3sTrace](3strace-model-draft-state.json), and [C, fixed 10sTrace shared analysis](../../../../scripts/paper/shared/trace10/).
+The [historical catalogue](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html>) retains the grouped 59-fish export family. Some historical readers require JOAQUIM.
+
 - [Review concerns](review.md)
 
 - [Analysis and rendering](../../../running-analysis/figure4.md)
