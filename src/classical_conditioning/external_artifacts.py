@@ -9,6 +9,8 @@ from functools import lru_cache
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
 from contextvars import ContextVar
+from classical_conditioning.pc_working_storage import on_working_pc, pc_destination
+from classical_conditioning.protected_storage import require_writable_storage
 
 _resolution_session = ContextVar('artifact_resolution_session', default=None)
 
@@ -18,6 +20,7 @@ class ResolutionSession:
     def __init__(self):
         self.metadata = {}
         self.parsed_indexes = {}
+        self.external_metadata = {}
 
     def __enter__(self):
         self.token = _resolution_session.set(self)
@@ -30,6 +33,9 @@ class ResolutionSession:
 
     def check(self):
         for path, (digest, _) in self.metadata.items():
+            if sha256(path) != digest:
+                raise ValueError('Resolution metadata changed during operation: ' + str(path))
+        for path, digest in self.external_metadata.items():
             if sha256(path) != digest:
                 raise ValueError('Resolution metadata changed during operation: ' + str(path))
 
@@ -111,11 +117,18 @@ def _canonical_external(value: str | Path) -> str:
     return text
 
 
-def _host_external(value: str | Path) -> Path:
+def _host_external(value: str | Path, *, for_write=False, directory=False) -> Path:
     """Map the recorded volume to an existing host mount, without creating it."""
     text = _canonical_external(value)
+    session = _resolution_session.get()
+    working = pc_destination(text, write=for_write, directory=directory, read_pointer=_read_json,
+                             bind_manifest=None if session is None else session.external_metadata.setdefault)
+    if working is not None:
+        return working
     prefix = '/Volumes/JOAQUIM'
     if text == prefix or text.startswith(prefix + '/'):
+        if for_write and on_working_pc():
+            raise ValueError(f'Portable storage is read-only for PC working outputs: {text}')
         relative = PurePosixPath(text[len(prefix):].lstrip('/'))
         if '..' in relative.parts:
             raise ValueError('External path cannot contain parent traversal')
@@ -123,8 +136,11 @@ def _host_external(value: str | Path) -> Path:
         candidate = root.joinpath(*relative.parts)
         if not candidate.resolve().is_relative_to(root.resolve()):
             raise ValueError('External path escapes the JOAQUIM volume')
-        return candidate
-    return Path(text)
+    else:
+        candidate = Path(text)
+    if for_write:
+        require_writable_storage(candidate)
+    return candidate
 
 
 def sha256(path: Path) -> str:
@@ -172,12 +188,18 @@ def _session_index(kind, index, info):
     return session.parsed_indexes[key]
 
 
-def relocated_external_directory(value: str | Path, *, repo: Path = REPOSITORY) -> Path:
+def relocated_external_directory(value: str | Path, *, repo: Path = REPOSITORY,
+                                 for_write=False) -> Path:
     """Translate a recorded directory for supported readers/output defaults.
 
     File authentication still belongs to resolve_artifact and its caller. This
     does not create a missing destination or select scientific versions.
     """
+    text = _directory_reference(value, repo)
+    return _host_external(text, for_write=for_write, directory=True)
+
+
+def _directory_reference(value, repo):
     text = _canonical_external(value)
     if text.startswith('F:/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/'):
         text = '/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/pc-outputs/' + text.split('/outputs/', 1)[1]
@@ -185,10 +207,10 @@ def relocated_external_directory(value: str | Path, *, repo: Path = REPOSITORY) 
         raise ValueError('External directory cannot contain parent traversal')
     index = repo / 'records/repository-archive/relocations.json'
     if not index.is_file():
-        return _host_external(text)
+        return text
     info = index.stat()
     moves = _session_index('directories', index, info)
-    return _host_external(relocate_directory_reference(text, moves))
+    return relocate_directory_reference(text, moves)
 
 
 def relocate_directory_reference(text, moves):
@@ -411,27 +433,27 @@ def external_output(relative: str | Path) -> Path:
     if not part.parts or part.is_absolute() or PureWindowsPath(relative).drive or '..' in part.parts:
         raise ValueError('Output name must be a relative path without parent traversal')
     configured = os.environ.get('CLASSICAL_CONDITIONING_ARTIFACT_ROOT')
-    root = Path(configured).expanduser().resolve() if configured else relocated_external_directory('/Volumes/JOAQUIM/ClassicalConditioning Outputs/current')
-    if root == REPOSITORY or REPOSITORY in root.parents:
-        raise ValueError('Permanent outputs must be outside the repository')
-    # An explicitly configured root must already exist: an unavailable volume is not fabricated.
-    if configured and not root.is_dir():
-        raise FileNotFoundError(f'Configured external artifact root is unavailable: {root}')
     if configured:
+        root = relocated_external_directory(Path(configured).expanduser(), for_write=True).resolve()
+        if root.is_relative_to(REPOSITORY.resolve()):
+            raise ValueError('Permanent outputs must be outside the repository')
+        if not root.is_dir():
+            raise FileNotFoundError(f'Configured external artifact root is unavailable: {root}')
         if not (root / part).resolve().is_relative_to(root):
             raise ValueError('Output path escapes its configured root')
         return root / part
     logical_root = PurePosixPath('/Volumes/JOAQUIM/ClassicalConditioning Outputs/current')
-    migrated = relocated_external_directory(str(logical_root / part.as_posix()))
-    if migrated != root / part:
-        return migrated
+    root = PurePosixPath(_directory_reference(logical_root, REPOSITORY))
+    migrated = _directory_reference(logical_root / part.as_posix(), REPOSITORY)
+    if migrated != str(root / part.as_posix()):
+        return _host_external(migrated, for_write=True)
     if part.parts[0] in {'figures', 'shared'}:
-        return root.parent / part
+        return _host_external(root.parent / part.as_posix(), for_write=True)
     if _external_directories(str(REPOSITORY / 'records/repository-archive/relocations.json'),
             (REPOSITORY / 'records/repository-archive/relocations.json').stat().st_mtime_ns,
             (REPOSITORY / 'records/repository-archive/relocations.json').stat().st_size):
         raise ValueError('Use an explicit figure/panel or shared output destination after storage consolidation')
-    return root / part
+    return _host_external(root / part.as_posix(), for_write=True)
 
 
 def check_study_sources(repo: Path = REPOSITORY, *, external: bool = False) -> list[str]:

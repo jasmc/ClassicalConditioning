@@ -11,6 +11,8 @@ import tempfile
 from urllib.parse import quote
 
 from scripts.reviews.versions import Catalogue, figure_page, natural, packed, sha, scope_key, source_files, GENERATED
+from scripts.reviews.panel_defaults import home_panel_links
+from classical_conditioning.figure_workspace import Snapshot
 from scripts.maintenance.storage_migration import publish_controls, digest
 from classical_conditioning.figure_workspace import state_lock
 from classical_conditioning.external_artifacts import normalized_reference, resolve_artifact, relocated_external_directory
@@ -220,7 +222,7 @@ def carry_archived_support(inventory, prior_inventory):
 
 
 def build(catalogue, output_root, archive_root, repo, *, check, page):
-    outputs=relocated_external_directory(output_root).resolve();archive=relocated_external_directory(archive_root).resolve();repo=Path(repo).resolve()
+    outputs=relocated_external_directory(output_root, for_write=True).resolve();archive=relocated_external_directory(archive_root).resolve();repo=Path(repo).resolve()
     if not outputs.is_dir() or outputs.is_relative_to(repo):raise ValueError('Use an existing external output root')
     if str(outputs).startswith('/Volumes/') and not Path('/Volumes/JOAQUIM').is_mount():raise ValueError('JOAQUIM unavailable')
     report=check(catalogue,repo,outputs,archive,external=True,check_browser_sources=False)
@@ -289,9 +291,12 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
         # Pages have no snapshot link cycle: reading URLs use a stable generated
         # reading index, while immutable manifests bind every published output.
         viewer_pages={}
+        panel_inputs = Snapshot([Path(__file__).with_name(name) for name in
+                                ('panel_defaults.py', 'legacy_exports.py', 'frozen_navigation.py')])
         for n in numbers:
             viewer_pages[outputs/f'figures/figure-{n:02}/INDEX.html']=figure_page(n,data,outputs,
-                 reading_html='<h2>Studies and reading</h2>'+reading.get(n,'').replace('href="','href="../../'),figure_links=numbers)
+                 reading_html='<h2>Studies and reading</h2>'+reading.get(n,'').replace('href="','href="../../'),figure_links=numbers,
+                 repo=repo,bind=panel_inputs.bind_hashes)
         viewer_pages[outputs/'shared/INDEX.html']=figure_page(0,data,outputs,figure_links=numbers)
         model=packed(data)
         identity=sha(packed(dict(catalogue=catalogue,versions_sha256=sha(model),
@@ -332,6 +337,7 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
         navigation=' Â· '.join('<a href="#'+g['id']+'">'+g['title']+'</a>' for g in groups)
         shared='<section><h2>Shared inventory and recovery</h2><p><a href="shared/INDEX.html">Browse shared/reference artwork</a> Â· <a href="'+relative+'/ALL-REVIEWS.html">All retained files, source illustrations and recovery material</a> Â· <a href="'+relative+'/versions.json">Version coverage and exceptions</a></p><p>'+str(len(data['versions']))+' source-bound artwork views; '+str(len(data['issues']))+' recorded coverage exceptions. Viewing does not select science.</p></section>'
         home=page('Classical Conditioning â€” figures and versions','<h1>Classical Conditioning<br>Figures and versions</h1><p>'+html.escape(catalogue['purpose'])+'</p><nav>'+navigation+'</nav><label>Find a topic <input id="search" type="search"></label>'+''.join(cards)+shared+'<script>document.querySelector("input").oninput=e=>document.querySelectorAll("[data-search]").forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(e.target.value.toLowerCase()))</script>')
+        home=home_panel_links(home)
         generated=dict(viewer_pages);generated[review/'versions.json']=model
         generated[outputs/'REVIEW-LIBRARY.md']=('\n'.join(markdown)+'\n').encode()
         generated[outputs/'START-HERE.html']=home
@@ -366,6 +372,7 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
         # Dependencies, viewer pages and evidence precede home/control pointers.
         prepared.sort(key=lambda r:(r['path'] in {str(outputs/'START-HERE.html'),str(control)},r['path']==str(control)))
         guards=list(discovery.guards.values())
+        guards.extend(dict(path=p,sha256=h,bytes=Path(p).stat().st_size) for p,h in panel_inputs.hashes.items())
         guards.extend(dict(path=str(outputs/r['path']),sha256=r['sha256'],bytes=r['bytes']) for r in generated_assets)
         guards.extend(dict(path=str(snapshot/name),sha256=sha(raw),bytes=len(raw)) for name,raw in snapshot_files.items())
         if location_before is not None:guards.append(dict(path=str(locations),sha256=sha(location_before),bytes=len(location_before)))

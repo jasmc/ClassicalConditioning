@@ -27,7 +27,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
     args.source=resolve_artifact(args.source)
-    args.output=relocated_external_directory(args.output)
+    args.output=relocated_external_directory(args.output, for_write=True)
     root = ET.parse(args.source).getroot()
     remove_exact_text(root, ["A"])
     repair_source_typography(root, {

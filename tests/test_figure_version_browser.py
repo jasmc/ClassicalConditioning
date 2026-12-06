@@ -47,6 +47,31 @@ class FigureVersions(unittest.TestCase):
         scopes=['panels-c-f-i','panel-i','panel-a','assembly','panels-a-b-c']
         self.assertEqual(sorted(scopes,key=scope_key),['assembly','panel-a','panel-i','panels-a-b-c','panels-c-f-i'])
         self.assertEqual(sorted([12,'v2','02'],key=natural),['02',12,'v2'])
+
+    def test_scoped_panel_default_overrides_only_its_letters(self):
+        from scripts.reviews.panel_defaults import panel_defaults
+        from classical_conditioning.figure_workspace import Snapshot
+        folder = self.repo / 'docs/paper/figures/figure-02'
+        scoped = folder / 'panels-g-h-i'
+        scoped.mkdir(parents=True)
+        for directory in (folder, scoped):
+            view = {}
+            for role in ('review', 'working_svg', 'legend'):
+                path = directory / (role + '.txt')
+                path.write_bytes((directory.name + role).encode())
+                view[role] = dict(path=str(path), sha256=sha(path.read_bytes()))
+            (directory / 'current-state.json').write_text(json.dumps(dict(default_display='draft', draft=view)))
+        guard = Snapshot([])
+        page = panel_defaults(2, self.repo, str, guard.bind_hashes)
+        self.assertEqual(page.count('G–I checkpoint'), 3)
+        self.assertEqual(page.count('Full assembly'), 6)
+        self.assertEqual(page.count('No scoped freeze'), 9)
+        self.assertEqual(page.count('No active comparison recorded'), 9)
+        self.assertIn(str(scoped / 'legend.txt'), page)
+        guard.check()
+        (scoped / 'legend.txt').write_text('new manual edit')
+        with self.assertRaises(Exception):
+            guard.check()
     def test_page_only_republication_guards_and_preserves_old_pages(self):
         from scripts.reviews.incremental import republish_pages
         review=self.outputs/'review-library';review.mkdir()
@@ -57,21 +82,25 @@ class FigureVersions(unittest.TestCase):
             target.parent.mkdir(parents=True,exist_ok=True);target.write_text('old '+str(number))
             rows.append(dict(path=target.relative_to(self.outputs).as_posix(),sha256=sha(target.read_bytes())))
         control=review/'catalogue-publication.json'
-        control.write_text(json.dumps(dict(versions=dict(path='review-library/versions.json',sha256=sha(model.read_bytes())),generated_pages=rows)))
+        home=self.outputs/'START-HERE.html';home.write_text('<main><h1>Figures</h1></main>')
+        rows.append(dict(path='START-HERE.html',sha256=sha(home.read_bytes())))
+        control.write_text(json.dumps(dict(html_sha256=sha(home.read_bytes()),versions=dict(path='review-library/versions.json',sha256=sha(model.read_bytes())),generated_pages=rows)))
         locations=self.repo/'records/repository-archive/verified-artifact-locations.json'
         locations.parent.mkdir(parents=True);locations.write_text('{"entries": []}')
         history=self.archive/'repository-history/incremental-browser/navigation-originals';history.mkdir(parents=True)
         with patch('scripts.reviews.incremental.figure_page',return_value=b'new viewer'):
             result=republish_pages(self.outputs,self.archive,self.repo)
-        self.assertEqual(result['pages'],5)
-        self.assertEqual(len(json.loads(locations.read_text())['entries']),5)
-        self.assertEqual(len(list(history.iterdir())),5)
+        self.assertEqual(result['pages'],6)
+        self.assertIn('figure-04/INDEX.html#current-panels',home.read_text())
+        self.assertEqual(json.loads(control.read_text())['html_sha256'],sha(home.read_bytes()))
+        self.assertEqual(len(json.loads(locations.read_text())['entries']),6)
+        self.assertEqual(len(list(history.iterdir())),6)
         self.assertEqual(model.read_text(),'{"versions": []}')
         before=locations.read_bytes()
         with patch('scripts.reviews.incremental.figure_page',return_value=b'new viewer'):
             self.assertEqual(republish_pages(self.outputs,self.archive,self.repo)['status'],'unchanged')
         self.assertEqual(locations.read_bytes(),before)
-        self.assertEqual(len(list(history.iterdir())),5)
+        self.assertEqual(len(list(history.iterdir())),6)
         target.write_text('manual edit')
         with patch('scripts.reviews.incremental.figure_page',return_value=b'other'):
             with self.assertRaises(Exception):republish_pages(self.outputs,self.archive,self.repo)

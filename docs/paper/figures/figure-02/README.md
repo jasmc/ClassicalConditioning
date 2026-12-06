@@ -19,6 +19,14 @@ The [panels d e definition](panels-d-e/README.md#frozen-scientific-definition) o
 
 The [panel g definition](panel-g/README.md#frozen-scientific-definition) owns the exact accepted outcome, inference and limitations.
 
+## Figure 2 G–I presentation checkpoint
+
+The [scoped G–I state](panels-g-h-i/current-state.json) selects the phase-relative presentation checkpoint with its matching legend, supplement and recovery manifest. The formal freeze remains pending.
+
+## Full Figure 2 presentation baseline
+
+The [assembly state](current-state.json) records the 6 December presentation lock for the 298-fish provisional Figure 2. The locked assembly includes aligned D–I y-axes, phase-relative trial labels, the matching legend and editable sources. Later data updates use a new version.
+
 ## Current robust-normalized draft
 
 The 31 October working assembly applies the [standing robust normalization decision](../../decisions.md#2026-10-31--robust-baseline-normalization-for-all-heatmaps)

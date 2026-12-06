@@ -2,6 +2,8 @@
 
 Scientific definitions are stored once and linked from their figures. Figure procedures, element mappings and presentation rules belong in the [single figure guide](../figures/shared/iteration-workflow.md); this index owns methods discovery.
 
+For current numerical work, start with the [approved processing-generation boundary](../decisions.md#valid-processed-data-for-current-analyses--6-december-2026). Verify the producing run and applicable December refinements before carrying a saved value into an analysis or manuscript.
+
 For the currently selected Figure 2 presentation, use the
 [working-draft methods and historical differences](../figures/figure-02/current-methods.md).
 That reference separates current G/H/I results from the detailed Methods preserved

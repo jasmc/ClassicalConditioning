@@ -18,9 +18,11 @@ import xml.etree.ElementTree as ET
 
 from classical_conditioning.artifacts import artifact_staging, publish_transaction
 from classical_conditioning.command_provenance import command_sources
+from classical_conditioning.external_artifacts import relocated_external_path
 from classical_conditioning.figure_workspace import Snapshot, measured_presentation, sha, state_lock
 from classical_conditioning.figures.layout_frames import POLICY, assess
 from classical_conditioning.figures.svg_canvas import transparent_canvases
+from classical_conditioning.operations.candidate_paths import candidate_directory
 from scripts.paper.shared.collection import embedded_svg
 from scripts.paper.shared.reconcile_saved_draft import ReviewContents, verify_review
 from scripts.paper.shared.verify_layout_frames import external_destination, review_page
@@ -29,9 +31,8 @@ GROUPS = ('matched-E__canvas-E', 'trace10-F__canvas-F')
 
 
 def prepare(ticket_path, output_dir):
-    ticket_path, output_dir = Path(ticket_path).resolve(), Path(output_dir).resolve()
-    if not output_dir.is_dir():
-        raise ValueError('Use an existing explicit external directory')
+    ticket_path = relocated_external_path(ticket_path).resolve()
+    output_dir = candidate_directory(output_dir, existing=True)
     raw_ticket = ticket_path.read_bytes()
     ticket = json.loads(raw_ticket)
     snapshot = Snapshot([*command_sources(__file__), POLICY])

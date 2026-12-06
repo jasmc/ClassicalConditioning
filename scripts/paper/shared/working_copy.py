@@ -119,6 +119,8 @@ def panel_target(path, panel, legend_path=None, output_dir=None):
 
 def begin(ticket, path=STATE):
     """Bind only the selected scope; publication independently rechecks hashes."""
+    from classical_conditioning.external_artifacts import relocated_external_directory
+    ticket = relocated_external_directory(ticket, for_write=True)
     target = display_target(path)
     raw = Path(path).read_bytes()
     state = json.loads(raw)
@@ -155,8 +157,8 @@ def registry_sources():
     return registries,list(paths.values())+[ROOT/'records/frozen-analyses/index.json']
 
 def prepare(output_dir,revision,refresh=False):
-    if not output_dir.is_dir():raise FileNotFoundError('Use an existing external destination: '+str(output_dir))
-    if output_dir.resolve().is_relative_to(ROOT):raise ValueError('Permanent SVGs belong on external storage')
+    from classical_conditioning.operations.candidate_paths import candidate_directory
+    output_dir=candidate_directory(output_dir,existing=True)
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]*',revision):raise ValueError('Revision must be lowercase letters/digits/hyphens')
     state_bytes=STATE.read_bytes() if STATE.exists() else None
     if state_bytes is not None:

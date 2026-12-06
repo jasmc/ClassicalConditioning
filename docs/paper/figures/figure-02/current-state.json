@@ -1324,7 +1324,21 @@
     ]
   },
   "presentation_lock": {
-    "status": "unlocked-new-scientific-draft",
+    "path": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\assembly\\versions\\figure-02-presentation-20261206-v1\\version-lock.json",
+    "sha256": "fb3442bd44af198a8333d2ed48baa752523f19f153cb3c18b57b5cc09c35ef50",
+    "bytes": 10313,
+    "status": "locked",
+    "kind": "provisional-presentation-lock",
+    "date": "2026-12-06",
+    "scope": "Full A–I assembly and matching legend, with the D–I axis design bound to this build.",
+    "retain_other_versions": true,
+    "future_edits_require_new_version": true,
+    "publication_freeze_completed": false,
+    "review": {
+      "path": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\assembly\\versions\\figure-02-presentation-20261206-v1\\Figure-2.html",
+      "sha256": "ec7b2561c184e963cebe96fa1e47fdf4264dcfe07faf416cb94ed058ffcdeda6",
+      "bytes": 567016
+    },
     "previous_lock": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/locked-current-20261029/version-lock.json",
       "sha256": "afa66eb02abadb38af1e88dda8677c49aa0d0cbf5941fd626cb9cbe5327691dc",

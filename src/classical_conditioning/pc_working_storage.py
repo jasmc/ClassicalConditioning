@@ -1,0 +1,183 @@
+"""Host-local cutover for verified working files on the internal Windows drive."""
+from functools import lru_cache
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath, PureWindowsPath
+import re
+import socket
+
+from classical_conditioning.protected_storage import require_writable_storage
+
+
+PC_HOME = Path('F:/Analysis + Paper')
+SOURCE_VOLUME_GUID = '5d44422c-0000-0000-0000-100000000000'
+PC_VOLUME_GUID = '625ef089-50dc-4795-a4f4-f81bab67b26e'
+ACTIVATION = '.pc-working-storage.json'
+ROLES = ('ClassicalConditioning Outputs', 'Maintenance')
+ARCHIVE = 'ClassicalConditioning-Archive'
+DIGESTED = 'Digested Data'
+LOGICAL_HOME = '/Volumes/JOAQUIM/Analysis + Paper/'
+
+
+def on_working_pc():
+    return os.name == 'nt' and socket.gethostname().casefold() == 'orger-joaquim'
+
+
+def _volume_guid(root):
+    import ctypes
+
+    volume = ctypes.create_unicode_buffer(261)
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    if not kernel.GetVolumeNameForVolumeMountPointW(ctypes.c_wchar_p(str(root)), volume, len(volume)):
+        raise ctypes.WinError(ctypes.get_last_error())
+    return volume.value.partition('{')[2].partition('}')[0].casefold()
+
+
+def _digest(value):
+    return isinstance(value, str) and re.fullmatch(r'[0-9a-f]{64}', value)
+
+
+def _relative(value):
+    if not isinstance(value, str) or not value or '\\' in value or ':' in value:
+        raise ValueError('Invalid PC storage relative path')
+    path = PurePosixPath(value)
+    if path.is_absolute() or path.as_posix() != value or any(
+        p in {'.', '..'} or p.endswith(('.', ' ')) for p in path.parts
+    ):
+        raise ValueError(f'Invalid PC storage relative path: {value}')
+    return path
+
+
+def _managed_relative(value, roles=ROLES):
+    path = _relative(value)
+    if not path.parts or path.parts[0] not in roles:
+        raise ValueError(f'Invalid PC storage role: {value}')
+    return path
+
+
+def _under_home(relative):
+    return _unredirected(PC_HOME.joinpath(*relative.parts))
+
+
+def _unredirected(candidate):
+    if candidate.resolve() != candidate.absolute():
+        raise ValueError(f'PC working-storage path is redirected: {candidate}')
+    return candidate
+
+
+def _file_identities(rows, roles):
+    files = {}
+    for row in rows:
+        relative = _managed_relative(row['relative_path'], roles)
+        key = relative.as_posix().casefold()
+        if (len(relative.parts) < 2 or key in files or type(row['bytes']) is not int
+                or row['bytes'] < 0 or not _digest(row['sha256'])):
+            raise ValueError(f'Invalid PC working-storage file entry: {relative}')
+        files[key] = row['bytes'], row['sha256']
+    return files
+
+
+def _dependency(path, expected):
+    if path.stat().st_size != expected[0]:
+        raise ValueError(f'PC working-storage dependency size mismatch: {path}')
+    with path.open('rb') as stream:
+        if hashlib.file_digest(stream, 'sha256').hexdigest() != expected[1]:
+            raise ValueError(f'PC working-storage dependency SHA-256 mismatch: {path}')
+    return path
+
+
+@lru_cache(maxsize=4)
+def _manifest(path, expected, size, mtime_ns, inode):
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError(f'PC working-storage manifest SHA-256 mismatch: {path}')
+    manifest = json.loads(raw)
+    if manifest.get('schema') != 1:
+        raise ValueError('Unsupported PC working-storage manifest')
+    files = _file_identities(manifest['files'], (*ROLES, ARCHIVE))
+    existing = _file_identities(manifest.get('existing_pc_files', []), (DIGESTED,))
+    directories = set()
+    prefixes = {_managed_relative(p).as_posix().casefold() for p in manifest['prefixes']}
+    for key in files:
+        relative = PurePosixPath(key)
+        if relative.parts[0] in {r.casefold() for r in ROLES}:
+            directories.update(p.as_posix() for p in relative.parents if p.parts)
+    for prefix in prefixes:
+        directories.update(p.as_posix() for p in PurePosixPath(prefix).parents if p.parts)
+    return files, directories, prefixes, existing
+
+
+def activation(read_pointer=None, bind_manifest=None):
+    """Return enrolled paths from an authenticated, published cutover pointer."""
+    if _volume_guid(PC_HOME.anchor) != PC_VOLUME_GUID:
+        raise ValueError(f'Unexpected F: volume identity for PC working storage: {PC_HOME.anchor}')
+    pointer = _under_home(PurePosixPath(ACTIVATION))
+    try:
+        info = read_pointer(pointer) if read_pointer is not None else json.loads(pointer.read_bytes())
+    except FileNotFoundError:
+        return None
+    if (info.get('schema') != 1 or info.get('source_volume_guid') != SOURCE_VOLUME_GUID
+            or info.get('pc_volume_guid') != PC_VOLUME_GUID
+            or not _digest(info.get('sha256'))):
+        raise ValueError(f'Invalid PC working-storage activation or F: volume identity: {pointer}')
+    manifest = _under_home(_relative(info['manifest']))
+    stat = manifest.stat()
+    if bind_manifest is not None:
+        bind_manifest(manifest, info['sha256'])
+    return _manifest(manifest, info['sha256'], stat.st_size, stat.st_mtime_ns, stat.st_ino)
+
+
+def pc_destination(value, *, write=False, directory=False, read_pointer=None,
+                   bind_manifest=None):
+    """Map a managed PC reference. Return None for historical fallback."""
+    if not on_working_pc():
+        return None
+    text = str(value).replace('\\', '/')
+    explicit = PureWindowsPath(text).is_relative_to(PureWindowsPath(PC_HOME))
+    if explicit:
+        relative_text = PureWindowsPath(text).relative_to(PureWindowsPath(PC_HOME)).as_posix()
+    elif text.startswith(LOGICAL_HOME):
+        relative_text = text[len(LOGICAL_HOME):]
+    else:
+        return None
+    role, _, suffix = relative_text.partition('/')
+    role_name = next((name for name in (*ROLES, ARCHIVE, DIGESTED)
+                      if role.casefold() == name.casefold()), None)
+    if role_name is None:
+        return None
+    relative = _relative(role_name + ('/' + suffix if suffix else ''))
+    if write and role_name not in ROLES:
+        raise ValueError(f'PC storage dependency is read-only for working outputs: {value}')
+    enrollment = activation(read_pointer, bind_manifest)
+    if enrollment is None:
+        if write or explicit:
+            raise FileNotFoundError(f'PC working storage has no verified activation: {PC_HOME / ACTIVATION}')
+        return None
+    files, directories, prefixes, existing = enrollment
+    key = relative.as_posix().casefold()
+    if role_name == DIGESTED:
+        if key in existing and not explicit:
+            return _dependency(_unredirected(PC_HOME.parent.joinpath(*relative.parts)), existing[key])
+        return None
+    if role_name == ARCHIVE:
+        if key in files:
+            return _dependency(_under_home(relative), files[key])
+        if explicit and not directory:
+            raise FileNotFoundError(f'PC archive dependency has no verified enrollment: {relative}')
+        return None
+    enrolled = (key in files or (directory and key in directories)
+                or any(parent.as_posix() in prefixes for parent in PurePosixPath(key).parents)
+                or key in prefixes)
+    if not (write or explicit or enrolled):
+        return None
+    result = _under_home(relative)
+    if write:
+        role = relative.parts[0].casefold()
+        if role not in directories and role not in prefixes:
+            raise FileNotFoundError(f'PC working-storage role has no verified enrollment: {relative.parts[0]}')
+        root = _under_home(PurePosixPath(relative.parts[0]))
+        if not root.is_dir():
+            raise FileNotFoundError(f'PC working-storage role is missing: {root}')
+        require_writable_storage(result)
+    return result

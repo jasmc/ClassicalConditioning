@@ -22,6 +22,7 @@ from urllib.parse import unquote
 ROOT = _COMMAND_REPOSITORY
 sys.path.insert(0, str(ROOT / 'src'))
 from classical_conditioning.external_artifacts import resolve_artifact, sha256, check_study_sources, relocated_external_directory, normalized_reference, joaquim_root
+from classical_conditioning.pc_working_storage import pc_destination
 
 LINK = re.compile(r'(?<!!)\[[^\]]+\]\((<[^>]+>|[^)]+)\)')
 
@@ -191,8 +192,9 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
                         if key not in protected_documents:
                             # Current navigation must name its existing home.
                             # Map the host volume, but do not recover an old link.
-                            candidate = Path(target)
-                            if target == '/Volumes/JOAQUIM' or target.startswith('/Volumes/JOAQUIM/'):
+                            working = pc_destination(target.rstrip('/'), directory=target.endswith('/'))
+                            candidate = working or Path(target)
+                            if working is None and (target == '/Volumes/JOAQUIM' or target.startswith('/Volumes/JOAQUIM/')):
                                 root = joaquim_root()
                                 relative = PurePosixPath(target).relative_to('/Volumes/JOAQUIM')
                                 candidate = root.joinpath(*relative.parts)

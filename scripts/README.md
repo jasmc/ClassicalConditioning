@@ -174,6 +174,9 @@ The dated audit is assessment evidence; this catalogue describes the current phy
   catalogue, reading-snapshot and recovery publication through review_library.py.
 - [Version discovery](reviews/versions.py): source-bound saved-artwork inventory,
   embedded payload adapters, declared panel views and single-version controls.
+- [Current panel views](reviews/panel_defaults.py) resolves current artwork, legends, accepted selections and comparison routes for the SSD browser.
+- [Figure 4 legacy exports](reviews/legacy_exports.py) groups the 59-fish family
+  for browsing and keeps each historical view searchable by its original identity.
 - [Frozen panel navigation](reviews/frozen_navigation.py) matches the artwork hashes
   in scoped scientific selection records to saved browser views.
 

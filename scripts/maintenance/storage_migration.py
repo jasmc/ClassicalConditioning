@@ -20,6 +20,7 @@ import stat
 import zipfile
 from contextlib import ExitStack
 import tempfile
+from classical_conditioning.protected_storage import require_writable_storage
 
 
 def digest(path):
@@ -35,6 +36,7 @@ def packed(value):
 
 
 def save_new(path, value):
+    require_writable_storage(path)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open('xb') as stream:
@@ -179,10 +181,13 @@ def validate_plan(plan):
         sources.add(str(source))
         if row['action'] not in {'move', 'copy', 'retain', 'delete'}:
             raise ValueError('Unknown action')
+        if row['action'] in {'move', 'delete'}:
+            require_writable_storage(source)
         if row['action'] == 'delete' and (not row.get('reason') or not row.get('recovery')):
             raise ValueError('Deletion needs a reason and verified recovery identities')
         if row['action'] in {'move', 'copy'}:
             target = contained(row['destination'], plan['roots'], parent_cache=parents)
+            require_writable_storage(target)
             if target == source:
                 raise ValueError('Move destination equals source')
             key = str(target).casefold()
@@ -193,6 +198,7 @@ def validate_plan(plan):
         raise ValueError('A migration destination is also a source')
     for row in plan.get('generated', []):
         target = contained(row['path'], plan['roots'], parent_cache=parents)
+        require_writable_storage(target)
         key = str(target).casefold()
         identity = (str(target), row['sha256'], row['bytes'])
         if key in targets and targets[key] != identity:
@@ -265,6 +271,7 @@ def recover_zips(plan):
                     raise ValueError('Unsafe ZIP member: ' + name)
                 row = declared[name]
                 target = contained(row['path'], plan['roots'])
+                require_writable_storage(target)
                 if target.exists():
                     if not matches(target, row):
                         raise ValueError('ZIP recovery collision: ' + str(target))
@@ -369,6 +376,8 @@ def publish_controls(plan):
     """Publish storage indexes first and scoped pointers last under figure locks."""
     from classical_conditioning.figure_workspace import state_lock
     rows = sorted(plan['controls'], key=lambda r: r.get('role') == 'state')
+    for target in [plan['lock'], *(r['path'] for r in rows)]:
+        require_writable_storage(target)
     checkpoints = plan.get('guard_checkpoints', 'every-control')
     if checkpoints not in {'every-control', 'publication-phases'}:
         raise ValueError('Unknown publication guard checkpoints')
@@ -468,6 +477,7 @@ def prune(plan, manifest, receipt, *, limit=None):
         if row['action'] == 'delete':
             check_recovery(row)
         st = source.stat()
+        require_writable_storage(source)
         source.unlink()
         removed.append(str(source)); logical += st.st_size
         allocated = allocated + st.st_blocks * 512 if allocated is not None and hasattr(st, 'st_blocks') else None
@@ -487,6 +497,7 @@ def main():
     parser.add_argument('--receipt', type=Path)
     parser.add_argument('--consumer-evidence', type=Path)
     args = parser.parse_args()
+    require_writable_storage(args.output)
     if args.command == 'inventory':
         result = inventory(args.root, args.exclude)
     else:

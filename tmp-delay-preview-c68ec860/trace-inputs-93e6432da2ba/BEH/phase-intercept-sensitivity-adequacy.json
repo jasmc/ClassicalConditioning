@@ -1,0 +1,21 @@
+{
+  "model": "phase-intercept-sensitivity",
+  "numerical_status": "ok",
+  "hessian_ok": true,
+  "fixed_covariance_positive": true,
+  "aic": -16812.60722393659,
+  "bic": -16604.98097504892,
+  "log_likelihood": 8433.303611968295,
+  "fixed_coefficients": 25,
+  "residual_skewness": -0.0790626047233444,
+  "residual_excess_kurtosis": 5.80225267892169,
+  "median_true_adjacent_lag1": 0.22146728179929756,
+  "residual_sd_by_condition_phase": {
+    "('control', 'Pre')": 0.15353521181942245,
+    "('control', 'Train')": 0.15338251300728262,
+    "('control', 'Test')": 0.12313019608419419,
+    "('trace', 'Pre')": 0.17324117234507463,
+    "('trace', 'Train')": 0.12828677920790552,
+    "('trace', 'Test')": 0.136193752094028
+  }
+}

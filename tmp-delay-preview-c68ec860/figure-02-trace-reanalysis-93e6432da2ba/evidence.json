@@ -1,0 +1,949 @@
+{
+  "snapshot": "F:\\Digested Data\\paper-behavioral-reanalysis\\cohort-observation-review-20261205-v1\\snapshots\\93e6432da2ba88eeba05b26c2aefdfe873a1f9fc13fe932a6e08d9272bddf024",
+  "catalog_sha256": "93e6432da2ba88eeba05b26c2aefdfe873a1f9fc13fe932a6e08d9272bddf024",
+  "source": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\assembly\\versions\\figure-02-delay-D-statistics-20261205-81029c7f57a8\\figure.svg",
+  "source_sha256": "b2b7daf055f1a60bc654bd5c4671b403a63377fa1e2faf3e3cad63c716fb532d",
+  "retained_panels": [
+    "A",
+    "D",
+    "G"
+  ],
+  "protected_elements": {
+    "panel-D": "6e9e8b0ef1d3a0301f626e97c09f34e876530deaed0f9a3d86a3f30265ecb699",
+    "panel-G": "f2b6e38099df7e728f9e2584c3a6634a6036c0b7cddf8371968166b64f76a020",
+    "fig2__a0__canvas__background": "8404e61033d1633c382c492b46a1dae7314b1b1d406c6a2c265700f0d950bb32",
+    "fig2__a0__heatmap__axes": "3b59366441a9928c3c924302c1d584eb8e5b3443bf341d67fa52d47292e4dca0",
+    "fig2__a0__heatmap__background": "e342a83cee4aab4dcc4fad4bd1b7d880215d83a4b48e032696df8182de0210ad",
+    "fig2__a0__heatmap__vigor-cells": "5e47358304068fe94d54dd806474870ca1745ebbc778e34db83170ee01e4ee40",
+    "fig2__a0__heatmap__axis-x": "9c3acbd30db3c04c9dd5c1d7b01f7c159c373b71196d891b8445b84dc521aa3e",
+    "fig2__a0__heatmap__tickmxmm20-mark": "3a5f177fdfbfbf21e5e1756d9d4a871d9e5ebaf5cf6183f83378b2aca800a5e6",
+    "fig2__a0__heatmap__tickmxmm20-label": "64fe98affe5358ecfdb68e9ccb46de50b1e51ea1e8ba02274dbd926e261b803f",
+    "fig2__a0__heatmap__tickmxm0-mark": "e0f882edaf0bb4e0331b79988d46237f98da738b3949dec3f73e28a5646ab8a3",
+    "fig2__a0__heatmap__tickmxm0-label": "71ee84c095be3716029e824d37d88537d931307bebee260bb10f880b1a90e0fb",
+    "fig2__a0__heatmap__tickmxm20-mark": "fff8988a06118596fed8663b6a9915dd282dc5994ac813e5684713417f10b0c4",
+    "fig2__a0__heatmap__tickmxm20-label": "50b53e01ed8edce5c297f8aab66fa8810b2089087b497983a999629383be8979",
+    "fig2__a0__heatmap__axis-y": "0078ff6942403643d97f243cf0a62f55cd1b28a85cc8479e531b985965bdad98",
+    "fig2__a0__heatmap__tickmym1-mark": "f5d7c333cf36602c86c42ae885e5eb6531205314ab64d1d4f1021b336b5e9e85",
+    "fig2__a0__heatmap__tickmym1-label": "f460a5fe1852b4a8b4179370c29c847c08d8f4d27d5ec986d5327aa315db33ab",
+    "fig2__a0__heatmap__tickmym10-mark": "aaec752c5e71e127c8f55e880b01fa28876a5ab211174b62b475915589bdd4e9",
+    "fig2__a0__heatmap__tickmym10-label": "b4d1a07161d17931b33c2db9f5b33718de2f04f35f63d12e9f20c8c5e5aa58a9",
+    "fig2__a0__heatmap__tickmym20-mark": "4997236e8cc88aae2a68473222bd848a89414d4014ae8be2935fb7e0474ace0a",
+    "fig2__a0__heatmap__tickmym20-label": "144e8ad325940bf16d6604b58a12df9a383d54202340f08df4b1de24bfe5c52b",
+    "fig2__a0__heatmap__tickmym30-mark": "5a2660a0aa6f5b7fdc35fff2dcbf1162aaef5bcbf4bafae6dd84bbf80b31aef8",
+    "fig2__a0__heatmap__tickmym30-label": "5aff623e50b45d572066798a0a4c3bbf84f401a420621ad565b5c4018eb9dbf6",
+    "fig2__a0__heatmap__tickmym40-mark": "92ac76bd53891f69afafe6a711616c9bc6690e7cf1f2cb6aedf5873ec9d10f12",
+    "fig2__a0__heatmap__tickmym40-label": "b58b8dbb2e4e3060d4376515cbaccf33f2a43f04d2acc72ecdca7e7b2ddb4959",
+    "fig2__a0__heatmap__tickmym50-mark": "a4124add9b093101ddf261d7a4ea7a6ec30a5e918ce9957f83a013f4189f119f",
+    "fig2__a0__heatmap__tickmym50-label": "5fda7113133eed4dc76671c5b913c1c3c8f7c412d7b366e8ef75650b32aa3800",
+    "fig2__a0__heatmap__tickmym60-mark": "1d006297990e5c54eee4d075be6c5a8aac2a33da87fd8a958f09085857d0b52e",
+    "fig2__a0__heatmap__tickmym60-label": "e74a06a82b2ed3cb043427e2b99a3c75712016f890f3887526872a5cdc29103c",
+    "fig2__a0__heatmap__tickmym70-mark": "4b8c1451987e2165cfe2947a48d028fc95688312bdeb0de37f7f8ac303e0673a",
+    "fig2__a0__heatmap__tickmym70-label": "e1f4bd7aa373e3e68d047dcefa439e857dc65b0a705f19ade5693d34c620b9f9",
+    "fig2__a0__heatmap__tickmym80-mark": "d0eaab6da9c2420484913f89b57d1388b09450f7dd3959ca26be9c1dac8e9335",
+    "fig2__a0__heatmap__tickmym80-label": "b881cf0d6d3edaa044d8ba24486ccf182948ea26db12fd134b25f0be5a05256a",
+    "fig2__a0__heatmap__tickmym90-mark": "f77cbf180634acb626fa4cb9fff2eb9f077cfe0bbb0a229a6da293692ca4a67c",
+    "fig2__a0__heatmap__tickmym90-label": "b736eb382fa5ee2c2a6cc6e3971a109e9f2de22afb59502d9050341474d3be5b",
+    "fig2__a0__heatmap__spine-left": "f5d2c16128a84762e1c6adb3f563bca359543a8a26126fab54703a7a9ffb631f",
+    "fig2__a0__heatmap__spine-right": "de30af0f1c853e4ca481245bf13dd59421695d09954c75114b216a00b17693d5",
+    "fig2__a0__heatmap__spine-bottom": "470ffefecd090af5ddf01f270d2d3782e0839cfe8a8100e9b29fc23235f6af5d",
+    "fig2__a0__heatmap__spine-top": "6c2dc86e4993bc864d306e77fe54ac957dd59e3c8ebf950303a88451c6b9214b",
+    "fig2__a0__heatmap__phase-label-pre": "f23d678912fb8e04ddc71f9cf4dc0075a0a6f2d2ab0b81a69f87b5ef555e7cab",
+    "fig2__a0__heatmap__phase-label-train": "5a740dcb95387d9767aa972b3662a873aee7cd10f3f3ae1010c82273a1e448d0",
+    "fig2__a0__heatmap__phase-label-test": "3ee86d7d04bbd08026ce20bdaa11c4b2e7bf46c8bf11ca69c57a18259f00f21d",
+    "fig2__a0__heatmap__cs-onset": "b9a570923daf4db7022bacaf184824e9cb5b13257014647d3aad831aae2431a6",
+    "fig2__a0__heatmap__cs-offset": "6bcaa65fa2cbe6743c683fad379360ef7b036e3561736001798826d9509bbdc0",
+    "fig2__a0__heatmap__phase-pre-to-train": "0e2ff6206a51b362615fcea4d44b5212521351a810cc8db580b634ccd1fda9e5",
+    "fig2__a0__heatmap__phase-train-to-test": "389e694c524dbe1a1b0ccee1865cf9c47aca9acfd1211ba3b9e044ef301e1a2a",
+    "fig2__a1__heatmap__axes": "1827e0dc08a5c1837705994aa1f999ba03ca1129eb61ae8a07189047c2b0db4d",
+    "fig2__a1__heatmap__background": "7d2cbda08dbc9b293d6e9230d9ad3b52ff75fc37d29e883176a55b3e2ff6b93a",
+    "fig2__a1__heatmap__vigor-cells": "ec5881051ddb190ab4404d1aedcc6f926cf0b1afd9a45d29f309c564e92db575",
+    "fig2__a1__heatmap__axis-x": "e9d6cfc5420aae8ce0c1e6bbb4babf7aa0ed5f4ab0c64111d71a5c1586229015",
+    "fig2__a1__heatmap__tickmxmm20-mark": "e074e7852564bb7040db840347d1ac690d0b2b8100d8c2e59e1b0ded37bb77b5",
+    "fig2__a1__heatmap__tickmxmm20-label": "fb030b4b562fa566e12b7e6af714a3b7626850da33eb3bb96d3fdaed02cf0c00",
+    "fig2__a1__heatmap__tickmxm0-mark": "c53c70887d1e41459e2adab399de42ff34bee5c5bb7f8cbc1af1d56b225b9274",
+    "fig2__a1__heatmap__tickmxm0-label": "da8f5767ec21327f20538ff14158951db45c0a5d68ecf52a4092e520cb6d1475",
+    "fig2__a1__heatmap__tickmxm20-mark": "c555906b86366b24b5555795114ab07dfdc83c17ce4c0859c744d46d49c00fa6",
+    "fig2__a1__heatmap__tickmxm20-label": "8865536bff39dcf28f5a222ef5e0867d11db29a392362b1dc5bc358649b72d3d",
+    "fig2__a1__heatmap__axis-y": "8251bbccf67ad598875534137325a95706723ac30eed6ef6b6d7995d2c9568e5",
+    "fig2__a1__heatmap__tickmym1-mark": "ad22597e8fef630f698938ef47fc613d1f19806982032810e2072659a930464d",
+    "fig2__a1__heatmap__tickmym10-mark": "a0e23a82d3a3ca785527b2146399eb5b9cb3108702e736420f3938eba9e29e69",
+    "fig2__a1__heatmap__tickmym20-mark": "ff002400d27062d00e5e59e0c6b681b1e7086a7af1113f165ed7c717a49ac4c5",
+    "fig2__a1__heatmap__tickmym30-mark": "222ff6c6b9f3e1b9684bbd2521bf2c6e2b148011d29b35b52f8e6f643b20bc1f",
+    "fig2__a1__heatmap__tickmym40-mark": "1e87afcc938a61a3f3649814ba65011c2d3fa035cbb2706cee3a519e6e43026d",
+    "fig2__a1__heatmap__tickmym50-mark": "3a1f8097a35b2cb588297bd4558862536a725d8018107a95c51194dbc32db972",
+    "fig2__a1__heatmap__tickmym60-mark": "9b16d5ad82b70a9539fba8045e22e429daa066aa7757d2ed178f3283e84b80e5",
+    "fig2__a1__heatmap__tickmym70-mark": "c2232f7b7382faf157439da71d02d99d38eb36b03d9d50e60e269cdcdc2a39b2",
+    "fig2__a1__heatmap__tickmym80-mark": "8f705d857317781687cde2597045032a786f8706046b7b6346a7edaa6fbbfe51",
+    "fig2__a1__heatmap__tickmym90-mark": "9af4da8095d22772f9acab933164628c5722e86e47757ee438a850747d21a6da",
+    "fig2__a1__heatmap__spine-left": "e265e88f8fa826792cf0b43f83824c633569cc5323269c0e2ce76a8be05e0257",
+    "fig2__a1__heatmap__spine-right": "db366a8de20462235592e23341741be7e945713f524cf6a6052ee073026385ea",
+    "fig2__a1__heatmap__spine-bottom": "4edbb044fa711372316c2be1cbff72505bb6c8889c499c2e53248f7ecdbb01c9",
+    "fig2__a1__heatmap__spine-top": "c8ea2f1a6acb30e337db00495790db12a78fa2d244c7448f27c77df6cddf90e9",
+    "fig2__a1__heatmap__cs-onset": "59e4ce40096808b1ee07e6d12ccf120fbfccc6c4c74e9e057becc524867dd469",
+    "fig2__a1__heatmap__cs-offset": "8b6a20f6cd932810f04cc54809b56495d3e15de45d03a8fdb9255a01965b3bb0",
+    "fig2__a1__heatmap__us-expected": "6e62a63246b3245dcde91e13b6fda889600d9ed6ddc319bc60b9bb168a7aab1a",
+    "fig2__a1__heatmap__phase-pre-to-train": "69adceff70c6b4d62c25ed56e3bbe7ae36ef3beac375a34672bdfe4fe9a0f71e",
+    "fig2__a1__heatmap__phase-train-to-test": "8e4f8bab94021b3a350e12bfc6a90d563562484201cbe8e4b94849ff38eb984c",
+    "fig2__a0__heading__panel-letter": "c0f11ebc3b2372f0bd44fde8e5ffaaa5502d73a1f4c3a14815f58143c02e2a14",
+    "fig2__a0__heading__condition": "32cf500e022344b75b91bc40ad9a05b6b1a01483e45e18534e1c9c948c9c00d2",
+    "fig2__a0__heading__fish-id": "53148107f8b1852537c03ba20af9ad4d808bf686d8588c3c5e3fe7d53cbc581c",
+    "fig2__a1__heading__condition": "e9fbf0ee3d16b7d4cd03cd3041cf265c14d265ed654abd9cdc622bded421f76e",
+    "fig2__a1__heading__fish-id": "7ceb2fb3bf02e40993c1701f03a71d899f8e93049d7260aafd309bb6a5ec69a0",
+    "fig2__a0__heatmap__label-x": "cbe168abcec20018ae6fd6e4a42df3cb34a4731af282d3343c3285bab728e03c",
+    "fig2__a0__heatmap__label-x--axis-title-0": "d8d00a4203314d5e44b3d4a7fa6bcfaa48fa059bea07b8c7c508c9866a41bd67",
+    "fig2__shared__colorbar__axes": "17eddd628ad3f574779139cc0d0942d49fe055c617756605cf3711a09544d7f2",
+    "fig2__shared__colorbar__background": "d9d42622c9edcec1289006cd6e5926bb0c143a2bd7ab257b73b13f60f063d6d4",
+    "fig2__shared__colorbar__colour-ramp": "04bf463f8d3b94ab60eff0df885e162e3c03402fab9a803a70ce3f7f6c094f01",
+    "fig2__shared__colorbar__axis-x": "4f5a7dc346c6d836cd2d74682da0d3c275a872eb009e290bc8892b6a54c9ccdc",
+    "fig2__shared__colorbar__axis-y": "d6c826389b171f2f87c04e745f912131b824995d0df6a04ac380a1b2714b340c",
+    "fig2__shared__colorbar__tickmymm0p25-mark": "99ddb28e69261ae4bd6861e7401c1bd53257ddbab70683870c7ed1bb75839150",
+    "fig2__shared__colorbar__tickmymm0p25-label": "704bd304d773874df7f06cbab0b112cd01e7ddb153e2c67ef3208784966242f2",
+    "fig2__shared__colorbar__tickmym0-mark": "aea519d080625b6604164231d7d09a86f169879e528d7d4fb7ab2b0fc6d3fd89",
+    "fig2__shared__colorbar__tickmym0-label": "b44ea4ac1c0ce7df2498b4f977108d2b3f3bc64409c0bb1cd8ae7e414dc39f6a",
+    "fig2__shared__colorbar__tickmym0p25-mark": "857d4ccd9b3aba4eade2192be92e73b4ed0de2cd277f0ffcade4d66289b5ecfa",
+    "fig2__shared__colorbar__tickmym0p25-label": "63b028f92512660922753ea56637f8ed0c51ff0f9ab4ea10490633bfc7ecac93",
+    "fig2__shared__colorbar__label-y": "180d45cb37b398ffcf3371dd35625aa0d74e695bbf9647bcf5d1ff5d9283ff26",
+    "fig2__shared__colorbar__label-y--axis-title-0": "9531b5cee85dbef0c16053b6a32c45dbb53e599a8378b01acc18727e9162912d",
+    "fig2__shared__colorbar__spine-outline": "1b4579d830bb42d10c2e818af9def652a2b377bd198750ff3a9dbf1e86fe0bd0"
+  },
+  "block_contributors": {
+    "E": {
+      "control": [
+        74,
+        72,
+        69
+      ],
+      "trace": [
+        113,
+        114,
+        104
+      ]
+    },
+    "F": {
+      "control": [
+        20,
+        21,
+        18
+      ],
+      "trace": [
+        18,
+        16,
+        13
+      ]
+    }
+  },
+  "annotations": {
+    "E": {
+      "fig2-e-test-zero-control-0-0": {
+        "family": "zero",
+        "condition": "control",
+        "left": 0,
+        "right": 0,
+        "p_holm18": 0.0016342077190021,
+        "glyph": "\u2020**"
+      },
+      "fig2-e-test-zero-control-2-2": {
+        "family": "zero",
+        "condition": "control",
+        "left": 2,
+        "right": 2,
+        "p_holm18": 0.0389929413172315,
+        "glyph": "\u2020*"
+      },
+      "fig2-e-test-zero-trace-1-1": {
+        "family": "zero",
+        "condition": "trace",
+        "left": 1,
+        "right": 1,
+        "p_holm18": 0.0224006187278027,
+        "glyph": "\u2020*"
+      },
+      "fig2-e-test-within-trace-0-1": {
+        "family": "within",
+        "condition": "trace",
+        "left": 0,
+        "right": 1,
+        "p_holm18": 0.002758148821229,
+        "glyph": "**"
+      },
+      "fig2-e-test-within-trace-1-2": {
+        "family": "within",
+        "condition": "trace",
+        "left": 1,
+        "right": 2,
+        "p_holm18": 0.0051149670193046,
+        "glyph": "**"
+      },
+      "fig2-e-test-between-trace-1-1": {
+        "family": "between",
+        "condition": "trace vs control",
+        "left": 1,
+        "right": 1,
+        "p_holm18": 4.3484297537378864e-08,
+        "glyph": "****"
+      }
+    },
+    "H": {
+      "fig2-h-D-Train-1": {
+        "source": "D-interaction-tests.csv",
+        "field": "p_holm",
+        "block": "Train 1",
+        "p": 0.0277559008477504
+      },
+      "fig2-h-D-Train-2": {
+        "source": "D-interaction-tests.csv",
+        "field": "p_holm",
+        "block": "Train 2",
+        "p": 1.2777027672030841e-15
+      },
+      "fig2-h-D-Train-3": {
+        "source": "D-interaction-tests.csv",
+        "field": "p_holm",
+        "block": "Train 3",
+        "p": 5.328314267328616e-13
+      },
+      "fig2-h-D-Train-4": {
+        "source": "D-interaction-tests.csv",
+        "field": "p_holm",
+        "block": "Train 4",
+        "p": 1.0485447121584336e-11
+      },
+      "fig2-h-D-Train-5": {
+        "source": "D-interaction-tests.csv",
+        "field": "p_holm",
+        "block": "Train 5",
+        "p": 1.3898269193824148e-08
+      },
+      "fig2-h-D-Test-1": {
+        "source": "D-interaction-tests.csv",
+        "field": "p_holm",
+        "block": "Test 1",
+        "p": 0.0106922093536601
+      },
+      "fig2-h-M-Train-1": {
+        "source": "MR-local-block-tests.csv",
+        "field": "mean_p_fdr",
+        "block": "Train 1",
+        "p": 0.0011817450309484
+      },
+      "fig2-h-M-Train-2": {
+        "source": "MR-local-block-tests.csv",
+        "field": "mean_p_fdr",
+        "block": "Train 2",
+        "p": 3.326163141259466e-08
+      },
+      "fig2-h-M-Train-3": {
+        "source": "MR-local-block-tests.csv",
+        "field": "mean_p_fdr",
+        "block": "Train 3",
+        "p": 6.273501883846019e-08
+      },
+      "fig2-h-M-Train-4": {
+        "source": "MR-local-block-tests.csv",
+        "field": "mean_p_fdr",
+        "block": "Train 4",
+        "p": 3.326163141259466e-08
+      },
+      "fig2-h-M-Train-5": {
+        "source": "MR-local-block-tests.csv",
+        "field": "mean_p_fdr",
+        "block": "Train 5",
+        "p": 3.326163141259466e-08
+      },
+      "fig2-h-M-Test-1": {
+        "source": "MR-local-block-tests.csv",
+        "field": "mean_p_fdr",
+        "block": "Test 1",
+        "p": 1.1258881060423215e-05
+      },
+      "fig2-h-M-Test-2": {
+        "source": "MR-local-block-tests.csv",
+        "field": "mean_p_fdr",
+        "block": "Test 2",
+        "p": 0.0486810435729945
+      },
+      "fig2-h-M-Test-3": {
+        "source": "MR-local-block-tests.csv",
+        "field": "mean_p_fdr",
+        "block": "Test 3",
+        "p": 0.024046598561114
+      },
+      "fig2-h-R-Train-1": {
+        "source": "MR-local-block-tests.csv",
+        "field": "slope_p_raw",
+        "block": "Train 1",
+        "p": 0.0003009958177778
+      },
+      "fig2-h-R-FDR-Train-1": {
+        "source": "MR-local-block-tests.csv",
+        "field": "slope_p_fdr",
+        "block": "Train 1",
+        "p": 0.0027089623600002
+      },
+      "fig2-h-T-FDR-19": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 19,
+        "p": 0.0113706514356755
+      },
+      "fig2-h-T-FDR-20": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 20,
+        "p": 0.0001797323503014
+      },
+      "fig2-h-T-FDR-21": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 21,
+        "p": 1.78424392623602e-06
+      },
+      "fig2-h-T-FDR-22": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 22,
+        "p": 2.0627335083772383e-08
+      },
+      "fig2-h-T-FDR-23": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 23,
+        "p": 3.43805376180477e-10
+      },
+      "fig2-h-T-FDR-24": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 24,
+        "p": 8.505412821679053e-12
+      },
+      "fig2-h-T-FDR-25": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 25,
+        "p": 2.651423144890788e-13
+      },
+      "fig2-h-T-FDR-26": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 26,
+        "p": 1.4066220345964231e-14
+      },
+      "fig2-h-T-FDR-27": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 27,
+        "p": 7.479262622903257e-16
+      },
+      "fig2-h-T-FDR-28": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 28,
+        "p": 6.041421094297313e-17
+      },
+      "fig2-h-T-FDR-29": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 29,
+        "p": 7.58592471981587e-18
+      },
+      "fig2-h-T-FDR-30": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 30,
+        "p": 1.9994397975446334e-18
+      },
+      "fig2-h-T-FDR-31": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 31,
+        "p": 1.4936828891483198e-18
+      },
+      "fig2-h-T-FDR-32": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 32,
+        "p": 1.4936828891483198e-18
+      },
+      "fig2-h-T-FDR-33": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 33,
+        "p": 1.5522836189983069e-18
+      },
+      "fig2-h-T-FDR-34": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 34,
+        "p": 3.265280122264396e-18
+      },
+      "fig2-h-T-FDR-35": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 35,
+        "p": 1.2631590067857293e-17
+      },
+      "fig2-h-T-FDR-36": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 36,
+        "p": 6.519736934542247e-17
+      },
+      "fig2-h-T-FDR-37": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 37,
+        "p": 3.850690613174671e-16
+      },
+      "fig2-h-T-FDR-38": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 38,
+        "p": 1.7519578798598357e-15
+      },
+      "fig2-h-T-FDR-39": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 39,
+        "p": 6.485815674251745e-15
+      },
+      "fig2-h-T-FDR-40": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 40,
+        "p": 1.5338164775398442e-14
+      },
+      "fig2-h-T-FDR-41": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 41,
+        "p": 2.753661402652601e-14
+      },
+      "fig2-h-T-FDR-42": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 42,
+        "p": 3.90688281919025e-14
+      },
+      "fig2-h-T-FDR-43": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 43,
+        "p": 4.9101497621278654e-14
+      },
+      "fig2-h-T-FDR-44": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 44,
+        "p": 6.064396856361114e-14
+      },
+      "fig2-h-T-FDR-45": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 45,
+        "p": 8.014905920228738e-14
+      },
+      "fig2-h-T-FDR-46": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 46,
+        "p": 1.2009082867435877e-13
+      },
+      "fig2-h-T-FDR-47": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 47,
+        "p": 2.0904509963442722e-13
+      },
+      "fig2-h-T-FDR-48": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 48,
+        "p": 4.016209265460734e-13
+      },
+      "fig2-h-T-FDR-49": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 49,
+        "p": 8.96882076330753e-13
+      },
+      "fig2-h-T-FDR-50": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 50,
+        "p": 2.118051853125981e-12
+      },
+      "fig2-h-T-FDR-51": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 51,
+        "p": 5.015699170852544e-12
+      },
+      "fig2-h-T-FDR-52": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 52,
+        "p": 1.0976656461765763e-11
+      },
+      "fig2-h-T-FDR-53": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 53,
+        "p": 2.305571977802651e-11
+      },
+      "fig2-h-T-FDR-54": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 54,
+        "p": 4.407320243465453e-11
+      },
+      "fig2-h-T-FDR-55": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 55,
+        "p": 7.689517096039263e-11
+      },
+      "fig2-h-T-FDR-56": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 56,
+        "p": 1.2570095228030323e-10
+      },
+      "fig2-h-T-FDR-57": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 57,
+        "p": 2.034230703457088e-10
+      },
+      "fig2-h-T-FDR-58": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 58,
+        "p": 3.4666331784180795e-10
+      },
+      "fig2-h-T-FDR-59": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 59,
+        "p": 7.471813251889876e-10
+      },
+      "fig2-h-T-FDR-60": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 60,
+        "p": 2.2925207408938822e-09
+      },
+      "fig2-h-T-FDR-61": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 61,
+        "p": 1.1330413163755304e-08
+      },
+      "fig2-h-T-FDR-62": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 62,
+        "p": 9.05252737496634e-08
+      },
+      "fig2-h-T-FDR-63": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 63,
+        "p": 1.0868000365073118e-06
+      },
+      "fig2-h-T-FDR-64": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 64,
+        "p": 1.4518234204831898e-05
+      },
+      "fig2-h-T-FDR-65": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 65,
+        "p": 0.0050537843238601
+      },
+      "fig2-h-T-FDR-66": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 66,
+        "p": 0.0007235678973077
+      },
+      "fig2-h-T-FDR-67": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 67,
+        "p": 0.0003248693869929
+      },
+      "fig2-h-T-FDR-68": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 68,
+        "p": 0.0004691083303292
+      },
+      "fig2-h-T-FDR-69": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 69,
+        "p": 0.0012423488964161
+      },
+      "fig2-h-T-FDR-70": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 70,
+        "p": 0.0039448459684691
+      },
+      "fig2-h-T-FDR-71": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 71,
+        "p": 0.0117027418174329
+      },
+      "fig2-h-T-FDR-72": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 72,
+        "p": 0.0331871466542318
+      }
+    },
+    "F": {},
+    "I": {
+      "fig2-i-D-Train-2": {
+        "source": "D-interaction-tests.csv",
+        "field": "p_holm",
+        "block": "Train 2",
+        "p": 0.0009701105020957
+      },
+      "fig2-i-M-Train-2": {
+        "source": "MR-local-block-tests.csv",
+        "field": "mean_p_fdr",
+        "block": "Train 2",
+        "p": 9.900334925568492e-07
+      },
+      "fig2-i-R-Train-2": {
+        "source": "MR-local-block-tests.csv",
+        "field": "slope_p_raw",
+        "block": "Train 2",
+        "p": 0.0267868045120731
+      },
+      "fig2-i-R-Train-5": {
+        "source": "MR-local-block-tests.csv",
+        "field": "slope_p_raw",
+        "block": "Train 5",
+        "p": 0.0040570448995628
+      },
+      "fig2-i-R-FDR-Train-5": {
+        "source": "MR-local-block-tests.csv",
+        "field": "slope_p_fdr",
+        "block": "Train 5",
+        "p": 0.0365134040960658
+      },
+      "fig2-i-T-FDR-20": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 20,
+        "p": 0.04937297694669
+      },
+      "fig2-i-T-FDR-21": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 21,
+        "p": 0.037875865118629
+      },
+      "fig2-i-T-FDR-22": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 22,
+        "p": 0.032278340693774
+      },
+      "fig2-i-T-FDR-23": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 23,
+        "p": 0.0306394488130399
+      },
+      "fig2-i-T-FDR-24": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 24,
+        "p": 0.0270175199798356
+      },
+      "fig2-i-T-FDR-25": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 25,
+        "p": 0.0248907599519366
+      },
+      "fig2-i-T-FDR-26": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 26,
+        "p": 0.0241374056118172
+      },
+      "fig2-i-T-FDR-27": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 27,
+        "p": 0.0216391572517436
+      },
+      "fig2-i-T-FDR-28": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 28,
+        "p": 0.0216391572517436
+      },
+      "fig2-i-T-FDR-29": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 29,
+        "p": 0.0216391572517436
+      },
+      "fig2-i-T-FDR-30": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 30,
+        "p": 0.0216391572517436
+      },
+      "fig2-i-T-FDR-31": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 31,
+        "p": 0.0216391572517436
+      },
+      "fig2-i-T-FDR-32": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 32,
+        "p": 0.0216391572517436
+      },
+      "fig2-i-T-FDR-33": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 33,
+        "p": 0.0216391572517436
+      },
+      "fig2-i-T-FDR-34": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 34,
+        "p": 0.0216391572517436
+      },
+      "fig2-i-T-FDR-35": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 35,
+        "p": 0.0241374056118172
+      },
+      "fig2-i-T-FDR-36": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 36,
+        "p": 0.0270175199798356
+      },
+      "fig2-i-T-FDR-37": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 37,
+        "p": 0.032278340693774
+      },
+      "fig2-i-T-FDR-38": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 38,
+        "p": 0.037875865118629
+      },
+      "fig2-i-T-FDR-39": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 39,
+        "p": 0.04937297694669
+      },
+      "fig2-i-T-FDR-62": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 62,
+        "p": 0.0404102666845497
+      },
+      "fig2-i-T-FDR-63": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 63,
+        "p": 0.0336041934631716
+      },
+      "fig2-i-T-FDR-64": {
+        "source": "phase-contrasts.csv",
+        "field": "change_p_fdr",
+        "trial": 64,
+        "p": 0.032278340693774
+      }
+    }
+  },
+  "files_sha256": {
+    "delay_d_statistics.py": "f4932b47136c27818e811780b317304263a4076e63a42af54b3d999189fe923b",
+    "figure.html": "a6ca3b077ae168f206c23eca00a842f3688ae0273e73812b8e60d3ff98d3a660",
+    "figure.svg": "f4a2c3c180456da6cfd617e2f53b466053e6019b73acc3960a2760b47c0124c8",
+    "inputs.json": "ca6a9052a6fefa5005081fc6c6045ad2a7b08dafe6c12d563a32f6b3eface263",
+    "legend.md": "08aee3fef1352ba699efb0742ca6a32c79721462df015a8295e927373df67e2f",
+    "remake_delay.py": "51c6c25fb3fd3cac9f63f7248cb267275e8d9210a2c0918cb3d7665d819d963b",
+    "remake_trace.py": "d48fa4bd6bd623da0d677d1e12391d86fea52a5962b9f1494180523e67c882f2",
+    "trace-inventory.csv": "d90b73b464e282788f44b034bd50bae5e37ce2e3471935b0efe7605452a11a0f",
+    "trace_snapshot.py": "66d135bb8f6f586ef2ded845d621ac6045f41115b01c821a04b7fb91629426ce",
+    "BEH/all-fit-diagnostics.csv": "e96dc1b22a06e37beb3c93e7e969b19f4346fab6e5f4bd919cfb531f2f0935a8",
+    "BEH/block-adequacy.json": "c427a878d024259dbc31f751c68b57cb21dec583887c637ffba09197ed201437",
+    "BEH/block-coefficients.csv": "80e2bce9fc69ed9b87cbbc18fa82b6eda5148d91d09261d2c0dd0f0d5b662d42",
+    "BEH/block-diagnostics.json": "7d5381d365caa87598afb02335f92c9413e43fcec73cae0e399c519b3b9ebb9b",
+    "BEH/block-fixed-covariance.csv": "9d6e552eccf7b5f5ee3dd6ac47deb5922f4d2d1c8d1b56907f9ddd42f47d2261",
+    "BEH/block-random-covariance.json": "aaa389382f2a457a58f3f6d69fd005b3dc2298b5debaabf46cbe3b87ff7656f5",
+    "BEH/block-residuals.parquet": "8b4329c54a276c2db7b2993e77efeaa5045ff305282d84b490b7d8ec6619dd3c",
+    "BEH/blocks.csv": "5dd6245afbcf6affb2c26a49bd588c80c48ec7f0c346db601bd861cba5ab459d",
+    "BEH/completion.json": "6fc3b33558aa621cb6a6abdf164660d333219ef219d2fc72687ed73c9ed8af7d",
+    "BEH/D-interaction-tests.csv": "14089b812a6bf77f1381ca4b630787064304aa8b7febc7ecef8fb173e18269db",
+    "BEH/H-model-input.parquet": "3c3003f2ab11dab1364f835dd5824b4efe8e593f1f9a952eba65ee9a2e731d7a",
+    "BEH/holm18.csv": "e2a6ca0f5537b620e48c21cc22fbf93a2b23e366c896e3698b3cf8bc31164e89",
+    "BEH/joint-interaction-test.csv": "59eacd4b8c91e48310d57ce923aec702dc729269b3f516d8444414bc48561c8f",
+    "BEH/MR-local-block-tests.csv": "34758c6eb5d2ecc7ebbf91c596842c71948dce0edf21dd34cbc4700db04460f2",
+    "BEH/paired-changes.csv": "faf48be8d77a1cebc2b38a989d38b5d6247d2ee00233e5f78af19727d37f48c4",
+    "BEH/phase-adequacy.json": "8bc089a68d8a7051a4370a2554ea79d5936fff3e1539a4c6d98dfa69146e3824",
+    "BEH/phase-coefficients.csv": "369347d62eed3a37f59d19c3ac7cdf4796371f0f220b3bcc8432e8e4242629aa",
+    "BEH/phase-contrast-matrices.npz": "699d4d08386b0b3cce8b850144f6d6dc526818dbe340d04bf261958dad89e9aa",
+    "BEH/phase-contrasts.csv": "6f95bd1fa90f7f21589dcc66db2cb21b4dd4f2b241e4f5ec996f4cf7142b5cc2",
+    "BEH/phase-diagnostics.json": "64710398b710f3da6d1c6a702031acbf0222b250e6a1dbe4ccba3edfb578e108",
+    "BEH/phase-fixed-covariance.csv": "f0a2e0c37b360fb5cc6bac7ffb1dc12d035898d5e1caffe719a5b7a52792f18c",
+    "BEH/phase-intercept-sensitivity-adequacy.json": "3b85e29b289c89c162155efa8c99ccb5bbd726c343eba1f3bef322e276d9b3fe",
+    "BEH/phase-intercept-sensitivity-coefficients.csv": "bd007449b04a18509a9c8a646b1310556db21018080e1f2266dc87de5b251912",
+    "BEH/phase-intercept-sensitivity-contrast-matrices.npz": "699d4d08386b0b3cce8b850144f6d6dc526818dbe340d04bf261958dad89e9aa",
+    "BEH/phase-intercept-sensitivity-contrasts.csv": "88c6354e793f10b2796bc0828bfb1e117797fc41dfd37b71c6c210fa35560c3c",
+    "BEH/phase-intercept-sensitivity-diagnostics.json": "9eb41029cf0f504f06a4efe041668e4a4b7018f7ebaeab6a8e142b4fc19c212f",
+    "BEH/phase-intercept-sensitivity-fixed-covariance.csv": "80200bcde75f3199e11c4b754a995d0e74170e1c5d37959566d2f48a56bf3ef5",
+    "BEH/phase-intercept-sensitivity-random-covariance.json": "be0fd420f3af94d7d6ce40a0f90c801f8f7dade16f77df78f98829e4e92ea988",
+    "BEH/phase-intercept-sensitivity-residuals.parquet": "0d75e2e2043bbf8f4c387225659fc0a3a1f9a6de931e66ae14ad4652eb30179b",
+    "BEH/phase-powell-adequacy.json": "2c16023c678cbe09f387deaa8db17618598e3806f02fc811adc56aba8d151e29",
+    "BEH/phase-powell-coefficients.csv": "b04cb6a4b79d79938be801c7abf3a1dd38e971242a804d300e32d790c2b86c70",
+    "BEH/phase-powell-contrast-matrices.npz": "699d4d08386b0b3cce8b850144f6d6dc526818dbe340d04bf261958dad89e9aa",
+    "BEH/phase-powell-contrasts.csv": "ae36933ccf6657e81279e4c5a370839e4efee619a3f404a3ed0399ac91fa343f",
+    "BEH/phase-powell-diagnostics.json": "92e88673dd043ecb301fe4251e008aa9106c48a905f626617afc7ebdd536823a",
+    "BEH/phase-powell-fixed-covariance.csv": "2e7e1bc2db9fff31e652b5f753fce57d9d6190be82be20250830086ee0133142",
+    "BEH/phase-powell-random-covariance.json": "b36aef00e418575a121eee0abf51ced7c9b729538a548eb6c14a71f154c0cc6c",
+    "BEH/phase-powell-residuals.parquet": "3ed330b46a905b788fd16ee7321d23d5e12842d5178fd4d561f5b8c495855454",
+    "BEH/phase-random-covariance.json": "37db4fb16461be97be08f4224fb9387865c61b9778e2ac5970894ae3224ba7f9",
+    "BEH/phase-residuals.parquet": "90967b3f5cafa1e70ac3aebe741a391fc867bfda5f91a707350c90519b5c6146",
+    "BEH/plan.json": "ce1201beec829369305956cc93f077da22010854de27ce023c961b2dc43c6b06",
+    "BEH/pooled.parquet": "ec9e9a0aaae8605b8535f3fe757af478ef02ee920781ab247b6096843f143437",
+    "BEH/Pre-train-local-coefficients.csv": "f74cbb230e066591c5d4c10cc009677a432c74c79d6770341636a3a4b9cc6683",
+    "BEH/Pre-train-local-diagnostics.json": "46bda1a1127ab544bdf7842adea43f10b0f0f7a9c03b5a90eca811d23de13b18",
+    "BEH/Pre-train-local-fixed-covariance.csv": "ad5d865068bbbec775484b215646040247f9e58011c18f1a2aafe2d59ce67859",
+    "BEH/Pre-train-local-random-covariance.json": "02b0b5458cfab114dbad06e76983144cf00c89e8a8021307162071900e4a3850",
+    "BEH/Test-1-local-coefficients.csv": "29ee1765b9d2d83eb9990a29b6bbfdbdf6d7103304f0cdfd60122cf9a83c19bc",
+    "BEH/Test-1-local-diagnostics.json": "32ea9bd963fc181bb67c3d50529b80303e8c4468d0e5be123cf1fb1a55c69641",
+    "BEH/Test-1-local-fixed-covariance.csv": "b91cbc8e20b0a39311619f0e81b216a6566e19afafbf7b6ef85d950b0539b132",
+    "BEH/Test-1-local-random-covariance.json": "4e7f91d8d0759bb1f2426e5e3ba6e4316ed334f1854ee9ec7d00fccae434f43b",
+    "BEH/Test-2-local-coefficients.csv": "77ff543aa68c771b76779af9bd33a41c10fcbc7f880d795485b2088bcca99eee",
+    "BEH/Test-2-local-diagnostics.json": "044d1c29e517e2133c81d561a3dc2e1500cd70b36e7061a4aaf4783b06d22a28",
+    "BEH/Test-2-local-fixed-covariance.csv": "ca3cb1eef20ce6995eadce8f00cc4c1248f927a89177aedd377903613f665d9c",
+    "BEH/Test-2-local-random-covariance.json": "79cf70a0cdb9a9ac7c14d3537e45586c76373634d1031533e71f2fc400fa9e49",
+    "BEH/Test-3-local-coefficients.csv": "2784d6c7129fef860eeb0af68b0d42732e1594b4cde15fd3cdadda9164e21e0b",
+    "BEH/Test-3-local-diagnostics.json": "289c21773334f47c7ebb7652ac7fc8ffed94ca10390b093aa878b0e5c4e8060e",
+    "BEH/Test-3-local-fixed-covariance.csv": "5948de017c6afbec9a8f482e908c7f8a55d450536722a22ef98566683d25e5e2",
+    "BEH/Test-3-local-random-covariance.json": "a30b80e73e61adb721d1a3a2ad0b8513830d0f39971afc972f2971019a14f6e9",
+    "BEH/Train-1-local-coefficients.csv": "a685d4482fdb8ff146745c47629607d3308a88338ac2a1ddf52ff347402a50d0",
+    "BEH/Train-1-local-diagnostics.json": "e492af983a2e174637ed5a93ce900154f4fb29b16d86613ee6c7df4fa33be6be",
+    "BEH/Train-1-local-fixed-covariance.csv": "125ef02cfded420bf7e915f132cabd1be84016f0dbec545d81906603304dfa44",
+    "BEH/Train-1-local-random-covariance.json": "fb93283e242c8c6f4810636a6d2b9b5fc7e00feb1c9f24b038a3bdccc95b6684",
+    "BEH/Train-2-local-coefficients.csv": "e471909018468ab6c6d2785d0c67722c0cf1de7502dae7898b85d24204b286d1",
+    "BEH/Train-2-local-diagnostics.json": "36fc2783dd90ed3a8b44f29cff9ab1e3e2b638f61f42c05b5aeca739d5aafe33",
+    "BEH/Train-2-local-fixed-covariance.csv": "ed02bac77043109d88882e2bcbce6b495bed63249a9f6fb27332b2cf40169aa0",
+    "BEH/Train-2-local-random-covariance.json": "f8296bbcc7fa5c1894d1011b6a690923b13d913bdb958764610ac477b49e2489",
+    "BEH/Train-3-local-coefficients.csv": "f3c6ed2c973251d3f31589aa45b35474df1b6fe87c1ea04ef75ddd65b5ccf795",
+    "BEH/Train-3-local-diagnostics.json": "21f8629c3d264c5cbff7f56e5931bb87c83f4902aef87b7c733f6f5552ac0503",
+    "BEH/Train-3-local-fixed-covariance.csv": "b7ff7fc6f97181fc0abb05a657bc6414a72de574da784f06dac16407168322b6",
+    "BEH/Train-3-local-random-covariance.json": "e3887e8799b1c314eb4730da381fa26fabfa1eb231e59e1e6e633c99e8fcfd2e",
+    "BEH/Train-4-local-coefficients.csv": "b1b7171396e481c587e37dd2d04a1b3c299d813f7f482cd0a4e1138bba97d4c8",
+    "BEH/Train-4-local-diagnostics.json": "a4fd68f5d5df25b360209eac47312c1d6e13cd7dd6691496191b8f3e64bdf9b6",
+    "BEH/Train-4-local-fixed-covariance.csv": "2ccb8793eecbaecee5e51fed88083ecf428f98f5973949d4e4f177c6359be792",
+    "BEH/Train-4-local-random-covariance.json": "15c9d5f750526baf8be364a05088e09bda91b89c34b6d44c8987b8a181b24e9f",
+    "BEH/Train-5-local-coefficients.csv": "fdc63ad12b255ba0c3fca7160f7956dfc47018e6dc547fd4d0824e598c5caa50",
+    "BEH/Train-5-local-diagnostics.json": "851785e9a4432564c84046dd83d8b6636bcc2404f1872afb654c75598d93c4c2",
+    "BEH/Train-5-local-fixed-covariance.csv": "0812b9ccba68398d5e438c374c7a5fc33e63f44f9401b07a5e5295c365c9e927",
+    "BEH/Train-5-local-random-covariance.json": "f8bdff9ac55c719445b6fbe8527712e46acda2dbd1d394abc637839e3d2b6cd9",
+    "BEH/trajectory.csv": "a3d8697ce86d9a31964e74f0e6b2a56ceb7b4d528aaada2ffdfd15ad1bbc384c",
+    "BEH/windows.parquet": "739011d9c961138f835c3164d885dff4cb1ea2e8649f1784ff20e87c249278b9",
+    "CFI/all-fit-diagnostics.csv": "29e7aca944db04a0effec5508a42c3d10e793bafb896246cf5a9fddba15fa64e",
+    "CFI/block-adequacy.json": "8c41dc3e91be89b765823d30945674938f7ad4985d76c50c2b5b0f65f5c12ba3",
+    "CFI/block-coefficients.csv": "4381e276658f5136208a3b6bee6c7ea2aa244c092086bee99b817c8d26769601",
+    "CFI/block-diagnostics.json": "b939fa415a9e95af6ec5eed6b61f1b01f9996c5ec8b217549709a97cdf33b241",
+    "CFI/block-fixed-covariance.csv": "1d6f862862df7b61a462dc9af69894011a4185000c4a446f565d40825234abd3",
+    "CFI/block-random-covariance.json": "1033d5d02781a89154c7ea378847b7e46c605260d7024748213a89203016183a",
+    "CFI/block-residuals.parquet": "79a0488526cdc608707c638c147142511e29944f2c9410eb866dd9f820225684",
+    "CFI/blocks.csv": "44b483a01d95c05dc8beb44f2585168b3daa9c9352c9b60e8e8ad0220d6d6e22",
+    "CFI/completion.json": "ead8f3a3709aa0e0b2c9f9bc2fbff67295fd0b136bce1a5005269d873d1676ca",
+    "CFI/D-interaction-tests.csv": "30f16ea3a9a500623193329712bdb86e7e2a256677d4888868178059ee6c3e14",
+    "CFI/H-model-input.parquet": "058450e1cd18071490ae35b9593de67f15ff7cb9f785d3fc00bc02c669670df1",
+    "CFI/holm18.csv": "fcd69b8ae91c5688ccb82887299dae9fbb0211b1954d54963cf3f75a4930d0b4",
+    "CFI/joint-interaction-test.csv": "3466d20c1758c4b2fdabf8e357b16cbf3153ff524cd9144a9e88b6aabf6629c2",
+    "CFI/MR-local-block-tests.csv": "08e7d529ad983929899faf6aa438a7f73d2a2c0861e1905bc7472e8ccc9a08f0",
+    "CFI/paired-changes.csv": "2b81ffaaa9ff57e931a816221034cdb2e912c5e7ae205a80df8e27ab297b282d",
+    "CFI/phase-adequacy.json": "85710f2d7fbbb1b3caa3d5be7484550087b0b2c9f8dddddb4d2dc49abc04fa5c",
+    "CFI/phase-coefficients.csv": "7d2e1ec5d2c7aab957302b751748ce526a5a1aef049030e5477b7dea6615db38",
+    "CFI/phase-contrast-matrices.npz": "699d4d08386b0b3cce8b850144f6d6dc526818dbe340d04bf261958dad89e9aa",
+    "CFI/phase-contrasts.csv": "1223d3380a9b97fb9a1a601cef8946171c194c406c113b6eb67cfd24fd9c4f8a",
+    "CFI/phase-diagnostics.json": "83b94056581de8a06f5c4db9bf97e58c0d86ef2788063b12758bebe47e729ba5",
+    "CFI/phase-fixed-covariance.csv": "d12642403b5d86b077aba224d667f73935c945541b8a2e98d0bed8f4a180b6a2",
+    "CFI/phase-intercept-sensitivity-adequacy.json": "877ebf2e69ea140f1c68ffcdbe1d64d7f86ab7982cf3a1052b6345d14e097690",
+    "CFI/phase-intercept-sensitivity-coefficients.csv": "02d1f418c6406a4e42b0c6b7debe4ed6e4f4491193b6cc34658cce6ad2492c9f",
+    "CFI/phase-intercept-sensitivity-contrast-matrices.npz": "699d4d08386b0b3cce8b850144f6d6dc526818dbe340d04bf261958dad89e9aa",
+    "CFI/phase-intercept-sensitivity-contrasts.csv": "6eaf10540ffe93995238ba2a4d5fb5a2afa81166893b9c15f860e52beb321337",
+    "CFI/phase-intercept-sensitivity-diagnostics.json": "8159fbed1847662144d21c7fee20888b8517295115893b3d843acf126c95e320",
+    "CFI/phase-intercept-sensitivity-fixed-covariance.csv": "8175f6b7351b9f58e4530e313dae6e1c7c8143323e6338c868e2aa2713a716eb",
+    "CFI/phase-intercept-sensitivity-random-covariance.json": "e7e624752797bf4d12f08aa36d1a4dfc48d97f814d973a7c5193769b00963010",
+    "CFI/phase-intercept-sensitivity-residuals.parquet": "869fdca46a139d31cc7a050f9e3a6ead1df4a6710554ded6a2298273f394888f",
+    "CFI/phase-powell-adequacy.json": "ae0ce952d8cd65d976ce7c156521f30eba93d54f65bbef19c9b8db2d6e3bb794",
+    "CFI/phase-powell-coefficients.csv": "c1f58760751c2e87ae763b6444886fcc9ec790717102bc47064b5a418768ee1a",
+    "CFI/phase-powell-contrast-matrices.npz": "699d4d08386b0b3cce8b850144f6d6dc526818dbe340d04bf261958dad89e9aa",
+    "CFI/phase-powell-contrasts.csv": "f6ae55c4e713b2633da94915d7bf9a749e272d84baf3a7c8e7b49f1f3d650878",
+    "CFI/phase-powell-diagnostics.json": "5f81e0297e50189e0f3c1315d569e4dd02ede1711dc9b974f298fe178330ea60",
+    "CFI/phase-powell-fixed-covariance.csv": "0f862923f2f07a40db6f7794a02e253b59e497681928a76e2a66cf4cbe3921cf",
+    "CFI/phase-powell-random-covariance.json": "3ce42c4b1c9022830aefee4d956d9086057191d8f3d04dd0cbafc657fd1e3b47",
+    "CFI/phase-powell-residuals.parquet": "113c0953c562203e59685bda3daf4f659cb115489a7a6209cbe434a47d4ef43b",
+    "CFI/phase-random-covariance.json": "ac0d5bd827963b2407b3d890a9c6c8d92677464f721b1d37dfc326e546176b07",
+    "CFI/phase-residuals.parquet": "1a0ad200f2e3113e078b7906f838867ff3496260d23f9f47f283e77af0c809a2",
+    "CFI/plan.json": "a30e2326aea3947d8c4936379cd9acc6ec1f343a3faaefebb6c033d9d26de15a",
+    "CFI/pooled.parquet": "8211b38f8c44fe53ef26bdec08258d19a95ac659be3cfaae64c45b1b8ede4186",
+    "CFI/Pre-train-local-coefficients.csv": "e31070003491bbe8c09faffb9e2a5570f47b96fd96cedde0f4f890b9d8d3f13e",
+    "CFI/Pre-train-local-diagnostics.json": "a67dad317de38ae7535ceaaebcc97bf582f92046ffd49d92f4e1c554ee18a364",
+    "CFI/Pre-train-local-fixed-covariance.csv": "f28e46887c3e39d47617eadd4bf1f16380ed7853c967c68ae81f4a5b5fdbbfe7",
+    "CFI/Pre-train-local-random-covariance.json": "4ba3493058c061bcdbd425d70eea32e6b450ed3f7642606b33be6f147daa59f0",
+    "CFI/Test-1-local-coefficients.csv": "8bf19e49fc753af382c614dc3d9f7fcfa7433dd97a260d3b27b56bc43193611e",
+    "CFI/Test-1-local-diagnostics.json": "b8a3b5bd5fce5a391bfd628c3600ec3e8ecfd2472c0c4d4bab2c651dac83a89f",
+    "CFI/Test-1-local-fixed-covariance.csv": "3d61f559b414009151add9298855ae16ecaf17237c700bacecbb176ba1d562fc",
+    "CFI/Test-1-local-random-covariance.json": "7f67a5c310fc718499dcebb2bae628911e41c7726c3346f40150ec15649af214",
+    "CFI/Test-2-local-coefficients.csv": "7f5b1100bde7f6f113782cb60f8b51cf34d72490e130aa2148ba3e8ba058aeae",
+    "CFI/Test-2-local-diagnostics.json": "5ccd1d72de334f6ab470215422d6dd99e3967de49e84f58f2c65c3145737221a",
+    "CFI/Test-2-local-fixed-covariance.csv": "ddd8d041c1d99d65fdaec9e85dc66d19a6c5f0797ae86beb8e6811101c898e83",
+    "CFI/Test-2-local-random-covariance.json": "982853db4a8397415c554e8e9492e355f69829ad6e582343d555630e3bb0a721",
+    "CFI/Test-3-local-coefficients.csv": "9fe88f54e7ab15b8d15ad73814011c19e68c3377e3bf0215a87166ac88ecdefa",
+    "CFI/Test-3-local-diagnostics.json": "62f1b31b803fdd4c8df754d3c81acb138b3a76e7b1146a82e79590a97040beab",
+    "CFI/Test-3-local-fixed-covariance.csv": "865fcf0699f3315c55aea2d3757a8370a4877c83f84f00fa42b8ed98e22b6cc9",
+    "CFI/Test-3-local-random-covariance.json": "ac2dffde9bd00166b1eb71e6a3cb9a713cdf8ee42c4c5a7f3eda49961398843f",
+    "CFI/Train-1-local-coefficients.csv": "0b1f2ee9850348cb2c099be7ece656737f462e031b26c3044d55481d84ec222e",
+    "CFI/Train-1-local-diagnostics.json": "884ae3511c3066de9c893a86e9971f253de58a06c8e9b22461e3e8ab0d9f79da",
+    "CFI/Train-1-local-fixed-covariance.csv": "d9969aaeac3e760271552b6fa750cde0a15f4825d9444b6f2be4bd07f4e90161",
+    "CFI/Train-1-local-random-covariance.json": "75cdb7b3f57c5e65f6405cd515cca7165f56567f7414123a55fc9613a4087073",
+    "CFI/Train-2-local-coefficients.csv": "6859461b2bfcbbb4d33cb6299f81e404a1625437e6d72b30129332235415fc0b",
+    "CFI/Train-2-local-diagnostics.json": "357421d625e6d3d2763a96f236433406cc10ba30a8af7546501fa001951edac1",
+    "CFI/Train-2-local-fixed-covariance.csv": "825fb3d95069c017905747357e59f72dfe9344f85107f8b68c3f28316417fddc",
+    "CFI/Train-2-local-random-covariance.json": "54b5cd34731c9e058c4d3b9f1ef73f28ddf5bdcf3eaba4fd5f54566780c2a195",
+    "CFI/Train-3-local-coefficients.csv": "53a286ed0f21af57803b5aa2312afb866f12e9bb95b825dbf034d8cdf4db5904",
+    "CFI/Train-3-local-diagnostics.json": "b2f73797c9880afc77086d0493caa20c901b99600acd41362e06c9f3d4e02db8",
+    "CFI/Train-3-local-fixed-covariance.csv": "57427d8816b33681456e82e214e174b7938a62e2bae84c66fd25d614ee852e56",
+    "CFI/Train-3-local-random-covariance.json": "90296b2bc673d2c093fc4b4670e11b13155efd3afdf897d5a4a87f9465f8d5a0",
+    "CFI/Train-4-local-coefficients.csv": "08d339de1bb66af4d62aa8a80e02b632a3562cec7b537c26dc9eb55ea49cf4fa",
+    "CFI/Train-4-local-diagnostics.json": "ce29e1eb824b5784dd0c055d1b119158b0752613c783c6b70752a9db36c255b1",
+    "CFI/Train-4-local-fixed-covariance.csv": "e44cadbfd4e0ee4c9252abb697d265c54e3230ce398f10f1531d73b82c4583b2",
+    "CFI/Train-4-local-random-covariance.json": "0acfc9699197d6266a95126fd9185c3eb40fc78ee48a248d5d8daa3193080410",
+    "CFI/Train-5-local-coefficients.csv": "b79f254af23050d986a8d6a8cb6e98db8878c3a818c0d980e89760b576d803cb",
+    "CFI/Train-5-local-diagnostics.json": "6338a759ce12766339e54783111879741bac4e5adef0fa431a205f0b63532e16",
+    "CFI/Train-5-local-fixed-covariance.csv": "3748274f1c6f84ddb37edc8a00786841c1b4224917077986abcfec998ccbce20",
+    "CFI/Train-5-local-random-covariance.json": "89e07d9dd8f372c94496c26c2f73d7eaab99fc564d9fbfe6f98cf2910c404540",
+    "CFI/trajectory.csv": "36ec90d9e998eadb7bbe6b1815f6c3b2d466cd75d653c78d46dd51b2ca9c727a",
+    "CFI/windows.parquet": "2c25d1f0bf50b8f6988258d413e7a8a7bc78193504d369cfe82936d6d5bf88b1"
+  }
+}

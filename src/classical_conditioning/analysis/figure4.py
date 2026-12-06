@@ -451,6 +451,8 @@ def analyze_figure4(
 
 def load_figure4_analysis(summary_path: Path) -> tuple[dict[str, Any], dict[str, pd.DataFrame]]:
     """Authenticate persisted analysis data; rendering never redoes analysis."""
+    from classical_conditioning.external_artifacts import relocated_external_path
+
     summary_path = summary_path.resolve()
     root = summary_path.parent
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
@@ -463,7 +465,8 @@ def load_figure4_analysis(summary_path: Path) -> tuple[dict[str, Any], dict[str,
     for name in TABLES:
         entry = summary["tables"][name]
         path = (root / f"{name}.parquet").resolve()
-        if (Path(entry["path"]).resolve() != path or sha256_file(path) != entry["sha256"]
+        recorded = relocated_external_path(entry["path"], expected_sha256=entry["sha256"])
+        if (recorded.resolve() != path or sha256_file(path) != entry["sha256"]
                 or marker["tables_sha256"].get(name) != entry["sha256"]):
             raise ConfigurationError(f"Figure 4 {name} table has changed.")
         tables[name] = pd.read_parquet(path)

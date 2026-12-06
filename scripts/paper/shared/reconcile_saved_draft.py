@@ -16,6 +16,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 import xml.etree.ElementTree as ET
 from classical_conditioning.command_provenance import command_sources
+from classical_conditioning.external_artifacts import resolve_artifact
 from classical_conditioning.figure_workspace import Snapshot, publish_state, sha
 from classical_conditioning.figures.evidence_portability import revalidate_layout
 from classical_conditioning.figures.layout_frames import assess
@@ -82,7 +83,7 @@ def verify_review(svg, html, caption, figure_id):
 
 
 def authenticated(ref, snapshot):
-    path = Path(ref['path']).resolve()
+    path = resolve_artifact(ref['path'], expected_sha256=ref['sha256'], allow_historical=False).resolve()
     raw = path.read_bytes()
     if sha(raw) != ref['sha256']:
         raise ValueError('Reconciliation input hash mismatch: ' + str(path))

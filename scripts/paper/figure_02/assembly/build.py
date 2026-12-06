@@ -121,7 +121,7 @@ def main() -> None:
     parser.add_argument("--no-preview", action="store_true")
     args = parser.parse_args()
     layout = json.loads(args.layout.read_text(encoding="utf-8"))
-    base = storage_root(layout, args.layout)
+    base = storage_root(layout, args.layout, for_write=True)
     if base.is_relative_to(REPO):
         raise ValueError("Figure artifacts must be stored outside the repo")
     validate(layout, base)

@@ -31,6 +31,7 @@ import sys
 REPO = _COMMAND_REPOSITORY
 sys.path.insert(0, str(REPO / 'src'))
 from classical_conditioning.external_artifacts import DEFAULT_ARCHIVE, sha256, relocated_external_path, relocated_external_directory, joaquim_root
+from classical_conditioning.protected_storage import require_writable_storage
 
 AUDIT = REPO / 'records/repository-archive'
 MANIFEST = AUDIT / 'transfer-inventory.json'
@@ -51,6 +52,8 @@ ALTERNATIVE_SCRIPTS = {
 
 
 def write_json(path, value):
+    require_writable_storage(path)
+    require_writable_storage(path.with_name(path.name + '.tmp'))
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_name(path.name + '.tmp')
     temp.write_text(json.dumps(value, indent=2, allow_nan=False) + '\n')
@@ -285,6 +288,7 @@ def bundle_links(manifest, repo, root):
 
 
 def transfer(manifest, repo, destination, *, check_mount=True):
+    require_writable_storage(destination)
     if check_mount: validate_volume(destination)
     published_control = destination / 'transfer-inventory.json'
     if relocated_external_path(published_control) != published_control:
@@ -293,6 +297,7 @@ def transfer(manifest, repo, destination, *, check_mount=True):
     if destination.exists():
         raise FileExistsError(f'Published archive already exists; verify it rather than overwrite: {destination}')
     stage = destination.with_name(destination.name + '.staging')
+    require_writable_storage(stage)
     control_hash = hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()
     marker = stage / 'manifest-identity.json'
     if stage.is_symlink():
@@ -313,6 +318,8 @@ def transfer(manifest, repo, destination, *, check_mount=True):
     existing_copy_report = []
     for row in pending(manifest):
         target = payload_path(stage, row)
+        require_writable_storage(target)
+        require_writable_storage(target.with_name(target.name + '.copying'))
         if target.exists():
             if target.is_file() and sha256(target) == row['sha256']: continue
             raise ValueError(f'Staging file collision: {target}')
@@ -342,6 +349,8 @@ def transfer(manifest, repo, destination, *, check_mount=True):
 
 
 def prune(manifest, repo, destination, *, check_mount=True):
+    for row in pending(manifest):
+        require_writable_storage(source_path(repo, row))
     if check_mount: validate_volume(destination)
     archived = json.loads(relocated_external_path(destination / 'transfer-inventory.json').read_text(encoding='utf-8'))
     if archived != manifest: raise ValueError('Published archive inventory differs; refusing source removal')
@@ -359,6 +368,7 @@ def prune(manifest, repo, destination, *, check_mount=True):
             if sha256(p) != row['sha256']:
                 raise ValueError(f'Source changed during prune; remaining source preserved: {p}')
             removed_bytes += p.stat().st_size
+            require_writable_storage(p)
             p.unlink(); removed.append(row['path'])
     return dict(removed_paths=removed, removed_bytes=removed_bytes, verified_archive=str(destination))
 

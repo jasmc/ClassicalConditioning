@@ -2,9 +2,15 @@
 
 Open [the SSD review library](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html>)
 or its [Markdown index](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/REVIEW-LIBRARY.md>).
-It presents Figures 1–4 in numerical order. Each figure has one browsing page
-with ordered panel, family and version buttons; one version is visible at a time.
-Shared discussions and complete file accounting follow the four figures.
+The **Current panels** links on the landing page open Figures 1–4. Each panel row
+links the selected artwork and its matching legend, the accepted scientific
+record for that scope, and any mapped active comparison. A full assembly link
+means the panel is shown in that assembly. The table identifies proposed panels
+with missing artwork and scopes awaiting scientific selection. Link directly to
+a row with an anchor such as `figures/figure-02/INDEX.html#current-panel-g`.
+Open **Browse saved versions and frozen artwork** for earlier versions, saved
+families and their original identifiers. The legacy 59-fish Figure 4 family
+expands on demand. Shared discussions and file accounting follow the figures.
 
 Use **Frozen panels** for an accepted panel, and the working families for
 the selected drafts. Use the retained-version filter to revisit saved alternatives.

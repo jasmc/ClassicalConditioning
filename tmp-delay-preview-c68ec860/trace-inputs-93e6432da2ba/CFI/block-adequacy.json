@@ -1,0 +1,21 @@
+{
+  "model": "block",
+  "numerical_status": "ok",
+  "hessian_ok": true,
+  "fixed_covariance_positive": true,
+  "aic": -3388.3678437993476,
+  "bic": -3248.715451358337,
+  "log_likelihood": 1717.1839218996738,
+  "fixed_coefficients": 19,
+  "residual_skewness": -0.4996979124054508,
+  "residual_excess_kurtosis": 12.448074086889529,
+  "median_true_adjacent_lag1": 0.12210103235370588,
+  "residual_sd_by_condition_phase": {
+    "('control', 'Pre')": 0.13036617554616564,
+    "('control', 'Train')": 0.14532179655811978,
+    "('control', 'Test')": 0.13982513158297344,
+    "('trace', 'Pre')": 0.13909541212164706,
+    "('trace', 'Train')": 0.13227345768851845,
+    "('trace', 'Test')": 0.10952402561650618
+  }
+}

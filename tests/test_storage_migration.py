@@ -10,6 +10,27 @@ from scripts.maintenance import storage_migration as migration
 
 
 class StorageMigrationTests(unittest.TestCase):
+    def test_raw_drive_aliases_are_read_only(self):
+        from classical_conditioning.protected_storage import RAW_VOLUME, require_writable_storage
+        for path in ('D:/fish.dat', 'd:fish.dat', r'\\?\D:\fish.dat',
+                     r'\\host\D$\fish.dat', RAW_VOLUME + 'fish.dat'):
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, 'read-only'):
+                require_writable_storage(path)
+
+    def test_protected_source_stops_entire_move_batch(self):
+        from classical_conditioning.protected_storage import require_writable_storage
+
+        def guard(path):
+            if Path(path) == self.source:
+                raise ValueError('read-only')
+            require_writable_storage(path)
+
+        with patch.object(migration, 'require_writable_storage', side_effect=guard):
+            with self.assertRaisesRegex(ValueError, 'read-only'):
+                migration.copy(self.plan)
+        self.assertTrue(self.source.exists())
+        self.assertFalse(self.destination.exists())
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

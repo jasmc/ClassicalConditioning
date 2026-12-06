@@ -7655,6 +7655,132 @@
       "archive_root": "J:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\incremental-browser\\navigation-originals",
       "relative_path": "56fded2d9b148606e9e3b47e936bbbba4fce14a55d5558ce26ae49b8d30d26d5.html",
       "recovery_method": "Exact previous incremental navigation"
+    },
+    {
+      "references": [
+        "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\INDEX.html"
+      ],
+      "sha256": "de07670861abb0aa03350106c00e1bd5295fde58acc6d6b3c4c3afebb863ca6a",
+      "archive_root": "J:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\incremental-browser\\navigation-originals",
+      "relative_path": "de07670861abb0aa03350106c00e1bd5295fde58acc6d6b3c4c3afebb863ca6a.html",
+      "recovery_method": "Exact prior generated viewer page"
+    },
+    {
+      "references": [
+        "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-03\\INDEX.html"
+      ],
+      "sha256": "a9c64fcd453000fe0578f11a077b87697460a18e3614b4e15e189366837e7bac",
+      "archive_root": "J:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\incremental-browser\\navigation-originals",
+      "relative_path": "a9c64fcd453000fe0578f11a077b87697460a18e3614b4e15e189366837e7bac.html",
+      "recovery_method": "Exact prior generated viewer page"
+    },
+    {
+      "references": [
+        "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\shared\\INDEX.html"
+      ],
+      "sha256": "d1af578196aa031d4209300dfc073e78e2f937e19aa60a89a328a724b44d251b",
+      "archive_root": "J:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\incremental-browser\\navigation-originals",
+      "relative_path": "d1af578196aa031d4209300dfc073e78e2f937e19aa60a89a328a724b44d251b.html",
+      "recovery_method": "Exact prior generated viewer page"
+    },
+    {
+      "references": [
+        "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\START-HERE.html"
+      ],
+      "sha256": "7f709549aaea0c184c66b58533ab0975a1597ce722e2841b83551970f6f745c2",
+      "archive_root": "J:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\incremental-browser\\navigation-originals",
+      "relative_path": "7f709549aaea0c184c66b58533ab0975a1597ce722e2841b83551970f6f745c2.html",
+      "recovery_method": "Exact prior generated viewer page"
+    },
+    {
+      "references": [
+        "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\INDEX.html"
+      ],
+      "sha256": "dfc584649e5bd9961e8e55178dff476e7c12ca9ac588d9dba5951c1be144dfac",
+      "archive_root": "J:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\incremental-browser\\navigation-originals",
+      "relative_path": "dfc584649e5bd9961e8e55178dff476e7c12ca9ac588d9dba5951c1be144dfac.html",
+      "recovery_method": "Exact prior generated viewer page"
+    },
+    {
+      "references": [
+        "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\INDEX.html"
+      ],
+      "sha256": "df99027de5983db93239d5c322f6e1df558fb16e106e61ab715aa0bbcb218e23",
+      "archive_root": "J:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\incremental-browser\\navigation-originals",
+      "relative_path": "df99027de5983db93239d5c322f6e1df558fb16e106e61ab715aa0bbcb218e23.html",
+      "recovery_method": "Exact prior generated viewer page"
+    },
+    {
+      "references": [
+        "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-03\\INDEX.html"
+      ],
+      "sha256": "642b1426edfeedc390a12f2143d479dee06ec40feb3d56d8e97bfc8df432dbc4",
+      "archive_root": "J:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\incremental-browser\\navigation-originals",
+      "relative_path": "642b1426edfeedc390a12f2143d479dee06ec40feb3d56d8e97bfc8df432dbc4.html",
+      "recovery_method": "Exact prior generated viewer page"
+    },
+    {
+      "references": [
+        "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-04\\INDEX.html"
+      ],
+      "sha256": "e834b65e1dd822cf8691af4ebfe20b72174267f5e4628b60ed0c5359595355b2",
+      "archive_root": "J:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\incremental-browser\\navigation-originals",
+      "relative_path": "e834b65e1dd822cf8691af4ebfe20b72174267f5e4628b60ed0c5359595355b2.html",
+      "recovery_method": "Exact prior generated viewer page"
+    },
+    {
+      "references": [
+        "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\INDEX.html"
+      ],
+      "sha256": "e9d55e0e0acf1e6cdab7aae12da35385a0d63ba428ed57b456a21b2f954274f8",
+      "archive_root": "J:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\incremental-browser\\navigation-originals",
+      "relative_path": "e9d55e0e0acf1e6cdab7aae12da35385a0d63ba428ed57b456a21b2f954274f8.html",
+      "recovery_method": "Exact prior generated viewer page"
+    },
+    {
+      "references": [
+        "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\INDEX.html"
+      ],
+      "sha256": "547e3314bce92241491272260c3825c7493357675284d6d759ed7e1f8a89bd24",
+      "archive_root": "J:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\incremental-browser\\navigation-originals",
+      "relative_path": "547e3314bce92241491272260c3825c7493357675284d6d759ed7e1f8a89bd24.html",
+      "recovery_method": "Exact prior generated viewer page"
+    },
+    {
+      "references": [
+        "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-03\\INDEX.html"
+      ],
+      "sha256": "a2eb39e01cc07528b04a96600ad8790d09e0d66732a35c20ec0e339f1a4fa3e3",
+      "archive_root": "J:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\incremental-browser\\navigation-originals",
+      "relative_path": "a2eb39e01cc07528b04a96600ad8790d09e0d66732a35c20ec0e339f1a4fa3e3.html",
+      "recovery_method": "Exact prior generated viewer page"
+    },
+    {
+      "references": [
+        "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-04\\INDEX.html"
+      ],
+      "sha256": "2f605dddd5902177504a80f968ab5d40e36370d07bfaefd3316cc5e7b69033c0",
+      "archive_root": "J:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\incremental-browser\\navigation-originals",
+      "relative_path": "2f605dddd5902177504a80f968ab5d40e36370d07bfaefd3316cc5e7b69033c0.html",
+      "recovery_method": "Exact prior generated viewer page"
+    },
+    {
+      "references": [
+        "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\INDEX.html"
+      ],
+      "sha256": "904fa96a6d012dd589a4cbe1e7ea5232adbe7cf7a7e2b08bb2d4dfc4d5b34ff9",
+      "archive_root": "J:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\incremental-browser\\navigation-originals",
+      "relative_path": "904fa96a6d012dd589a4cbe1e7ea5232adbe7cf7a7e2b08bb2d4dfc4d5b34ff9.html",
+      "recovery_method": "Exact prior generated viewer page"
+    },
+    {
+      "references": [
+        "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\INDEX.html"
+      ],
+      "sha256": "fc1368e4bf04edc86d1f9122d4769c9b28e82b12be81d976ad59de622103021b",
+      "archive_root": "J:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\incremental-browser\\navigation-originals",
+      "relative_path": "fc1368e4bf04edc86d1f9122d4769c9b28e82b12be81d976ad59de622103021b.html",
+      "recovery_method": "Exact prior generated viewer page"
     }
   ]
 }

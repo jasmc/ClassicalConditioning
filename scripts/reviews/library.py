@@ -153,7 +153,7 @@ def build(catalogue, output_root, archive_root=ARCHIVE, repo=ROOT):
     if catalogue.get('version_browser') == 1:
         from scripts.reviews.ordered_library import build as ordered_build
         return ordered_build(catalogue, output_root, archive_root, repo, check=check, page=page)
-    output_root = output_root.resolve()
+    output_root = relocated_external_directory(output_root, for_write=True).resolve()
     if not output_root.is_dir() or output_root.is_relative_to(repo.resolve()):
         raise ValueError("Use an existing output root outside the repository")
     if str(output_root).startswith("/Volumes/") and not os.path.ismount("/Volumes/JOAQUIM"):
@@ -315,7 +315,7 @@ def main():
         parser.error('--pages-only applies to build without other update arguments')
     if args.pages_only:
         from scripts.reviews.incremental import republish_pages
-        result=republish_pages(relocated_external_directory(args.output_root), relocated_external_directory(args.archive_root), ROOT)
+        result=republish_pages(args.output_root, args.archive_root, ROOT)
     elif args.command == 'reconcile':
         if args.changed or args.scope:
             parser.error('reconcile takes its affected sources and scopes from the request')

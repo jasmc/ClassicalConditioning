@@ -188,9 +188,9 @@ def main(runner):
     parser.add_argument('--rebuild-review',action='store_true')
     args=parser.parse_args()
     runner.MOUNT=joaquim_root()
-    runner.ANALYSIS_ROOT=relocated_external_directory(runner.ANALYSIS_ROOT).resolve()
+    runner.ANALYSIS_ROOT=relocated_external_directory(runner.ANALYSIS_ROOT, for_write=True).resolve()
     runner.FROZEN_EXTERNAL=relocated_external_directory(runner.FROZEN_EXTERNAL).resolve()
-    out=relocated_external_directory(args.output_dir).resolve()
+    out=relocated_external_directory(args.output_dir, for_write=True).resolve()
     if (args.workers<1 or args.calibration_repetitions<1 or args.calibration_bootstrap<19
             or args.robust_calibration_repetitions<1 or args.cohort_bootstrap<19):
         raise ValueError('Invalid worker/resampling/simulation settings')

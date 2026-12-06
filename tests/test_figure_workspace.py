@@ -11,6 +11,30 @@ from classical_conditioning.figure_workspace import (Snapshot, StaleFigureState,
     measured_presentation, publish_state, tag, verify_mapping_baseline,bind_loaded_state,sha,draft_axis_findings)
 
 class FigureWorkspaceTests(unittest.TestCase):
+    def test_receipt_observes_committed_state_and_prior_digest(self):
+        from classical_conditioning import figure_workspace as workspace
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'state.json'
+            path.write_bytes(b'{}')
+            def observe(committed, previous):
+                self.assertEqual(json.loads(committed.read_bytes()), {'revision': 2})
+                self.assertEqual(previous, sha(b'{}'))
+                self.assertTrue(Path(str(path) + '.lock').exists())
+            with patch.object(workspace, '_record_chat_publication', side_effect=observe) as record:
+                publish_state(path, {'revision': 2}, Snapshot([path]))
+                record.assert_called_once()
+
+    def test_receipt_failure_preserves_successful_publication(self):
+        from classical_conditioning import figure_workspace as workspace
+        from contextlib import redirect_stderr
+        import io
+        state = Path(workspace.__file__).resolve().parents[2] / 'docs/paper/figures/synthetic.json'
+        with patch.dict(workspace.os.environ, CODEX_THREAD_ID='test-chat'), \
+                patch.object(workspace.subprocess, 'run', side_effect=OSError('unavailable')), \
+                redirect_stderr(io.StringIO()) as messages:
+            workspace._record_chat_publication(state, None)
+            self.assertIn('receipt pending', messages.getvalue())
+
     def test_authorized_removal_rolls_back_if_state_publication_fails(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);state=root/'state.json';old=root/'old.svg'

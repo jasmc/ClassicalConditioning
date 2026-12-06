@@ -1120,11 +1120,13 @@ def main(argv: Sequence[str] | None = None) -> None:
         return
 
     if args.command == "figure4-render":
+        from classical_conditioning.external_artifacts import relocated_external_directory
         from classical_conditioning.figures.export import FigureMode
         from classical_conditioning.figures.figure4 import render_figure4
 
         results = render_figure4(
-            args.analysis_summary, output_dir=args.output_dir,
+            args.analysis_summary,
+            output_dir=relocated_external_directory(args.output_dir, for_write=True),
             mode=FigureMode(args.mode), overwrite=args.overwrite,
         )
         for result in results:
@@ -1135,12 +1137,15 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     if args.command == "render-paper-panels":
         import json
+        from classical_conditioning.external_artifacts import relocated_external_directory
         from classical_conditioning.figures.paper_panels import (
             DEFAULT_TRIALS, run_paper_panels,
         )
 
+        output_dir = args.output_dir if args.plan else relocated_external_directory(
+            args.output_dir, for_write=True)
         report = run_paper_panels(
-            args.project_dir, args.output_dir, figure_set=args.figure_set,
+            args.project_dir, output_dir, figure_set=args.figure_set,
             metric_id=args.metric, delay_fish=args.delay_fish,
             control_fish=args.control_fish,
             trials=tuple(args.trial) if args.trial else DEFAULT_TRIALS,
@@ -1160,7 +1165,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         if args.plan:
             print(json.dumps(report, indent=2))
         else:
-            print(args.output_dir.resolve() / "paper-panel-run.json")
+            print(output_dir.resolve() / "paper-panel-run.json")
         return
 
     if args.command == "compare-legacy-control-flags":

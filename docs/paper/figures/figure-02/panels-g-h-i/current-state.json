@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "figure_id": "fig2",
+  "scope": "G–I presentation only",
+  "panel_ids": [
+    "G",
+    "H",
+    "I"
+  ],
+  "default_display": "draft",
+  "default_display_format": "html-svg-and-legend",
+  "whole_figure_frozen": false,
+  "scientific_selection": {
+    "status": "Existing scientific selections remain authoritative",
+    "records": [
+      {
+        "path": "C:\\Users\\joaquim\\Documents\\ClassicalConditioning\\configs\\paper-figures\\selections\\figure2-G-logmedian-freeze-20261009.json",
+        "sha256": "3fab5e0af9a43c811ef6c5388de7fa38f7de8c431e7696aacdb80ed66b472321",
+        "bytes": 1768
+      }
+    ]
+  },
+  "draft": {
+    "status": "Selected author-locked presentation checkpoint",
+    "working_svg": {
+      "path": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\panels-g-h-i\\versions\\figure-02-ghi-phase-trials-20261206-v1\\figure-2gi.svg",
+      "sha256": "0c14d90c9858ce8c6fd4ddee649ace3047db0109911861adc25ac50a28c2892b",
+      "bytes": 113424
+    },
+    "review": {
+      "path": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\panels-g-h-i\\versions\\figure-02-ghi-phase-trials-20261206-v1\\figure-2gi.html",
+      "sha256": "20eef54d498fc3599814ac9cfe8c0e167e89a7fa2bc7f45b61d51f2e3e495a37",
+      "bytes": 1782
+    },
+    "legend": {
+      "path": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\panels-g-h-i\\versions\\figure-02-ghi-phase-trials-20261206-v1\\legend.md",
+      "sha256": "f8a4777636a55976d588bb5dfac897b27e817bc8752bb209962f257a2feb419d",
+      "bytes": 1374,
+      "panel_ids": [
+        "G",
+        "H",
+        "I"
+      ]
+    },
+    "supplement": {
+      "path": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\panels-g-h-i\\versions\\figure-02-ghi-phase-trials-20261206-v1\\supplement.html",
+      "sha256": "69b14577abb9beb45dbe21155b04236266eeac7961fe6605c4fab8558497736f",
+      "bytes": 1452
+    },
+    "verification": {
+      "path": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\panels-g-h-i\\versions\\figure-02-ghi-phase-trials-20261206-v1\\artwork-verification.json",
+      "sha256": "38bf6a8af7070966ebe8224186c2653c224cdd4244ba682c6c86330c1ab58761",
+      "bytes": 1261
+    }
+  },
+  "presentation_lock": {
+    "path": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\panels-g-h-i\\versions\\figure-02-ghi-phase-trials-20261206-v1\\version-lock.json",
+    "sha256": "de8c87a7905212d3d04aaf4dd4b905d0351035a46c208f4ae444f1a4f07029aa",
+    "bytes": 22050,
+    "status": "locked",
+    "kind": "provisional-presentation-lock",
+    "publication_freeze_completed": false,
+    "future_edits_require_new_version": true,
+    "retain_other_versions": true
+  }
+}

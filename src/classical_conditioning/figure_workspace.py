@@ -14,11 +14,14 @@ import math
 import os
 from pathlib import Path
 import re
+import subprocess
+import sys
 from contextlib import contextmanager
 import tempfile
 import xml.etree.ElementTree as ET
 
 from classical_conditioning.figure_freeze import _transform, _multiply, NUMBER
+from classical_conditioning.protected_storage import require_writable_storage
 
 SVG = 'http://www.w3.org/2000/svg'
 XLINK = 'http://www.w3.org/1999/xlink'
@@ -73,6 +76,7 @@ def bind_loaded_state(snapshot,state,state_bytes,path):
 @contextmanager
 def state_lock(path):
     lock = Path(str(path)+'.lock')
+    require_writable_storage(lock)
     try:
         descriptor = os.open(lock, os.O_CREAT|os.O_EXCL|os.O_WRONLY, 0o600)
     except FileExistsError as error:
@@ -83,13 +87,46 @@ def state_lock(path):
     finally:
         lock.unlink()
 
+def _record_chat_publication(path, previous_digest):
+    """Register a committed figure manifest under its publisher lock."""
+    repo = Path(__file__).resolve().parents[2]
+    if not os.environ.get('CODEX_THREAD_ID') or not path.resolve().is_relative_to(
+            repo / 'docs/paper/figures'):
+        return
+    helper = repo / '.agents/skills/chat-artifact-review/scripts/receipts.py'
+    command = [sys.executable, str(helper), 'record', '--group', 'Figure publication',
+               '--evidence', 'publish_state committed the scoped manifest; inspect its bound members',
+               '--operation', 'modified' if previous_digest else 'created']
+    if previous_digest:
+        command.extend(['--before-sha256', previous_digest])
+    try:
+        subprocess.run([*command, str(path.resolve())], check=True, timeout=30,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    except (OSError, subprocess.SubprocessError) as error:
+        print(f'Figure published; chat receipt pending for {path}: {error}', file=sys.stderr)
+
+
 def publish_state(path, state, snapshot, artifacts=(), evidence_updates=(), removals=()):
     """Exclusive new artifacts; atomic state replacement is the commit point.
 
     All writers must capture/check the same state file. Existing output copies
     are never replaced. On failure, remove only artifacts created by this call.
     """
+    from classical_conditioning.external_artifacts import relocated_external_directory
+    from classical_conditioning.pc_working_storage import on_working_pc
+
     path=Path(path)
+    require_writable_storage(path)
+    artifacts, evidence_updates, removals = list(artifacts), list(evidence_updates), list(removals)
+    if on_working_pc():
+        artifacts = [(relocated_external_directory(p, for_write=True), data) for p, data in artifacts]
+        evidence_updates = [(relocated_external_directory(p, for_write=True), data)
+                            for p, data in evidence_updates]
+        for destination in removals:
+            if relocated_external_directory(destination, for_write=True).resolve() != Path(destination).resolve():
+                raise ValueError(f'Artifact removal must name its exact PC path: {destination}')
+    for destination in [*(p for p, _ in artifacts), *(p for p, _ in evidence_updates), *removals]:
+        require_writable_storage(destination)
     if str(path.resolve()) not in snapshot.hashes:
         raise ValueError('State path must be captured in the starting snapshot')
     created=[];previous={};removed={}
@@ -140,6 +177,7 @@ def publish_state(path, state, snapshot, artifacts=(), evidence_updates=(), remo
                 else:destination.write_bytes(data)
             for item in created:item.unlink()
             raise
+        _record_chat_publication(path, snapshot.hashes[str(path.resolve())])
 
 def _declarations(value):
     result={}

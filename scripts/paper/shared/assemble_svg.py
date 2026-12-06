@@ -51,10 +51,10 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def storage_root(layout: dict, layout_path: Path) -> Path:
+def storage_root(layout: dict, layout_path: Path, *, for_write=False) -> Path:
     configured = layout.get("storage_root")
     if configured:
-        return relocated_external_directory(Path(configured).expanduser()).resolve()
+        return relocated_external_directory(Path(configured).expanduser(), for_write=for_write).resolve()
     return layout_path.resolve().parent
 
 
@@ -216,7 +216,7 @@ def _shared_payload_hash(root):
 
 def _compose(layout_path, layout, inspection):
     """Build in memory from inspected source identities; publication is separate."""
-    asset_base = storage_root(layout, layout_path)
+    asset_base = layout.get('storage_root') or layout_path.resolve().parent
     width, height = layout["canvas"]
     font_family = layout.get("font_family", "DejaVu Sans")
     if width <= 0 or height <= 0:
@@ -369,7 +369,7 @@ def _destination(output_path, inputs, *, suffix=".svg", protect_existing=True):
         mount = Path('/Volumes') / logical.split('/')[2]
         if not os.path.ismount(mount):
             raise FileNotFoundError(f'External destination unavailable: {mount}; no mount will be fabricated')
-    output = relocated_external_directory(Path(output_path).expanduser()).resolve()
+    output = relocated_external_directory(Path(output_path).expanduser(), for_write=True).resolve()
     volume = None
     def external_scope_applies(value):
         nonlocal volume
@@ -696,7 +696,6 @@ def main() -> None:
     built = False
     while True:
         layout = json.loads(args.layout.read_text(encoding="utf-8"))
-        root = storage_root(layout, args.layout)
         output_path = args.output
         font_directory = None
         if args.export and layout.get('font_directory'):

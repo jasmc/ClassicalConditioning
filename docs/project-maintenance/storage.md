@@ -1,8 +1,14 @@
 # External storage and archive procedure
 
-Open `Analysis + Paper/START-HERE.html` on JOAQUIM for all five storage roles. Its figure-library link opens the generated version browser. Follow the linked physical roots when resolving existing records.
+The author's Windows D:\ and the physical volume labelled `paper raw data HDD` are permanently read-only for project work, including via mount aliases. Preserve every file there. Inventory, hashing and reading a source to copy elsewhere are permitted. Keep cleanup plans, temporary files, logs, receipts, restored copies and generated outputs on other volumes.
 
-Permanent media, HTML reviews, numerical payloads and superseded candidate code belong on JOAQUIM. One self-contained review embeds requested versions, legends and provenance; one recorded working SVG per frozen/draft state is permitted by the figure workflow. Temporary previews are removed after verification.
+Before retiring intake staging, check original and recovery plans, event logs, preservation inventories and code that reconstructs per-fish paths. Literal path searches and identical published copies can miss a historical replay dependency. Report that dependency and what a restore would require in the author's disposition question.
+
+On the author's Windows PC, use [the PC project home](<F:/Analysis + Paper/START-HERE.html>) for current work, and [the processed data projects](<F:/Digested Data/>) for the underlying pipeline outputs. The 6 December author decision establishes one working copy on the PC. Move current packages and required dependencies first. Historical-only material on JOAQUIM awaits separate review. A processing or rendering date alone cannot select current science. Keep the SSD source until the destination identity, recoverability, current consumers and normal entry points have been checked. The PC activation pointer under the project home identifies the verified cutover manifest.
+
+The pre-cutover JOAQUIM project home at `Analysis + Paper/START-HERE.html` remains the entry point for historical material. Open its figure library for earlier versions.
+
+Current media, HTML reviews and figure-specific numerical payloads on this PC belong in its figure workspace. Earlier JOAQUIM packages and superseded candidate code keep their historical role until disposition. One self-contained review embeds requested versions, legends and provenance; one recorded working SVG per frozen/draft state is permitted by the figure workflow. Temporary previews are removed after verification.
 
 Editable study/discussion/comparison Markdown also belongs beside its HTML on
 JOAQUIM under the [study-artifact policy](review-artifacts.md). Plans remain in

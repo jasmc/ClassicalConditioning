@@ -86,7 +86,8 @@ document.querySelector('#save').onclick=()=>{const a=document.createElement('a')
 
 
 def external_destination(path):
-    path=Path(path).resolve()
+    from classical_conditioning.external_artifacts import relocated_external_directory
+    path=relocated_external_directory(path, for_write=True).resolve()
     if path.is_relative_to(ROOT) or not path.parent.is_dir():
         raise ValueError('Use an existing explicit external directory')
     if path.exists():
@@ -102,9 +103,13 @@ def main():
     p.add_argument('--review',type=Path);p.add_argument('--evidence',type=Path)
     args=p.parse_args()
     from classical_conditioning.command_provenance import command_sources
+    from classical_conditioning.external_artifacts import relocated_external_path
     from classical_conditioning.figure_workspace import Snapshot, state_lock
     from classical_conditioning.artifacts import artifact_staging, publish_transaction
     from classical_conditioning.figures.layout_frames import POLICY
+    args.svg=relocated_external_path(args.svg)
+    if args.browser_report:
+        args.browser_report=relocated_external_path(args.browser_report)
     snapshot=Snapshot([*command_sources(__file__), *([args.svg, POLICY, COLLECTOR, COLLECTOR.with_name('layout_frames.py'), Path(__file__),
                        *([args.browser_report] if args.browser_report else [])])])
     data=args.svg.read_bytes();outputs=[]

@@ -14,19 +14,18 @@ import json
 from pathlib import Path
 
 from classical_conditioning.command_provenance import command_sources
+from classical_conditioning.external_artifacts import relocated_external_path
 from classical_conditioning.figure_workspace import Snapshot, publish_state, sha
 from classical_conditioning.figures.layout_frames import assess
+from classical_conditioning.operations.candidate_paths import candidate_directory
 from scripts.paper.figure_02.assembly.repair_canvas import GROUPS, transparent_canvases
 from scripts.paper.shared.collection import encode, reference, render
 from scripts.paper.shared.reconcile_saved_draft import authenticated, verify_review
 
 
 def preflight(directory, browser_report, note):
-    directory = Path(directory).resolve()
-    if directory.is_relative_to(_COMMAND_REPOSITORY) or not directory.is_dir():
-        raise ValueError('Use an existing external candidate directory')
-    if directory.is_relative_to('/Volumes') and not Path('/Volumes/JOAQUIM').is_mount():
-        raise ValueError('JOAQUIM unavailable')
+    directory = candidate_directory(directory, existing=True, for_write=False)
+    browser_report = relocated_external_path(browser_report).resolve()
     if not note or not note.strip():
         raise ValueError('Actual saved-artifact visual review note required')
     snapshot = Snapshot(command_sources(__file__))

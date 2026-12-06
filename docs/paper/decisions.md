@@ -1,5 +1,9 @@
 # Consolidated scientific and scope decisions
 
+## Valid processed data for current analyses — 6 December 2026
+
+The author selected the **4 December 2026 pipeline change with the applicable 5 December refinements** as the boundary for valid processed data. For each data-bearing panel or claim, trace the actual input digest to the processing run, pipeline generation and applicable timing, clock and eligibility rules below. A later copy, a new render, a freeze date or a later analysis of an older processed table cannot establish current validity. Mark missing lineage unverified. Preserve older outputs and their exact selections as historical evidence. Raw acquisitions, artwork-only edits and byte-recovery checks have separate roles. This ruling does not authorize removal.
+
 ## Stimulus timing gates — 5 December 2026
 
 Use the authenticated stimulus log for duration and pairing checks. A nominal

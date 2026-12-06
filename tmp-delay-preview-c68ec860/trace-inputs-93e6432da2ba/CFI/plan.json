@@ -1,0 +1,10 @@
+{
+  "inputs": [
+    {
+      "path": "C:\\Users\\joaquim\\Documents\\ClassicalConditioning\\tmp-delay-preview-c68ec860\\trace-inputs-93e6432da2ba\\CFI\\windows.parquet",
+      "sha256": "2c25d1f0bf50b8f6988258d413e7a8a7bc78193504d369cfe82936d6d5bf88b1"
+    }
+  ],
+  "catalog_snapshot": "93e6432da2ba88eeba05b26c2aefdfe873a1f9fc13fe932a6e08d9272bddf024",
+  "assay": "10 s trace"
+}

@@ -271,7 +271,7 @@ def recover(*,receipt_path,receipt_sha256,builder_source,evidence_path,state_pat
 
 
 def build(state_path=STATE,output=None):
-    output=relocated_external_directory(OUTPUT) if output is None else Path(output)
+    output=relocated_external_directory(OUTPUT if output is None else output, for_write=True)
     state,snapshot,figures=resolve(state_path)
     if output.is_relative_to('/Volumes') and not Path('/Volumes/JOAQUIM').is_mount():raise ValueError('JOAQUIM is not mounted')
     if not output.parent.is_dir():raise FileNotFoundError(output.parent)

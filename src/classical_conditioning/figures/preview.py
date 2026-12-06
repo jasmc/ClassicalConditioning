@@ -95,8 +95,11 @@ def retain_preview(manifest_path, output_dir, scope):
         raise ValueError('Unsupported preview manifest')
     destination = candidate_directory(output_dir, existing=True)
     from classical_conditioning.external_artifacts import joaquim_root
-    if not destination.is_relative_to(joaquim_root().resolve()):
-        raise ValueError('Retained previews require an explicit JOAQUIM destination')
+    from classical_conditioning.pc_working_storage import LOGICAL_HOME, pc_destination
+    outputs = pc_destination(LOGICAL_HOME + 'ClassicalConditioning Outputs', write=True)
+    root = outputs or joaquim_root().resolve()
+    if not destination.is_relative_to(root):
+        raise ValueError('Retained previews require an explicit project figure output destination')
     files = []
     for ref in manifest['artifacts']:
         name = Path(ref['path'])

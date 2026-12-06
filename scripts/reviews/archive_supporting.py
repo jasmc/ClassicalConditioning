@@ -77,7 +77,7 @@ def publish(output_root, archive_root, repo, manifest_path, expected_publication
     for number in [1,2,3,4,0]:
         target=outputs/(f'figures/figure-{number:02}/INDEX.html' if number else 'shared/INDEX.html')
         old=target.read_text(encoding='utf8'); match=re.search(r'(<h2>Studies and reading</h2>.*?)<details><summary>All retained files',old,re.S)
-        generated[target]=figure_page(number,model,outputs,reading_html=match[1] if match else '',figure_links=[1,2,3,4])
+        generated[target]=figure_page(number,model,outputs,reading_html=match[1] if match else '',figure_links=[1,2,3,4],repo=repo,bind=snapshot.bind_hashes)
     generated[model_path]=(json.dumps(model,indent=2,ensure_ascii=False)+'\n').encode()
     history=archive/'repository-history/incremental-browser/navigation-originals'
     if not history.is_dir():raise ValueError('Navigation recovery directory unavailable')

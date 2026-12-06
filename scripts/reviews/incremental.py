@@ -6,12 +6,13 @@ import re
 import tempfile
 from contextlib import ExitStack
 from scripts.reviews.versions import Catalogue, figure_page, location
+from scripts.reviews.panel_defaults import home_panel_links
 from classical_conditioning.figure_workspace import Snapshot, sha, publish_state, state_lock
 from classical_conditioning.external_artifacts import normalized_reference, relocated_external_directory, resolve_artifact
 
 
 def build_changed(output_root, archive_root, repo, changed, scopes):
-    outputs=relocated_external_directory(output_root).resolve()
+    outputs=relocated_external_directory(output_root, for_write=True).resolve()
     archive=relocated_external_directory(archive_root).resolve();repo=Path(repo).resolve()
     control=outputs/'review-library/catalogue-publication.json'
     if not control.is_file():raise ValueError('Incremental update requires an explicit full build first')
@@ -91,7 +92,7 @@ def build_changed(output_root, archive_root, repo, changed, scopes):
         for n in figures:
             target=outputs/f'figures/figure-{n:02}/INDEX.html';old=target.read_text(encoding='utf-8')
             match=re.search(r'(<h2>Studies and reading</h2>.*?)<details><summary>All retained files',old,re.S)
-            generated[target]=figure_page(n,model,outputs,reading_html=match[1] if match else '',figure_links=[1,2,3,4])
+            generated[target]=figure_page(n,model,outputs,reading_html=match[1] if match else '',figure_links=[1,2,3,4],repo=repo,bind=snapshot.bind_hashes)
         generated[model_path]=(json.dumps(model,indent=2,ensure_ascii=False)+'\n').encode()
         home=outputs/'START-HERE.html'
         generated[home]=re.sub(r'\d+ source-bound artwork views; \d+ recorded coverage exceptions',
@@ -249,7 +250,7 @@ def reconcile_browser(output_root, archive_root, repo, classification, transitio
     """Publish an explicit, hash-bound browser reconciliation without replacing old IDs."""
     from scripts.reviews.versions import source_files, GENERATED
     from scripts.reviews.ordered_library import verify_package
-    outputs=relocated_external_directory(output_root).resolve()
+    outputs=relocated_external_directory(output_root, for_write=True).resolve()
     archive=relocated_external_directory(archive_root).resolve();repo=Path(repo).resolve()
     control=outputs/'review-library/catalogue-publication.json'
     prior_raw=control.read_bytes()
@@ -356,7 +357,7 @@ def reconcile_browser(output_root, archive_root, repo, classification, transitio
             target=outputs/(f'figures/figure-{number:02}/INDEX.html' if number else 'shared/INDEX.html')
             old=target.read_text(encoding='utf8')
             match=re.search(r'(<h2>Studies and reading</h2>.*?)<details><summary>All retained files',old,re.S)
-            generated[target]=figure_page(number,model,outputs,reading_html=match[1] if match else '',figure_links=[1,2,3,4])
+            generated[target]=figure_page(number,model,outputs,reading_html=match[1] if match else '',figure_links=[1,2,3,4],repo=repo,bind=snapshot.bind_hashes)
         generated[model_path]=(json.dumps(model,indent=2,ensure_ascii=False)+'\n').encode()
         home=outputs/'START-HERE.html'
         generated[home]=re.sub(r'\d+ source-bound artwork views; \d+ recorded coverage exceptions',
@@ -398,13 +399,16 @@ def reconcile_browser(output_root, archive_root, repo, classification, transitio
 
 def republish_pages(output_root, archive_root, repo):
     """Regenerate viewer pages from the unchanged, authenticated model only."""
-    outputs=Path(output_root).resolve(); archive=Path(archive_root).resolve(); repo=Path(repo).resolve()
+    outputs=relocated_external_directory(output_root, for_write=True).resolve()
+    archive=Path(archive_root).resolve(); repo=Path(repo).resolve()
     control=outputs/'review-library/catalogue-publication.json'
     control_raw=control.read_bytes(); publication=json.loads(control_raw)
     model_path=outputs/publication['versions']['path']; model_raw=model_path.read_bytes()
     if sha(model_raw)!=publication['versions']['sha256']:raise ValueError('Version model changed')
     model=json.loads(model_raw)
     targets={outputs/(f'figures/figure-{n:02}/INDEX.html' if n else 'shared/INDEX.html'):n for n in [1,2,3,4,0]}
+    home = outputs / 'START-HERE.html'
+    targets[home] = None
     recorded={outputs/r['path']:r['sha256'] for r in publication['generated_pages']}
     if not set(targets).issubset(recorded):raise ValueError('Viewer pages missing from publication')
     locations=repo/'records/repository-archive/verified-artifact-locations.json'
@@ -412,7 +416,8 @@ def republish_pages(output_root, archive_root, repo):
     selected_inputs=[selection_inputs(n,repo) for n in [1,2,3,4]]
     selection_files=[p for states,records in selected_inputs for p in [*states,*records.values()]]
     bindings=[control,model_path,locations,Path(__file__),Path(__file__).with_name('versions.py'),
-              Path(__file__).with_name('frozen_navigation.py'),repo/'records/frozen-analyses/selections.md',*selection_files,*targets]
+              Path(__file__).with_name('frozen_navigation.py'),Path(__file__).with_name('panel_defaults.py'),
+              Path(__file__).with_name('legacy_exports.py'),repo/'records/frozen-analyses/selections.md',*selection_files,*targets]
     snapshot=Snapshot(bindings)
     snapshot.bind_hashes({str(control.resolve()):sha(control_raw),str(model_path.resolve()):sha(model_raw),
                           **{str(p.resolve()):recorded[p] for p in targets}})
@@ -425,7 +430,8 @@ def republish_pages(output_root, archive_root, repo):
     for target,number in targets.items():
         old=target.read_bytes()
         match=re.search(r'(<h2>Studies and reading</h2>.*?)<details><summary>All retained files',old.decode('utf-8'),re.S)
-        generated[target]=figure_page(number,model,outputs,reading_html=match[1] if match else '',figure_links=[1,2,3,4])
+        generated[target] = (home_panel_links(old) if target == home else
+                             figure_page(number,model,outputs,reading_html=match[1] if match else '',figure_links=[1,2,3,4],repo=repo,bind=snapshot.bind_hashes))
         if generated[target]==old:
             del generated[target]
             continue
@@ -444,6 +450,8 @@ def republish_pages(output_root, archive_root, repo):
         target=outputs/row['path']
         if target in generated:row['sha256']=sha(generated[target])
     generated[locations]=(json.dumps(registry,indent=2)+'\n').encode()
+    if home in generated:
+        publication['html_sha256'] = sha(generated[home])
     with state_lock(outputs/'review-library/browser-publication'):
         publish_state(control,publication,snapshot,artifacts=artifacts,evidence_updates=list(generated.items()))
     return {'status':'published','pages':len(generated)-1,'model_sha256':sha(model_raw)}

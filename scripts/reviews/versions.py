@@ -14,6 +14,8 @@ import os
 from pathlib import Path
 import re
 import zipfile
+from scripts.reviews.legacy_exports import LEGACY_EXPORTS_JS
+from scripts.reviews.panel_defaults import panel_defaults
 from urllib.parse import unquote, unquote_to_bytes, urlsplit, quote
 from classical_conditioning.external_artifacts import (
     REPOSITORY, joaquim_root, normalized_reference, resolve_artifact, relocated_external_directory,
@@ -556,6 +558,9 @@ button:disabled{opacity:.45;cursor:default}.version-buttons{max-height:220px;ove
 #artwork img{display:block;max-width:100%;height:auto;margin:auto}#artwork iframe{width:100%;height:78vh;border:0}
 #legend{white-space:pre-wrap;max-width:100ch}#status{font-size:.9em;color:#46595c}
 details{margin:16px 0}summary{cursor:pointer}small{overflow-wrap:anywhere}input{padding:8px;max-width:90%;width:500px}
+#current-panels{overflow-x:auto}#current-panels table{width:100%;border-collapse:collapse;background:white}
+#current-panels th,#current-panels td{border-bottom:1px solid #d4d8d5;padding:.6em;text-align:left;vertical-align:top}
+#current-panels th{white-space:nowrap}#current-panels pre{max-height:24em;overflow:auto}#current-panels tr:target{background:#fff1c7}
 [hidden]{display:none!important}li{margin:.5em 0}@media(max-width:700px){main{padding:12px}.workspace{padding:12px}.version-buttons{max-height:170px}}
 @media print{.controls,nav,details{display:none}.workspace{border:0;padding:0}body{background:white}#artwork img{width:auto;max-width:100%}}
 """
@@ -572,7 +577,7 @@ function button(label,pressed,action){const b=document.createElement('button');b
 function category(v){return view==='all'||(view==='working'?v.selected:view==='retained'?!v.selected&&v.role==='version':v.role!=='version');}
 function available(){return data.versions.filter(v=>v.scope===scope&&v.family===family&&category(v));}
 function setView(id){view=id;const candidates=data.versions.filter(v=>v.scope===scope&&category(v));if(!candidates.some(v=>v.family===family))family=candidates[0]?.family||'';if(!selected||!candidates.some(v=>v.id===selected.id&&v.family===family))selected=candidates.find(v=>v.family===family)||null;search.value='';render();}
-function filtered(){const q=search.value.trim().toLowerCase();return available().filter(v=>(v.label+' '+displayLabel(v.label)+' '+v.family+' '+displayLabel(v.family)+' '+v.status).toLowerCase().includes(q));}
+function filtered(){const q=search.value.trim().toLowerCase();return available().filter(v=>(v.id+' '+v.label+' '+displayLabel(v.label)+' '+v.family+' '+displayLabel(v.family)+' '+v.status).toLowerCase().includes(q));}
 function versionLabel(v){const label=displayLabel(v.label);const count=available().filter(x=>displayLabel(x.label)===label).length;return label+(count>1?' · '+v.format+' · '+v.id.slice(0,8):'')+(v.selected?' · working':'');}
 function link(text,href,download=false){const a=document.createElement('a');a.textContent=text;a.href=href;if(download)a.setAttribute('download','');return a;}
 function address(){const p=new URLSearchParams({scope,family});if(selected)p.set('version',selected.id);const hash='#'+p.toString();if(location.hash!==hash)history.pushState(null,'',hash);}
@@ -580,8 +585,8 @@ function render(push=true){
  document.getElementById('view-filter').replaceChildren(...[['all','All versions'],['working','Working views'],['retained','Retained versions'],['supporting','Supporting and reference views']].map(([id,label])=>button(label,id===view,()=>setView(id))));
  scopes.replaceChildren(...data.scopes.map(s=>button(s.label,s.id===scope,()=>chooseScope(s.id))));
  const fs=[...new Set(data.versions.filter(v=>v.scope===scope&&category(v)).map(v=>v.family))];
- families.replaceChildren(...fs.map(f=>button(displayLabel(f)+(data.versions.some(v=>v.scope===scope&&v.family===f&&v.selected)?' · working':''),f===family,()=>{family=f;selected=available().find(v=>v.selected)||available()[0]||null;search.value='';render();})));
- versions.replaceChildren(...filtered().map(v=>{const b=button(versionLabel(v),selected?.id===v.id,()=>{selected=v;render();});b.dataset.version=v.id;return b;}));
+ families.replaceChildren(...fs.map(f=>button(familyLabel(data.figure,scope,f,data.versions)+(data.versions.some(v=>v.scope===scope&&v.family===f&&v.selected)?' · working':''),f===family,()=>{family=f;selected=available().find(v=>v.selected)||available()[0]||null;search.value='';render();})));
+ renderVersionChoices(versions,data.figure,scope,family,filtered(),search.value,v=>{const b=button(versionLabel(v),selected?.id===v.id,()=>{selected=v;render();});b.dataset.version=v.id;return b;});
  art.replaceChildren();sources.replaceChildren();legend.textContent='';
  related.replaceChildren(...(data.scopes.find(s=>s.id===scope)?.related||[]).map(s=>button('Open joint '+data.scopes.find(x=>x.id===s).label,false,()=>chooseScope(s))));
  if(selected){
@@ -612,6 +617,8 @@ current.onclick=()=>{view='all';selected=data.versions.find(v=>v.scope===scope&&
 search.oninput=()=>render(false);
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowRight'?1:-1);}});
 function restore(){view='all';search.value='';const p=new URLSearchParams(location.hash.slice(1));scope=data.scopes.some(s=>s.id===p.get('scope'))?p.get('scope'):(data.scopes[0]?.id||'assembly');
+ const archive=document.getElementById('saved-versions');if(archive&&(p.has('scope')||p.has('version')))archive.open=true;
+ if(location.hash.startsWith('#science-')){const record=document.getElementById(location.hash.slice(1));if(record)record.open=true;}
  const vs=data.versions.filter(v=>v.scope===scope),wanted=vs.find(v=>v.id===p.get('version'));
  selected=wanted||(!p.has('family')?vs.find(v=>v.selected):null)||null;
  family=selected?.family||(vs.some(v=>v.family===p.get('family'))?p.get('family'):vs[0]?.family||'');render(false);}
@@ -626,7 +633,7 @@ def scope_label(value):
     return 'Shared work and references'
 
 
-def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=()):
+def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=(), repo=None, bind=None):
     page_path=outputs/f'figures/figure-{number:02}/INDEX.html' if number else outputs/'shared/INDEX.html'
     def url(path):
         reference = normalized_reference(path)
@@ -694,15 +701,34 @@ def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=())
     encoded=json.dumps(metadata,ensure_ascii=False).replace('<','\\u003c')
     page_title='Figure '+str(number) if number else 'Shared and reference artwork'
     from scripts.reviews.frozen_navigation import frozen_navigation
+    panel_html = panel_defaults(number, repo, url, bind) if repo is not None else ''
+    browse_open = '' if panel_html else ' open'
     content=f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{page_title} · versions and panels</title><style>{BROWSER_CSS}</style>
 <main><nav><a href="{url(outputs/'START-HERE.html')}">All figures</a> · {nav}</nav><h1>{page_title}</h1>
-<p>Choose a scope, family and saved version. Working views are marked; retained versions and supporting or reference views can be filtered separately. Original labels are searchable and shown with the sources. Current artwork remains controlled by scoped repository state.</p>
+{panel_html}<details id="saved-versions"{browse_open}><summary>Browse saved versions and frozen artwork</summary>
 {frozen_navigation(number,catalogue['versions'],REPOSITORY,url)}
 <div class="controls"><div id="scopes" class="buttons" role="group" aria-label="Figure scope"></div><div id="families" class="buttons" role="group" aria-label="Version family"></div>
 <div id="view-filter" class="buttons" role="group" aria-label="Working and retained versions"></div><label>Find a version <input id="search" type="search"></label><div id="versions" class="buttons version-buttons" role="group" aria-label="Saved versions"></div>
 <button id="previous" type="button">Previous version</button> <button id="next" type="button">Next version</button> <button id="current" type="button">Selected working view</button> <small id="count" aria-live="polite"></small></div>
 <div id="related" class="buttons" aria-label="Related joint-panel versions"></div><section class="workspace" aria-label="Selected version"><h2 id="version-title"></h2><p id="status"></p><div id="artwork"></div><h3>Associated legend / saved context</h3><div id="legend"></div><details><summary>Original and downloads</summary><p id="sources"></p></details></section>
-{reading_html}<details><summary>All retained files for this figure</summary><ul>{''.join(inventory)}</ul></details>
+</details>{reading_html}<details><summary>All retained files for this figure</summary><ul>{''.join(inventory)}</ul></details>
 <details><summary>Coverage and documented gaps ({len(issues)} exceptions)</summary><ul>{gap_html}{''.join(issues)}</ul><p><a href="{url(outputs/'review-library/versions.json')}">Complete version and source inventory</a></p></details>
-<script type="application/json" id="version-catalogue">{encoded}</script><script>{BROWSER_JS}</script></main></html>'''
-    return content.encode()
+<script type="application/json" id="version-catalogue">{encoded}</script><script>{LEGACY_EXPORTS_JS}{BROWSER_JS}</script></main></html>'''
+    raw = content.encode()
+    # Keep a PC-only navigation overlay when the normal library is rebuilt.
+    # The source model is unchanged and non-Windows hosts retain legacy output.
+    if number in (1, 2, 3, 4):
+        from classical_conditioning.pc_working_storage import on_working_pc, activation, PC_HOME
+        if on_working_pc():
+            enrollment = activation()
+            if enrollment is not None:
+                from scripts.reviews.pc_browser_repair import repair
+                pointer = PC_HOME / '.pc-working-storage.json'
+                pointer_raw = pointer.read_bytes()
+                manifest = PC_HOME / json.loads(pointer_raw)['manifest']
+                manifest_raw = manifest.read_bytes()
+                if bind is not None:
+                    bind({str(pointer.resolve()): hashlib.sha256(pointer_raw).hexdigest(),
+                          str(manifest.resolve()): hashlib.sha256(manifest_raw).hexdigest()})
+                raw = repair(raw, [row['relative_path'] for row in json.loads(manifest_raw)['files']])
+    return raw

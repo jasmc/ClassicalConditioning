@@ -1,0 +1,180 @@
+"""Build the Windows current-work gateway from the existing scoped selections.
+
+Run only after copying and verifying the intended packages. The gateway is
+create-only: an existing landing page is never overwritten. The copied layout
+must mirror the project-home-relative layout on JOAQUIM. A matching F: copy is
+linked only after its bytes match the authenticated source; otherwise the link
+continues to the retained source on JOAQUIM.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html
+import json
+import os
+import tempfile
+from pathlib import Path
+from urllib.parse import quote
+
+from classical_conditioning.external_artifacts import resolve_artifact
+from classical_conditioning.figure_workspace import state_lock
+from scripts.reviews.panel_defaults import PANELS, panel_defaults
+
+REPO = Path(__file__).resolve().parents[2]
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def build(home, source, repo=REPO):
+    home, source, repo = map(lambda p: Path(p).resolve(), (home, source, repo))
+    bindings = {}
+    routes = {}
+
+    def bind(entries):
+        for path, digest in entries.items():
+            previous = bindings.setdefault(Path(path), digest)
+            if previous != digest:
+                raise ValueError(f'Conflicting identities: {path}')
+
+    def url(path):
+        path = Path(path).resolve()
+        try:
+            old_path = source / path.relative_to(home)
+        except ValueError:
+            old_path = None
+        if old_path is not None and old_path.is_file() and path.is_file():
+            if sha(old_path) != sha(path):
+                raise ValueError(f'Copied file differs from source: {path}')
+            bind({str(old_path): sha(old_path), str(path): sha(path)})
+            routes[str(old_path).replace('\\', '/')] = str(path).replace('\\', '/')
+        try:
+            candidate = home / path.relative_to(source)
+        except ValueError:
+            candidate = None
+        if candidate is not None and candidate.is_file():
+            if sha(candidate) != sha(path):
+                raise ValueError(f'Copied file differs from source: {candidate}')
+            bind({str(candidate): sha(candidate)})
+            routes[str(path).replace('\\', '/')] = str(candidate).replace('\\', '/')
+            path = candidate
+        try:
+            relative = os.path.relpath(path, home).replace('\\', '/')
+        except ValueError:
+            return path.as_uri()
+        return quote(relative, safe='/')
+
+    panels = ''
+    for n in PANELS:
+        try:
+            panels += f'<h2>Figure {n}</h2>' + panel_defaults(n, repo, url, bind)
+        except FileNotFoundError:
+            panels += f'<h2>Figure {n}</h2><p>Some historical selection evidence is unavailable while JOAQUIM is disconnected.</p>'
+    library = repo / 'docs/paper/figures/review-library.json'
+    raw = library.read_bytes()
+    bind({str(library): hashlib.sha256(raw).hexdigest()})
+    studies = []
+    for group in json.loads(raw)['groups']:
+        for entry in group['entries']:
+            if entry.get('storage') != 'outputs' or '/studies/' not in entry.get('path', ''):
+                continue
+            if not entry.get('sha256'):
+                continue
+            ref = source / 'ClassicalConditioning Outputs' / entry['path']
+            try:
+                path = resolve_artifact(ref, repo=repo, expected_sha256=entry['sha256'])
+            except FileNotFoundError:
+                studies.append(f'<li>{html.escape(entry["title"])} — historical item unavailable while JOAQUIM is disconnected.</li>')
+                continue
+            bind({str(path): entry['sha256']})
+            studies.append(f'<li><a href="{html.escape(url(path), quote=True)}">'
+                           f'{html.escape(entry["title"])}</a> — {html.escape(entry["status"])}</li>')
+    catalogue = source / 'Maintenance/repository-history/2026-12-06-cross-drive-catalogue/index.html'
+    copied_catalogue = home / 'Maintenance/repository-history/2026-12-06-cross-drive-catalogue/index.html'
+    catalogue_input = catalogue if catalogue.is_file() else copied_catalogue
+    if not catalogue_input.is_file():
+        raise FileNotFoundError(catalogue_input)
+    bind({str(catalogue_input): sha(catalogue_input)})
+    pc_catalogue = home / 'Maintenance/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html'
+    data = home.parent / 'Digested Data'
+    if not data.is_dir():
+        raise FileNotFoundError(data)
+    recent = [
+        ('Figure 2 latest pipeline review · 7 cleared fish / 8 memberships', home / 'ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-latest-pipeline-20261206-v1/Figure-2.html'),
+        ('Figure 3 Delay expression review', home / 'ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html'),
+        ('Figure 1 December example review', data / 'behavioral-reanalysis-review-20261204/figure-01-example-20261204/index.html'),
+    ]
+    recent_links = []
+    for label, path in recent:
+        if not path.is_file():
+            raise FileNotFoundError(path)
+        bind({str(path): sha(path)})
+        recent_links.append(f'<li><a href="{html.escape(url(path), quote=True)}">{html.escape(label)}</a></li>')
+    for path, digest in bindings.items():
+        if not path.is_file() or sha(path) != digest:
+            raise ValueError(f'Source changed during landing build: {path}')
+    page = f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analysis + Paper · current work</title>
+<style>body{{max-width:90rem;margin:2rem auto;padding:0 1rem;font:1rem/1.5 system-ui;color:#183037}}a{{color:#075968}}table{{border-collapse:collapse;width:100%}}td,th{{border:1px solid #ccd8d8;padding:.5rem;text-align:left;vertical-align:top}}section{{overflow-x:auto}}details pre{{white-space:pre-wrap}}</style>
+<h1>Analysis + Paper · current work</h1><p>Windows entry point. The selections and scientific decisions remain in the project records. Copies on F: are linked only when their bytes match the authenticated retained source. Historical versions and recovery remain on JOAQUIM.</p>
+<nav><a href="#panels">Current panels</a> · <a href="#studies">Studies</a> · <a href="{html.escape(url(data), quote=True)}">Processed data on F:</a> · <a href="{html.escape(url(pc_catalogue), quote=True)}">Dated cross-drive catalogue</a> · <a href="{html.escape(catalogue.as_uri(), quote=True)}">Original catalogue on J:</a></nav>
+<section><h2>Recent reviews</h2><ul>{''.join(recent_links)}</ul></section><main id="panels">{panels}</main><section id="studies"><h2>Studies and comparisons</h2><ul>{''.join(studies)}</ul></section></html>'''
+    return page.encode('utf-8'), routes, catalogue_input
+
+
+def pc_catalogue(source, routes):
+    """Keep the dated payload untouched; rebase only verified copied links."""
+    raw = Path(source).read_text(encoding='utf-8')
+    needle = "function link(e,p,label){const a=document.createElement('a');"
+    replacement = ('const pcRoutes=' + json.dumps(routes, ensure_ascii=True) + ';\n' +
+                   "function link(e,p,label){p=pcRoutes[p]||p;const a=document.createElement('a');")
+    if raw.count(needle) != 1:
+        raise ValueError('Unrecognized historical catalogue reader')
+    raw = raw.replace(needle, replacement)
+    old = "entry.href='../../../ClassicalConditioning%20Outputs/'+folder+'/INDEX.html#'"
+    new = "entry.href='file:///J:/Analysis%20%2B%20Paper/ClassicalConditioning%20Outputs/'+folder+'/INDEX.html#'"
+    if raw.count(old) != 1:
+        raise ValueError('Unrecognized historical artwork navigation')
+    return raw.replace(old, new).encode('utf-8')
+
+
+def create_atomic(destination, content):
+    descriptor, temporary = tempfile.mkstemp(prefix='.landing-', dir=destination.parent)
+    try:
+        with os.fdopen(descriptor, 'wb') as stream:
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        # Hard-link creation fails if the destination already exists.
+        os.link(temporary, destination)
+    finally:
+        os.unlink(temporary)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--home', type=Path, required=True)
+    parser.add_argument('--source', type=Path, required=True)
+    parser.add_argument('--publish', action='store_true', help='Create START-HERE.html; never replace an existing file')
+    args = parser.parse_args()
+    if args.publish:
+        destination = args.home / 'START-HERE.html'
+        with state_lock(destination):
+            if destination.exists():
+                raise FileExistsError(destination)
+            page, routes, source_catalogue = build(args.home, args.source)
+            target_catalogue = args.home / 'Maintenance/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html'
+            if sha(source_catalogue) != sha(target_catalogue.with_name('index.html')):
+                raise ValueError('Copied dated catalogue differs from retained original')
+            reader = pc_catalogue(source_catalogue, routes)
+            create_atomic(target_catalogue, reader)
+            create_atomic(destination, page)
+    else:
+        page, routes, source_catalogue = build(args.home, args.source)
+        pc_catalogue(source_catalogue, routes)
+    print(f'Validated {len(page)} bytes' + (' and created landing page' if args.publish else '; not published'))
+
+
+if __name__ == '__main__':
+    main()

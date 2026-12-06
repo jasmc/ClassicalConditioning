@@ -1,0 +1,21 @@
+{
+  "model": "phase-powell",
+  "numerical_status": "ok",
+  "hessian_ok": true,
+  "fixed_covariance_positive": true,
+  "aic": -3387.4715579835283,
+  "bic": -3211.3881066448625,
+  "log_likelihood": 1722.7357789917642,
+  "fixed_coefficients": 25,
+  "residual_skewness": -0.5244325851678648,
+  "residual_excess_kurtosis": 12.14920397689359,
+  "median_true_adjacent_lag1": 0.09776940708585152,
+  "residual_sd_by_condition_phase": {
+    "('control', 'Pre')": 0.1290116854221999,
+    "('control', 'Train')": 0.14549341861525142,
+    "('control', 'Test')": 0.13965237863378704,
+    "('trace', 'Pre')": 0.13639241878751926,
+    "('trace', 'Train')": 0.13213013483587333,
+    "('trace', 'Test')": 0.10946159862477872
+  }
+}

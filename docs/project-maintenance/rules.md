@@ -54,6 +54,8 @@ For a requested claim check, use the [output-review checklist](../running-analys
 
 The project skills are [paper-figures](../../.agents/skills/paper-figures/SKILL.md) for artwork and [analysis-review-guide](../../.agents/skills/analysis-review-guide/SKILL.md) for requested substantial study artifacts. Routine explanations stay in the reply. Plans follow the [plan lifecycle](../../Plans/README.md#placement-and-lifecycle).
 
+Use [chat-artifact-review](../../.agents/skills/chat-artifact-review/SKILL.md) to record generated deliverables and review one chat's cleanup groups against the catalogue and current consumers.
+
 ## Routine checks
 
 From the repository root, with the [locked project environment](storage.md#host-configuration-and-verification) activated:

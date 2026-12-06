@@ -1,0 +1,14 @@
+{
+  "1": [{
+    "panels": "DEFGH",
+    "label": "4 December example review (Windows F:)",
+    "windows_path": "F:/Digested Data/behavioral-reanalysis-review-20261204/figure-01-example-20261204/index.html",
+    "sha256": "a9c11123fc4b60ad7b9df649fef5410946ce288cdd740499de7767ccd152979b"
+  }],
+  "2": [{
+    "panels": "BEHCFI",
+    "label": "6 December alternative Trace reanalysis",
+    "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-trace-reanalysis-20261206-93e6432da2ba/figure.html",
+    "sha256": "a6ca3b077ae168f206c23eca00a842f3688ae0273e73812b8e60d3ff98d3a660"
+  }]
+}

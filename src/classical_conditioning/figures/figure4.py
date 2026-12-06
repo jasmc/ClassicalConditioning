@@ -132,6 +132,8 @@ def render_figure4(
     """Render main and supplementary figures only from authenticated saved tables."""
     if mode == FigureMode.INTERACTIVE:
         raise ValueError("Figure 4 supports static PNG or publication SVG/PDF.")
+    from classical_conditioning.external_artifacts import relocated_external_path
+    analysis_summary = relocated_external_path(analysis_summary).resolve()
     summary, tables = load_figure4_analysis(analysis_summary)
     groups = tables["group-bins"]
     flow = tables["sample-flow"]
