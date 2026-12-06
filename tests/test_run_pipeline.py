@@ -52,6 +52,29 @@ class PipelineRunConfigTests(unittest.TestCase):
             encoding="utf-8",
         )
 
+    def test_observation_partial_precision_completes_and_resumes_without_cohort(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); raw = root / "raw"; raw.mkdir()
+            self._write_two_trial_raw_fixture(raw)
+            protocol = next(raw.glob("*stim control.txt"))
+            protocol.write_text(protocol.read_text(encoding="utf-8").replace(
+                "Type Beg End\n", "Type Beg End\nReinforcer 1E5 160100\n"), encoding="utf-8")
+            config_path = root / "run.json"
+            config_path.write_text(json.dumps({"raw_dir": str(raw), "save_dir": str(root / "save"),
+                "experiment": "allDelay", "analysis_id": "partial-observation",
+                "observation_only": True, "show_progress": False}), encoding="utf-8")
+            config = load_pipeline_run_config(config_path)
+            run_pipeline(config)
+            summary_path = root / "save" / "Metadata" / "partial-observation_candidate-grid700-runner_manifest.json"
+            first = json.loads(summary_path.read_text())
+            self.assertEqual(first["status"], "complete_observation_partial")
+            self.assertEqual(first["steps"]["observation"]["cohort_comparison"], "skipped")
+            run_pipeline(config)
+            resumed = json.loads(summary_path.read_text())
+            self.assertEqual(resumed["status"], "complete_observation_partial")
+            self.assertEqual(resumed["steps"]["20260101_01"]["trial-outcomes"], "existing")
+            self.assertNotIn("cohort", resumed["steps"])
+
     def test_loads_valid_config(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             raw = Path(temporary) / "raw"
@@ -488,6 +511,11 @@ class PipelineRunConfigTests(unittest.TestCase):
                 "recording_id": "20260101_01", "recording_name": "fixture-delay",
                 "condition_id": "delay", "status": "COMPLETE",
             }]}
+
+            qc = save / "Quality checks" / "20260101_01"
+            qc.mkdir(parents=True)
+            (qc / "grid700_preprocessing_summary.json").write_text(json.dumps({
+                "capture_clock": {"alignment": {"status": "available"}}}), encoding="utf-8")
 
             def candidate(*_args: object, **kwargs: object) -> SimpleNamespace:
                 callback = kwargs["on_stage_ready"]

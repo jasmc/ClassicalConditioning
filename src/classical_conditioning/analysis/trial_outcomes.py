@@ -242,7 +242,7 @@ def aggregate_trial_outcomes(
 
     relevant = protocol.loc[
         protocol["Type"].astype(str).isin(event_types)
-    ].sort_values("Beg", kind="stable")
+    ].sort_values("SourceOrder" if "SourceOrder" in protocol else "Beg", kind="stable")
     valid = movement["valid"].to_numpy(dtype=bool)
     moving = movement["moving"].to_numpy(dtype=bool)
     bout_ids = movement["bout_id"].to_numpy(dtype=np.int64)
@@ -268,10 +268,10 @@ def aggregate_trial_outcomes(
             status = getattr(event, "GridOnsetStatus", None)
             if status is None:
                 status, _ = event_edge_status(frame_ids, time_ms, event_start - epoch_ms)
-            if int(event.End) <= event_start:
-                missing_alignment = "invalid_logged_event_interval"
-            elif status != "supported":
+            if status != "supported":
                 missing_alignment = f"stimulus_onset_{status}"
+            elif int(event.End) <= event_start:
+                missing_alignment = "invalid_logged_event_interval"
         if missing_alignment is None:
             baseline = event_slice(event_start, config.baseline_window_s)
             response = event_slice(event_start, config.response_window_s)
@@ -426,6 +426,7 @@ def _verify_inputs(
     recording_id: str,
     *,
     metric_recipe: str = CAPTURE_METRIC_RECIPE,
+    allow_partial_observation: bool = False,
 ) -> tuple[str, Path, Path, Path, dict[str, str], CandidateMetricSource]:
     # Authenticate the metric and movement artifacts before deriving trial-level
     # outcomes from them.
@@ -496,7 +497,7 @@ def _verify_inputs(
     if source.metric_recipe == CAPTURE_METRIC_RECIPE:
         from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import verify_capture_metric_clock
 
-        clock = verify_capture_metric_clock(project_dir, recording_id, candidate_summary, require_alignment=True, movement_summary=movement_summary)
+        clock = verify_capture_metric_clock(project_dir, recording_id, candidate_summary, require_alignment=True, movement_summary=movement_summary, allow_partial_observation=allow_partial_observation)
         if movement_summary.get("capture_clock") != clock:
             raise ArtifactIntegrityError("Movement and metric artifacts use different capture clocks.")
         capture_clock = {"capture_alignment": clock["alignment"]["sha256"],
@@ -525,6 +526,7 @@ def verify_candidate_trial_outcomes(
     recording_id: str,
     *,
     metric_recipe: str = CAPTURE_METRIC_RECIPE,
+    allow_partial_observation: bool = False,
 ) -> VerifiedArtifactSet:
     """Authenticate trial outputs and bind them to current upstream artifacts."""
     project_dir = project_dir.resolve()
@@ -566,6 +568,7 @@ def verify_candidate_trial_outcomes(
         project_dir,
         recording_id,
         metric_recipe=metric_recipe,
+        allow_partial_observation=allow_partial_observation,
     )
     if verified.summary.get("inputs") != current_inputs:
         raise ArtifactIntegrityError(
@@ -583,6 +586,7 @@ def build_candidate_trial_outcomes(
     config: TrialOutcomeConfig | None = None,
     metric_recipe: str = CAPTURE_METRIC_RECIPE,
     overwrite: bool = False,
+    allow_partial_observation: bool = False,
 ) -> TrialOutcomeResult:
     """Publish exact candidate trial outcomes and coverage."""
     expected_config = trial_outcome_config_for_experiment(experiment_name)
@@ -604,6 +608,7 @@ def build_candidate_trial_outcomes(
         project_dir,
         recording_id,
         metric_recipe=metric_recipe,
+        allow_partial_observation=allow_partial_observation,
     )
     identity = parse_recording_identity(
         recording_name,

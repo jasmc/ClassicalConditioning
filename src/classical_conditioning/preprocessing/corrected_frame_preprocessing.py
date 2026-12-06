@@ -28,7 +28,7 @@ from classical_conditioning.preprocessing.frame_clock import (
     CaptureClockUnavailable,
     event_alignment,
     fit_native_capture_clock,
-    stimulus_timestamp_resolution,
+    stimulus_timestamp_resolution, stimulus_event_precision,
 )
 
 from classical_conditioning.preprocessing.uniform_tracking_grid import (
@@ -430,8 +430,9 @@ def build_corrected_preprocessing(
                 raise CaptureClockUnavailable("Raw stimulus log changed during precision verification.")
     if event_resolution is None:
         alignment_issues.append("stimulus_timestamp_precision_unavailable")
-    elif any(not (0 < event_resolution.get(name, 0) <= 1) for name in ("Beg", "End")):
-        alignment_issues.append("stimulus_timestamp_precision_coarser_than_ms")
+    coarse_precision = event_resolution is not None and any(
+        not (0 < event_resolution.get(name, 0) <= 1) for name in ("Beg", "End")
+    )
 
     frames_path = source_dir / ARTIFACT_NAME
     summary_path = (
@@ -458,6 +459,17 @@ def build_corrected_preprocessing(
     alignment_issues.extend(clock.epoch_issues)
 
     protocol = pq.read_table(protocol_path).to_pandas()
+    event_precision = None
+    if coarse_precision:
+        raw_path = Path(raw_protocol["path"])
+        try:
+            if not raw_path.is_file() or _sha256_file(raw_path) != raw_protocol["sha256"]:
+                raise ValueError("Raw stimulus log unavailable or changed.")
+            event_precision = stimulus_event_precision(raw_path, protocol)
+            if _sha256_file(raw_path) != raw_protocol["sha256"]:
+                raise ValueError("Raw stimulus log changed during precision verification.")
+        except (ValueError, OSError, ArithmeticError, IndexError, KeyError):
+            alignment_issues.append("stimulus_timestamp_precision_coarser_than_ms")
     if "camera_absolute_epoch_reversal" in clock.epoch_issues:
         arrival_protocol_timing = {"status": "unavailable", "reason": "camera_absolute_epoch_reversal"}
     else:
@@ -600,13 +612,13 @@ def build_corrected_preprocessing(
         alignment = event_alignment(
             protocol, ids, clock.offsets(ids), clock.epoch_ms,
             cs_baseline_start_ms=-15_000, cs_response_end_ms=response_end_ms,
-            alignment_issues=tuple(alignment_issues),
+            alignment_issues=tuple(alignment_issues), event_precision=event_precision,
         )
         grid_ids = np.concatenate(output_ids)
         grid_edges = event_alignment(
             protocol, grid_ids, grid_ids * GRID_INTERVAL_MS, clock.epoch_ms,
             cs_baseline_start_ms=-15_000, cs_response_end_ms=response_end_ms,
-            alignment_issues=tuple(alignment_issues),
+            alignment_issues=tuple(alignment_issues), event_precision=event_precision,
         )
         alignment["native_status"] = alignment["status"]
         native_supported = alignment["native_status"].eq("supported")
@@ -614,9 +626,13 @@ def build_corrected_preprocessing(
         supported = alignment["status"].eq("supported")
         alignment["grid_first_id"] = grid_edges["capture_first_id"].where(supported)
         alignment["grid_first_after_ms"] = grid_edges["native_capture_first_after_ms"].where(supported)
-        if not alignment_issues and not (
-            alignment["edge"].eq("onset") & alignment["status"].eq("supported")
-        ).any():
+        usable_onsets = alignment["edge"].eq("onset") & alignment["status"].eq("supported")
+        if event_precision is not None:
+            unavailable_rows = alignment.loc[
+                alignment["edge"].eq("end") & alignment["status"].eq("coarse_timestamp"), "source_row"
+            ]
+            usable_onsets &= ~alignment["source_row"].isin(unavailable_rows)
+        if not alignment_issues and not usable_onsets.any():
             alignment_issues.append("no_supported_stimulus_onset")
         alignment.to_parquet(staged_alignment, compression="zstd", index=False)
         alignment_sha256 = _sha256_file(staged_alignment)
@@ -670,8 +686,9 @@ def build_corrected_preprocessing(
                 "alignment": {
                     "path": str(alignment_path),
                     "sha256": alignment_sha256,
-                    "status": "unavailable" if alignment_issues else "available",
+                    "status": "unavailable" if alignment_issues else ("partial" if event_precision is not None else "available"),
                     "issues": alignment_issues,
+                    "precision_policy": "authenticated-source-rows" if event_precision is not None else "file-wide",
                     "status_counts": alignment["status"].value_counts().to_dict(),
                     "onset_status_counts": alignment.loc[alignment["edge"].eq("onset"), "status"].value_counts().to_dict(),
                 },

@@ -604,7 +604,7 @@ def build_trace_review(
         movement_path.stat().st_size,
         movement_path.stat().st_mtime_ns,
     )
-    alignment_unavailable = capture_clock is not None and capture_clock["alignment"]["status"] != "available"
+    alignment_unavailable = capture_clock is not None and capture_clock["alignment"]["status"] not in {"available", "partial"}
     if alignment_unavailable:
         protocol = protocol.iloc[:0]
     elif capture_clock is not None:

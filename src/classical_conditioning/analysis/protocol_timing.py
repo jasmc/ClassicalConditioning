@@ -146,8 +146,13 @@ def build_timing_evidence(rows: list[dict], config: ProtocolTimingConfig, *,
         event["is_catch"] = event["type"] == "CS" and event["expected_slot"] in catch_slots
         duration = event.get("duration_ms")
         expected = event["expected_duration_ms"]
-        if expected is not None and duration is not None:
-            tolerance = config.timing_tolerance_ms if event["type"] == "CS" else 0
+        terminal_floor = config.terminal_min_exclusive_ms if event["role"] == "viability" else None
+        if duration is not None and terminal_floor is not None:
+            if duration <= terminal_floor:
+                findings.append({"code": "duration_deviation", "source_row": event["source_row"],
+                                 "minimum_exclusive_ms": terminal_floor, "observed_ms": duration})
+        elif expected is not None and duration is not None:
+            tolerance = config.timing_tolerance_ms if event["type"] == "CS" else config.us_duration_tolerance_ms
             if abs(duration-expected) > tolerance:
                 findings.append({"code": "duration_deviation", "source_row": event["source_row"], "expected_ms": expected, "observed_ms": duration})
     origin = acquisition_bounds_ms[0] if acquisition_bounds_ms else min((e["beg_ms"] for e in events if e["beg_ms"] is not None), default=0)
@@ -183,13 +188,18 @@ def build_timing_evidence(rows: list[dict], config: ProtocolTimingConfig, *,
         valid = cs is not None and us is not None and cs["beg_ms"] is not None and us["beg_ms"] is not None
         lag = us["beg_ms"]-cs["beg_ms"] if valid else None
         gap = us["beg_ms"]-cs["end_ms"] if valid and cs["end_ms"] is not None else None
+        expected_lag = pair["latency_s"] * 1000
+        expected_cs_duration = cs["expected_duration_ms"] if cs else None
+        expected_gap = expected_lag - expected_cs_duration if expected_cs_duration is not None else None
         pairs.append({**pair, "latency_ms": lag, "offset_gap_ms": gap,
-                      "expected_cs_duration_ms": cs["expected_duration_ms"] if cs else None,
+                      "expected_cs_duration_ms": expected_cs_duration, "expected_offset_gap_ms": expected_gap,
                       "cs_source_row": cs["source_row"] if cs else None,
                       "us_source_row": us["source_row"] if us else None,
                       "status": "observed" if valid else "uncheckable"})
-        if valid and abs(lag-pair["latency_s"]*1000) > config.timing_tolerance_ms:
-            findings.append({"code": "pair_latency_deviation", **pair, "observed_ms": lag})
+        observed, expected = (gap, expected_gap) if config.pair_against_cs_offset else (lag, expected_lag)
+        if observed is not None and expected is not None and abs(observed - expected) > config.timing_tolerance_ms:
+            findings.append({"code": "pair_latency_deviation", **pair, "observed_ms": observed,
+                             "expected_ms": expected, "reference": "cs_offset" if config.pair_against_cs_offset else "cs_onset"})
     report = {
         "schema_version": 1, "artifact_kind": "stimulus-timing-diagnostics",
         "scientific_status": "descriptive; no cohort selection or randomness inference",

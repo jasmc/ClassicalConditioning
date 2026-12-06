@@ -308,7 +308,7 @@ def aggregate_event_profiles(
 
     relevant_protocol = protocol[
         protocol["Type"].astype(str).isin(event_mapping)
-    ].sort_values("Beg", kind="stable")
+    ].sort_values("SourceOrder" if "SourceOrder" in protocol else "Beg", kind="stable")
     for event in relevant_protocol.itertuples(index=False):
         event_type = str(event.Type)
         if event_type not in event_mapping:
@@ -585,6 +585,7 @@ def build_candidate_temporal_profiles(
     config: TemporalProfileConfig | None = None,
     metric_recipe: str = CAPTURE_METRIC_RECIPE,
     overwrite: bool = False,
+    allow_partial_observation: bool = False,
 ) -> TemporalProfileResult:
     """Build candidate temporal profiles from the candidate frame artifact."""
     config = config or TemporalProfileConfig()
@@ -709,7 +710,7 @@ def build_candidate_temporal_profiles(
     if source.metric_recipe == CAPTURE_METRIC_RECIPE:
         from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import verify_capture_metric_clock
 
-        clock = verify_capture_metric_clock(project_dir, recording_id, candidate_summary, require_alignment=True, movement_summary=movement_summary)
+        clock = verify_capture_metric_clock(project_dir, recording_id, candidate_summary, require_alignment=True, movement_summary=movement_summary, allow_partial_observation=allow_partial_observation)
         if movement_summary.get("capture_clock") != clock:
             raise ValueError("Movement and temporal inputs use different capture clocks.")
         capture_inputs["capture_alignment"] = clock["alignment"]["sha256"]

@@ -325,6 +325,15 @@ def run_pipeline(
                         overwrite=True,
                     )
                 if stage == "temporal-profiles":
+                    if config.observation_only:
+                        clock_summary = json.loads((config.save_dir / "Quality checks" / recording_id /
+                                                    "grid700_preprocessing_summary.json").read_text(encoding="utf-8"))
+                        if clock_summary["capture_clock"]["alignment"]["status"] == "partial":
+                            for alignment in ("CS", "US"):
+                                for figure_id in _profile_figure_ids(alignment):
+                                    blocked(f"{recording_id}:profile:{alignment}:{figure_id}",
+                                            "partial alignment is observation-only")
+                            return
                     for alignment in ("CS", "US"):
                         for figure_id in _profile_figure_ids(alignment):
                             schedule(
@@ -357,6 +366,7 @@ def run_pipeline(
                             on_stage_ready=stage_ready,
                             before_comparison=assess_after_fish,
                             progress=progress,
+                            allow_partial_observation=config.observation_only,
                         )
                     candidate_status = runner.manifest_path.name
                     runner_ok = "cohort" in runner.step_status

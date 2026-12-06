@@ -147,7 +147,12 @@ def assign_plot_strata(fish: pd.DataFrame) -> pd.DataFrame:
 def verify_expected_us(protocol: pd.DataFrame, experiment_id: str) -> tuple[float, int]:
     """Resolve the paired-training US latency from recorded events and spec."""
     spec = get_experiment_spec(experiment_id)
-    cycles = protocol.loc[protocol["Type"].astype(str).eq("Cycle")].sort_values("Beg", kind="stable")
+    if "SourceOrder" in protocol and "GridOnsetStatus" in protocol:
+        relevant = protocol.loc[protocol["Type"].astype(str).isin(["Cycle", "Reinforcer"])]
+        if not relevant.GridOnsetStatus.eq("supported").all():
+            raise ConfigurationError("Figure 4 requires complete event alignment; partial source precision remains unresolved.")
+    cycles = protocol.loc[protocol["Type"].astype(str).eq("Cycle")].sort_values(
+        "SourceOrder" if "SourceOrder" in protocol else "Beg", kind="stable")
     reinforcers = protocol.loc[protocol["Type"].astype(str).eq("Reinforcer"), "Beg"].to_numpy(dtype=float)
     if len(cycles) < 94:
         raise ConfigurationError(f"{experiment_id}: fewer than 94 recorded CS events.")
@@ -267,7 +272,7 @@ def _read_recording(project_dir: Path, recording_id: str, metric_id: str, metric
         protocol = attach_grid_onset_status(protocol, protocol_path.with_name(ALIGNMENT_NAME),
                                             input_hashes["capture_alignment"])
     cycles = protocol.loc[protocol["Type"].astype(str).eq("Cycle")].sort_values(
-        "Beg", kind="stable"
+        "SourceOrder" if "SourceOrder" in protocol else "Beg", kind="stable"
     ).reset_index(drop=True)
     if len(cycles) < 94:
         raise SchemaValidationError(f"{recording_id}: Figure 4 requires 94 recorded CS cycles.")

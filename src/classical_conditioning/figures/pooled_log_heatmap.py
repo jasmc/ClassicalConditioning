@@ -84,6 +84,17 @@ def pool_equal_fish(fish_bins, condition_by_recording):
         pooled["tracking_support_version"] = TRACKING_SUPPORT_VERSION
     return pooled
 
+def _display_cycles(alignment):
+    """Keep source-order labels and block events with an unresolved end edge."""
+    cycles = alignment.loc[(alignment.type == 'Cycle') & (alignment.edge == 'onset')
+                           & alignment.event.between(5, 94)].sort_values('event').copy()
+    if 'source_row' in alignment:
+        coarse_ends = alignment.loc[(alignment.edge == 'end') &
+                                     (alignment.status == 'coarse_timestamp'), 'source_row']
+        cycles.loc[cycles.source_row.isin(coarse_ends), 'status'] = 'event_precision_unavailable'
+    return cycles
+
+
 def analyze_recording(project, fish):
     """Build the paper's one-second direct-log bin inputs from a verified capture run."""
     from classical_conditioning.analysis.movement_state import resolve_candidate_metric_source
@@ -108,8 +119,7 @@ def analyze_recording(project, fish):
     inputs = verified.summary['inputs']
     snapshot = StreamingSnapshot({str(path): inputs[key] for key, path in paths.items()})
     alignment = pd.read_parquet(paths['capture_alignment'])
-    cycles = alignment.loc[(alignment.type == 'Cycle') & (alignment.edge == 'onset')
-                           & alignment.event.between(5, 94)].sort_values('event')
+    cycles = _display_cycles(alignment)
     if cycles.empty:
         raise ValueError(f'{fish}: no logged CSs in the display range.')
     intervals = [(int(t)-20000, int(t)+20000) for t in cycles.logged_event_absolute_ms]

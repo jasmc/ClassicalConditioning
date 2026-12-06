@@ -2,6 +2,7 @@
 
 Use **Analysis + Paper** with Analysis primary. Follow the [shared workflow](docs/project-maintenance/analysis-and-paper.md) and [rules map](docs/project-maintenance/rules.md). Read the route and evidence needed for the request. Standing author decisions retain their scope.
 
+- Handle routine work with one primary agent. Delegate a bounded independent question or use a fresh reviewer for a consequential scientific decision. Give the reviewer the question and relevant evidence. The primary agent verifies and integrates the findings.
 - For analysis or a claim check, start with [Methods](docs/paper/methods/README.md) and [decisions](docs/paper/decisions.md). Trace the estimand, units, timing, eligibility, missingness and aggregation through saved results and execution records.
 - For artwork and legends, use [paper-figures](.agents/skills/paper-figures/SKILL.md) and its [task routes](docs/paper/figures/shared/iteration-workflow.md#task-routes). The [freeze index](records/frozen-analyses/selections.md) selects accepted science by scope. Scoped presentation state selects working artwork and legend. Only an explicit freeze request activates the freeze gate. Changes to data or transformations require scientific review.
 - For requested substantial studies or saved-analysis comparisons, use [analysis-review-guide](.agents/skills/analysis-review-guide/SKILL.md). Keep editable study sources and HTML together under the [study policy](docs/project-maintenance/review-artifacts.md).

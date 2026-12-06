@@ -126,6 +126,37 @@ class ProtocolVerificationTests(unittest.TestCase):
         frame.loc[idx, ["Beg", "End"]] += 201
         self.assertIn("paired_timing_mismatch", codes(audit(frame)))
 
+    def test_pulse_duration_gates_and_strict_terminal_floor(self):
+        frame = session()
+        us = frame.index[frame.Type.eq("Reinforcer")]
+        for ordinal, duration in ((1, 25), (2, 75), (19, 75), (20, 125), (79, 476)):
+            idx = us[ordinal - 1]
+            frame.loc[idx, "End"] = frame.loc[idx, "Beg"] + duration
+        self.assertEqual(audit(frame)["status"], "pass")
+        for ordinal, duration in ((1, 24), (2, 76), (19, 74), (20, 126), (79, 475)):
+            idx = us[ordinal - 1]
+            frame.loc[idx, "End"] = frame.loc[idx, "Beg"] + duration
+        findings = {f["code"]: f for f in audit(frame)["findings"]}
+        self.assertEqual(findings["us_pulse_duration"]["event_numbers"], [19, 20])
+        self.assertEqual(findings["final_check_duration"]["minimum_exclusive_ms"], 475)
+        frame.loc[us[-1], "End"] = frame.loc[us[-1], "Beg"] + 560
+        self.assertNotIn("final_check_duration", codes(audit(frame)))
+
+    def test_pairing_uses_cs_offset_and_cue_duration_is_checked_separately(self):
+        frame = session(20000)
+        cs = frame.index[frame.Type.eq("Cycle")][14]
+        us = frame.index[frame.Type.eq("Reinforcer")][18]
+        frame.loc[cs, "End"] += 200
+        frame.loc[us, ["Beg", "End"]] += 400
+        report = audit(frame, "10sTrace", "all10sTrace")
+        self.assertEqual(report["status"], "pass", report["findings"])
+        frame.loc[cs, "Beg"] -= 1
+        report = audit(frame, "10sTrace", "all10sTrace")
+        self.assertIn("cs_duration", codes(report))
+        self.assertNotIn("paired_timing_mismatch", codes(report))
+        frame.loc[cs, "End"] -= 1
+        self.assertIn("paired_timing_mismatch", codes(audit(frame, "10sTrace", "all10sTrace")))
+
     def test_catches_extra_missing_and_pulse_durations(self):
         frame = session()
         base = frame.Beg.min()

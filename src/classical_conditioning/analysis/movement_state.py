@@ -926,7 +926,7 @@ def build_candidate_movement_state(
         movement[list(clock_columns)] = frames[list(clock_columns)]
     protocol = pq.read_table(protocol_path).to_pandas()
     if capture:
-        if clock["alignment"]["status"] == "available":
+        if clock["alignment"]["status"] in {"available", "partial"}:
             from classical_conditioning.preprocessing.corrected_frame_preprocessing import ALIGNMENT_NAME
             from classical_conditioning.preprocessing.frame_clock import attach_grid_onset_status
             protocol = attach_grid_onset_status(
@@ -968,7 +968,7 @@ def build_candidate_movement_state(
             protocol,
             config,
             epoch_ms=epoch_ms,
-        ) if clock is None or clock["alignment"]["status"] == "available"
+        ) if clock is None or clock["alignment"]["status"] in {"available", "partial"}
         else {"status": "alignment_unavailable", "issues": clock["alignment"]["issues"]},
     })
 

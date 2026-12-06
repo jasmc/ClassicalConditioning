@@ -24,7 +24,7 @@ from classical_conditioning.preprocessing.frame_clock import (
     CaptureClockUnavailable,
     event_alignment,
     fit_native_capture_clock,
-    stimulus_timestamp_resolution,
+    stimulus_timestamp_resolution, stimulus_event_precision, attach_grid_onset_status,
     verify_frame_identity,
 )
 
@@ -107,6 +107,71 @@ class CaptureClockTests(unittest.TestCase):
             self.assertEqual(stimulus_timestamp_resolution(path), {"Beg": 1, "End": 1})
             path.write_text("Type Beg End\nCycle 1.66911E+12 1669110000001\n")
             self.assertEqual(stimulus_timestamp_resolution(path), {"Beg": 10_000_000, "End": 1})
+
+    def test_coarse_edges_preserve_source_ordinals_and_only_block_their_events(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "protocol.txt"
+            path.write_text(
+                "Type Beg End\n"
+                "Reinforcer 1668522003721 1.668522E+12\n"
+                "Reinforcer 1.668522E+12 1668522003730\n"
+                "Reinforcer 1668522003732 1668522003734\n"
+                "Cycle 1668522003735 1668522003738\n"
+            )
+            protocol = pd.DataFrame({"Type": ["Reinforcer"] * 3 + ["Cycle"],
+                "Beg": [EPOCH + 1, 1668522000000, EPOCH + 12, EPOCH + 15],
+                "End": [1668522000000, EPOCH + 10, EPOCH + 14, EPOCH + 18]})
+            precision = stimulus_event_precision(path, protocol)
+            ids = np.arange(30, dtype=np.int64)
+            ledger = event_alignment(protocol, ids, ids.astype(float), EPOCH,
+                cs_baseline_start_ms=-1, cs_response_end_ms=2, event_precision=precision)
+            onset = ledger[ledger.edge.eq("onset")].set_index("source_row")
+            self.assertEqual(onset.event.tolist(), [1, 2, 3, 1])
+            self.assertEqual(onset.status.tolist(), ["supported", "coarse_timestamp", "supported", "supported"])
+            out = Path(root) / "align.parquet"
+            ledger.to_parquet(out)
+            from hashlib import sha256
+            attached = attach_grid_onset_status(protocol, out, sha256(out.read_bytes()).hexdigest())
+            self.assertEqual(attached.GridOnsetStatus.tolist(), ["event_precision_unavailable", "coarse_timestamp", "supported", "supported"])
+            self.assertEqual(attached.SourceOrder.tolist(), [0, 1, 2, 3])
+            frame = pd.DataFrame({"FrameID": ids, CAPTURE_EPOCH: EPOCH, CAPTURE_TIME: ids.astype(float),
+                "FrameStep": np.r_[0, np.ones(29, dtype=int)],
+                "DeltaTimeMs": np.r_[np.nan, np.ones(29)],
+                **{column: np.ones(30) for column in CANDIDATE_COLUMNS}})
+            movement = frame[["FrameID", CAPTURE_EPOCH, CAPTURE_TIME]].assign(
+                valid=True, moving=True, bout_id=1)
+            outcome, coverage = aggregate_trial_outcomes(frame, movement, attached,
+                identity={"recording_id": "test"}, experiment_name="allDelay")
+            first = coverage[(coverage.alignment == "US") & (coverage.trial_number == 1)]
+            third = coverage[(coverage.alignment == "US") & (coverage.trial_number == 3)]
+            self.assertTrue(first.missing_reason.eq("stimulus_onset_event_precision_unavailable").all())
+            self.assertTrue(third.response_valid_sample_count.gt(0).all())
+            self.assertTrue(outcome[(outcome.alignment == "US") &
+                                    (outcome.trial_number == 3)].response_moving_sample_count.gt(0).all())
+            altered = protocol.copy(); altered.loc[2, "Beg"] += 1
+            with self.assertRaisesRegex(ValueError, "order or values"):
+                stimulus_event_precision(path, altered)
+            reversed_source = path.read_text().replace("1668522003732 1668522003734", "1668522003720 1668522003722")
+            path.write_text(reversed_source)
+            altered = protocol.copy(); altered.loc[2, ["Beg", "End"]] = [EPOCH, EPOCH+2]
+            with self.assertRaisesRegex(ValueError, "ambiguous"):
+                stimulus_event_precision(path, altered)
+
+    def test_partial_cs_end_is_not_used_by_heatmap_and_figure4(self):
+        from classical_conditioning.figures.pooled_log_heatmap import _display_cycles
+        from classical_conditioning.analysis.figure4 import verify_expected_us
+        from classical_conditioning.exceptions import ConfigurationError
+        alignment = pd.DataFrame([
+            {"type": "Cycle", "edge": "onset", "event": 5, "source_row": 0, "status": "supported"},
+            {"type": "Cycle", "edge": "end", "event": 5, "source_row": 0, "status": "coarse_timestamp"},
+            {"type": "Cycle", "edge": "onset", "event": 6, "source_row": 1, "status": "supported"},
+            {"type": "Cycle", "edge": "end", "event": 6, "source_row": 1, "status": "supported"},
+        ])
+        self.assertEqual(_display_cycles(alignment).status.tolist(), ["event_precision_unavailable", "supported"])
+        protocol = pd.DataFrame({"Type": ["Cycle"], "Beg": [EPOCH], "End": [EPOCH+1],
+                                 "SourceOrder": [0], "GridOnsetStatus": ["event_precision_unavailable"]})
+        with self.assertRaisesRegex(ConfigurationError, "partial source precision"):
+            verify_expected_us(protocol, "allDelay")
 
     def test_alignment_uses_fractional_offsets_and_explicit_missing_support(self):
         ids = np.array([10, 11, 12, 14])
@@ -232,6 +297,83 @@ class CaptureClockTests(unittest.TestCase):
         self.assertTrue(outcomes.conditional_intensity.isna().all())
         self.assertTrue(coverage.missing_reason.eq("no_detected_movement").all())
 
+    def test_mixed_precision_pipeline_retains_precise_source_order_outcomes(self):
+        with tempfile.TemporaryDirectory() as root:
+            raw, output = Path(root) / "raw", Path(root) / "output"
+            raw.mkdir()
+            name, record = "20221115_07_delay_blue-1_test_6dpf", "20221115_07"
+            cam = camera().iloc[:CAPTURE_STARTUP_ROWS + 1000]
+            cam.to_csv(raw / f"{name}_cam.txt", index=False, sep=" ")
+            ids = cam.FrameID.to_numpy()
+            tracking = {"FrameID": ids}
+            for point in range(16):
+                tracking.update({f"x{point}": point, f"y{point}": 0, f"angle{point}": 0})
+            pd.DataFrame(tracking).to_csv(raw / f"{name}_mp tail tracking.txt", index=False, sep=" ")
+            times = [int(cam.AbsoluteTime.iloc[CAPTURE_STARTUP_ROWS + x]) for x in (100, 200, 300, 400, 500, 600)]
+            (raw / f"{name}_stim control.txt").write_text(
+                "Type Beg End\n"
+                f"Reinforcer {times[0]} 1.668522E+12\n"
+                f"Reinforcer 1.668522E+12 {times[1]}\n"
+                f"Reinforcer {times[2]} {times[3]}\n"
+                f"Cycle {times[4]} 1.668522E+12\n"
+                f"Cycle {times[5]} {times[5] + 30}\n")
+            result = intake_recordings(raw, output, recording_ids=(record,))
+            self.assertEqual(result.completed, (record,), result.failed)
+            with self.assertRaises(CaptureAlignmentUnavailable):
+                run_candidate_development_pipeline(output, (record,), analysis_id="mixed")
+            observed = run_candidate_development_pipeline(
+                output, (record,), analysis_id="mixed", allow_partial_observation=True)
+            self.assertEqual(observed.step_status["observation"]["cohort_comparison"], "skipped")
+            self.assertNotIn("cohort", observed.step_status)
+            resumed = run_candidate_development_pipeline(
+                output, (record,), analysis_id="mixed", allow_partial_observation=True)
+            self.assertEqual(resumed.step_status[record]["trial-outcomes"], "existing")
+            self.assertEqual(resumed.step_status["observation"]["cohort_comparison"], "skipped")
+            from classical_conditioning.analysis.trial_outcomes import verify_candidate_trial_outcomes
+            from classical_conditioning.analysis.candidate_runner import _verify_temporal
+            from classical_conditioning.analysis.movement_state import resolve_candidate_metric_source
+            with self.assertRaises(CaptureAlignmentUnavailable):
+                verify_candidate_trial_outcomes(output, record)
+            verify_candidate_trial_outcomes(output, record, allow_partial_observation=True)
+            route = resolve_candidate_metric_source(metric_recipe="tail-candidate-grid700")
+            with self.assertRaises(CaptureAlignmentUnavailable):
+                _verify_temporal(output, record, "allDelay", route)
+            _verify_temporal(output, record, "allDelay", route, allow_partial_observation=True)
+            data = output / "Processed data" / record
+            meta = json.loads((output / "Quality checks" / record / "grid700_preprocessing_summary.json").read_text())
+            self.assertEqual(meta["capture_clock"]["alignment"]["status"], "partial")
+            ledger = pd.read_parquet(data / "grid700_stimulus_alignment.parquet")
+            self.assertEqual(ledger.query("type == 'Reinforcer' and edge == 'onset'").event.tolist(), [1, 2, 3])
+            coverage = pd.read_parquet(data / "candidate-trial-outcomes-grid700_coverage.parquet")
+            us = coverage[coverage.alignment.eq("US")]
+            self.assertTrue(us[us.trial_number.eq(1)].response_valid_sample_count.eq(0).all())
+            self.assertTrue(us[us.trial_number.eq(2)].response_valid_sample_count.eq(0).all())
+            self.assertTrue(us[us.trial_number.eq(3)].response_valid_sample_count.gt(0).all())
+            cs = coverage[coverage.alignment.eq("CS")]
+            self.assertTrue(cs[cs.trial_number.eq(1)].response_valid_sample_count.eq(0).all())
+            self.assertTrue(cs[cs.trial_number.eq(2)].response_valid_sample_count.gt(0).all())
+
+    def test_changed_coarse_raw_log_fails_closed(self):
+        with tempfile.TemporaryDirectory() as root:
+            raw, output = Path(root) / "raw", Path(root) / "output"
+            raw.mkdir()
+            name, record = "20221115_07_delay_blue-1_test_6dpf", "20221115_07"
+            cam = camera().iloc[:CAPTURE_STARTUP_ROWS + 1000]
+            cam.to_csv(raw / f"{name}_cam.txt", index=False, sep=" ")
+            tracking = {"FrameID": cam.FrameID.to_numpy()}
+            for point in range(16):
+                tracking.update({f"x{point}": point, f"y{point}": 0, f"angle{point}": 0})
+            pd.DataFrame(tracking).to_csv(raw / f"{name}_mp tail tracking.txt", index=False, sep=" ")
+            source = raw / f"{name}_stim control.txt"
+            source.write_text("Type Beg End\nCycle 1.668522024E+12 1668522024400\n")
+            result = intake_recordings(raw, output, recording_ids=(record,))
+            self.assertEqual(result.completed, (record,), result.failed)
+            source.write_text(source.read_text() + "\n")
+            with self.assertRaisesRegex(CaptureAlignmentUnavailable, "stimulus_timestamp_precision_coarser_than_ms"):
+                run_candidate_development_pipeline(output, (record,), analysis_id="changed")
+            ledger = pd.read_parquet(output / "Processed data" / record / "grid700_stimulus_alignment.parquet")
+            self.assertTrue(ledger.status.eq("alignment_unavailable").all())
+
     def test_coarse_stimulus_epoch_leaves_relative_capture_products(self):
         with tempfile.TemporaryDirectory() as root:
             location = Path(root)
@@ -250,7 +392,7 @@ class CaptureClockTests(unittest.TestCase):
             )
             result = intake_recordings(raw, output, recording_ids=(record,))
             self.assertEqual(result.completed, (record,), result.failed)
-            with self.assertRaisesRegex(CaptureAlignmentUnavailable, "stimulus_timestamp_precision_coarser_than_ms"):
+            with self.assertRaisesRegex(CaptureAlignmentUnavailable, "no_supported_stimulus_onset"):
                 run_candidate_development_pipeline(output, (record,), analysis_id="coarse")
             data = output / "Processed data" / record
             self.assertTrue((data / "frame_activity_candidates-grid700.parquet").is_file())
@@ -258,7 +400,7 @@ class CaptureClockTests(unittest.TestCase):
             self.assertFalse((data / "candidate_temporal_outcomes-grid700.parquet").exists())
             self.assertFalse((data / "candidate-trial-outcomes-grid700.parquet").exists())
             ledger = pd.read_parquet(data / "grid700_stimulus_alignment.parquet")
-            self.assertTrue(ledger["status"].eq("alignment_unavailable").all())
-            self.assertTrue(ledger["capture_first_id"].isna().all())
+            self.assertTrue(ledger["status"].isin(["coarse_timestamp", "supported"]).all())
+            self.assertTrue(ledger.loc[ledger.status.eq("coarse_timestamp"), "capture_first_id"].isna().all())
             meta = json.loads((output / "Quality checks" / record / "grid700_preprocessing_summary.json").read_text())
             self.assertEqual(meta["capture_clock"]["alignment"]["status"], "unavailable")

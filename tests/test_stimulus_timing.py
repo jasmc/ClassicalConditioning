@@ -129,6 +129,22 @@ class StimulusTimingEvidenceTests(unittest.TestCase):
         for latency in (8800,9200):
             self.assertNotIn("pair_latency_deviation",{f["code"] for f in evidence(session(latency))["findings"]})
 
+    def test_standard_evidence_uses_offset_and_new_us_duration_bands(self):
+        frame = session(9000)
+        cue = frame.index[frame.Type.eq("Cycle")][14]
+        pulses = frame.index[frame.Type.eq("Reinforcer")]
+        frame.loc[cue, "Beg"] += 200
+        frame.loc[pulses[18], ["Beg", "End"]] -= 200
+        frame.loc[pulses[18], "End"] = frame.loc[pulses[18], "Beg"] + 75
+        frame.loc[pulses[-1], "End"] = frame.loc[pulses[-1], "Beg"] + 475
+        report = evidence(frame)
+        self.assertEqual(report["expected_pairs"][0]["latency_ms"], 8600)
+        self.assertEqual(report["expected_pairs"][0]["offset_gap_ms"], -1200)
+        self.assertNotIn("pair_latency_deviation", {f["code"] for f in report["findings"]})
+        findings = [f for f in report["findings"] if f["code"] == "duration_deviation"]
+        self.assertEqual([(f["observed_ms"], f["minimum_exclusive_ms"]) for f in findings],
+                         [(475, 475)])
+
     def test_schedule_translation_is_removed_but_drift_and_incomparability_remain(self):
         first = evidence(rid="first")
         shifted = session(9000)

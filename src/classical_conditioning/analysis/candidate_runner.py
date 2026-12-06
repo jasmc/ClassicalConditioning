@@ -266,7 +266,7 @@ def _verify_movement(
             raise ArtifactIntegrityError("Movement state depends on a changed metric summary.")
         metric_summary = json.loads(metric_summary_path.read_text(encoding="utf-8"))
         verify_capture_metric_clock(project_dir, recording_id, metric_summary, movement_summary=summary)
-        if (metric_summary["capture_clock"]["alignment"]["status"] == "available"
+        if (metric_summary["capture_clock"]["alignment"]["status"] in {"available", "partial"}
                 and "unsupported_event_count" not in summary.get("detector", {}).get("positive_control", {})):
             raise ArtifactIntegrityError("Movement QC lacks per-event onset support.")
         if summary.get("capture_clock") != metric_summary.get("capture_clock"):
@@ -280,6 +280,7 @@ def _verify_temporal(
     recording_id: str,
     experiment_name: str,
     source: CandidateMetricSource,
+    *, allow_partial_observation: bool = False,
 ) -> str:
     # Verify aligned profiles before figures or comparisons assume they are valid.
     marker_digest = _verify_single_artifact(
@@ -345,6 +346,7 @@ def _verify_temporal(
         clock = verify_capture_metric_clock(
             project_dir, recording_id, metric_summary,
             require_alignment=True, movement_summary=movement_summary,
+            allow_partial_observation=allow_partial_observation,
         )
         if summary.get("inputs", {}).get("capture_alignment") != clock["alignment"]["sha256"]:
             raise ArtifactIntegrityError("Temporal outcomes use stale capture alignment.")
@@ -419,11 +421,13 @@ def _verify_trial_outcomes(
     project_dir: Path,
     recording_id: str,
     source: CandidateMetricSource,
+    *, allow_partial_observation: bool = False,
 ) -> str:
     verified = verify_candidate_trial_outcomes(
         project_dir,
         recording_id,
         metric_recipe=source.metric_recipe,
+        allow_partial_observation=allow_partial_observation,
     )
     return sha256_file(verified.marker_path)
 
@@ -441,6 +445,7 @@ def _run_recording_candidate_stages(
     lineage: dict[str, str],
     on_stage_ready: Callable[[str, str], None] | None = None,
     progress: "PipelineProgress | None" = None,
+    allow_partial_observation: bool = False,
 ) -> None:
     # Execute stages in dependency order, reusing only artifacts verified above.
     from classical_conditioning.progress import default_progress
@@ -546,7 +551,7 @@ def _run_recording_candidate_stages(
     )
     if reusable(
         temporal_marker,
-        lambda: _verify_temporal(project_dir, recording_id, experiment_name, route),
+        lambda: _verify_temporal(project_dir, recording_id, experiment_name, route, allow_partial_observation=allow_partial_observation),
     ):
         progress.step("temporal-profiles", status="existing")
         state = "existing"
@@ -558,6 +563,7 @@ def _run_recording_candidate_stages(
                 experiment_name=experiment_name,
                 metric_recipe=route.metric_recipe,
                 overwrite=True,
+                allow_partial_observation=allow_partial_observation,
             )
         state = "completed"
         changed = True
@@ -566,6 +572,7 @@ def _run_recording_candidate_stages(
         recording_id,
         experiment_name,
         route,
+        allow_partial_observation=allow_partial_observation,
     )
     steps[recording_id]["temporal-profiles"] = state
     if on_stage_ready is not None:
@@ -574,7 +581,7 @@ def _run_recording_candidate_stages(
     trial_marker = (
         project_dir / "Metadata" / f"{recording_id}_{route.trial_marker_suffix}"
     )
-    if reusable(trial_marker, lambda: _verify_trial_outcomes(project_dir, recording_id, route)):
+    if reusable(trial_marker, lambda: _verify_trial_outcomes(project_dir, recording_id, route, allow_partial_observation=allow_partial_observation)):
         progress.step("trial-outcomes", status="existing")
         state = "existing"
     else:
@@ -585,6 +592,7 @@ def _run_recording_candidate_stages(
                 experiment_name=experiment_name,
                 metric_recipe=route.metric_recipe,
                 overwrite=True,
+                allow_partial_observation=allow_partial_observation,
             )
         state = "completed"
         changed = True
@@ -592,6 +600,7 @@ def _run_recording_candidate_stages(
         project_dir,
         recording_id,
         route,
+        allow_partial_observation=allow_partial_observation,
     )
     steps[recording_id]["trial-outcomes"] = state
 
@@ -610,6 +619,7 @@ def run_candidate_development_pipeline(
     on_stage_ready: Callable[[str, str], None] | None = None,
     before_comparison: Callable[[tuple[str, ...], dict[str, dict[str, str]]], None] | None = None,
     progress: "PipelineProgress | None" = None,
+    allow_partial_observation: bool = False,
 ) -> CandidateRunnerResult:
     """Run candidate metrics through identical non-approved outcomes."""
     from classical_conditioning.progress import default_progress
@@ -658,6 +668,7 @@ def run_candidate_development_pipeline(
                 lineage=lineage,
                 on_stage_ready=on_stage_ready,
                 progress=progress,
+                allow_partial_observation=allow_partial_observation,
             )
             successful.append(recording_id)
             progress.item_done(
@@ -682,6 +693,27 @@ def run_candidate_development_pipeline(
             "No recordings completed candidate stages; cohort comparison was skipped. "
             f"Recording failures: {[(name, state.get('failed')) for name, state in steps.items()]}"
         )
+
+    partial = []
+    if allow_partial_observation:
+        partial = [name for name in successful if json.loads(
+            (project_dir / "Quality checks" / name / "grid700_preprocessing_summary.json").read_text(encoding="utf-8")
+        )["capture_clock"]["alignment"]["status"] == "partial"]
+    if partial:
+        steps["observation"] = {"status": "partial_alignment",
+                                "cohort_comparison": "skipped", "recording_ids": partial}
+        write_json_atomic(manifest_path, {
+            "recipe": route.runner_recipe, "scientific_status": route.scientific_status,
+            "paper_approved": False, "analysis_id": analysis_id,
+            "experiment_name": experiment_name, "recording_ids": list(recording_ids),
+            "metric_recipe": route.metric_recipe, "tracking_support_version": TRACKING_SUPPORT_VERSION,
+            "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "status": "complete_observation_partial", "steps": steps,
+            "completion_marker_sha256": lineage,
+            "blocked_next_steps": ["cohort comparison", "publication", "approved primary cohort"],
+        })
+        return CandidateRunnerResult(analysis_id=analysis_id, recording_ids=recording_ids,
+                                     manifest_path=manifest_path, step_status=steps)
 
     comparison_marker = (
         project_dir

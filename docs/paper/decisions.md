@@ -1,5 +1,28 @@
 # Consolidated scientific and scope decisions
 
+## Stimulus timing gates — 5 December 2026
+
+Use the authenticated stimulus log for duration and pairing checks. A nominal
+100 ms training US passes duration QC at **75–125 ms inclusive**. A nominal
+50 ms US passes at **25–75 ms inclusive**. An identified terminal viability
+pulse must be **strictly longer than 475 ms**, with no upper bound. This
+replaces the earlier >400 ms duration floor. The existing five-second tracking
+and movement criteria apply at the new floor. A terminal pulse of exactly
+475 ms leaves viability unresolved.
+
+The nominal 10 s CS uses **9,800–10,200 ms inclusive**. For an identified
+conditioned pair, compare **US onset minus logged CS offset** with the expected
+gap (Delay −1 s, fixed 3-s Trace +3 s, fixed 10-s Trace +10 s), with an inclusive
+**±200 ms** tolerance. Keep the CS duration check and the pairing check
+independent. Unpaired controls and scheduled catch trials have no expected
+pairing gap. Use the actual pair map for partial or shortened schedules.
+
+Keep isolated short-US timing flags as observations. A priming-only issue
+remains outside the training-response decision. Timing bands do not adjudicate
+clock failures, missing or uncertain edges, incomplete tracking, confirmed
+nonresponse or conflicting log labels. Whole-fish decisions remain with the
+author.
+
 ## Training US review and startup support — 5 December 2026
 
 For behavioral US-response review, assess the identified training shocks (US 19–64 in the standard full schedule). Preserve early priming US rows and their support status for provenance. A problem confined to an initial US outside training does not by itself hold the fish for author review. Check whether the same timing problem affects any training window. The previously agreed terminal viability check remains separate. Shortened or partially reinforced recordings require their actual phase and pairing map.
@@ -25,6 +48,9 @@ Review the experiment roster with the author before primary analysis. For each a
 An eligible fish may contribute to multiple plots under the same acquisition ID. The author recalls controls shared between fixed 3 s and fixed 10 s Trace, as well as controls specific to fixed 3 s Trace. Exact assignments remain provisional until the author supplies the fish IDs for each comparison.
 
 ## US pulse-duration review — 4 December 2026
+
+The [5 December stimulus timing decision](#stimulus-timing-gates--5-december-2026)
+updates the pulse-duration values and pairing metric below.
 
 **Automatic terminal pass for straightforward cases.** An identified terminal pulse with logged duration strictly greater than 400 ms, with supported onset, valid tracking throughout the five-second window and detected bout activity in that window, passes the terminal check automatically. This includes a bout already in progress at onset. Retain the evidence for audit. This pass resolves only the terminal check.
 

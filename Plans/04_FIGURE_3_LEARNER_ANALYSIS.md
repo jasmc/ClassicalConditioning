@@ -8,6 +8,49 @@
 
 ## Phase 1: Method review and Gate L decision
 
+### Recommended working analysis for the reprocessed Delay draft (5 December 2026)
+
+The original plan asks one classifier to serve several purposes. Rankable
+individual expression, prediction of later behavior, and evidence for a distinct
+learner class require different evidence. For this draft, report individual
+expression continuously. A fish's unobserved response under the alternative
+training condition limits causal interpretation even with a control reference.
+
+Use the October draft's fixed epochs with a provisional pre-US [0,8) s response
+and [−15,0) s baseline. With the earlier [0,9) s definition, logged shocks
+intersect 363 of 1,100 scheduled late-Train windows in the 44 observational
+Delay fish and 166 of 925 windows in the 37 controls. Excluding them changes
+the set of paired and unpaired trials in the groups. Use each fish's actual
+logged pulses to screen overlap even at 8 s. Take the median of the log
+positive bout speeds across individual eligible 700 Hz samples in each window,
+then subtract baseline from response. Reconstruct the earlier [0,9) s trial
+medians from those same samples and check agreement with the saved source.
+Compare masked 8 and 9 s scores under this common operator, and masked versus
+unmasked 9 s scores to quantify the effect of screening. A separate
+equal-one-second-bin median sensitivity gives each measurable second equal
+weight regardless of the number of eligible bout samples it contains.
+Record observed and scheduled trial counts for every estimate.
+Subtract the late-Train median (acquisition CS 40–64) from the Pre median
+(CS 5–14). A positive score means the CS response became smaller relative to
+baseline among measurable bouts. Show the epoch counts out of 10 and 25,
+including fish for which either epoch is undefined. Show the same direction of
+change in fraction of valid exposure spent moving as a companion where measured.
+This keeps loss of movement visible when there are too few bouts to estimate
+their speed. Use the complete observational inventory for sample flow and
+identify which source series and controls contribute. QC passage is provisional.
+
+For any future categorical handoff, first define the smallest meaningful excess
+suppression over contemporaneous controls and the intended error rate with the
+author. Propagate uncertainty in both the individual and its reference. Evidence
+above the margin can support an operational “suppression expressed” flag.
+Evidence that an effect lies within prespecified equivalence bounds can support
+“small expression on this measure.” Intervals spanning the decision boundary
+are indeterminate. Retain insufficient measurement as a separate status.
+Neither low conditional speed change nor its precise absence establishes
+failure to learn. Keep continuous scores if calibration, precision or predictive
+value is inadequate. The [validation sequence](04.1_FIGURE_3_ALTERNATIVE_ANALYSES.md#decision-sequence-for-the-december-delay-data)
+owns the proposed checks. Gate L and final cohort membership remain open.
+
 1. Hold the end-to-end methodology workshop after the non-learner prerequisites are stable. Distinguish population conditioning, individual expression, held-out prediction and evidence for discrete classes. Critique whether the original binary learner framing is scientifically justified.
 2. Compare a prespecified continuous acquisition contrast, a control-calibrated score when eligible controls suffice, and longitudinal/state-space/change-point approaches when trial dynamics warrant them. Consider component/PCA diagnostics and mixture/clustering alternatives without treating components or clusters as validated learner classes.
 3. Separate acquisition from recovery, immobility from missing tracking, and biological interpretation from classifier eligibility. Preserve the legacy nominal/new/improved/WIP variants as historical comparators, not ground truth or a canonical method by default.

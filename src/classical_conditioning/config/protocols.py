@@ -55,7 +55,8 @@ class SessionProtocol:
 @dataclass(frozen=True)
 class ProtocolVerificationPolicy:
     timing_tolerance_ms: int = 200
-    pulse_duration_tolerance_ms: int = 0  # Nominal-duration differences are warnings.
+    pulse_duration_tolerance_ms: int = 25
+    terminal_min_exclusive_ms: int = 475
     discrepancy_action: str = "warn_and_continue"
     control_assay_assignment: str = "explicit_experiment_configuration"
 

@@ -24,6 +24,9 @@ class ProtocolTimingConfig:
     )
     target_latencies_s: tuple[float, ...] = ()
     recordings: dict[str, dict] | None = None
+    us_duration_tolerance_ms: float = 0
+    terminal_min_exclusive_ms: float | None = None
+    pair_against_cs_offset: bool = False
 
     def to_dict(self) -> dict:
         return json.loads(json.dumps(asdict(self), allow_nan=False))
@@ -114,6 +117,11 @@ def timing_config_from_dict(value: dict) -> ProtocolTimingConfig:
     if payload.get("cs_duration_ms") is not None:
         _number(payload["cs_duration_ms"], "cs_duration_ms", minimum=0.001)
     _number(payload.get("timing_tolerance_ms", 200), "timing_tolerance_ms")
+    _number(payload.get("us_duration_tolerance_ms", 0), "us_duration_tolerance_ms")
+    if payload.get("terminal_min_exclusive_ms") is not None:
+        _number(payload["terminal_min_exclusive_ms"], "terminal_min_exclusive_ms")
+    if not isinstance(payload.get("pair_against_cs_offset", False), bool):
+        raise ConfigurationError("pair_against_cs_offset must be boolean")
     window = payload.get("local_window_s", [-30, 30])
     if not isinstance(window, list) or len(window) != 2:
         raise ConfigurationError("local_window_s requires two bounds")
@@ -174,6 +182,9 @@ def timing_config_from_dict(value: dict) -> ProtocolTimingConfig:
         timing_tolerance_ms=payload.get("timing_tolerance_ms", 200),
         local_window_s=tuple(window), lag_views=tuple(views),
         target_latencies_s=tuple(payload.get("target_latencies_s", [])), recordings=recordings,
+        us_duration_tolerance_ms=payload.get("us_duration_tolerance_ms", 0),
+        terminal_min_exclusive_ms=payload.get("terminal_min_exclusive_ms"),
+        pair_against_cs_offset=payload.get("pair_against_cs_offset", False),
     )
 
 
@@ -208,5 +219,8 @@ def default_timing_config(experiment: str) -> ProtocolTimingConfig:
             for c in spec.conditions},
         "cs_duration_ms": spec.cs_duration_s * 1000,
         "timing_tolerance_ms": VERIFICATION_POLICY.timing_tolerance_ms,
+        "us_duration_tolerance_ms": VERIFICATION_POLICY.pulse_duration_tolerance_ms,
+        "terminal_min_exclusive_ms": VERIFICATION_POLICY.terminal_min_exclusive_ms,
+        "pair_against_cs_offset": True,
         "target_latencies_s": sorted({p["us_latency_s"] for p in pairs}),
     })

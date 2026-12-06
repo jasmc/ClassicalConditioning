@@ -39,8 +39,17 @@ flowchart TD
 | Write or review manuscript text | Read the Paper checkout’s root `AGENTS.md`. Follow `main.tex` to the active section and bibliography. Use the evidence trail below for scientific statements. |
 | Maintain the repository | Start with the [rules map](rules.md) and follow the owning procedure. Keep open implementation work in its numbered plan, with progress in the implementation index. |
 
-The main agent follows the chosen procedure and owns the final evidence check.
-A requested temporary helper reports findings to the main agent. The four dormant
+## Delegation and verification
+
+- Prefer Terra for bounded investigations and verification, and Sol for self-contained implementation with tests. For scientific review, choose a reviewer who can reconstruct the inference and challenge its assumptions.
+- Assign one writer to each shared change. Others can investigate in parallel. The writer integrates their findings and publishes once the inputs and publishing code are stable.
+- Verify through the reader's normal entry point. Follow a figure link and check the selected panel and legend, or open a backup with the intended recovery tool and verify the restored bytes.
+
+Invoke `$self-improvement` for a retrospective on a task or selected chats.
+
+When the author repeats a correction or a check misses a real problem, replay the failure and a known-good case. Change the owning instructions only if they miss the failure or reject the good case, then rerun both. For a broader rule, define success from the evidence and test an independent example that was not used to design the change. Report what we learned, what changed and what remains open.
+
+The four dormant
 drafts under Paper’s `Helpers/Agent_Prompts/` cover figure and claim tracing
 (`Figure_and_Claim_Auditor.md`), paper consistency (`Paper_Consistency_Rules.md`),
 scientific accuracy (`Scientific_Accuracy_Reviewer.md`), and scientific language
@@ -80,6 +89,10 @@ Before adding a skill, test repeated cases against a single-agent baseline, incl
    library. Verify the exact artifact required by the task. If the
    SSD is unavailable, continue work that uses tracked files and identify the
    specific missing artifact or verification.
+
+## Fresh-chat handoff
+
+When the author asks to start fresh or prepare a handoff after a long discussion, give them a short, paste-ready brief: the goal, decisions and their sources, verified work, open questions and the next action. Include any uncommitted work the next chat needs to preserve. Carry forward triggered review findings.
 
 ## Resume on the other computer
 

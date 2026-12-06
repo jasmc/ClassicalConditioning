@@ -134,7 +134,7 @@ def verify_corrected_preprocess_source(
         or summary.get("capture_clock", {}).get("grid", {}).get("rate_hz") != 700
         or summary.get("capture_clock", {}).get("grid", {}).get("interval_ms") != 1000 / 700
         or summary.get("capture_clock", {}).get("alignment", {}).get("status")
-        not in {"available", "unavailable"}
+        not in {"available", "partial", "unavailable"}
         or summary.get("capture_clock", {}).get("last_supported_frame_id") is None
         or marker.get("alignment_sha256") != _sha256_file(alignment_path)
         or summary.get("capture_clock", {}).get("alignment", {}).get("sha256")
@@ -155,6 +155,7 @@ def verify_corrected_preprocess_source(
 def verify_capture_metric_clock(
     project_dir: Path, recording_id: str, metric_summary: dict[str, Any],
     *, require_alignment: bool = False, movement_summary: dict[str, Any] | None = None,
+    allow_partial_observation: bool = False,
 ) -> dict[str, Any]:
     """Bind the metric clock to the authenticated capture generation."""
     if metric_summary.get("tracking_support_version") != TRACKING_SUPPORT_VERSION:
@@ -170,7 +171,8 @@ def verify_capture_metric_clock(
             or metric_summary.get("input_artifacts", {}).get("corrected_preprocess", {})
             .get("sha256") != capture["frames_sha256"]):
         raise ArtifactIntegrityError("Candidate metrics use a stale or incompatible capture fit.")
-    if require_alignment and clock["alignment"]["status"] != "available":
+    if require_alignment and (clock["alignment"]["status"] != "available"
+                              and not (allow_partial_observation and clock["alignment"]["status"] == "partial")):
         raise CaptureAlignmentUnavailable(
             f"{recording_id}: stimulus alignment unavailable: {', '.join(clock['alignment']['issues'])}."
         )

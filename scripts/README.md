@@ -143,6 +143,8 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 |---|---|
 | [workflows/macos/run_legacy_with_paths.py](workflows/macos/run_legacy_with_paths.py) | Run an existing script on macOS with opt-in Windows path relocation. |
 | [workflows/metrics/compare_response_magnitude.py](workflows/metrics/compare_response_magnitude.py) | Descriptive fish-level suppression comparison with paired-metric bootstrap. |
+| [workflows/metrics/cohort_observation_review.py](workflows/metrics/cohort_observation_review.py) | Reconcile the December behavioral inventory, selected stimulus logs and verified per-fish observations on F:. |
+| [workflows/metrics/pool_delay_observations.py](workflows/metrics/pool_delay_observations.py) | Pool QC-passing Delay and control observations with equal-fish weighting and publish the descriptive review on F:. |
 | [workflows/metrics/verify_butterworth_bout_freeze.py](workflows/metrics/verify_butterworth_bout_freeze.py) | Replay the frozen 40 Hz bout detector and compare all reviewed excerpts against the saved evidence. |
 | [workflows/metrics/compare_train_test_windows.py](workflows/metrics/compare_train_test_windows.py) | Compare Pre-Train with pooled late-Train/early-Test CS trials for every fish. |
 | [workflows/trace/audit_increasing_trace_protocol.py](workflows/trace/audit_increasing_trace_protocol.py) | Classify every incTrace protocol using only Cycle and Reinforcer event times. |

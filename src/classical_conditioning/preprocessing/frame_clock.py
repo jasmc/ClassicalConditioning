@@ -117,6 +117,43 @@ def stimulus_timestamp_resolution(path: Path) -> dict[str, int | float]:
     return resolution
 
 
+
+def stimulus_event_precision(path: Path, protocol: pd.DataFrame) -> list[dict[str, int | float]]:
+    """Authenticate source-order event identities and precision against intake rows.
+
+    Callers must authenticate the source bytes separately.  Do not guess identity
+    by a coarse timestamp: bind each exact parsed row to its original position.
+    """
+    records = []
+    with path.open(encoding="utf-8-sig") as stream:
+        header = next(stream).split()
+        columns = {name: header.index(name) for name in ("Type", "Beg", "End")}
+        for line in stream:
+            fields = line.split()
+            if not fields:
+                continue
+            row = {"Type": fields[columns["Type"]]}
+            for name in ("Beg", "End"):
+                value = Decimal(fields[columns[name]])
+                exponent = value.as_tuple().exponent
+                if not value.is_finite() or not isinstance(exponent, int) or value != value.to_integral_value():
+                    raise ValueError("Invalid source event timestamp.")
+                row[name] = int(value)
+                row[name + "Quantum"] = 10 ** exponent
+            records.append(row)
+    if len(records) != len(protocol):
+        raise ValueError("Source event count differs from intake.")
+    for row, event in zip(records, protocol.itertuples(index=False), strict=True):
+        if (row["Type"], row["Beg"], row["End"]) != (str(event.Type), int(event.Beg), int(event.End)):
+            raise ValueError("Source event order or values differ from intake.")
+    # A coarse beginning is not usable to reorder events. Require all precise
+    # starts within each event type to agree with the source order.
+    for kind in ("Cycle", "Reinforcer"):
+        starts = [r["Beg"] for r in records if r["Type"] == kind and 0 < r["BegQuantum"] <= 1]
+        if any(b <= a for a, b in zip(starts, starts[1:])):
+            raise ValueError("Source event order is ambiguous among precise starts.")
+    return records
+
 def frame_time_columns(metric_recipe: str) -> tuple[str, ...]:
     """Select clock columns for an explicitly identified source recipe."""
     return CAPTURE_COLUMNS if metric_recipe == METRIC_RECIPE else ("AbsoluteTime",)
@@ -173,9 +210,14 @@ def event_alignment(
     protocol: pd.DataFrame, ids: np.ndarray, offsets: np.ndarray, epoch_ms: int,
     *, cs_baseline_start_ms: int, cs_response_end_ms: int | None,
     alignment_issues: tuple[str, ...] = (),
+    event_precision: list[dict[str, int | float]] | None = None,
 ) -> pd.DataFrame:
     """Locate stimulus edges on native frames and retain unsupported edges explicitly."""
-    relevant = protocol.loc[protocol["Type"].isin(("Cycle", "Reinforcer"))].sort_values("Beg", kind="stable")
+    relevant = protocol.loc[protocol["Type"].isin(("Cycle", "Reinforcer"))].copy()
+    if event_precision is None:
+        relevant = relevant.sort_values("Beg", kind="stable")
+    else:
+        relevant["SourceRow"] = np.flatnonzero(protocol["Type"].isin(("Cycle", "Reinforcer")))
     numbers = {"Cycle": 0, "Reinforcer": 0}
     rows = []
     for event in relevant.itertuples(index=False):
@@ -187,9 +229,13 @@ def event_alignment(
         for label, stamp in edges:
             relative = int(stamp) - epoch_ms
             status, index = event_edge_status(ids, offsets, relative)
+            precision = event_precision[event.SourceRow] if event_precision is not None else None
+            edge_quantum = (precision["EndQuantum"] if label == "end" else precision["BegQuantum"]) if precision else 1
             if alignment_issues:
                 status = "alignment_unavailable"
-            elif event.Beg >= event.End:
+            elif not 0 < edge_quantum <= 1:
+                status = "coarse_timestamp"
+            elif (precision is None or (0 < precision["BegQuantum"] <= 1 and 0 < precision["EndQuantum"] <= 1)) and event.Beg >= event.End:
                 status = "invalid_logged_event_interval"
             supported = status == "supported"
             rows.append({
@@ -197,10 +243,12 @@ def event_alignment(
                 "logged_event_absolute_ms": int(stamp), "status": status,
                 "capture_first_id": int(ids[index]) if supported else None,
                 "native_capture_first_after_ms": float(offsets[index] - relative) if supported else None,
+                **({"source_row": int(event.SourceRow)} if event_precision is not None else {}),
             })
     result = pd.DataFrame(rows, columns=[
         "type", "event", "edge", "logged_event_absolute_ms", "status",
         "capture_first_id", "native_capture_first_after_ms",
+        *(["source_row"] if event_precision is not None else []),
     ])
     result["capture_first_id"] = pd.array(result["capture_first_id"], dtype="Int64")
     result["native_capture_first_after_ms"] = result["native_capture_first_after_ms"].astype(float)
@@ -213,8 +261,27 @@ def attach_grid_onset_status(protocol: pd.DataFrame, alignment: Path, expected_s
     if sha256(payload).hexdigest() != expected_sha256:
         raise ArtifactIntegrityError("Grid alignment changed before reading protocol onsets.")
     ledger = pd.read_parquet(BytesIO(payload))
-    onsets = ledger.loc[ledger.edge.eq("onset")].set_index(["type", "event"])
     data = protocol.copy()
+    if "source_row" in ledger:
+        relevant = np.flatnonzero(data.Type.isin(["Cycle", "Reinforcer"]))
+        onsets = ledger.loc[ledger.edge.eq("onset")].set_index("source_row")
+        ends = ledger.loc[ledger.edge.eq("end")].set_index("source_row")
+        if not onsets.index.is_unique or not ends.index.is_unique or set(onsets.index) != set(relevant) or set(ends.index) != set(relevant):
+            raise ArtifactIntegrityError("Grid alignment source row identities differ from protocol.")
+        onset = onsets.reindex(relevant); end = ends.reindex(relevant)
+        rows = data.iloc[relevant]
+        if (not np.array_equal(onset.logged_event_absolute_ms, rows.Beg)
+                or not np.array_equal(end.logged_event_absolute_ms, rows.End)
+                or not np.array_equal(onset.type, rows.Type)
+                or not np.array_equal(end.type, rows.Type)):
+            raise ArtifactIntegrityError("Grid alignment source rows differ from protocol.")
+        status = onset.status.to_numpy(dtype=object).copy()
+        status[end.status.eq("coarse_timestamp").to_numpy()] = "event_precision_unavailable"
+        data["GridOnsetStatus"] = pd.Series(index=data.index, dtype="object")
+        data.iloc[relevant, data.columns.get_loc("GridOnsetStatus")] = status
+        data["SourceOrder"] = np.arange(len(data))
+        return data
+    onsets = ledger.loc[ledger.edge.eq("onset")].set_index(["type", "event"])
     rows = data.loc[data.Type.isin(["Cycle", "Reinforcer"])].sort_values("Beg", kind="stable")
     expected = pd.MultiIndex.from_arrays([rows.Type, rows.groupby("Type").cumcount() + 1])
     if not onsets.index.is_unique or len(expected) != len(onsets) or not expected.isin(onsets.index).all():

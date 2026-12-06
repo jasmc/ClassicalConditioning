@@ -112,7 +112,10 @@ def evaluate_protocol(protocol: pd.DataFrame, recording_name: str, *,
         duration = phase_us.End - phase_us.Beg
         bad = abs(duration - phase.us_duration_ms) > VERIFICATION_POLICY.pulse_duration_tolerance_ms
         if bad.any():
+            pulse_tolerance = VERIFICATION_POLICY.pulse_duration_tolerance_ms
             issue("us_pulse_duration", phase=phase.name, expected_ms=phase.us_duration_ms,
+                  inclusive_bounds_ms=[phase.us_duration_ms - pulse_tolerance,
+                                       phase.us_duration_ms + pulse_tolerance],
                   event_numbers=phase_us.loc[bad, "event_number"].tolist(),
                   observed_ms=duration.loc[bad].tolist())
         phase_rows.append({"phase": phase.name,
@@ -122,8 +125,9 @@ def evaluate_protocol(protocol: pd.DataFrame, recording_name: str, *,
         us_offset += phase.us_count
     if len(us) >= complete_us:
         final = us.iloc[SESSION.regular_us_count]
-        if abs(final.End - final.Beg - SESSION.final_check_duration_ms) > VERIFICATION_POLICY.pulse_duration_tolerance_ms:
+        if final.End - final.Beg <= VERIFICATION_POLICY.terminal_min_exclusive_ms:
             issue("final_check_duration", expected_ms=SESSION.final_check_duration_ms,
+                  minimum_exclusive_ms=VERIFICATION_POLICY.terminal_min_exclusive_ms,
                   observed_ms=int(final.End - final.Beg))
         if len(cs) and final.Beg < cs.iloc[-1].End:
             issue("final_check_before_last_cs_end")
@@ -133,12 +137,18 @@ def evaluate_protocol(protocol: pd.DataFrame, recording_name: str, *,
     train_last = train_first + SESSION.phases[2].cs_count - 1
     train = cs.loc[cs.event_number.between(train_first, train_last)]
     supported = {exp: get_experiment_spec(exp) for exp in ("allDelay", "all3sTrace", "all10sTrace")}
-    max_latency_ms = max(max(c.us_latency_s) for assay in supported.values()
-                         for c in assay.conditions if c.role is ConditionRole.CONDITIONED) * 1000
+    schedules = [(assay, c) for assay in supported.values()
+                 for c in assay.conditions if c.role is ConditionRole.CONDITIONED]
+    max_latency_ms = max(max(c.us_latency_s) for _, c in schedules) * 1000
+    gap_targets = [(c.us_latency_s[0] - assay.cs_duration_s) * 1000 for assay, c in schedules]
+    min_gap, max_gap = min(gap_targets) - tolerance, max(gap_targets) + tolerance
     pair_rows = []
     for c in train.itertuples(index=False):
         latency = us.Beg - c.Beg
-        hits = us.loc[latency.between(0, max_latency_ms + tolerance)]
+        gap = us.Beg - c.End
+        # Retain onset-near events for diagnostics and include offset-supported pairs.
+        hits = us.loc[latency.between(0, max_latency_ms + tolerance)
+                      | (latency.ge(0) & gap.between(min_gap, max_gap))]
         pair_rows.append({"cs": int(c.event_number), "cs_row": int(c.source_row),
                           "catch": c.event_number in SESSION.training_catch_cs,
                           "us_ids": hits.event_number.tolist(),
@@ -156,7 +166,7 @@ def evaluate_protocol(protocol: pd.DataFrame, recording_name: str, *,
         condition = next(c for c in other.conditions if c.role is ConditionRole.CONDITIONED)
         target = condition.us_latency_s[0] * 1000
         schedule_names[(condition.us_latency_s, other.cs_duration_s)] = condition.display_name
-        count = sum(len(p["us_ids"]) == 1 and abs(p["latencies_ms"][0] - target) <= tolerance
+        count = sum(len(p["us_ids"]) == 1
                     and abs(p["gaps_ms"][0] - (target - other.cs_duration_s * 1000)) <= tolerance
                     for p in paired)
         signatures[condition.display_name] = count

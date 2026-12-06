@@ -149,7 +149,7 @@ def evaluate_legacy_bouts(
     """Project executable preprocessing checks onto authenticated bouts."""
     times, epoch_ms = frame_clock(movement)
     moving = movement["moving"].to_numpy(dtype=bool) & movement["valid"].to_numpy(dtype=bool)
-    events = protocol.loc[protocol["Type"].astype(str).isin(["Cycle", "Reinforcer"])].sort_values("Beg", kind="stable")
+    events = protocol.loc[protocol["Type"].astype(str).isin(["Cycle", "Reinforcer"])].sort_values("SourceOrder" if "SourceOrder" in protocol else "Beg", kind="stable")
     us = events.loc[events["Type"].astype(str).eq("Reinforcer")].reset_index(drop=True)
     cs = events.loc[events["Type"].astype(str).eq("Cycle")].reset_index(drop=True)
     result: dict[str, tuple[str, str]] = {}
