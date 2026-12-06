@@ -1,5 +1,6 @@
 """Publish the bounded Plan 18.1 Windows pilot and reconcile a committed receipt."""
 import argparse
+from contextlib import closing
 from collections import Counter
 import csv
 import hashlib
@@ -9,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -99,6 +101,20 @@ def verify_inputs(inputs):
             raise ValueError(f'Input identity mismatch: {path}')
 
 
+def has_publication_receipt(ledger, path, chat, sha):
+    if not ledger.is_file():
+        return False
+    physical = canonical_pc_reference(path)
+    with closing(sqlite3.connect(ledger.as_uri() + '?mode=ro', uri=True, timeout=1)) as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='receipts'").fetchone():
+            return False
+        return db.execute(
+            'SELECT 1 FROM receipts WHERE chat=? AND digest=? AND operation=? '
+            'AND path COLLATE NOCASE IN (?, ?)',
+            (chat, sha, 'created', str(path), str(physical)),
+        ).fetchone() is not None
+
+
 def reconcile(folder, expected):
     path = folder / 'manifest.json'
     raw = read(path, expected)
@@ -110,6 +126,9 @@ def reconcile(folder, expected):
         if identity(folder / name, read(folder / name, binding['sha256'])) != binding:
             raise ValueError(f'Member identity mismatch: {name}')
     verify_inputs(data['inputs'])
+    ledger = pc_destination(PC_HOME / 'Maintenance/chat-artifact-review/receipts.sqlite')
+    if has_publication_receipt(ledger, path, data['initiating_chat'], expected):
+        return
     subprocess.run([sys.executable, str(RECEIPTS), 'record', '--chat', data['initiating_chat'],
                     '--operation', 'created', '--evidence', f'Plan 18.1 publisher committed {expected}',
                     '--group', 'Delay inventory publication pilot', str(path)], check=True)

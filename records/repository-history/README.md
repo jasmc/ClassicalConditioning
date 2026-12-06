@@ -32,7 +32,7 @@ Use [project documentation](../../docs/README.md) for current guidance. Historic
 
 ## Cross-drive inventory, 6 December 2026
 
-Open the [searchable catalogue](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html>) for artwork families and file paths. The [panel crosswalk](2026-12-06-panel-catalog.md) maps current letters, assemblies, code and manuscript use. The [pipeline inventory](2026-12-06-pipeline-families.md) distinguishes historical, active and stopped runs. [Plan 18](../../Plans/18_SSD_PROJECT_HOME.md#cross-drive-cleanup-and-chat-closeout) owns the proposed dispositions and chat closeout pilot.
+Open the [searchable catalogue](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html>) for artwork families and file paths. The [panel crosswalk](2026-12-06-panel-catalog.md) maps current letters, assemblies, code and manuscript use. The [pipeline inventory](2026-12-06-pipeline-families.md) distinguishes historical, active and stopped runs. [Plan 18](2026-12-06-plan-retirement/18_SSD_PROJECT_HOME.md#cross-drive-cleanup-and-chat-closeout) records the proposed dispositions and chat closeout pilot.
 
 The directory walk recorded 310,751 files under 101 roots from 11:31 to 11:33 UTC. Counts include working trees, runtime dependencies and copies on other volumes. Sizes are logical bytes. F: and J: were live during the walk. Panel and pipeline bindings use recorded evidence. Unassigned files remain searchable by physical path. The searchable reader groups embedded views by their recorded figure scope, which can refer to an entire assembly.
 

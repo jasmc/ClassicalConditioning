@@ -18,6 +18,7 @@ from classical_conditioning.analysis.figure4 import (
     verify_expected_us, _read_recording,
 )
 from classical_conditioning.artifacts import sha256_file
+from classical_conditioning.cli import main
 from classical_conditioning.figures.figure4 import _draw_rows
 from classical_conditioning.figures.figure4 import render_figure4
 from classical_conditioning.figures.export import (
@@ -388,9 +389,13 @@ class Figure4AnalysisTests(unittest.TestCase):
             self.assertEqual(len(trace_tables["sample-flow"]), 2)
             with patch("classical_conditioning.figures.export._git_dirty", return_value=False):
                 results = render_figure4(summary_path, output_dir=root / "figures", mode=FigureMode.STATIC)
-                trace_results = render_figure4(trace_summary_path, output_dir=root / "trace-figures", mode=FigureMode.STATIC)
+                target = root / "trace-figures"
+                main(["figure4-render", "--analysis-summary", str(trace_summary_path),
+                      "--output-dir", str(target)])
             self.assertEqual(len(results), 18)
-            self.assertEqual(len(trace_results), 6)
+            visuals = sorted(p.suffix for p in target.rglob("*")
+                             if p.suffix in {".png", ".pdf", ".svg", ".html"})
+            self.assertEqual(visuals, [".png"] * 6)
             self.assertTrue(all(result.outputs[0].is_file() and result.sidecar.is_file()
                                 for result in results))
             (root / "Processed data" / "Analyses" / "figure4-test" / "figure4" / "group-bins.parquet").write_bytes(b"changed")

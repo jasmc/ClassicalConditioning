@@ -1,6 +1,6 @@
 # Study source migration, 23 October 2026
 
-Implemented [Plan 12](../../../Plans/12_STUDY_ARTIFACT_STORAGE.md). Eighteen full
+Implemented [Plan 12](../../repository-history/2026-12-06-plan-retirement/12_STUDY_ARTIFACT_STORAGE.md). Eighteen full
 study/discussion sources now live on JOAQUIM; short repository pointers retain
 navigation and necessary method boundaries. The [source registry](../../../docs/paper/study-sources.json)
 records current editable sources. [Dispositions](dispositions.json) list source

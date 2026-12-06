@@ -19,3 +19,17 @@ The optional `run_trajectory` in the same example-fish script converted segment 
 ### A numerical difference to remember when comparing outputs
 
 Historical stage 4 took a median across samples at each exact trial time, then averaged those medians within a bin. The current helper averages one bin value per fish. On the same unequal-contribution fixture, the results were **2.5833** and **3.625**, respectively. The modern behavior has regression coverage. For an old figure, identify the producer and inspect contributor counts before interpreting a discrepancy biologically. [Plan 06](../06_ANALYSIS_AND_STATISTICS.md) · [Pooling regression](../../tests/test_per_trial_scaled_vigor.py)
+
+### Script 6 — Learner diagnostics
+
+The 14 February LogMedian source enabled seven outputs after classification:
+
+- Observed behavioral trajectories, using median normalized vigor in ten-trial blocks.
+- Acquisition versus recovery feature-space scatter when more than one feature was selected.
+- Sorted fish-level BLUP (mixed-model estimate) plots with uncertainty for each selected feature.
+- Modelled trajectory overlays by condition, with uncertainty bands.
+- Individual-fish panels and combined summary grids by condition.
+- Separate condition grids for raw and scaled CS-aligned vigor heatmaps.
+- A per-fish classification CSV with condition, joint score, empirical p-value, directional votes, label, and each feature’s BLUP, standard error and directional evidence.
+
+All seven switches default to true in `2f63ef4:6_LearnersQuantification_LogMedian.py` (lines 110–116; export and plotting calls at 2333–2404). The Figure 3 atlas and corrected BLUP comparison cover some of these views. Historical WIP and LogMedian paths reused output names, so a surviving filename alone cannot identify its producer. [Historical source](https://github.com/jasmc/ClassicalConditioning/blob/2f63ef48361d6e80d1b8e1393894d7e5a3dedf55/6_LearnersQuantification_LogMedian.py#L2333-L2404) · [Plan 04 replay requirements](../04_FIGURE_3_LEARNER_ANALYSIS.md#can-we-reproduce-the-fifth-learner-classifier)

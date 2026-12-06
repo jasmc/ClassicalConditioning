@@ -220,7 +220,8 @@ def build_parser() -> argparse.ArgumentParser:
     figure_profiles.add_argument(
         "--mode",
         choices=("publication", "static", "interactive"),
-        required=True,
+        default="static",
+        help="Render one PNG by default. Choose another mode for publication or interaction.",
     )
     figure_profiles.add_argument(
         "--recipe",
@@ -1010,6 +1011,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Audit control fish flagged by each historical learner rule.",
     )
     control_flags.add_argument("--comparison-dir", type=Path, required=True)
+    control_flags.add_argument("--format", choices=("png", "pdf"), default="png")
 
     paper_panels = subparsers.add_parser(
         "render-paper-panels",
@@ -1171,8 +1173,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     if args.command == "compare-legacy-control-flags":
         from classical_conditioning.analysis.legacy_learner_controls import summarize_control_flags
 
-        result = summarize_control_flags(args.comparison_dir)
-        print(f"Control-flag comparison: {result['artifacts']['png']}")
+        result = summarize_control_flags(args.comparison_dir, figure_format=args.format)
+        print(f"Control-flag comparison: {result['artifacts'][args.format]}")
         print(f"Controls flagged by any rule: {', '.join(result['control_fish_flagged_by_any'])}")
         return
 

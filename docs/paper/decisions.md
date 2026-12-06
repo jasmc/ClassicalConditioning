@@ -51,6 +51,8 @@ Review the experiment roster with the author before primary analysis. For each a
 
 An eligible fish may contribute to multiple plots under the same acquisition ID. The author recalls controls shared between fixed 3 s and fixed 10 s Trace, as well as controls specific to fixed 3 s Trace. Exact assignments remain provisional until the author supplies the fish IDs for each comparison.
 
+**Shared fish reuse — 6 December 2026.** A fish can serve in several experiments or comparisons. Record each membership against the same acquisition ID and reuse the verified current outputs for that acquisition. A new membership, panel or figure does not authorize rerunning intake, preprocessing, QC or per-fish analysis. For example, a shared untreated control keeps one acquisition ID and supplies its saved 13 s and 20 s response windows to the two Trace comparisons, respectively. If the required output or window is missing, its lineage is uncertain, or the identity cannot be verified, hold that contribution and ask the author before any rerun. Use the [pre-dispatch check](../running-analysis/run-pipeline.md#check-for-shared-fish-before-dispatch) when building a queue.
+
 ## US pulse-duration review — 4 December 2026
 
 The [5 December stimulus timing decision](#stimulus-timing-gates--5-december-2026)

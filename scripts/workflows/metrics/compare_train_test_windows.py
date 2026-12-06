@@ -34,9 +34,11 @@ def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--processed-dir", type=Path, default=ROOT)
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--format", choices=("png", "pdf"), default="png")
     args = parser.parse_args(argv)
     out = workspace(args.output_dir)
-    require_new_outputs(out, ["fish_window_summary.csv", "fish_paired_change.csv", "all_fish_pre_vs_late_train_early_test.png", "all_fish_pre_vs_late_train_early_test.pdf", RECEIPT])
+    figure_name = f"all_fish_pre_vs_late_train_early_test.{args.format}"
+    require_new_outputs(out, ["fish_window_summary.csv", "fish_paired_change.csv", figure_name, RECEIPT])
     paths = sorted(args.processed_dir.glob("*/candidate-trial-outcomes-corrected-v1.parquet"))
     if not paths:
         raise RuntimeError(f"No processed trial outcomes found beneath {args.processed_dir}")
@@ -98,8 +100,8 @@ def main(argv=None) -> None:
     axes[0].set_ylabel("Late Train + early Test (5 + 5): log₂(CS / baseline)")
     axes[0].legend(frameon=False, loc="lower right")
     fig.suptitle("Pre-Train versus pooled late Train + early Test", fontsize=14)
-    fig.savefig(out / "all_fish_pre_vs_late_train_early_test.png")
-    fig.savefig(out / "all_fish_pre_vs_late_train_early_test.pdf")
+    fig.savefig(out / figure_name)
+    plt.close(fig)
     print(f"Processed {len(paths)} fish; paired rows by metric: {wide.groupby('metric_id').size().to_dict()}")
     print(wide.groupby(["metric_id", "condition_id"])["late_minus_pre_log2_ratio"].median().to_string())
     bind_inputs(out)

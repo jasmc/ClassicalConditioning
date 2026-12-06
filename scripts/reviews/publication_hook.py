@@ -1,15 +1,10 @@
 """Advisory project hooks. Only reconcile a known pilot commit for its initiating session."""
-from contextlib import closing
 import json
 import os
-from pathlib import Path
 import re
 import sqlite3
 import subprocess
 import sys
-
-from scripts.reviews.delay_inventory_publication import EXPORT, STUDY, PC_HOME, digest, read
-from classical_conditioning.pc_working_storage import pc_destination
 
 
 def handle(event):
@@ -21,12 +16,18 @@ def handle(event):
         return {'hookSpecificOutput': {'hookEventName': kind, 'additionalContext':
                 'Use the output routing table in docs/project-maintenance/structure.md. '
                 'Record durable publications through the project receipt skill. '
-                'Pass the initiating session ID to background producers.'}}
+                'Pass the initiating session ID to background producers. '
+                'For a scientific claim, follow the output-review checklist in '
+                'docs/running-analysis/outputs-and-provenance.md and report the saved evidence.'}}
     if kind not in ('PostToolUse', 'Stop') or os.name != 'nt':
         return {}
     result = json.dumps(event.get('tool_response', ''), ensure_ascii=False)
     if kind == 'PostToolUse' and 'manifest SHA-256' not in result:
         return {}
+    # Keep SessionStart within its hook timeout even on a cold analysis environment.
+    from scripts.reviews.delay_inventory_publication import (
+        EXPORT, STUDY, PC_HOME, digest, has_publication_receipt, pc_destination, read,
+    )
     ledger = pc_destination(PC_HOME / 'Maintenance/chat-artifact-review/receipts.sqlite')
     if not ledger:
         return {}
@@ -40,10 +41,7 @@ def handle(event):
         sha = digest(raw)
         if kind == 'PostToolUse' and not re.search(r'manifest SHA-256 ' + sha + r'\b', result):
             continue
-        with closing(sqlite3.connect(ledger.as_uri() + '?mode=ro', uri=True, timeout=1)) as db:
-            found = db.execute('SELECT 1 FROM receipts WHERE chat=? AND path=? COLLATE NOCASE '
-                               'AND digest=? AND operation=?', (chat, str(path), sha, 'created')).fetchone()
-        if found:
+        if has_publication_receipt(ledger, path, chat, sha):
             continue
         if kind == 'PostToolUse':
             # The receipt helper prints CLI JSON. Keep the hook protocol on stdout clean.

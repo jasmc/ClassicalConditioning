@@ -5,7 +5,7 @@ Author-requested reorganization, 2026-10-13. Everyday paper work is figure-led; 
 | Location | Owns | Does not own |
 |---|---|---|
 | `docs/paper/figures/` | Figure purpose, selected panel navigation, legends, current state, review navigation and scoped concerns, figure-specific assembly | Duplicated shared methods, frozen code, generated media |
-| `docs/paper/methods/` | Shared scientific definitions and contracts, including individual learning; full candidate-method study texts live on JOAQUIM under Plan 12 | A separate folder per scientific workstream, commands or progress |
+| `docs/paper/methods/` | Shared scientific definitions and contracts, including individual learning; full candidate-method study texts live in the managed study workspace | A separate folder per scientific workstream, commands or progress |
 | `docs/paper/decisions.md`, `review.md` | Current scoped choices and cross-paper concerns | Copies of all audit evidence |
 | `docs/running-analysis/` | Running the supported code, parameters, interfaces, outputs, troubleshooting | Scientific approval or repository cleanup |
 | `docs/project-maintenance/` | Current organization, governance and storage procedures | Historical inventories and completed cleanup reports |
@@ -23,12 +23,12 @@ Author-requested reorganization, 2026-10-13. Everyday paper work is figure-led; 
 One topic has one canonical home. Create a panel or joint-panel folder only when separate work warrants it; joint records are linked rather than duplicated. Learner analysis is a shared-method topic and Figure 3/4 concern, not a special documentation branch.
 
 Author direction, 23 October 2026: full study/discussion/comparison manuscripts
-belong with their HTML on JOAQUIM, including Markdown. The [study-artifact policy](review-artifacts.md)
+belong with their HTML in the managed study workspace, including Markdown. Use the [Windows project paths](#windows-project-paths) for new PC outputs and the registered source for an existing study. The [study-artifact policy](review-artifacts.md)
 distinguishes them from plans, approved definitions, instructions and operational
 documentation. Ordinary study manuscripts now resolve through the external source registry.
 Protected historical originals remain local compatibility evidence; reader,
 notebook and print verification remains in the
-[migration follow-up](../../Plans/12_STUDY_ARTIFACT_STORAGE.md). Preserved
+[Figure 2 G/H/I audit](../paper/figures/figure-02/statistical-audit.md#reader-verification-follow-up) and [Figure 3 BLUP comparison](../paper/figures/figure-03/blup-comparison.md#reader-verification-follow-up). Preserved
 byte-sensitive records are not moved or weakened automatically.
 
 Scientific status (accepted/proposed/superseded), presentation status (frozen display/active draft) and storage role (local record/external archive) are independent. Age and filenames do not establish authority. `current-state.json` is the sole scoped presentation pointer. Other JSON evidence is version-bound. Existing indexes may be mutable; frozen records and published transfer checkpoints are not.
@@ -101,6 +101,22 @@ shared material has one home. Routine communication belongs in chat.
 
 ## Routing generated outputs
 
+### Windows project paths
+
+Start at `F:/Analysis + Paper/`. Choose the owning scope before the first durable write. The paths below are relative to that project home. Substitute the actual figure, joint panel, topic, acquisition and publisher-issued revision. On other hosts use the storage procedure and its verified host resolver.
+
+| Deliverable | Physical destination on this PC |
+|---|---|
+| Code, configs, tests and compact tracked review records | `ClassicalConditioning/`, in the existing owning module or record directory |
+| Manuscript text, bibliography and figures consumed by TeX | `ClassicalConditioningPaper/`. Follow `main.tex` to the active section, bibliography and graphics paths. |
+| Figure or panel artwork, including its matching legend | `ClassicalConditioning Outputs/figures/<figure>/<scope>/versions/<revision>/`. Use the figure publisher and existing scope, such as `figure-02/panel-g`, `figure-02/panels-g-h-i` or `figure-02/assembly`. Only its publisher advances the state pointer. |
+| Study or reading packet | `ClassicalConditioning Outputs/figures/<figure>/<scope>/studies/<topic>/`. Keep editable source, HTML and required assets together. For example, the Figure 2G timing packet opens from `figure-02/panel-g/studies/delay-timing/README.md` under the figures directory. Use `ClassicalConditioning Outputs/shared/studies/<topic>/` for a genuinely cross-scope study. |
+| Cross-figure artwork or layout comparison | `ClassicalConditioning Outputs/shared/cross-figure-reviews/<version>/`. A panel-specific comparison stays with its panel. |
+| Computed numbers, per-fish runs and exported tables | `Digested Data/<existing project>/<run or snapshot>/`. Follow its producer's layout, including `cases/<acquisition>/` where used. A panel's display CSV can accompany the figure version with a binding to the numerical source. |
+| Storage audit, chat receipt or verified archive | Audit evidence goes in `Maintenance/repository-history/<date>-<event>/`. Use the Analysis receipt helper to record the durable output or its manifest in `Maintenance/chat-artifact-review/receipts.sqlite`. Use the storage procedure and the appropriate `ClassicalConditioning-Archive/` scope for approved archival work. |
+
+Resolve the actual parent and existing writer before creating a new topic or revision. Use the [storage procedure](storage.md) to verify external storage. If the intended durable destination is unavailable, report the gap. A preview in chat, attachment staging or Windows Temp can serve the current turn. For delivery, open the saved copy from its canonical path, verify its source, assets and inputs, record the receipt, and give the author that path. The rules below cover naming, retention, temporary outputs and cases where a chat answer needs no file.
+
 Before creating a folder, identify the reader or writer, the files that must travel together, and when its use ends. Reuse the parent when the same reader and retention rules apply. Joint panels share one package. Record a separate numerical export only when it has its own consumer, publisher or revision history. Keep unique diagnostics or notes from a failed job with the run that needs them.
 
 | Output and reader | Save when and where · naming/version rule | Retention and recreation evidence |
@@ -109,6 +125,7 @@ Before creating a folder, identify the reader or writer, the files that must tra
 | Manuscript, bibliography, release graphics and PDF | Edit Paper's active section or `main.bib`. Record Paper revision and Analysis selection/export digest. Use Paper's existing graphic path when required by TeX. Retain the verified final PDF and release manifest for an explicit release. | Preserve manual prose, supplied graphics and release bytes. Draft PDF and LaTeX auxiliaries are rebuildable after a clean toolchain/build check. An exported graphic is a bound consumer copy. |
 | Figure, panel, legend, layout evidence | Publish a requested revision in its existing scope. Keep SVG, matched legend/review HTML, inputs and required evidence together. Use the publisher's version ID, current filenames and state path. | Keep working artwork, manual changes, retained versions and frozen dependencies. Explicit freeze uses the scoped freeze procedure. A successful render or receipt does not approve science. |
 | Editable study, notebook, review notes, HTML or shared comparison | For a substantial requested study save `study.md` and `study.html` in the same scope/topic under `studies/`, with assets and notebook sources as applicable. Cross-scope studies use `shared/studies/`. Register its source digest and reading route. | Preserve editable sources, revisions, exported notes, section IDs and origins. Test clean rebuild, relative assets and note import. Generated library reading copies are disposable only after checking their consumers. |
+| Reading packet for later study, review or discussion | Use the [panel study and discussion route](review-artifacts.md#panel-study-and-discussion-folders) under the owning scope's `studies/<topic>/`. | Verify the reading index, evidence links and any relocated plan links. |
 | Numerical export, model fit, table, spreadsheet or chart | Publish at the owning processed project and run/snapshot, with units, schema, selection, parameters and input/member hashes. Keep panel-specific display exports in the figure version with a binding to the numerical source. Preserve existing producer filenames. | Save numbers used in a claim, manual spreadsheet corrections, expensive fits and exact evidence. Demonstrate deterministic export from the identified fit separately from refitting the model. |
 | Per-fish processing, cohort and pool | Use existing run family, case/acquisition ID, publication and manifest layout on F:. Keep assignment, QC, missingness/failures, clock evidence, environment, case and pool membership, and snapshot pointer with their producers. | Preserve accepted, disputed, expensive and partial/resumable cases. Reuse only after input, producer and output identity checks. One fish can have multiple assay memberships. Current claims require the [December lineage decision](../paper/decisions.md#valid-processed-data-for-current-analyses--6-december-2026). Label unverified ancestry unknown and older pipelines historical. |
 | Provenance, review and decisions | Producer manifest belongs with its payload. Compact figure reviews go in `records/figure-reviews/<figure>/`, scientific audits in `records/scientific-evidence/audits/`, decisions in their existing scoped record. Put verbose maintenance evidence in `Maintenance/repository-history/<date>-<event>/`. | Preserve original evidence, dissent, author holds and the exact versions reviewed. A library index locates artifacts. Only the relevant decision or selection record grants approval. |

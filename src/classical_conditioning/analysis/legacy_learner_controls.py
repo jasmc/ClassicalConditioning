@@ -43,7 +43,7 @@ def control_flag_tables(results: dict[str, pd.DataFrame]) -> tuple[pd.DataFrame,
     return pd.DataFrame(rows), pd.DataFrame(fish_rows)
 
 
-def summarize_control_flags(comparison_dir: Path) -> dict[str, object]:
+def summarize_control_flags(comparison_dir: Path, *, figure_format: str = "png") -> dict[str, object]:
     """Compare observed control flags with Delay flags and render the audit."""
     import matplotlib.pyplot as plt
     from matplotlib.colors import ListedColormap
@@ -62,10 +62,11 @@ def summarize_control_flags(comparison_dir: Path) -> dict[str, object]:
     rates, fish = control_flag_tables(results)
     rates_path = comparison_dir / "control-flag-rates.csv"
     fish_path = comparison_dir / "control-fish-flags.csv"
-    figure_path = comparison_dir / "control-flag-comparison.png"
-    pdf_path = comparison_dir / "control-flag-comparison.pdf"
+    if figure_format not in {"png", "pdf"}:
+        raise ValueError(f"Unsupported figure format: {figure_format}")
+    figure_path = comparison_dir / f"control-flag-comparison.{figure_format}"
     manifest_path = comparison_dir / "control-flag-comparison.json"
-    if any(path.exists() for path in (rates_path, fish_path, figure_path, pdf_path, manifest_path)):
+    if any(path.exists() for path in (rates_path, fish_path, figure_path, manifest_path)):
         raise FileExistsError("Control comparison outputs already exist")
 
     variants = list(results)
@@ -114,7 +115,6 @@ def summarize_control_flags(comparison_dir: Path) -> dict[str, object]:
     ax_grid.tick_params(which="minor", bottom=False, left=False)
     ax_grid.spines[:].set_visible(False)
     fig.savefig(figure_path, dpi=180)
-    fig.savefig(pdf_path)
     plt.close(fig)
 
     rates.to_csv(rates_path, index=False)
@@ -131,7 +131,7 @@ def summarize_control_flags(comparison_dir: Path) -> dict[str, object]:
             for variant in variants
         ])),
         "artifacts": {"rates": str(rates_path), "fish": str(fish_path),
-                      "png": str(figure_path), "pdf": str(pdf_path)},
+                      figure_format: str(figure_path)},
     }
     manifest_path.write_text(json.dumps(summary, indent=2) + "\n")
     return summary

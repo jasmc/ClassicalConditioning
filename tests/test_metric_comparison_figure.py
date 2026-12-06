@@ -134,8 +134,6 @@ class MetricComparisonFigureTests(unittest.TestCase):
                 "Paper data",
                 "--recording-id",
                 "20230315_05",
-                "--mode",
-                "static",
                 "--recipe",
                 "candidate-temporal-outcomes-grid700",
             ]
@@ -144,6 +142,7 @@ class MetricComparisonFigureTests(unittest.TestCase):
             profile.recipe,
             "candidate-temporal-outcomes-grid700",
         )
+        self.assertEqual(profile.mode, "static")
 
 
 if __name__ == "__main__":

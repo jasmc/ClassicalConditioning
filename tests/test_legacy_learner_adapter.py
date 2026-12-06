@@ -1,11 +1,16 @@
 from __future__ import annotations
 
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import pandas as pd
 
 from classical_conditioning.analysis.legacy_learners import build_legacy_input
 from classical_conditioning.analysis.legacy_learner_controls import control_flag_tables
+from classical_conditioning.artifacts import sha256_file
+from classical_conditioning.cli import main
 from classical_conditioning.exceptions import SchemaValidationError
 
 
@@ -52,6 +57,27 @@ class LegacyLearnerAdapterTests(unittest.TestCase):
         self.assertEqual(rates.loc[(rates.variant == "b") & (rates.condition == "control"),
                                    "flagged_count"].iloc[0], 0)
         self.assertEqual(len(fish), 4)
+
+    def test_control_flag_cli_writes_one_requested_figure(self) -> None:
+        labels = pd.DataFrame({"Fish_ID": ["c1", "d1"], "Condition": ["control", "delay"],
+                               "learner_primary": [True, False]})
+        for flags, suffix, signature in [([], ".png", b"\x89PNG\r\n\x1a\n"),
+                                         (["--format", "pdf"], ".pdf", b"%PDF-")]:
+            with self.subTest(flags=flags), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                source = root / "fixture.parquet"
+                labels.to_parquet(source)
+                (root / "comparison.json").write_text(json.dumps({
+                    "metric_id": "fixture", "cohort_hash": "fixture",
+                    "variants": [{"variant": "fixture", "status": "completed",
+                                  "result_sha256": sha256_file(source)}],
+                }))
+                main(["compare-legacy-control-flags", "--comparison-dir", directory, *flags])
+                expected = root / f"control-flag-comparison{suffix}"
+                figures = [p for p in root.rglob("*") if p.suffix in {".png", ".pdf", ".svg", ".html"}]
+                self.assertEqual(figures, [expected])
+                with expected.open("rb") as stream:
+                    self.assertEqual(stream.read(len(signature)), signature)
 
 
 if __name__ == "__main__":

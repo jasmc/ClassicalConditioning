@@ -152,3 +152,4 @@ The four archived variants in the current adapter use other input contracts.
   original result. Report unresolved identities or unavailable outputs.
   Keep any run on reconstructed inputs explicitly identified as a new
   comparison. [Source digests and variant evidence](../records/scientific-evidence/audits/2026-12-05-legacy-grouping-learners.md)
+- [ ] For the [seven historical learner diagnostics](backlog/2026-12-05-february-legacy-functions-to-revisit.md#script-6--learner-diagnostics), identify which originals can be bound to the fifth classifier and its stage-5 input. Reconcile fish IDs in the plots and exported CSV with the fish reaching each model stage. Record available originals, reconstructed outputs and unresolved producer identities separately.

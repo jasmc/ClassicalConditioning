@@ -42,3 +42,11 @@ The latest catalog records completed checks for 30 fish previously awaiting sign
 | 20250715_09 | awaiting signal checks | Training US duration: 34 (128 ms) |
 
 All 32 changed acquisitions have matching producer receipt hashes and completed routine pipeline records dated 6 December. The separate Delay inventory export only summarizes an existing snapshot. MK-801 zero-dose checks reuse catalog acquisitions, and positive-dose runs are outside the untreated scope of Figure 2. The puromycin queues supply no additional eligible untreated recordings. No raw triplets were opened or processed.
+
+## Independent check of the cohort statement
+
+A [fresh Codex chat](thread://01a24d50-074d-7953-a80e-1a02cab1e372?hostId=local) independently recovered the roster and matched its memberships to the saved fish-trials table. All 25 controls in the 10 s Trace assay also appear in the 3 s Trace assay. The identity used for counting fish is the recording ID. The contribution table shows seven Delay memberships without an eligible block-panel observation in D, two in E for 3 s Trace, and one in F for 10 s Trace. These findings support the presentation roster counts. Sample sizes for individual statistics depend on eligible observations, and whole-fish adjudication remains pending.
+
+Repeat the digest and count checks with `python -m scripts.reviews.check_figure2_cohort_claim` from Analysis. The independent panel coverage check used the presentation's saved contribution table separately.
+
+A separate reviewer followed the locked source bindings and rehashed all 289 selected producer receipts and 578 compact numerical tables. All 867 hashes matched. This verifies the identities of the saved inputs used in the review.

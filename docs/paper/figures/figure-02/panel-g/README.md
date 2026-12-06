@@ -17,6 +17,10 @@ The selected scientific record preserves the whole-fish trajectory bootstrap (5,
 
 ## Analysis study guide
 
+Start with the [Delay timing reading packet](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/delay-timing/README.md>)
+to revisit the plain-language PDF and Plans 03 and 03.1 together. The PDF explains
+the saved provisional comparison and how to read its ribbons.
+
 The author-requested [explanatory source](analysis-guide.md) builds a separate,
 dated HTML guide covering G, its alternatives, independent analyses, exclusions
 and legacy learner counts. Delivery identities and browser checks are recorded

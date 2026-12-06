@@ -25,10 +25,12 @@ LABELS = ["Angular L1", "Whole-tail XY", "Legacy distal"]
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--format", choices=("png", "pdf"), default="png")
     parser.add_argument("--input-sha256", help="Explicit identity for an older CSV without a producer receipt")
     args = parser.parse_args(argv)
     out = workspace(args.output_dir)
-    require_new_outputs(out, ["metric_response_magnitude.csv", "metric_response_magnitude.json", "metric_response_magnitude.png", "metric_response_magnitude.pdf"])
+    figure_name = f"metric_response_magnitude.{args.format}"
+    require_new_outputs(out, ["metric_response_magnitude.csv", "metric_response_magnitude.json", figure_name])
     d = pd.read_csv(verified_input(out, args.input_sha256))
     d["suppression"] = -d.late_minus_pre_log2_ratio
     wide = d.pivot(index=["fish_id", "condition_id"], columns="metric_id", values="suppression")[METRICS]
@@ -77,8 +79,8 @@ def main(argv=None):
     axes[1].set_xlabel("Mean suppression: Delay minus control\n(log₂ units; 95% fish-bootstrap intervals)")
     axes[1].set_title("Larger values = larger group difference")
     fig.suptitle("Response magnitude: Pre-Train versus last 5 Train + first 5 Test", fontsize=13)
-    fig.savefig(out / "metric_response_magnitude.png", dpi=180)
-    fig.savefig(out / "metric_response_magnitude.pdf")
+    fig.savefig(out / figure_name, dpi=180)
+    plt.close(fig)
     print(summary.round(4).to_string(index=False))
     print(json.dumps(differences, indent=2))
 

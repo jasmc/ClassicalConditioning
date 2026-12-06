@@ -57,7 +57,7 @@ Resolve canonical study sources through the [project storage policy](../../../do
 canonical editable source (normally Markdown, or an existing structured source)
 with its HTML in the designated artifact store. Plans, durable instructions,
 approved definitions, supported code/tests and authority records keep their
-project homes. Use the existing JOAQUIM topic workspace.
+project homes. On the author's Windows PC, save new studies under the owning scope in `F:/Analysis + Paper/ClassicalConditioning Outputs/`. Use the [physical output routes](../../../docs/project-maintenance/structure.md#routing-generated-outputs). Read an existing study through its registered source, including historical JOAQUIM material.
 Do not import another project's mount, counts or panel structure.
 
 Use one canonical topic workspace and stable guide/section IDs. Preserve manual

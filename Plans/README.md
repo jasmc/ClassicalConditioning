@@ -19,15 +19,14 @@ This folder contains future work, this navigation page and the [implementation i
 | [09 Supplementary figures](09_SUPPLEMENTARY_FIGURES.md) | Supporting controls, sensitivity analyses and supplementary panels |
 | [10 Tail mechanisms](backlog/10_TAIL_MECHANISTIC_ANALYSES.md) | Later tail-mechanism analyses |
 | [11 Behavior/imaging integration](backlog/11_BEHAVIOR_IMAGING_INTEGRATION.md) | Optional imaging integration |
-| [12 Study reader verification](12_STUDY_ARTIFACT_STORAGE.md) | Remaining browser/notebook/responsive/print QA; ongoing source and note safeguards live in the study policy |
-| [18 JOAQUIM project home](18_SSD_PROJECT_HOME.md) | SSD consolidation, compatibility, archive disposition and recovery |
-| [18.1 AI-generated output policy](18.1_AI_OUTPUT_POLICY.md) | Proposed routing, publication and migration of AI-generated work on the PC |
 
 The first release covers main Figures 1–4 and necessary scientific evidence. Supplementary composition, tail mechanisms and imaging are separate. Required learner validation and main-claim controls remain mandatory.
 
 Decimal subplans sit under their parent workstreams: 3.1, 4.1 and 5.1 use filenames beginning 03.1_, 04.1_ and 05.1_. The parent plan retains scientific ownership; explicit dependencies determine execution.
 
 ## Completed plan accounts
+
+- [Plans 12, 18 and 18.1](../records/repository-history/2026-12-06-plan-retirement/README.md) were archived on 6 December 2026. Study reader follow-up lives with the [Figure 2 G/H/I audit](../docs/paper/figures/figure-02/statistical-audit.md#reader-verification-follow-up) and [Figure 3 BLUP comparison](../docs/paper/figures/figure-03/blup-comparison.md#reader-verification-follow-up).
 
 - [Folder-audit follow-up, Plan 15](../records/repository-history/2026-10-28-folder-audit-implementation/completed-plan-15.md): full completed plan; [implementation and preservation](../records/repository-history/2026-10-28-folder-audit-implementation/README.md).
 

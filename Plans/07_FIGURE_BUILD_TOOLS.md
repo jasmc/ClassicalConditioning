@@ -345,8 +345,7 @@ The [G/H/I saved-statistics audit](../records/scientific-evidence/analyses/figur
 supplies source/numerical and named-annotation evidence for H01/H02/H06. It does
 not certify curve geometry, exact trial-marker positions, painted visibility,
 model adequacy or complete historical source closure. Plan 01 owns recovery;
-Plan 06 owns scientific inference; [Plan 12](12_STUDY_ARTIFACT_STORAGE.md#reader-verification-follow-up)
-owns the newly delivered study readers' untested notebook/browser/print behavior.
+Plan 06 owns scientific inference. Reader verification remains with the [Figure 2 G/H/I audit](../docs/paper/figures/figure-02/statistical-audit.md#reader-verification-follow-up) and [Figure 3 BLUP comparison](../docs/paper/figures/figure-03/blup-comparison.md#reader-verification-follow-up).
 
 #### Work packages and acceptance evidence
 
