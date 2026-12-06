@@ -56,14 +56,16 @@ def validate_mount(roots):
 
 def files(roots, excluded=()):
     result = []
-    excluded = [Path(p) for p in excluded]
+    excluded = {Path(p) for p in excluded}
+    def is_excluded(path):
+        return bool(excluded) and (path in excluded or any(p in excluded for p in path.parents))
     for root in map(Path, roots):
         for base, directories, names in os.walk(root):
             directories[:] = sorted(d for d in directories
-                                    if not any((Path(base) / d).is_relative_to(p) for p in excluded))
+                                    if not is_excluded(Path(base) / d))
             for name in sorted(names):
                 path = Path(base) / name
-                if any(path.is_relative_to(p) for p in excluded):
+                if is_excluded(path):
                     continue
                 if not stat.S_ISREG(path.lstat().st_mode):
                     raise ValueError(f'Non-regular source requires review: {path}')

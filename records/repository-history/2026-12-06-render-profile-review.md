@@ -2,7 +2,7 @@
 
 **Recommend disposal of these five temporary Edge profiles if the author approves their exact paths.** They occupy 63,292,818 logical bytes (60.36 MiB) across 1,203 files. The Figure 1 project keeps its artwork, inputs, render script and verification receipt outside these profiles. A fresh browser reproduced the saved renders. This review left the five directories in place.
 
-All paths below are direct children of `C:\Users\joaquim\AppData\Local\Temp`. Their path lists, sizes and last-write timestamps matched the [dated filesystem census](<J:/Analysis + Paper/Maintenance/repository-history/2026-12-06-cross-drive-catalogue/catalogue.sqlite>). Each fingerprint hashes files sorted by case-sensitive relative POSIX path. For each file, append the UTF-8 encoding of its path, NUL, decimal byte count, NUL, lowercase hexadecimal file SHA-256 and LF to one SHA-256 stream.
+All paths below are direct children of `C:\Users\joaquim\AppData\Local\Temp`. Their path lists, sizes and last-write timestamps matched the [dated filesystem census](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-06-cross-drive-catalogue/catalogue.sqlite>). Each fingerprint hashes files sorted by case-sensitive relative POSIX path. For each file, append the UTF-8 encoding of its path, NUL, decimal byte count, NUL, lowercase hexadecimal file SHA-256 and LF to one SHA-256 stream.
 
 | Exact directory | Files | Logical bytes | Session evidence and proposed disposition | Tree SHA-256 |
 |---|---:|---:|---|---|

@@ -8,6 +8,10 @@
 
 ## Phase 1: Method review and Gate L decision
 
+Keep [extinction during Testing](04.1_FIGURE_3_ALTERNATIVE_ANALYSES.md#open-question-extinction-during-testing)
+open as a separate Figure 3 question. Review the historical handling with the
+author before deciding whether to add an analysis.
+
 ### Recommended working analysis for the reprocessed Delay draft (5 December 2026)
 
 The original plan asks one classifier to serve several purposes. Rankable

@@ -27,7 +27,11 @@ sys.path.insert(0, str(REPO / 'src'))
 import numpy as np
 import pandas as pd
 from classical_conditioning.artifacts import sha256_file
+from classical_conditioning.external_artifacts import relocated_external_path
 from classical_conditioning.figure_workspace import Snapshot, publish_state
+from classical_conditioning.figures.saved_trace_bundle import (
+    load_saved, saved_path, trace_output_directory, verify_calculation,
+)
 from classical_conditioning.figures.pooled_log_heatmap import reproduce_historical_recording, pool_equal_fish
 from classical_conditioning.analysis.trial_outcomes import verify_candidate_trial_outcomes
 from classical_conditioning.analysis.review.bout_block_review import calculate_trials, read_windows, COL
@@ -46,7 +50,7 @@ SCIENCE = [REPO / 'src/classical_conditioning/figures/pooled_log_heatmap.py',
 
 
 def load(path):
-    return json.loads(Path(path).read_text(encoding='utf-8'))
+    return load_saved(path)
 
 
 def encoded(data):
@@ -77,8 +81,8 @@ def guard_calculation_writes():
         for value in paths:
             if not isinstance(value,(str,bytes,os.PathLike)): continue
             p=Path(os.fsdecode(value)).resolve()
-            if p.drive.lower() in {'d:','f:'}: raise PermissionError('Source drive is read-only: '+str(p))
-            if p.drive.lower()=='j:' and p!=root and root not in p.parents: raise PermissionError('Writes outside panel scope: '+str(p))
+            if p.drive.lower() in {'d:','f:','j:'} and not p.is_relative_to(root):
+                raise PermissionError('Writes outside panel scope: '+str(p))
             if str(p).casefold() in old: raise PermissionError('Existing panel evidence is immutable: '+str(p))
     sys.addaudithook(guard)
 
@@ -124,7 +128,8 @@ def plan():
 def check_plan():
     selection = load(OUT/'plan.json')
     snapshot = Snapshot([])
-    snapshot.hashes = selection['source_hashes']
+    snapshot.hashes = {str(relocated_external_path(path).resolve()): digest
+                       for path, digest in selection['source_hashes'].items()}
     snapshot.check()
     return selection
 
@@ -221,7 +226,7 @@ def calculate(limit=None):
     print('CALCULATION FINISHED', flush=True)
 
 
-def render(include_heatmap=True):
+def render(include_heatmap=True, *, output_dir):
     import matplotlib as mpl
     mpl.use('Agg')
     import matplotlib.pyplot as plt
@@ -229,17 +234,17 @@ def render(include_heatmap=True):
     from classical_conditioning.figures.theme import apply_theme, style_axes
     from classical_conditioning.figures.layout_frames import load_policy
     from classical_conditioning.figures.export import export_matplotlib_figure, FigureProvenance, FigureMode
-    selection = check_plan()
-    calculation = load(OUT/'calculation.json')
+    calculation, _ = verify_calculation(OUT/'calculation.json')
+    selection = load_saved(calculation['plan'])
     if include_heatmap and calculation['status'] != 'complete':
         raise ValueError('B has unresolved technical coverage; preserve all fish and resolve before publication')
-    for ref in calculation['outputs'] + calculation['fish_records']:
-        if sha256_file(Path(ref['path'])) != ref['sha256']:
-            raise ValueError('Calculation changed')
     profile = load_presentation_profile('nature-main')
-    blocks = pd.read_parquet(OUT/'blocks.parquet')
-    curves = pd.read_parquet(OUT/'trajectory.parquet')
-    pool = pd.read_parquet(OUT/'pooled-bins.parquet') if include_heatmap else None
+    inputs = {Path(ref['path']).name: saved_path(ref) for ref in calculation['outputs']}
+    blocks = pd.read_parquet(inputs['blocks.parquet'])
+    curves = pd.read_parquet(inputs['trajectory.parquet'])
+    pool = pd.read_parquet(inputs['pooled-bins.parquet']) if include_heatmap else None
+    output_dir = trace_output_directory(output_dir)
+    output_dir.mkdir(parents=False, exist_ok=False)
     height = 165 if include_heatmap else 93
     basename = 'figure2-B-E-H' if include_heatmap else 'figure2-E-H'
     colors = {'control':'#29abe2', 'trace':'#f15b2d'}
@@ -306,8 +311,8 @@ def render(include_heatmap=True):
         # The shared B xlabel is explicitly owned, like all other figure text.
         if include_heatmap:
             fig.texts[0].set_gid('B-shared-xlabel'); frames['allocations'][0]['group_ids'].append('B-shared-xlabel')
-        prov=FigureProvenance(figure_id='Figure 2 B E H',analysis_recipe='expanded-fixed-3strace-no-inference',source_file=str(Path(__file__)),source_symbol='render',source_hash=sha256_file(Path(__file__)),reproduction_snippet='.venv-trace/Scripts/python.exe scripts/paper/figure_02/trace3/build_figure2_trace3_panels.py --render',input_artifacts=tuple([artifact(OUT/'plan.json'),artifact(OUT/'calculation.json'),*calculation['outputs']]),analysis_identity={'methods':selection['methods'],'cohort_counts':calculation['cohort_counts'],'inference':'not run','presentation_profile_inputs':profile.inputs})
-        export_matplotlib_figure(fig,OUT/basename,prov,mode=FigureMode.PUBLICATION,panel_ids=ids,allow_dirty_publication=True,formats=('svg',),layout_frames=frames)
+        prov=FigureProvenance(figure_id='Figure 2 B E H',analysis_recipe='expanded-fixed-3strace-no-inference',source_file=str(Path(__file__)),source_symbol='render',source_hash=sha256_file(Path(__file__)),reproduction_snippet=f'.venv-trace/Scripts/python.exe scripts/paper/figure_02/trace3/build_figure2_trace3_panels.py --render --output-dir "{output_dir}"',input_artifacts=tuple(artifact(p) for p in [saved_path(calculation['plan']),saved_path(OUT/'calculation.json'),*inputs.values()]),analysis_identity={'methods':selection['methods'],'cohort_counts':calculation['cohort_counts'],'inference':'not run','presentation_profile_inputs':profile.inputs})
+        export_matplotlib_figure(fig,output_dir/basename,prov,mode=FigureMode.PUBLICATION,panel_ids=ids,allow_dirty_publication=True,formats=('svg',),layout_frames=frames)
         plt.close(fig)
     counts=blocks.groupby(['condition_id','block']).value.count().to_dict()
     legend=('(b) Control (91 fish) and 3sTrace (92 fish): equal-fish means of direct 1-s median log positive detected-bout vigor, centred by each fish/trial’s median finite baseline-bin value over [−15,0) s. Colours saturate at ±0.25; black is missing data. Green: CS onset/offset; violet: expected paired US at 13 s. Trials 1–90 represent acquisition trials 5–94.\n\n'
@@ -315,21 +320,35 @@ def render(include_heatmap=True):
             '(h) Across-fish median trajectories of the same response-minus-baseline log-vigor outcome. Shading shows pointwise 95% percentile intervals from 5,000 whole-fish bootstrap resamples (seed 10), matching the descriptive Delay G recipe. Missing trials remain missing. No hypothesis tests, fitted models or significance annotations are included. These are unfrozen expanded-cohort drafts.')
     if not include_heatmap:
         legend='(e)'+legend.split('(e)',1)[1]
-    with (OUT/(basename+'-legend.md')).open('x',encoding='utf-8') as stream: stream.write(legend+'\n')
-    svg=(OUT/(basename+'.svg')).read_text(encoding='utf-8')
+    with (output_dir/(basename+'-legend.md')).open('x',encoding='utf-8') as stream: stream.write(legend+'\n')
+    svg=(output_dir/(basename+'.svg')).read_text(encoding='utf-8')
     page='<!doctype html><meta charset="utf-8"><title>Figure 2 B E H</title><style>body{margin:0;background:white}.sheet{width:89mm;margin:auto}svg{display:block;width:100%;height:auto}.legend{font:9pt/1.45 Georgia,serif;margin:12px 4px;white-space:pre-line}</style><main class="sheet">'+svg+'<div class="legend">'+html.escape(legend)+'</div></main>'
-    with (OUT/(basename+'.html')).open('x',encoding='utf-8') as stream:stream.write(page)
-    print('RENDERED '+str(OUT/(basename+'.html')),flush=True)
+    with (output_dir/(basename+'.html')).open('x',encoding='utf-8') as stream:stream.write(page)
+    print('RENDERED '+str(output_dir/(basename+'.html')),flush=True)
 
 
 def main():
+    global OUT
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--plan',action='store_true')
-    parser.add_argument('--calculate',action='store_true')
+    operation=parser.add_mutually_exclusive_group(required=True)
+    operation.add_argument('--plan',action='store_true')
+    operation.add_argument('--calculate',action='store_true')
+    operation.add_argument('--render',action='store_true')
+    operation.add_argument('--verify-saved',action='store_true')
     parser.add_argument('--limit',type=int)
-    parser.add_argument('--render',action='store_true')
     parser.add_argument('--panels',choices=['BEH','EH'],default='BEH')
+    parser.add_argument('--output-dir',type=Path)
     args=parser.parse_args()
+    if args.verify_saved:
+        _, members=verify_calculation(OUT/'calculation.json')
+        print(json.dumps({'scope':'historical 3sTrace calculation','members':len(members),
+                          'by_drive':{drive:sum(p.drive==drive for p in members)
+                                      for drive in sorted({p.drive for p in members})}}))
+        return
+    if args.output_dir is None:
+        parser.error('Choose an explicit --output-dir')
+    if args.plan or args.calculate:
+        OUT = trace_output_directory(args.output_dir)
     if args.plan: plan()
     if args.calculate:
         lock=OUT/'.calculation.lock'
@@ -339,7 +358,7 @@ def main():
             calculate(args.limit)
         finally:
             lock.unlink()
-    if args.render: render(include_heatmap=args.panels=='BEH')
+    if args.render: render(include_heatmap=args.panels=='BEH',output_dir=args.output_dir)
 
 
 if __name__=='__main__':

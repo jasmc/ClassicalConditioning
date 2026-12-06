@@ -83,12 +83,7 @@ Before adding a skill, test repeated cases against a single-agent baseline, incl
    from the Paper root with its bibliography. When `latexmk` is available,
    `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex` is a draft
    build check. Follow Paper’s release checks when building for release.
-4. For external evidence, connect JOAQUIM and use the [host-specific root and
-   verification procedure](storage.md#host-configuration-and-verification).
-   Open the project home’s `START-HERE.html` on JOAQUIM to find the figure
-   library. Verify the exact artifact required by the task. If the
-   SSD is unavailable, continue work that uses tracked files and identify the
-   specific missing artifact or verification.
+4. On the working PC, open the [figure and analysis workspace](<F:/Analysis + Paper/START-HERE.html>). Use the [storage procedure](storage.md#host-configuration-and-verification) to verify each required input. Connect JOAQUIM for historical material whose catalogue entry still points there.
 
 ## Fresh-chat handoff
 

@@ -25,7 +25,7 @@ The [scoped G–I state](panels-g-h-i/current-state.json) selects the phase-rela
 
 ## Full Figure 2 presentation baseline
 
-The [assembly state](current-state.json) records the 6 December presentation lock for the 298-fish provisional Figure 2. The locked assembly includes aligned D–I y-axes, phase-relative trial labels, the matching legend and editable sources. Later data updates use a new version.
+The [assembly state](current-state.json) selects the 289-fish provisional Figure 2 presentation checkpoint. It binds the rebuilt A–I artwork, matching legend and dated input lineage. The earlier 298-fish presentation is retained as a comparison. Scientific acceptance is tracked in the scoped selection index.
 
 ## Current robust-normalized draft
 

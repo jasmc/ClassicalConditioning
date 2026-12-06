@@ -267,6 +267,17 @@ SVG statistical annotations. Its residual excess kurtosis is approximately
 8.0/9.3/14.0 for G/H/I. These findings prioritize adequacy and calibration review;
 they neither invalidate a model by themselves nor approve its inferential claims.
 
+For the author walkthrough, follow one saved result from valid bout frames
+across the response window through transformation, missingness and
+aggregation to the plotted value and its model annotation. Use the
+[Figure 2 working methods](../docs/paper/figures/figure-02/current-methods.md)
+and bound run records to show baseline subtraction and covariate adjustment,
+IQR and confidence intervals, and each fitted model's outcome, fixed effects,
+fish random intercept and any random slope, time terms, fitting settings and
+residual checks. Explain each Holm or Benjamini–Hochberg family and the
+longitudinal contrast behind each trial symbol. Distinguish reproducibility of
+the saved numbers from evidence about model adequacy and scientific validity.
+
 Use the existing outcome/model decision process above to:
 
 1. State the claim and estimand supported by each panel, separating conditional

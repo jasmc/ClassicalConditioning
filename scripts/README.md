@@ -42,6 +42,7 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 
 | Command | Scope |
 |---|---|
+| [paper/figure_02/check_provisional_freshness.py](paper/figure_02/check_provisional_freshness.py) | Read-only check of a provisional Figure 2 assembly against saved input hashes, gate receipts, runtime and the current cohort pointer; reports selected-fish changes separately from snapshot drift. Requires `--package` and `--cohort-root`. It does not approve a cohort or model. |
 | [paper/figure_01/panel_a/build.py](paper/figure_01/panel_a/build.py) | Normalize the supplied vector preparation scheme to the plot font. |
 | [paper/figure_01/panel_b/build_protocol.py](paper/figure_01/panel_b/build_protocol.py) | Draw an exploratory, fully vector Figure 1B from active experiment timing. |
 | [paper/figure_01/panel_c/build_session.py](paper/figure_01/panel_c/build_session.py) | Build an editable SVG schematic of the Figure 1 session protocol. |
@@ -179,6 +180,27 @@ The dated audit is assessment evidence; this catalogue describes the current phy
   for browsing and keeps each historical view searchable by its original identity.
 - [Frozen panel navigation](reviews/frozen_navigation.py) matches the artwork hashes
   in scoped scientific selection records to saved browser views.
+- [PC review reconstruction](reviews/reconstruct_pc_review.py) builds an isolated,
+  verified temporary union of a historical JOAQUIM review and its enrolled F:
+  members. On the Windows PC, supply the project-home-relative page and package:
+
+  ```powershell
+  .\.venv\Scripts\python.exe -m scripts.reviews.reconstruct_pc_review 'ClassicalConditioning Outputs/figures/figure-02/panels-b-e-h/versions/figure-02-3strace/CONTENTS.html' --complete-package 'ClassicalConditioning Outputs/figures/figure-02/panels-b-e-h/versions/figure-02-3strace'
+  ```
+
+  Open the printed page. The receipt records copied identities and unresolved
+  navigation. It does not interpret dynamic JavaScript, CSS URLs or absolute
+  filesystem links. Without `--complete-package`, `--include` adds individual
+  project-home-relative targets. Temporary directories are not automatically
+  deleted; handle them under the artifact review procedure.
+- [PC union reader](reviews/pc_union_reader.py) is an alternative read-only,
+  foreground localhost server for relative browser links; it does not duplicate
+  the two stores. It does not fix absolute filesystem links or native readers.
+- [PC union link audit](reviews/check_pc_union_links.py) verifies the projected
+  cross-drive relative HTML/SVG links against the local reader and binds the
+  report to the active transfer manifest. Run
+  `python -m scripts.reviews.check_pc_union_links --output <new-report.json>`
+  from Analysis with the original JOAQUIM volume available.
 
 ## Figure 4 local exploratory model pilots
 
@@ -190,6 +212,22 @@ The dated audit is assessment evidence; this catalogue describes the current phy
 ## Additional scoped assay and presentation commands
 
 These workflows are grouped by operation and scope. Their availability does not establish scientific approval.
+
+For the retained Figure 2 Trace bundles, use the project Python from the Analysis checkout.
+These checks follow each saved member across the PC and JOAQUIM and verify
+its recorded identity. They read historical outputs under the October methods.
+
+```powershell
+.venv/Scripts/python.exe scripts/paper/figure_02/trace3/build_figure2_trace3_panels.py --verify-saved
+.venv/Scripts/python.exe scripts/paper/figure_02/trace10/assemble_figure2_trace10.py verify-saved
+```
+
+The 10sTrace command reports the historical starting SVG separately from saved
+numerical and render inputs. On this Windows PC, write operations in these
+commands and the 10sTrace calculation command require `--output-dir` under
+`F:/Analysis + Paper/ClassicalConditioning Outputs`. Start an independent
+candidate directory for a render or assembly. Current analyses follow the
+[December processed-data decision](../docs/paper/decisions.md#valid-processed-data-for-current-analyses--6-december-2026).
 
 - [align_figure2_columns.py](paper/figure_02/assembly/align_figure2_columns.py)
 - [analyze_figure1_trace3_learner_candidates.py](paper/figure_01/panels_f_g_h/analyze_figure1_trace3_learner_candidates.py)

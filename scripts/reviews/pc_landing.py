@@ -13,12 +13,16 @@ import hashlib
 import html
 import json
 import os
+import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from urllib.parse import quote
 
 from classical_conditioning.external_artifacts import resolve_artifact
 from classical_conditioning.figure_workspace import state_lock
+from classical_conditioning.pc_working_storage import activation
+from scripts.maintenance.storage_migration import publish_controls
 from scripts.reviews.panel_defaults import PANELS, panel_defaults
 
 REPO = Path(__file__).resolve().parents[2]
@@ -32,12 +36,26 @@ def build(home, source, repo=REPO):
     home, source, repo = map(lambda p: Path(p).resolve(), (home, source, repo))
     bindings = {}
     routes = {}
+    if activation() is not None:
+        pointer = home / '.pc-working-storage.json'
+        pointer_raw = pointer.read_bytes()
+        manifest_path = home / json.loads(pointer_raw)['manifest']
+        manifest_raw = manifest_path.read_bytes()
+        bind_pointer = {str(pointer): hashlib.sha256(pointer_raw).hexdigest(),
+                        str(manifest_path): hashlib.sha256(manifest_raw).hexdigest()}
+        for row in json.loads(manifest_raw)['files']:
+            rel = row['relative_path']
+            routes[str(source / rel).replace('\\', '/')] = str(home / rel).replace('\\', '/')
+    else:
+        bind_pointer = {}
 
     def bind(entries):
         for path, digest in entries.items():
             previous = bindings.setdefault(Path(path), digest)
             if previous != digest:
                 raise ValueError(f'Conflicting identities: {path}')
+
+    bind(bind_pointer)
 
     def url(path):
         path = Path(path).resolve()
@@ -93,7 +111,7 @@ def build(home, source, repo=REPO):
                            f'{html.escape(entry["title"])}</a> — {html.escape(entry["status"])}</li>')
     catalogue = source / 'Maintenance/repository-history/2026-12-06-cross-drive-catalogue/index.html'
     copied_catalogue = home / 'Maintenance/repository-history/2026-12-06-cross-drive-catalogue/index.html'
-    catalogue_input = catalogue if catalogue.is_file() else copied_catalogue
+    catalogue_input = copied_catalogue if copied_catalogue.is_file() else catalogue
     if not catalogue_input.is_file():
         raise FileNotFoundError(catalogue_input)
     bind({str(catalogue_input): sha(catalogue_input)})
@@ -101,8 +119,23 @@ def build(home, source, repo=REPO):
     data = home.parent / 'Digested Data'
     if not data.is_dir():
         raise FileNotFoundError(data)
+    freshness_script = repo / 'scripts/paper/figure_02/check_provisional_freshness.py'
+    package = home / 'ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-latest-pipeline-20261206-v1'
+    cohort = data / 'paper-behavioral-reanalysis/cohort-observation-review-20261205-v1'
+    run = subprocess.run([sys.executable, str(freshness_script), '--package', str(package),
+                          '--cohort-root', str(cohort), '--repo', str(repo)],
+                         text=True, capture_output=True, check=False)
+    if run.returncode:
+        raise ValueError('Figure 2 freshness check failed: ' + run.stdout + run.stderr)
+    checked = json.loads(run.stdout)
+    if (checked.get('saved_fish') != 7 or checked.get('saved_memberships') != 8 or
+            checked.get('status') not in ('same_snapshot_provisional', 'snapshot_changed_selected_fields_unchanged') or
+            checked.get('selected_fish_changed_fields') or checked.get('integrity_issues')):
+        raise ValueError('Figure 2 freshness evidence no longer supports the landing label')
+    index = cohort / 'index.html'
+    bind({str(index): checked['producer_index_sha256'], str(freshness_script): sha(freshness_script)})
     recent = [
-        ('Figure 2 latest pipeline review · 7 cleared fish / 8 memberships', home / 'ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-latest-pipeline-20261206-v1/Figure-2.html'),
+        ('Figure 2 provisional review · 7 gate-cleared fish / 8 assay entries; whole-fish review pending', home / 'ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-latest-pipeline-20261206-v1/Figure-2.html'),
         ('Figure 3 Delay expression review', home / 'ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html'),
         ('Figure 1 December example review', data / 'behavioral-reanalysis-review-20261204/figure-01-example-20261204/index.html'),
     ]
@@ -118,9 +151,9 @@ def build(home, source, repo=REPO):
     page = f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analysis + Paper · current work</title>
 <style>body{{max-width:90rem;margin:2rem auto;padding:0 1rem;font:1rem/1.5 system-ui;color:#183037}}a{{color:#075968}}table{{border-collapse:collapse;width:100%}}td,th{{border:1px solid #ccd8d8;padding:.5rem;text-align:left;vertical-align:top}}section{{overflow-x:auto}}details pre{{white-space:pre-wrap}}</style>
 <h1>Analysis + Paper · current work</h1><p>Windows entry point. The selections and scientific decisions remain in the project records. Copies on F: are linked only when their bytes match the authenticated retained source. Historical versions and recovery remain on JOAQUIM.</p>
-<nav><a href="#panels">Current panels</a> · <a href="#studies">Studies</a> · <a href="{html.escape(url(data), quote=True)}">Processed data on F:</a> · <a href="{html.escape(url(pc_catalogue), quote=True)}">Dated cross-drive catalogue</a> · <a href="{html.escape(catalogue.as_uri(), quote=True)}">Original catalogue on J:</a></nav>
-<section><h2>Recent reviews</h2><ul>{''.join(recent_links)}</ul></section><main id="panels">{panels}</main><section id="studies"><h2>Studies and comparisons</h2><ul>{''.join(studies)}</ul></section></html>'''
-    return page.encode('utf-8'), routes, catalogue_input
+<nav><a href="#panels">Current panels</a> · <a href="#studies">Studies</a> · <a href="{html.escape(url(data), quote=True)}">Processed data on F:</a> · <a href="{html.escape(url(pc_catalogue), quote=True)}">Dated cross-drive catalogue</a> · <a href="{html.escape(url(copied_catalogue), quote=True)}">Original dated catalogue on F:</a></nav>
+<section><h2>Recent reviews</h2><ul>{''.join(recent_links)}</ul><p>Figure 2 selected inputs were unchanged at {html.escape(checked['checked_at_utc'])}; the provisional subset is not the full current cohort. Producer snapshot: <code>{html.escape(checked['current_snapshot_sha256'])}</code>. Recheck before interpreting as current.</p></section><main id="panels">{panels}</main><section id="studies"><h2>Studies and comparisons</h2><ul>{''.join(studies)}</ul></section></html>'''
+    return page.encode('utf-8'), routes, catalogue_input, (index, checked['producer_index_sha256'])
 
 
 def pc_catalogue(source, routes):
@@ -157,21 +190,60 @@ def main():
     parser.add_argument('--home', type=Path, required=True)
     parser.add_argument('--source', type=Path, required=True)
     parser.add_argument('--publish', action='store_true', help='Create START-HERE.html; never replace an existing file')
+    parser.add_argument('--refresh', action='store_true', help='Preserve existing reader bytes and guardedly replace them')
     args = parser.parse_args()
+    if args.publish and args.refresh:
+        parser.error('Choose either --publish or --refresh')
+    if args.refresh:
+        page, routes, source_catalogue, freshness_guard = build(args.home, args.source)
+        reader = pc_catalogue(source_catalogue, routes)
+        destination = args.home / 'START-HERE.html'
+        target_catalogue = args.home / 'Maintenance/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html'
+        pairs = [(target_catalogue, reader), (destination, page)]
+        originals = [(target, target.read_bytes(), new) for target, new in pairs]
+        base = args.home / 'Maintenance/repository-history/2026-12-06-pc-working-storage'
+        backup = Path(tempfile.mkdtemp(prefix='reader-refresh-originals-', dir=base))
+        receipt = []
+        for target, old, new in originals:
+            name = hashlib.sha256(old).hexdigest()+'.html'
+            (backup/name).write_bytes(old)
+            receipt.append({'path': str(target), 'original_sha256': hashlib.sha256(old).hexdigest(),
+                            'recovery': name, 'published_sha256': hashlib.sha256(new).hexdigest()})
+        (backup/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n', encoding='utf-8')
+        pointer = args.home / '.pc-working-storage.json'
+        pointer_raw = pointer.read_bytes(); manifest = args.home / json.loads(pointer_raw)['manifest']
+        with tempfile.TemporaryDirectory() as temp:
+            controls = []
+            for i, (target, old, new) in enumerate(originals):
+                staged = Path(temp)/str(i); staged.write_bytes(new)
+                controls.append({'path': str(target), 'source': str(staged),
+                                 'sha256': hashlib.sha256(new).hexdigest(), 'bytes': len(new),
+                                 'expected_sha256': hashlib.sha256(old).hexdigest(),
+                                 'role': 'state' if target == destination else 'control'})
+            guards = [{'path': str(p), 'sha256': sha(p), 'bytes': p.stat().st_size}
+                      for p in (pointer, manifest, source_catalogue)]
+            guards.append({'path': str(freshness_guard[0]), 'sha256': freshness_guard[1],
+                           'bytes': freshness_guard[0].stat().st_size})
+            publish_controls({'lock': str(args.home/'pc-reader-publication'), 'controls': controls,
+                              'guards': guards, 'guard_checkpoints': 'publication-phases'})
+        print('Refreshed PC readers; original bytes and receipt retained at', backup)
+        return
     if args.publish:
         destination = args.home / 'START-HERE.html'
         with state_lock(destination):
             if destination.exists():
                 raise FileExistsError(destination)
-            page, routes, source_catalogue = build(args.home, args.source)
+            page, routes, source_catalogue, freshness_guard = build(args.home, args.source)
             target_catalogue = args.home / 'Maintenance/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html'
             if sha(source_catalogue) != sha(target_catalogue.with_name('index.html')):
                 raise ValueError('Copied dated catalogue differs from retained original')
             reader = pc_catalogue(source_catalogue, routes)
+            if sha(freshness_guard[0]) != freshness_guard[1]:
+                raise ValueError('Figure 2 producer pointer changed before publication; retry')
             create_atomic(target_catalogue, reader)
             create_atomic(destination, page)
     else:
-        page, routes, source_catalogue = build(args.home, args.source)
+        page, routes, source_catalogue, freshness_guard = build(args.home, args.source)
         pc_catalogue(source_catalogue, routes)
     print(f'Validated {len(page)} bytes' + (' and created landing page' if args.publish else '; not published'))
 

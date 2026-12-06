@@ -42,6 +42,15 @@ Use the [three-stream review record](../records/scientific-evidence/audits/2026-
 4. Reconcile protocol/timing evidence through the [stimulus QC implementation design](#stimulus-timing-and-control-randomization-qc). Record coverage and unresolved mappings explicitly; missing inputs or processing failures are not automatically biological exclusions.
 5. Deliver one traceable input-validation report and authenticated stage identities to Plan 02 and the outcome/inference owners. Distinguish full paper validation from fixture tests and provisional scientific runs.
 
+For legacy-to-current figure review, name the exact figure, panel and two
+versions. Verify inputs, resolved assay parameters and producer lineage before
+comparing saved results. Attribute differences to cohort or eligibility,
+timing or processing, outcome or aggregation, inference, or rendering. Record
+the rationale for intentional differences and flag those that remain
+unexplained. Start with the
+[completed source audit](../records/scientific-evidence/audits/2026-12-03-behavioral-code/README.md)
+and use Plan 07 for presentation checks.
+
 ## Stimulus timing and control randomization QC
 
 ### Scope and implementation boundary

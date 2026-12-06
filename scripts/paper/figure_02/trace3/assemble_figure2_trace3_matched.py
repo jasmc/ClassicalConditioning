@@ -28,7 +28,8 @@ from classical_conditioning.figures.presentation_profiles import load_presentati
 from classical_conditioning.figures.theme import apply_theme, style_axes
 from classical_conditioning.figures.export import FigureProvenance, FigureMode, export_matplotlib_figure
 from classical_conditioning.figures.layout_frames import load_policy
-from main_paper_figures import render as render_page
+from classical_conditioning.figures.saved_trace_bundle import load_saved, saved_path
+from scripts.main_paper_figures import render as render_page
 from scripts.paper.figure_02.trace3.analyze_figure2_trace3_matched import OUT, D_SOURCE, EXCLUDED
 
 STATE=REPO/'docs/paper/figures/figure-02/current-state.json'
@@ -38,9 +39,11 @@ REGISTRY=Path('J:/ClassicalConditioning Outputs/current/reviews/nature-main-2026
 XLINK='{http://www.w3.org/1999/xlink}href'
 
 
-def load(p):return json.loads(Path(p).read_text(encoding='utf-8'))
+def load(p):return load_saved(p)
 def encode(o):return (json.dumps(o,indent=2,allow_nan=False)+'\n').encode('utf-8')
-def ref(p):return {'path':str(Path(p).resolve()),'sha256':sha256_file(p)}
+def ref(p):
+    p=saved_path(p)
+    return {'path':str(p),'sha256':sha256_file(p)}
 def write_new(p,data):
     with Path(p).open('xb') as f:f.write(data)
 def glyph(p,maximum=4):return '*'*min(maximum,4 if p<.0001 else 3 if p<.001 else 2 if p<.01 else 1 if p<.05 else 0)
@@ -48,7 +51,7 @@ def glyph(p,maximum=4):return '*'*min(maximum,4 if p<.0001 else 3 if p<.001 else
 
 def block_panel(panel,width,profile,theme,tests,*,y_limits=(-.75,.75),y_ticks=None):
     height=43.26647836837704
-    data=pd.read_parquet(D_SOURCE if panel=='D' else OUT/'E-fish-blocks.parquet')
+    data=pd.read_parquet(saved_path(D_SOURCE if panel=='D' else OUT/'E-fish-blocks.parquet'))
     conditioned='delay' if panel=='D' else 'trace'
     colors={'control':'#00aeef','delay':'#ec008c','trace':'#f15a29'}
     fig=plt.figure(figsize=(width/25.4,height/25.4),layout=None)
@@ -112,7 +115,7 @@ def trajectory_panel(profile,theme):
     stat=fig.add_axes([left/width,1-(8.64135+15.000505)/height,35.55614768162458/width,15.000505/height])
     mappings={};extra=[]
     def identify(artist,key,role,source):artist.set_gid(key);mappings[key]={'scientific_role':role,'panel':'H','source':source};return artist
-    trajectory=pd.read_parquet(OUT/'H-trajectory.parquet')
+    trajectory=pd.read_parquet(saved_path(OUT/'H-trajectory.parquet'))
     for c,color in [('control','#00b5eb'),('trace','#f15a29')]:
         d=trajectory.loc[trajectory.condition_id.eq(c)].sort_values('trial_number')
         line,=ax.plot(d.trial_number,d['median'],color=color,lw=profile.contract['styles']['summary_curve']['linewidth_pt'],label='Control' if c=='control' else '3sTrace')
@@ -126,7 +129,7 @@ def trajectory_panel(profile,theme):
     ax.legend(loc='lower right',bbox_to_anchor=(1,1.02),ncol=2,frameon=False,fontsize=theme.legend_fontsize,handlelength=1,columnspacing=.6,handletextpad=.3,borderaxespad=0)
     stat.set(xlim=(4,95),ylim=(-.5,4.5),xticks=[],yticks=[])
     stat.patch.set_visible(False);stat.spines[:].set_visible(False)
-    dtests=pd.read_csv(OUT/'D-interaction-tests.csv');local=pd.read_csv(OUT/'MR-local-block-tests.csv');trial=pd.read_csv(OUT/'phase-contrasts.csv')
+    dtests=pd.read_csv(saved_path(OUT/'D-interaction-tests.csv'));local=pd.read_csv(saved_path(OUT/'MR-local-block-tests.csv'));trial=pd.read_csv(saved_path(OUT/'phase-contrasts.csv'))
     for r in dtests.itertuples():
         if r.p_holm<.05:identify(stat.text(r.center,4,glyph(r.p_holm,3),ha='center',va='center',fontsize=theme.tick_labelsize),'H-D-'+r.block_10_name.replace(' ','-'),'annotation.statistical_label',ref(OUT/'D-interaction-tests.csv'))
     for r in local.itertuples():

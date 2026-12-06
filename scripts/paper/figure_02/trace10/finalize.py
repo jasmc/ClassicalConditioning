@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 from classical_conditioning.figure_workspace import Snapshot,publish_state,tag,sha
 from classical_conditioning.figures.layout_frames import assess
+from classical_conditioning.figures.saved_trace_bundle import saved_path
 from scripts.paper.figure_02.trace10.analyze_figure2_trace10 import OUT,STATE,load,ref,save,check
 from scripts.paper.figure_02.trace10.assemble_figure2_trace10 import BUILD,MODELS,DE,write,enc,numerical_inputs
 from scripts.main_paper_figures import render as render_page
@@ -36,8 +37,8 @@ def prepare(final_dir=DEFAULT_FINAL):
     final_dir=candidate_directory(final_dir)
     numerical_inputs();e=load(BUILD/'assembly-evidence.json');check([e[k] for k in ['svg','html','legend','source','registry','roster','models','generator']])
     ticket=Snapshot([*command_sources(__file__),]);ticket.bind_hashes(load(BUILD/'starting-ticket.json'));ticket.check()
-    ticket.bind_hashes(Snapshot([*command_sources(__file__),Path(__file__),BUILD/'assembly-evidence.json']).hashes)
-    final_dir.mkdir(exist_ok=True);root=ET.fromstring(Path(e['svg']['path']).read_bytes())
+    ticket.bind_hashes(Snapshot([*command_sources(__file__),Path(__file__),saved_path(BUILD/'assembly-evidence.json')]).hashes)
+    final_dir.mkdir(exist_ok=True);root=ET.fromstring(saved_path(e['svg']).read_bytes())
     # Preserve initial bytes and fix only the generated I canvas's structural ID.
     for n in root.iter():
         if n.get('id')=='trace10-I__canvas-H':n.set('id','trace10-I__canvas-I')
@@ -65,14 +66,14 @@ def verify(final_dir=DEFAULT_FINAL, *, browser_evidence):
     frame['browser_source']={'path':str(browser_evidence),'sha256':browser_snapshot.hashes[str(browser_evidence.resolve())]}
     save(final_dir/'layout-evidence.json',frame)
     ids=[r['recording_id'] for r in roster['selected']];plan=load(OUT/'plan.json')
-    windows=pd.read_parquet(OUT/'windows.parquet');assert set(windows.fish_id)==set(ids) and len(windows)==61*90
+    windows=pd.read_parquet(saved_path(OUT/'windows.parquet'));assert set(windows.fish_id)==set(ids) and len(windows)==61*90
     assert not windows.duplicated(['fish_id','trial_number']).any()
-    pooled=pd.read_parquet(OUT/'C-pooled-bins.parquet');independent=[];coverage=[]
+    pooled=pd.read_parquet(saved_path(OUT/'C-pooled-bins.parquet'));independent=[];coverage=[]
     for c in ['control','trace']:
         fish=[r['recording_id'] for r in roster['selected'] if r['condition']==c]
         arrays=[]
         for rid in fish:
-            b=pd.read_parquet(OUT/'fish'/(rid+'-bins.parquet'))
+            b=pd.read_parquet(saved_path(OUT/'fish'/(rid+'-bins.parquet')))
             a=b.pivot(index='acquisition_trial',columns='bin_index',values='delta_log_vigor').reindex(index=range(5,95),columns=range(40)).to_numpy()
             assert np.nanmax(np.abs(np.nanmedian(a[:,5:20],axis=1)))<1e-12
             arrays.append(a)
@@ -83,17 +84,17 @@ def verify(final_dir=DEFAULT_FINAL, *, browser_evidence):
         actual_n=pooled.loc[pooled.condition_id.eq(c)].pivot(index='acquisition_trial',columns='bin_index',values='contributing_fish').reindex(index=range(5,95),columns=range(40)).to_numpy()
         np.testing.assert_array_equal(counts,actual_n)
         independent.append({'condition':c,'fish':len(fish),'matrix_sha256':sha(np.asarray(actual,dtype='<f8').tobytes()),'minimum_contributors':int(counts.min()),'maximum_contributors':int(counts.max())})
-    for panel,wp in [('F',OUT/'windows.parquet'),('E',Path(load(DE/'calculation.json')['source_E_trials']['path']))]:
-        expected=blocks(pd.read_parquet(wp));actual=pd.read_parquet((OUT if panel=='F' else DE)/(panel+'-fish-blocks.parquet'))
+    for panel,wp in [('F',OUT/'windows.parquet'),('E',load(DE/'calculation.json')['source_E_trials'])]:
+        expected=blocks(pd.read_parquet(saved_path(wp)));actual=pd.read_parquet(saved_path((OUT if panel=='F' else DE)/(panel+'-fish-blocks.parquet')))
         pd.testing.assert_frame_equal(expected,actual)
-        tests,_=separate_tests(panel,actual);saved=pd.read_csv((OUT if panel=='F' else DE)/(panel+'-statistics-Holm18.csv'))
+        tests,_=separate_tests(panel,actual);saved=pd.read_csv(saved_path((OUT if panel=='F' else DE)/(panel+'-statistics-Holm18.csv')))
         np.testing.assert_allclose(tests.p_holm18,saved.p_holm18,atol=1e-12)
         coverage.extend({'panel':panel,'condition':str(c),'block':str(b),'n':int(n)} for (c,b),n in actual.groupby(['condition_id','Selected block']).Eligible.sum().items())
-    d=pd.read_parquet(DE/'D-fish-blocks.parquet');from scripts.paper.figure_02.trace3.analyze_figure2_trace3_matched import D_SOURCE
-    pd.testing.assert_frame_equal(d,pd.read_parquet(D_SOURCE))
-    dt,_=separate_tests('D',d);np.testing.assert_allclose(dt.p_holm18,pd.read_csv(DE/'D-statistics-Holm18.csv').p_holm18,atol=1e-12)
+    d=pd.read_parquet(saved_path(DE/'D-fish-blocks.parquet'));from scripts.paper.figure_02.trace3.analyze_figure2_trace3_matched import D_SOURCE
+    pd.testing.assert_frame_equal(d,pd.read_parquet(saved_path(D_SOURCE)))
+    dt,_=separate_tests('D',d);np.testing.assert_allclose(dt.p_holm18,pd.read_csv(saved_path(DE/'D-statistics-Holm18.csv')).p_holm18,atol=1e-12)
     coverage.extend({'panel':'D','condition':str(c),'block':str(b),'n':int(n)} for (c,b),n in d.groupby(['condition_id','Selected block']).Eligible.sum().items())
-    all_windows=pd.read_parquet(OUT/'windows-observed.parquet')
+    all_windows=pd.read_parquet(saved_path(OUT/'windows-observed.parquet'))
     all_blocks=blocks(all_windows);sensitivity,_=separate_tests('F',all_blocks)
     sensitivity.to_csv(final_dir/'F-all63-sensitivity-Holm18.csv',index=False)
     all_windows.groupby(['condition_id','trial_number']).legacy_log_median_difference.agg(median='median',n='count').to_csv(final_dir/'I-all63-descriptive-sensitivity.csv')
@@ -105,8 +106,8 @@ def verify(final_dir=DEFAULT_FINAL, *, browser_evidence):
         rid=row['recording_id'];p=row['protocol_audit'];lat=[a['latency_ms'] for t in p.get('training',[]) for a in t.get('near20',[])]
         # Audits use explicit source dictionaries; retain full original protocol for any alternate key layout.
         protocol.append({'recording_id':rid,'condition':row['condition'],'selected':rid in ids,'shared_control_identity':row['shared_control_identity'],'incomplete_protocol':row['incomplete_protocol'],'protocol_counts':p['counts'],'protocol_audit_bound_in_plan':ref(OUT/'plan.json')})
-    diag=pd.read_csv(MODELS/'all-fit-diagnostics.csv')
-    model_counts={name:len(pd.read_csv(MODELS/name)) for name in ['D-interaction-tests.csv','MR-local-block-tests.csv','phase-contrasts.csv']}
+    diag=pd.read_csv(saved_path(MODELS/'all-fit-diagnostics.csv'))
+    model_counts={name:len(pd.read_csv(saved_path(MODELS/name))) for name in ['D-interaction-tests.csv','MR-local-block-tests.csv','phase-contrasts.csv']}
     assert model_counts=={'D-interaction-tests.csv':8,'MR-local-block-tests.csv':9,'phase-contrasts.csv':90}
     browser_snapshot.check()
     save(final_dir/'scientific-evidence.json',{'status':'passed scoped numerical/scientific checks; no freeze',
@@ -117,7 +118,7 @@ def verify(final_dir=DEFAULT_FINAL, *, browser_evidence):
         'available_outcomes_retained_for_excluded_fish':sorted(set(all_windows.fish_id)-set(ids)),
         'protocol_coverage':protocol,'excluded_sensitivity':{'F_all63':ref(final_dir/'F-all63-sensitivity-Holm18.csv'),'I_all63_descriptive':ref(final_dir/'I-all63-descriptive-sensitivity.csv')},
         'protected_subtrees':e['protected_subtrees'],'display_clipping':'D/E/F +/-0.25 and G/H/I inherited limits; all source values retained; out-of-view counts below',
-        'out_of_view_F':int((pd.read_parquet(OUT/'F-fish-blocks.parquet').loc[lambda x:x.Eligible,'Fish median response / baseline'].abs()>.25).sum()),
+        'out_of_view_F':int((pd.read_parquet(saved_path(OUT/'F-fish-blocks.parquet')).loc[lambda x:x.Eligible,'Fish median response / baseline'].abs()>.25).sum()),
         'limitations':['conditional on positive movement; not movement probability','shared controls are not new independent acquisitions across assays','boundary warnings retained; influence refits remain separate','exploratory model significance is not learning onset','production PDF/font/accessibility checks remain separate']})
     print('SCIENTIFIC AND SAVED-RENDER CHECKS PASSED')
 

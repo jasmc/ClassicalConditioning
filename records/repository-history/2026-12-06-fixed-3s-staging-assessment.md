@@ -4,7 +4,7 @@
 
 Read-only review on 6 December 2026. **All five are historical intake-format tables. Four have exact off-volume recovery (224,924,769 bytes). A later check of the October execution records found an explicit staging-path/hash dependency for one and a recorded preservation decision for the other two trees. Reconcile those records with any authorized removal. The tracking table also lacks verified independent recovery of its processed bytes.** The individual paths and full hashes below identify the scope. Other files in these three directories retain their prior status.
 
-The [saved five-file comparison](<J:/Analysis + Paper/Maintenance/repository-history/2026-12-06-cross-drive-catalogue/fixed-3s-staging-comparison.json>) had SHA-256 `88facb782249dcfcb5c3f66a33ae8a0e70cb50987a1378c257e8fc1e2c294d8b`. All five hashes were independently recalculated from both F: copies and agreed with that record and the matching artifact entry in the published source manifest for each fish. The saved path list identifies one link per staged file. F: and J: were physical disks 4 and 7 respectively.
+The [saved five-file comparison](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-06-cross-drive-catalogue/fixed-3s-staging-comparison.json>) had SHA-256 `88facb782249dcfcb5c3f66a33ae8a0e70cb50987a1378c257e8fc1e2c294d8b`. All five hashes were independently recalculated from both F: copies and agreed with that record and the matching artifact entry in the published source manifest for each fish. The saved path list identifies one link per staged file. F: and J: were physical disks 4 and 7 respectively.
 
 | Recording | Staged file | Bytes | SHA-256 | Verified recovery and recommendation |
 |---|---|---:|---|---|

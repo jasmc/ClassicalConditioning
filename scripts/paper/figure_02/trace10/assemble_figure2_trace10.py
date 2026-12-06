@@ -20,8 +20,10 @@ from classical_conditioning.figures.presentation_profiles import load_presentati
 from classical_conditioning.figures.theme import apply_theme
 from classical_conditioning.figures.export import FigureProvenance,FigureMode,export_matplotlib_figure
 from classical_conditioning.figures.layout_frames import assess
+from classical_conditioning.external_artifacts import resolve_artifact
+from classical_conditioning.figures.saved_trace_bundle import saved_path, trace_output_directory, verify_calculation
 from scripts.paper.figure_02.trace10.analyze_figure2_trace10 import OUT, STATE, load, ref, save, check
-from main_paper_figures import render as render_page
+from scripts.main_paper_figures import render as render_page
 from scripts.paper.figure_02.trace3 import assemble_figure2_trace3_matched as reference
 
 BUILD=OUT/'assembly';MODELS=OUT/'I-models';DE=OUT/'DE-corrections'
@@ -30,25 +32,38 @@ def write(p,b):
     with Path(p).open('xb') as f:f.write(b)
 def enc(x):return (json.dumps(x,indent=2,allow_nan=False)+'\n').encode()
 
-def numerical_inputs():
+def _saved_assembly_inputs():
     roster=load(OUT/'common-roster.json');assert roster['status']=='author-approved' and roster['counts']=={'control':32,'trace':29}
-    calc=load(OUT/'calculation.json');check(calc['outputs']+calc['fish_records'])
-    completion=load(MODELS/'completion.json');check(completion['outputs'])
+    _, members=verify_calculation(OUT/'calculation.json')
+    completion=load(MODELS/'completion.json')
     assert completion['primary_phase_available'] and not completion['failures']
-    corrections=load(DE/'calculation.json');check(corrections['outputs'])
+    corrections=load(DE/'calculation.json')
     # The original D/E calculation script is preserved byte-for-byte after its later import fix.
     old=next(r for r in corrections['inputs'] if r['path'].endswith('trace10_panel_statistics.py'))
-    assert ref(DE/'trace10_panel_statistics-calculation-source.py')['sha256']==old['sha256']
-    return roster,completion
+    saved_path({'path':DE/'trace10_panel_statistics-calculation-source.py','sha256':old['sha256']})
+    members.extend(saved_path(ref) for ref in completion['outputs'] + corrections['outputs'])
+    members.extend(saved_path(p) for p in (OUT/'common-roster.json',OUT/'C-pooled-bins.parquet',
+                   OUT/'F-statistics-Holm18.csv', OUT/'F-fish-blocks.parquet',
+                   OUT/'I-trajectory.parquet', MODELS/'completion.json',
+                   DE/'calculation.json', DE/'render/render-evidence.json'))
+    render_evidence = load(DE/'render/render-evidence.json')
+    members.extend(saved_path(render_evidence[k]) for k in ('svg','html','legend','statistics'))
+    members.extend(saved_path(ref) for ref in render_evidence['panel_registries'].values())
+    return roster,completion,members,render_evidence
 
-def render_panel(p,profile,theme):
+
+def numerical_inputs():
+    roster, completion, _, _ = _saved_assembly_inputs()
+    return roster, completion
+
+def render_panel(p,profile,theme,build_dir):
     env=dict(vars(reference));env.update(OUT=OUT,MODELS=MODELS)
     # Reuse the selected renderer with only panel/source/family identifiers changed.
     if p=='F':
         source=inspect.getsource(reference.block_panel).replace('def block_panel(','def adapted(')
         source=source.replace("'E-fish-blocks.parquet'","'F-fish-blocks.parquet'").replace("'DE-statistics-Holm36.csv'","'F-statistics-Holm18.csv'").replace('p_holm36','p_holm18').replace("'3sTrace'","'10sTrace'")
         exec(source,env);width=132.334196*25.4/72
-        result=env['adapted']('F',width,profile,theme,pd.read_csv(OUT/'F-statistics-Holm18.csv'),y_limits=(-.25,.25),y_ticks=[-.2,-.1,0,.1,.2])
+        result=env['adapted']('F',width,profile,theme,pd.read_csv(saved_path(OUT/'F-statistics-Holm18.csv')),y_limits=(-.25,.25),y_ticks=[-.2,-.1,0,.1,.2])
         inputs=[ref(OUT/'F-fish-blocks.parquet'),ref(OUT/'F-statistics-Holm18.csv')]
     else:
         source=inspect.getsource(reference.trajectory_panel).replace('def trajectory_panel(','def adapted(')
@@ -60,28 +75,31 @@ def render_panel(p,profile,theme):
     fig,ids,mapping,extra,size=result
     spec={'scope':'panel','final_size_mm':size,'inset_mm':1.,'allocations':[{'id':p,'kind':'panel','box_mm':[0,0,*size],'group_ids':['axes__'+i.lower()+'__main' for i in ids]+extra}],'background_ids':['canvas-'+p],'data_axes':[],'alignments':[]}
     provenance=FigureProvenance(figure_id='Figure 2 '+p,analysis_recipe='fixed10sTrace-selected-methods',source_file=str(Path(__file__)),source_symbol='render_panel',source_hash=ref(Path(__file__))['sha256'],reproduction_snippet='.venv-trace/Scripts/python.exe scripts/paper/figure_02/trace10/assemble_figure2_trace10.py build',input_artifacts=tuple([ref(OUT/'common-roster.json'),*inputs]),artist_mappings=mapping,analysis_identity={'cohort_counts':{'control':32,'trace':29},'response_s':[0,20],'baseline_s':[-15,0],'status':'author-requested scientific draft; no freeze','renderer_reuse':'selected 3sTrace renderer, only panel IDs, labels, file sources and Holm18 field adapted','adapted_renderer_sha256':sha(source.encode()),'profile_inputs':profile.inputs})
-    export_matplotlib_figure(fig,BUILD/('panel-'+p),provenance,mode=FigureMode.PUBLICATION,panel_ids=ids,allow_dirty_publication=True,formats=('svg',),layout_frames=spec);plt.close(fig)
-    write(BUILD/('panel-'+p+'-renderer.py'),source.encode())
+    export_matplotlib_figure(fig,build_dir/('panel-'+p),provenance,mode=FigureMode.PUBLICATION,panel_ids=ids,allow_dirty_publication=True,formats=('svg',),layout_frames=spec);plt.close(fig)
+    write(build_dir/('panel-'+p+'-renderer.py'),source.encode())
     return size
 
-def build():
-    roster,completion=numerical_inputs();BUILD.mkdir(exist_ok=True)
+def build(output_dir):
+    _, _, _, evidence=_saved_assembly_inputs()
+    BUILD=trace_output_directory(output_dir)
     state=load(STATE);d=state['draft'];check([d[k] for k in ['working_svg','review','legend','semantic_registry']])
-    corrected=DE/'render';evidence=load(corrected/'render-evidence.json');check([evidence[k] for k in ['svg','html','legend','source']])
-    assert evidence['source']['sha256']==d['working_svg']['sha256'],'Current artwork changed; reconcile D/E against it first'
-    inputs=[STATE,*[Path(d[k]['path']) for k in ['working_svg','review','legend','semantic_registry']],Path(__file__),REPO/'scripts/paper/figure_02/trace3/assemble_figure2_trace3_matched.py',OUT/'common-roster.json',OUT/'C-pooled-bins.parquet',OUT/'F-statistics-Holm18.csv',OUT/'F-fish-blocks.parquet',OUT/'I-trajectory.parquet',MODELS/'completion.json']
+    corrected=DE/'render'
+    if evidence['source']['sha256']!=d['working_svg']['sha256']:
+        raise ValueError('Historical correction targets different artwork from the selected draft')
+    inputs=[STATE,*[saved_path(d[k]) for k in ['working_svg','review','legend','semantic_registry']],Path(__file__),REPO/'scripts/paper/figure_02/trace3/assemble_figure2_trace3_matched.py',*[saved_path(p) for p in (OUT/'common-roster.json',OUT/'C-pooled-bins.parquet',OUT/'F-statistics-Holm18.csv',OUT/'F-fish-blocks.parquet',OUT/'I-trajectory.parquet',MODELS/'completion.json')]]
+    BUILD.mkdir(exist_ok=False)
     ticket=Snapshot(inputs);save(BUILD/'starting-ticket.json',ticket.hashes)
-    root=ET.fromstring((corrected/'figure2-DE-corrected.svg').read_bytes());lookup={n.get('id'):n for n in root.iter() if n.get('id')}
+    root=ET.fromstring(saved_path(evidence['svg']).read_bytes());lookup={n.get('id'):n for n in root.iter() if n.get('id')}
     protected={k:sha(ET.tostring(lookup[k])) for k in ['layout-A','layout-B','panel-G','panel-H','fig2__shared__colorbar__axes']}
     profile=load_presentation_profile('nature-main');theme=None
     with mpl.rc_context():
         theme=apply_theme(profile=profile)
-        for p in ['F','I']:render_panel(p,profile,theme)
+        for p in ['F','I']:render_panel(p,profile,theme,BUILD)
     # Replace C's placeholder cells in their exact selected rectangles.
     c=lookup['layout-C'];parents={n:p for p in c.iter() for n in p}
     for n in list(c.iter()):
         if n.tag==tag('text') and ''.join(n.itertext()).strip().lower()=='pending':parents[n].remove(n)
-    pooled=pd.read_parquet(OUT/'C-pooled-bins.parquet');cmap=mpl.colormaps['managua_r'].copy();cmap.set_bad('black');norm=Normalize(-.25,.25)
+    pooled=pd.read_parquet(saved_path(OUT/'C-pooled-bins.parquet'));cmap=mpl.colormaps['managua_r'].copy();cmap.set_bad('black');norm=Normalize(-.25,.25)
     c_mapping={}
     for i,condition in enumerate(['control','trace']):
         group=lookup[f'fig2__c{i}__heatmap__background'];path=next(group.iter(tag('path')))
@@ -143,4 +161,23 @@ def build():
     ticket.check();print(BUILD/'figure2-trace10.html')
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('operation',choices=['build']);a=p.parse_args();build()
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('operation',choices=['build','verify-saved'])
+    p.add_argument('--output-dir',type=Path)
+    a=p.parse_args()
+    if a.operation=='verify-saved':
+        _, _, members,evidence=_saved_assembly_inputs()
+        members=set(members)
+        source=evidence['source']
+        historical_source={'path':source['path'],'sha256':source['sha256']}
+        try:
+            historical_source['resolved']=str(resolve_artifact(source['path'],expected_sha256=source['sha256']))
+        except (FileNotFoundError,ValueError) as error:
+            historical_source['issue']=str(error)
+        print(json.dumps({'scope':'historical 10sTrace assembly inputs','members':len(members),
+                          'historical_starting_artwork':historical_source,
+                          'by_drive':{drive:sum(f.drive==drive for f in members)
+                                      for drive in sorted({f.drive for f in members})}}))
+    else:
+        if a.output_dir is None:p.error('Choose an explicit --output-dir')
+        build(a.output_dir)

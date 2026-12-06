@@ -20,6 +20,7 @@ from classical_conditioning.artifacts import sha256_file
 from classical_conditioning.figure_workspace import Snapshot
 from classical_conditioning.preprocessing.acquisition_timing import estimate_camera_cadence
 from classical_conditioning.figures.pooled_log_heatmap import reproduce_historical_recording,pool_equal_fish
+from classical_conditioning.figures.saved_trace_bundle import load_saved, saved_path, trace_output_directory
 from classical_conditioning.analysis.trial_outcomes import verify_candidate_trial_outcomes
 from classical_conditioning.analysis.review.bout_block_review import calculate_trials,read_windows,COL
 from scripts.paper.figure_02.trace3 import build_figure2_trace3_panels as reference
@@ -31,13 +32,15 @@ COMPLETION=META/'trace10-additions-20261019-recovery-completion.json'
 OUT=Path('J:/ClassicalConditioning Outputs/current/reviews/figure-02-10strace-20261020')
 STATE=REPO/'docs/paper/figures/figure-02/current-state.json'
 
-def load(p):return json.loads(Path(p).read_text(encoding='utf-8'))
-def ref(p):return {'path':str(Path(p).resolve()),'sha256':sha256_file(p)}
+def load(p):return load_saved(p)
+def ref(p):
+    p=saved_path(p)
+    return {'path':str(p),'sha256':sha256_file(p)}
 def save(p,data):
     with Path(p).open('x',encoding='utf-8') as f:json.dump(data,f,indent=2,allow_nan=False);f.write('\n')
 def check(refs):
     for r in refs:
-        if sha256_file(Path(r['path']))!=r['sha256']:raise ValueError('Changed input '+r['path'])
+        saved_path(r)
 def guard():
     reference.OUT=OUT
     reference.guard_calculation_writes()
@@ -137,7 +140,8 @@ def calculate():
     if not (OUT/'preflight.json').exists():preflight()
     for i,row in enumerate(plan['cohort'],1):
         print('START',row['recording_id'],i,'/63',flush=True)
-        subprocess.run([sys.executable,str(Path(__file__)),'--fish',row['recording_id']],cwd=REPO,check=True)
+        subprocess.run([sys.executable,str(Path(__file__)),'--fish',row['recording_id'],
+                        '--output-dir',str(OUT)],cwd=REPO,check=True)
     if (OUT/'calculation.json').exists():check(load(OUT/'calculation.json')['outputs']);return
     records=[load(OUT/'fish'/(r['recording_id']+'.json')) for r in plan['cohort']]
     for r in records:check(r['outputs'])
@@ -150,9 +154,16 @@ def calculate():
     print('CALCULATION COMPLETE',flush=True)
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--seal',action='store_true');ap.add_argument('--preflight',action='store_true');ap.add_argument('--calculate',action='store_true');ap.add_argument('--fish');args=ap.parse_args()
+    ap=argparse.ArgumentParser(description=__doc__)
+    operation=ap.add_mutually_exclusive_group(required=True)
+    operation.add_argument('--seal',action='store_true')
+    operation.add_argument('--preflight',action='store_true')
+    operation.add_argument('--calculate',action='store_true')
+    operation.add_argument('--fish')
+    ap.add_argument('--output-dir',type=Path,required=True)
+    args=ap.parse_args()
+    OUT=trace_output_directory(args.output_dir)
     if args.seal:seal()
     elif args.preflight:guard();preflight()
     elif args.fish:fish(args.fish)
     elif args.calculate:calculate()
-    else:ap.error('Choose operation')

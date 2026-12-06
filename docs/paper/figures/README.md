@@ -1,5 +1,7 @@
 # Paper figures
 
+Open the [PC figure and analysis workspace](<F:/Analysis + Paper/START-HERE.html>) for current figures and the searchable catalogue.
+
 The first paper release covers Figures 1–4. Figure folders are the main workspace; they own panel composition, scientific purpose, legends and unresolved review. Shared methods are linked once.
 
 | Figure | Purpose | Accepted scope |

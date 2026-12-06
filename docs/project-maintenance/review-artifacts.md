@@ -1,12 +1,12 @@
 # Study and discussion artifacts
 
 Author direction, 23 October 2026: Markdown used to study, discuss or compare
-analyses belongs with the corresponding HTML on JOAQUIM. File format does not
+analyses belongs with the corresponding HTML in the managed review workspace. File format does not
 decide repository ownership. Numbered implementation plans remain in `Plans/`.
 
 | Material | Canonical home |
 |---|---|
-| Explanatory study manuscript, model comparisons, questions, discussion checkpoints and provisional preferences | JOAQUIM review workspace, alongside its HTML |
+| Explanatory study manuscript, model comparisons, questions, discussion checkpoints and provisional preferences | Managed review workspace, alongside its HTML |
 | Published study HTML, source snapshots/assets, retained revisions and exported review notes | The same external topic workspace |
 | Numbered future implementation work and progress index | `Plans/` |
 | Repository instructions, skills, storage rules and operational documentation | Their existing repository or personal-skill home |
@@ -22,7 +22,7 @@ keep a short pointer to the full external discussion.
 For new work, use a scope-based workspace under:
 
 ```text
-/Volumes/JOAQUIM/ClassicalConditioning Outputs/
+F:/Analysis + Paper/ClassicalConditioning Outputs/
   figures/figure-02/panel-g/studies/
   figures/figure-02/panel-h/studies/
   figures/figure-02/panel-i/studies/

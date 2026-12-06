@@ -1324,31 +1324,48 @@
     ]
   },
   "presentation_lock": {
-    "path": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\assembly\\versions\\figure-02-presentation-20261206-v1\\version-lock.json",
-    "sha256": "fb3442bd44af198a8333d2ed48baa752523f19f153cb3c18b57b5cc09c35ef50",
-    "bytes": 10313,
+    "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\assembly\\versions\\figure-02-presentation-289-20261206-v2\\version-lock.json",
+    "sha256": "19a3f71aeca1dcce3fc4ae2a36ec534c10bf2331ad566e88b078112a0da27030",
+    "bytes": 18075,
     "status": "locked",
     "kind": "provisional-presentation-lock",
     "date": "2026-12-06",
-    "scope": "Full A–I assembly and matching legend, with the D–I axis design bound to this build.",
+    "scope": "Full A–I presentation for the 289-fish applicable-run assembly and matching legend",
     "retain_other_versions": true,
     "future_edits_require_new_version": true,
     "publication_freeze_completed": false,
     "review": {
-      "path": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\assembly\\versions\\figure-02-presentation-20261206-v1\\Figure-2.html",
-      "sha256": "ec7b2561c184e963cebe96fa1e47fdf4264dcfe07faf416cb94ed058ffcdeda6",
-      "bytes": 567016
+      "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\assembly\\versions\\figure-02-presentation-289-20261206-v2\\Figure-2.html",
+      "sha256": "5383cdfc132ede5cab8e696ad343a337ceea2664a96f7b1ba2f0836b4118ce1e",
+      "bytes": 559602
     },
     "previous_lock": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/locked-current-20261029/version-lock.json",
-      "sha256": "afa66eb02abadb38af1e88dda8677c49aa0d0cbf5941fd626cb9cbe5327691dc",
+      "path": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\assembly\\versions\\figure-02-presentation-20261206-v1\\version-lock.json",
+      "sha256": "fb3442bd44af198a8333d2ed48baa752523f19f153cb3c18b57b5cc09c35ef50",
+      "bytes": 10313,
       "status": "locked",
       "kind": "provisional-presentation-lock",
-      "date": "2026-10-29",
-      "scope": "Current full presentation and matching PNG-based PDF",
+      "date": "2026-12-06",
+      "scope": "Full A–I assembly and matching legend, with the D–I axis design bound to this build.",
       "retain_other_versions": true,
       "future_edits_require_new_version": true,
-      "publication_freeze_completed": false
+      "publication_freeze_completed": false,
+      "review": {
+        "path": "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\assembly\\versions\\figure-02-presentation-20261206-v1\\Figure-2.html",
+        "sha256": "ec7b2561c184e963cebe96fa1e47fdf4264dcfe07faf416cb94ed058ffcdeda6",
+        "bytes": 567016
+      },
+      "previous_lock": {
+        "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/locked-current-20261029/version-lock.json",
+        "sha256": "afa66eb02abadb38af1e88dda8677c49aa0d0cbf5941fd626cb9cbe5327691dc",
+        "status": "locked",
+        "kind": "provisional-presentation-lock",
+        "date": "2026-10-29",
+        "scope": "Current full presentation and matching PNG-based PDF",
+        "retain_other_versions": true,
+        "future_edits_require_new_version": true,
+        "publication_freeze_completed": false
+      }
     }
   }
 }

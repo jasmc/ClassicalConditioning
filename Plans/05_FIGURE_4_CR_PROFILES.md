@@ -14,6 +14,15 @@ must produce the ratio, catch, block, learning-onset, diagnostic, and
 learner-stratified outputs without allowing any consumer to construct its own
 fish population.
 
+Figure 4 owns the Control–Learner, Control–Nonlearner and Learner–Nonlearner
+behavioral comparisons within Delay, 3sTrace and 10sTrace and across
+experiments, if Gate L approves categories. If Gate L approves a continuous
+score or trajectory, use that representation for the profiles. Document what
+is comparable across assays, including matched or shared controls and
+assay-specific timing and coverage. State whether each comparison describes the
+observations used to construct the representation or evaluates separate data
+under the approved validation design.
+
 This plan integrates rather than supersedes:
 
 - [Fish Discarding, Eligibility and Paper Cohort](02_DISCARDING_AND_COHORT_IMPLEMENTATION.md);

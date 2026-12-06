@@ -1,5 +1,7 @@
 # Repository history
 
+Open the [PC figure and analysis workspace](<F:/Analysis + Paper/START-HERE.html>) for current figures and the searchable catalogue. The [verified PC transfer record](2026-12-06-pc-working-storage.md) describes the packages, historical reader and processing checks.
+
 
 Completed structural assessments, historical handoffs and migration evidence. Current rules live under docs/project-maintenance.
 
@@ -30,7 +32,7 @@ Use [project documentation](../../docs/README.md) for current guidance. Historic
 
 ## Cross-drive inventory, 6 December 2026
 
-Open the [searchable catalogue](<J:/Analysis + Paper/Maintenance/repository-history/2026-12-06-cross-drive-catalogue/index.html>) for artwork families and file paths. The [panel crosswalk](2026-12-06-panel-catalog.md) maps current letters, assemblies, code and manuscript use. The [pipeline inventory](2026-12-06-pipeline-families.md) distinguishes historical, active and stopped runs. [Plan 18](../../Plans/18_SSD_PROJECT_HOME.md#cross-drive-cleanup-and-chat-closeout) owns the proposed dispositions and chat closeout pilot.
+Open the [searchable catalogue](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html>) for artwork families and file paths. The [panel crosswalk](2026-12-06-panel-catalog.md) maps current letters, assemblies, code and manuscript use. The [pipeline inventory](2026-12-06-pipeline-families.md) distinguishes historical, active and stopped runs. [Plan 18](../../Plans/18_SSD_PROJECT_HOME.md#cross-drive-cleanup-and-chat-closeout) owns the proposed dispositions and chat closeout pilot.
 
 The directory walk recorded 310,751 files under 101 roots from 11:31 to 11:33 UTC. Counts include working trees, runtime dependencies and copies on other volumes. Sizes are logical bytes. F: and J: were live during the walk. Panel and pipeline bindings use recorded evidence. Unassigned files remain searchable by physical path. The searchable reader groups embedded views by their recorded figure scope, which can refer to an entire assembly.
 
@@ -45,11 +47,11 @@ The directory walk recorded 310,751 files under 101 roots from 11:31 to 11:33 UT
 | J: | 51,279 | The complete Analysis + Paper tree, excluding the new catalogue itself |
 | L: | 11,872 | Dated experiment mirror roots |
 
-The [SQLite catalogue](<J:/Analysis + Paper/Maintenance/repository-history/2026-12-06-cross-drive-catalogue/catalogue.sqlite>) preserves paths, directories, logical sizes, timestamps, nine Git checkout heads and statuses, indexed Git blobs, and the full artwork metadata from SSD browser SHA-256 `200e0e208daf89a020c18c2a4438edbb8673ef14d8694ea14902214fe72fdeb0`. The `gaps` table lists six intentionally skipped Git-internal directories. Git history, other computers, unmounted media, unrelated personal folders, locations outside the identified project roots and members inside archive containers were outside the physical walk. Most file rows contain filesystem metadata only. Use exact hash checks and resolver-based consumer checks for a disposition. A raw or mirrored acquisition belongs outside a cleanup batch unless separately reviewed.
+The [SQLite catalogue](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-06-cross-drive-catalogue/catalogue.sqlite>) preserves paths, directories, logical sizes, timestamps, nine Git checkout heads and statuses, indexed Git blobs, and the full artwork metadata from SSD browser SHA-256 `200e0e208daf89a020c18c2a4438edbb8673ef14d8694ea14902214fe72fdeb0`. The `gaps` table lists six intentionally skipped Git-internal directories. Git history, other computers, unmounted media, unrelated personal folders, locations outside the identified project roots and members inside archive containers were outside the physical walk. Most file rows contain filesystem metadata only. Use exact hash checks and resolver-based consumer checks for a disposition. A raw or mirrored acquisition belongs outside a cleanup batch unless separately reviewed.
 
 The 6,406 browser views represent 4,513 distinct artwork digests. The publication records 1,986 missing legend associations and one documented Figure 1 F–H V3 gap. The physical walk does not establish an unrecorded panel attribution. The [panel crosswalk](2026-12-06-panel-catalog.md) includes the Figure 2 G–I checkpoint published during the audit. Local structure verification reported ten uncatalogued scripts in the existing command registry. Their physical paths are included in this census.
 
-The strongest first physical candidate comprises five fixed-3s interrupted-intake Parquet files (2,066,816,698 bytes). Each staged path had one filesystem link and matched the published file by SHA-256. The [five exact path pairs and hashes](<J:/Analysis + Paper/Maintenance/repository-history/2026-12-06-cross-drive-catalogue/fixed-3s-staging-comparison.json>) define the proposed batch. Keep the three differing sidecars and the interruption marker available. A separate local comparison found 173 of 234 files in two equal-sized Figure 1 browser profiles matched. Their preferences, journals and cache state differed. The untracked Delay preview tree held 373 files and 64,374,924 bytes including scripts, artwork and statistics.
+The strongest first physical candidate comprises five fixed-3s interrupted-intake Parquet files (2,066,816,698 bytes). Each staged path had one filesystem link and matched the published file by SHA-256. The [five exact path pairs and hashes](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-06-cross-drive-catalogue/fixed-3s-staging-comparison.json>) define the proposed batch. Keep the three differing sidecars and the interruption marker available. A separate local comparison found 173 of 234 files in two equal-sized Figure 1 browser profiles matched. Their preferences, journals and cache state differed. The untracked Delay preview tree held 373 files and 64,374,924 bytes including scripts, artwork and statistics.
 
 ## Retired maintenance prose
 
