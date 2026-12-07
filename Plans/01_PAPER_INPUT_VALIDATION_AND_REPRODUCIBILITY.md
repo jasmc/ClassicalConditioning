@@ -37,6 +37,12 @@ beside the HTML. Run `run_saved_replay.py archived --output <new-directory>`
 or use the `legacy` route from the Analysis environment. The replay verifies
 the bound historical inputs and writes to the new output directory.
 
+### Reconcile individual and pooled plots
+
+For each paper comparison, match the experiment report, acquisition ID, corrected log, saved per-fish data and contributing plotted IDs. Check original event numbers at phase transitions, catch trials and shortened schedules against the actual trial map. When historical pickles or screenshots are available, use them to locate mismatches and record the first differing fish, event, label or time anchor. Report fish present in the roster, eligible fish and actual contributors separately. Route disputed assignments and exclusions to Plan 02.
+
+Recover the author’s “correct SV in all single fish” example if possible. Compare one fish and trial through the individual and grouped scaled-vigor paths before pooling. Identify units, baseline, missing bouts and aggregation order. Record which differences the chosen method requires and which indicate a defect. The original symptom and the meaning of “simplified vigor” remain open. [Author’s notes](extra/2026-12-07-conditioning-notes.md)
+
 ### Paper-scale evidence
 
 Use the [three-stream review record](../records/scientific-evidence/audits/2026-12-04-behavioral-method-decisions.md) for the selected ratio margin and the separate vigor and detector reviews.

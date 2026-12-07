@@ -11,6 +11,7 @@ import gc
 import numpy as np
 import pandas as pd
 from classical_conditioning.artifacts import sha256_file
+from classical_conditioning.external_artifacts import pc_read_path
 from classical_conditioning.figure_workspace import sha
 from classical_conditioning.preprocessing.acquisition_timing import estimate_camera_cadence
 from classical_conditioning.analysis.figure4 import verify_expected_us
@@ -155,6 +156,7 @@ def analyze_recording(project, fish):
 
 def reproduce_historical_recording(project, fish, suffix, experiment, condition):
     """Replay the selected historical panel from its named acquisition and corrected artifacts."""
+    project = pc_read_path(project)
     direct_medians, bin_width_s = True, 1
     proc = project / 'Processed data' / fish
     metadata = project / 'Metadata'

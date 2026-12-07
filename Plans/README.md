@@ -24,6 +24,8 @@ The first release covers main Figures 1–4 and necessary scientific evidence. S
 
 Decimal subplans sit under their parent workstreams: 3.1, 4.1 and 5.1 use filenames beginning 03.1_, 04.1_ and 05.1_. The parent plan retains scientific ownership; explicit dependencies determine execution.
 
+[Author’s conditioning notes, 7 December 2026](extra/2026-12-07-conditioning-notes.md) collects the original notes, their links to the plans, unresolved terminology and later experiment ideas.
+
 ## Completed plan accounts
 
 - [Plans 12, 18 and 18.1](../records/repository-history/2026-12-06-plan-retirement/README.md) were archived on 6 December 2026. Study reader follow-up lives with the [Figure 2 G/H/I audit](../docs/paper/figures/figure-02/statistical-audit.md#reader-verification-follow-up) and [Figure 3 BLUP comparison](../docs/paper/figures/figure-03/blup-comparison.md#reader-verification-follow-up).

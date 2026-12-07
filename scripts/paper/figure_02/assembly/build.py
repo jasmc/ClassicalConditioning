@@ -20,6 +20,7 @@ import shutil
 import xml.etree.ElementTree as ET
 
 from scripts.paper.shared.assemble_svg import digest, export_with_inkscape, render, storage_root
+from classical_conditioning.external_artifacts import pc_read_path
 
 REPO = _COMMAND_REPOSITORY
 LAYOUT = REPO / "configs/paper-figures/figure2-assembly.json"
@@ -130,7 +131,8 @@ def main() -> None:
     version = base / "versions" / stamp
     version.mkdir(parents=True)
     if args.inventory:
-        payload = inventory(DEFAULT_ROOTS, base)
+        roots = list(dict.fromkeys(pc_read_path(root).resolve() for root in DEFAULT_ROOTS))
+        payload = inventory(roots, base)
         (version / "inventory.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
         shutil.copy2(version / "inventory.json", base / "inventory.json")
     # Font files are reusable SSD assets, sourced from the active plotting runtime.

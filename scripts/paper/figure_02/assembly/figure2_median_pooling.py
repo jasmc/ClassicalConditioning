@@ -82,7 +82,9 @@ def build():
         p = Path(r["path"].replace("/Volumes/JOAQUIM/", "J:/"))
         assert ref(p)["sha256"] == r["sha256"]
         sources.append(p)
-    cohort = Path("J:/Digested Data/allDelay-full-v1/Processed data/Cohorts/allDelay-full-v1/cohort-manifest-v1_review.csv")
+    from classical_conditioning.external_artifacts import pc_read_path
+
+    cohort = pc_read_path("J:/Digested Data/allDelay-full-v1/Processed data/Cohorts/allDelay-full-v1/cohort-manifest-v1_review.csv")
     expected = next(r for r in ac["cohort_inputs"] if r["path"].endswith(".csv"))
     assert ref(cohort)["sha256"] == expected["sha256"]
     ar = pd.read_csv(cohort)

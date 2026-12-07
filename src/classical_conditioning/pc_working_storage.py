@@ -17,6 +17,8 @@ ACTIVATION = '.pc-working-storage.json'
 ROLES = ('ClassicalConditioning Outputs', 'Maintenance')
 ARCHIVE = 'ClassicalConditioning-Archive'
 DIGESTED = 'Digested Data'
+RAW = 'Raw Data'
+RAW_VOLUME_GUID = '4b9fd86d-a280-4fe3-a728-923bad054295'
 LOGICAL_HOME = '/Volumes/JOAQUIM/Analysis + Paper/'
 
 
@@ -115,6 +117,27 @@ def _dependency(path, expected):
     return path
 
 
+def _retired_routes(rows):
+    identities = _file_identities(rows, (*ROLES, ARCHIVE, DIGESTED, RAW))
+    routes = {}
+    directories = set()
+    for row in rows:
+        relative = PurePosixPath(row['relative_path'])
+        key = relative.as_posix().casefold()
+        if relative.parts[0] == RAW:
+            target = Path(row['target'])
+            if (not target.is_relative_to(Path('D:/')) or '..' in target.parts
+                    or target.suffix.casefold() != '.txt'):
+                raise ValueError(f'Invalid retained raw original: {target}')
+        else:
+            target = _managed_relative(row['target'], (*ROLES, ARCHIVE, DIGESTED))
+            if target != relative and target.parts[0] != ARCHIVE:
+                raise ValueError(f'Invalid PC historical copy destination: {target}')
+            directories.update(p.as_posix() for p in PurePosixPath(key).parents if p.parts)
+        routes[key] = (target, identities[key])
+    return routes, directories
+
+
 @lru_cache(maxsize=4)
 def _manifest(path, expected, size, mtime_ns, inode):
     raw = path.read_bytes()
@@ -133,7 +156,8 @@ def _manifest(path, expected, size, mtime_ns, inode):
             directories.update(p.as_posix() for p in relative.parents if p.parts)
     for prefix in prefixes:
         directories.update(p.as_posix() for p in PurePosixPath(prefix).parents if p.parts)
-    return files, directories, prefixes, existing
+    retired, retired_directories = _retired_routes(manifest.get('retired_source_files', []))
+    return files, directories, prefixes, existing, retired, retired_directories
 
 
 def activation(read_pointer=None, bind_manifest=None):
@@ -157,7 +181,7 @@ def activation(read_pointer=None, bind_manifest=None):
 
 
 def pc_destination(value, *, write=False, directory=False, read_pointer=None,
-                   bind_manifest=None):
+                   bind_manifest=None, expected_sha256=None):
     """Map a managed PC reference. Return None for historical fallback."""
     if not on_working_pc():
         return None
@@ -170,7 +194,7 @@ def pc_destination(value, *, write=False, directory=False, read_pointer=None,
     else:
         return None
     role, _, suffix = relative_text.partition('/')
-    role_name = next((name for name in (*ROLES, ARCHIVE, DIGESTED)
+    role_name = next((name for name in (*ROLES, ARCHIVE, DIGESTED, RAW)
                       if role.casefold() == name.casefold()), None)
     if role_name is None:
         return None
@@ -182,8 +206,24 @@ def pc_destination(value, *, write=False, directory=False, read_pointer=None,
         if write or explicit:
             raise FileNotFoundError(f'PC working storage has no verified activation: {PC_HOME / ACTIVATION}')
         return None
-    files, directories, prefixes, existing = enrollment
+    files, directories, prefixes, existing, retired, retired_directories = enrollment
     key = relative.as_posix().casefold()
+    if not explicit and not write and key in retired:
+        target, identity = retired[key]
+        if role_name == RAW:
+            if _volume_guid(target.anchor) != RAW_VOLUME_GUID:
+                raise ValueError(f'Unexpected raw-data volume for {target}')
+            return _dependency(_unredirected(target), identity)
+        if target != relative:
+            if expected_sha256 is None and key in files:
+                return _under_home(relative)
+            if expected_sha256 is not None and expected_sha256 != identity[1]:
+                current = _under_home(relative)
+                if current.is_file():
+                    return _dependency(current, (current.stat().st_size, expected_sha256))
+        return _dependency(_under_home(target), identity)
+    if not explicit and not write and directory and key in retired_directories:
+        return _under_home(relative)
     if role_name == DIGESTED:
         if key in existing and not explicit:
             return _dependency(canonical_pc_reference(PC_HOME.parent.joinpath(*relative.parts)), existing[key])

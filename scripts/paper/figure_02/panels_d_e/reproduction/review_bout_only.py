@@ -12,7 +12,7 @@ _command_sys.path[:0] = [str(_COMMAND_REPOSITORY), str(_COMMAND_REPOSITORY / "sr
 import sys as _archive_sys
 from pathlib import Path as _ArchivePath
 _archive_sys.path.insert(0, str(_COMMAND_REPOSITORY / "src"))
-from classical_conditioning.external_artifacts import resolve_artifact, external_output
+from classical_conditioning.external_artifacts import resolve_artifact, external_output, pc_read_path
 from pathlib import Path
 import json
 import sys
@@ -67,7 +67,7 @@ def main(output=None):
         "scripts/paper/figure_02/panels_a_d_g/reproduction/render_saved_delay.py",
     ])
     for panel, loader, project, minimum in [
-        ("D", load_delay, Path("J:/Digested Data/allDelay-full-v1"), 3),
+        ("D", load_delay, pc_read_path("J:/Digested Data/allDelay-full-v1"), 3),
         ("E", load_trace, Path("F:/Digested Data/all3sTrace-full-v1"), 1),
     ]:
         outcomes, cohort, cohort_hash, evidence = loader(project)

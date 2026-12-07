@@ -270,7 +270,10 @@ def publish(baseline):
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--project',type=Path,default=Path('/Volumes/JOAQUIM/Digested Data/allDelay-full-v1'));parser.add_argument('--prepare',action='store_true');parser.add_argument('--render',action='store_true');parser.add_argument('--publish',type=Path)
     args=parser.parse_args()
-    if args.prepare:prepare(args.project)
+    if args.prepare:
+        from classical_conditioning.external_artifacts import pc_read_path
+
+        prepare(pc_read_path(args.project))
     if args.render:render()
     if args.publish:publish(args.publish)
 if __name__=='__main__':main()

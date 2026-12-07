@@ -7,6 +7,12 @@ individual heterogeneity, and the required learner-analysis workstream
 shared bout-segmentation configuration
 **Does not require for discussion:** final paper-scale artifacts
 
+## Training slopes and the proposed fish-subset check
+
+For the Train comparison, state the group-level offset and the group difference in change over trials as distinct contrasts. Specify the trial range, fish-level repetition and availability of defined observations in each condition. Identify the effect size, units and uncertainty for the chosen contrast. For session summaries, name what is averaged or taken as a median within fish and which independent units contribute to the interval.
+
+Before evaluating the “15 fish / 75%” proposal, recover the intended comparison, whether 15 is total or per group, and what a subset must retain (effect direction, magnitude or significance). If the question is stability, omit whole fish, retain their trial structure and group assignments, and report how the estimate changes and which omissions matter. Fourteen-of-fifteen has only 15 distinct subsets for one fixed pool. Prospective power would require a specified alternative, design and decision rule. Keep the 75% suggestion open. [Original question](extra/2026-12-07-conditioning-notes.md)
+
 ## Purpose
 
 Design one coherent analysis strategy for the behavioral paper. Start with the

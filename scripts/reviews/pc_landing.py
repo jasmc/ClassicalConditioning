@@ -43,11 +43,25 @@ def build(home, source, repo=REPO):
         manifest_raw = manifest_path.read_bytes()
         bind_pointer = {str(pointer): hashlib.sha256(pointer_raw).hexdigest(),
                         str(manifest_path): hashlib.sha256(manifest_raw).hexdigest()}
-        for row in json.loads(manifest_raw)['files']:
+        manifest = json.loads(manifest_raw)
+        for row in manifest['files']:
             rel = row['relative_path']
             routes[str(source / rel).replace('\\', '/')] = str(home / rel).replace('\\', '/')
+        retired_roles = set()
+        for row in manifest.get('retired_source_files', []):
+            rel, target = row['relative_path'], row['target']
+            role = rel.split('/', 1)[0]
+            if role != 'Raw Data':
+                retired_roles.add(role)
+            if rel != target:
+                routes[(source / rel).as_posix()] = (home / target).as_posix()
+        complete_roles = set(manifest.get('retired_complete_roles', []))
+        for role in sorted(complete_roles):
+            routes[(source / role).as_posix() + '/'] = (home / role).as_posix() + '/'
     else:
         bind_pointer = {}
+        retired_roles = set()
+        complete_roles = set()
 
     def bind(entries):
         for path, digest in entries.items():
@@ -63,7 +77,12 @@ def build(home, source, repo=REPO):
             old_path = source / path.relative_to(home)
         except ValueError:
             old_path = None
-        if old_path is not None and old_path.is_file() and path.is_file():
+        old_route = routes.get(old_path.as_posix()) if old_path is not None else None
+        has_verified_root = old_path is not None and old_path.relative_to(source).parts[:1] in {
+            (role,) for role in complete_roles
+        }
+        if (old_path is not None and not has_verified_root and (old_route is None or old_route == path.as_posix())
+                and old_path.is_file() and path.is_file()):
             if sha(old_path) != sha(path):
                 raise ValueError(f'Copied file differs from source: {path}')
             bind({str(old_path): sha(old_path), str(path): sha(path)})
@@ -179,9 +198,11 @@ def build(home, source, repo=REPO):
     for path, digest in bindings.items():
         if not path.is_file() or sha(path) != digest:
             raise ValueError(f'Source changed during landing build: {path}')
+    historical_storage = ('Retained project material is available on F:.'
+                          if retired_roles else 'Historical versions and recovery remain on JOAQUIM.')
     page = f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analysis + Paper · current work</title>
 <style>body{{max-width:90rem;margin:2rem auto;padding:0 1rem;font:1rem/1.5 system-ui;color:#183037}}a{{color:#075968}}table{{border-collapse:collapse;width:100%}}td,th{{border:1px solid #ccd8d8;padding:.5rem;text-align:left;vertical-align:top}}section{{overflow-x:auto}}details pre{{white-space:pre-wrap}}</style>
-<h1>Analysis + Paper · current work</h1><p>Windows entry point. The selections and scientific decisions remain in the project records. Copies on F: are linked only when their bytes match the authenticated retained source. Historical versions and recovery remain on JOAQUIM.</p>
+<h1>Analysis + Paper · current work</h1><p>Windows entry point. The selections and scientific decisions remain in the project records. Copies on F: are linked only when their bytes match the authenticated retained source. {historical_storage}</p>
 <nav><a href="#panels">Current panels</a> · <a href="#studies">Studies</a> · <a href="{html.escape(url(data), quote=True)}">Processed data on F:</a> · <a href="{html.escape(url(pc_catalogue), quote=True)}">Dated cross-drive catalogue</a> · <a href="{html.escape(url(copied_catalogue), quote=True)}">Original dated catalogue on F:</a></nav>
 <section><h2>Recent reviews</h2><ul>{''.join(recent_links)}</ul>{freshness_note}</section><main id="panels">{panels}</main><section id="studies"><h2>Studies and comparisons</h2><ul>{''.join(studies)}</ul></section></html>'''
     from scripts.reviews.folder_routes import ADG56, annotate
@@ -195,8 +216,12 @@ def pc_catalogue(source, routes):
     """Keep the dated payload untouched; rebase only verified copied links."""
     raw = Path(source).read_text(encoding='utf-8')
     needle = "function link(e,p,label){const a=document.createElement('a');"
-    replacement = ('const pcRoutes=' + json.dumps(routes, ensure_ascii=True) + ';\n' +
-                   "function link(e,p,label){p=pcRoutes[p]||p;const a=document.createElement('a');")
+    prefixes = {key: value for key, value in routes.items() if key.endswith('/')}
+    exact = {key: value for key, value in routes.items() if key not in prefixes}
+    replacement = ('const pcRoutes=' + json.dumps(exact, ensure_ascii=True) + ';\n' +
+                   'const pcRoots=' + json.dumps(prefixes, ensure_ascii=True) + ';\n' +
+                   "function link(e,p,label){const root=Object.keys(pcRoots).find(k=>typeof p==='string'&&p.startsWith(k));"
+                   "p=pcRoutes[p]||(root?pcRoots[root]+p.slice(root.length):p);const a=document.createElement('a');")
     if raw.count(needle) != 1:
         raise ValueError('Unrecognized historical catalogue reader')
     raw = raw.replace(needle, replacement)
@@ -204,7 +229,8 @@ def pc_catalogue(source, routes):
     new = "entry.href='file:///J:/Analysis%20%2B%20Paper/ClassicalConditioning%20Outputs/'+folder+'/INDEX.html#'"
     if raw.count(old) != 1:
         raise ValueError('Unrecognized historical artwork navigation')
-    return raw.replace(old, new).encode('utf-8')
+    return (raw if any('ClassicalConditioning Outputs/' in key for key in prefixes)
+            else raw.replace(old, new)).encode('utf-8')
 
 
 def create_atomic(destination, content):

@@ -284,7 +284,9 @@ def main():
     output=base/'sources'/stamp;output.mkdir(parents=True)
     plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'svg.fonttype':'none'})
     selected={}
-    for exp,project,loader,letters,end,min_trials in [('allDelay',args.delay_project,load_delay,'DG',9,3),('all3sTrace',args.trace_project,load_trace,'EH',13,1)]:
+    from classical_conditioning.external_artifacts import pc_read_path
+
+    for exp,project,loader,letters,end,min_trials in [('allDelay',pc_read_path(args.delay_project),load_delay,'DG',9,3),('all3sTrace',args.trace_project,load_trace,'EH',13,1)]:
         outcomes,cohort,cohort_hash,inputs=loader(project)
         counts=cohort.groupby('condition_id').size().to_dict()
         print(f'Authenticated {exp}: {counts}; baseline [-15,0), response [0,{end})',flush=True)

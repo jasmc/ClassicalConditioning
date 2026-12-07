@@ -117,11 +117,12 @@ def _canonical_external(value: str | Path) -> str:
     return text
 
 
-def _host_external(value: str | Path, *, for_write=False, directory=False) -> Path:
+def _host_external(value: str | Path, *, for_write=False, directory=False, expected_sha256=None) -> Path:
     """Map the recorded volume to an existing host mount, without creating it."""
     text = _canonical_external(value)
     session = _resolution_session.get()
     working = pc_destination(text, write=for_write, directory=directory, read_pointer=_read_json,
+                             expected_sha256=expected_sha256,
                              bind_manifest=None if session is None else session.external_metadata.setdefault)
     if working is not None:
         return working
@@ -199,6 +200,11 @@ def relocated_external_directory(value: str | Path, *, repo: Path = REPOSITORY,
     return _host_external(text, for_write=for_write, directory=True)
 
 
+def pc_read_path(value: str | Path) -> Path:
+    """Translate a legacy input path on the enrolled Windows workstation."""
+    return relocated_external_directory(value) if on_working_pc() else Path(value)
+
+
 def _directory_reference(value, repo):
     text = _canonical_external(value)
     if text.startswith('F:/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/'):
@@ -252,7 +258,7 @@ def relocated_external_path(value: str | Path, *, repo: Path = REPOSITORY,
     text = _canonical_external(value)
     index = repo / 'records/repository-archive/relocations.json'
     if not index.is_file():
-        return _host_external(text)
+        return _host_external(text, expected_sha256=expected_sha256)
     info = index.stat()
     moves = _session_index('moves', index, info)
     directories = _session_index('directories', index, info)
@@ -276,7 +282,7 @@ def relocated_external_path(value: str | Path, *, repo: Path = REPOSITORY,
             if updated == text:
                 break
             text = updated
-    target = _host_external(text)
+    target = _host_external(text, expected_sha256=identity)
     if size is not None:
         if not target.is_file():
             raise FileNotFoundError('Relocated artifact unavailable: ' + str(target))

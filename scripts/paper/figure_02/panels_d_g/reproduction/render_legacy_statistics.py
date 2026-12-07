@@ -262,6 +262,9 @@ def main():
                         help="Metric for D; G LME currently supports only tail-length-weighted angular L1.")
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
+    from classical_conditioning.external_artifacts import pc_read_path
+
+    args.project_dir = pc_read_path(args.project_dir)
     if args.metric and args.metric != "tail_length_weighted_angular_l1":
         raise ValueError("Saved Figure 2G LME is only available for tail_length_weighted_angular_l1")
     args.output_dir.mkdir(parents=True, exist_ok=True)

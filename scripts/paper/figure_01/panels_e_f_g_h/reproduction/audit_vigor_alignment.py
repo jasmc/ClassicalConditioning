@@ -37,8 +37,11 @@ def main():
         {'path':f[k],'sha256':f[k+'_sha256']} for k in ('panel_data','svg')]:
         if a['path'] not in checked:
             checked[a['path']]=digest(a['path']); assert checked[a['path']]==a['sha256'],a['path']
-    meta=PROJECT/'Metadata'; fish='20221115_07'; proc=PROJECT/'Processed data'/fish
-    summary_path=PROJECT/'Quality checks'/fish/'movement-candidate-corrected-v2_summary.json'
+    from classical_conditioning.external_artifacts import pc_read_path
+
+    project = pc_read_path(PROJECT)
+    meta=project/'Metadata'; fish='20221115_07'; proc=project/'Processed data'/fish
+    summary_path=project/'Quality checks'/fish/'movement-candidate-corrected-v2_summary.json'
     marker=json.loads((meta/f'{fish}_movement-candidate-corrected-v2_complete.json').read_text())
     assert marker['status']=='complete' and digest(summary_path)==marker['summary_sha256']
     summary=json.loads(summary_path.read_text()); assert summary['inputs']['candidate_metrics']['sha256']==checked[str(proc/'frame_activity_candidates-corrected-v1.parquet')]

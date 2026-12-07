@@ -23,6 +23,8 @@ Prepare the supplementary data for a figure alongside that figure. Figure 4 supp
 - Provide US-aligned paired and unpaired summaries that distinguish direct post-US behavior from anticipatory conditioned responses.
 - Preserve fish-level block and trial tables, model diagnostics, uncertainty, multiplicity rules, and sensitivity to the selected metric, cohort, coverage, and outcome. Supplementary claims about learning onset or loss of an established response require prespecified definitions and passing inference gates in [analysis and statistics](06_ANALYSIS_AND_STATISTICS.md) and [learning-onset completion](03_FIGURE_2_LEARNING_ONSET.md).
 
+For the proposed fraction-swimming heatmap, define “swimming in a bin” and use fish with valid tracking in that bin as the denominator. Preserve the difference between observed stillness and missing tracking. For the delivered-US comparison, identify what the recorded “weak” and “strong” pulses mean before pooling. Compare raw vigor on a common time axis with condition and pulse class visible. The note about omitting normalized vigor concerns this proposed display. [Original heatmap questions](extra/2026-12-07-conditioning-notes.md)
+
 ## Figure 3 support: individual learning
 
 - Export the full distribution of continuous fish effects or scores, their uncertainty and eligibility reasons, and any approved classification threshold and calibration evidence.

@@ -37,6 +37,10 @@ Exercise selected-panel preview, candidate replacement and reproduction on authe
 
 **Acceptance:** Each available release panel/figure has a supported reproducible command and meaningful preflight/run record. Failures preserve prior accepted work; no build reports a partial result as complete. Missing scientific approvals remain owned by their scientific plans.
 
+### Recognizing the Figure 1 examples in later panels
+
+Where a selected Figure 1 fish also contributes an individually identifiable point or trajectory, carry its acquisition ID through the plot data and mark it consistently. Verify age against the acquisition record before reporting it. Explain phase-divider shading in the relevant legend and distinguish it from stimulus windows and uncertainty bands. For inferential panels, pair any caption p-value with its comparison, effect size and applicable adjustment. [Author’s presentation notes](extra/2026-12-07-conditioning-notes.md)
+
 ### 3. Connect final assembly checks
 
 Apply existing semantic mappings, source identities, dimensions, effective fonts/strokes, clipping, legends and protected-payload checks at final assembly scale. Generic geometry and XML integrity checks are implemented; they do not verify scientific roles, visual appearance or effective styling across renderers.

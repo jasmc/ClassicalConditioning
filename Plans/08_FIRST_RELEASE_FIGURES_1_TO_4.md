@@ -90,6 +90,10 @@ Resume when the author schedules manuscript work. Outline each claim, trace its 
   the submission. Record its scope/source and recheck affected outputs; do not
   silently rewrite historical freezes or apply Extended Data rules to main art.
 
+### Assay materials for reproducibility
+
+Inventory the Arduino firmware, protocol-generation code and analysis code applicable to each released assay. Record the version or source location and flag material still to locate. Check the setup and protocol diagrams against the experiment records for LED positions, UV angle and distance, and the black tube used for UV calibration. Distinguish recorded calibration from nominal geometry. Identify which details belong in main figures, Methods or accompanying material during release review. [Author’s apparatus checklist](extra/2026-12-07-conditioning-notes.md)
+
 ### Required release manifest contents
 
 Use or extend the existing manifest/release infrastructure. Record the following

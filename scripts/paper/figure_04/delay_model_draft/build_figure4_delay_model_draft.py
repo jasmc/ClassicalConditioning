@@ -40,6 +40,7 @@ from classical_conditioning.analysis.review.figure4_profiles import (
 )
 from classical_conditioning.artifacts import sha256_file
 from classical_conditioning.config import Alignment, get_experiment_spec
+from classical_conditioning.external_artifacts import pc_read_path
 from classical_conditioning.figures.example_traces import METRIC_COLUMNS
 from classical_conditioning.figures.pooled_log_heatmap import read_windows
 from classical_conditioning.figure_workspace import Snapshot, publish_state, state_lock
@@ -83,7 +84,7 @@ def guards():
             raise ValueError("Changed starting authority: " + str(p))
     for r in ticket["inputs"]:
         verify(r)
-    if not OUT.parent.is_dir() or not PROJECT.is_dir():
+    if not OUT.parent.is_dir() or not pc_read_path(PROJECT).is_dir():
         raise FileNotFoundError("JOAQUIM and its authenticated Delay project are required")
     return ticket
 
@@ -137,7 +138,8 @@ def extract():
             verify(load(report)["output"])
             print(f"Reusing authenticated catch bins {number}/57: {rid}", flush=True)
             continue
-        directory = PROJECT / "Processed data" / rid
+        project = pc_read_path(PROJECT)
+        directory = project / "Processed data" / rid
         mp = directory / source.metrics_name
         sp = directory / source.movement_artifact_name
         pp = directory / "stimulus_events.parquet"
@@ -151,7 +153,7 @@ def extract():
             if record["sha256"] != selected[0]["sha256"]:
                 raise ValueError("Processed source differs from the selected Delay atlas: " + str(p))
             inputs.append(record)
-        temporal = _verify_temporal_profiles(PROJECT, rid, source)
+        temporal = _verify_temporal_profiles(project, rid, source)
         upstream = load(temporal.summary_path)["inputs"]
         for key, record in zip(("candidate_frames", "movement_state", "protocol"), inputs):
             if upstream[key]["sha256"] != record["sha256"]:

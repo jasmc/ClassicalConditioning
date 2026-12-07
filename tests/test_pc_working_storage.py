@@ -37,9 +37,10 @@ class PCWorkingStorageTests(unittest.TestCase):
             env.start()
             self.addCleanup(env.stop)
 
-    def activate(self, files=(), prefixes=(), existing_pc_files=()):
+    def activate(self, files=(), prefixes=(), existing_pc_files=(), retired_source_files=()):
         raw = json.dumps({'schema': 1, 'files': files, 'prefixes': prefixes,
-                          'existing_pc_files': existing_pc_files}).encode()
+                          'existing_pc_files': existing_pc_files,
+                          'retired_source_files': retired_source_files}).encode()
         (self.home / 'transfer.json').write_bytes(raw)
         pointer = {'schema': 1, 'source_volume_guid': pc.SOURCE_VOLUME_GUID,
                    'pc_volume_guid': pc.PC_VOLUME_GUID, 'manifest': 'transfer.json',
@@ -130,3 +131,34 @@ class PCWorkingStorageTests(unittest.TestCase):
         digested.write_bytes(b'modified')
         with self.assertRaisesRegex(ValueError, 'dependency SHA-256 mismatch'):
             resolve_artifact(pc.LOGICAL_HOME + digested_relative, repo=self.root)
+
+    def test_retired_source_selects_exact_archive_or_working_version(self):
+        relative = f'{self.role}/previous/view.svg'
+        variant = f'{pc.ARCHIVE}/preserved/view.svg'
+        current, retained = (self.home / name for name in (relative, variant))
+        for path, content in ((current, b'new'), (retained, b'old')):
+            path.parent.mkdir(parents=True)
+            path.write_bytes(content)
+        current_hash, old_hash = (hashlib.sha256(p.read_bytes()).hexdigest() for p in (current, retained))
+        self.activate(files=[{'relative_path': relative, 'bytes': 3, 'sha256': current_hash}],
+                      retired_source_files=[{'relative_path': relative, 'target': variant,
+                                             'bytes': 3, 'sha256': old_hash}])
+        logical = pc.LOGICAL_HOME + relative
+        self.assertEqual(resolve_artifact(logical, repo=self.root), current)
+        self.assertEqual(resolve_artifact(logical, repo=self.root, expected_sha256=old_hash), retained)
+        self.assertEqual(resolve_artifact(logical, repo=self.root, expected_sha256=current_hash), current)
+
+    def test_retired_digested_directory_and_files_resolve_without_joaquim(self):
+        relative = f'{pc.DIGESTED}/prior/results.parquet'
+        path = self.home / relative
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b'verified')
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        self.activate(retired_source_files=[{'relative_path': relative, 'target': relative,
+                                             'bytes': 8, 'sha256': digest}])
+        logical = pc.LOGICAL_HOME + relative
+        self.assertEqual(relocated_external_directory(logical.rsplit('/', 1)[0], repo=self.root), path.parent)
+        self.assertEqual(resolve_artifact(logical, repo=self.root), path)
+        path.write_bytes(b'tampered')
+        with self.assertRaisesRegex(ValueError, 'dependency SHA-256 mismatch'):
+            resolve_artifact(logical, repo=self.root)

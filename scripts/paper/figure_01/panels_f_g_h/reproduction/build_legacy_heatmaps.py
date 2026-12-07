@@ -104,7 +104,9 @@ def read_windows(path: Path, columns: list[str], intervals: list[tuple[int, int]
 
 def load_fish(spec: tuple) -> tuple[pd.DataFrame, list[dict], float | None]:
     panel, name, recording, project_name, metric_name, movement_name, role, us_s = spec
-    project = Path(project_name)
+    from classical_conditioning.external_artifacts import pc_read_path
+
+    project = pc_read_path(project_name)
     processed = project / "Processed data" / recording
     paths = {
         "metrics": processed / metric_name,
