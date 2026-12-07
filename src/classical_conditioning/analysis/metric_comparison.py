@@ -26,6 +26,8 @@ from classical_conditioning.analysis.movement_state import (
     resolve_candidate_metric_source,
 )
 from classical_conditioning.analysis.temporal_profiles import METRIC_IDS
+from classical_conditioning.analysis.cs_us_windows import POLICY
+from classical_conditioning.analysis.trial_outcomes import verify_candidate_trial_outcomes
 from classical_conditioning.artifacts import (
     artifact_staging,
     publish_transaction,
@@ -199,6 +201,7 @@ def summarize_candidate_metric_windows(
     *,
     config: MetricComparisonConfig = MetricComparisonConfig(),
     observation_rows: list[dict[str, Any]] | None = None,
+    exact_cs: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """Build equal-trial recording summaries for every metric and outcome."""
     required = {
@@ -237,6 +240,15 @@ def summarize_candidate_metric_windows(
             )
 
     rows: list[dict[str, Any]] = []
+    exact_groups = (dict(tuple(exact_cs.groupby(["recording_id", "metric_id"])))
+                    if exact_cs is not None else {})
+    exact_columns = {
+        "total-activity": ("baseline_total_activity", "response_total_activity"),
+        "conditional-intensity": ("baseline_conditional_intensity", "conditional_intensity"),
+        "movement-probability": ("baseline_movement_probability", "movement_probability"),
+        "fraction-time-moving": ("baseline_fraction_time_moving", "fraction_time_moving"),
+        "bout-rate": ("baseline_bout_rate_per_minute", "bout_rate_per_minute"),
+    }
     group_columns = ["Recording ID", "Trial type", "Metric ID"]
     for identity, metric_frame in profiles.groupby(
         group_columns,
@@ -257,11 +269,16 @@ def summarize_candidate_metric_windows(
         }
         for outcome_id, column in OUTCOME_COLUMNS.items():
             trial_rows = []
-            for trial_number, trial in metric_frame.groupby(
-                "Trial number",
-                observed=True,
-                sort=True,
-            ):
+            use_exact = alignment == "CS" and exact_cs is not None
+            if use_exact:
+                # The temporal profiles define which trials enter this comparison.
+                # Their one-second bins cannot resolve a 100-ms margin.
+                expected = metric_frame["Trial number"].unique()
+                inputs = exact_groups[(recording_id, metric_id)].set_index("trial_number").loc[expected]
+                trials = inputs.loc[:, list(exact_columns[outcome_id])].set_axis(["baseline", "response"], axis=1)
+                trials = trials.reset_index()
+            grouped = () if use_exact else metric_frame.groupby("Trial number", observed=True, sort=True)
+            for trial_number, trial in grouped:
                 trial_time = trial["Time bin center (s)"].to_numpy(dtype=float)
                 trial_masks = {
                     "baseline": (
@@ -291,7 +308,8 @@ def summarize_candidate_metric_windows(
                         ),
                     }
                 )
-            trials = pd.DataFrame(trial_rows)
+            if not use_exact:
+                trials = pd.DataFrame(trial_rows)
             complete = trials["baseline"].notna() & trials["response"].notna()
             paired_trials = trials.loc[complete]
             if observation_rows is not None:
@@ -326,6 +344,8 @@ def summarize_candidate_metric_windows(
                     "Trial type": alignment,
                     "Metric ID": metric_id,
                     "Outcome ID": outcome_id,
+                    "Outcome window policy": POLICY if use_exact else "temporal-profile-bin-means",
+                    "Coverage source": "nominal temporal-profile QC bins",
                     "Baseline mean": baseline_mean,
                     "Response mean": response_mean,
                     "Response minus baseline": raw_difference,
@@ -506,10 +526,20 @@ def build_candidate_metric_comparison(
         ignore_index=True,
     )
     observation_rows: list[dict[str, Any]] = []
+    exact_parts = []
+    trial_hashes = {}
+    if route.metric_recipe == METRIC_RECIPE:
+        for rid in recording_ids:
+            verified = verify_candidate_trial_outcomes(project_dir, rid, metric_recipe=route.metric_recipe)
+            path = project_dir / "Processed data" / rid / route.trial_outcomes_name
+            trial_hashes[rid] = verified.summary["artifacts"]["outcomes"]["sha256"]
+            trial = pq.read_table(path).to_pandas()
+            exact_parts.append(trial.loc[trial.alignment.eq("CS")])
     recording_summary = summarize_candidate_metric_windows(
         profiles,
         config=config,
         observation_rows=observation_rows,
+        exact_cs=pd.concat(exact_parts, ignore_index=True) if exact_parts else None,
     )
     recording_summary["Condition ID"] = recording_summary["Recording ID"].map(
         lambda recording_id: _condition_for_recording(project_dir, str(recording_id))
@@ -567,12 +597,13 @@ def build_candidate_metric_comparison(
                 tables={"trial-contributions": pd.DataFrame(observation_rows),
                         "recording-contributions": recording_summary},
                 identity={"consumer": recipe_id, "inputs": {rid: source.digest for rid, source in sources.items()},
-                          "config": asdict(config)}),
+                          "config": asdict(config), "trial_outcomes_sha256": trial_hashes}),
             "recipe": recipe_id,
             "scientific_status": route.scientific_status,
             "metric_recipe": route.metric_recipe,
             "temporal_recipe": route.temporal_recipe,
-            **({"tracking_support_version": TRACKING_SUPPORT_VERSION}
+            **({"tracking_support_version": TRACKING_SUPPORT_VERSION, "cs_us_window_policy": POLICY,
+                "cs_trial_outcomes_sha256": trial_hashes}
                if route.metric_recipe == METRIC_RECIPE else {}),
             "analysis_id": analysis_id,
             "experiment_name": experiment_name,
@@ -634,6 +665,10 @@ def build_candidate_metric_comparison(
                 raise ArtifactIntegrityError(
                     f"Candidate temporal input changed during comparison: {recording_id}"
                 )
+            if recording_id in trial_hashes and sha256_file(
+                project_dir / "Processed data" / recording_id / route.trial_outcomes_name
+            ) != trial_hashes[recording_id]:
+                raise ArtifactIntegrityError(f"Trial outcomes changed during comparison: {recording_id}")
         publish_transaction(
             tuple(
                 (staged_paths[name], artifact_paths[name])

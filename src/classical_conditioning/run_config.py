@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
 from classical_conditioning.config.experiments import get_experiment_spec, resolve_condition
 from classical_conditioning.analysis.movement_state import METRIC_IDS
 from classical_conditioning.exceptions import ConfigurationError
+from classical_conditioning.intake import SOURCE_SUFFIXES
 from classical_conditioning.paths import assert_project_dir_allowed
 from classical_conditioning.metric_policy import PAPER_METRIC_ID
 
@@ -22,7 +23,7 @@ _FIELDS = frozenset({
     "learner_representation_id",
     "assessment_metric", "technical_policy", "disabled_discard_checks",
     "assessment_enabled", "observation_only", "expected_recording_ids",
-    "protocol_timing_config",
+    "protocol_timing_config", "expected_source_sha256",
 })
 _OBSOLETE = frozenset({
     "routes", "candidate_runner_recipe", "candidate_analysis_id",
@@ -64,6 +65,22 @@ def _optional_identifier(value: Any, field: str) -> str | None:
     return _identifier(value, field)
 
 
+def _expected_source_sha256(value: Any, recording_ids: tuple[str, ...] | None) -> dict[str, dict[str, str]]:
+    if value is None or value == {}:
+        return {}
+    if not isinstance(value, dict) or set(value) != set(recording_ids or ()):
+        raise ConfigurationError("expected_source_sha256 must bind exactly the explicit recording_ids.")
+    hashes = {}
+    for recording_id, components in value.items():
+        if not isinstance(components, dict) or set(components) != set(SOURCE_SUFFIXES) or any(
+            not isinstance(digest, str) or re.fullmatch(r"[0-9a-fA-F]{64}", digest) is None
+            for digest in components.values()
+        ):
+            raise ConfigurationError(f"{recording_id}: expected valid SHA-256 for camera, tracking and protocol.")
+        hashes[recording_id] = {kind: digest.lower() for kind, digest in components.items()}
+    return hashes
+
+
 @dataclass(frozen=True)
 class PipelineRunConfig:
     raw_dir: Path
@@ -87,10 +104,13 @@ class PipelineRunConfig:
     observation_only: bool = True
     expected_recording_ids: tuple[str, ...] = ()
     protocol_timing_config: Path | None = None
+    expected_source_sha256: dict[str, dict[str, str]] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         if not self.assessment_enabled:
             raise ConfigurationError("Routine processing requires discarding assessment.")
+        object.__setattr__(self, "expected_source_sha256",
+                           _expected_source_sha256(self.expected_source_sha256, self.recording_ids))
 
     # Expose the current raw directory under the older input-dir API name.
     @property
@@ -174,6 +194,7 @@ def load_pipeline_run_config(path: Path) -> PipelineRunConfig:
         expected_recording_ids=_optional_list(payload.get("expected_recording_ids"), "expected_recording_ids") or (),
         protocol_timing_config=(Path(payload["protocol_timing_config"]).expanduser().resolve()
                                 if payload.get("protocol_timing_config") else None),
+        expected_source_sha256=payload.get("expected_source_sha256"),
     )
     if config.metric and config.metric not in METRIC_IDS.values():
         raise ConfigurationError(
@@ -226,4 +247,5 @@ def pipeline_config_to_dict(config: PipelineRunConfig) -> dict[str, Any]:
         "observation_only": config.observation_only,
         "expected_recording_ids": list(config.expected_recording_ids),
         "protocol_timing_config": str(config.protocol_timing_config) if config.protocol_timing_config else None,
+        "expected_source_sha256": config.expected_source_sha256,
     }

@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +23,12 @@ from classical_conditioning.preprocessing.frame_clock import (
     CAPTURE_TIME, METRIC_RECIPE as CAPTURE_METRIC_RECIPE, attach_grid_onset_status, event_edge_status, frame_clock, verify_frame_identity,
 )
 from classical_conditioning.analysis.bout_vigor import VIGOR_SAMPLE_POLICY
+from classical_conditioning.analysis.cs_us_windows import (
+    POLICY, evaluate_margin, pulse_bounds, ratio_comparison, resolve_endpoint,
+    resolve_pairs, reviewed_pair_map, summarize_vigor,
+)
+from classical_conditioning.config.domain import ConditionRole
+from classical_conditioning.preprocessing.bout_detector import DETECTOR_VALID_COLUMN, SELECTED_SPEED_COLUMN
 
 from classical_conditioning.analysis.movement_state import (
     CandidateMetricSource,
@@ -195,9 +202,13 @@ def aggregate_trial_outcomes(
     experiment_name: str,
     config: TrialOutcomeConfig | None = None,
     detector_id: str = SHARED_DETECTOR_ID,
+    apply_cs_us_policy: bool | None = None,
+    protocol_sha256: str | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Calculate half-open capture-time windows without population aggregation."""
     config = config or trial_outcome_config_for_experiment(experiment_name)
+    if apply_cs_us_policy is None:
+        apply_cs_us_policy = CAPTURE_TIME in frames and DETECTOR_VALID_COLUMN in frames
     required_frames = {
         "FrameID",
         "FrameStep",
@@ -252,6 +263,15 @@ def aggregate_trial_outcomes(
     duration_by_bout = np.bincount(bout_ids[duration_rows], weights=delta_time[duration_rows],
                                    minlength=int(bout_ids.max(initial=0)) + 1)
     measured = {column: frames[column].to_numpy(dtype=float) for column in METRIC_IDS}
+    if apply_cs_us_policy:
+        condition = next(c for c in experiment.conditions if c.condition_id == identity["condition_id"])
+        conditioned = condition.role is ConditionRole.CONDITIONED
+        pulses = list(relevant.loc[relevant.Type.eq("Reinforcer")].itertuples(index=False))
+        shock_intervals = pulse_bounds(pulses)
+        scheduled = resolve_pairs(identity["recording_id"], conditioned, protocol_sha256,
+                                  relevant.Type.eq("Cycle").sum(), len(pulses))
+        nominal_ms = int(round(config.response_window_s[1] * 1000))
+        vigor_eligible = eligible & moving
 
     def event_slice(stamp: int, window: tuple[float, float]) -> slice:
         offsets = [stamp - epoch_ms + int(round(limit * 1000)) for limit in window]
@@ -277,6 +297,50 @@ def aggregate_trial_outcomes(
             response = event_slice(event_start, config.response_window_s)
         else:
             baseline = response = slice(0, 0)
+        timing = {}
+        if apply_cs_us_policy and alignment == "CS":
+            paired_us = scheduled.get(trial_number) if scheduled else None
+            start_us = None
+            original_missing = missing_alignment
+            if scheduled is None:
+                missing_alignment = missing_alignment or "unresolved_nonstandard_pair_map"
+            elif paired_us is not None:
+                pulse = pulses[paired_us - 1]
+                start_us = int(pulse.Beg)
+                if getattr(pulse, "GridStartStatus", getattr(pulse, "GridOnsetStatus", "supported")) != "supported":
+                    missing_alignment = missing_alignment or "unresolved_paired_us_onset"
+            try:
+                endpoint = resolve_endpoint(event_start, int(event.End), nominal_ms, start_us)
+            except ValueError as exc:
+                missing_alignment = missing_alignment or str(exc)
+            timing = {"cs_us_window_policy": POLICY,
+                      "paired_us_ordinal": paired_us, "cs_us_missing_reason": missing_alignment}
+            priming_qc = scheduled is None and ("CS", trial_number) not in trial_specs
+            for margin, suffix in ((100, ""), (0, "_zero_margin")):
+                if missing_alignment:
+                    base_part = response_part = slice(0, 0)
+                    overlaps = None
+                    metrics = summarize_vigor([], [])
+                else:
+                    bounds, (base_part, response_part), hits, metrics = evaluate_margin(
+                        frame_ids, measured[SELECTED_SPEED_COLUMN], epoch_ms, event_start, endpoint,
+                        margin, shock_intervals, paired_us, eligible=vigor_eligible)
+                    overlaps = [len(ids) for ids in hits]
+                    timing["baseline_unrelated_us_ids" + suffix] = hits[0]
+                    timing["response_unrelated_us_ids" + suffix] = hits[1]
+                    for name, interval in zip(("baseline", "response"), bounds):
+                        timing[name + "_bounds_ms" + suffix] = list(interval)
+                # Priming-only QC can still measure exposure in a partial log.
+                # Keep the CS/US estimands unresolved without an identified map.
+                if margin and not priming_qc:
+                    baseline, response = base_part, response_part
+                timing["baseline_us_overlap" + suffix] = overlaps[0] if overlaps is not None else None
+                timing["response_us_overlap" + suffix] = overlaps[1] if overlaps is not None else None
+                timing.update({name + suffix: value for name, value in metrics.items()})
+            timing["common_defined_ratio"] = bool(np.isfinite(timing["arithmetic_ratio"]) and
+                                                  np.isfinite(timing["arithmetic_ratio_zero_margin"]))
+            if priming_qc:
+                missing_alignment = original_missing
         trial_spec = trial_specs.get((alignment, trial_number))
         event_id = f"{alignment}-{trial_number:03d}-{event_start}"
         trial_id = f"{identity['recording_id']}:{alignment}:{trial_number:03d}"
@@ -292,6 +356,7 @@ def aggregate_trial_outcomes(
             if response_duration_ms > 0 else np.nan
         )
         response_bout_ids = bout_ids[response]
+        baseline_duration_ms = np.sum(delta_time[baseline][baseline_valid])
         bout_durations = duration_by_bout[np.unique(response_bout_ids[response_moving & (response_bout_ids > 0)])]
         for source_column, metric_id in METRIC_IDS.items():
             baseline_values = measured[source_column][baseline]
@@ -310,6 +375,7 @@ def aggregate_trial_outcomes(
             rows.append(
                 {
                     **identity,
+                    **(timing if source_column == SELECTED_SPEED_COLUMN else {}),
                     "trial_id": trial_id,
                     "alignment": alignment,
                     "event_id": event_id,
@@ -347,6 +413,13 @@ def aggregate_trial_outcomes(
                         if np.any(response_valid)
                         else np.nan
                     ),
+                    "baseline_movement_probability": (float(moving[baseline][baseline_valid].mean())
+                                                      if baseline_valid.any() else np.nan),
+                    "baseline_fraction_time_moving": _weighted_fraction(
+                        moving[baseline], valid[baseline], delta_time[baseline], adjacent[baseline]),
+                    "baseline_bout_rate_per_minute": (
+                        float(np.count_nonzero(bout_start[baseline] & baseline_valid) * 60000 / baseline_duration_ms)
+                        if baseline_duration_ms > 0 else np.nan),
                     "fraction_time_moving": _weighted_fraction(
                         moving[response],
                         valid[response],
@@ -502,7 +575,16 @@ def _verify_inputs(
             raise ArtifactIntegrityError("Movement and metric artifacts use different capture clocks.")
         capture_clock = {"capture_alignment": clock["alignment"]["sha256"],
                          "tracking_support_version": SHARED_DETECTOR_ID,
-                         "trial_count_policy": TRIAL_COUNT_POLICY}
+                         "trial_count_policy": TRIAL_COUNT_POLICY, "cs_us_window_policy": POLICY}
+        selected = reviewed_pair_map(recording_id)
+        if selected is not None:
+            manifest = project_dir / "Metadata" / f"{recording_id}_source_manifest.json"
+            raw_hash = json.loads(manifest.read_bytes())["sources"]["protocol"]["sha256"]
+            if raw_hash != selected["protocol_sha256"]:
+                raise ArtifactIntegrityError("Reviewed pairing map requires the selected raw stimulus log.")
+            capture_clock["reviewed_raw_protocol_sha256"] = raw_hash
+            capture_clock["reviewed_cs_us_map_sha256"] = sha256(
+                json.dumps(selected, sort_keys=True).encode()).hexdigest()
     return (
         recording_name,
         frame_path,
@@ -635,9 +717,16 @@ def build_candidate_trial_outcomes(
         experiment_name=experiment_name,
         config=config,
         detector_id=SHARED_DETECTOR_ID if source.metric_recipe == CAPTURE_METRIC_RECIPE else LEGACY_DETECTOR_ID,
+        apply_cs_us_policy=source.metric_recipe == CAPTURE_METRIC_RECIPE,
+        protocol_sha256=input_hashes.get("reviewed_raw_protocol_sha256"),
     )
 
     output_dir = project_dir / "Processed data" / recording_id
+    ratio_report = {}
+    if "arithmetic_ratio" in outcomes:
+        cs = outcomes.loc[outcomes.cs_us_window_policy.eq(POLICY)]
+        ratio_report = {"cs_us_window_policy": POLICY,
+                        "arithmetic_ratio_comparison": ratio_comparison(cs)}
     outcomes_path = output_dir / source.trial_outcomes_name
     coverage_path = output_dir / source.trial_coverage_name
     summary_path = (
@@ -693,6 +782,7 @@ def build_candidate_trial_outcomes(
                 "identity": identity,
                 "generated_at_utc": datetime.now(timezone.utc).isoformat(),
                 "config": asdict(config),
+                **ratio_report,
                 "metric_ids": list(METRIC_IDS.values()),
                 "row_count": len(outcomes),
                 "trial_counts": {
@@ -720,9 +810,8 @@ def build_candidate_trial_outcomes(
                     },
                 },
                 "limits": [
-                    "No candidate metric is selected or paper-approved.",
-                    "block_5 and expected-US identities are not emitted because the current approved configuration does not define them.",
-                    "Population aggregation and inference are not performed.",
+                    "Angular-speed CS ratios use the selected within-bout SG metric on the supported grid.",
+                    "Trial estimates do not establish whole-fish eligibility or population inference.",
                 ],
             },
         )

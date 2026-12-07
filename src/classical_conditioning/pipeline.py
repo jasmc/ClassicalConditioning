@@ -262,6 +262,14 @@ def run_pipeline(
                 config.save_dir / "Metadata" / "recording_inventory.json", inventory
             )
             selected = resolve_pipeline_recording_ids(config, inventory)
+            if config.expected_source_sha256:
+                complete = {row["recording_id"]: row["components"] for row in inventory["records"]
+                            if row["status"] == "COMPLETE"}
+                for recording_id, expected in config.expected_source_sha256.items():
+                    components = complete.get(recording_id)
+                    if components is None or any(components[kind][0]["sha256"] != digest
+                                                 for kind, digest in expected.items()):
+                        raise ConfigurationError(f"{recording_id}: raw triplet differs from the selected source SHA-256.")
             for recording_id in selected:
                 for filename in INTAKE_QC:
                     blocked(

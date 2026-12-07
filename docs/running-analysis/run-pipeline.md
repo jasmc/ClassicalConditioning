@@ -31,6 +31,33 @@ output reference. Keep shared acquisitions out of the run list, even if the new
 experiment writes to a fresh project directory. When identity or the required
 output is unresolved, record a hold in the roster before invoking the runner.
 
+For new observation-only work admitted from a reviewed source roster, set
+`recording_ids` explicitly and record the selected triplets in optional
+`expected_source_sha256`. Use the acquisition ID as the first key and
+`camera`, `tracking`, and `protocol` as its three keys, with one full SHA-256
+per component. Bind exactly the IDs in `recording_ids`. Routine inventory
+checks these digests before intake. For new intake, the published source
+manifest also has to agree with the inventory digests. A resumed run verifies
+its existing intake against the same source evidence.
+
+New MK-801 admissions use this routine with the reviewed `delaymk801` or
+`tracemk801` configuration and approved triplet hashes. For a selected log
+with a historical filename delimiter, make a hash-matched working copy with
+the standard suffix in the admitted case's working source directory. Retain the
+original path and digest in the case evidence. Enter the ordinary command
+`uv run classical-conditioning run-pipeline --config <approved-run.json>`.
+Read the canonical CS trial outcomes through their completion marker to obtain
+the logged-pair 100 ms / zero-margin outcomes and overlap evidence.
+
+The December 6–7 MK-801 raw-restart, direct-original and reconciliation scripts
+are producers of recorded generations. Their staged CLI sequence and
+fixed-window compact exports remain available for reproducing those receipts.
+Keep the running generation with its pinned producers. An authenticated old
+compact table can supply provenance, but current CS scalar publication uses
+the current trial estimator and separately verified output. Reuse authenticated
+intake and saved grid/vigor artifacts for an authorized replay. Treat unresolved
+lineage or a missing output as a roster hold under the pre-dispatch rule.
+
 ## Routine command
 
 ```powershell

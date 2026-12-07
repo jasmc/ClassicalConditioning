@@ -12,6 +12,7 @@ import pyarrow.parquet as pq
 from classical_conditioning.artifacts import (
     publish_transaction,
 )
+from classical_conditioning.inventory import build_recording_inventory
 from classical_conditioning.intake import (
     discover_recording,
     inspect_table_structure,
@@ -409,6 +410,15 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual(fourth.completed, ("20260101_01",))
         self.assertEqual(pq.read_table(parquet).num_rows, 4)
         self.assertEqual(parquet.resolve(), stable_path)
+
+    def test_batch_rejects_source_change_after_inventory(self) -> None:
+        inventory = build_recording_inventory(self.raw, hash_files=True)
+        protocol = self.raw / f"{RECORDING}_stim control.txt"
+        protocol.write_text(protocol.read_text(encoding="utf-8") + "Cycle 1200 1300\n", encoding="utf-8")
+        result = intake_recordings(self.raw, self.project, inventory=inventory, chunk_rows=2)
+        self.assertIn("Raw source SHA-256 changed after inventory", result.failed[0][1])
+        self.assertFalse((self.project / "Metadata/20260101_01_source_manifest.json").exists())
+        self.assertFalse((self.project / "Processed data/20260101_01/stimulus_events.parquet").exists())
 
     def test_batch_ledgers_incomplete_and_unchanged_failed_then_explicit_retry(self) -> None:
         protocol = self.raw / f"{RECORDING}_stim control.txt"

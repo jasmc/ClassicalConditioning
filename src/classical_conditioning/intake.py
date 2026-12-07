@@ -946,6 +946,7 @@ def _stage_and_publish_intake(
     chunk_rows: int,
     preview_rows: int,
     overwrite: bool,
+    expected_source_sha256: dict[str, str] | None,
 ) -> IntakeResult:
     # Record source size/mtime before work so a concurrent raw edit is detectable.
     source_stats_before = {
@@ -1063,6 +1064,10 @@ def _stage_and_publish_intake(
             "protocol": protocol_summary["artifact"],
         },
     }
+    if expected_source_sha256 is not None and {
+        kind: value["sha256"] for kind, value in source_manifest["sources"].items()
+    } != expected_source_sha256:
+        raise ConfigurationError("Raw source SHA-256 changed after inventory.")
     # Stage JSON evidence, QC figures, and HTML report beside staged data files.
     _write_json(staged_outputs[3], summary)
     _write_json(staged_outputs[8], source_manifest)
@@ -1116,6 +1121,7 @@ def intake_recording(
     preview_rows: int = 25,
     overwrite: bool = False,
     sources: RecordingSources | None = None,
+    expected_source_sha256: dict[str, str] | None = None,
 ) -> IntakeResult:
     """Convert one local immutable recording triplet and report integrity."""
     # Resolve exactly one raw triplet and enforce the raw/project directory boundary.
@@ -1197,6 +1203,7 @@ def intake_recording(
             chunk_rows=chunk_rows,
             preview_rows=preview_rows,
             overwrite=overwrite,
+            expected_source_sha256=expected_source_sha256,
         )
 
 
@@ -1366,6 +1373,9 @@ def intake_recordings(
                     chunk_rows=chunk_rows,
                     preview_rows=preview_rows,
                     overwrite=True,
+                    expected_source_sha256={
+                        kind: record["components"][kind][0]["sha256"] for kind in SOURCE_SUFFIXES
+                    },
                 )
                 completed.append(recording_id)
             except Exception as error:

@@ -279,6 +279,9 @@ def attach_grid_onset_status(protocol: pd.DataFrame, alignment: Path, expected_s
         status[end.status.eq("coarse_timestamp").to_numpy()] = "event_precision_unavailable"
         data["GridOnsetStatus"] = pd.Series(index=data.index, dtype="object")
         data.iloc[relevant, data.columns.get_loc("GridOnsetStatus")] = status
+        # Preserve the precision of each pulse edge for shock-overlap checks.
+        data.loc[data.index[relevant], "GridStartStatus"] = onset.status.to_numpy()
+        data.loc[data.index[relevant], "GridEndStatus"] = end.status.to_numpy()
         data["SourceOrder"] = np.arange(len(data))
         return data
     onsets = ledger.loc[ledger.edge.eq("onset")].set_index(["type", "event"])
@@ -291,4 +294,12 @@ def attach_grid_onset_status(protocol: pd.DataFrame, alignment: Path, expected_s
         raise ArtifactIntegrityError("Grid alignment event times or support do not match the protocol.")
     data["GridOnsetStatus"] = pd.Series(index=data.index, dtype="object")
     data.loc[rows.index, "GridOnsetStatus"] = ordered.status.to_numpy()
+    data.loc[rows.index, "GridStartStatus"] = ordered.status.to_numpy()
+    ends = ledger.loc[ledger.edge.eq("end")].set_index(["type", "event"])
+    if not ends.empty:
+        aligned_ends = ends.reindex(expected)
+        if (not ends.index.is_unique or aligned_ends.status.isna().any() or
+                not np.array_equal(aligned_ends.logged_event_absolute_ms, rows.End)):
+            raise ArtifactIntegrityError("Legacy grid alignment end edges differ from the protocol.")
+        data.loc[rows.index, "GridEndStatus"] = aligned_ends.status.to_numpy()
     return data

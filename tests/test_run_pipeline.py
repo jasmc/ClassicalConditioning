@@ -14,7 +14,7 @@ from classical_conditioning.artifacts import sha256_file
 from classical_conditioning.cohort import freeze_cohort_manifest
 from classical_conditioning.exceptions import ConfigurationError
 from classical_conditioning.pipeline import _paper_panel_statuses, run_pipeline
-from classical_conditioning.intake import IntakeBatchResult
+from classical_conditioning.intake import IntakeBatchResult, SOURCE_SUFFIXES
 from classical_conditioning.run_config import load_pipeline_run_config
 
 
@@ -60,9 +60,21 @@ class PipelineRunConfigTests(unittest.TestCase):
             protocol.write_text(protocol.read_text(encoding="utf-8").replace(
                 "Type Beg End\n", "Type Beg End\nReinforcer 1E5 160100\n"), encoding="utf-8")
             config_path = root / "run.json"
-            config_path.write_text(json.dumps({"raw_dir": str(raw), "save_dir": str(root / "save"),
+            selected_hashes = {kind: sha256_file(next(raw.glob(f"*{suffix}")))
+                               for kind, suffix in SOURCE_SUFFIXES.items()}
+            payload = {"raw_dir": str(raw), "save_dir": str(root / "save"),
                 "experiment": "allDelay", "analysis_id": "partial-observation",
-                "observation_only": True, "show_progress": False}), encoding="utf-8")
+                "recording_ids": ["20260101_01"], "observation_only": True, "show_progress": False,
+                "expected_source_sha256": {"20260101_01": {**selected_hashes, "protocol": "0" * 64}}}
+            config_path.write_text(json.dumps(payload), encoding="utf-8")
+            with patch("classical_conditioning.pipeline.intake_recordings") as intake:
+                with self.assertRaises(ConfigurationError):
+                    run_pipeline(load_pipeline_run_config(config_path))
+                intake.assert_not_called()
+            rejected = json.loads((root / "save/Metadata/partial-observation_pipeline_run.json").read_text())
+            self.assertIn("raw triplet differs from the selected source SHA-256", rejected["stage_errors"][0])
+            payload["expected_source_sha256"] = {"20260101_01": selected_hashes}
+            config_path.write_text(json.dumps(payload), encoding="utf-8")
             config = load_pipeline_run_config(config_path)
             run_pipeline(config)
             summary_path = root / "save" / "Metadata" / "partial-observation_candidate-grid700-runner_manifest.json"

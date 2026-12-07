@@ -35,6 +35,7 @@ from classical_conditioning.figures.export import (
     FigureProvenance,
     export_matplotlib_figure,
 )
+from classical_conditioning.figures.baseline_robust import RECIPE, normalize_baseline_rows
 from classical_conditioning.figures.theme import (
     DOUBLE_COLUMN_MM,
     DEFAULT_THEME,
@@ -138,11 +139,11 @@ def _signed_vigor_panels() -> tuple[PanelSpec, ...]:
             title=label,
             column="Signed log vigor",
             coverage=DETECTOR_COVERAGE,
-            colorbar_label="Log vigor relative to pre-CS median",
+            colorbar_label="Vigor robust z-score (dimensionless)",
             cmap_family="single-fish-signed-vigor",
             scale="fixed",
-            vmin=DEFAULT_THEME.single_fish_scaled_vigor_vmin,
-            vmax=DEFAULT_THEME.single_fish_scaled_vigor_vmax,
+            vmin=-2.0,
+            vmax=2.0,
             metric_id=metric_id,
             missing_color="black",
         )
@@ -224,8 +225,8 @@ FIGURE_SPECS = {
         shared_colorbar=True,
         description=(
             "CS-aligned bout-median log vigor relative to the same trial's "
-            "pre-CS median, binned at 0.5 s. March 2026 managua_r palette "
-            "and fixed signed display limits."
+            "pre-CS median, binned at 0.5 s and robustly normalized per trial "
+            "from finite [−15,0) s bins. Display limits are ±2."
         ),
     ),
     "conditional-intensity-raw": FigureSpec(
@@ -391,7 +392,7 @@ def _candidate_heatmap_figure(
     profiles: pd.DataFrame,
     trial_type: str,
     figure_id: str,
-) -> tuple[plt.Figure, list[str], dict[str, dict[str, str]]]:
+) -> tuple[plt.Figure, list[str], dict[str, dict]]:
     # Render the configured metric panels for one trial type and preserve a map
     # from semantic SVG artists back to their plotted data meaning.
     if figure_id not in FIGURE_SPECS:
@@ -417,7 +418,7 @@ def _candidate_heatmap_figure(
     )
     duration_s = stimulus_duration_s(trial_type)
     panel_ids: list[str] = []
-    artist_mappings: dict[str, dict[str, str]] = {}
+    artist_mappings: dict[str, dict] = {}
     images: list[tuple[str, object, PanelSpec, tuple[float, float]]] = []
     for index, (axis, panel) in enumerate(zip(axes, spec.panels)):
         panel_id = chr(ord("A") + index)
@@ -426,12 +427,26 @@ def _candidate_heatmap_figure(
         if panel.missing_color is not None:
             cmap.set_bad(panel.missing_color)
         pivot = _panel_pivot(selected, panel)
-        values = np.ma.masked_invalid(pivot.to_numpy(dtype=float))
+        time_centers = pivot.columns.to_numpy(dtype=float)
+        data = pivot.to_numpy(dtype=float)
+        normalization = {}
+        if figure_id == "signed-log-vigor":
+            data, counts, _, scales = normalize_baseline_rows(data, time_centers)
+            normalization = {
+                "normalization": RECIPE,
+                "units": "dimensionless",
+                "baseline_s": [-15, 0],
+                "baseline_rows": [
+                    {"trial": int(trial), "count": int(count),
+                     "scale": float(scale) if np.isfinite(scale) else None}
+                    for trial, count, scale in zip(pivot.index, counts, scales, strict=True)
+                ],
+            }
+        values = np.ma.masked_invalid(data)
         vmin, vmax, scale_description = _panel_scale(
             np.asarray(values.filled(np.nan)),
             panel,
         )
-        time_centers = pivot.columns.to_numpy(dtype=float)
         trial_centers = pivot.index.to_numpy(dtype=float)
         time_step = (
             float(np.median(np.diff(time_centers)))
@@ -471,6 +486,7 @@ def _candidate_heatmap_figure(
             "display_scale": scale_description,
             "cmap": cmap.name if hasattr(cmap, "name") else str(cmap),
             "shared_detector": str(panel.metric_id is None).lower(),
+            **normalization,
         }
         stimulus_id = f"stimulus__{panel_id.lower()}__window"
         add_stimulus_window(
@@ -589,6 +605,8 @@ def build_candidate_profile_figure(
     spec = FIGURE_SPECS[figure_id]
     source_path = Path(__file__).resolve()
     route_suffix = figure_route_suffix(route)
+    if figure_id == "signed-log-vigor" and mode != FigureMode.INTERACTIVE:
+        route_suffix += "-robust-z"
     reproduction = (
         "python -m classical_conditioning figure-candidate-profiles "
         f"--project-dir \"{project_dir}\" --recording-id {recording_id} "
@@ -620,6 +638,9 @@ def build_candidate_profile_figure(
             pivot = _panel_pivot(selected, panel)
             values = pivot.to_numpy(dtype=float)
             vmin, vmax, _ = _panel_scale(values, panel)
+            if figure_id == "signed-log-vigor":
+                vmin = DEFAULT_THEME.single_fish_scaled_vigor_vmin
+                vmax = DEFAULT_THEME.single_fish_scaled_vigor_vmax
             colorscale = panel.plotly_colorscale
             if panel.metric_id is not None:
                 cmap = heatmap_cmap(_panel_cmap_name(panel, DEFAULT_THEME))
@@ -638,7 +659,8 @@ def build_candidate_profile_figure(
                     zmin=vmin,
                     zmax=vmax,
                     colorbar={
-                        "title": panel.colorbar_label,
+                        "title": ("Log vigor relative to pre-CS median"
+                                  if figure_id == "signed-log-vigor" else panel.colorbar_label),
                         "x": 1.02,
                         "y": (domain[0] + domain[1]) / 2,
                         "len": domain[1] - domain[0],

@@ -112,6 +112,11 @@ class ProfileFigureTests(unittest.TestCase):
             self.assertEqual(panel.vmax, 1)
 
     def test_signed_single_fish_heatmap_uses_march_palette_and_cs_limits(self) -> None:
+        extra_baseline = self.profiles.loc[self.profiles["Time bin center (s)"].eq(-0.25)].copy()
+        extra_baseline["Time bin center (s)"] = -0.75
+        self.profiles["Signed log vigor"] = self.profiles["Time bin center (s)"].map({-0.25: 0.1, 0.25: 0.4})
+        self.profiles = pd.concat([self.profiles, extra_baseline], ignore_index=True)
+        self.profiles.loc[self.profiles["Trial number"].eq(2), "Signed log vigor"] = 0.1
         figure, _, mappings = _candidate_heatmap_figure(
             self.profiles, "CS", "signed-log-vigor"
         )
@@ -120,12 +125,17 @@ class ProfileFigureTests(unittest.TestCase):
             self.assertEqual(len(images), len(METRIC_LABELS))
             for image in images:
                 self.assertEqual(image.get_cmap().name, "managua_r")
-                self.assertEqual(image.get_clim(), (-0.25, 0.25))
+                self.assertEqual(image.get_clim(), (-2, 2))
+                scores = image.get_array()
+                np.testing.assert_allclose(scores[0], np.array([-1, 1, 4]) * 0.6744897501960817)
+                self.assertTrue(scores.mask[1].all())
                 np.testing.assert_allclose(image.get_cmap().get_bad()[:3], (0, 0, 0))
             self.assertTrue(
                 all(
-                    mapping["display_scale"] == "linear, fixed [-0.25, 0.25]"
+                    mapping["display_scale"] == "linear, fixed [-2, 2]"
                     and mapping["cmap"] == "managua_r"
+                    and mapping["normalization"] == "baseline-mad-robust-z-v1"
+                    and [row["count"] for row in mapping["baseline_rows"]] == [2, 2]
                     for key, mapping in mappings.items()
                     if key.startswith("heatmap__")
                 )

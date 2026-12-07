@@ -18,7 +18,7 @@ cli.py -> run_config.py -> pipeline.py
        -> candidate_metrics_from_corrected_frames.py
        -> analysis/movement_state.py
        -> analysis/temporal_profiles.py
-       -> analysis/trial_outcomes.py
+       -> analysis/trial_outcomes.py -> analysis/cs_us_windows.py
   -> analysis/discarding.py         technical + exploratory assessment of all records
   -> analysis/metric_comparison.py  descriptive comparison of ready recordings
   -> bounded two-process renderer
@@ -35,6 +35,47 @@ The direct-from-intake candidate calculation in
 `preprocessing/benchmarks/candidate_metrics_from_intake.py` is retained for historical reproduction. All supported stage commands select capture-time recipes.
 Run `figure-example-traces` separately to render ordered CS trials or
 US pulses from authenticated capture-time artifacts. See the [figure guide](rendering.md).
+
+### One production route for CS–US analyses
+
+The author selected one production analysis pipeline on 7 December 2026.
+Implement method changes in the stage called by `run-pipeline`. A batch can
+prepare configs and dispatch that command. A figure can consume its verified
+tables or pass a digest-bound saved grid through the same stage calculation.
+Record the cohort, input digests, code identity, environment, parameters,
+outputs and verification in the run manifest. Keep independent calculations
+for numerical checks and dated producers for exact historical reproduction.
+
+Start new recording analyses with the routine command above. The standalone
+trial-stage command calls the same builder. Its recording output is
+`Processed data/<recording-id>/candidate-trial-outcomes-grid700.parquet`.
+The selected metric row has `metric_id=legacy_distal_angular_speed` and
+`alignment=CS`. It carries the policy identity, actual bounds in absolute
+milliseconds, unrelated US overlap counts, finite and positive sample counts,
+arithmetic means, positive-sample log medians and the paired US ordinal.
+`arithmetic_ratio` and `log_median_difference` use the 100 ms margin.
+The `_zero_margin` fields use precisely the same recording and sample definition.
+The per-recording trial summary reports both defined counts and the median
+paired change on common-defined trials. Compare the summary and Parquet digests
+with the trial completion marker before reuse. A change to the timing generation
+invalidates reuse of the old trial stage.
+
+The [shared calculation](../../src/classical_conditioning/analysis/cs_us_windows.py)
+also serves figure replays on authenticated saved grids. For a known nonstandard
+schedule, the [reviewed map](../../src/classical_conditioning/config/reviewed_cs_us_pairs.json)
+binds the selected raw stimulus hash and actual CS/US counts. It projects the
+5 December phase-resolution ledger, including offset-supported pairs. Unknown
+nonstandard conditioned schedules yield missing CS–US estimands until their
+pairing map is resolved. US-aligned QC and unrelated temporal profiles retain
+their own measurement windows. An older batch's completion marker identifies the
+generation that ran. A current CS–US result requires the window policy in the
+trial product or a digest-bound replay from its saved measurement grid.
+
+The routine metric comparison reads the authenticated recording-level CS
+outcomes and gives each contributing trial equal weight. Its temporal-bin
+coverage columns describe the nominal profile QC interval. US comparisons
+continue to use their existing temporal profiles. The comparison receipt
+records a trial-table digest for every contributing recording.
 
 ## Trust boundaries
 

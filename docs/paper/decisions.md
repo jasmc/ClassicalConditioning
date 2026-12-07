@@ -91,6 +91,17 @@ For reanalysis of the arithmetic CR/baseline vigor ratio in Delay, 3 s Trace and
 
 Use the same fish, trials, bout mask and vigor definition for both calculations. A bout crossing an edge contributes its eligible samples inside each window. Report defined trial counts under each margin and compare ratios on trials defined under both. Flag unrelated US pulses overlapping control windows. The margin allows for uncertainty in stimulus placement on the tracking clock. [Stimulus-log evidence and three-assay pilot](../../records/scientific-evidence/audits/2026-12-04-behavioral-method-decisions.md#100-ms-pilot)
 
+**7 December extension.** Apply these event windows to the 6 December Figure 2
+G–I assembly and the 5 December Figure 3 Delay draft, and through the
+[routine pipeline](../running-analysis/pipeline.md#one-production-route-for-csus-analyses)
+for applicable new analyses. The ratio divides the arithmetic mean within-bout
+SG vigor during response by its baseline mean, including finite zero speeds.
+A missing mean or zero baseline leaves the ratio undefined. The existing
+log-vigor outcome subtracts baseline median log positive vigor from response
+median log positive vigor. Record both estimands and obtain author direction
+before promoting a change of panel outcome. Keep unrelated shock-overlap flags
+available before any panel-specific screening.
+
 ## 2026-12-04 — Common 700 Hz grid for new behavioral processing
 
 The author selected per-recording interpolation of tracked geometry onto

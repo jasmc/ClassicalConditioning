@@ -45,6 +45,19 @@ def temporal_fixture(recording_id: str) -> pd.DataFrame:
 
 
 class MetricComparisonTests(unittest.TestCase):
+    def test_exact_cs_outcomes_take_precedence_over_temporal_bin_centers(self):
+        profiles = temporal_fixture("recording-a")
+        exact = profiles.drop_duplicates(["Metric ID", "Trial number"]).rename(columns={
+            "Recording ID": "recording_id", "Metric ID": "metric_id", "Trial number": "trial_number"})
+        for field in ("total_activity", "conditional_intensity", "movement_probability", "fraction_time_moving",
+                      "bout_rate_per_minute"):
+            exact["baseline_" + field] = 1.
+            response_col = "response_total_activity" if field == "total_activity" else field
+            exact[response_col] = 4.
+        summary = summarize_candidate_metric_windows(profiles, exact_cs=exact)
+        self.assertTrue(summary["Response minus baseline"].eq(3.).all())
+        self.assertTrue(summary["Complete trial count"].eq(2).all())
+
     def test_identical_outcomes_are_summarized_for_all_five_metrics(self) -> None:
         profiles = pd.concat(
             [temporal_fixture("recording-a"), temporal_fixture("recording-b")],

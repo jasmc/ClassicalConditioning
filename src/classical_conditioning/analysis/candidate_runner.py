@@ -405,6 +405,12 @@ def _verify_comparison(
             / source.temporal_artifact_name
         )
         source_meta = verified.summary.get("inputs", {}).get(recording_id, {})
+        if source.metric_recipe == METRIC_RECIPE_ID:
+            from classical_conditioning.analysis.cs_us_windows import POLICY
+            trial_path = temporal_path.with_name(source.trial_outcomes_name)
+            if (verified.summary.get("cs_us_window_policy") != POLICY or
+                    verified.summary.get("cs_trial_outcomes_sha256", {}).get(recording_id) != sha256_file(trial_path)):
+                raise ArtifactIntegrityError(f"Comparison uses stale CS trial outcomes for {recording_id}.")
         if (
             source_meta.get("recipe") != source.temporal_recipe
             or source_meta.get("sha256") != sha256_file(temporal_path)
