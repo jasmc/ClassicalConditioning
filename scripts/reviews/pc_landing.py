@@ -125,13 +125,36 @@ def build(home, source, repo=REPO):
     run = subprocess.run([sys.executable, str(freshness_script), '--package', str(package),
                           '--cohort-root', str(cohort), '--repo', str(repo)],
                          text=True, capture_output=True, check=False)
-    if run.returncode:
+    try:
+        checked = json.loads(run.stdout)
+    except json.JSONDecodeError as error:
+        raise ValueError('Figure 2 freshness check returned no evidence: ' + run.stderr) from error
+    issues = checked.get('integrity_issues')
+    common_checks = (checked.get('saved_fish') == 7 and checked.get('saved_memberships') == 8
+                     and not checked.get('selected_fish_changed_fields'))
+    fresh = (run.returncode == 0 and common_checks and not issues and
+             checked.get('status') in ('same_snapshot_provisional', 'snapshot_changed_selected_fields_unchanged'))
+    retained = (common_checks and checked.get('status') == 'unverified' and issues and
+                all(issue.startswith('Runtime differs from checkout: ') for issue in issues))
+    if not (fresh or retained):
         raise ValueError('Figure 2 freshness check failed: ' + run.stdout + run.stderr)
-    checked = json.loads(run.stdout)
-    if (checked.get('saved_fish') != 7 or checked.get('saved_memberships') != 8 or
-            checked.get('status') not in ('same_snapshot_provisional', 'snapshot_changed_selected_fields_unchanged') or
-            checked.get('selected_fish_changed_fields') or checked.get('integrity_issues')):
-        raise ValueError('Figure 2 freshness evidence no longer supports the landing label')
+    old_review = package / 'Figure-2.html'
+    if retained:
+        version_manifest = package / 'manifest.json'
+        version_bytes = version_manifest.read_bytes()
+        version = json.loads(version_bytes)
+        if version['version'] != package.name or version['date'] != '2026-12-06':
+            raise ValueError('Figure 2 retained review has unexpected version identity')
+        bind({str(version_manifest): hashlib.sha256(version_bytes).hexdigest(),
+              str(old_review): version['artifacts'][old_review.name],
+              str(package / 'Legend.md'): version['artifacts']['Legend.md']})
+        old_review_label = 'Figure 2 retained observational subset · 6 December'
+        freshness_note = ''
+    else:
+        old_review_label = 'Figure 2 provisional review · 7 gate-cleared fish / 8 assay entries; whole-fish review pending'
+        freshness_note = (f"<p>The seven-fish draft inputs matched the producer snapshot at "
+                          f"{html.escape(checked['checked_at_utc'])}. "
+                          f"Snapshot <code>{html.escape(checked['current_snapshot_sha256'])}</code>.</p>")
     index = cohort / 'index.html'
     bind({str(index): checked['producer_index_sha256'], str(freshness_script): sha(freshness_script)})
     state_path = repo / 'docs/paper/figures/figure-02/current-state.json'
@@ -142,8 +165,9 @@ def build(home, source, repo=REPO):
     bind({str(state_path): hashlib.sha256(state_bytes).hexdigest(), str(review_path): review['sha256']})
     recent = [
         ('Figure 2 selected presentation · ' + presentation['scope'], review_path),
-        ('Figure 2 provisional review · 7 gate-cleared fish / 8 assay entries; whole-fish review pending', home / 'ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-latest-pipeline-20261206-v1/Figure-2.html'),
-        ('Figure 3 Delay expression review', home / 'ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html'),
+        (old_review_label, old_review),
+        ('Figure 3 Delay event-window draft · 7 December', home / 'ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/preview.html'),
+        ('Figure 3 retained Delay draft · 5 December', home / 'ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html'),
         ('Figure 1 December example review', home / 'ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-december-reanalysis-20261206-1533/Figure-1.html'),
     ]
     recent_links = []
@@ -159,7 +183,7 @@ def build(home, source, repo=REPO):
 <style>body{{max-width:90rem;margin:2rem auto;padding:0 1rem;font:1rem/1.5 system-ui;color:#183037}}a{{color:#075968}}table{{border-collapse:collapse;width:100%}}td,th{{border:1px solid #ccd8d8;padding:.5rem;text-align:left;vertical-align:top}}section{{overflow-x:auto}}details pre{{white-space:pre-wrap}}</style>
 <h1>Analysis + Paper · current work</h1><p>Windows entry point. The selections and scientific decisions remain in the project records. Copies on F: are linked only when their bytes match the authenticated retained source. Historical versions and recovery remain on JOAQUIM.</p>
 <nav><a href="#panels">Current panels</a> · <a href="#studies">Studies</a> · <a href="{html.escape(url(data), quote=True)}">Processed data on F:</a> · <a href="{html.escape(url(pc_catalogue), quote=True)}">Dated cross-drive catalogue</a> · <a href="{html.escape(url(copied_catalogue), quote=True)}">Original dated catalogue on F:</a></nav>
-<section><h2>Recent reviews</h2><ul>{''.join(recent_links)}</ul><p>The seven-fish draft inputs matched the producer snapshot at {html.escape(checked['checked_at_utc'])}. Snapshot <code>{html.escape(checked['current_snapshot_sha256'])}</code>.</p></section><main id="panels">{panels}</main><section id="studies"><h2>Studies and comparisons</h2><ul>{''.join(studies)}</ul></section></html>'''
+<section><h2>Recent reviews</h2><ul>{''.join(recent_links)}</ul>{freshness_note}</section><main id="panels">{panels}</main><section id="studies"><h2>Studies and comparisons</h2><ul>{''.join(studies)}</ul></section></html>'''
     from scripts.reviews.folder_routes import ADG56, annotate
     raw_page = page.encode('utf-8')
     if (home / ADG56 / 'storage-manifest.json').is_file():
