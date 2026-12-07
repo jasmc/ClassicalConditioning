@@ -46,7 +46,7 @@ def publish_presentation(state_path, baseline, *, candidate_svg=None, candidate_
     if Path(ticket['state_path']).resolve() != path: raise ValueError('Ticket belongs to another state')
     snapshot=Snapshot([]);snapshot.hashes=ticket['starting_hashes'];snapshot.check()
     if snapshot.hashes.get(str(path)) != sha(raw): raise ValueError('Stale state ticket')
-    target=display_target(path);scope=state[state.get('default_display','draft')] if 'draft' in state else state
+    target=display_target(path,for_edit=True);scope=state[state.get('default_display','draft')] if 'draft' in state else state
     old_svg=Path(target['svg']['path']).read_bytes();old_legend=Path(target['legend']['path']).read_bytes()
     inputs=[Path(p) for p in (candidate_svg,candidate_legend,layout_evidence) if p]
     from classical_conditioning.command_provenance import command_sources

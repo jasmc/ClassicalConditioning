@@ -48,9 +48,9 @@ def score_panel(ax, fish, field, title, xlabel):
 
 
 def heatmap(ax, bins, cmap):
-    table = bins.pivot(index="trial", columns="bin_start_s", values="delta_log_vigor")
+    table = bins.pivot(index="trial", columns="bin_start_s", values="robust_z")
     table = table.reindex(index=range(5, 95), columns=range(-20, 20))
-    ax.imshow(table.to_numpy(), cmap=cmap, vmin=-.25, vmax=.25, aspect="auto",
+    ax.imshow(table.to_numpy(), cmap=cmap, vmin=-2, vmax=2, aspect="auto",
               interpolation="nearest", extent=(-20, 20, 94.5, 4.5))
     for boundary in (14.5, 64.5):
         ax.axhline(boundary, c="white", lw=.45, alpha=.9)
@@ -78,8 +78,8 @@ def format_score(value, digits=2):
 
 def intensity_scale(fig, rect, cmap):
     ax = fig.add_axes(rect)
-    bar = fig.colorbar(mpl.cm.ScalarMappable(norm=Normalize(-.25, .25), cmap=cmap),
-                       cax=ax, orientation="horizontal", ticks=[-.25, 0, .25])
+    bar = fig.colorbar(mpl.cm.ScalarMappable(norm=Normalize(-2, 2), cmap=cmap),
+                       cax=ax, orientation="horizontal", ticks=[-2, 0, 2])
     bar.ax.tick_params(labelsize=6, length=2, pad=1)
     bar.outline.set_linewidth(.45)
 
@@ -107,7 +107,7 @@ def render(fish, trials, bins, out):
                              "savefig.bbox": None, "svg.fonttype": "none"})
         fig = plt.figure(figsize=mm_to_in(183, 166))
         fig.text(.028, .972, "Individual expression during delay conditioning", fontsize=11, weight="bold")
-        fig.text(.970, .972, "Exploratory · 5 Dec 2026", ha="right", fontsize=7)
+        fig.text(.970, .972, "Exploratory · event-window revision", ha="right", fontsize=7)
         fig.text(.028, .941, "Pre-training (CS 5–14) minus late training (CS 40–64)   ·   Positive values indicate greater suppression during training.", fontsize=6.9)
         for left, field, title, xlabel in (
             (.145, "score", "a   Conditional bout vigor", "Change in response − baseline log vigor"),
@@ -121,18 +121,18 @@ def render(fish, trials, bins, out):
             left = .085 + .328 * col
             row = by_fish.loc[fish_id]
             fig.text(left, .622, f"{'cde'[col]}   Near {label} percentile", fontsize=7.2, weight="bold")
-            fig.text(left, .597, str(fish_id) + "   ·   G score " + format_score(row.score), fontsize=6.4)
+            fig.text(left, .597, str(fish_id) + "   ·   Log-vigor score " + format_score(row.score), fontsize=6.4)
             ax = fig.add_axes([left, .392, .228, .187])
             heatmap(ax, images.get_group(fish_id), cmap)
             if col == 0:
                 ax.set_ylabel("CS trial")
-            fig.text(left, .311, f"Defined G: Pre {row.n_pre}/10   ·   Late {row.n_late}/25", fontsize=6)
+            fig.text(left, .311, f"Defined: Pre {row.n_pre}/10   ·   Late {row.n_late}/25", fontsize=6)
             ax = fig.add_axes([left, .147, .228, .145])
             trial_curve(ax, observed.get_group(fish_id), "primary_outcome", main_limit, COLORS["Delay"])
             if col == 0:
-                ax.set_ylabel("Trial G (ln vigor)")
+                ax.set_ylabel("Response − baseline (ln vigor)")
         intensity_scale(fig, [.085, .047, .17, .009], cmap)
-        fig.text(.285, .048, "Heatmap: baseline-centred log vigor; black = undefined.", fontsize=6)
+        fig.text(.285, .048, "Heatmap: robust baseline z of log vigor. Black = undefined.", fontsize=6)
         fig.text(.285, .021, "Trial plots: shaded epochs enter the score; black bars show epoch medians.", fontsize=6)
         fig.savefig(out / "figure3.svg")
         fig.savefig(out / "figure3.png", dpi=210)
@@ -143,14 +143,14 @@ def render(fish, trials, bins, out):
                 fig = plt.figure(figsize=mm_to_in(183, 133))
                 fig.text(.06, .925, f"{row.condition}   /   {fish_id}", fontsize=13, weight="bold")
                 fig.text(.06, .872,
-                         f"G score {format_score(row.score)}   ·   Movement score {format_score(row.movement_score, 1)} pp   ·   "
-                         f"Defined G trials: Pre {row.n_pre}/10, late training {row.n_late}/25", fontsize=8)
+                         f"Log-vigor score {format_score(row.score)}   ·   Movement score {format_score(row.movement_score, 1)} pp   ·   "
+                         f"Defined log-vigor trials: Pre {row.n_pre}/10, late training {row.n_late}/25", fontsize=8)
                 ax = fig.add_axes([.09, .26, .33, .495])
                 heatmap(ax, images.get_group(fish_id), cmap)
-                ax.set(ylabel="CS trial", title="Baseline-centred bout log vigor")
+                ax.set(ylabel="CS trial", title="Robust baseline z of bout log vigor")
                 intensity_scale(fig, [.13, .12, .23, .017], cmap)
                 for bottom, field, title, limit in (
-                    (.58, "primary_outcome", "Trial G (ln vigor)", shared_limit),
+                    (.58, "primary_outcome", "Response − baseline (ln vigor)", shared_limit),
                     (.23, "movement", "Response − baseline movement (pp)", movement_limit),
                 ):
                     ax = fig.add_axes([.54, bottom, .41, .18])

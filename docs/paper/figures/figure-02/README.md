@@ -5,7 +5,7 @@ A, D/E B and G LogMedian have accepted scoped freezes. B/C/F/H/I remain proposed
 - [Review concerns](review.md)
 
 - [Assembly instructions](assembly.md)
-- [Editable legend](legend.md)
+- The [assembly state](current-state.json) binds the current review and matching legend. [Earlier assembly legend](legend.md)
 - [Selected working-draft methods and historical differences](current-methods.md)
 - [Fish and source-experiment provenance audit](../../../../records/scientific-evidence/audits/behavioral-fish-source-audit-2026-11-14.md)
 
@@ -35,9 +35,13 @@ The [panel g definition](panel-g/README.md#frozen-scientific-definition) owns th
 
 The [scoped G–I state](panels-g-h-i/current-state.json) selects the phase-relative presentation checkpoint with its matching legend, supplement and recovery manifest. The formal freeze remains pending.
 
-## Full Figure 2 presentation baseline
+## Full Figure 2 presentation
 
-The [assembly state](current-state.json) selects the 289-fish provisional Figure 2 presentation checkpoint. It binds the rebuilt A–I artwork, matching legend and dated input lineage. The earlier 298-fish presentation is retained as a comparison. Scientific acceptance is tracked in the scoped selection index.
+The [assembly state](current-state.json) binds the provisional 289-fish artwork,
+matching legend and input lineage. The [December G–I methods](current-methods.md#december-figure-2-gi-event-window-draft)
+describe its event-window correction. The 6 December fixed-window checkpoint
+and earlier 298-fish comparison are retained. The scoped selection index tracks
+scientific acceptance.
 
 ## Current robust-normalized draft
 

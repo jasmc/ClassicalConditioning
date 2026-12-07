@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from classical_conditioning.external_artifacts import ResolutionSession, _read_json
-from classical_conditioning.figure_workspace import sha
+from classical_conditioning.figure_workspace import StaleFigureState, sha
 from classical_conditioning.figures.preview import write_preview, read_registry
 from scripts.paper.shared.working_copy import display_target, begin
 
@@ -35,6 +35,43 @@ class EfficiencyTests(unittest.TestCase):
                 target=display_target(state);self.assertEqual(target['svg'],scope['working_svg'])
                 ticket=begin(root/'ticket.json',state)
                 self.assertNotIn('missing',ticket['starting_hashes'])
+
+    def test_figure2_display_uses_verified_presentation_checkpoint(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+
+            def bound(name, value):
+                path = root / name
+                path.write_bytes(value)
+                return {'path': str(path), 'sha256': sha(value), 'bytes': len(value)}
+
+            draft = {role: bound(role, role.encode()) for role in ('review', 'working_svg', 'legend')}
+            locked = {name: bound(name, name.encode()) for name in ('Figure-2.html', 'Figure-2.svg', 'Legend.md')}
+            lock_data = json.dumps({'files_relative_to_package': locked}).encode()
+            lock = bound('version-lock.json', lock_data)
+            checkpoint = {**lock, 'status': 'locked', 'review': locked['Figure-2.html']}
+            state = root / 'state.json'
+            payload = {'figure_id': 'fig2', 'draft': draft, 'default_display': 'draft',
+                       'presentation_lock': checkpoint}
+
+            def resolve(path, expected_sha256, **kwargs):
+                target = Path(path)
+                self.assertEqual(sha(target.read_bytes()), expected_sha256)
+                return target
+
+            with patch('scripts.paper.shared.working_copy.resolve_artifact', side_effect=resolve):
+                state.write_text(json.dumps(payload))
+                displayed = display_target(state)
+                self.assertEqual(displayed['svg'], locked['Figure-2.svg'])
+                self.assertEqual(displayed['legend'], locked['Legend.md'])
+                self.assertEqual(display_target(state, for_edit=True)['svg'], draft['working_svg'])
+                checkpoint['review'] = {**checkpoint['review'], 'sha256': 'changed'}
+                state.write_text(json.dumps(payload))
+                with self.assertRaises(StaleFigureState):
+                    display_target(state)
+                payload.pop('presentation_lock')
+                state.write_text(json.dumps(payload))
+                self.assertEqual(display_target(state)['svg'], draft['working_svg'])
 
     def test_preview_externalizes_registry_and_preserves_native_art(self):
         with tempfile.TemporaryDirectory() as d:

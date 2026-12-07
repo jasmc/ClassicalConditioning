@@ -5,9 +5,9 @@ Scientific definitions are stored once and linked from their figures. Figure pro
 For current numerical work, start with the [approved processing-generation boundary](../decisions.md#valid-processed-data-for-current-analyses--6-december-2026). Verify the producing run and applicable December refinements before carrying a saved value into an analysis or manuscript.
 
 For the currently selected Figure 2 presentation, use the
-[working-draft methods and historical differences](../figures/figure-02/current-methods.md).
-That reference separates current G/H/I results from the detailed Methods preserved
-on 16 October; scoped accepted freezes remain scientific authority.
+[December G–I event-window methods](../figures/figure-02/current-methods.md#december-figure-2-gi-event-window-draft).
+The same reference preserves the October assembly methods. Accepted science
+is selected by scope in the [freeze index](../../../records/frozen-analyses/selections.md).
 
 - [Activity measures and bout detection](activity-and-bouts.md)
 - [Recording quality and cohorts](recording-quality-and-cohorts.md)

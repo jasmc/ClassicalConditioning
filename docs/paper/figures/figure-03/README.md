@@ -4,11 +4,13 @@ A–E have a single-path main-paper draft; individual-learning method and valida
 The [scoped draft state](current-state.json) selects its SVG, HTML and legend.
 Reproduction and limitations are in the [main-paper draft guide](../../../running-analysis/figure3-main-paper-draft.md).
 
-For the December observational expression comparison, A–E share one
-[assembly and legend](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html>).
-Follow [fish scores](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/fish.csv>),
-the [individual atlas](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/atlas.pdf>)
-and [bound inputs](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/input-provenance.json>) from that version.
+The [7 December observational Delay draft](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/preview.html>)
+uses the logged CS–US endpoint rule for panels a–e. Open its [fish scores](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/fish.csv>),
+[individual atlas](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/atlas.pdf>),
+[trial margin comparisons](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/margin-summaries.csv>)
+or [verification record](../../../../records/figure-reviews/figure-03/delay-event-window-correction-2026-12-07.md).
+The [5 December draft](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html>)
+retains its original windows and matched legend.
 
 Author direction, 2026-10-15: Figure 3 uses only tail bend angular speed
 (`legacy_distal_angular_speed`). The historical 59-fish and 53-fish 3sTrace

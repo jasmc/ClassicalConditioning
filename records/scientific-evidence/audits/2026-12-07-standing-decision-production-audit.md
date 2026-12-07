@@ -57,3 +57,53 @@ at base revision `45e44f7`.
 | Reuse and approval | Verified same-project intake and stage reuse is automatic. Cross-project membership reconciliation remains a pre-dispatch decision, described in the [routine guide](../../../docs/running-analysis/run-pipeline.md#check-for-shared-fish-before-dispatch). The reviewed cohort loader verifies the cohort and requires an included recording's authenticated outcomes. The accepted cohort is distinct from an observation-only batch. Use the existing routine for fresh approved work and the archived evidence for exact replay of sealed legacy routes. Puromycin queue files describe planned work and gate release on MK-801 and source checks, with no numerical execution shown by those files. |
 
 For new MK-801 jobs, the [routine configuration instructions](../../../docs/running-analysis/run-pipeline.md#check-for-shared-fish-before-dispatch) record the source binding and ordinary command. Current-window backfills of completed cases are derived products of their authenticated saved signal and event evidence. Source admission, whole-fish adjudication and scientific promotion are separate decisions.
+
+## Figure 2 and Figure 3 numerical release
+
+The [shared ledger manifest](<F:/Analysis + Paper/Digested Data/paper-behavioral-reanalysis/cs-us-event-windows-20261207-v1/manifest.json>)
+has SHA-256 `4ead9b0e8285ebe521c5ad9ed019e306fef18cf382f8d08accbfdbd257cd2c55`.
+All 20 package member hashes verified. The 57,600 rows have unique recording,
+assay, group, CS ordinal and margin keys. The two roster flags preserve the
+figures' distinct populations. Both the shared Delay rows and each Trace
+control's assay-specific membership are identifiable. Python 3.13.14 produced
+the numerical reruns. Python 3.14.2 serialized the combined table. Repeating
+the merge with the locked 3.13.14 environment produced identical values in all
+30 fields of all 57,600 rows and in the summary table.
+
+| Figure scope, displayed CS 5–94 | Fish-trial memberships | Ratio defined at 100 ms | Ratio defined at 0 ms | Defined at both | Crossed 1 on common-defined trials | Possible unrelated shock overlap at 100 / 0 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| Figure 2 G–I | 28,260 | 24,479 | 24,506 | 24,479 | 327 | 1,309 / 1,318 |
+| Figure 3 Delay | 7,290 | 5,601 | 5,614 | 5,601 | 95 | 304 / 307 |
+
+Counts are before panel-specific shock screening. All flagged rows in this
+ledger belong to controls. Crossing one means that the arithmetic ratio was
+strictly below one under one margin and strictly above it under the other on
+the same trial. Individual changes are available even where the median change
+was zero. Recomputing ratios from the two stored arithmetic means agreed
+throughout both scopes. [Per-group margin comparison](<F:/Analysis + Paper/Digested Data/paper-behavioral-reanalysis/cs-us-event-windows-20261207-v1/window-summary.csv>)
+
+For Control fish `20221118_09`, CS 15, independent full-grid reconstruction
+found one finite zero among 5,215 baseline samples. The response had 14 finite
+samples at 100 ms and 84 at zero margin. The respective ratios were 0.298501
+and 0.424917. Unrelated US 19 overlaps the baseline at both margins. The
+ledger retains both ratios and Figure 3 screens that observation from the
+displayed score. The [Delay replay receipt](<F:/Analysis + Paper/Digested Data/paper-behavioral-reanalysis/delay-cs-us-event-window-shard-20261207-v1-replay.json>)
+also verified every trial row, bin row and inventory entry against the saved
+shard with its source hashes checked before and after the replay.
+
+The [Figure 2 assembly and legend](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-event-windows-20261207-v1/Figure-2.html>)
+have 63 hash-bound files under the presentation lock. Reading the lower and
+upper simultaneous band columns in the three trial-contrast files reproduced
+47 consecutive marked CSs for Delay (Train 9 to Test 5), 53 for 3 s Trace
+(Train 6 to Test 8) and zero for 10 s Trace. Each assay's saved execution log
+contains 999 accepted bootstrap draws. The marks describe group contrasts.
+They do not estimate individual learning onset.
+
+The [Figure 3 Delay draft and legend](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/preview.html>)
+have 27 hash-bound artifact entries in `preview.json`. Taking each fish's
+median trial log difference across CS 5–14 minus its median across CS 40–64,
+after screening unrelated shock overlap, reproduced group medians of 0.137230
+for Delay (42 of 44 fish defined) and 0.007637 for Control (35 of 37). The
+heatmap color scale is dimensionless robust z with display limits of ±2.
+Both figures retain the drafted log-vigor outcome. Selection of the arithmetic
+ratio as a plotted outcome and whole-fish adjudication remain author decisions.

@@ -1,11 +1,34 @@
-# Figure 2: selected working-draft methods
+# Figure 2: working-draft methods
 
-This reference describes the Figure 2 draft selected by
-[current state](current-state.json), reconciled on 25 October 2026. The
-[matching caption](legend.md) describes the same draft. Accepted scientific
-authority remains the [scoped selection index](../../../../records/frozen-analyses/selections.md):
-A, D/E version B and G have scoped freezes; the later draft changes do not
-replace them or create a whole-figure freeze.
+## December Figure 2 G–I event-window draft
+
+The [assembly state](current-state.json) selects the December presentation and
+its matching legend. The G–I rebuild carries forward the provisional 289-fish
+roster and the phase-aware log-vigor model from the 6 December checkpoint. It
+uses event-defined timing on the reconstructed 700 Hz capture grid. Baseline
+is [−15, −0.10) s from logged CS onset. Response is [+0.10, E − 0.10) s, where
+E is the logged paired US onset or the assay-matched 9, 13 or 20 s endpoint for
+unpaired and catch trials. Each observed point is the across-fish median of
+the within-fish and within-trial difference of positive-bout log-vigor medians. The mixed model
+uses response-window log medians with baseline-window log median as a
+covariate, and its bands use whole-fish resampling.
+
+The [December timing decision](../../decisions.md#crbaseline-timing-margin--4-december-2026)
+also defines an arithmetic mean-vigor ratio. The linked numerical ledger
+retains that companion outcome, uses all finite moving-vigor samples
+including zeros, compares both margins on common-defined trials, and records
+unrelated US overlap by window. The displayed G–I estimand is the log-vigor
+difference. Consult the saved legend for the refitted model and the supplement
+for defined counts and overlap counts. [Figure 2 and its legend](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-event-windows-20261207-v1/Figure-2.html>) · [Canonical window manifest](<F:/Analysis + Paper/Digested Data/paper-behavioral-reanalysis/cs-us-event-windows-20261207-v1/manifest.json>)
+
+The [scoped selection index](../../../../records/frozen-analyses/selections.md)
+continues to select accepted science for A, D/E version B, and G.
+
+## October assembly reference
+
+The remainder preserves methods for the earlier working draft, reconciled
+on 25 October 2026, and the 31 October heatmap update. The
+[earlier assembly caption](legend.md) covers that draft.
 
 The [detailed Methods preserved on 16 October](../shared/figure-specific-methods.md)
 retain their original wording and hashes. They describe earlier rosters,

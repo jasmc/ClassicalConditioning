@@ -76,7 +76,9 @@ Figure 2 H: [sources and alternatives](</Volumes/JOAQUIM/Analysis + Paper/Classi
 Figure 2 I: [sources and alternatives](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html#figure-2-i>).
 
 <a id="figure-3"></a>
-Figure 3: [explanation and discussions](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html#figure-3>).
+Figure 3: [7 December Delay event-window draft](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/preview.html>),
+[5 December Delay draft](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html>)
+and [retained explanations and discussions](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html#figure-3>).
 
 <a id="figure-4"></a>
 Figure 4: [discussion and approaches](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html#figure-4>).

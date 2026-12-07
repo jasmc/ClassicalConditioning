@@ -37,7 +37,7 @@ def verify_state(path=STATE,expected_bytes=None):
     raw=path.read_bytes() if expected_bytes is None else expected_bytes
     state=json.loads(raw)
     if 'draft' not in state:
-        display_target(path)
+        display_target(path, for_edit=True)
         for ref in state.values():
             if isinstance(ref,dict) and ref.get('path') and ref.get('sha256'):
                 resolve_artifact(ref['path'],expected_sha256=ref['sha256'],repo=ROOT)
@@ -67,12 +67,31 @@ def selected_scope(state):
     return scope
 
 
-def display_target(path=STATE):
+def figure2_presentation_scope(state):
+    """Resolve the locked assembly used by Figure 2 presentation readers."""
+    presentation = state.get('presentation_lock', {})
+    if state.get('figure_id') != 'fig2' or presentation.get('status') != 'locked' or not presentation.get('review'):
+        return None
+    lock_path = resolve_artifact(presentation['path'], expected_sha256=presentation['sha256'],
+                                 repo=ROOT, allow_historical=False)
+    raw = lock_path.read_bytes()
+    if sha(raw) != presentation['sha256']:
+        raise StaleFigureState('Figure 2 presentation lock changed while being read')
+    lock = json.loads(raw)
+    files = lock['files_relative_to_package']
+    review = Path(presentation['review']['path']).name
+    if files[review]['sha256'] != presentation['review']['sha256']:
+        raise StaleFigureState('Figure 2 review differs from the presentation lock')
+    names = {'review': review, 'working_svg': Path(review).with_suffix('.svg').name, 'legend': 'Legend.md'}
+    return {role: {**files[name], 'path': str(lock_path.parent / name)} for role, name in names.items()}
+
+
+def display_target(path=STATE, *, for_edit=False):
     from classical_conditioning.external_artifacts import ResolutionSession
     with ResolutionSession():
         raw = Path(path).read_bytes()
         state = json.loads(raw)
-        scope = selected_scope(state)
+        scope = (None if for_edit else figure2_presentation_scope(state)) or selected_scope(state)
         resolved = {}
         records = state.get('scientific_selection', {}).get('records', [])
         for ref in records:
@@ -121,7 +140,7 @@ def begin(ticket, path=STATE):
     """Bind only the selected scope; publication independently rechecks hashes."""
     from classical_conditioning.external_artifacts import relocated_external_directory
     ticket = relocated_external_directory(ticket, for_write=True)
-    target = display_target(path)
+    target = display_target(path, for_edit=True)
     raw = Path(path).read_bytes()
     state = json.loads(raw)
     if sha(raw) != target['state_sha256']:
