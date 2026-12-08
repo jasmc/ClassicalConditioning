@@ -1,0 +1,563 @@
+{
+  "date": "2026-10-28",
+  "scope": "SSD portability reconciliation of previously published study and figure controls",
+  "authority": "Recorded SSD publication and later scoped rebind; no new scientific selection or freeze",
+  "source_publication": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-history/storage-consolidation-2026-10-26/controls-publication-receipt.json",
+  "g_followup": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-history/storage-consolidation-2026-10-26/g-scope-consolidation/controls-publication.json",
+  "figure3_followup": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-history/storage-consolidation-2026-10-26/source-atlas-storage-rebind.json",
+  "guards": "99 recorded non-control inputs and recovered relocation index authenticated and rechecked under publication locks",
+  "controls": [
+    {
+      "path": "docs/paper/study-sources.json",
+      "starting_sha256": "8449cc93b588640e0b36f22afea719406831fcfc42541f91e5c9ffbf77346e54",
+      "published_sha256": "d444d6b94a66ce4fa2e62eeade2ce29bdee616a46e99573b3f51ff13b320a91e"
+    },
+    {
+      "path": "docs/paper/figures/figure-01/current-state.json",
+      "starting_sha256": "f29f425daf8876e976d2a3ea95b967c9b691b74062ed78db31f4fb7f032e2c9c",
+      "published_sha256": "0d75dc1c852aec7e63e5d77ae21c071c8516178c107f7e576565eff4e2f3e56f"
+    },
+    {
+      "path": "docs/paper/figures/figure-02/current-state.json",
+      "starting_sha256": "37a73519dfc042df5ed05b386753d37832a6bad4e42558e5251536c2b718378c",
+      "published_sha256": "26902f24dba6256ef910d30cecf672965ab985f7c8cf81a356b6153eca8b8030"
+    },
+    {
+      "path": "docs/paper/figures/figure-02/panel-a/current-state.json",
+      "starting_sha256": "936c94742718f29b064f84440e62f7010d180f5483e5267f7ea698cd9940e82d",
+      "published_sha256": "1c9215f737202d1182c22d03ea809a333b21126c39862bbbaf78a4a1e1b0e2f4"
+    },
+    {
+      "path": "docs/paper/figures/figure-02/panel-g/exploratory/current-state.json",
+      "starting_sha256": "9833850b3d35ece4a8819c9e54c94efb1776629bd9caa59e305101b1a88d4da8",
+      "published_sha256": "bcc0818c666091f2ac60d4ce0d4615e65324e6bfc3f63d660d5e3dcb42d0cc8d"
+    },
+    {
+      "path": "docs/paper/figures/figure-03/current-state.json",
+      "starting_sha256": "aaf75e987fa339ae413ca5cf4779451c751bc8b1c005f8cf0bb6a8f59cfcebe6",
+      "published_sha256": "e6d449cbc74efb310f0bc4a8c833edddb00a821fe9a49e857726328341a767c9"
+    },
+    {
+      "path": "docs/paper/figures/figure-03/exploratory-state.json",
+      "starting_sha256": "7eb65d7f09a936f664323c684d67bda59dea42c2fc3073f6c0cc11969730527e",
+      "published_sha256": "785433f623cf2a556862117557f3f5ec7d3b4db944d9e9e155258fc43a5c19fe"
+    }
+  ],
+  "limitation": "Mac and PC portability acceptance and branch reconciliation are complete. PC actual SSD audit and selected figure/collection guards passed; the PC fixture correction also passes on Mac. Simultaneous shared-filesystem cross-machine locking remains unverified because this Mac has no SSD/SMB mount and ORGER hostnames do not resolve. Serial single-host analysis is supported when the SSD is accessible to that host.",
+  "recovery_catalogue": {
+    "path": "records/repository-archive/verified-artifact-locations.json",
+    "sha256": "9c2eaa043e3475acfc80301bdd1972efd72d3eba3b245636457c026d43d2410c",
+    "authenticated_entries": 297,
+    "prior_entries_preserved": 294,
+    "publication": "existing guarded control publisher with recovered relocation index and artifact hashes rechecked under lock"
+  },
+  "verification": {
+    "figure1_edit_snapshot_bindings": 76,
+    "windows_autocrlf_checkout": "exact selected freeze bytes preserved",
+    "python313_affected_suite": "81 tests passed; 1 skipped (Windows symlink privilege)",
+    "windows_command_organization": "12 tests passed",
+    "latest_python313_combined_suite": "208 tests run: 205 passed, 3 skipped for Windows symlink privilege",
+    "protected_checkout_paths": 452
+  },
+  "review_continuation": {
+    "date": "2026-10-28",
+    "scope": "Review and continue the organized-SSD portability implementation; no SSD artifact regeneration or new scientific selection",
+    "fixes": [
+      "Discover a uniquely labelled mounted JOAQUIM volume on Windows; explicit existing root configuration takes precedence; ambiguous mounts fail.",
+      "Resolve directory-only and chained exact-file moves, historical Windows/Mac references, and hash-specific versions through the same resolver.",
+      "Reject traversal, missing volumes, corrupt bytes and ambiguous archived versions; preserve active manual edits rather than replacing them with historical recovery.",
+      "Use UTF-8 explicitly in affected maintenance readers; report unavailable Windows allocated-space metrics as null.",
+      "Route assembly destinations, scoped figure guards and affected source adapters through the resolver; test missing Mac mount syntax before Windows path expansion.",
+      "Recover ordered figure-browser modules and tests from preserved SSD implementation snapshots; integrate their command catalogue, Windows URL paths and publication guard checkpoints.",
+      "Reconcile storage, study workspace, review-library and PC handoff guidance with the consolidated figure-led layout.",
+      "Restore saved Mac direct-byte removal safeguards, duplicate publication-target rejection and five missing regression tests while retaining PC extensions.",
+      "Repair the legacy Mac wrapper repository binding and apply the same scoped directory relocations.",
+      "Recognize a detected alternate Windows drive letter when canonicalizing resolver results without explicit configuration.",
+      "Recover the final saved main-paper wrapper using its authenticated completion receipt, original rendering functions and exact embedded SVG/legend identities; preserve all SSD bytes.",
+      "Retire an obsolete recovery binding when a later requested collection build publishes current sources, preserving prior evidence.",
+      "Route explicit metric-review destinations through directory relocation for both historical Windows and canonical Mac references; regression and metric command suites passed."
+    ],
+    "recovered_sources": [
+      {
+        "source": "ordered-figure-library-20261027/implementation-evidence/scripts/reviews/versions.py",
+        "observed_source_sha256": "3838f2bfa9026a5f86f264c6d407204573888a8bb072c1f993afa68ba43c0bc7"
+      },
+      {
+        "source": "ordered-figure-library-20261027/implementation-evidence/scripts/reviews/ordered_library.py",
+        "observed_source_sha256": "e7e166490c009d15b48f06c4ec7c5348af127c314aec1c385e5066a7715d0efc"
+      },
+      {
+        "source": "ordered-figure-library-20261027/implementation-evidence/tests/test_figure_version_browser.py",
+        "observed_source_sha256": "afc4c9f63e658158c1f3ed591c8fee39fe1e78db5dad7044089ec029a9d42b81"
+      }
+    ],
+    "source_recovery_method": "Read preserved source snapshots, record SHA-256, require identical SHA-256 immediately before copying, then reconcile portability edits locally. Original SSD snapshots preserved.",
+    "ordered_browser": {
+      "published_versions_sha256": "e80ad02819a9b224230a51468917055ba8a001e8c85029f057fd77400770317e",
+      "existing_generated_package_check": "passed",
+      "existing_source_ledger_check": "passed; zero issues",
+      "catalogue_mode": "version_browser=1 reconciled from saved patch under existing control publisher with 70 bound inputs rechecked"
+    },
+    "external_audit": {
+      "command": ".venv/Scripts/python.exe scripts/check_repository_structure.py --external",
+      "result": "passed",
+      "protected_files_checked": 365,
+      "current_states_checked": 10,
+      "archive_transactions_verified": 14,
+      "issues": [],
+      "unavailable_external_evidence": [],
+      "archive_payload_files_verified": 2214,
+      "exact_previously_authorized_absences": 10,
+      "existing_ordered_browser_and_source_ledger": "passed as part of external audit",
+      "ssd_bytes_written": false
+    },
+    "byte_protection": {
+      "gitattributes_sha256": "2a9201e7818410358e59d17d50b4028535616520044ce69b04220aa74e9a4f4c",
+      "paths": 452,
+      "method": "All protected indexed blobs and new authenticated inputs exercised in disposable Git workspaces with autocrlf=true/eol=crlf and autocrlf=false/eol=lf. Tracked sources always use indexed blobs; independent working edits are preserved. Source index entries checked before and after. Native macOS execution remains pending."
+    },
+    "lock_test": "Independent child process denied immediately while parent holds lock; acquires after parent exits via exception; Windows Python 3.13.",
+    "guard_verification": {
+      "current_figure1": "passed; selected scoped state authenticated",
+      "main_paper_collection": "passed; exact final saved wrapper authenticated; ordered fig1/fig2; no whole-figure freeze created"
+    },
+    "pending_acceptance": [
+      "Execute corresponding tests on an actual Mac, including native Git checkout behavior, symlink cases and inspection/preservation of any later live Mac edits.",
+      "Test simultaneous cross-machine locking on the actual shared filesystem/access arrangement before claiming support.",
+      "Run the three skipped symlink cases on a Windows account with creation privilege or on macOS."
+    ],
+    "ssd_artwork_or_scientific_payloads_changed": false,
+    "scientific_selection_or_freeze_changed": false,
+    "final_recovery_catalogue": {
+      "path": "records/repository-archive/verified-artifact-locations.json",
+      "sha256": "107d28c1f50af23b1d9b8fca68260905d5ad797a75ffca31317eb2be40c5be99",
+      "entries": 301
+    },
+    "verification_runs": [
+      {
+        "environment": "Windows Python 3.13.14",
+        "suite": "Portability, archive, structure, study-source, storage publication, figure workspace, independent run lock, collection, command organization, ordered browser, review library, SVG assembly and integrity",
+        "tests_run": 182,
+        "skipped": 3,
+        "result": "OK"
+      },
+      {
+        "suite": "Browser plus panel B/C, aligned example and individual atlas source adapters",
+        "tests_run": 35,
+        "skipped": 1,
+        "result": "OK"
+      },
+      {
+        "suite": "Final command adapters, locking and archive checks",
+        "tests_run": 44,
+        "skipped": 0,
+        "result": "OK"
+      }
+    ],
+    "diff_check": "Passed with cr-at-eol enabled for protected CRLF bytes; no staged/index content changes. No protected blobs renormalized.",
+    "test_artifact_cleanup": "Failed missing-volume fixture created preview.svg and preview.svg.json under C:/Volumes/UNAVAILABLE-ASSEMBLY-TEST. Exact directory and two filenames verified, only those two files removed, then empty fixture directory removed; mount guard corrected and test passes.",
+    "scientific_authority_comparison": {
+      "states_checked": 11,
+      "selection_record_hashes_and_freeze_status": "unchanged versus merged HEAD",
+      "states": [
+        "docs/paper/figures/figure-01/10strace-example/current-state.json",
+        "docs/paper/figures/figure-01/current-state.json",
+        "docs/paper/figures/figure-01/trace10-learner-selection/current-state.json",
+        "docs/paper/figures/figure-02/current-state.json",
+        "docs/paper/figures/figure-02/panel-a/current-state.json",
+        "docs/paper/figures/figure-02/panel-g/exploratory/current-state.json",
+        "docs/paper/figures/figure-03/current-state.json",
+        "docs/paper/figures/figure-03/exploratory-state.json",
+        "docs/paper/figures/figure-04/3strace-model-draft-state.json",
+        "docs/paper/figures/figure-04/delay-model-draft-state.json",
+        "docs/paper/figures/main-paper-current-state.json"
+      ]
+    },
+    "final_combined_verification": {
+      "environment": "Windows Python 3.13.14",
+      "tests_run": 208,
+      "passed": 205,
+      "skipped": 3,
+      "skip_reason": "Windows account lacks symlink creation privilege",
+      "result": "OK",
+      "elapsed_seconds": 150.774,
+      "coverage": "Resolver and alternate-letter detection, all 452 protected checkout paths under both Git settings, archive/structure/study sources, saved Mac migration safeguards, publication guards, child-process locks, collection recovery and subsequent build, recovered version browser, review library, SVG assembly, panel B/C, aligned example and individual atlas source adapters",
+      "indexed_checkout_verification": "Repeated against the staged commit candidate; all 452 paths survive both checkout settings and the test preserves the source index."
+    },
+    "source_reconciliation": {
+      "path": "records/repository-history/2026-10-28-ssd-portability/source-reconciliation.json",
+      "sha256": "e8870666718ea4a8f990366618f7e0dec2aae8a966bbc45aede5fcb4eae7f7d9",
+      "historical_files_authenticated": 2199,
+      "pc": 848,
+      "mac": 1351,
+      "baseline_snapshot_files": 33,
+      "consolidation_consumers": 17,
+      "recorded_storage_edits": 23,
+      "implementation_snapshots": 6,
+      "unresolved_supported_source_differences": [],
+      "live_mac_edits": "not inspected; SSH unreachable"
+    },
+    "collection_recovery": {
+      "path": "records/figure-reviews/authority-reconciliation-20261025/collection-checkout-recovery-20261028.json",
+      "sha256": "ebd9ba0bd9c6912f6fa61464de7ddea98b5f7450bac875fb251a2b0f715a1bd9",
+      "html_sha256": "099740a392a20f0a9b22c5059d709de9989c2a530bae9a86cba4e594ae5ea724",
+      "receipt_sha256": "ee94785eb03b27dec77748f6201396e9a3e25dcd89e1e1817f210171d3716558",
+      "ssd_bytes_written": false,
+      "selected_figures": [
+        "fig1",
+        "fig2"
+      ],
+      "freeze_created": false
+    },
+    "ssh_verification": {
+      "target": "joaquim@172.27.1.111",
+      "result": "connection to port 22 timed out on repeated attempts",
+      "pc_wifi_address": "172.20.10.4",
+      "mac_checkout_changed": false,
+      "native_tests_executed": false
+    },
+    "mac_check_sequence": "User requested Mac verification last, after local implementation and Windows/SSD checks.",
+    "implementation_status": "Supported source reconciliation, resolver/consumer portability, guarded locks, byte protection, final collection recovery and maintained guidance complete; Windows and SSD verification passed. Native Mac/live-edit acceptance and actual cross-machine lock semantics remain pending.",
+    "committed_or_pushed_at_verification_time": false,
+    "publication_authorized_after_verification": true,
+    "mac_handoff": "docs/project-maintenance/mac-ssd-verification-handoff.md",
+    "mac_acceptance_location": "Separate Mac chat requested by author after this commit and push; no further SSH retry in the Windows chat.",
+    "checkout_byte_restoration": {
+      "path": "records/repository-history/2026-10-28-ssd-portability/checkout-byte-restoration.json",
+      "sha256": "99acc31550e24bd5dacf266f3f20914665d6b8163d073bee77ebea4c5146f2f3",
+      "files_restored": 30,
+      "independent_content_edits_rewritten": false,
+      "index_changed": false
+    },
+    "additional_metric_verification": {
+      "environment": "Windows Python 3.13.14",
+      "tests_run": 11,
+      "passed": 11,
+      "skipped": 0,
+      "result": "OK",
+      "elapsed_seconds": 1.739,
+      "coverage": "New Windows/Mac metric workspace relocation regression plus existing metric comparison and figure commands"
+    },
+    "final_verification_totals": {
+      "tests_run_across_disjoint_suites": 219,
+      "passed": 216,
+      "skipped": 3,
+      "skip_reason": "Windows symlink creation privilege",
+      "native_mac": "pending in separate Mac chat",
+      "cross_machine_locking": "pending actual shared-filesystem test"
+    }
+  },
+  "mac_acceptance": {
+    "date": "2026-10-28",
+    "fetched_commit": "a369c5a1c225df499256627e8434cd426d4233d7",
+    "remote": "https://github.com/jasmc/ClassicalConditioning.git",
+    "checkout": "/Users/joaquim/.codex/worktrees/mac-ssd-verification/ClassicalConditioning",
+    "native_environment": {
+      "macos": "13.7.8",
+      "build": "22H730",
+      "python": "3.13.18",
+      "architecture": "x86_64",
+      "git": "git version 2.39.2 (Apple Git-143)",
+      "environment_preparation": "uv sync --locked --python 3.13 --extra analysis in separate verification worktree; original Python 3.12 environment preserved"
+    },
+    "live_mac_checkout": {
+      "path": "records/repository-history/2026-10-28-ssd-portability/mac-live-checkout.json",
+      "sha256": "a7c46b9dc9ae11955613cce0b4e34b9c7bb5815cb34d4b5320538bc91abcef84"
+    },
+    "independent_edits_disposition": "Reconciled through a preserved Mac Git snapshot a64a05d51db0d0639d3ebcb83318e36b253ec88f and a reviewed merge with the tested native fixes. Kept all scientific/state bytes from a369c5a; retained Mac instruction/navigation improvements and two omitted regression safeguards; preserved current PC portability implementations. Exact recovery catalogue is a union, retaining current entries first.",
+    "fixes": [
+      "Canonicalize Windows SSD and historical checkout paths before local-versus-external structure checks; keep offline checks independent of SSD availability.",
+      "Resolve the aligned example eligibility input when dependencies/build are requested, preserving its exact expected SHA-256 and physical snapshot binding; importing synthetic helpers requires no SSD.",
+      "Preserve the exact state-bound Figure 4 start ticket in a separate CRLF snapshot authenticated by both the saved restoration receipt and current state. Existing ticket, scoped state and science bytes unchanged; only historical ticket recovery is permitted.",
+      "Canonicalize mocked collection repository roots to match production resolved roots through macOS /var to /private/var aliases; rendering and saved wrapper unchanged.",
+      "Exercise current byte-protection rules through disposable Git info/attributes while checking original indexed .gitattributes and new input bytes without changing the source index."
+    ],
+    "ticket_preservation": {
+      "path": "records/repository-history/2026-10-28-ssd-portability/migration.json",
+      "sha256": "59ece360e971ebf929d95a3296237aff5ffff785f34349c017acf1e0a01f5341"
+    },
+    "test_command": ".venv/bin/python -m unittest tests.test_external_volume_portability tests.test_repository_archive tests.test_repository_structure tests.test_study_sources tests.test_storage_migration tests.test_figure_workspace tests.test_panel_g_review_repairs tests.test_main_paper_figures tests.test_command_organization tests.test_figure_version_browser tests.test_review_library tests.test_svg_figure_assembly tests.test_assembly_integrity tests.test_figure1_panel_b tests.test_figure1_panel_c tests.test_aligned_example_pair tests.test_individual_atlas tests.test_metric_comparison tests.test_metric_comparison_figure -v",
+    "final_test_status": "passed",
+    "local_structure_audit": {
+      "issues": [],
+      "unavailable_external_evidence": [],
+      "protected_files_checked": 366,
+      "current_states_checked": 10,
+      "verified_transactions": [],
+      "external_verification": "not-requested"
+    },
+    "actual_mac_mount": "/Volumes/JOAQUIM",
+    "remote_ssd_verification": {
+      "thread_id": "01a1816b-9cce-7202-a301-ff858dc1bf63",
+      "host": "ORGER-JOAQUIM",
+      "host_id": "remote-control:env_e_6aa85fab9300833383b44cadf8767420",
+      "authorization": "User explicitly approved use of the existing ORGER PC chat.",
+      "status": "Passed on reconciled source with the PC fixture correction; see pc_acceptance.",
+      "observed_remote_head": "a369c5a1c225df499256627e8434cd426d4233d7",
+      "observed_python_launcher_failure": "The file cannot be accessed by the system.",
+      "observed_remote_checkout": "clean at fetched a369c5a",
+      "observed_windows_ssd_root": "J:\\",
+      "existing_share": "J$ (administrative share); Mac access not established",
+      "share_session_query": "denied on Windows; simultaneous Mac/PC SSD access has not been demonstrated",
+      "guard_verification": {
+        "figure4_start_ticket": "exact bound bytes recovered",
+        "figure1": "authenticated",
+        "ordered_collection": "fig1/fig2 authenticated; saved HTML hash unchanged"
+      },
+      "reported_native_fix_audit_result": "passed; final PC acceptance received and recorded in pc_acceptance",
+      "accepted_pc_commit": "ec88e18d0a9e2edc8d74dff076b737bae4acad70"
+    },
+    "cross_machine_locking": {
+      "status": "pending",
+      "reason": "The actual SSD is now connected directly to this Mac. Simultaneous Mac/Windows access to the same filesystem has not been established or tested; serial single-host work is verified."
+    },
+    "scientific_selection_or_freeze_changed": false,
+    "figure_state_bytes_changed": false,
+    "ssd_artwork_or_payloads_changed": false,
+    "pending_acceptance": [
+      "Simultaneous shared-filesystem locking only: the SSD is directly mounted on Mac; real concurrent Mac/Windows shared access remains unestablished. Serial single-host acceptance is complete."
+    ],
+    "native_fix_source_hashes": [
+      {
+        "path": ".gitattributes",
+        "sha256": "add03a62714df9b7ba0dd420329bbd718579850c96163cbcdb6c8e51752e5e4f"
+      },
+      {
+        "path": "scripts/maintenance/check_structure.py",
+        "sha256": "5f8fd7b93249f2e979910506faf4f4268855045f326dc421bd671bf18e0860f9"
+      },
+      {
+        "path": "src/classical_conditioning/figures/aligned_example_pair.py",
+        "sha256": "a6164f6194ad6c14c7fb7804a899b0b80c83b746b172ad0e905f4e219857876f"
+      },
+      {
+        "path": "tests/test_repository_structure.py",
+        "sha256": "1a1da53424bea71c0247c9017ac7fe08b82e5fcbab95b593bdc76ad56e80669d"
+      },
+      {
+        "path": "tests/test_aligned_example_pair.py",
+        "sha256": "89a76aed89ce505006ba9021da739d57947b446df879cfdc08069029e8b8c039"
+      },
+      {
+        "path": "tests/test_external_volume_portability.py",
+        "sha256": "fc2fcff97422e94db4e157d87c459503d3ea315998534d1c7a98cfa17e730609"
+      },
+      {
+        "path": "tests/test_main_paper_figures.py",
+        "sha256": "77dd2582b094816ec2784a2a68014af8d33512644143e298190fecca651abc16"
+      }
+    ],
+    "protected_checkout_paths": 454,
+    "final_combined_verification": {
+      "tests_run": 224,
+      "passed": 223,
+      "skipped": 1,
+      "elapsed_seconds": 142.817,
+      "result": "OK",
+      "skip_details": [
+        {
+          "test": "tests.test_external_volume_portability.ExternalVolumePortabilityTests.test_detected_alternate_letter_round_trips_without_configuration",
+          "reason": "Windows drive-letter discovery; Windows-only test"
+        }
+      ],
+      "all_three_previously_skipped_symlink_cases": "executed and passed",
+      "protected_paths_under_both_git_checkout_settings": 454,
+      "local_process_lock_contention_and_error_release": "passed",
+      "source_index_preserved_by_checkout_test": true
+    },
+    "focused_verification": [
+      {
+        "suite": "Native structure, offline aligned import and collection recovery fixtures",
+        "tests_run": 41,
+        "result": "OK",
+        "elapsed_seconds": 2.327
+      },
+      {
+        "suite": "Aligned source dependency authentication and offline import",
+        "tests_run": 6,
+        "result": "OK",
+        "elapsed_seconds": 1.835
+      },
+      {
+        "suite": "All protected bytes under both Git settings plus process lock contention/error release",
+        "tests_run": 2,
+        "result": "OK",
+        "elapsed_seconds": 15.38
+      }
+    ],
+    "scientific_and_presentation_byte_comparison": {
+      "records_checked": 125,
+      "against": "fetched a369c5a indexed blobs",
+      "result": "all unchanged",
+      "figure_state_paths": [
+        "docs/paper/figures/figure-01/10strace-example/current-state.json",
+        "docs/paper/figures/figure-01/current-state.json",
+        "docs/paper/figures/figure-01/trace10-learner-selection/current-state.json",
+        "docs/paper/figures/figure-02/current-state.json",
+        "docs/paper/figures/figure-02/panel-a/current-state.json",
+        "docs/paper/figures/figure-02/panel-g/exploratory/current-state.json",
+        "docs/paper/figures/figure-03/current-state.json",
+        "docs/paper/figures/figure-03/exploratory-state.json",
+        "docs/paper/figures/figure-04/3strace-model-draft-state.json",
+        "docs/paper/figures/figure-04/delay-model-draft-state.json",
+        "docs/paper/figures/main-paper-current-state.json"
+      ]
+    },
+    "final_diff_check": "passed with cr-at-eol; existing source newline conventions preserved",
+    "verification_worktree_index_unchanged": true,
+    "reconciliation_verification": {
+      "tests_run": 97,
+      "passed": 97,
+      "skipped": 0,
+      "elapsed_seconds": 29.537,
+      "result": "OK",
+      "local_structure": "366 protected files, 10 registered states, no issues",
+      "scientific_state_and_frozen_records_changed": false,
+      "preserved_mac_snapshot": "a64a05d51db0d0639d3ebcb83318e36b253ec88f",
+      "shared_native_fix_commit": "a7498fd",
+      "shared_branch": "codex/mac-ssd-verification",
+      "recovery_catalogue_entries": 329,
+      "additional_preserved_recovery_identities": 28
+    },
+    "original_checkout_unchanged_during_native_verification": true,
+    "original_index_unchanged_during_native_verification": true,
+    "primary_mac_checkout": {
+      "path": "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning",
+      "branch": "develop",
+      "head": "27c18da60d1874b169b155d16ecb7625c3a15d9f",
+      "status": "clean primary develop checkout advanced to the published reconciliation and Mac completion record; original work retained in preservation commit",
+      "preserved_original_commit": "a64a05d51db0d0639d3ebcb83318e36b253ec88f",
+      "preserved_environment": "/Users/joaquim/.codex/backups/cc-mac-before-reconciliation-20261028/venv",
+      "runtime_preparation": "uv sync --locked --python 3.13 --all-extras; existing environment retained in backup",
+      "runtime_check": "passed: installed from locked dependencies with all declared extras; classical-conditioning --help exits successfully",
+      "python": "3.13.18",
+      "structure_audit": {
+        "issues": [],
+        "unavailable_external_evidence": [],
+        "protected_files_checked": 366,
+        "current_states_checked": 10,
+        "verified_transactions": [],
+        "external_verification": "not-requested"
+      },
+      "working_tree_clean": true
+    },
+    "source_publication": {
+      "branch": "develop",
+      "commit": "27c18da60d1874b169b155d16ecb7625c3a15d9f",
+      "remote": "origin",
+      "result": "pushed; original Mac develop checkout is clean at the same commit"
+    },
+    "windows_verification_disposition": {
+      "status": "completed subsequently in PC chat at author request",
+      "evidence": "pc_acceptance",
+      "prior_mac_chat_disposition": {
+        "status": "pending by explicit author choice",
+        "author_reply": "Leave Windows verification pending",
+        "mac_coordination": "closed; no additional PC approvals or polling requested"
+      }
+    },
+    "merge_continuation": {
+      "date": "2026-10-28",
+      "fetched_merge_commit": "6d43144",
+      "pc_fixture_commit": "ec88e18d0a9e2edc8d74dff076b737bae4acad70",
+      "mac_completion_commit": "fea2b47d9a52022080aca2e75510c718b55d21fa",
+      "integration": "PC fix and Mac completion already merged by ff83aa8; fast-forwarded primary develop and attached Mac verification branch to origin/develop",
+      "native_python": "3.13.18",
+      "changed_structure_tests": {
+        "run": 24,
+        "passed": 24,
+        "skipped": 0,
+        "elapsed_seconds": 0.263,
+        "result": "OK"
+      },
+      "local_structure_audit": {
+        "issues": [],
+        "unavailable_external_evidence": [],
+        "protected_files_checked": 366,
+        "current_states_checked": 10,
+        "verified_transactions": [],
+        "external_verification": "not-requested"
+      },
+      "protected_scientific_and_state_records_checked": 125,
+      "scientific_state_or_frozen_records_changed": false,
+      "mac_shared_access_check": {
+        "mounted_joaquim": false,
+        "mounted_smb_shares": [],
+        "host_resolution": {
+          "ORGER-JOAQUIM": "unresolved",
+          "ORGER-JOAQUIM.local": "unresolved"
+        },
+        "cross_machine_lock_test": "unavailable without actual simultaneous shared filesystem access"
+      },
+      "analysis_readiness": "Mac and PC code/runtime acceptance complete for serial single-host analysis with the actual SSD available to the executing host; no simultaneous cross-machine locking claim"
+    },
+    "mounted_ssd_verification": {
+      "path": "records/repository-history/2026-10-28-ssd-portability/mac-mounted-ssd-verification.json",
+      "sha256": "00af6c8778541e7f9cbe2ef59c5b238894773857af5e073b04e42f26ad9909f8",
+      "status": "passed",
+      "tested_commit": "91ade45e80b0b1b2b87ea66332a433e78bc2c11a"
+    },
+    "offline_cache_retirement": {
+      "path": "records/repository-history/2026-10-28-offline-cache-retirement/completion.json",
+      "sha256": "7b822dada308f68fb4fa866d5d0c8d8fb145e585b7547b718690e44cbc14b1d3",
+      "status": "complete",
+      "former_local_folder_removed": true,
+      "obsolete_operational_handoffs_removed": 2,
+      "scientific_or_artwork_changes": false,
+      "candidate_state_path_strings_rebound": 3
+    }
+  },
+  "pc_acceptance": {
+    "date": "2026-10-28",
+    "status": "passed",
+    "scope": "PC storage portability and guarded workflows; Mac and simultaneous shared-filesystem follow-up remain separate",
+    "tested_commit": "ec88e18d0a9e2edc8d74dff076b737bae4acad70",
+    "code_after_remote_record_merge": "Production code and tests unchanged from tested commit; merged later Mac handoff records",
+    "environment": {
+      "host": "ORGER-JOAQUIM",
+      "python": "3.13.14",
+      "executable": "C:\\Users\\joaquim\\Documents\\ClassicalConditioning\\.venv\\Scripts\\python.exe",
+      "launcher_sha256": "b70275ad94210fce7548761143be5e177769721045e287bb6c80aac3f928c65b",
+      "runtime_repaired": false,
+      "joaquim_root": "J:/",
+      "cli_help_exit": 0
+    },
+    "tests": {
+      "run": 226,
+      "passed": 223,
+      "skipped": 3,
+      "skip_reason": "Windows symlink creation privilege unavailable",
+      "elapsed_seconds": 147.859,
+      "result": "OK",
+      "protected_checkout_paths": 454
+    },
+    "ssd_audit": {
+      "result": "passed",
+      "issues": [],
+      "unavailable_external_evidence": [],
+      "protected_files": 366,
+      "current_states": 10,
+      "archive_transactions": 14,
+      "archive_payload_files": 2214,
+      "previously_authorized_absences": 10
+    },
+    "guards": {
+      "figure1": "passed",
+      "ordered_collection": [
+        "fig1",
+        "fig2"
+      ],
+      "collection_html_sha256": "099740a392a20f0a9b22c5059d709de9989c2a530bae9a86cba4e594ae5ea724",
+      "historical_figure4_ticket_sha256": "bcf6a460604bc36e2d86343f8d577b15684f10dbd031aa4025d545bfd50b43f8",
+      "historical_ticket_recovery": "passed"
+    },
+    "fixture_correction": {
+      "path": "tests/test_repository_structure.py",
+      "indexed_sha256": "ca6c611c9d6682a7fc353503dc15ffad7071714b6080263438188558220b6dad",
+      "reason": "Synthetic external-link tests must not discover and audit the real host SSD; patch the maintained checker defining globals"
+    },
+    "ssd_bytes_written": false,
+    "scientific_state_or_frozen_records_changed": false,
+    "cross_machine_locking": "unverified; not required for serial single-host PC work"
+  }
+}

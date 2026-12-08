@@ -1,0 +1,34 @@
+{
+  "fig2-d-test-zero-delay-1-1": {
+    "family": "zero",
+    "condition": "delay",
+    "left": 1,
+    "right": 1,
+    "p_holm18": 1.8496939446777105e-06,
+    "glyph": "\u2020****"
+  },
+  "fig2-d-test-within-delay-0-1": {
+    "family": "within",
+    "condition": "delay",
+    "left": 0,
+    "right": 1,
+    "p_holm18": 6.243935786187649e-07,
+    "glyph": "****"
+  },
+  "fig2-d-test-within-delay-1-2": {
+    "family": "within",
+    "condition": "delay",
+    "left": 1,
+    "right": 2,
+    "p_holm18": 0.01141283381730318,
+    "glyph": "*"
+  },
+  "fig2-d-test-between-delay-1-1": {
+    "family": "between",
+    "condition": "delay vs control",
+    "left": 1,
+    "right": 1,
+    "p_holm18": 1.2176972088519066e-11,
+    "glyph": "****"
+  }
+}

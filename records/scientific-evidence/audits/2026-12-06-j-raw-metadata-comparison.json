@@ -1,0 +1,3869 @@
+{
+  "utc": "2026-12-06T12:19:55.163696+00:00",
+  "scope": "J raw allDelay and all3sTtrace against PC year-prefixed 2022\u20132025 experiment folders on D E G L",
+  "limitation": "case-insensitive basename and size only; no byte equality asserted; other PC directories not searched; no files copied or removed",
+  "items": [
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230227_01_trace_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 372473141,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230227_01_trace_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 372473141
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_12_trace_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_12_trace_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_12_trace_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3787486388,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_12_trace_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3787486388
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_12_trace_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 369287739,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_12_trace_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 369287739
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_11_control_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_11_control_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_11_control_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_11_control_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3759754601,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_11_control_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3759754601
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_11_control_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3759754601
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_11_control_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 365954718,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_11_control_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 365954718
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_11_control_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 365954718
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_09_trace_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_09_trace_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_09_trace_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3796309509,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_09_trace_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3796309509
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_09_trace_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 369298117,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_09_trace_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 369298117
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_08_control_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_08_control_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_08_control_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_08_control_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3803694457,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_08_control_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3803694457
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_08_control_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3803694457
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_08_control_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 368998839,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_08_control_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 368998839
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_08_control_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 368998839
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_02_control_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_02_control_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_02_control_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_02_control_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3784293098,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_02_control_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3784293098
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_02_control_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3784293098
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_02_control_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 370507938,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_02_control_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 370507938
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_02_control_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 370507938
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230315_11_control_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_11_control_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_11_control_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230314_11_trace_blue_5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3801225653,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230314_11_trace_blue_5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3801225653
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_06_trace_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 369555926,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_06_trace_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 369555926
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_06_trace_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3818431873,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_06_trace_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3818431873
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230314_11_trace_blue_5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230314_11_trace_blue_5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230314_06_trace_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 370976718,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230314_06_trace_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 370976718
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230314_06_trace_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3803842103,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230314_06_trace_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3803842103
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230314_06_trace_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230314_06_trace_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230314_04_trace_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 370052534,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230314_04_trace_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 370052534
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230314_04_trace_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3792861155,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230314_04_trace_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3792861155
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_06_trace_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_06_trace_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_03_trace_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 367042772,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_03_trace_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 367042772
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_03_trace_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3763769163,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_03_trace_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3763769163
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230314_04_trace_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230314_04_trace_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230314_01_trace_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 367132328,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230314_01_trace_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 367132328
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230314_01_trace_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3773381750,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230314_01_trace_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3773381750
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230426_08_trace_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 368286277,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230316_03_trace_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230316_03_trace_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230315_06_trace_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 366614054,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_06_trace_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 366614054
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230315_06_trace_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3777307740,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_06_trace_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3777307740
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230314_01_trace_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230314_01_trace_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230310_11_trace_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 371760126,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230310_11_trace_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 371760126
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230310_11_trace_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3786104812,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230310_11_trace_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3786104812
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230310_11_trace_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230310_11_trace_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230310_08_trace_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 370125838,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230310_08_trace_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 370125838
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230310_08_trace_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3781068232,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230310_08_trace_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3781068232
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230310_08_trace_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230310_08_trace_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230310_05_trace_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 368583753,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230310_05_trace_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 368583753
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230310_05_trace_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3801320966,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230310_05_trace_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3801320966
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230310_05_trace_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230310_05_trace_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230310_02_trace_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 371307858,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230310_02_trace_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 371307858
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230310_02_trace_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3819399242,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230310_02_trace_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3819399242
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230310_02_trace_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230310_02_trace_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230309_11_trace_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 371976345,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230309_11_trace_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 371976345
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230309_11_trace_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3825738154,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230309_11_trace_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3825738154
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230309_11_trace_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230309_11_trace_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230309_09_trace_orange-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 368159327,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230309_09_trace_orange-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 368159327
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230309_09_trace_orange-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3800908159,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230309_09_trace_orange-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3800908159
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230309_09_trace_orange-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230309_09_trace_orange-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230307_12_trace_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 367200867,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230307_12_trace_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 367200867
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230307_12_trace_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3783033391,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230307_12_trace_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3783033391
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230307_12_trace_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230307_12_trace_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230307_09_trace_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 368449202,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230307_09_trace_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 368449202
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230307_09_trace_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3790809073,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230307_09_trace_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3790809073
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230307_09_trace_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230307_09_trace_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230307_06_trace_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 371691296,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230307_06_trace_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 371691296
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230307_06_trace_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3832913440,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230307_06_trace_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3832913440
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230307_06_trace_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230307_06_trace_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230307_03_trace_blue-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 370615252,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230307_03_trace_blue-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 370615252
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230307_03_trace_blue-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3804765433,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230307_03_trace_blue-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3804765433
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230307_03_trace_blue-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230307_03_trace_blue-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230306_10_trace_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 365926873,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230306_10_trace_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 365926873
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230306_10_trace_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3759580862,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230306_10_trace_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3759580862
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230306_10_trace_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230306_10_trace_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230306_07_trace_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 369061351,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230306_07_trace_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 369061351
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230306_07_trace_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3798415263,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230306_07_trace_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3798415263
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230306_07_trace_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230306_07_trace_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230306_01_trace_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 369551052,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230306_01_trace_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 369551052
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230306_01_trace_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3808146828,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230306_01_trace_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3808146828
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230306_01_trace_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230306_01_trace_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230315_02_trace_brown-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 372369997,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230315_02_trace_brown-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 372369997
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230315_02_trace_brown-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3809272981,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230315_02_trace_brown-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3809272981
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230315_02_trace_brown-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230315_02_trace_brown-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230314_11_trace_blue_5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 370553360,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 03_3-s vs 10-s fixed trace\\Raw data\\20230314_11_trace_blue_5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 370553360
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230315_06_trace_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_06_trace_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230302_12_trace_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 368662542,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230302_12_trace_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 368662542
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230426_10_trace_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230517_05_trace_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230517_05_trace_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230517_03_trace_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 372333350,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230517_03_trace_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 372333350
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230517_03_trace_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3831607984,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230517_03_trace_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3831607984
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230517_03_trace_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230517_03_trace_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230516_10_trace_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 368288694,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230516_10_trace_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 368288694
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230516_10_trace_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3774630708,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230516_10_trace_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3774630708
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230516_10_trace_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230516_10_trace_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230516_08_trace_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 369784882,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230516_08_trace_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 369784882
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230516_08_trace_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3801476167,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230516_08_trace_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3801476167
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230516_08_trace_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230516_08_trace_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230516_01_trace_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 371367838,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230516_01_trace_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 371367838
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230516_01_trace_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3800051364,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230516_01_trace_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3800051364
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230516_01_trace_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230516_01_trace_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230803_12_trace_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 370446364,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230803_12_trace_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 370446364
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230803_12_trace_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3800933000,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230803_12_trace_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3800933000
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230803_12_trace_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230803_12_trace_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230803_07_trace_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 365758381,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230803_07_trace_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 365758381
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230803_07_trace_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3779705617,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230803_07_trace_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3779705617
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230803_07_trace_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230803_07_trace_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230803_02_trace_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 370008769,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230803_02_trace_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 370008769
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230803_02_trace_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3799453576,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230803_02_trace_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3799453576
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230803_02_trace_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230803_02_trace_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230802_09_trace_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 367610686,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230802_09_trace_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 367610686
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230802_09_trace_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3743310639,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230802_09_trace_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3743310639
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230802_09_trace_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230802_09_trace_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230802_08_trace_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 369817953,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230802_08_trace_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 369817953
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230802_08_trace_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3811955602,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230802_08_trace_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3811955602
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230802_08_trace_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230802_08_trace_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230802_03_trace_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 369989155,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230802_03_trace_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 369989155
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230802_03_trace_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3782446082,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230802_03_trace_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3782446082
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230802_03_trace_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230802_03_trace_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230519_11_trace_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 371957493,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230519_11_trace_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 371957493
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230519_11_trace_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3823728258,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230519_11_trace_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3823728258
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230519_11_trace_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230519_11_trace_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230519_04_trace_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 369682239,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230519_04_trace_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 369682239
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230519_04_trace_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3786230655,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230519_04_trace_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3786230655
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230519_04_trace_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230519_04_trace_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230518_12_trace_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 368932160,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230518_12_trace_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 368932160
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230518_12_trace_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3771581168,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230518_12_trace_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3771581168
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230518_12_trace_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230518_12_trace_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230518_05_trace_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 369003482,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230518_05_trace_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 369003482
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230518_05_trace_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3785065008,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230518_05_trace_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3785065008
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230518_05_trace_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230518_05_trace_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230518_02_trace_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 369306202,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230518_02_trace_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 369306202
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230518_02_trace_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3786003969,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230518_02_trace_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3786003969
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230518_02_trace_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230518_02_trace_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230517_12_trace_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 373698211,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230517_12_trace_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 373698211
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230517_12_trace_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3860529202,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230517_12_trace_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3860529202
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230517_12_trace_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230517_12_trace_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230517_05_trace_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 368270921,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230517_05_trace_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 368270921
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230517_05_trace_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3784046291,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 05 & 08_Fixed 3-s trace with Puromycin (5 mg per L)\\Raw data\\20230517_05_trace_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3784046291
+        }
+      ],
+      "size_equal_candidates": 1
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230228_05_control_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 368930395,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_05_control_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 368930395
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_05_control_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 368930395
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230228_05_control_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3802242952,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_05_control_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3802242952
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_05_control_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3802242952
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230228_05_control_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_05_control_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_05_control_orange-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230228_02_control_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 368222023,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_02_control_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 368222023
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_02_control_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 368222023
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230228_02_control_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3785801194,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_02_control_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3785801194
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_02_control_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3785801194
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230228_02_control_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_02_control_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_02_control_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230227_06_control_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 367256896,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230227_06_control_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 367256896
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230227_06_control_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 367256896
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230227_06_control_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3790974270,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230227_06_control_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3790974270
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230227_06_control_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3790974270
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230227_06_control_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230227_06_control_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230227_06_control_brown-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230227_03_control_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 372048420,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230227_03_control_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 372048420
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230227_03_control_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 372048420
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230227_03_control_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3787956184,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230227_03_control_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3787956184
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230227_03_control_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3787956184
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230227_03_control_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230227_03_control_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230227_03_control_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230315_10_control_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 368388862,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_10_control_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 368388862
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_10_control_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 368388862
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230315_10_control_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3808565921,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_10_control_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3808565921
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_10_control_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3808565921
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230315_10_control_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_10_control_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_10_control_brown-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230315_11_control_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 366750424,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_11_control_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 366750424
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_11_control_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 366750424
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230315_11_control_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3788165592,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_11_control_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3788165592
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_11_control_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3788165592
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230315_05_control_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 370967577,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_05_control_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 370967577
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_05_control_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 370967577
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230315_05_control_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3802578909,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_05_control_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3802578909
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_05_control_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3802578909
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230315_05_control_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_05_control_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_05_control_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230315_08_control_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 370219137,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_08_control_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 370219137
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_08_control_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 370219137
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230315_08_control_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3819842422,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_08_control_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3819842422
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_08_control_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3819842422
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230315_08_control_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_08_control_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230315_08_control_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230302_09_control_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 366719222,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230302_09_control_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 366719222
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230302_09_control_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 366719222
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230302_09_control_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3771287179,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230302_09_control_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3771287179
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230302_09_control_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3771287179
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230302_09_control_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230302_09_control_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230302_09_control_orange-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230302_08_control_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 369666824,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230302_08_control_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 369666824
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230302_08_control_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 369666824
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230302_08_control_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3808444884,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230302_08_control_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3808444884
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230302_08_control_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3808444884
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230302_08_control_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230302_08_control_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230302_08_control_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230301_10_control_brown-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 365658438,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_10_control_brown-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 365658438
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_10_control_brown-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 365658438
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230301_10_control_brown-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3762374297,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_10_control_brown-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3762374297
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_10_control_brown-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3762374297
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230301_10_control_brown-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_10_control_brown-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_10_control_brown-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230301_07_control_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 371302243,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_07_control_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 371302243
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_07_control_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 371302243
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230301_07_control_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3827935627,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_07_control_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3827935627
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_07_control_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3827935627
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230301_07_control_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_07_control_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_07_control_blue-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230301_01_control_orange-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 371842742,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_01_control_orange-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 371842742
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_01_control_orange-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 371842742
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230301_01_control_orange-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3803194582,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_01_control_orange-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3803194582
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_01_control_orange-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3803194582
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230301_01_control_orange-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_01_control_orange-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_01_control_orange-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230301_04_control_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 369777877,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_04_control_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 369777877
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_04_control_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 369777877
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230301_04_control_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3802130720,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_04_control_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3802130720
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_04_control_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3802130720
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230301_04_control_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_04_control_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230301_04_control_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230228_11_control_blue-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 370999937,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_11_control_blue-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 370999937
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_11_control_blue-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 370999937
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230228_11_control_blue-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3816980025,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_11_control_blue-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3816980025
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_11_control_blue-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3816980025
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230228_11_control_blue-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_11_control_blue-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_11_control_blue-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230228_08_control_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 374501021,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_08_control_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 374501021
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_08_control_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 374501021
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230228_08_control_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3833583634,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_08_control_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3833583634
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_08_control_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3833583634
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\all3sTtrace\\20230228_08_control_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_08_control_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2023 02-03_Fixed vs increasing trace (3 s)\\Raw data\\20230228_08_control_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221123_07_control_blue-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 369229788,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_07_control_blue-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 369229788
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_07_control_blue-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 369229788
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221123_07_control_blue-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3808322660,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_07_control_blue-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3808322660
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_07_control_blue-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3808322660
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221123_07_control_blue-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_07_control_blue-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_07_control_blue-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221123_08_delay_black-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 367934159,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_08_delay_black-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 367934159
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_08_delay_black-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 367934159
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221123_08_delay_black-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3795035545,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_08_delay_black-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3795035545
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_08_delay_black-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3795035545
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221123_08_delay_black-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_08_delay_black-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_08_delay_black-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240618_02_delay_brown-3_mitfaMinusMinus,elavl3GCaMP6f_6dpf_cam.txt",
+      "bytes": 425102350,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240618_02_delay_brown-3_mitfaMinusMinus,elavl3GCaMP6f_6dpf_mp tail tracking.txt",
+      "bytes": 4347200439,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240618_02_delay_brown-3_mitfaMinusMinus,elavl3GCaMP6f_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240613_02_delay_brown-1_mitfaMinusMinus,elavl3GCaMP6f_5dpf_cam.txt",
+      "bytes": 424683334,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221124_07_delay_blue-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_cam.txt",
+      "bytes": 368186932,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221124_07_delay_blue-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_cam.txt",
+          "bytes": 368186932
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221124_07_delay_blue-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_cam.txt",
+          "bytes": 368186932
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240618_01_control_orange-3_mitfaMinusMinus,elavl3GCaMP6f_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240613_02_delay_brown-1_mitfaMinusMinus,elavl3GCaMP6f_5dpf_mp tail tracking.txt",
+      "bytes": 4359362890,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221124_07_delay_blue-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_mp tail tracking.txt",
+      "bytes": 3793024341,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221124_07_delay_blue-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_mp tail tracking.txt",
+          "bytes": 3793024341
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221124_07_delay_blue-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_mp tail tracking.txt",
+          "bytes": 3793024341
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221124_07_delay_blue-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221124_07_delay_blue-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221124_07_delay_blue-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240613_01_control_orange-1_mitfaMinusMinus,elavl3GCaMP6f_5dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240612_07_control_blue-1_mitfaMinusMinus,elavl3GCaMP6f_7dpf_mp tail tracking.txt",
+      "bytes": 4366450582,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240613_02_delay_brown-1_mitfaMinusMinus,elavl3GCaMP6f_5dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240612_08_delay_black-1_mitfaMinusMinus,elavl3GCaMP6f_7dpf_cam.txt",
+      "bytes": 422832053,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240612_08_delay_black-1_mitfaMinusMinus,elavl3GCaMP6f_7dpf_mp tail tracking.txt",
+      "bytes": 4333238704,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221124_09_control_orange-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_cam.txt",
+      "bytes": 373758046,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221124_09_control_orange-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_cam.txt",
+          "bytes": 373758046
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221124_09_control_orange-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_cam.txt",
+          "bytes": 373758046
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221124_09_control_orange-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_mp tail tracking.txt",
+      "bytes": 3815076158,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221124_09_control_orange-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_mp tail tracking.txt",
+          "bytes": 3815076158
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221124_09_control_orange-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_mp tail tracking.txt",
+          "bytes": 3815076158
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240612_07_control_blue-1_mitfaMinusMinus,elavl3GCaMP6f_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240612_08_delay_black-1_mitfaMinusMinus,elavl3GCaMP6f_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240610_07_delay_blue-1_mitfaMinusMinus,elavl3GCaMP6f_5dpf_cam.txt",
+      "bytes": 425026372,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240610_07_delay_blue-1_mitfaMinusMinus,elavl3GCaMP6f_5dpf_mp tail tracking.txt",
+      "bytes": 4354871478,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240611_05_control_orange-1_mitfaMinusMinus,elavl3GCaMP6f_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221124_09_control_orange-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221124_09_control_orange-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221124_09_control_orange-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221124_10_delay_brown-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_cam.txt",
+      "bytes": 371003275,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221124_10_delay_brown-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_cam.txt",
+          "bytes": 371003275
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221124_10_delay_brown-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_cam.txt",
+          "bytes": 371003275
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221124_10_delay_brown-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_mp tail tracking.txt",
+      "bytes": 3791180439,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221124_10_delay_brown-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_mp tail tracking.txt",
+          "bytes": 3791180439
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221124_10_delay_brown-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_mp tail tracking.txt",
+          "bytes": 3791180439
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240610_08_control_black-1_mitfaMinusMinus,elavl3GCaMP6f_5dpf_mp tail tracking.txt",
+      "bytes": 4321112358,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240610_07_delay_blue-1_mitfaMinusMinus,elavl3GCaMP6f_5dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240607_01_delay_orange-1_mitfaMinusMinus,elavl3GCaMP6f_5dpf_mp tail tracking.txt",
+      "bytes": 4332961771,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221124_10_delay_brown-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221124_10_delay_brown-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221124_10_delay_brown-7_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240610_08_control_black-1_mitfaMinusMinus,elavl3GCaMP6f_5dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240607_01_delay_orange-1_mitfaMinusMinus,elavl3GCaMP6f_5dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240703_10_delay_brown-5_mitfaMinusMinus,elavl3GCaMP6f_6dpf_cam.txt",
+      "bytes": 421754043,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240703_10_delay_brown-5_mitfaMinusMinus,elavl3GCaMP6f_6dpf_mp tail tracking.txt",
+      "bytes": 4359678311,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240607_02_control_brown-1_mitfaMinusMinus,elavl3GCaMP6f_5dpf_mp tail tracking.txt",
+      "bytes": 4332737104,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221115_04_delay_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 368362711,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221115_04_delay_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 368362711
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221115_04_delay_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 368362711
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240607_02_control_brown-1_mitfaMinusMinus,elavl3GCaMP6f_5dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221115_04_delay_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3801488037,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221115_04_delay_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3801488037
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221115_04_delay_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3801488037
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240703_10_delay_brown-5_mitfaMinusMinus,elavl3GCaMP6f_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240703_08_delay_black-4_mitfaMinusMinus,elavl3GCaMP6f_6dpf_cam.txt",
+      "bytes": 420110441,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240703_08_delay_black-4_mitfaMinusMinus,elavl3GCaMP6f_6dpf_mp tail tracking.txt",
+      "bytes": 4292983431,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221115_04_delay_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221115_04_delay_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221115_04_delay_black-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221115_07_delay_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 368066302,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221115_07_delay_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 368066302
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221115_07_delay_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 368066302
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221115_07_delay_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3793020650,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221115_07_delay_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3793020650
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221115_07_delay_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3793020650
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240703_09_control_orange-4_mitfaMinusMinus,elavl3GCaMP6f_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240703_07_control_blue-4_mitfaMinusMinus,elavl3GCaMP6f_6dpf_mp tail tracking.txt",
+      "bytes": 4430058256,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240703_08_delay_black-4_mitfaMinusMinus,elavl3GCaMP6f_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240702_06_delay_brown-4_mitfaMinusMinus,elavl3GCaMP6f_5dpf_cam.txt",
+      "bytes": 420170739,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221115_07_delay_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221115_07_delay_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221115_07_delay_blue-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221115_09_control_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 366662162,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221115_09_control_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 366662162
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221115_09_control_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 366662162
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221115_09_control_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3779696579,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221115_09_control_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3779696579
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221115_09_control_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3779696579
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240702_06_delay_brown-4_mitfaMinusMinus,elavl3GCaMP6f_5dpf_mp tail tracking.txt",
+      "bytes": 4314854580,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240703_07_control_blue-4_mitfaMinusMinus,elavl3GCaMP6f_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221115_09_control_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221115_09_control_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221115_09_control_orange-1_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221116_02_control_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 368739181,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221116_02_control_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 368739181
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221116_02_control_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 368739181
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221116_02_control_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3793741679,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221116_02_control_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3793741679
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221116_02_control_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3793741679
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240702_06_delay_brown-4_mitfaMinusMinus,elavl3GCaMP6f_5dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240702_01_delay_orange-4_mitfaMinusMinus,elavl3GCaMP6f_5dpf_mp tail tracking.txt",
+      "bytes": 4364538557,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221116_02_control_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6462,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221116_02_control_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6462
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221116_02_control_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6462
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240702_01_delay_orange-4_mitfaMinusMinus,elavl3GCaMP6f_5dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240626_02_delay_brown-1_mitfaMinusMinus,elavl3GCaMP6f_7dpf_cam.txt",
+      "bytes": 426638243,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240626_02_delay_brown-1_mitfaMinusMinus,elavl3GCaMP6f_7dpf_mp tail tracking.txt",
+      "bytes": 4395908794,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240702_05_control_orange-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240702_02_control_brown-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_mp tail tracking.txt",
+      "bytes": 4337722052,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221116_06_delay_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 368916775,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221116_06_delay_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 368916775
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221116_06_delay_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 368916775
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221116_06_delay_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3823113386,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221116_06_delay_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3823113386
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221116_06_delay_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3823113386
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240702_02_control_brown-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221116_06_delay_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221116_06_delay_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221116_06_delay_brown-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240626_02_delay_brown-1_mitfaMinusMinus,elavl3GCaMP6f_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240625_07_delay_blue-4_mitfaMinusMinus,elavl3GCaMP6f_6dpf_cam.txt",
+      "bytes": 430678920,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240625_07_delay_blue-4_mitfaMinusMinus,elavl3GCaMP6f_6dpf_mp tail tracking.txt",
+      "bytes": 4386442294,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221116_12_delay_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 371932226,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221116_12_delay_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 371932226
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221116_12_delay_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 371932226
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221116_12_delay_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3833029079,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221116_12_delay_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3833029079
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221116_12_delay_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3833029079
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240626_01_control_orange-4_mitfaMinusMinus,elavl3GCaMP6f_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240625_08_control_black-2_mitfaMinusMinus,elavl3GCaMP6f_6dpf_mp tail tracking.txt",
+      "bytes": 4391749740,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240625_07_delay_blue-4_mitfaMinusMinus,elavl3GCaMP6f_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240625_03_delay_blue-3_mitfaMinusMinus,elavl3GCaMP6f_6dpf_cam.txt",
+      "bytes": 426709449,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240625_03_delay_blue-3_mitfaMinusMinus,elavl3GCaMP6f_6dpf_mp tail tracking.txt",
+      "bytes": 4353593610,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221116_12_delay_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221116_12_delay_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221116_12_delay_black-2_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240625_08_control_black-2_mitfaMinusMinus,elavl3GCaMP6f_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240625_04_control_black-3_mitfaMinusMinus,elavl3GCaMP6f_6dpf_mp tail tracking.txt",
+      "bytes": 4347744943,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240625_03_delay_blue-3_mitfaMinusMinus,elavl3GCaMP6f_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240624_05_delay_orange-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_mp tail tracking.txt",
+      "bytes": 4308613588,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221117_04_control_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_cam.txt",
+      "bytes": 371145677,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221117_04_control_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_cam.txt",
+          "bytes": 371145677
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221117_04_control_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_cam.txt",
+          "bytes": 371145677
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221117_04_control_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_mp tail tracking.txt",
+      "bytes": 3829371880,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221117_04_control_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_mp tail tracking.txt",
+          "bytes": 3829371880
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221117_04_control_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_mp tail tracking.txt",
+          "bytes": 3829371880
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240625_04_control_black-3_mitfaMinusMinus,elavl3GCaMP6f_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240624_03_control_blue-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240624_06_control_brown-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_mp tail tracking.txt",
+      "bytes": 4385902863,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240624_05_delay_orange-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240624_04_delay_black-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_cam.txt",
+      "bytes": 426500743,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221117_04_control_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221117_04_control_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221117_04_control_black-3_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_8dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240624_04_delay_black-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_mp tail tracking.txt",
+      "bytes": 4350563096,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240624_06_control_brown-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240624_03_control_blue-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_mp tail tracking.txt",
+      "bytes": 4331191716,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221118_03_control_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_9dpf_cam.txt",
+      "bytes": 371403881,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221118_03_control_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_9dpf_cam.txt",
+          "bytes": 371403881
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221118_03_control_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_9dpf_cam.txt",
+          "bytes": 371403881
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221118_03_control_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_9dpf_mp tail tracking.txt",
+      "bytes": 3835751334,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221118_03_control_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_9dpf_mp tail tracking.txt",
+          "bytes": 3835751334
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221118_03_control_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_9dpf_mp tail tracking.txt",
+          "bytes": 3835751334
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240624_04_delay_black-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240621_03_delay_blue-2_mitfaMinusMinus,elavl3GCaMP6f_7dpf_cam.txt",
+      "bytes": 426196138,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240621_03_delay_blue-2_mitfaMinusMinus,elavl3GCaMP6f_7dpf_mp tail tracking.txt",
+      "bytes": 4340563077,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221118_03_control_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_9dpf_stim control.txt",
+      "bytes": 6462,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221118_03_control_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_9dpf_stim control.txt",
+          "bytes": 6462
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221118_03_control_blue-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_9dpf_stim control.txt",
+          "bytes": 6462
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221118_04_delay_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_9dpf_cam.txt",
+      "bytes": 366232465,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221118_04_delay_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_9dpf_cam.txt",
+          "bytes": 366232465
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221118_04_delay_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_9dpf_cam.txt",
+          "bytes": 366232465
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221118_04_delay_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_9dpf_mp tail tracking.txt",
+      "bytes": 3767468388,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221118_04_delay_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_9dpf_mp tail tracking.txt",
+          "bytes": 3767468388
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221118_04_delay_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_9dpf_mp tail tracking.txt",
+          "bytes": 3767468388
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240620_06_control_brown-2_mitfaMinusMinus,elavl3GCaMP6f_6dpf_mp tail tracking.txt",
+      "bytes": 4387313965,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240621_03_delay_blue-2_mitfaMinusMinus,elavl3GCaMP6f_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221118_04_delay_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_9dpf_stim control.txt",
+      "bytes": 6462,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221118_04_delay_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_9dpf_stim control.txt",
+          "bytes": 6462
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221118_04_delay_black-4_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_9dpf_stim control.txt",
+          "bytes": 6462
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240620_05_delay_orange-2_mitfaMinusMinus,elavl3GCaMP6f_6dpf_mp tail tracking.txt",
+      "bytes": 4400643866,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240620_06_control_brown-2_mitfaMinusMinus,elavl3GCaMP6f_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240618_07_control_blue-2_mitfaMinusMinus,elavl3GCaMP6f_6dpf_mp tail tracking.txt",
+      "bytes": 4372084205,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221122_03_delay_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 370499352,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_03_delay_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 370499352
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_03_delay_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 370499352
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240620_05_delay_orange-2_mitfaMinusMinus,elavl3GCaMP6f_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221122_03_delay_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3767934992,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_03_delay_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3767934992
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_03_delay_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3767934992
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240618_08_delay_black-2_mitfaMinusMinus,elavl3GCaMP6f_6dpf_cam.txt",
+      "bytes": 428331247,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240618_08_delay_black-2_mitfaMinusMinus,elavl3GCaMP6f_6dpf_mp tail tracking.txt",
+      "bytes": 4375880064,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240618_07_control_blue-2_mitfaMinusMinus,elavl3GCaMP6f_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221122_03_delay_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6460,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_03_delay_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6460
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_03_delay_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6460
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240618_08_delay_black-2_mitfaMinusMinus,elavl3GCaMP6f_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221122_05_control_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 373537803,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_05_control_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 373537803
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_05_control_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 373537803
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221122_05_control_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3815857064,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_05_control_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3815857064
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_05_control_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3815857064
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221122_05_control_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_05_control_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_05_control_orange-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221122_06_delay_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 367030651,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_06_delay_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 367030651
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_06_delay_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 367030651
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221122_06_delay_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3770751790,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_06_delay_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3770751790
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_06_delay_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3770751790
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221122_06_delay_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_06_delay_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_06_delay_brown-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221122_08_control_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 367687410,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_08_control_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 367687410
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_08_control_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 367687410
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221122_08_control_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3778213131,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_08_control_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3778213131
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_08_control_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3778213131
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221122_08_control_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_08_control_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_08_control_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221122_11_control_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 368946391,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_11_control_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 368946391
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_11_control_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 368946391
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221122_11_control_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3768539364,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_11_control_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3768539364
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_11_control_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3768539364
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221122_11_control_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_11_control_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_11_control_blue-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221122_12_delay_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+      "bytes": 366542255,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_12_delay_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 366542255
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_12_delay_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_cam.txt",
+          "bytes": 366542255
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221122_12_delay_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+      "bytes": 3764965466,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_12_delay_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3764965466
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_12_delay_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_mp tail tracking.txt",
+          "bytes": 3764965466
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221122_12_delay_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_12_delay_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221122_12_delay_black-5_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_6dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221123_01_control_orange-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 371000189,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_01_control_orange-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 371000189
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_01_control_orange-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 371000189
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221123_01_control_orange-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3818938535,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_01_control_orange-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3818938535
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_01_control_orange-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3818938535
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221123_01_control_orange-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6462,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_01_control_orange-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6462
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_01_control_orange-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6462
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221123_02_delay_brown-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 367235900,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_02_delay_brown-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 367235900
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_02_delay_brown-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 367235900
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221123_02_delay_brown-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3753648734,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_02_delay_brown-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3753648734
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_02_delay_brown-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3753648734
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221123_02_delay_brown-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6464,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_02_delay_brown-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_02_delay_brown-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6464
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221123_04_control_black-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+      "bytes": 368908098,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_04_control_black-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 368908098
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_04_control_black-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_cam.txt",
+          "bytes": 368908098
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221123_04_control_black-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+      "bytes": 3781182905,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_04_control_black-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3781182905
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_04_control_black-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_mp tail tracking.txt",
+          "bytes": 3781182905
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20221123_04_control_black-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+      "bytes": 6462,
+      "pc_candidates": [
+        {
+          "path": "D:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_04_control_black-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6462
+        },
+        {
+          "path": "G:\\2022 11_Basic delay and (increasing) trace CC paradigm\\Raw data\\20221123_04_control_black-6_mitfaMinusMinus,elavl3GFF,10UASGCaMP6fEF05_7dpf_stim control.txt",
+          "bytes": 6462
+        }
+      ],
+      "size_equal_candidates": 2
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240607_01_delay_orange-1_mitfaMinusMinus,elavl3GCaMP6f_5dpf_cam.txt",
+      "bytes": 424212846,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240607_02_control_brown-1_mitfaMinusMinus,elavl3GCaMP6f_5dpf_cam.txt",
+      "bytes": 424735956,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240610_08_control_black-1_mitfaMinusMinus,elavl3GCaMP6f_5dpf_cam.txt",
+      "bytes": 421969157,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240612_07_control_blue-1_mitfaMinusMinus,elavl3GCaMP6f_7dpf_cam.txt",
+      "bytes": 426313252,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240613_01_control_orange-1_mitfaMinusMinus,elavl3GCaMP6f_5dpf_cam.txt",
+      "bytes": 426189426,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240613_01_control_orange-1_mitfaMinusMinus,elavl3GCaMP6f_5dpf_mp tail tracking.txt",
+      "bytes": 4355337151,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240618_01_control_orange-3_mitfaMinusMinus,elavl3GCaMP6f_6dpf_cam.txt",
+      "bytes": 421861788,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240618_01_control_orange-3_mitfaMinusMinus,elavl3GCaMP6f_6dpf_mp tail tracking.txt",
+      "bytes": 4334950214,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240618_07_control_blue-2_mitfaMinusMinus,elavl3GCaMP6f_6dpf_cam.txt",
+      "bytes": 425054418,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240620_05_delay_orange-2_mitfaMinusMinus,elavl3GCaMP6f_6dpf_cam.txt",
+      "bytes": 428547712,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240620_06_control_brown-2_mitfaMinusMinus,elavl3GCaMP6f_6dpf_cam.txt",
+      "bytes": 425017133,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240624_03_control_blue-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_cam.txt",
+      "bytes": 426951654,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240624_03_control_blue-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_stim control_original.txt",
+      "bytes": 6487,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240624_05_delay_orange-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_cam.txt",
+      "bytes": 424967294,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240624_06_control_brown-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_cam.txt",
+      "bytes": 428378227,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240625_04_control_black-3_mitfaMinusMinus,elavl3GCaMP6f_6dpf_cam.txt",
+      "bytes": 426286986,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240625_08_control_black-2_mitfaMinusMinus,elavl3GCaMP6f_6dpf_cam.txt",
+      "bytes": 428867032,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240626_01_control_orange-4_mitfaMinusMinus,elavl3GCaMP6f_7dpf_cam.txt",
+      "bytes": 426879182,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240626_01_control_orange-4_mitfaMinusMinus,elavl3GCaMP6f_7dpf_mp tail tracking.txt",
+      "bytes": 4321085105,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240702_01_delay_orange-4_mitfaMinusMinus,elavl3GCaMP6f_5dpf_cam.txt",
+      "bytes": 426478466,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240702_02_control_brown-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_cam.txt",
+      "bytes": 425195272,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240702_05_control_orange-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_cam.txt",
+      "bytes": 421931820,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240702_05_control_orange-3_mitfaMinusMinus,elavl3GCaMP6f_5dpf_mp tail tracking.txt",
+      "bytes": 4308219247,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240703_07_control_blue-4_mitfaMinusMinus,elavl3GCaMP6f_6dpf_cam.txt",
+      "bytes": 428299048,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240703_09_control_orange-4_mitfaMinusMinus,elavl3GCaMP6f_6dpf_cam.txt",
+      "bytes": 425114096,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240703_09_control_orange-4_mitfaMinusMinus,elavl3GCaMP6f_6dpf_mp tail tracking.txt",
+      "bytes": 4376275350,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240611_05_control_orange-1_mitfaMinusMinus,elavl3GCaMP6f_6dpf_cam.txt",
+      "bytes": 426242559,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    },
+    {
+      "j_path": "J:\\Analysis + Paper\\Raw Data\\allDelay\\20240611_05_control_orange-1_mitfaMinusMinus,elavl3GCaMP6f_6dpf_mp tail tracking.txt",
+      "bytes": 4391905335,
+      "pc_candidates": [],
+      "size_equal_candidates": 0
+    }
+  ]
+}

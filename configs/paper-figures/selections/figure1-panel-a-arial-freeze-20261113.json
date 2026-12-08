@@ -1,0 +1,48 @@
+{
+  "figure_id": "fig1",
+  "panel_ids": [
+    "A"
+  ],
+  "status": "accepted scoped freeze",
+  "revision": "Arial preparation and illumination schematic",
+  "date": "2026-11-13",
+  "freeze_manifest": {
+    "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-a/versions/2026-11-13-arial-as-assembled-freeze/freeze.json",
+    "sha256": "cae6e1416ec8e803eaf803a7810c028f0c0b967d083d100ebb48ca9564ab61f2"
+  },
+  "exports": [
+    {
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-a/versions/2026-11-13-arial-as-assembled-freeze/frozen-candidate.svg",
+      "sha256": "9b7430d694837b6bec8533adc31bc3d0d5d0e9165fb39808f2bc4016989d1459"
+    },
+    {
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-a/versions/2026-11-13-arial-as-assembled-freeze/figure.html",
+      "sha256": "ee09e60ff896cde09724884e528f371114c2a9d344eb9b19fa90ac29d7667817"
+    },
+    {
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-a/versions/2026-11-13-arial-as-assembled-freeze/legend.md",
+      "sha256": "caa39a57766d7a67035041686091ce33abebf639f9bdce2f22979b0b5d6d9318"
+    }
+  ],
+  "parent_assembly": {
+    "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/figure.svg",
+    "sha256": "95d8371e7fd8bca346d4c057e7f56d1ba2ee08a930df567fd24ffd1e036eabac"
+  },
+  "parent_review": {
+    "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-trace3-linked-deh-20261112/figure.html",
+    "sha256": "29b67f71d974859ec003201e274d80c8088bf9a0fde00beb05b7cf844dd15a52"
+  },
+  "as_assembled_source": {
+    "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-a/versions/2026-11-13-arial-as-assembled-freeze/as-assembled-source.svg",
+    "sha256": "83a626977b0205768016a08e27d1238d8169cac501a62fa284bb7e9fc825418b"
+  },
+  "previous_scoped_science": {
+    "path": "configs/paper-figures/selections/figure1-freeze.json",
+    "sha256": "201184d22419ef0bcd9de30837097eb3618bc9c6dde7a151aa02b4ac9865fea3"
+  },
+  "placement_and_consistency": {
+    "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-a/versions/2026-11-13-arial-as-assembled-freeze/source-and-placement.json",
+    "sha256": "d0ba561920a2295728fec3db868d1057bf2e2336adf5af3ece283211c1b801b8"
+  },
+  "whole_figure_frozen": false
+}

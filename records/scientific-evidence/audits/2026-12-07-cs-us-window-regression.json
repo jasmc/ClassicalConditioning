@@ -1,0 +1,234 @@
+{
+  "policy": "logged-paired-us-matched-unpaired-100ms-and-0ms-v1",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "command": [
+    "scripts/workflows/metrics/verify_cs_us_policy.py",
+    "F:/Analysis + Paper/Digested Data/behavioral-reanalysis-review-20261204/sentinels"
+  ],
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "pyarrow": "21.0.0"
+  },
+  "source_sha256": {
+    "scripts\\workflows\\metrics\\verify_cs_us_policy.py": "c90718ff7eafcd0b2a4702390d65401628b6e8f6f6c9762ba1be25a16930118e",
+    "uv.lock": "e5527387fedc03f5a262b210ef828f3b8112f449d30e662f86b3dd12ddd7acce",
+    "src\\classical_conditioning\\analysis\\cs_us_windows.py": "a78a43a9fcde534a1958752943960ce58c5925a0e98bc7ea7fd8aa4411830438",
+    "src\\classical_conditioning\\analysis\\trial_outcomes.py": "19c0f5e375d4f7bdf83027f25aa205bea09098aa6a7f0f5b4f3f1d94b8f9b8cc",
+    "src\\classical_conditioning\\preprocessing\\frame_clock.py": "3ea98ae26e7585e99beec822c07d49221b4b8cca87438fd684d13d1eb2d6267c",
+    "src\\classical_conditioning\\preprocessing\\bout_detector.py": "60630b5531cec1685084478f8f1e2df4f78e743d1013cc55be7ad73d56b1f04e",
+    "src\\classical_conditioning\\config\\reviewed_cs_us_pairs.json": "658b7c37e4348285c4085a96d43c130ef8b3ce3d1d0a22967b6e7d43f28b771e"
+  },
+  "cases": [
+    {
+      "recording": "20221115_07",
+      "experiment": "allDelay",
+      "bindings": {
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20221115_07\\routine-runner.json": "849d3ac7d673413331e81b108b5f0078b681761001ce8d26be299cd49eb96e84",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20221115_07\\processed\\Metadata\\20221115_07_grid700-preprocess_complete.json": "46969630008e823398a9387f68a2030dd696bbee8f5b18d4b422adbc8e0efe5f",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20221115_07\\processed\\Metadata\\20221115_07_candidate-grid700_complete.json": "a14cb4c7c0f63cf10a8371e4b71df92575892c7493f3904330fd22478df5770d",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20221115_07\\processed\\Metadata\\20221115_07_movement-candidate-grid700_complete.json": "90031a4539a88abf08d63b71bea1f6f31f3e88431072f458fcc7c72b7f6c8ff8",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20221115_07\\processed\\Processed data\\20221115_07\\stimulus_events.parquet": "e10923da86619eb1a4cdd09a9448e5ec7e16cbd814350fe0a242fc595449b24c",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20221115_07\\processed\\Quality checks\\20221115_07\\candidate-grid700_activity_summary.json": "69114067363bfb885cf90ed0dd1139ca73de5133352b57b87fb54f6cfbc08fb1",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20221115_07\\processed\\Processed data\\20221115_07\\frame_activity_candidates-grid700.parquet": "9b55ecfe53e1413651058acd522f9ac792f3a85dd63f778f99371a294bc5b68c",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20221115_07\\processed\\Processed data\\20221115_07\\movement_state_candidates-grid700.parquet": "d17ffeb7863225601ef96996693c850e922590eca40ed26dd47bf07265134887"
+      },
+      "comparisons": [
+        {
+          "cs": 10,
+          "margin_ms": 100,
+          "latency_ms": 9000,
+          "arithmetic_ratio": 1.0152661981039128,
+          "log_median_difference": 0.012339875720926763,
+          "baseline_finite_samples": 1881.0,
+          "response_finite_samples": 1000.0
+        },
+        {
+          "cs": 10,
+          "margin_ms": 0,
+          "latency_ms": 9000,
+          "arithmetic_ratio": 1.0152661981039128,
+          "log_median_difference": 0.012339875720926763,
+          "baseline_finite_samples": 1881.0,
+          "response_finite_samples": 1000.0
+        },
+        {
+          "cs": 15,
+          "margin_ms": 100,
+          "latency_ms": 8998,
+          "arithmetic_ratio": 0.9739415221725383,
+          "log_median_difference": -0.05412124163462506,
+          "baseline_finite_samples": 2232.0,
+          "response_finite_samples": 1187.0
+        },
+        {
+          "cs": 15,
+          "margin_ms": 0,
+          "latency_ms": 8998,
+          "arithmetic_ratio": 0.9739415221725383,
+          "log_median_difference": -0.05412124163462506,
+          "baseline_finite_samples": 2232.0,
+          "response_finite_samples": 1187.0
+        },
+        {
+          "cs": 25,
+          "margin_ms": 100,
+          "latency_ms": 9000,
+          "arithmetic_ratio": 0.9833009168442773,
+          "log_median_difference": -0.022582545358704742,
+          "baseline_finite_samples": 3980.0,
+          "response_finite_samples": 1650.0
+        },
+        {
+          "cs": 25,
+          "margin_ms": 0,
+          "latency_ms": 9000,
+          "arithmetic_ratio": 0.9833009168442773,
+          "log_median_difference": -0.022582545358704742,
+          "baseline_finite_samples": 3980.0,
+          "response_finite_samples": 1650.0
+        }
+      ]
+    },
+    {
+      "recording": "20230419_10",
+      "experiment": "all3sTrace",
+      "bindings": {
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20230419_10\\routine-runner.json": "f1c8b9598796e610bd3fadbc9ef03492dbd35b2fe94ff208a5dc1bf890e51233",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20230419_10\\processed\\Metadata\\20230419_10_grid700-preprocess_complete.json": "2183de7776a9c0857f5487fc500fa3e247027c5f3fa8d6fcb9f2066006b90345",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20230419_10\\processed\\Metadata\\20230419_10_candidate-grid700_complete.json": "15b901d2ed5d2ac6d3748102afca5f98ef4d9b8f10ba41655cc619d9951b8453",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20230419_10\\processed\\Metadata\\20230419_10_movement-candidate-grid700_complete.json": "34b171faee80dd1a7a78271b6a9b80effb1c69678b471bf66bf327a64846bf3f",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20230419_10\\processed\\Processed data\\20230419_10\\stimulus_events.parquet": "bd6c16f4185fd835db6264cc55c3df1abbbfd0554357e7b2e31afa6ed930af76",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20230419_10\\processed\\Quality checks\\20230419_10\\candidate-grid700_activity_summary.json": "a32a935e647472816e9b155ae3cfd295a70c90ffb3ae7875b4d6a03d0ab04cd0",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20230419_10\\processed\\Processed data\\20230419_10\\frame_activity_candidates-grid700.parquet": "195fd5ee3719dbbaec5c6b7f1e72e95a57915a47d1b76c71ae28cce4aebef189",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20230419_10\\processed\\Processed data\\20230419_10\\movement_state_candidates-grid700.parquet": "8a13bfe2232ba26077dce30c1adf27db3a744f75220465ee054453ee1a024f1b"
+      },
+      "comparisons": [
+        {
+          "cs": 10,
+          "margin_ms": 100,
+          "latency_ms": 13000,
+          "arithmetic_ratio": 1.156416469043156,
+          "log_median_difference": 0.2496032107236914,
+          "baseline_finite_samples": 2431.0,
+          "response_finite_samples": 3566.0
+        },
+        {
+          "cs": 10,
+          "margin_ms": 0,
+          "latency_ms": 13000,
+          "arithmetic_ratio": 1.157222571065875,
+          "log_median_difference": 0.2496032107236914,
+          "baseline_finite_samples": 2431.0,
+          "response_finite_samples": 3636.0
+        },
+        {
+          "cs": 15,
+          "margin_ms": 100,
+          "latency_ms": 13019,
+          "arithmetic_ratio": 1.0783457528440308,
+          "log_median_difference": 0.10474461180461248,
+          "baseline_finite_samples": 1287.0,
+          "response_finite_samples": 3811.0
+        },
+        {
+          "cs": 15,
+          "margin_ms": 0,
+          "latency_ms": 13019,
+          "arithmetic_ratio": 1.0783457528440308,
+          "log_median_difference": 0.10474461180461248,
+          "baseline_finite_samples": 1287.0,
+          "response_finite_samples": 3811.0
+        },
+        {
+          "cs": 25,
+          "margin_ms": 100,
+          "latency_ms": 13000,
+          "arithmetic_ratio": 1.0861333539114535,
+          "log_median_difference": 0.1492323288247861,
+          "baseline_finite_samples": 2891.0,
+          "response_finite_samples": 2711.0
+        },
+        {
+          "cs": 25,
+          "margin_ms": 0,
+          "latency_ms": 13000,
+          "arithmetic_ratio": 1.0984391181554272,
+          "log_median_difference": 0.16227379929522412,
+          "baseline_finite_samples": 2907.0,
+          "response_finite_samples": 2851.0
+        }
+      ]
+    },
+    {
+      "recording": "20250715_08",
+      "experiment": "all10sTrace",
+      "bindings": {
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20250715_08\\routine-runner.json": "e8681578bbf1616589228d325b1ad911274890183926d97f4fdae1ab215f756f",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20250715_08\\processed\\Metadata\\20250715_08_grid700-preprocess_complete.json": "2e265fe433182a8d66f6135fd895ed2d8a5c60cd080c5044014b1599d09f76d5",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20250715_08\\processed\\Metadata\\20250715_08_candidate-grid700_complete.json": "d7e138761f827b847fa2a1c35a95e52e9bc37ea114e729c1878ff92c0f61cbe8",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20250715_08\\processed\\Metadata\\20250715_08_movement-candidate-grid700_complete.json": "852e857aaf66ec55e8c3544410cbb8b5bd8288bfc46f3ded98cbd31bf99b5248",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20250715_08\\processed\\Processed data\\20250715_08\\stimulus_events.parquet": "ae93ea9bbe0bd2d36ec75522254d5b3d3f89e92fbc809ef572737be089b88188",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20250715_08\\processed\\Quality checks\\20250715_08\\candidate-grid700_activity_summary.json": "263b105a6ce1eeb08e01f19f85bd8c675dc4413ed04fcb62f3cf529499ca1aeb",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20250715_08\\processed\\Processed data\\20250715_08\\frame_activity_candidates-grid700.parquet": "248ff5460d1f9a324448243a047f22d81f68e69847783fff734e569066359c20",
+        "F:\\Analysis + Paper\\Digested Data\\behavioral-reanalysis-review-20261204\\sentinels\\20250715_08\\processed\\Processed data\\20250715_08\\movement_state_candidates-grid700.parquet": "30f05c1546276537107ae7ecd4c5c3d83b4964297d46edebf9eb9dcb1c60312d"
+      },
+      "comparisons": [
+        {
+          "cs": 10,
+          "margin_ms": 100,
+          "latency_ms": 20000,
+          "arithmetic_ratio": 1.010938960489071,
+          "log_median_difference": 0.023657922048103686,
+          "baseline_finite_samples": 4830.0,
+          "response_finite_samples": 6972.0
+        },
+        {
+          "cs": 10,
+          "margin_ms": 0,
+          "latency_ms": 20000,
+          "arithmetic_ratio": 1.0098450431475963,
+          "log_median_difference": 0.018467995588665076,
+          "baseline_finite_samples": 4900.0,
+          "response_finite_samples": 7112.0
+        },
+        {
+          "cs": 15,
+          "margin_ms": 100,
+          "latency_ms": 19996,
+          "arithmetic_ratio": 1.1800328318381321,
+          "log_median_difference": 0.3187074523919824,
+          "baseline_finite_samples": 4206.0,
+          "response_finite_samples": 4059.0
+        },
+        {
+          "cs": 15,
+          "margin_ms": 0,
+          "latency_ms": 19996,
+          "arithmetic_ratio": 1.1866547823783489,
+          "log_median_difference": 0.3274301261134136,
+          "baseline_finite_samples": 4206.0,
+          "response_finite_samples": 4129.0
+        },
+        {
+          "cs": 25,
+          "margin_ms": 100,
+          "latency_ms": 20000,
+          "arithmetic_ratio": 1.1899118489052758,
+          "log_median_difference": 0.22785527391611815,
+          "baseline_finite_samples": 3365.0,
+          "response_finite_samples": 5846.0
+        },
+        {
+          "cs": 25,
+          "margin_ms": 0,
+          "latency_ms": 20000,
+          "arithmetic_ratio": 1.182859530996623,
+          "log_median_difference": 0.22046717174490293,
+          "baseline_finite_samples": 3435.0,
+          "response_finite_samples": 5916.0
+        }
+      ]
+    }
+  ]
+}

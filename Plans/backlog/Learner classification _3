@@ -1,0 +1,980 @@
+Below is a self-contained research handout designed to transfer the essential scientific context, statistical reasoning, methodological decisions, and unresolved questions into a new ChatGPT conversation.
+
+I have excluded repetitive coding iterations and distinguished the methods we explored from those that are genuinely ready for implementation. I have also identified several statistical problems in our previous implementations that should be corrected before publication.
+
+You can copy the following document into a `.md` file or directly into a new conversation.
+
+# Individual Learner Identification in Larval Zebrafish
+
+## Research context, statistical framework, and methodological development
+
+---
+
+## 1. Research context and objectives
+
+I am a neuroscientist investigating classical conditioning in larval zebrafish. I am preparing a scientific manuscript investigating associative learning, learning dynamics, memory retention, and interindividual behavioral variability.
+
+The experimental paradigm includes:
+
+- **Delay-conditioned fish:** animals exposed to paired conditioned (CS) and unconditioned (US) stimuli.
+- **Control fish:** animals exposed to a control conditioning protocol intended to capture non-associative behavioral changes.
+- **Trace-conditioned fish:** additional experimental conditions to which the methodology may subsequently be extended.
+
+Learning is expressed behaviorally as a reduction in tail movement vigor during the conditioned response (CR) window.
+
+Population-level analyses demonstrate whether conditioning produces behavioral changes at the group level. However, the principal objective of this analysis is different:
+
+**Identify which individual fish exhibit behavioral evidence of associative learning, while accounting for trial-level variability, spontaneous motor activity, habituation, fatigue, and other non-associative processes.**
+
+The broader objective is to develop a statistically defensible, reproducible framework for estimating individual learning strength and, potentially, classifying fish as learners or non-learners.
+
+The existence of genuinely discrete learner and non-learner populations should not be assumed a priori.
+
+---
+
+## 2. Dataset structure
+
+The dataset is organized in long format, with repeated trial-level observations nested within individual fish. Approximately 75–80 fish were discussed, although the exact sample size must be verified.
+
+### Relevant variables
+
+| Variable               | Dataset column        | Description                                     |
+| ---------------------- | --------------------- | ----------------------------------------------- |
+| Individual identifier  | `Fish`                | Unique fish identifier                          |
+| Experimental condition | `Exp.` or `Condition` | Control, Delay, Trace                           |
+| Trial                  | `Trial number`        | Sequential trial index                          |
+| Experimental block     | `Block name`          | Pre-Train, Train 1–5, Test 1–3, etc.            |
+| Baseline vigor         | `Mean 15 s before`    | Spontaneous activity before CS presentation     |
+| Response vigor         | `Mean CR`             | Activity during the conditioned response window |
+| Normalized vigor       | `Normalized vigor`    | Ratio between response and baseline vigor       |
+
+For the Delay experiment, the CR window is 0–9 seconds.
+
+The normalized vigor metric is defined as:
+
+`Normalized vigor = Response vigor / Baseline vigor`
+
+Interpretation:
+
+- NV < 1: behavioral suppression relative to baseline.
+- NV ≈ 1: approximately unchanged activity.
+- NV > 1: increased activity relative to baseline.
+
+Normalized vigor is used extensively for visualization. The statistical models instead use response vigor as the dependent variable and baseline vigor as a covariate.
+
+---
+
+## 3. Existing statistical pipeline
+
+The existing Python analysis is divided into five parts.
+
+| Part   | Purpose                                              |
+| ------ | ---------------------------------------------------- |
+| Part 1 | Data aggregation and loading                         |
+| Part 2 | Data preprocessing and population-level LME analyses |
+| Part 3 | Visualization of trial-by-trial learning dynamics    |
+| Part 4 | Statistical reporting and model diagnostics          |
+| Part 5 | Individual learner identification                    |
+
+The main methodological development concerns Part 5.
+
+### Data preprocessing
+
+The existing pipeline uses:
+
+```
+data['Log_Baseline'] = np.log1p(data[baseline_col])
+data['Log_Response'] = np.log1p(data[response_col])
+```
+
+Trial numbers are centered when estimating temporal slopes.
+
+```
+data['Trial_Centered'] = (
+    data['Trial number'] - data['Trial number'].mean()
+)
+```
+
+The logarithmic transformation is intended to improve residual behavior and accommodate potential multiplicative relationships between baseline and response vigor.
+
+Its adequacy should be evaluated empirically rather than assumed.
+
+---
+
+## 4. Linear mixed-effects models (LMEs)
+
+### Why use LMEs?
+
+Repeated trials from the same fish are not statistically independent.
+
+LMEs distinguish:
+
+- Population-level effects.
+- Interindividual behavioral variability.
+- Within-individual trial-level variability.
+
+The general mathematical formulation is:
+
+$$\
+y_i=X_i\beta+Z_ib_i+\varepsilon_i\
+$$
+
+Where:
+
+- (y_i): observed behavioral responses.
+- (X_i\beta): fixed effects.
+- (Z_ib_i): fish-specific random effects.
+- (\varepsilon_i): residual variability.
+
+Random effects are conventionally modeled as:
+
+$$\
+b_i\sim\mathcal N(0,D)\
+$$
+
+### Fixed effects
+
+In the current experimental context, relevant fixed effects include:
+
+- Baseline vigor.
+- Experimental condition.
+- Trial number or experimental epoch.
+- Condition × Time interaction.
+
+### Random effects
+
+Relevant random effects include:
+
+- Fish-specific intercepts.
+- Fish-specific temporal slopes.
+- Fish-specific changes between experimental epochs.
+
+A representative Python model is:
+
+```
+model = smf.mixedlm(
+    "Log_Response ~ Log_Baseline + Condition * Time",
+    data,
+    groups=data["Fish"],
+    re_formula="~Time"
+)
+```
+
+The random-effects specification allows each fish to exhibit a different intercept and temporal slope.
+
+---
+
+## 5. BLUPs: Best Linear Unbiased Predictors
+
+BLUPs estimate individual random effects conditional on the observed data and model parameters.
+
+Strictly speaking, when variance parameters are estimated from the data, these are empirical BLUPs (EBLUPs).
+
+The mathematical expression is:
+
+$$\
+\widehat b_i=\
+DZ_i^\top V_i^{-1}(y_i-X_i\widehat\beta)\
+$$
+
+Where:
+
+$$\
+V_i=Z_iDZ_i^\top+R_i\
+$$
+
+### Shrinkage and partial pooling
+
+The principal advantage of BLUPs is partial pooling.
+
+Noisy individual estimates are regularized toward the expected population value. The magnitude of shrinkage depends on the estimated between-individual variability, residual variability, and information available for each individual.
+
+Fish with poorly estimated slopes generally experience greater shrinkage.
+
+This potentially improves individual effect estimation compared with fitting an independent regression to every fish.
+
+### Important distinction: BLUP versus total individual effect
+
+A random slope BLUP represents an individual's deviation from its expected population slope.
+
+It is not the complete individual slope.
+
+For a pooled model containing Condition × Time:
+
+$$\
+\theta_i=\
+\beta\_{\mathrm{Time}}\
++\beta\_{\mathrm{Condition:Time}}I\_{\mathrm{Delay},i}\
++b\_{\mathrm{Time},i}\
+$$
+
+For control fish:
+
+$$\
+\theta_i=\beta\_{\mathrm{Time}}+b\_{\mathrm{Time},i}\
+$$
+
+For Delay fish:
+
+$$\
+\theta_i=\
+\beta\_{\mathrm{Time}}\
++\beta\_{\mathrm{Delay:Time}}\
++b\_{\mathrm{Time},i}\
+$$
+
+One critical error in several previous code implementations was that the Condition × Time fixed interaction was omitted when calculating individual total slopes.
+
+This must be corrected if the intended feature is the total individual behavioral effect.
+
+---
+
+## 6. Three behavioral dimensions of learning
+
+The proposed framework characterizes individual learning using three complementary behavioral features.
+
+### Criterion A — Acquisition dynamics
+
+Estimate the slope of baseline-adjusted response vigor across training.
+
+**Experimental window:** Train 1–5.
+
+```
+Log_Response ~ Log_Baseline + Condition * Trial_Centered
+```
+
+Random effects:
+
+```
+re_formula="~Trial_Centered"
+```
+
+Interpretation:
+
+- More negative A: stronger progressive behavioral suppression.
+- A ≈ 0: little systematic temporal change.
+- Positive A: increasing response vigor.
+
+This criterion captures acquisition dynamics, but may miss fish that learn rapidly and subsequently maintain a stable CR.
+
+### Criterion B — Learning outcome
+
+Estimate the change between:
+
+- Last five Pre-Train trials.
+- First five Test 1 trials.
+
+Define:
+
+```
+Epoch = 0  # Pre-Train
+Epoch = 1  # Early Test
+```
+
+Model:
+
+```
+Log_Response ~ Log_Baseline + Condition * Epoch
+```
+
+Random effects:
+
+```
+re_formula="~Epoch"
+```
+
+Interpretation:
+
+- More negative B: stronger suppression following conditioning.
+- B ≈ 0: little change.
+- Positive B: increased response vigor.
+
+Criterion B is arguably the most direct behavioral measure of conditioning outcome among the three proposed features, assuming the early test is an appropriate unreinforced CR probe.
+
+### Criterion C — Recovery or extinction dynamics
+
+Estimate the slope of baseline-adjusted response vigor across testing.
+
+**Experimental window:** Test 1–3.
+
+```
+Log_Response ~ Log_Baseline + Condition * Trial_Centered
+```
+
+Random effects:
+
+```
+re_formula="~Trial_Centered"
+```
+
+Interpretation:
+
+- Positive C: recovery of response vigor.
+- C ≈ 0: stable behavior during testing.
+- Negative C: further suppression.
+
+If testing consists of unreinforced CS presentations, recovery may be consistent with extinction of the conditioned response.
+
+However, extinction and acquisition are distinct processes. A fish that maintains a strong CR throughout testing may still be a learner.
+
+Criterion C should therefore potentially be treated as supportive evidence rather than a necessary condition for learning.
+
+### Alternative fourth criterion previously considered
+
+An additional maintenance criterion was explored, comparing Pre-Train activity with late-training activity.
+
+It was subsequently removed from the current three-feature implementation but remains a potential dimension for future analyses.
+
+---
+
+## 7. The multidimensional learning phenotype
+
+Each fish can be represented by a three-dimensional feature vector:
+
+$$\
+x_i=\
+\begin{bmatrix}\
+A_i\\\
+B_i\\\
+C_i\
+\end{bmatrix}\
+$$
+
+The theoretically expected learning-associated pattern is:
+
+$$\
+A\downarrow,\quad B\downarrow,\quad C\uparrow\
+$$
+
+These dimensions need not be statistically independent.
+
+For example, fish exhibiting greater suppression immediately after training might also exhibit greater subsequent recovery.
+
+Furthermore, B and C share observations from early testing, which may induce correlations through measurement error and regression toward the mean, independently of biological learning mechanisms.
+
+The main conceptual objective is to characterize learning as a **multidimensional and potentially continuous behavioral phenotype**, rather than assuming that a single normalized vigor threshold defines a learner.
+
+---
+
+## 8. Classification approaches explored
+
+### Approach 1 — Comparison against control means
+
+Initially, individual fish slopes were compared with the average control slope.
+
+A fish was classified as a learner if:
+
+- A was below the control mean.
+- B was below the control mean.
+- C was above the control mean.
+
+Limitations:
+
+- Does not adequately characterize control variability.
+- Does not provide a calibrated false-positive probability.
+- Separate condition-specific LMEs can produce different shrinkage properties.
+- Treats all three behavioral criteria as necessary.
+
+### Approach 2 — Control-based z-score thresholds
+
+Individual behavioral features are standardized relative to the control group.
+
+$$\
+z\_{ik}=\frac{x\_{ik}-\mu\_{c,k}}{\sigma\_{c,k}}\
+$$
+
+A learning-oriented representation can be defined as:
+
+$$\
+z_i^{\mathrm{learning}}=(-z\_{iA},-z\_{iB},+z\_{iC})\
+$$
+
+Higher values indicate stronger expression of the expected learning-associated behavior.
+
+Z-scores are not inherently inappropriate. They provide interpretable standardized effect sizes and can be used after LME-based feature extraction.
+
+However, interpreting a z-score as a tail probability requires additional distributional assumptions.
+
+### Approach 3 — Empirical percentile thresholds
+
+Each fish is compared with the empirical control distribution.
+
+For example:
+
+- A below the fifth percentile of controls.
+- B below the fifth percentile of controls.
+- C above the 95th percentile of controls.
+
+The strict classifier requires:
+
+$$\
+A\_{\mathrm{pass}}\land B\_{\mathrm{pass}}\land C\_{\mathrm{pass}}\
+$$
+
+Advantages:
+
+- Simple implementation.
+- Intuitive interpretation.
+- No explicit Gaussian assumption for the marginal thresholds.
+
+Limitations:
+
+- Extreme empirical quantiles may be poorly estimated with small control samples.
+- The joint false-positive rate depends on correlations between criteria.
+- The strict intersection rule may have low sensitivity.
+- Recovery is unnecessarily required.
+
+Relaxed versions requiring two of three criteria were also discussed.
+
+### Approach 4 — Continuous weighted composite score
+
+Combine the standardized features into a single learning-oriented score.
+
+$$\
+S_i=-w_Az\_{iA}-w_Bz\_{iB}+w_Cz\_{iC}\
+$$
+
+An illustrative weighting scheme previously considered was:
+
+| Feature         | Weight |
+| --------------- | ------ |
+| A — Acquisition | 0.4    |
+| B — Outcome     | 0.4    |
+| C — Recovery    | 0.2    |
+
+These weights were illustrative, not empirically validated.
+
+This approach provides a continuous learning score but requires justification and sensitivity analyses for the chosen weights.
+
+### Approach 5 — Gaussian mixture models
+
+A Gaussian mixture model could be applied to the three-dimensional feature space to investigate whether the data support distinguishable behavioral subpopulations.
+
+However:
+
+- Forcing two clusters does not establish that learners and non-learners are genuinely discrete populations.
+- Cluster membership does not establish associative learning.
+- Mixture models should be compared against continuous or single-component models.
+
+---
+
+## 9. Multivariate classification using Mahalanobis distance
+
+This became one of the central methodological directions of the conversation.
+
+Instead of thresholding A, B and C independently, estimate the joint control distribution:
+
+$$\
+x\_{\mathrm{control}}\sim\mathcal N(\mu_c,\Sigma_c)\
+$$
+
+Where:
+
+- (\mu_c) is the three-dimensional control mean.
+- (\Sigma_c) is the 3 × 3 control covariance matrix.
+
+The squared Mahalanobis distance is:
+
+$$\
+D_i^2=(x_i-\mu_c)^\top\
+\Sigma_c^{-1}(x_i-\mu_c)\
+$$
+
+Unlike Euclidean distance, Mahalanobis distance accounts for:
+
+- Different feature scales.
+- Differences in feature variance.
+- Covariance between acquisition, outcome, and recovery.
+
+### Scientific interpretation
+
+The question is no longer:
+
+“Does this individual outperform controls on every separate criterion?”
+
+Instead:
+
+“Is this individual's combined behavioral phenotype unusual relative to the multivariate control distribution?”
+
+### Covariance estimation
+
+Potential covariance estimators include:
+
+- Empirical sample covariance.
+- Ledoit–Wolf shrinkage covariance.
+- Robust covariance estimators.
+- Bayesian covariance estimation using an LKJ prior.
+
+Regularization may be especially useful when the control sample is relatively small.
+
+### Directionality problem
+
+Mahalanobis distance is inherently non-directional.
+
+An extreme fish may have a large distance because it exhibits behavior opposite to the expected learning phenotype.
+
+Consequently, a large Mahalanobis distance alone is insufficient to identify learners.
+
+Possible solutions include:
+
+- A directional filter.
+- A signed multivariate learning score.
+- A predefined learning-oriented projection.
+- A constrained multivariate hypothesis test.
+- Requiring direct evidence of suppression through Criterion B.
+
+A previously proposed filter required at least two of the three expected directional changes relative to the control mean.
+
+This filter is exploratory and potentially inadequate, because an extreme change in the wrong direction can dominate the Mahalanobis distance while two other features show only negligible changes in the expected direction.
+
+---
+
+## 10. Bayesian control-based multivariate classification
+
+The next approach explored was Bayesian estimation of the multivariate control distribution using PyMC.
+
+### Model
+
+$$\
+x\_{\mathrm{control},i}\
+\sim\mathcal N(\mu_c,\Sigma_c)\
+$$
+
+An LKJ prior is used to regularize the correlation matrix.
+
+$$\
+\Sigma_c=\
+\operatorname{diag}(\sigma)\
+R\
+\operatorname{diag}(\sigma)\
+$$
+
+With:
+
+$$\
+R\sim\operatorname{LKJ}(\eta)\
+$$
+
+The implementation used:
+
+```
+with pm.Model() as ctrl_model:
+
+    mu_c = pm.Normal(
+        "mu_c", mu=0, sigma=2, shape=3
+    )
+
+    chol, corr, sigma = pm.LKJCholeskyCov(
+        "chol_cov",
+        n=3,
+        eta=2,
+        sd_dist=pm.Exponential.dist(1)
+    )
+
+    cov = pm.Deterministic("cov", chol @ chol.T)
+
+    pm.MvNormal(
+        "obs",
+        mu=mu_c,
+        chol=chol,
+        observed=ABC_ctrl_scaled
+    )
+
+    idata = pm.sample(
+        draws=2000,
+        tune=1500,
+        chains=4,
+        target_accept=0.95
+    )
+```
+
+Features are standardized using control-group statistics.
+
+### Why use Bayesian estimation?
+
+The approach allows uncertainty in the control population mean and covariance to be propagated into the assessment of individual behavioral atypicality.
+
+For every posterior draw, calculate the individual's distance relative to the sampled control distribution.
+
+A possible decision quantity is:
+
+$$\
+P(D_i^2>q\_{0.95}\mid\text{control data})\
+$$
+
+Under the assumed multivariate Gaussian model, conditional on its population parameters:
+
+$$\
+D^2\sim\chi_3^2\
+$$
+
+Consequently, the theoretical 95th percentile for squared Mahalanobis distance is approximately 7.815, corresponding to a distance of 2.795.
+
+Alternatively, an appropriate posterior predictive reference distribution can be constructed.
+
+### Joint directional probability
+
+Rather than independently thresholding the posterior probability of atypicality and directionality, calculate their joint probability:
+
+$$\
+P(D_i^2>q\_{0.95}\
+\land\mathrm{Direction}\_i\
+\mid\text{data})\
+$$
+
+Nevertheless, this remains a probability concerning a predefined behavioral classification event.
+
+**It is not automatically the posterior probability that a fish has genuinely learned.**
+
+That interpretation would require an explicit and identifiable generative model of learning status.
+
+---
+
+## 11. Why similarity to the Delay group is insufficient
+
+An earlier Bayesian proposal modeled both groups:
+
+$$\
+x\_{\mathrm{control}}\sim\mathcal N(\mu_c,\Sigma)\
+$$
+
+$$\
+x\_{\mathrm{delay}}\sim\mathcal N(\mu_d,\Sigma)\
+$$
+
+Fish were classified according to whether their phenotype was more probable under the Delay distribution than under the control distribution.
+
+This approach was rejected as a primary learner classifier.
+
+The Delay group may contain:
+
+- Strong learners.
+- Weak learners.
+- Non-learners.
+- Fish exhibiting atypical non-associative responses.
+
+Therefore, the average Delay phenotype is not necessarily the phenotype of a true learner.
+
+Classification of experimental condition and classification of learning status are fundamentally different statistical problems.
+
+---
+
+## 12. Two-stage modeling versus a genuine multivariate hierarchical model
+
+This distinction is particularly important for future methodological development.
+
+### Current two-stage approach
+
+1. Fit three independent trial-level LMEs.
+2. Extract individual A, B and C estimates.
+3. Fit a multivariate distribution to the extracted features.
+4. Calculate an individual learning-related score or classification.
+
+The second stage treats the extracted features approximately as observed values.
+
+Limitations:
+
+- First-stage estimation uncertainty is not fully propagated.
+- Shrinkage may distort between-individual covariance.
+- Shared trials induce correlated estimation errors.
+- Fish with different trial counts may have different feature reliability.
+
+### Genuine joint hierarchical approach
+
+A more comprehensive model would estimate the three latent behavioral features simultaneously from trial-level data.
+
+For each fish:
+
+$$\
+\begin{bmatrix}\
+b\_{Ai}\\\
+b\_{Bi}\\\
+b\_{Ci}\
+\end{bmatrix}\
+\sim\mathcal N(0,\Sigma_b)\
+$$
+
+The covariance matrix would represent correlations between underlying fish-specific behavioral effects.
+
+This could allow:
+
+- Multivariate partial pooling.
+- Explicit propagation of trial-level uncertainty.
+- Estimation of correlations between learning dimensions.
+- Joint posterior inference.
+- More coherent individual behavioral estimates.
+
+However, a correctly specified joint model is more complex, particularly because some of the behavioral features use overlapping observations.
+
+It should not be assumed to provide greater statistical power without empirical evaluation.
+
+A piecewise hierarchical model of the original trial-level responses may be more appropriate than treating A, B and C as independent observed outcomes.
+
+---
+
+## 13. Critical problems identified in previous implementations
+
+These issues must be addressed before using the analysis in a scientific publication.
+
+| Problem                                                   | Required correction                                                                            |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Missing Condition × Time term in total individual effects | Include the complete fixed and random contributions                                            |
+| Condition-dependent shrinkage                             | Investigate condition-blind feature extraction or properly calibrated out-of-sample prediction |
+| In-sample control thresholds                              | Validate using held-out controls or independent datasets                                       |
+| Invalid bootstrap simulation                              | Simulate the appropriate hierarchical structure and calculate prediction uncertainty correctly |
+| Missing convergence checks                                | Inspect optimization, singular covariance and boundary estimates                               |
+| Insufficient trial requirements                           | Require adequate observations and temporal coverage for each criterion                         |
+| Arbitrary block selection                                 | Define windows explicitly or identify blocks chronologically                                   |
+| Mandatory extinction                                      | Distinguish acquisition from recovery or extinction                                            |
+| Missing features treated as non-learning                  | Introduce an unclassifiable category                                                           |
+| Stale cached BLUPs                                        | Invalidate caches when data, models or preprocessing change                                    |
+| Incorrect directional composite signs                     | Orient all features consistently toward learning                                               |
+| Posterior means substituted for posterior draws           | Propagate posterior uncertainty explicitly                                                     |
+| Reusing observed controls as predictive samples           | Distinguish empirical thresholds from genuine posterior predictive thresholds                  |
+
+### Particularly important: classification circularity
+
+If experimental condition is incorporated into the first-stage LME, fish-specific estimates are partially pooled toward their condition-specific expectations.
+
+This can influence subsequent classification and potentially amplify apparent separation between Delay and Control fish.
+
+A classifier that uses experimental condition to construct behavioral features is not equivalent to a condition-blind classifier.
+
+This issue should be investigated explicitly rather than assumed negligible.
+
+---
+
+## 14. Validation and statistical uncertainty
+
+A major objective is to establish whether the classification procedure is scientifically reliable.
+
+Recommended analyses include:
+
+### Out-of-sample control validation
+
+Estimate the frequency with which previously unseen control fish are classified as exhibiting learning-associated behavior.
+
+Possible approaches:
+
+- Leave-one-control-fish-out validation.
+- Repeated cross-validation.
+- Independent control datasets.
+
+All relevant feature extraction, scaling, covariance estimation, and threshold calibration should occur within the appropriate training folds.
+
+### Permutation analysis
+
+Permute experimental condition labels at the fish level, preserving repeated observations within each fish and respecting the experimental randomization structure.
+
+Refit the entire condition-dependent pipeline.
+
+This can test whether the observed difference in classification rates between conditions exceeds that expected under the permutation null.
+
+It is not identical to estimating the classifier's out-of-sample false-positive rate.
+
+### Simulation-based validation
+
+Generate synthetic behavioral datasets containing known latent learner and non-learner profiles.
+
+Vary:
+
+- Learning effect magnitude.
+- Trial-level noise.
+- Between-fish variability.
+- Control sample size.
+- Number of trials.
+- Missing observations.
+- Correlations between behavioral features.
+- Proportion of learners.
+- Presence or absence of extinction.
+
+Quantify:
+
+- Sensitivity.
+- Specificity.
+- False-positive rate.
+- False-negative rate.
+- Classification stability.
+- Bias in individual effect estimates.
+- Accuracy of uncertainty intervals.
+
+This is particularly valuable because true learning status is not directly observable in the experimental dataset.
+
+### Sensitivity analyses
+
+Compare results across:
+
+- Different training and testing windows.
+- Different control thresholds.
+- Different covariance estimators.
+- Different classification approaches.
+- Inclusion versus exclusion of recovery.
+- Condition-aware versus condition-blind LMEs.
+- Different preprocessing and exclusion criteria.
+
+The classification methodology should not be optimized merely to maximize the number of Delay fish identified as learners.
+
+---
+
+## 15. Recommended diagnostic figures
+
+1. Distributions of A, B and C separated by experimental condition.
+2. Individual estimates before and after BLUP shrinkage.
+3. Pairwise scatterplots: A–B, A–C and B–C.
+4. Correlation matrix of the three behavioral features.
+5. Mahalanobis distance distributions.
+6. Three-dimensional behavioral feature space.
+7. Control reference ellipsoids.
+8. Continuous learning score distributions.
+9. Individual trial-level trajectories for representative classified fish.
+10. Block-wise normalized vigor trajectories highlighting classified individuals.
+11. Classification sensitivity across thresholds.
+12. Agreement between alternative classification methods.
+13. Out-of-sample control classification rates.
+14. Bayesian diagnostics and posterior predictive checks.
+
+Visualizations of fish selected using the same behavioral data should be interpreted descriptively, not as independent confirmation of learning.
+
+---
+
+## 16. Software and implementation
+
+The existing analysis is written in Python.
+
+Relevant libraries:
+
+| Library      | Purpose                                      |
+| ------------ | -------------------------------------------- |
+| NumPy        | Numerical computations                       |
+| pandas       | Data processing                              |
+| statsmodels  | Linear mixed-effects models                  |
+| SciPy        | Statistical distributions and linear algebra |
+| scikit-learn | Shrinkage covariance and mixture models      |
+| PyMC         | Bayesian hierarchical modeling               |
+| ArviZ        | Bayesian diagnostics                         |
+| Matplotlib   | Visualization                                |
+| Seaborn      | Statistical visualization                    |
+
+The existing code uses variables such as:
+
+```
+data_pooled
+data_plot
+data
+blup_A
+blup_B
+blup_C
+cond_types
+cond_titles
+color_palette
+all_learners
+spec_var.path_pooled_vigor_fig
+```
+
+Part 5 should be modular, reproducible, heavily commented, and able to execute after Parts 1–4 without relying on undefined intermediate variables.
+
+The final output should include individual feature estimates, uncertainty, continuous scores, classification status, eligibility, and diagnostic information.
+
+---
+
+## 17. Current methodological position
+
+The most promising approaches to investigate further are:
+
+| Method                               | Intended role                                             |
+| ------------------------------------ | --------------------------------------------------------- |
+| Individual LME-derived features      | Behavioral feature estimation                             |
+| Control-standardized composite score | Interpretable continuous learning measure                 |
+| Regularized Mahalanobis distance     | Multivariate atypicality assessment                       |
+| Directional multivariate classifier  | Identification of learning-associated behavioral profiles |
+| Bayesian control model               | Uncertainty in the control reference distribution         |
+| Joint trial-level hierarchical model | More comprehensive individual inference                   |
+| Cross-validation and simulation      | Comparative methodological validation                     |
+
+No definitive classifier has yet been validated.
+
+The Bayesian two-stage implementation developed in the conversation should be considered a prototype rather than a publication-ready method.
+
+The principal question remains whether learning should be represented as a continuous latent behavioral dimension, a categorical phenotype, or a combination of both.
+
+---
+
+## 18. Prompt for continuing this research in a new conversation
+
+Act as a senior biostatistician and computational neuroscientist with expertise in associative learning, hierarchical modeling, mixed-effects models, Bayesian inference, multivariate statistics, and individual behavioral phenotyping.
+
+I am investigating classical conditioning in larval zebrafish and want to identify individual animals exhibiting behavioral evidence of learning.
+
+Use the preceding research handout as the methodological context.
+
+Critically evaluate the proposed framework without assuming that previous methodological decisions are correct. In particular, investigate whether the combination of LME-derived individual effects, control-based standardization, Mahalanobis distance, directional classification, and Bayesian hierarchical modeling is the best approach for my experimental design.
+
+Compare simpler frequentist approaches with Bayesian and genuinely joint trial-level hierarchical approaches.
+
+Pay particular attention to:
+
+- Identifiability of individual learning.
+- BLUP shrinkage and condition-dependent circularity.
+- Correlated behavioral features and shared observations.
+- Distinguishing associative learning from non-associative effects.
+- Acquisition versus extinction.
+- Continuous versus categorical learning phenotypes.
+- Calibration using independent or held-out controls.
+- Propagation of individual estimation uncertainty.
+- Simulation-based validation.
+- Statistical power and robustness.
+- Interpretability and reproducibility.
+
+Base methodological recommendations on established statistical theory and peer-reviewed scientific literature.
+
+Do not assume that methodological complexity implies methodological superiority.
+
+Ultimately, help me develop and implement a statistically defensible individual learning analysis suitable for publication in a neuroscience journal.
+
+## **Main conceptual takeaway**
+
+**Raw trial-level behavioral data**
+
+Response vigor · Baseline vigor · Experimental time
+
+**Individual effect estimation**
+
+Linear mixed-effects models and empirical BLUPs
+
+# **A ↓**
+
+**Acquisition**
+
+Training slope
+
+# **B ↓**
+
+**Outcome**
+
+Pre–Test change
+
+# **C ↑**
+
+**Recovery**
+
+Testing slope
+
+**Multivariate behavioral phenotype**
+
+Control reference distribution · Covariance · Directionality · Uncertainty
+
+**Continuous learning score**
+
+Magnitude of behavioral evidence
+
+**Individual classification**
+
+Calibrated decision rule
+
+**Independent validation**
+
+Cross-validation · Simulations · Permutations · Sensitivity analyses
+
+For the next conversation, I would prioritize **comparing and validating the competing statistical approaches before writing another version of Part 5**. We have already explored several plausible implementations; what remains unresolved is which method most accurately recovers individual learning-related behavioral variation without circularity or excessive classification error.
+
+The handout summarizes our conceptual and coding discussions. It does not claim that any of the classifiers have been empirically validated on your dataset.

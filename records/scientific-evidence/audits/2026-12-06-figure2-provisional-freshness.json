@@ -1,0 +1,51 @@
+{
+  "checked_at_utc": "2026-12-06T12:44:59.899913+00:00",
+  "status": "snapshot_changed_selected_fields_unchanged",
+  "saved_snapshot_sha256": "6a07f10a2d86f4295ef0b3b6bba8e10acedef0850976318346a34f2b9fbad008",
+  "current_snapshot_sha256": "00ee56ab56c84bd5f5f86c0b65bdf742e7523c4fbe79d9936c01b0458743df44",
+  "saved_scope": "Provisional observational subset",
+  "saved_fish": 7,
+  "saved_memberships": 8,
+  "policy_sha256": "af2558974ac38936fc80c76232b6268d017d9a32fa99e0b794be733165852e9c",
+  "selected_fish_changed_fields": {},
+  "all_cohort_eligibility_changed_ids": [],
+  "current_summary": {
+    "acquisitions": 361,
+    "memberships": 393,
+    "flagged": 53,
+    "by_status": {
+      "awaiting signal checks": 26,
+      "checks complete, flagged": 20,
+      "clock or camera review": 5,
+      "passed and analyzed": 308,
+      "processing": 2
+    },
+    "acquisitions_sha256": "00ee56ab56c84bd5f5f86c0b65bdf742e7523c4fbe79d9936c01b0458743df44",
+    "current_rule_acquisitions": 361,
+    "current_rule_by_status": {
+      "passed and analyzed": 308,
+      "processing": 2,
+      "awaiting signal checks": 26,
+      "checks complete, flagged": 20,
+      "clock or camera review": 5
+    },
+    "current_rule_eligible": 308,
+    "delay_current_rule_by_status": {
+      "passed and analyzed": 81,
+      "processing": 2,
+      "awaiting signal checks": 2,
+      "checks complete, flagged": 8,
+      "clock or camera review": 1
+    },
+    "delay_current_rule_eligible": 81,
+    "policy_sha256": "af2558974ac38936fc80c76232b6268d017d9a32fa99e0b794be733165852e9c",
+    "current_rule_inputs_sha256": "db2cd1e3c0c651bf47adf8ec4df9f32e3c4c066cb54439058c35e5923de901c7"
+  },
+  "integrity_issues": [],
+  "limitations": [
+    "Snapshot equality is not full lineage or scientific approval.",
+    "Policy identity and verified gates do not independently prove every timing or eligibility rule.",
+    "Whole-fish author adjudication remains pending.",
+    "The assembly is provisional; consult its legend for missing panels and historical presentation."
+  ]
+}

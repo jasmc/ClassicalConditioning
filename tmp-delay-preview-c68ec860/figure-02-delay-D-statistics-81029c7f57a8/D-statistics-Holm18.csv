@@ -1,0 +1,19 @@
+panel,family,condition,left,right,test,n_pairs,statistic,p_raw,n_nonzero,zero_differences,n_negative,median,n_conditioned,n_control,probability_conditioned_greater,rank_biserial,median_change_conditioned,median_change_control,p_holm18,stars,family_scope,statistical_unit
+D,zero,delay,0,0,exact two-sided sign versus zero,37.0,25.0,0.04703102743951604,37.0,0.0,12.0,0.037886193304398574,,,,,,,0.5643723292741925,ns,18 tests within D,fish
+D,zero,control,0,0,exact two-sided sign versus zero,31.0,19.0,0.28104151505976915,31.0,0.0,12.0,0.024722111300404137,,,,,,,1.0,ns,18 tests within D,fish
+D,between,delay vs control,0,0,two-sided Brunner-Munzel; t calibration,,-0.1120742532003802,0.9112058224685113,,,,,37.0,31.0,0.5082824760244115,0.016564952048822912,,,1.0,ns,18 tests within D,fish
+D,zero,delay,1,1,exact two-sided sign versus zero,37.0,3.0,1.233129296451807e-07,37.0,0.0,34.0,-0.1265451166924112,,,,,,,1.8496939446777105e-06,****,18 tests within D,fish
+D,zero,control,1,1,exact two-sided sign versus zero,28.0,16.0,0.5715881884098053,28.0,0.0,12.0,0.006667494116239903,,,,,,,1.0,ns,18 tests within D,fish
+D,between,delay vs control,1,1,two-sided Brunner-Munzel; t calibration,,9.336153608546418,6.764984493621703e-13,,,,,37.0,28.0,0.11583011583011583,-0.7683397683397684,,,1.2176972088519066e-11,****,18 tests within D,fish
+D,zero,delay,2,2,exact two-sided sign versus zero,33.0,18.0,0.7283324808813632,33.0,0.0,15.0,0.003092377704464244,,,,,,,1.0,ns,18 tests within D,fish
+D,zero,control,2,2,exact two-sided sign versus zero,23.0,13.0,0.6776394844055176,23.0,0.0,10.0,0.025083420389572453,,,,,,,1.0,ns,18 tests within D,fish
+D,between,delay vs control,2,2,two-sided Brunner-Munzel; t calibration,,0.30813376268786485,0.7591901927234767,,,,,33.0,23.0,0.4756258234519104,-0.0487483530961792,,,1.0,ns,18 tests within D,fish
+D,within,delay,0,1,exact two-sided sign on paired fish changes,35.0,2.0,3.6729034036397934e-08,35.0,0.0,33.0,-0.14708482173479398,,,,,,,6.243935786187649e-07,****,18 tests within D,fish
+D,within,control,0,1,exact two-sided sign on paired fish changes,26.0,14.0,0.8450189828872681,26.0,0.0,12.0,0.005464436488826774,,,,,,,1.0,ns,18 tests within D,fish
+D,change,delay vs control,0,1,two-sided Brunner-Munzel on paired fish changes; t calibration,,6.196341434510034,7.367401069129538e-08,,,,,35.0,26.0,0.16813186813186815,-0.6637362637362637,-0.14708482173479398,0.005464436488826774,1.178784171060726e-06,****,18 tests within D,fish
+D,within,delay,1,2,exact two-sided sign on paired fish changes,31.0,25.0,0.0008779102936387062,31.0,0.0,6.0,0.09343646343108913,,,,,,,0.01141283381730318,*,18 tests within D,fish
+D,within,control,1,2,exact two-sided sign on paired fish changes,22.0,13.0,0.5234670639038086,22.0,0.0,9.0,0.010376910447358112,,,,,,,1.0,ns,18 tests within D,fish
+D,change,delay vs control,1,2,two-sided Brunner-Munzel on paired fish changes; t calibration,,-4.310940025385295,7.452537857313464e-05,,,,,31.0,22.0,0.7727272727272727,0.5454545454545454,0.09343646343108913,0.010376910447358112,0.001043355300023885,**,18 tests within D,fish
+D,within,delay,0,2,exact two-sided sign on paired fish changes,30.0,13.0,0.5846647117286922,30.0,0.0,17.0,-0.024502742281202528,,,,,,,1.0,ns,18 tests within D,fish
+D,within,control,0,2,exact two-sided sign on paired fish changes,21.0,10.0,1.0,21.0,0.0,11.0,-0.0012075794413530794,,,,,,,1.0,ns,18 tests within D,fish
+D,change,delay vs control,0,2,two-sided Brunner-Munzel on paired fish changes; t calibration,,0.2667543685780927,0.7907803051493778,,,,,30.0,21.0,0.4777777777777778,-0.0444444444444444,-0.024502742281202528,-0.0012075794413530794,1.0,ns,18 tests within D,fish

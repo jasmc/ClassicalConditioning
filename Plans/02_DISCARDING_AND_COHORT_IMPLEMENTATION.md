@@ -1,0 +1,281 @@
+# Fish Discarding, Eligibility and Paper Cohort
+
+
+
+**Scope:** Define the reviewed primary cohort from technical evidence and the
+author-reviewed US-response rule, then make every primary paper output verify
+the approved cohort version. Model and comparison eligibility is owned by
+[Plan 06](06_ANALYSIS_AND_STATISTICS.md#deferred-discarding-questions-rows-1722)
+and the figure-specific model plans listed below.
+
+## Boundary and evidence
+
+Automatically pass a straightforward terminal check when the identified pulse is longer than 400 ms, onset is supported, all five seconds have valid tracking and bout activity overlaps the window. Retain the trace and result without placing that case in the author's review queue solely for the terminal check.
+
+For personal review of flagged fish, the author selected the unsmoothed tail-angle trace. Include pre-onset context and mark the logged pulse, detected bouts and tracking gaps on the same time axis. A replay of tracked tail points is optional if a particular trace raises a question.
+
+Use the [deferred personal review list with trace links](<F:/Digested Data/behavioral-reanalysis-review-20261204/training-first-20261205/fish-for-review.html>) for the [training-US review scope](../docs/paper/decisions.md#training-us-review-and-startup-support--5-december-2026). The [acquisition queue](<F:/Digested Data/behavioral-reanalysis-review-20261204/training-first-20261205/fish-review-queue.csv>) records source, clock, training and terminal evidence alongside processing availability. Preserve source-order event identities when startup timestamps are coarse.
+
+- [ ] **Author review — clear terminal-window movement followed by a tracking gap.** For any fish matching this pattern, keep the whole-fish decision pending personal review even when the observed bout is unambiguous. Show the corrected terminal pulse, bout timing, and start and end of the gap on the same trace. A clear bout followed by missing tracking does not automatically pass or fail the fish.
+
+- [ ] **Author review — shortened fixed-10-s recordings 20250715_08, 20250716_05 and 20250716_07.** No terminal viability pulse has been identified in their corrected logs. Bring each fish's phase map, last logged events and available end-of-recording tracking to the author at roster review. Record the author's whole-fish decision and reason for each. All three are pending personal review.
+
+- [ ] **20230425_02 — control, corrected stimulus log.** Revisit with the author at roster review. In the selected working log, CS 17 spans 102 ms and US 20 spans 10,015 ms. Confirm whether a later corrected file exists and record the authoritative path and hash. If the anomaly persists, bring the whole fish to the author for disposition. Status: pending roster review.
+
+- [ ] At the roster interview, ask the author for the exact control fish IDs for fixed 3 s Trace and fixed 10 s Trace. Reconcile each list against the catalog and read back the shared and comparison-specific IDs for confirmation before producing primary plots. Count a shared acquisition once within each applicable comparison and once in any total of distinct fish.
+
+The [selection inventory](../records/scientific-evidence/audits/EXCLUSION_AND_SELECTION_INVENTORY.csv) records
+active, legacy, and deferred selection operations. The implemented
+[`assess-discarding` guide](../docs/paper/methods/recording-quality-and-cohorts.md) specifies
+the technical evidence and exploratory legacy-rule projection. The latter,
+including its merged learner-input prerequisite, cannot set primary membership.
+
+Primary membership uses prespecified technical criteria and the narrowly scoped
+US-response rule in rows 04–06. Exclusion for no response during the five
+seconds from US onset requires the author's visual confirmation of a full
+pulse, clean tracking, and no response. Baseline silence, conditioned-response
+silence or strength, learner status, and imaging availability leave membership
+unchanged. Processing limitations and outcome eligibility are recorded at their
+own scope. Preserve phase-specific evidence to explain the whole-fish disposition.
+Record the US decision as observed responsiveness under the assay conditions.
+When pulse evidence or tracking is inadequate, retain an unevaluable status and
+the reason for review. Keep any independent evidence about fish health explicit.
+
+The paper inventory and draft manifest must account for every expected
+recording, including missing, incomplete, ambiguous, failed, technically
+invalid, and pending cases. The reviewed manifest records inclusion reasons,
+reviewer, timestamp, policy identity, source QC identity, and condition
+counts. Use that manifest as the sole discard list and derive the exclusion
+report and overview from it. Primary outputs fail if the approved cohort version
+cannot be verified. A change to an approved frozen decision requires a new
+cohort ID. Preserve source files for review and scoped analyses.
+
+### Author decisions on candidate scope, 4 December 2026
+
+For the three shortened fixed-10-s recordings, map the logged trials for diagnosis. Keep terminal-check evidence and whole-fish disposition pending. Apply the [pulse QC decisions](../docs/paper/decisions.md#us-pulse-duration-review--4-december-2026) when adjudicating an apparent miss.
+
+Review tracking gaps by the affected window without an automatic whole-fish percentage cutoff. On 4 December the author authorized current-detector QC-only batches on F: after source and protocol checks. Primary fits, figures and cohort publication await sign-off.
+
+Review zero-dose fish alongside the untreated behavioral candidates and retain their source experiment. Review the 37 partially reinforced fixed-3-s assignments for the primary cohort and retain the actual reinforcement schedule. These decisions establish review eligibility. Individual inclusion and phase-specific eligibility require review. The [catalog reconciliation](../records/scientific-evidence/audits/2026-12-04-develop-reanalysis-ledger.md) records the denominators.
+
+## Current automation and historical plan
+
+Automatic assessment already exists: the corrected `run-pipeline` route invokes `assess-discarding` after per-fish processing and before exploratory comparison. A focused assessment command is also available. These technical/exploratory tables do not remove raw/processed files, publish an approved cohort or silently authorize paper exclusions. Frozen-cohort application is a separate downstream operation. Whether a job is currently running requires its run ledger; code presence alone does not establish an active job.
+
+This work was already planned on 2026-09-02 in Git revision `83cbeee`, `Plans/steps/08_FULL_REPROCESSING_QC_AND_COHORT.md`. That version separated local fixture plumbing from paper C0/C1 review. Its decision register deferred the historical per-block OR/AND completeness issue pending real cohort counts. The present Plan 02 is the successor, before Analysis and Statistics, not a new competing plan.
+
+## Author-requested consolidation before later review
+
+On 2026-10-11 the author requested combining **all legacy discarding steps**, with review later. The combined review below covers preprocessing, propagation through grouping/scaled plots, normalized-vigor row/completeness and paired-test filters, all four learner variants and display selectors. Preserve each original rule, order, default, threshold/configuration, AND/OR logic and bypass; do not silently intersect all rules into a new primary population. Later review must approve the disposition and numerical policy before activation. Current automatic assessment omits some of these later families; documentation consolidation does not change that execution.
+
+## Author interview notes through row 16 — 2026-12-03
+
+These are author decisions for the future policy. The [scientific decision
+record](../docs/paper/decisions.md#2026-12-03--reviewed-us-responsiveness-for-future-primary-cohorts)
+records the change to primary membership. Operational criteria and cohort
+application still require separate review and instruction.
+
+| Worksheet row | Author decision and remaining evidence |
+| --- | --- |
+| 01 · Processed input | Flag an unreadable processed file and wait for the author's rebuild decision. Keep the case pending and record the failure and raw-input availability. |
+| 02 · Technical coverage | Even one tracking gap puts overall fish eligibility up for review. Record the affected trials and windows. Coverage thresholds remain open. |
+| 03 · Last-US duration | Identify the terminal check from the protocol. Apply the sole terminal duration criterion of logged duration >400 ms. Exactly 400 ms or a missing/uncertain terminal check leaves viability unresolved. Assess every fish and share one tail-angle plot with row 04 when available. Clear ongoing movement in the five-second window counts toward viability; record whether a new bout starts separately. |
+| 04 · Last-US response | Exclude the whole fish for visually confirmed stillness throughout the five seconds from onset of an identified, plausible terminal pulse logged at >400 ms with clean tracking throughout. A plausible corrected log suffices for stimulus evidence. Record failure of the terminal check and leave its biological or hardware cause unknown. Visually review apparent detector misses. Flag unevaluable checks separately. |
+| 05 · Train US response | A visually confirmed missed response to even one full Train US with clean tracking is grounds for primary exclusion, even if the fish responds to the last US. Explicitly flag the fish and trial and show the pulse and tracking evidence. |
+| 06 · Re-Train US response | Apply the same reviewed five-second rule to Re-Train. Record the trial and phase and preserve earlier evidence for whole-fish adjudication. Distinguish a protocol without Re-Train from missing expected Re-Train evidence. |
+| 07 · Baseline bouts | Keep the fish eligible when baselines are quiet with valid tracking. Record valid stillness and mark the affected trials unavailable only for comparisons requiring baseline bout intensity. |
+| 08 · Response-window bouts | Keep the fish in the primary cohort when response windows are quiet with valid tracking. Record valid stillness for movement analyses and mark the affected windows unavailable for comparisons requiring response bout intensity. |
+| 09 · Discard record and enforcement | Use the reviewed cohort manifest as the only discard list. Derive exclusion reports from it and retain the source files. Every primary paper output must stop with an error if it cannot verify that it used the approved cohort version. |
+| 10 · Example fish | Main-paper examples must come from the approved cohort for the analysis they illustrate. Record the selected fish, trials, and display window as part of the figure provenance. |
+| 11 · Grouping and review overview | Keep a single review page showing the excluded fish together. Use the same verified cohort for primary grouping displays and pooled analysis inputs. |
+| 12 · Scaled-vigor plots | Remake a primary plot from verified cohort inputs if its existing input cannot be verified. When only part of the approved group contributes measurements to the plotted block, give both counts in the caption, for example “25 of 28 fish contributed.” |
+| 13 · Normalized-vigor cohort | Apply the reviewed cohort without a branch-level discard switch. The author declined a full-experiment normalized-vigor sensitivity that adds back fish excluded solely for a missed US response. |
+| 14 · Analysis scope and CS color | Use all ages and rigs in the approved cohort by default. Restrict to a rig only when explicitly declared in the analysis setup. Preserve the option to pool by conditioned-stimulus (CS) color as a separate analysis setting from rig and plot colors. Verify the source and completeness of CS-color labels before pooling. |
+| 15 · Window coverage and vigor | Record valid tracking coverage, usable computed vigor, and whether a bout was observed separately for each window. Keep the legacy trial-level cutoff of more than 90% missing vigor in either window under consideration. Its final use and any additional minimum usable sample count or duration remain open. Valid stillness follows rows 07–08. |
+| **16 · Trial eligibility for mixed models** | **Keep each trial for any analysis where the measurements that analysis needs are usable, and keep the fish in the cohort.** Record the missing or unusable inputs for each affected analysis. |
+
+**Interview paused at row 17.** Resume with the six-trials-in-any-block
+question after the author reviews the modeling alternatives. Use the same
+worksheet IDs to trace each deferred question to its owner.
+
+| Worksheet rows | Decision owner |
+| --- | --- |
+| 17–22 | [Plan 06](06_ANALYSIS_AND_STATISTICS.md#deferred-discarding-questions-rows-1722) owns mixed-model and other comparison eligibility, paired coverage, and fit warnings/failures. [Plan 3.1](03.1_FIGURE_2_ALTERNATIVE_ANALYSES.md#cohort-and-comparison-eligibility) applies these questions to Figure 2 candidates. |
+| 23–27 | [Figure 3 learning notes](../docs/paper/figures/figure-03/learning-notes.md#eligibility-and-denominators) cover learner inputs, epoch/block coverage, feature availability, feasibility and classification status. [Plan 5.1](05.1_FIGURE_4_BOUT_AVAILABILITY_AND_POOLING.md#consequences-of-learner-eligibility-for-figure-4) owns the consequences for Figure 4 profiles and contributor counts. |
+
+When updating the SSD worksheet, carry the decisions through row 16 and the
+model-plan handoff into its paired Markdown and HTML. Preserve the October
+worksheet version and refresh the source and review bindings for the new version.
+
+## Combined legacy review: rules and their original stages
+
+**Review pending.** The following source-linked inventory brings the earlier combined legacy review into this plan. It does not approve numerical thresholds, enable exclusion switches, recompute a cohort or change accepted panel freezes. The dated original is recoverable from Git commit `5ef37f5b84b0e71b87f0e65ed97579907dbdfecc` at `records/scientific-evidence/audits/fish-selection-policy-review-2026-10-11.md` (SHA-256 `3913af082071c09ca4f182dffb86047afeebe705de48e7fa374fe129a9e52133`).
+
+The combined package preserves where a rule acts and its original recipe. Gathering rules together does not mean AND-ing every check into one new primary exclusion switch. List propagation is not a new independent check, model sample-size gates are not fish quality rules, and example selection is not population eligibility.
+
+| Stage/source | Behavior to preserve for review | Executable default or scope | Proposed review ownership; not approval |
+|---|---|---|---|
+| Preprocessing `run_discard` | Failed/unreadable per-fish inputs; viability, Train/Re-Train, baseline and CR checks below; legacy logs/file movement | `RUN_DISCARD=False`; runs only if explicitly enabled | Processing disposition versus technical/behavioral screening must be distinguished |
+| Last observed US viability | Last observed US end at least 0.4 s after onset and bout in inclusive 0–5 s window | Inside enabled preprocessing discard route | Rows 03–04 separate duration warnings from author-reviewed primary exclusion |
+| Train US response | Bout in each selected observed Train US trial within inclusive 0–5 s | Same route; preserve exact block matching and event availability | Row 05 defines author-reviewed primary exclusion |
+| Re-Train US response | Same check when the source route has a Re-Train block; absence has legacy bypass behavior | Same route; report absent-block versus unevaluable cases | Row 06 defines author-reviewed primary exclusion and preservation of Train evidence |
+| Baseline bout completeness | At least 3 bout-bearing trials in each selected five-trial block, baseline inclusive −15–0 s | Source block set/windows preserved, including Late Pre-train, Early Test and Late Test | Eligibility/sensitivity; no automatic primary exclusion from activity alone |
+| CR bout completeness | At least 3 bout-bearing trials per required block in experiment-specific inclusive CR interval | Preserve selected-CS/empty-selection guards, trial mapping and original thresholds | Outcome-dependent eligibility/sensitivity |
+| Grouping (`3_FishGrouping`) | Reads `Discarded_fish_IDs.txt`; separates included/discarded heatmap grids, but pooled rows are not equivalently filtered | `APPLY_FISH_DISCARD=True` when list exists | Propagation/display difference, not another biological criterion |
+| Scaled vigor (`4_ScaledVigorPlotting`) | Reads/reuses the same list for plotted/processed tables | `APPLY_FISH_DISCARD=True` when list exists | Propagation; review population consistency |
+| Normalized vigor (`5_NormalizedVigorPlotting`) | Optional reuse of list at aggregation/model/plot entry points | `APPLY_FISH_DISCARD=False` | Propagation is disabled by default, other row/statistical filters still exist |
+| Normalized pooled metadata scope | Optional age and rig/setup-color restrictions; condition, alignment, selected blocks/windows | Age/setup defaults are `all`; selected plot/experiment routes define remaining scope | Experiment scope/display/analysis selection; cannot be mistaken for generic QC |
+| Normalized finite-row preparation | `prepare_main_df` drops missing normalized vigor, trial/block, baseline and response fields | Applied when that model preparation route runs | Reason-coded row eligibility |
+| Normalized ANY-block fish rule | `prepare_main_df` retains fish meeting `minimum_trials_per_fish_per_block` in **any** block, then retains their remaining rows | Executable ANY-block behavior, not an all-block requirement | Preserve for comparison; final analysis-specific completeness decision remains open |
+| Normalized paired block test | Wilcoxon branch builds a subset with all requested blocks; skips when block coverage is missing | Conditional statistical branch | Paired-contrast eligibility, not whole-cohort exclusion |
+| Normalized plotting/statistics finite subsets | Nonfinite outcome removal, available pairs, requested blocks and coverage-dependent plotting/test subsets | Per consumer; retain original selected windows and denominators | Row/block/display/model eligibility and contribution counts |
+| Learner variants: input preparation | Missing fields, normalized outcomes/baseline/response validity and selected features | Separate nominal/new/improved/WIP recipes; configuration overrides may differ from dataclass defaults | Pre-fit learner eligibility, not primary membership |
+| Learner epoch/block completeness | Required feature epochs and per-five-trial-block counts; active recipes include 6 trials per epoch and 3 per constituent block | Preserve actual instantiated configuration and acquisition/recovery feature selections for each variant | Learner-specific eligibility; do not silently unify variants |
+| Learner feature completeness | Intersection of fish with required acquisition/recovery/model features; finite transforms and model-derived failures | Later in feature/model calculation, outside the current pre-fit assessment | Learner eligibility with explicit unavailable/uncertain status |
+| Learner model sample-size gate | Minimum fish with all features can abort a model fit | Variant/configuration dependent | Model feasibility, not exclusion of individual fish from paper cohort |
+| Example-fish plotting (`2_ExampleFishPlotting`) | Selected fish, conditions, trials and display windows | Manual illustration scope; trace all source selectors in the index | Display selection only |
+
+The [selection source index](../records/scientific-evidence/audits/legacy-selection-source-index-2026-10-11.json) covers all nine current legacy scripts with hashes and selection-related source-line candidates. Comments and repeated calls are not independent rules. The [selection inventory](../records/scientific-evidence/audits/EXCLUSION_AND_SELECTION_INVENTORY.csv) also includes current consumers. Original executable semantics remain in the legacy files.
+
+### What the current assessment covers
+
+The automatic assessment includes readability, last/Train/Re-Train US, baseline/CR bout checks, propagation metadata, and a merged pre-fit learner-input prerequisite. [Additional observation tables](../docs/paper/methods/recording-quality-and-cohorts.md#reading-and-retaining-the-evidence) project normalized-vigor missing fields, the six-trial ANY-block rule, selected paired-block coverage and variant-specific learner prerequisites. Later model-derived failures require model execution. The combined exploratory status projects rules on the selected refactored metric. The technical defaults of one matched frame and zero minimum valid-frame fraction still need paper-policy review.
+
+Some exploratory and manual routes still bypass the shared cohort; they require migration. Valid immobility is not proof of tracking failure, and bout-only vigor can be undefined for a no-bout window. Preserve original rule order, defaults, AND/OR logic, bypasses and dependencies when evaluating alternatives; repeated application of a list is not independent attrition.
+
+## Detailed consolidation and later-review workflow
+
+This sequence implements the author's request to collect all legacy discarding steps first and review the solution later. The documentation/source inventory is available; executing the evaluation, approving rules and enabling the final policy are future work. Progress belongs only in the implementation index. Plan 02 remains before Plan 06.
+
+### 2.1 Establish the source and recording inventories
+
+- Authenticate all nine legacy scripts: preprocessing/discarding, example plotting, grouping, scaled vigor, normalized vigor, and nominal/new/improved/WIP learners. Include their helper/configuration dependencies and earlier revisions where a rule changed.
+- For every selection-related operation, record its source revision/hash, function/call site, execution stage, affected unit, inputs and output consumers. Distinguish actual instantiated settings from unused dataclass defaults or comments.
+- Record the complete expected paper recording denominator supplied by Plan 01, including incomplete, ambiguous, failed, unprocessed and unavailable recordings. Identify which saved inputs can authenticate each legacy recipe; absent inputs remain explicit.
+- Extend the existing [source index](../records/scientific-evidence/audits/legacy-selection-source-index-2026-10-11.json) and [selection inventory](../records/scientific-evidence/audits/EXCLUSION_AND_SELECTION_INVENTORY.csv), rather than creating another independent fish list.
+
+**Deliverable:** One source-linked rule catalogue and expected-recording inventory. Source-line candidates are reviewed into actual operations; comments and repeated calls are not counted as independent rules.
+
+### 2.2 Collect post-preprocessing screening
+
+Document and later reproduce these as distinct original rules:
+
+1. Readability and presence of per-fish inputs; raw/processing failures and ambiguous identity.
+2. Last observed US viability: observed event/end timing and the original bout-bearing window.
+3. Train US bout response in the original selected trials/windows.
+4. Re-Train US response, including the original absent-Re-Train bypass.
+5. Baseline bout-bearing trial completeness in each original required block.
+6. CR-window bout-bearing trial completeness, including experiment-specific windows and empty-selected-CS guards.
+7. Resulting text lists, reasons and original file-move behavior as historical provenance only.
+
+Capture exact boundaries, counts, event interpretation, AND/OR logic, enabled/disabled flags and fail/unevaluable behavior. `RUN_DISCARD=False` in the current legacy source is recorded accurately. Supported evaluation must never reproduce destructive file movement. Preserve valid immobility separately from tracking failure and undefined bout-only vigor.
+
+**Deliverable:** Individual rule definitions and source-specific preprocessing-screen recipes, with no numerical policy approval implied.
+
+### 2.3 Trace propagation into grouping and scaled-vigor consumers
+
+- Follow `Discarded_fish_IDs.txt` and reason files through grouping, per-fish grids, pooled data and scaled-vigor processing/plots.
+- Record that grouping can split heatmaps without equivalently filtering pooled rows; record scaled-vigor list application and its defaults.
+- Trace every reused list to the rules that produced it. Do not count reapplication of a previously excluded fish as additional independent attrition.
+- Include manual condition/fish/trial/example selectors and metadata restrictions. Distinguish processing scope, illustration selection and actual model population effects.
+
+**Deliverable:** Producer-to-consumer graph showing where nominally related plots/tables use different populations.
+
+### 2.4 Collect normalized-vigor plotting and statistical filters
+
+Keep the later families separate from post-preprocessing checks:
+
+1. Optional discard-list reuse (`APPLY_FISH_DISCARD=False` by default here).
+2. Age, setup/rig, condition, alignment, block and trial-window selection.
+3. Missing/nonfinite normalized vigor, baseline/response and trial/block fields removed by model preparation.
+4. Minimum-trial fish selection in `prepare_main_df`: the executable **ANY-block** rule, its configured minimum and the remaining sparse rows retained after it passes.
+5. Paired-test complete-block/pair subsets, missing-block skip behavior and analysis-specific contributing counts.
+6. Other plotting/model finite-row, available-pair and coverage subsets discovered in the source scan.
+
+The ANY-block rule and a possible all-required-block alternative are different recipes. Preserve the inherited behavior before comparing alternatives; an all-required-block fix is not silently approved by this plan. A paired contrast can require complete pairs without removing that fish from unrelated analyses.
+
+**Deliverable:** Explicit fish-, trial-, block- and contrast-level eligibility definitions, with the original order and defaults preserved.
+
+### 2.5 Collect all four learner variants
+
+- Record each variant's input fields, finite/positive transformations, selected acquisition/recovery features, epoch trial counts and constituent-block completeness checks.
+- Keep the actual configured thresholds, selected features and variant-specific differences; a merged pre-fit prerequisite is not equivalent to running four complete classifiers.
+- Include later feature/model failures, intersections of fish with required features and minimum-fish model-feasibility gates. Identify whether a failure removes rows, marks a fish ineligible or stops a model.
+- Preserve controls as references and eligible/insufficient/uncertain statuses separately. Labels are outcomes of a method, not primary inclusion criteria.
+- Use the Figure 3 learning notes for learner-specific decisions. Assessment and final learner-method validation remain distinct; do not fit new classifiers merely to populate the exclusion catalogue.
+
+**Deliverable:** Four source-specific eligibility profiles plus a comparison of shared versus variant-specific requirements and unevaluable cases.
+
+### 2.6 Define one evaluation contract, without activating a primary policy
+
+Specify a future audit-only evaluator that reads authenticated inputs and publishes one combined evidence bundle:
+
+- Stable experiment/condition/fish identity, recording inventory status and source/configuration/recipe hashes.
+- Per-operation unit (recording, fish, frame, trial, block, pair, feature or model), observed evidence, exact parameter values, rule status and reason.
+- `pass`, `fail`, `not_applicable` and `not_evaluable` states with explicit semantics. Missing input is not a pass; unavailable processing is not automatically a biological exclusion.
+- Dependencies and applicability: evaluate independent checks even when an earlier rule fails, and mark genuinely dependent checks unevaluable when their required inputs are absent.
+- Original stage order and cumulative attrition for each original executable recipe, plus independent rule effects and overlap. Comparisons across incompatible metrics/windows/versions remain labelled as different recipes.
+- Fish/trial/block/model counts by experiment/condition and complete expected denominator; distinguish exclusions, pending processing and analysis-specific noncontribution.
+
+Reuse the existing technical/exploratory assessment where it matches the intended recipe. Add the missing normalized-vigor and later learner families to the common evidence contract when implemented; do not force all rules into one global Boolean intersection. Rules with no authenticated reproduction inputs remain documented and unevaluated.
+
+**Deliverable:** An auditable evaluation specification and, when the evaluation work is authorized and inputs are ready, a combined external rule matrix, flow/overlap tables and provenance bundle. No current source data, cohort or frozen figure is changed.
+
+### 2.7 Prepare the later author-review packet
+
+The packet must show:
+
+- Every inherited rule and default, grouped by original stage, with source evidence and actual population/row effects.
+- Which rules are already evaluated by `assess-discarding`, which are absent from it, and which later consumers currently bypass the shared cohort.
+- Counts for original recipes and explicitly labelled alternatives, including ANY-block versus required-block completeness where evaluable.
+- Disposition of each rule: technical or author-reviewed US primary membership, processing disposition, outcome or learner eligibility, display selection or repeated propagation.
+- Unresolved thresholds, partial-recording treatment, minimum usable information, per-contrast block requirements and unevaluable cases. Do not select settings using favorable condition effects.
+- A draft coherent pipeline and versioned policy definition, identifying accepted boundaries separately from proposed numerical choices.
+
+**Review checkpoint:** Present the expected inventory and the evidence for the technical and reviewed US criteria. Resolve pulse duration and tolerance by protocol, evidence of full delivery and clean tracking, coverage thresholds, and how to handle unresolved cases before applying C0 and approving the C1 manifest. Review deferred model thresholds in the plans above.
+
+### 2.8 Implement and freeze only after the policy review
+
+1. Record approved C0 criteria, parameters, exceptions, scope, rationale and evidence in the scientific decision register and versioned policy configuration. The assessment defaults of one matched frame and zero minimum valid-frame fraction are not approved paper criteria.
+2. Validate against the expected paper inventory. Preserve failed and pending cases, retain every independently evaluable reason, and test that the US-response rule requires the author's explicit visual decision. Flag under-delivery and missing evidence for review.
+3. Generate and review one draft per-fish cohort manifest, then freeze C1 with the explicit cohort command. Save numerical payloads externally and retain policy/provenance records in the repository.
+4. Build authenticated cohort trial outcomes and sample flow. Migrate supported population models/figures to this cohort once; replace private downstream fish lists with explicit cohort-authenticated eligibility artifacts.
+5. Keep outcome/model/learner/display eligibility reason-coded without rewriting primary membership. A fish with no eligible rows still appears in sample flow.
+6. Publish primary and separately identified approved sensitivity results. Later changes require a new policy/cohort identity and invalidate dependent results; historical methods and accepted figure freezes remain unchanged.
+
+**Deliverable:** One approved policy, one reviewed immutable paper cohort, supported consumer migration and complete inventory-to-figure count reconciliation. This phase cannot be declared complete from the existence of assessment code or fixture tests.
+
+### 2.9 Required implementation checks
+
+- Source/configuration hashes, original default switches and original AND/OR/bypass semantics are reproducible.
+- Repeated discard-list propagation does not create double-counted exclusions; separate original recipes retain their own denominators.
+- Unknown/duplicate/mismatched identities and stale inputs fail explicitly; unavailable inputs remain unevaluable.
+- Assessments are deterministic and auditable; no evaluator moves/deletes scientific source files.
+- Changing conditioned-response strength, baseline or response-window stillness, or learner labels leaves primary membership unchanged. Verify that a missed US response changes membership only through a recorded author decision with full-pulse and clean-tracking evidence.
+- Fish membership is applied once, joins are validated and row/model eligibility cannot silently alter the primary cohort.
+- Counts reconcile at recording, fish, trial, block, contrast, feature/model and displayed-contributor levels.
+- Author approval is required before draft numerical criteria drive a new paper cohort. No scientific method or threshold is frozen by editing this plan.
+
+The existing cohort boundary and assessment infrastructure supply part of this workflow. The complete legacy evaluation, later policy review and paper-scale consumer migration remain future work.
+
+## Required evidence and exit gate
+
+- Unknown, duplicate, missing, condition-mismatched fish and stale artifact
+  hashes fail rather than disappearing.
+- Manifest application is row-order invariant. Outcome and learner eligibility
+  changes leave the approved cohort hash unchanged.
+- An included fish with no eligible outcome rows remains visible in sample
+  flow; every ineligible row has a reason.
+- Cohort hash changes invalidate dependent results. Every supported
+  population table, model, and figure carries the matching cohort identity.
+- No supported downstream command reads active legacy discard lists or
+  constructs a private inference population.
+- Counts reconcile from complete inventory through final figures, with named
+  eligibility reasons for any outcome-specific difference.
+
+The work is complete when Gate C0 is approved, a reviewed immutable C1 cohort
+is frozen, all population consumers authenticate that cohort, and the sample
+flow reconciles. Earlier detailed cohort plans remain in Git history; this
+plan owns the current requirements.
+
+When reviewing historical outputs, reconcile the recorded reason with detector-valid exposure. The earlier product could label an observed quiet window `no_detector_valid_samples`. The current trial table reports `no_detected_movement` for observed silence and an undefined count when valid exposure is zero. Record whether any historical decision used the reason alone. [Source trace](../records/scientific-evidence/audits/2026-12-03-behavioral-code/README.md)

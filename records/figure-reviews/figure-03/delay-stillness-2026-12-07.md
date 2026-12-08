@@ -1,0 +1,5 @@
+# Delay stillness during cue presentation
+
+The [stillness study](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/studies/learning-performance/delay-stillness-20261207-v1/study.html>) estimates the fraction of tracked time with no detected tail movement. The response is the cue-period fraction minus the pre-cue fraction, in percentage points. Curves summarize neighboring observations within phase. A fully quiet cue can follow swimming or an already quiet baseline. The trial-level table records both states.
+
+From late Pre to early Test, median cue-related stillness rose by 2.63 percentage points in 44 paired fish and 1.09 points in 37 unpaired fish. On trials with pre-cue swimming, the entire observed cue was quiet in 15/190 paired trials and 8/149 control trials. An additional 27 paired and 30 unpaired trials were quiet in both windows. [Stillness results and denominators](<F:/Analysis + Paper/Digested Data/paper-behavioral-reanalysis/delay-stillness-20261207-v1/summary.csv>) · [Input and execution record](<F:/Analysis + Paper/Digested Data/paper-behavioral-reanalysis/delay-stillness-20261207-v1/manifest.json>)
