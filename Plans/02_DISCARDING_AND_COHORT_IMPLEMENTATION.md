@@ -101,7 +101,7 @@ worksheet IDs to trace each deferred question to its owner.
 | Worksheet rows | Decision owner |
 | --- | --- |
 | 17–22 | [Plan 06](06_ANALYSIS_AND_STATISTICS.md#deferred-discarding-questions-rows-1722) owns mixed-model and other comparison eligibility, paired coverage, and fit warnings/failures. [Plan 3.1](03.1_FIGURE_2_ALTERNATIVE_ANALYSES.md#cohort-and-comparison-eligibility) applies these questions to Figure 2 candidates. |
-| 23–27 | [Plan 4.1](04.1_FIGURE_3_ALTERNATIVE_ANALYSES.md#deferred-learner-eligibility-questions-rows-2327) owns learner inputs, epoch/block coverage, feature availability, feasibility and classification status. [Plan 5.1](05.1_FIGURE_4_BOUT_AVAILABILITY_AND_POOLING.md#consequences-of-learner-eligibility-for-figure-4) owns the consequences for Figure 4 profiles and contributor counts. |
+| 23–27 | [Figure 3 learning notes](../docs/paper/figures/figure-03/learning-notes.md#eligibility-and-denominators) cover learner inputs, epoch/block coverage, feature availability, feasibility and classification status. [Plan 5.1](05.1_FIGURE_4_BOUT_AVAILABILITY_AND_POOLING.md#consequences-of-learner-eligibility-for-figure-4) owns the consequences for Figure 4 profiles and contributor counts. |
 
 When updating the SSD worksheet, carry the decisions through row 16 and the
 model-plan handoff into its paired Markdown and HTML. Preserve the October
@@ -202,7 +202,7 @@ The ANY-block rule and a possible all-required-block alternative are different r
 - Keep the actual configured thresholds, selected features and variant-specific differences; a merged pre-fit prerequisite is not equivalent to running four complete classifiers.
 - Include later feature/model failures, intersections of fish with required features and minimum-fish model-feasibility gates. Identify whether a failure removes rows, marks a fish ineligible or stops a model.
 - Preserve controls as references and eligible/insufficient/uncertain statuses separately. Labels are outcomes of a method, not primary inclusion criteria.
-- Coordinate learner-specific decisions with Plan 04. Assessment and final learner-method validation remain distinct; do not fit new classifiers merely to populate the exclusion catalogue.
+- Use the Figure 3 learning notes for learner-specific decisions. Assessment and final learner-method validation remain distinct; do not fit new classifiers merely to populate the exclusion catalogue.
 
 **Deliverable:** Four source-specific eligibility profiles plus a comparison of shared versus variant-specific requirements and unevaluable cases.
 

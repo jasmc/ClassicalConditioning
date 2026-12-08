@@ -24,6 +24,7 @@ from classical_conditioning.analysis.movement_state import resolve_candidate_met
 from classical_conditioning.figures.signed_bout_heatmap import calculate_fish_heatmaps
 from classical_conditioning.figures.example_traces import METRIC_COLUMNS
 from classical_conditioning.analysis.trial_outcomes import parse_recording_identity
+from classical_conditioning.external_artifacts import resolve_artifact
 from classical_conditioning.artifacts import sha256_file
 
 ROOT = next(p for p in Path(__file__).resolve().parents if (p/'pyproject.toml').is_file() and (p/'src/classical_conditioning').is_dir())
@@ -31,13 +32,19 @@ PROJECT = Path(r'F:\Digested Data\all3sTrace-full-v1')
 BASE = Path(r'J:\ClassicalConditioning Outputs\current\reviews\figure-02-3strace')
 OUT = Path(r'J:\ClassicalConditioning Outputs\current\reviews\figures-03-04-3strace-20261020')
 METRIC = 'legacy_distal_angular_speed'
+OCTOBER_PLAN_SHA256 = '74d5d97ca2a5928b1b4f269a7d06baa056b6841286d036093e6b564ccca98de5'
 
 def read(p): return json.loads(Path(p).read_text(encoding='utf-8'))
 def write(p, obj):
     with Path(p).open('x', encoding='utf-8') as f: json.dump(obj, f, indent=2, default=str)
 def bound(p): return {'path': str(p), 'sha256': sha256_file(Path(p))}
 def verify(item):
-    assert sha256_file(Path(item['path'])) == item['sha256'], item['path']
+    path = Path(item['path'])
+    expected = item['sha256']
+    if expected == OCTOBER_PLAN_SHA256:
+        path = resolve_artifact(path, expected_sha256=expected, repo=ROOT)
+    if sha256_file(path) != expected:
+        raise ValueError(f'Changed Trace input: {path}')
 
 def read_processed(fish):
     """Authenticate consumed processed bytes; no tracking/raw byte re-audit.
@@ -100,7 +107,7 @@ def analyze():
             ROOT/'docs/paper/figures/figure-03/current-state.json',
             ROOT/'docs/paper/figures/figure-04/README.md',
             ROOT/'docs/running-analysis/figure3-main-paper-draft.md',
-            ROOT/'Plans/04_FIGURE_3_LEARNER_ANALYSIS.md', ROOT/'Plans/05_FIGURE_4_CR_PROFILES.md',
+            resolve_artifact('Plans/04_FIGURE_3_LEARNER_ANALYSIS.md', expected_sha256=OCTOBER_PLAN_SHA256, repo=ROOT), ROOT/'Plans/05_FIGURE_4_CR_PROFILES.md',
             ROOT/'src/classical_conditioning/analysis/figure4.py',
             ROOT/'src/classical_conditioning/figures/signed_bout_heatmap.py',
             ROOT/'configs/paper-figures/figure-elements.json', Path(__file__)]

@@ -27,7 +27,7 @@ should be a continuous score, responder probability, latent trajectory,
 binary/multiclass label, or a combination. Requiring learner analysis does not
 justify choosing a hard threshold before that comparison. The operational
 requirements live in
-[Learner Representation and Analysis](04_FIGURE_3_LEARNER_ANALYSIS.md).
+[Learner Representation and Analysis](../docs/paper/figures/figure-03/learning-notes.md).
 
 The implemented exploratory model-input, LME, permutation, and bootstrap code
 is described in [the current LME reference](../docs/running-analysis/learning-models.md).
@@ -221,7 +221,7 @@ comparisons are descriptive. Confirmatory claims require held-out, cross-fitted,
 or independent evidence. If categorical classification is rejected, the paper
 must still report the approved continuous or model-based learner analysis and
 the evidence for not imposing classes. Full requirements are in
-[the learner plan](04_FIGURE_3_LEARNER_ANALYSIS.md).
+[the Figure 3 learning notes](../docs/paper/figures/figure-03/learning-notes.md).
 
 ### 2.7 Define uncertainty, multiplicity, and sensitivity
 
@@ -300,7 +300,7 @@ Use the existing outcome/model decision process above to:
    of saved p-values cannot establish that calibration.
 4. Record the approved model/uncertainty/contrast/multiplicity choices and
    permitted language before a new paper run. Coordinate acquisition or any
-   extinction claim with Plan 03, individual representation with Plan 04 and
+   extinction claim with Plan 03, individual representation with the Figure 3 learning notes and
    dependent Figure 4 comparisons with Plan 05. Retain scoped frozen originals.
 
 Completion requires claim-specific adequacy, robustness and calibration evidence,

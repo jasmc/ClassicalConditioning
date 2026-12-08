@@ -1,6 +1,10 @@
 {
   "schema_version": 1,
   "repository_moves": {
+    "Plans/04_FIGURE_3_LEARNER_ANALYSIS.md": "docs/paper/figures/figure-03/learning-notes.md",
+    "Plans/04.1_FIGURE_3_ALTERNATIVE_ANALYSES.md": "docs/paper/figures/figure-03/learning-notes.md",
+    "plans/04_FIGURE_3_LEARNER_ANALYSIS.md": "docs/paper/figures/figure-03/learning-notes.md",
+    "plans/04.1_FIGURE_3_ALTERNATIVE_ANALYSES.md": "docs/paper/figures/figure-03/learning-notes.md",
     "configs/paper-figures/figure1-freeze.json": "configs/paper-figures/selections/figure1-freeze.json",
     "configs/paper-figures/figure1-fgh-version1-freeze-20261009.json": "configs/paper-figures/selections/figure1-fgh-version1-freeze-20261009.json",
     "configs/paper-figures/figure1-fgh-version12-freeze-20261009.json": "configs/paper-figures/selections/figure1-fgh-version12-freeze-20261009.json",

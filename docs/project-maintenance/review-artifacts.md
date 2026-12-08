@@ -37,6 +37,8 @@ at the old plan path. Check incoming section links and rebase and verify relativ
 links in the moved plan. Carry the reading index in the handoff so the discussion
 can resume from the same material.
 
+The author consolidated the two Figure 3 learner plans into one editable discussion on 7 December 2026 and retired both plan paths. Use the [Figure 3 learning notes](../paper/figures/figure-03/learning-notes.md) for questions, decisions in progress and remaining learner work. The implementation index tracks the status of this workstream.
+
 The [Figure 2G Delay timing packet](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/delay-timing/README.md>)
 is the first example. It groups the plain-language PDF with Plans 03 and 03.1 and
 links back to the implementation index.

@@ -28,6 +28,16 @@ class StudySources(unittest.TestCase):
         self.assertEqual(resolve_artifact(self.entry['reference'], repo=self.repo), self.source)
         self.assertEqual(check_study_sources(self.repo, external=True), [])
 
+    def test_explicit_study_root_for_new_pc_publication(self):
+        destination = self.root.parent / 'pc-output'
+        destination.mkdir()
+        published = destination / self.source.name
+        published.write_text('New PC study')
+        self.entry.update(root=destination.as_posix(), sha256=sha256(published))
+        self.save()
+        self.assertEqual(resolve_artifact(self.entry['reference'], repo=self.repo), published)
+        self.assertEqual(check_study_sources(self.repo, external=True), [])
+
     def test_missing_drive_fails_without_pointer_fallback_but_offline_check_passes(self):
         self.source.unlink()
         self.assertEqual(check_study_sources(self.repo), [])

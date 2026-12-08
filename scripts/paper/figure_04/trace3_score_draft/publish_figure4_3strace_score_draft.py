@@ -38,7 +38,7 @@ learner rule.
 ## Plans consulted and panel choices
 
 Plans 04, 05 and 09 were read before building. Their exact bytes are bound in
-start-ticket.json. Plan 04 allows continuous representations while Gate L remains
+start-ticket.json. The Figure 3 learning notes retain continuous representations while Gate L remains
 open; Plan 05 requires the full block/catch context and fish-first summaries;
 Plan 09 places detailed catches, movement and coverage in supporting material.
 The main figure should tell a temporal-response story rather than repeat the

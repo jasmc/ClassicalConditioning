@@ -2,6 +2,12 @@
 
 A–C remain proposed; downstream profiles depend on approved cohort and individual-learning choices.
 
+The [ten-trial block draft](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-04/assembly/versions/ten-trial-blocks-20261207-b5a572a8/block-dynamics.png>) follows the same three assay groups across acquisition CS 5–94. Its [legend](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-04/assembly/versions/ten-trial-blocks-20261207-b5a572a8/legend.md>) defines the training cutoff and within-fish pooling.
+
+The [three-assay probe draft](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-04/assembly/versions/three-assay-catches-20261207-b5a572a8/response-dynamics.png>) uses Figure 2 experiment colours and adds fixed 10 s Trace as row c. Its [legend](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-04/assembly/versions/three-assay-catches-20261207-b5a572a8/legend.md>) describes the shared Trace controls and the 20 s observation boundary.
+
+The [7 December condition-only draft](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-04/assembly/versions/condition-only-catches-20261207-b5a572a8/response-dynamics.pdf>) shows five unreinforced probes in Delay and standard-schedule fixed 3 s Trace. Its [legend](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-04/assembly/versions/condition-only-catches-20261207-b5a572a8/legend.md>) defines the per-bin movement and intensity outcomes. The [fish and probe roster](<F:/Analysis + Paper/Digested Data/paper-behavioral-reanalysis/figure4-catch-profiles-20261207-b5a572a8/roster.csv>) records inclusion, processing lineage and omitted windows for this exploratory version.
+
 Browse the assay-specific evidence from [A, Delay](delay-model-draft-state.json),
 [B, fixed 3sTrace](3strace-model-draft-state.json), and [C, fixed 10sTrace shared analysis](../../../../scripts/paper/shared/trace10/).
 The [historical catalogue](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html>) retains the grouped 59-fish export family. Some historical readers require JOAQUIM.

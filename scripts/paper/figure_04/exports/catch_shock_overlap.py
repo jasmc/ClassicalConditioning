@@ -8,15 +8,12 @@ from pathlib import Path
 from classical_conditioning.config.protocols import SESSION
 
 
-def catch_shock_overlap(row, catch_ids=SESSION.analysis_catch_cs, window_s=(-20, 20)):
-    """Map one-based acquisition CS IDs to any logged US overlap in [start,end)."""
+def logged_stimuli(row):
+    """Return acquisition-ordered cue intervals and conservative pulse bounds in ms."""
     path = Path(row["protocol_path"])
     data = path.read_bytes()
     if sha256(data).hexdigest() != row["protocol_sha256"]:
         raise ValueError(f"Selected stimulus log hash mismatch: {path}")
-    start_s, end_s = window_s
-    if not start_s < end_s:
-        raise ValueError(f"Empty or reversed observation window: {window_s}")
     lines = data.decode("utf-8-sig").splitlines()
     if not lines or lines[0].split() != ["Type", "Beg", "End"]:
         raise ValueError(f"Invalid stimulus header in {path}")
@@ -56,13 +53,22 @@ def catch_shock_overlap(row, catch_ids=SESSION.analysis_catch_cs, window_s=(-20,
             end = next((t for p in pulses[i+1:] for t in p
                         if t is not None), float("inf"))
         bounds.append((begin, end))
+    return cues, bounds
+
+
+def catch_shock_overlap(row, catch_ids=SESSION.analysis_catch_cs, window_s=(-20, 20)):
+    """Map one-based acquisition CS IDs to any logged US overlap in [start,end)."""
+    cues, bounds = logged_stimuli(row)
+    start_s, end_s = window_s
+    if not start_s < end_s:
+        raise ValueError(f"Empty or reversed observation window: {window_s}")
     result = {}
     for index in catch_ids:
         if not 1 <= index <= len(cues):
             raise ValueError(f"Invalid acquisition CS ordinal {index}")
         cs_ms = cues[index - 1][0]
         if cs_ms is None:
-            raise ValueError(f"Unsupported catch onset in {path}: CS {index}")
+            raise ValueError(f"Unsupported catch onset in {row['protocol_path']}: CS {index}")
         start_ms = cs_ms + start_s * 1000
         end_ms = cs_ms + end_s * 1000
         result[index] = any(

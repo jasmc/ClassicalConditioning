@@ -9,8 +9,7 @@ This folder contains future work, this navigation page and the [implementation i
 | [02 Fish discarding, eligibility and paper cohort](02_DISCARDING_AND_COHORT_IMPLEMENTATION.md) | Combine legacy rules for later review and establish one approved cohort |
 | [03 Figure 2 — learning onset](03_FIGURE_2_LEARNING_ONSET.md) | Implement and validate Figure 2 acquisition/onset analysis |
 | [3.1 Figure 2 — alternative analyses](03.1_FIGURE_2_ALTERNATIVE_ANALYSES.md) | Population model comparison, common comparison contract and shared execution checklist |
-| [04 Figure 3 — learner analysis and validation](04_FIGURE_3_LEARNER_ANALYSIS.md) | Select and validate individual-learning representation and Figure 3 |
-| [4.1 Figure 3 — alternative analyses](04.1_FIGURE_3_ALTERNATIVE_ANALYSES.md) | Corrected BLUP, direct-contrast and individual-trajectory comparison |
+| [Figure 3 learning notes](../docs/paper/figures/figure-03/learning-notes.md) | Individual expression, method comparisons, validation and Gate L |
 | [05 Figure 4 — CR profiles](05_FIGURE_4_CR_PROFILES.md) | Build Figure 4 conditioned-response profiles and the consistent integrated analysis run |
 | [5.1 Figure 4 — response models and pooling](05.1_FIGURE_4_BOUT_AVAILABILITY_AND_POOLING.md) | Individual/population LME and GAMM comparisons, bout availability, and CR shape, magnitude and peak timing |
 | [06 Analysis and statistics](06_ANALYSIS_AND_STATISTICS.md) | Approve outcomes, models, uncertainty and inferential claims |
@@ -22,7 +21,7 @@ This folder contains future work, this navigation page and the [implementation i
 
 The first release covers main Figures 1–4 and necessary scientific evidence. Supplementary composition, tail mechanisms and imaging are separate. Required learner validation and main-claim controls remain mandatory.
 
-Decimal subplans sit under their parent workstreams: 3.1, 4.1 and 5.1 use filenames beginning 03.1_, 04.1_ and 05.1_. The parent plan retains scientific ownership; explicit dependencies determine execution.
+Plans 3.1 and 5.1 sit under their parent workstreams. The Figure 3 learning notes consolidate former Plans 04 and 4.1, including their open questions and future work.
 
 [Author’s conditioning notes, 7 December 2026](extra/2026-12-07-conditioning-notes.md) collects the original notes, their links to the plans, unresolved terminology and later experiment ideas.
 
@@ -42,7 +41,7 @@ Decimal subplans sit under their parent workstreams: 3.1, 4.1 and 5.1 use filena
 - [Freeze index](../records/frozen-analyses/selections.md) identifies exact scoped freezes.
 - [Archive instructions](../records/repository-archive/README.md) describe pending external payloads.
 
-Put remaining work in its owning numbered plan; update progress only in the implementation index. Move implemented descriptions to documentation. Historical versions remain in Git. No plan approves a scientific change by itself.
+Put remaining work in its owning numbered plan or, for Figure 3 learner analysis, in the learning notes. Record workstream progress in the implementation index. Move implemented descriptions to documentation. Historical versions remain in Git. No plan approves a scientific change by itself.
 
 Plans 01–13 were renumbered consecutively on 2026-10-12. The author-requested
 00 roadmap was added on 2026-10-25 without renumbering those work packages.

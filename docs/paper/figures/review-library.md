@@ -76,6 +76,8 @@ Figure 2 H: [sources and alternatives](</Volumes/JOAQUIM/Analysis + Paper/Classi
 Figure 2 I: [sources and alternatives](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html#figure-2-i>).
 
 <a id="figure-3"></a>
+Open the [Delay learner-candidate comparison and all-fish viewer](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/studies/learning-performance/delay-comparison-20261207-v2/study.html>) for the early-Test and training-corroborated fractions.
+
 Figure 3: [7 December Delay event-window draft](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/preview.html>),
 [5 December Delay draft](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html>)
 and [retained explanations and discussions](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html#figure-3>).

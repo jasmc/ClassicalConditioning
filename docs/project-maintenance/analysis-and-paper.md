@@ -38,7 +38,7 @@ flowchart TD
 | Save material to study, review or discuss later | Use the [panel's study and discussion folder](review-artifacts.md#panel-study-and-discussion-folders). Group related reading by topic, with a short index that links to the evidence and any active implementation plan. |
 | Save a substantial study or analysis comparison | Use [analysis-review-guide](../../.agents/skills/analysis-review-guide/SKILL.md) and the [study policy](review-artifacts.md). A quick explanation can stay in chat. |
 | Write or review manuscript text | Read the Paper checkout’s root `AGENTS.md`. Follow `main.tex` to the active section and bibliography. Use the evidence trail below for scientific statements. |
-| Maintain the repository | Start with the [rules map](rules.md) and follow the owning procedure. Keep open implementation work in its numbered plan, with progress in the implementation index. |
+| Maintain the repository | Start with the [rules map](rules.md) and follow the owning procedure. Keep open implementation work in its numbered plan or, for learner analysis, in the [Figure 3 learning notes](../paper/figures/figure-03/learning-notes.md). Record workstream progress in the implementation index. |
 
 ## Delegation and verification
 

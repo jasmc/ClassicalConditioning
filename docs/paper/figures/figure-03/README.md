@@ -1,6 +1,18 @@
 # Figure 3: Individual learning representation and validation
 
 A–E have a single-path main-paper draft; individual-learning method and validation gates remain open.
+
+The [vigor trajectories](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/studies/learning-performance/delay-interpolated-vigor-20261207-v1/study.html>) interpolate internal gaps in each fish's speed measurements.
+
+The [stillness analysis](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/studies/learning-performance/delay-stillness-20261207-v1/study.html>) measures how the cue changes the fraction of tracked time spent still.
+
+The [trajectory-first Delay experiment](../../../../records/figure-reviews/figure-03/delay-trajectory-band-2026-12-07.md) locates training episodes using an individual-control prediction limit and tests whether measured interruptions can be recovered.
+
+The [Delay learner-method comparison](../../../../records/figure-reviews/figure-03/delay-methods-comparison-2026-12-07.md) traces the original 19 paired positives, reproduces six historical configurations on common observations, and compares held-out control flags with early-Test and training evidence.
+
+The [Figure 3 learning notes](learning-notes.md) bring together the Delay criteria, February and March classifier history, validation decisions and Figure 4 handoff.
+
+The [Delay expression comparison and all-fish viewer](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/studies/learning-performance/delay-comparison-20261207-v2/study.html>) reports the two exploratory fractions, held-out unpaired controls and timing simulations. The [review record](../../../../records/figure-reviews/figure-03/delay-expression-comparison-2026-12-07.md) binds the study and numerical evidence.
 The [scoped draft state](current-state.json) selects its SVG, HTML and legend.
 Reproduction and limitations are in the [main-paper draft guide](../../../running-analysis/figure3-main-paper-draft.md).
 

@@ -332,9 +332,14 @@ def resolve_artifact(value: str | Path, *, expected_sha256: str | None = None,
         for entry in studies['entries']:
             if key != entry['reference']:
                 continue
-            root = relocated_external_directory(studies['root'], repo=repo)
+            source_root = entry.get('root', studies['root'])
+            if not (PurePosixPath(source_root).is_absolute() or PureWindowsPath(source_root).is_absolute()):
+                raise ValueError('Study source root must be absolute')
+            root = relocated_external_directory(source_root, repo=repo)
+            if root.resolve().is_relative_to(repo.resolve()):
+                raise ValueError('Study source root must be external')
             relative = Path(entry['path'])
-            candidate = relocated_external_path(str(PurePosixPath(studies['root']) / relative.as_posix()), repo=repo,
+            candidate = relocated_external_path(str(PurePosixPath(source_root) / relative.as_posix()), repo=repo,
                                                   expected_sha256=expected_sha256 or entry['sha256'])
             if (relative.is_absolute() or PureWindowsPath(entry['path']).drive
                     or '..' in PurePosixPath(entry['path'].replace('\\', '/')).parts
@@ -474,6 +479,9 @@ def check_study_sources(repo: Path = REPOSITORY, *, external: bool = False) -> l
         issues.append('Study source root must be absolute and external')
     for entry in data['entries']:
         ref, relative = entry['reference'], Path(entry['path'])
+        root = Path(entry.get('root', data['root']))
+        if not (PurePosixPath(root.as_posix()).is_absolute() or PureWindowsPath(root.as_posix()).is_absolute()) or (root.is_absolute() and root.resolve().is_relative_to(repo.resolve())):
+            issues.append('Study source root must be absolute and external: ' + ref)
         if ref in seen:
             issues.append('Duplicate study reference: ' + ref)
         seen.add(ref)

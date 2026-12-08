@@ -4,6 +4,46 @@
   "policy": "Canonical current study sources; change hashes only after reviewing actual source revisions. Exact originals resolve separately.",
   "entries": [
     {
+      "reference": "figures/figure-03/assembly/studies/learning-performance/delay-continuous-movement-20261207-v1/study.md",
+      "root": "F:/Analysis + Paper/ClassicalConditioning Outputs",
+      "path": "figures/figure-03/assembly/studies/learning-performance/delay-continuous-movement-20261207-v1/study.md",
+      "sha256": "17fef5670f92e701861fa9d5f1358fd180bbc8381ba42b9f6d426e626aadc7c7",
+      "role": "continuous bout-vigor and immobility estimates and individual Delay study",
+      "consumers": ["docs/paper/figures/figure-03/README.md", "records/figure-reviews/figure-03/delay-continuous-movement-2026-12-07.md"]
+    },
+    {
+      "reference": "figures/figure-03/assembly/studies/learning-performance/delay-trajectory-band-20261207-v1/study.md",
+      "root": "F:/Analysis + Paper/ClassicalConditioning Outputs",
+      "path": "figures/figure-03/assembly/studies/learning-performance/delay-trajectory-band-20261207-v1/study.md",
+      "sha256": "dfd37b0cd83cda8914b5331317779bd3b4580da34cd4ca57595e49e56f8cf34e",
+      "role": "editable exploratory Delay trajectory-first study and individual-fish atlas",
+      "consumers": ["docs/paper/figures/figure-03/README.md", "records/figure-reviews/figure-03/delay-trajectory-band-2026-12-07.md"]
+    },
+    {
+      "reference": "figures/figure-03/assembly/studies/learning-performance/delay-methods-comparison-20261207-v1/study.md",
+      "root": "F:/Analysis + Paper/ClassicalConditioning Outputs",
+      "path": "figures/figure-03/assembly/studies/learning-performance/delay-methods-comparison-20261207-v1/study.md",
+      "sha256": "1ab7a1ea046333b4115843e356474d22205c2b4e129d3e6c54f73ea9f679cdd4",
+      "role": "editable Delay classifier comparison with historical replays and control validation",
+      "consumers": ["docs/paper/figures/figure-03/README.md", "records/figure-reviews/figure-03/delay-methods-comparison-2026-12-07.md"]
+    },
+    {
+      "reference": "docs/paper/figures/figure-03/learning-notes.md",
+      "root": "F:/Analysis + Paper/ClassicalConditioning Outputs",
+      "path": "figures/figure-03/assembly/studies/learning-performance/discussion.md",
+      "sha256": "d46b6d7d04f33eb88d0b01e93b7417db3f2bc4cf959c78270896775b4d8370f7",
+      "role": "living Figure 3 learner notes, historical classifier reconstruction and scientific decision agenda",
+      "consumers": ["Plans/IMPLEMENTATION_STEP_INDEX.md", "docs/paper/figures/figure-03/README.md", "docs/running-analysis/individual-learning-interfaces.md"]
+    },
+    {
+      "reference": "figures/figure-03/assembly/studies/learning-performance/delay-comparison-20261207-v2/study.md",
+      "root": "F:/Analysis + Paper/ClassicalConditioning Outputs",
+      "path": "figures/figure-03/assembly/studies/learning-performance/delay-comparison-20261207-v2/study.md",
+      "sha256": "7d5f2ae4699dfd0a4ecc390d9baae86cfe12bfc3d71f75116dfc815d5511dcf4",
+      "role": "editable December Delay learner-candidate comparison",
+      "consumers": ["docs/paper/figures/figure-03/README.md", "records/figure-reviews/figure-03/delay-expression-comparison-2026-12-07.md"]
+    },
+    {
       "reference": "records/scientific-evidence/audits/2026-12-04-behavioral-method-decisions.md#100-ms-pilot",
       "path": "shared/studies/2026-12-04-stimulus-timing-margins/100ms-three-assays/study.md",
       "sha256": "b31e4d2cc32ca57b9b8f42e9fda5060a7e06cd97b7232fefdf543875aeb83a52",
@@ -115,7 +155,7 @@
       "role": "editable study source",
       "original": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/history/source-migration-2026-10-23/payload/docs/paper/methods/individual-learning.md",
       "consumers": [
-        "plans/04_FIGURE_3_LEARNER_ANALYSIS.md",
+        "docs/paper/figures/figure-03/learning-notes.md",
         "plans/05_FIGURE_4_CR_PROFILES.md",
         "plans/12_STUDY_ARTIFACT_STORAGE.md",
         "scripts/build_figure3_explanation.py",
@@ -138,7 +178,7 @@
       "original": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/history/source-migration-2026-10-23/payload/docs/paper/figures/figure-03/individual-fish-display.md",
       "consumers": [
         "to_implement.md",
-        "plans/04_FIGURE_3_LEARNER_ANALYSIS.md",
+        "docs/paper/figures/figure-03/learning-notes.md",
         "scripts/build_figure3_explanation.py",
         "records/repository-history/2026-10-23-repository-output-review/repository-inventory.json",
         "records/repository-history/2026-10-17-organization-reconciliation/starting-state.json",

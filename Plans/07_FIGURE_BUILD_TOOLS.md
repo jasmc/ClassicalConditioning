@@ -4,7 +4,7 @@
 
 Make the existing tools usable across Figures 1–4: resolve the correct selected panel, reproduce or replace it without changing unrelated panels or scientific definitions, and publish an auditable review through the existing workflow.
 
-AGENTS.md defines review, storage and freeze rules. This plan covers their implementation across supported paper builds. Scientific choices belong to Plans 01–06; release packaging belongs to Plan 08. Unavailable or unapproved evidence must be reported explicitly.
+AGENTS.md defines review, storage and freeze rules. This plan covers their implementation across supported paper builds. Plans 01–03 and 05–06 and the Figure 3 learning notes cover scientific choices. Plan 08 covers release packaging. Unavailable or unapproved evidence must be reported explicitly.
 
 For the current Nature work, start with the
 [2026-10-17 completion handoff](#6-nature-completion-handoff-2026-10-17): latest
@@ -115,7 +115,7 @@ in the implementation index; exact results belong in version-bound evidence.
 | N18 | Source images and schematics | Authenticate original assets, retain separate editable annotations/scale bars where applicable, document crops/composites/reuse and distinguish drawings from data. Use scale bars rather than magnification factors; retain explanatory schematics, remove only superfluous decoration. Check duplication, permissions and image integrity. No generative image synthesis/inpainting or artificial resolution claims. Record the 300/450-dpi source conflict: target native 450 dpi for production photographs, with 300-dpi assets flagged for source/editor resolution, never artificial upsampling. Do not apply this rule to discrete heatmap matrices. |
 | N19 | Statistical reporting | Link every statistical line/star/row to its exact contrast/result, test/tail, multiplicity family, sample unit and applicable source. Define uncertainty type, level, aggregation and resampling unit. Distinguish repeated trials from independent fish; exact n may vary by block. Missing outputs stay unavailable, never fabricated to complete a caption. |
 | N20 | Concise captions and Methods | Draft short figure title, panel descriptions, key definitions, exact relevant n, central tendency/uncertainty and essential statistics. Move detailed processing into shared Methods with a traceable old-to-new paragraph map. Keep the complete prior legend; do not delete scientific definitions to reach a word count. Count by a documented method and cross-check against the reporting summary. |
-| N21 | Source-data package | Map panel/series/contrast IDs to source numerical tables and reproducible code/dependencies. Include exclusions, missingness and changing denominators. Reuse analysis evidence owned by Plans 01–06; availability/code/reporting statements must match actual accessible artifacts. No new scientific approval follows from formatting. |
+| N21 | Source-data package | Map panel/series/contrast IDs to source numerical tables and reproducible code/dependencies. Include exclusions, missingness and changing denominators. Use the evidence linked from the [scientific workstream index](IMPLEMENTATION_STEP_INDEX.md) and match availability, code and reporting statements to the accessible artifacts. No new scientific approval follows from formatting. |
 | N22 | Review versus submission | Keep scoped SVG+legend HTML and ordered main collection. Do not apply the artwork font cap to the off-artwork review caption. Export separate editable final artwork and manuscript captions; use an editor-selected submission format rather than treating HTML as a submission file. |
 | N23 | Export preflight | Verify native SVG and vector PDF appearance, text/font editability, resource embedding, color space, dimensions, file-size budget and no linked resources. Avoid lossless-looking previews that actually flatten text/data. Check numerical/raster hashes and source-to-export lineage, not screenshots alone. Include concise production instructions for essential registered alignments. Support recorded 120–136 mm compositions when needed rather than falsely rejecting all intermediate widths. |
 | N24 | Extended Data and other outputs | Define a separate Nature Extended Data profile/delivery route, preserve editable masters, and apply the dedicated dimensions/encoding/size requirements and naming. Resolve the typically ten-item ED budget with the manuscript; distinguish ED figures, supplementary data/tables/video and internal analysis atlases. Do not silently label extra submission figures as Supplementary Information. No result may be moved there solely to pass the main-figure height check without an explicit composition decision. |
@@ -209,7 +209,7 @@ publish figures, rewrite their captions, freeze science or remove history.
 This is the execution handoff for the remaining N01–N28 and F01–F22 work, merged
 here rather than creating a competing numbered plan. Plan 07 owns tooling,
 semantic/presentation checks and supported figure delivery. [Plan 08](08_FIRST_RELEASE_FIGURES_1_TO_4.md)
-owns acceptance of the Figures 1–4 release. Plans 01–06 own scientific evidence
+owns acceptance of the Figures 1–4 release. The workstreams listed in the [implementation index](IMPLEMENTATION_STEP_INDEX.md) own scientific evidence
 and unresolved scientific decisions. Update live progress only in the
 [implementation index](IMPLEMENTATION_STEP_INDEX.md); record measurements under
 `records/` or in authenticated external evidence, not in another status registry.
@@ -230,7 +230,7 @@ and unresolved scientific decisions. Update live progress only in the
   restricted the immediate edit to the box. Do not infer an instruction to
   restore old sizes or undo Nature styling. Prepare a concrete proposal only
   when a later scoped layout request calls for it.
-- **Learner counts belong to Figure 3 only**, under [Plan 04](04_FIGURE_3_LEARNER_ANALYSIS.md).
+- **Learner counts belong to Figure 3 only**, under [Figure 3 learning notes](../docs/paper/figures/figure-03/learning-notes.md).
   Do not add learner counts, learner percentages or learner classifications to
   Figures 1/2, their captions, registries or Nature checks. Fish/cohort counts
   and block-specific denominators remain required where applicable; they are
@@ -316,7 +316,7 @@ cannot authenticate different SVG bytes or modified source logic.
 
 The [corrected BLUP comparison](../docs/running-analysis/figure3-blup-comparison.md)
 now completes its Delay/control calibration and independent stress runs. It
-supplies decision evidence, not Gate L or a new Figure 3 selection. Plans 01–06
+supplies decision evidence, not Gate L or a new Figure 3 selection. The workstreams listed in the [implementation index](IMPLEMENTATION_STEP_INDEX.md)
 still own cohort, scientific method/claim decisions and applicable full-assay
 validation; Plan 08 consumes those approvals for release. CI is removed and
 repository Actions disabled; all relevant checks are local.
@@ -446,7 +446,7 @@ an explicit old-to-new definition map where still missing. Resolve shared Method
 into the canonical scientific-methods home; avoid divergent duplicate definitions.
 Map exported numerical tables to panel/series/contrast IDs, code, configuration,
 cohort/exclusion evidence and reproduction commands. Missing outputs or controls
-remain explicit and owned by Plans 01–06. Keep learner counts out of Figures 1/2.
+remain explicit and owned by the [scientific workstreams](IMPLEMENTATION_STEP_INDEX.md). Keep learner counts out of Figures 1/2.
 
 **H07 — Composition proposal only when requested (N05, N13, N14, N25;
 F01, F07–F09, F17).** Keep invisible figure/panel/shared allocations, the shared

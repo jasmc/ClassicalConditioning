@@ -14,7 +14,7 @@ their owners; this page is navigation, not a second scientific decision register
 | Figure procedures, roles, Nature presentation and frame policy | [Single figure guide](../paper/figures/shared/iteration-workflow.md), [unified contract](../../configs/paper-figures/figure-elements.json) |
 | Shared definitions and scientific decisions | [Methods](../paper/methods/README.md), [decisions](../paper/decisions.md) |
 | Running code, parameters and outputs | [Running-analysis](../running-analysis/README.md) |
-| Future work and progress | [Plans](../../Plans/README.md), [sole status index](../../Plans/IMPLEMENTATION_STEP_INDEX.md) |
+| Future work and progress | [Plans](../../Plans/README.md), [Figure 3 learning notes](../paper/figures/figure-03/learning-notes.md), [sole status index](../../Plans/IMPLEMENTATION_STEP_INDEX.md) |
 | Storage, exact recovery and historical disposition | [Storage](storage.md), [archive records](../../records/repository-archive/README.md) |
 | Study/discussion Markdown and HTML; reusable guide workflow | [Study-artifact policy](review-artifacts.md), project `analysis-review-guide`; [Figure 2 G/H/I audit](../paper/figures/figure-02/statistical-audit.md#reader-verification-follow-up) and [Figure 3 BLUP comparison](../paper/figures/figure-03/blup-comparison.md#reader-verification-follow-up) |
 | Supported versus historical tools | [Script lifecycle](script-lifecycle.md), [tool catalogue](../../scripts/README.md) |

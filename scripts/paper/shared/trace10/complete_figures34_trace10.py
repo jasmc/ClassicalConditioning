@@ -84,8 +84,8 @@ def finalize():
     # Recheck immutable starting authority/cached inputs; no shared pointer is published.
     starting=load(OUT/'starting-ticket.json')
     for p,digest in starting.items():
-        assert sha256_file(Path(p))==digest,p
-    snapshot.hashes.update(starting)
+        path = check({'path': p, 'sha256': digest})
+        snapshot.hashes[str(path.resolve())] = digest
     for item in load(OUT/'atlas-source-manifest.json')['heatmaps']:
         snapshot.hashes[str(Path(item['path']).resolve())]=item['sha256']
     for relative,digest in load(OUT/'atlas-source-manifest.json')['profile_inputs'].items():

@@ -4,6 +4,50 @@
   "entries": [
     {
       "references": [
+        "Plans/04_FIGURE_3_LEARNER_ANALYSIS.md",
+        "plans/04_FIGURE_3_LEARNER_ANALYSIS.md"
+      ],
+      "sha256": "39107e4205c1a92de307dfa46e750cea48b2fd45610904702e3511751870d883",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-07-figure3-learner-notes",
+      "relative_path": "objects/39107e4205c1a92de307dfa46e750cea48b2fd45610904702e3511751870d883/04_FIGURE_3_LEARNER_ANALYSIS.md",
+      "recovery_method": "Git blob fa9ccb3769bcb2e6cbaa6e20bdb399e7b9fd2828, LF",
+      "source_sha256": "39107e4205c1a92de307dfa46e750cea48b2fd45610904702e3511751870d883"
+    },
+    {
+      "references": [
+        "Plans/04_FIGURE_3_LEARNER_ANALYSIS.md",
+        "plans/04_FIGURE_3_LEARNER_ANALYSIS.md"
+      ],
+      "sha256": "74d5d97ca2a5928b1b4f269a7d06baa056b6841286d036093e6b564ccca98de5",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-07-figure3-learner-notes",
+      "relative_path": "objects/74d5d97ca2a5928b1b4f269a7d06baa056b6841286d036093e6b564ccca98de5/04_FIGURE_3_LEARNER_ANALYSIS.md",
+      "recovery_method": "Git blob fa9ccb3769bcb2e6cbaa6e20bdb399e7b9fd2828, CRLF",
+      "source_sha256": "74d5d97ca2a5928b1b4f269a7d06baa056b6841286d036093e6b564ccca98de5"
+    },
+    {
+      "references": [
+        "Plans/04_FIGURE_3_LEARNER_ANALYSIS.md",
+        "plans/04_FIGURE_3_LEARNER_ANALYSIS.md"
+      ],
+      "sha256": "f875f3122eebe38f9668fdca7df1d3ad689cf1cd9b984d2f2404da9141c28df2",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-07-figure3-learner-notes",
+      "relative_path": "04_FIGURE_3_LEARNER_ANALYSIS.md",
+      "recovery_method": "7 December 2026 working plan before consolidation",
+      "source_sha256": "f875f3122eebe38f9668fdca7df1d3ad689cf1cd9b984d2f2404da9141c28df2"
+    },
+    {
+      "references": [
+        "Plans/04.1_FIGURE_3_ALTERNATIVE_ANALYSES.md",
+        "plans/04.1_FIGURE_3_ALTERNATIVE_ANALYSES.md"
+      ],
+      "sha256": "d96e226ecfbf38ff8e3f3120f0a1451b42f357754d4e0f7fb2bb58182ee77d89",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-07-figure3-learner-notes",
+      "relative_path": "04.1_FIGURE_3_ALTERNATIVE_ANALYSES.md",
+      "recovery_method": "7 December 2026 working plan before consolidation",
+      "source_sha256": "d96e226ecfbf38ff8e3f3120f0a1451b42f357754d4e0f7fb2bb58182ee77d89"
+    },
+    {
+      "references": [
         "C:\\Users\\joaquim\\Documents\\ClassicalConditioning\\configs\\paper-figures\\figure1-fgh-version12-freeze-20261009.json",
         "configs/paper-figures/selections/figure1-fgh-version12-freeze-20261009.json"
       ],

@@ -23,7 +23,7 @@ Resolve authority for the concern being changed:
   `docs/paper/`, operational guidance under `docs/running-analysis/`, and the
   [rules map](rules.md) for storage, style and publication owners.
 - **Future work and status:** the responsible numbered plan owns remaining
-  work; [IMPLEMENTATION_STEP_INDEX.md](../../Plans/IMPLEMENTATION_STEP_INDEX.md)
+  work, with learner analysis consolidated in the [Figure 3 learning notes](../paper/figures/figure-03/learning-notes.md). [IMPLEMENTATION_STEP_INDEX.md](../../Plans/IMPLEMENTATION_STEP_INDEX.md)
   alone owns progress. Plans/status do not override accepted science, current
   presentation or implemented procedure merely by appearing later in time.
 - **Historical behavior:** exact frozen dependencies, original `legacy/` code

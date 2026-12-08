@@ -10,6 +10,7 @@ ROOT = next(p for p in Path(__file__).resolve().parents if (p/'pyproject.toml').
 sys.path.insert(0, str(ROOT/'src'))
 import numpy as np
 import pandas as pd
+from classical_conditioning.external_artifacts import resolve_artifact
 from classical_conditioning.artifacts import sha256_file
 from classical_conditioning.figure_workspace import Snapshot, publish_state
 from classical_conditioning.analysis.figure4 import _read_recording, profile_groups, verify_expected_us
@@ -21,12 +22,19 @@ DATA=OUT.parent/'figure-02-10strace-20261020'
 OLD=OUT.parent/'figure-01-trace10-learner-selection-20261020'
 PROJECT=Path('F:/Digested Data/all10sTrace-full-v1')
 METRIC='legacy_distal_angular_speed'
+OCTOBER_PLAN_SHA256 = '74d5d97ca2a5928b1b4f269a7d06baa056b6841286d036093e6b564ccca98de5'
 def load(p): return json.loads(Path(p).read_text(encoding='utf-8'))
 def ref(p): return {'path':str(Path(p).resolve()),'sha256':sha256_file(p)}
 def save(p,v):
     with Path(p).open('x',encoding='utf-8') as f: json.dump(v,f,indent=2,allow_nan=False)
 def check(r):
-    assert sha256_file(Path(r['path']))==r['sha256'], r['path']
+    path = Path(r['path'])
+    expected = r['sha256']
+    if expected == OCTOBER_PLAN_SHA256:
+        path = resolve_artifact(path, expected_sha256=expected, repo=ROOT)
+    if sha256_file(path) != expected:
+        raise ValueError(f'Changed Trace input: {path}')
+    return path
 
 def prepare():
     OUT.mkdir(exist_ok=False)
@@ -46,7 +54,7 @@ def prepare():
     completion=load(OLD/'completion-final.json'); check(completion['full_table'])
     state=load(ROOT/'docs/paper/figures/figure-01/trace10-learner-selection/current-state.json')
     for name in ('score_table','working_svg','review','legend','method'): check(state['draft'][name])
-    bindings=[Path(__file__),DATA/'common-roster.json',DATA/'plan.json',DATA/'calculation.json',DATA/'windows-observed.parquet',DATA/'final-spacing/scientific-evidence.json',OLD/'completion-final.json',Path(completion['full_table']['path']),ROOT/'docs/paper/figures/figure-03/current-state.json',ROOT/'docs/paper/figures/figure-03/exploratory-state.json',ROOT/'docs/paper/figures/figure-04/README.md',ROOT/'Plans/04_FIGURE_3_LEARNER_ANALYSIS.md',ROOT/'Plans/05_FIGURE_4_CR_PROFILES.md',ROOT/'configs/paper-figures/figure-elements.json']
+    bindings=[Path(__file__),DATA/'common-roster.json',DATA/'plan.json',DATA/'calculation.json',DATA/'windows-observed.parquet',DATA/'final-spacing/scientific-evidence.json',OLD/'completion-final.json',Path(completion['full_table']['path']),ROOT/'docs/paper/figures/figure-03/current-state.json',ROOT/'docs/paper/figures/figure-03/exploratory-state.json',ROOT/'docs/paper/figures/figure-04/README.md',resolve_artifact('Plans/04_FIGURE_3_LEARNER_ANALYSIS.md', expected_sha256=OCTOBER_PLAN_SHA256, repo=ROOT),ROOT/'Plans/05_FIGURE_4_CR_PROFILES.md',ROOT/'configs/paper-figures/figure-elements.json']
     save(OUT/'starting-ticket.json',Snapshot(bindings).hashes)
     save(OUT/'source-roster.json',roster)
     windows=pd.read_parquet(DATA/'windows-observed.parquet')

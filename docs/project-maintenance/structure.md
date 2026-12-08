@@ -13,7 +13,7 @@ Author-requested reorganization, 2026-10-13. Everyday paper work is figure-led; 
 | `records/scientific-evidence/` | Dated audits, approval support, conditional design evidence and legacy descriptions | Another live progress board |
 | `records/figure-history/`, `figure-reviews/` | Past recipes and version-bound review evidence | Competing latest presentation pointers |
 | `records/repository-archive/`, `repository-history/` | Archive/recovery control records and completed maintenance evidence | Archived media payloads |
-| `Plans/` | Numbered future work and README/index | Decisions, audits, historical plans |
+| `Plans/` | Numbered future work and README/index. The [Figure 3 learning notes](../paper/figures/figure-03/learning-notes.md) own learner-analysis planning | Decisions, audits, historical plans |
 | `configs/` | Reusable executable settings and scientific selection pointers | Payloads or implicit scientific approval |
 | `src/`, `scripts/`, `tests/` | Supported implementation, tools and tests | Superseded one-off candidate code |
 | `legacy/` | Inherited reference/comparison source | Default supported execution |

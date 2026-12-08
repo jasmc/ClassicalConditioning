@@ -23,6 +23,8 @@
     "docs/analysis/figures/SCIFIGEDITOR_REVIEW_2026-10-09.md"
   ],
   "forbidden_paths": [
+    "Plans/04_FIGURE_3_LEARNER_ANALYSIS.md",
+    "Plans/04.1_FIGURE_3_ALTERNATIVE_ANALYSES.md",
     "docs/analysis/learners",
     "docs/analysis/audits",
     "docs/analysis/reference"
@@ -61,6 +63,7 @@
     "docs/paper/figures/figure-04/3strace-model-draft-state.json"
   ],
   "active_navigation": [
+    "docs/paper/figures/figure-03/learning-notes.md",
     "docs/project-maintenance/rules.md",
     "docs/project-maintenance/script-lifecycle.md",
     "records/figure-history/figure-01/INDEX.md",
