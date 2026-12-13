@@ -1,0 +1,24 @@
+# Outputs retention plan
+
+13 December 2026 · Review only. No deletion authorized.
+
+[Inventory and decision files](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-12-output-retention-review>) cover ClassicalConditioning Outputs on F. The 12 December scan found 22,575 files totalling 25,309,147,157 logical bytes. It reused 22,450 baseline hashes where identity, size and modification time matched, and freshly hashed 125 files. Rehash before action. Free space depends on allocation and recovery copies.
+
+## Decide by group
+
+1. **Browser history.** Review snapshot-review.csv. Keep published 9d895eb15a358f2a and hold five prior snapshots whose ALL-REVIEWS pages appear in review-library/versions.json. The other 17 contain 1,169 files totalling 465,297,964 bytes. The workspace history page links all 22, and all have storage records. Removing old directories loses exact historical pages and potentially unique reading copies. Across the 22, 229 distinct hashes have no other match inside Outputs. Check each unique item against editable sources and archived copies. Test recovery of the current browser and historical links before deciding. Preserve shared version-assets, manifests and active controls.
+2. **Figure 1, panels F–H, historical Delay example 20221115_07.** Review timing-review.csv. The three 3 December packages compare pipelines, verify production and independently replay capture. Keep all three packages. Explore retaining production camera, tracking and capture frames once and redirecting the five identical payloads from the comparison and replay. The upper bound is 6,146,566,256 bytes. Losing the local copies makes those runs dependent on the retained files. Keep the corrected frames, reports, run logs, settings, hashes and separate study shortcuts. Require independent replay and path tests first. This historical one-fish example does not establish current cohort lineage.
+3. **Figure versions and alternatives.** Review per figure, panel and producing run. Start with rejected renders that have an explicit replacement. The 6 December retirement inventory lists six October export candidates already absent at those PC package paths. Do not count them again. Preserve manual drafts, scoped freezes, author holds, approved assemblies, revision evidence and anything lacking a verified successor. A date or archive listing does not establish supersession.
+4. **Studies and shared material.** Hold shared packages and editable sources together with their HTML and dependent assets. Verify processing run, cohort, panel consumers and reproducibility. Separate historical, mixed and unknown lineage from current December analyses. No blanket removal of processed inputs, live outputs or unique evidence.
+5. **Workspace.** Keep the compact workspace. Its 69 shortcuts total 103,585 bytes. Each points to an export or directory. Removing an alias leaves the source intact. Keep a folder shortcut whenever its target still serves retained files.
+
+## Retire a complete item across locations
+
+- Start from members.csv. Follow the shortcut to its target, then the guide source to the package. Check matches by hash, embedded exports, PDF and image previews, legends, study HTML, scripts, indexes, caches, snapshot copies, archives and recovery bundles. Search repository readers, Paper, active jobs and managed locations beyond Outputs separately. This inventory does not establish a machine-wide absence of copies. Exclude D and the raw HDD entirely.
+- Distinguish two decisions. Deduplication preserves one verified copy and all needed readers. Full retirement withdraws an approved item and each explicitly identified copy, including shortcuts and the source. Never expand a decision to a parent study, shared file, backup or historical record by association. Report any retained copies. Hold if required preservation conflicts with full removal.
+- Show a dry run for one group with exact paths, hashes, sizes, producers, readers, recovery evidence, losses and unresolved dependencies. Obtain explicit disposition. Recheck live identities, writers, locks and storage activation. Stop on changes.
+- Stage replacement indexes, source routes, workspace pages, shortcut targets and rollback evidence. Validate with candidates absent in an isolated rehearsal. Publish under guards with state pointer last. Only then retire approved paths following the storage procedure. Test browser, publication, replay, manuscript dependencies and remaining shortcuts. Record actual free-space change and residual references.
+
+## Evidence
+
+Use scope.json, members.csv, snapshot-review.csv and timing-review.csv in the linked inventory. Check the three study records verification.md, study.md and review.md under figures/figure-01/panels-f-g-h/studies. Keep the inventory and plan for reconciliation.

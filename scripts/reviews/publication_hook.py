@@ -18,7 +18,10 @@ def handle(event):
                 'Record durable publications through the project receipt skill. '
                 'Pass the initiating session ID to background producers. '
                 'For a scientific claim, follow the output-review checklist in '
-                'docs/running-analysis/outputs-and-provenance.md and report the saved evidence.'}}
+                'docs/running-analysis/outputs-and-provenance.md and report the saved evidence. '
+                'Use python -B -m scripts.reviews.evidence review figure2 for the event-window '
+                'presentation or python -B -m scripts.paper.figure_03.learner_pilot for the '
+                'exploratory Delay early-Test comparison. Neither approves a method.'}}
     if kind not in ('PostToolUse', 'Stop') or os.name != 'nt':
         return {}
     result = json.dumps(event.get('tool_response', ''), ensure_ascii=False)

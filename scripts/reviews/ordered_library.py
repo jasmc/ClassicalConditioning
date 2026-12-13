@@ -337,7 +337,8 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
         navigation=' Â· '.join('<a href="#'+g['id']+'">'+g['title']+'</a>' for g in groups)
         shared='<section><h2>Shared inventory and recovery</h2><p><a href="shared/INDEX.html">Browse shared/reference artwork</a> Â· <a href="'+relative+'/ALL-REVIEWS.html">All retained files, source illustrations and recovery material</a> Â· <a href="'+relative+'/versions.json">Version coverage and exceptions</a></p><p>'+str(len(data['versions']))+' source-bound artwork views; '+str(len(data['issues']))+' recorded coverage exceptions. Viewing does not select science.</p></section>'
         home=page('Classical Conditioning â€” figures and versions','<h1>Classical Conditioning<br>Figures and versions</h1><p>'+html.escape(catalogue['purpose'])+'</p><nav>'+navigation+'</nav><label>Find a topic <input id="search" type="search"></label>'+''.join(cards)+shared+'<script>document.querySelector("input").oninput=e=>document.querySelectorAll("[data-search]").forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(e.target.value.toLowerCase()))</script>')
-        home=home_panel_links(home)
+        from scripts.reviews.figure_shelf import guide
+        home=guide(outputs, 0, home_panel_links(home), panel_inputs.bind_hashes)
         generated=dict(viewer_pages);generated[review/'versions.json']=model
         generated[outputs/'REVIEW-LIBRARY.md']=('\n'.join(markdown)+'\n').encode()
         generated[outputs/'START-HERE.html']=home

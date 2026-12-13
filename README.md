@@ -37,4 +37,4 @@ The routine pipeline inventories recordings, verifies or creates lossless intake
 
 Accepted scoped freezes govern their panels. An older whole assembly does not override a newer selection, and a presentation draft does not replace frozen science. Use the figure workflow and scoped current state to resume the recorded frozen display or active draft. Whole-figure and release approval remain separate.
 
-Keep raw data, accepted frozen bytes and hashes intact. Supported code lives in `src/`, reusable tools in `scripts/`, and tests in `tests/`; inherited reference code remains in `legacy/`. Permanent media and numerical payloads belong on JOAQUIM. Use [storage guidance](docs/project-maintenance/storage.md) and exact relocation/hash resolution for historical artifacts.
+Keep raw data, accepted frozen bytes and hashes intact. Supported code lives in `src/`, reusable tools in `scripts/`, and tests in `tests/`; inherited reference code remains in `legacy/`. Use the verified PC project home on F: for current outputs and numerical payloads. Use [storage guidance](docs/project-maintenance/storage.md) and exact relocation/hash resolution for historical artifacts.

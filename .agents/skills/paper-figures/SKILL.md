@@ -7,7 +7,7 @@ description: Show, edit, compare, verify or freeze scientific figures and legend
 
 Apply [AGENTS.md](../../../AGENTS.md). Use the
 [single figure guide](../../../docs/paper/figures/shared/iteration-workflow.md#task-routes)
-for the actual request; read only relevant sections and consumed evidence.
+for the requested operation. Display uses the selected view and legend. Style edits check affected relationships. For changed measurements follow [evidence checks](../../../docs/running-analysis/outputs-and-provenance.md#local-evidence-checks) before interpreting them.
 
 1. Classify display, comparison, saved-input preview, legend/presentation edit,
    consistency/layout, scientific work or explicit freeze. Changes to data, masks,

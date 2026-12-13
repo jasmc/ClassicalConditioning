@@ -18,6 +18,7 @@ This folder contains future work, this navigation page and the [implementation i
 | [09 Supplementary figures](09_SUPPLEMENTARY_FIGURES.md) | Supporting controls, sensitivity analyses and supplementary panels |
 | [10 Tail mechanisms](backlog/10_TAIL_MECHANISTIC_ANALYSES.md) | Later tail-mechanism analyses |
 | [11 Behavior/imaging integration](backlog/11_BEHAVIOR_IMAGING_INTEGRATION.md) | Optional imaging integration |
+| 19 | [AI-assisted scientific research](19_AI_SCIENTIFIC_WORKFLOW.md) | Exploration, evidence checks, independent critique and later manuscript integration |
 
 The first release covers main Figures 1–4 and necessary scientific evidence. Supplementary composition, tail mechanisms and imaging are separate. Required learner validation and main-claim controls remain mandatory.
 

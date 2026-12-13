@@ -229,6 +229,10 @@ def finish(parent, numerical, output):
                   if p.is_file() and p.suffix != ".pyc"
                   and p.name not in ("manifest.json", "primary-fish-trials.parquet")},
     }
+    from scripts.reviews.evidence import check_graph, package_nodes, require_matches
+    from scripts.reviews.figure2_evidence import ledger_sources
+    ledger_sources(manifest)
+    require_matches(check_graph(package_nodes(output, manifest)))
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
 

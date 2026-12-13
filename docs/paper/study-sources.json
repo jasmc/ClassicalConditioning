@@ -31,7 +31,7 @@
       "reference": "docs/paper/figures/figure-03/learning-notes.md",
       "root": "F:/Analysis + Paper/ClassicalConditioning Outputs",
       "path": "figures/figure-03/assembly/studies/learning-performance/discussion.md",
-      "sha256": "d46b6d7d04f33eb88d0b01e93b7417db3f2bc4cf959c78270896775b4d8370f7",
+      "sha256": "f9b9bcb3eeab58fe32b22915dcb33972eaf27b8a7d312a9a4a93901ba42cf9f0",
       "role": "living Figure 3 learner notes, historical classifier reconstruction and scientific decision agenda",
       "consumers": ["Plans/IMPLEMENTATION_STEP_INDEX.md", "docs/paper/figures/figure-03/README.md", "docs/running-analysis/individual-learning-interfaces.md"]
     },

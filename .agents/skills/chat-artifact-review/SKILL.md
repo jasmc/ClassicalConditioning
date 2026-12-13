@@ -9,7 +9,7 @@ Use the project interpreter from the Analysis root. The helper is `.agents/skill
 
 ## Record as work happens
 
-After creating or modifying a durable deliverable, record its exact output path and evidence from this chat. For a many-file publication, record its manifest with member hashes and identify the bundle. Retain the producer, inputs, environment lock, command/run identity and any presentation or science decision in the owning manifest. Distinguish a saved-view rebuild from a model refit. Use a short description and exact pointers. Keep transcripts, credentials and unrelated user paths out of the ledger.
+Check the ledger for an automatic receipt before recording the same publication manually. The Delay expression summary records its new manifest for the initiating chat. On receipt failure verify the committed digest and record the existing manifest without rerunning the producer. After creating or modifying any unrecorded durable deliverable, record its exact output path and evidence from this chat. For a many-file publication, record its manifest with member hashes and identify the bundle. Retain the producer, inputs, environment lock, command/run identity and any presentation or science decision in the owning manifest. Distinguish a saved-view rebuild from a model refit. Use a short description and exact pointers. Keep transcripts, credentials and unrelated user paths out of the ledger.
 
 ```text
 python .agents/skills/chat-artifact-review/scripts/receipts.py record --operation created --evidence "producer and run or action that wrote this file" --group "Figure 2 preview" path/to/output

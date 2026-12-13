@@ -71,10 +71,18 @@ def publish_numerical(source):
 
 
 def publish_figure(source):
+    from scripts.reviews.evidence import check_graph, package_nodes, require_matches
+    from scripts.reviews.figure2_evidence import verify_candidate
+
     manifest_path = source / "manifest.json"
+    manifest_sha = digest(manifest_path)
     manifest = read(manifest_path)
     if manifest["version"] != VERSION:
         raise ValueError("Unexpected Figure 2 package identity")
+    require_matches(check_graph(package_nodes(source, manifest)))
+    verify_candidate(source, manifest)
+    if digest(manifest_path) != manifest_sha:
+        raise ValueError("Manifest changed during evidence review")
     measurements_path = source / "presentation-measurements.json"
     visual_path = source / "visual-review.json"
     view = read(measurements_path)
@@ -89,7 +97,7 @@ def publish_figure(source):
     ET.parse(source / "Figure-2.svg")
     ticket = read(source / "starting-state.json")
     target = VERSIONS / VERSION
-    files = {**manifest["files"], "manifest.json": digest(manifest_path),
+    files = {**manifest["files"], "manifest.json": manifest_sha,
              measurements_path.name: digest(measurements_path), visual_path.name: digest(visual_path)}
     lock_path = source / "version-lock.json"
     lock = {

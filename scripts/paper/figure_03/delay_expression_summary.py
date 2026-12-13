@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -10,6 +11,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 import pandas as pd
+from classical_conditioning.protected_storage import require_writable_storage
 
 
 def digest(path):
@@ -18,14 +20,56 @@ def digest(path):
 
 
 def authenticate(path):
-    record = json.loads(path.read_text(encoding="utf-8"))
+    raw = path.read_bytes()
+    record = json.loads(raw)
     members = record.get("files", record.get("members"))
     if not members:
         raise ValueError(f"No members bound by {path}")
     for name, expected in members.items():
         if digest(path.parent / name) != expected:
             raise ValueError(f"Member mismatch in {path.name}: {name}")
-    return digest(path)
+    return hashlib.sha256(raw).hexdigest()
+
+
+def publish_summary(stage, folder, bound):
+    """Recheck component evidence before committing the manifest. Receipt only a new commit."""
+    manifest = stage / "manifest.json"
+    expected = authenticate(manifest)
+    if any(authenticate(folder / name) != sha for name, sha in bound.items()):
+        raise ValueError("Component changed before publication")
+    targets = sorted(stage.iterdir(), key=lambda p: p.name == "manifest.json")
+    for path in targets:
+        target = folder / path.name
+        if target.exists() and digest(target) != digest(path):
+            raise FileExistsError(target)
+    for path in targets:
+        target = folder / path.name
+        if path == manifest:
+            for name, sha in bound.items():
+                if authenticate(folder / name) != sha:
+                    raise ValueError(f"Component changed during analysis: {name}")
+            for name, sha in json.loads(manifest.read_bytes())["files"].items():
+                if digest(folder / name) != sha:
+                    raise ValueError(f"Summary member changed: {name}")
+            if digest(manifest) != expected:
+                raise ValueError("Staged summary manifest changed")
+        if target.exists():
+            if digest(target) != digest(path):
+                raise FileExistsError(target)
+            continue
+        # Exclusive publication on the same filesystem, including Windows exFAT.
+        if os.name == "nt":
+            path.rename(target)
+        else:
+            os.link(path, target)
+        if path == manifest and os.environ.get("CODEX_THREAD_ID"):
+            helper = Path(__file__).resolve().parents[3] / ".agents/skills/chat-artifact-review/scripts/receipts.py"
+            try:
+                subprocess.run([sys.executable, "-B", str(helper), "record", "--operation", "created",
+                                "--group", "Delay expression summary", "--evidence",
+                                f"delay_expression_summary.run committed {expected}", str(target)], check=True)
+            except (OSError, subprocess.CalledProcessError) as error:
+                raise RuntimeError(f"Published {target} SHA-256 {expected}. Receipt pending.") from error
 
 
 def join_flags(left, right, keys):
@@ -105,6 +149,7 @@ def support_details(fish, training):
 
 
 def run(folder, training, extra_manifests):
+    require_writable_storage(folder)
     components = [folder / p for p in ("pilot-manifest.json", "test-manifest.json", "joint-replay-manifest.json")]
     components += [training / "training-manifest.json", *extra_manifests]
     bound = {p.relative_to(folder).as_posix(): authenticate(p) for p in components}
@@ -178,12 +223,7 @@ def run(folder, training, extra_manifests):
                         "Ranges quantify finite-sample sensitivity, not population confidence bounds.",
             files={p.name: digest(p) for p in stage.iterdir()})
         (stage / "manifest.json").write_text(json.dumps(manifest, indent=2))
-        for p in sorted(stage.iterdir(), key=lambda p: p.name == "manifest.json"):
-            target = folder / p.name
-            if target.exists() and digest(target) != digest(p):
-                raise FileExistsError(target)
-            if not target.exists():
-                p.rename(target)
+        publish_summary(stage, folder, bound)
 
 
 if __name__ == "__main__":

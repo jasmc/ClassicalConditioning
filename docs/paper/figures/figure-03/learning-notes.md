@@ -38,6 +38,8 @@ How the historical and current methods use unreinforced cues. [Read this section
 
 Candidate comparisons, validation and the open Gate L decision. [Read this section](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/studies/learning-performance/discussion.md#validation-and-decisions>).
 
+[12 December 2026 — Lessons and priorities for learner classification](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/studies/learning-performance/discussion.md#12-december-2026--lessons-and-priorities-for-learner-classification>) covers the interruption simulations, proposed BLUP checks and the scope of the P90 pilot.
+
 ## Figure 3 and Figure 4
 
 The individual-fish atlas, downstream profile handoff and Trace transfer. [Read this section](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/studies/learning-performance/discussion.md#figure-3-and-figure-4>).

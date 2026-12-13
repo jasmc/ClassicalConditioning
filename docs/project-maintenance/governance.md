@@ -155,4 +155,4 @@ Exploratory or fixture-only results remain clearly labeled even when their
 software path is complete.
 
 
-Permanent figures, visual HTML reviews and numerical payloads belong on JOAQUIM. Frozen definitions, settings, manifests and exact code remain in `records/frozen-analyses/`; selections live in `configs/paper-figures/selections/`. Pending originals stay locally until verified transfer. See [archive instructions](../../records/repository-archive/README.md).
+Follow [storage](storage.md) for current figure, review and numerical packages. Keep frozen definitions, settings, manifests and exact code in `records/frozen-analyses/`, selections in `configs/paper-figures/selections/` and pending originals until verified transfer and author disposition.

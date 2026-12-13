@@ -33,16 +33,23 @@ flowchart TD
 
 | Request | Start here |
 |---|---|
-| Run an analysis or check a claim | Use the applicable [Methods](../paper/methods/README.md) and [decisions](../paper/decisions.md). Use the [output-review checklist](../running-analysis/outputs-and-provenance.md#output-review-checklist) to trace an existing claim through its saved result and execution evidence. |
+| Explore or compare alternatives | Use [exploration](../running-analysis/candidates/scientific-analysis/SKILL.md) and [the comparison contract](../../Plans/03.1_FIGURE_2_ALTERNATIVE_ANALYSES.md#common-comparison-contract). Run reversible comparisons within the request independently. No approval round for routine investigation. |
+| Execute an analysis | Follow [running analysis](../running-analysis/README.md) with the locked environment. Authenticate inputs, isolate versions and retain the producer record including failed fits. |
+| Explain or check a claim | Use the applicable [Methods](../paper/methods/README.md) and [decisions](../paper/decisions.md). Use the [output-review checklist](../running-analysis/outputs-and-provenance.md#output-review-checklist) to trace an existing claim through its saved result and execution evidence. |
+| Challenge a conclusion | Use [scientific critique](../running-analysis/candidates/scientific-review/SKILL.md) and independent review below. |
+| Investigate prior work | Use [literature review](../running-analysis/candidates/literature-review/SKILL.md) to check the precise proposition and contrary evidence. |
+| Resume work | Recover the question, alternatives tried, decisions, contrary evidence, unresolved discrepancies and uncommitted changes from the [handoff](#fresh-chat-handoff) and owning records. |
 | Show or change a figure | Use [paper-figures](../../.agents/skills/paper-figures/SKILL.md) and the [figure task routes](../paper/figures/shared/iteration-workflow.md#task-routes). Resolve scientific approval from the exact scoped selection and current artwork from the scoped presentation state. |
 | Save material to study, review or discuss later | Use the [panel's study and discussion folder](review-artifacts.md#panel-study-and-discussion-folders). Group related reading by topic, with a short index that links to the evidence and any active implementation plan. |
 | Save a substantial study or analysis comparison | Use [analysis-review-guide](../../.agents/skills/analysis-review-guide/SKILL.md) and the [study policy](review-artifacts.md). A quick explanation can stay in chat. |
 | Write or review manuscript text | Read the Paper checkout’s root `AGENTS.md`. Follow `main.tex` to the active section and bibliography. Use the evidence trail below for scientific statements. |
-| Maintain the repository | Start with the [rules map](rules.md) and follow the owning procedure. Keep open implementation work in its numbered plan or, for learner analysis, in the [Figure 3 learning notes](../paper/figures/figure-03/learning-notes.md). Record workstream progress in the implementation index. |
+| Maintain the repository | Start with the [rules map](rules.md) and follow the owning procedure. Keep open implementation work in its numbered plan or, for learner analysis, in the [Figure 3 learning notes](../paper/figures/figure-03/learning-notes.md). Record workstream progress in the implementation index. Keep other author notes in to_implement.md and Plans/extra/, dated evidence in records or its designated SSD home. |
+
+Use the linked candidate procedures as reading material. They are outside automatic skill discovery pending comparative evaluation. Personal communication preferences belong in the local profile. Keep the first release focused on Figures 1–4 and necessary evidence. Defer manuscript automation until the author decides the relevant figures.
 
 ## Delegation and verification
 
-- Prefer Terra for bounded investigations and verification, and Sol for self-contained implementation with tests. For scientific review, choose a reviewer who can reconstruct the inference and challenge its assumptions.
+- Use descriptive roles for bounded investigations and self-contained implementation with tests. For scientific review, choose a reviewer who can reconstruct the inference and challenge its assumptions.
 - Assign one writer to each shared change. Others can investigate in parallel. The writer integrates their findings and publishes once the inputs and publishing code are stable.
 - Verify through the reader's normal entry point. Follow a figure link and check the selected panel and legend, or open a backup with the intended recovery tool and verify the restored bytes.
 
@@ -88,7 +95,7 @@ Before adding a skill, test repeated cases against a single-agent baseline, incl
 
 ## Fresh-chat handoff
 
-The PC landing page links the folder tree, frozen Figure 1 F/G/H source, two historical Figure 2 Delay previews and the editable Delay inventory study. Choose the [output owner](structure.md#routing-generated-outputs) before creating a folder. The Codex project hook configuration calls the advisory [receipt checker](../../scripts/reviews/publication_hook.py). It handles the named inventory study and export, verifies a committed digest for the initiating session, and reports a missing receipt at close. Other producers still use their publication manifest and the receipt skill. Codex requires review and trust of the installed project hook in its own client.
+The PC landing page links the folder tree, frozen Figure 1 F/G/H source, two historical Figure 2 Delay previews and the editable Delay inventory study. Choose the [output owner](structure.md#routing-generated-outputs) before creating a folder. The Codex project hook configuration calls the advisory [receipt checker](../../scripts/reviews/publication_hook.py). It handles the named inventory study and export, verifies a committed digest for the initiating session, and reports a missing receipt at close. The Delay expression summary records its new manifest directly. Other producers use their publication manifest and the receipt skill. Codex requires review and trust of the installed project hook in its own client.
 
 When the author asks to start fresh or prepare a handoff after a long discussion, give them a short, paste-ready brief: the goal, decisions and their sources, verified work, open questions and the next action. Include any uncommitted work the next chat needs to preserve. Carry forward triggered review findings. When revising a handoff, recheck destinations for the next run against the current host storage record and [output routing table](structure.md#routing-generated-outputs). Date earlier paths and verification results and identify the revision they cover. Before describing a processed output as current, match its inputs and producer to the [applicable scientific decision](../paper/decisions.md). If that evidence is missing, carry the lineage check forward as open work.
 
@@ -110,8 +117,7 @@ host is unavailable.
 Keep the old ChatGPT project as a reference. If its instructions, sources or
 active discussions contain material the paper still needs, carry forward only
 what is missing. Put approved decisions in the decisions record, open work in
-its owning plan, and substantial discussion checkpoints with their artifacts on
-JOAQUIM. Flag unresolved proposals for author judgment.
+its owning plan, and substantial discussion checkpoints with their artifacts in the verified project home. Flag unresolved proposals for author judgment.
 
 ## Carry a result into the manuscript
 
@@ -130,7 +136,7 @@ Before delivering a new or changed scientific claim, trace the stated value, pan
 | Check a reported claim against what ran | The [output-review checklist](../running-analysis/outputs-and-provenance.md#output-review-checklist) includes the executable Figure 2 cohort check. It verifies the pinned files and independently counts the units. The SessionStart callback points to this checklist when hooks are enabled. Other claims require an explicit comparison with the saved evidence. |
 | Obtain independent scientific review | Codex can open a fresh review with the question and project location. The [Figure 2 record](../../records/figure-reviews/figure-02/2026-12-06-afternoon-cohort-check.md) documents a real trial. The primary agent selects consequential questions for review, integrates discrepancies and leaves author decisions pending. |
 | Trace a versioned artifact | Scoped selections, matched artwork and legends, manifests, hashes and the SSD browser support exact-version lookup. Report producer, inputs, execution and environment to the extent recorded. Historical coverage varies. [Project provenance](../running-analysis/outputs-and-provenance.md) · [Claude Science artifacts](https://claude.com/docs/claude-science/artifacts) |
-| Check a literature citation | For a named citation, match the bibliography entry to the DOI or PMID, inspect the primary paper and identify the passage or result supporting the wording. Flag inaccessible evidence or a mismatch. This is an on-request procedure. A dedicated literature connector remains an optional trial on a real question. [Claude Science connectors](https://claude.com/docs/claude-science/connectors-and-skills) |
+| Check a literature citation | For a named citation, match the bibliography entry to the DOI or PMID, inspect the primary paper and identify the passage or result supporting the wording. Flag inaccessible evidence or a mismatch. Apply this during research whenever a recommendation relies on literature. A dedicated literature connector remains an optional trial on a real question. [Claude Science connectors](https://claude.com/docs/claude-science/connectors-and-skills) |
 
 For example, the active Paper Results section cites `aizenbergCerebellarDependentLearningLarval2011` for prior larval zebrafish conditioning. The entry in `main.bib` resolves to DOI `10.1523/JNEUROSCI.6565-10.2011`. The paper reports enhanced responses to a visual cue after pairing with a tactile stimulus. This supports the prior-learning statement. Validation of the present optovin assay requires its own evidence. [Primary paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC6622926/)
 

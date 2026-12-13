@@ -430,7 +430,8 @@ def republish_pages(output_root, archive_root, repo):
     for target,number in targets.items():
         old=target.read_bytes()
         match=re.search(r'(<h2>Studies and reading</h2>.*?)<details><summary>All retained files',old.decode('utf-8'),re.S)
-        generated[target] = (home_panel_links(old) if target == home else
+        from scripts.reviews.figure_shelf import guide
+        generated[target] = (guide(outputs, 0, home_panel_links(old), snapshot.bind_hashes) if target == home else
                              figure_page(number,model,outputs,reading_html=match[1] if match else '',figure_links=[1,2,3,4],repo=repo,bind=snapshot.bind_hashes))
         if generated[target]==old:
             del generated[target]

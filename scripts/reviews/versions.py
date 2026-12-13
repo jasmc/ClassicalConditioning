@@ -68,6 +68,20 @@ def source_files(outputs, archive):
     """Exclude only generated browsing snapshots and this task's control records."""
     paths=[]
     outputs=relocated_external_directory(outputs);archive=relocated_external_directory(archive)
+    generated = set()
+    desk = outputs / 'review-library' / 'guide-00.json'
+    if desk.is_file():
+        model = json.loads(desk.read_bytes())
+        for name, expected in model.get('files', {}).items():
+            candidate = outputs / name
+            if (name.startswith('workspace/') and '..' not in Path(name).parts
+                    and candidate.suffix == '.html' and candidate.is_file()
+                    and hashlib.sha256(candidate.read_bytes()).hexdigest() == expected):
+                generated.add(candidate)
+        for name in model.get('shortcuts', []):
+            child = Path(name)
+            if not child.anchor and '..' not in child.parts and child.suffix == '.lnk':
+                generated.add(outputs / 'workspace' / child)
     for storage,root in [('outputs',outputs),('archive',archive)]:
         if not root.is_dir():raise ValueError('Unavailable storage: '+str(root))
         if str(root).startswith('/Volumes/') and not Path('/Volumes/JOAQUIM').is_mount():
@@ -81,7 +95,8 @@ def source_files(outputs, archive):
             for name in sorted(names):
                 p=Path(base)/name
                 if p.is_symlink():raise ValueError('Source symlink requires review: '+str(p))
-                if p.is_file():paths.append((storage,p))
+                if p.is_file() and p not in generated:
+                    paths.append((storage,p))
     return paths
 
 
@@ -731,4 +746,6 @@ def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=(),
                     bind({str(pointer.resolve()): hashlib.sha256(pointer_raw).hexdigest(),
                           str(manifest.resolve()): hashlib.sha256(manifest_raw).hexdigest()})
                 raw = repair(raw, [row['relative_path'] for row in json.loads(manifest_raw)['files']])
+                from scripts.reviews.figure_shelf import guide
+                raw = guide(outputs, number, raw, bind)
     return raw

@@ -56,6 +56,8 @@ The project skills are [paper-figures](../../.agents/skills/paper-figures/SKILL.
 
 Use [chat-artifact-review](../../.agents/skills/chat-artifact-review/SKILL.md) to record generated deliverables and review one chat's cleanup groups against the catalogue and current consumers.
 
+The [shared routes](analysis-and-paper.md#start-with-the-requested-work) cover exploration, independent review, research literature and handoff. [Self-improvement](../../.agents/skills/self-improvement/SKILL.md) is explicit only. For each repeat failure use a failing example, a clean control and an independent holdout before broadening a rule. The [evaluation record](../../records/scientific-evidence/audits/2026-12-13-workflow.md) provides the baseline and replay instructions.
+
 ## Routine checks
 
 From the repository root, with the [locked project environment](storage.md#host-configuration-and-verification) activated:
