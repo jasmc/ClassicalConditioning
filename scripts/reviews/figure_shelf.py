@@ -25,7 +25,10 @@ def guide(outputs, number, raw, bind=None):
         guards[str(target)] = actual
     if bind:
         bind(guards)
-    return insert(raw, model['html'])
+    page = insert(raw, model['html'])
+    if model.get('retired_packages'):
+        page = retire_versions(page, model['retired_packages'])
+    return page
 
 
 def insert(raw, html):
@@ -38,3 +41,18 @@ def insert(raw, html):
         raise ValueError('Missing browser body')
     return raw[:body.end()] + marker + html.encode() + marker + raw[body.end():]
 
+
+
+def retire_versions(raw,packages):
+ page=raw.decode()
+ names=set(packages)
+ pattern=r'(<script type="application/json" id="version-catalogue">)(.*?)(</script>)'
+ def update(match):
+  data=json.loads(match[2])
+  def retired(entry):
+   return any(name in str(entry.get(key,'')) for name in names for key in ('source','preview','url','source_url'))
+  data['versions']=[entry for entry in data['versions'] if not retired(entry)]
+  return match[1]+json.dumps(data,ensure_ascii=False).replace('</','<\\/')+match[3]
+ page=re.sub(pattern,update,page,flags=re.S)
+ page=re.sub(r'<li(?:\s[^>]*)?>.*?</li>',lambda m:'' if any(name in m[0] for name in names) else m[0],page,flags=re.S)
+ return page.encode()
