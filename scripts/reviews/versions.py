@@ -74,8 +74,8 @@ def source_files(outputs, archive):
         model = json.loads(desk.read_bytes())
         for name, expected in model.get('files', {}).items():
             candidate = outputs / name
-            if (name.startswith('workspace/') and '..' not in Path(name).parts
-                    and candidate.suffix == '.html' and candidate.is_file()
+            if (name.startswith(('workspace/', 'for-review/')) and '..' not in Path(name).parts
+                    and candidate.suffix in ('.html', '.png', '.txt') and candidate.is_file()
                     and hashlib.sha256(candidate.read_bytes()).hexdigest() == expected):
                 generated.add(candidate)
         for name in model.get('shortcuts', []):

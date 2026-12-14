@@ -138,6 +138,8 @@ Before creating a folder, identify the reader or writer, the files that must tra
 
 ## Output filenames and versions
 
+- Publish the review selection in Outputs/for-review/figure-NN as dated PNGs and matching plain-text legends. Keep the overview in for-review/START-HERE.html. Keep code, technical records, shortcuts and old versions outside these review folders. Verify sources, preserve edited copies and update the home guide hashes and catalogue when refreshing.
+
 - Use lowercase, hyphen-separated names for new outputs. Put the recorded publication date (`YYYYMMDD`) and a two-digit revision such as `v01` in the filename of every figure and panel version. Use `figure-02-event-windows-20261207-v01.svg` for an assembly, `figure-02-panel-g-event-windows-20261207-v01.svg` for a single panel, and `figure-02-panels-g-h-i-event-windows-20261207-v01.svg` for joint panels.
 - Share the version stem across artwork, reviews and legends. Use role suffixes such as `-review.html` and `-legend.md`. Give supporting outputs consistent role names and preserve fixed names required by publishers and readers, including `manifest.json` and `current-state.json`.
 - Restore broken recorded paths after verifying a SHA-256 match. Before a broader rename, prepare a dry-run manifest with old and new paths, SHA-256 hashes and affected readers for review. Preserve paths required by frozen records and use consistent display labels in the indexes.

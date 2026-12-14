@@ -1,0 +1,7 @@
+interface:
+  display_name: "Evidence Review"
+  short_description: "Verify research claims against saved results and runs"
+  default_prompt: "Check this result and its execution record using $evidence-review."
+
+policy:
+  allow_implicit_invocation: true

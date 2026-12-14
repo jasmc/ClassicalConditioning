@@ -10,6 +10,8 @@ Seven standing root compatibility paths remain for standing instructions, local 
 
 ## Normal routes
 
+- [Delay evidence checks](reviews/delay_cases.py) support `python -B -m scripts.reviews.evidence review` with `stillness`, `vigor` or `trajectory`. These read the pinned December studies without publishing or selecting them.
+
 Use `python scripts/figure_working_copy.py display-target` for a specific selected figure and `python scripts/main_paper_figures.py build` / `display-target` for the registered collection. New freezes use `python scripts/freeze_figure.py --check-only` before explicit publication. Permanent artifacts stay external.
 
 Browser presentation tools verify SVGs by default and write evidence. `--apply` explicitly edits candidate artwork; `--center-labels` explicitly edits centering. Neither may be combined with `--verify`. Browser collectors are not scientific selection authorities.

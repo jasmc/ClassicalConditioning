@@ -98,7 +98,7 @@ def package_nodes(root, manifest):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=["inspect", "verify", "changed", "explain", "review"])
-    parser.add_argument("scope", choices=["figure2", "cohort", "delay"])
+    parser.add_argument("scope", choices=["figure2", "cohort", "delay", "stillness", "vigor", "trajectory"])
     parser.add_argument("--changed", action="append", help="Exact input path or member key from inspect")
     parser.add_argument("--measure", choices=["log-difference", "arithmetic-ratio"])
     args = parser.parse_args()
@@ -113,7 +113,10 @@ def main():
               "lineage": "raw processing not independently verified here",
               "execution": "not verified", "computation": "not checked"}
     try:
-        if args.scope == "delay":
+        if args.scope in {"stillness", "vigor", "trajectory"}:
+            from scripts.reviews.delay_cases import review
+            result.update(review(args.scope))
+        elif args.scope == "delay":
             from scripts.paper.figure_03.learner_pilot import DEFAULT_DATA, replay
             pilot = replay(DEFAULT_DATA)
             result.update(status="supported", computation="early-Test calls reproduced",

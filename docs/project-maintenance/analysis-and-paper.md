@@ -33,9 +33,9 @@ flowchart TD
 
 | Request | Start here |
 |---|---|
-| Explore or compare alternatives | Use [exploration](../running-analysis/candidates/scientific-analysis/SKILL.md) and [the comparison contract](../../Plans/03.1_FIGURE_2_ALTERNATIVE_ANALYSES.md#common-comparison-contract). Run reversible comparisons within the request independently. No approval round for routine investigation. |
+| Explore or compare alternatives | Apply [scientific-analysis](../../.agents/skills/scientific-analysis/SKILL.md) automatically. Run reversible comparisons within the request independently. No approval round for routine investigation. |
 | Execute an analysis | Follow [running analysis](../running-analysis/README.md) with the locked environment. Authenticate inputs, isolate versions and retain the producer record including failed fits. |
-| Explain or check a claim | Use the applicable [Methods](../paper/methods/README.md) and [decisions](../paper/decisions.md). Use the [output-review checklist](../running-analysis/outputs-and-provenance.md#output-review-checklist) to trace an existing claim through its saved result and execution evidence. |
+| Explain or check a claim | Apply [evidence-review](../../.agents/skills/evidence-review/SKILL.md) automatically. Check [Methods](../paper/methods/README.md), [decisions](../paper/decisions.md) and the specific producer. |
 | Challenge a conclusion | Use [scientific critique](../running-analysis/candidates/scientific-review/SKILL.md) and independent review below. |
 | Investigate prior work | Use [literature review](../running-analysis/candidates/literature-review/SKILL.md) to check the precise proposition and contrary evidence. |
 | Resume work | Recover the question, alternatives tried, decisions, contrary evidence, unresolved discrepancies and uncommitted changes from the [handoff](#fresh-chat-handoff) and owning records. |
@@ -45,7 +45,7 @@ flowchart TD
 | Write or review manuscript text | Read the Paper checkout’s root `AGENTS.md`. Follow `main.tex` to the active section and bibliography. Use the evidence trail below for scientific statements. |
 | Maintain the repository | Start with the [rules map](rules.md) and follow the owning procedure. Keep open implementation work in its numbered plan or, for learner analysis, in the [Figure 3 learning notes](../paper/figures/figure-03/learning-notes.md). Record workstream progress in the implementation index. Keep other author notes in to_implement.md and Plans/extra/, dated evidence in records or its designated SSD home. |
 
-Use the linked candidate procedures as reading material. They are outside automatic skill discovery pending comparative evaluation. Personal communication preferences belong in the local profile. Keep the first release focused on Figures 1–4 and necessary evidence. Defer manuscript automation until the author decides the relevant figures.
+Use both active skills when an investigation includes claims. Reuse verified evidence within the task. For a scientific inference or external precedent, name the relevant review and briefly explain why it helps. Apply the review directly when in scope. Suggest an optional follow-up only if it would change a decision. The critique and literature guides remain linked procedures outside skill discovery. A cosmetic edit alone needs neither. Personal communication preferences belong in the local profile. Defer manuscript automation until the author decides the relevant figures.
 
 ## Delegation and verification
 

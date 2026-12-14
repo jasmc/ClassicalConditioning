@@ -42,7 +42,7 @@ The [pooling regressions](../tests/test_per_trial_scaled_vigor.py) cover unequal
 | 09 | [Supplementary figures](09_SUPPLEMENTARY_FIGURES.md) | Design / validation open |
 | 10 | [Tail mechanisms](backlog/10_TAIL_MECHANISTIC_ANALYSES.md) | Design / validation open |
 | 11 | [Behavior/imaging integration](backlog/11_BEHAVIOR_IMAGING_INTEGRATION.md) | Design / validation open |
-| 19 | [AI-assisted research](19_AI_SCIENTIFIC_WORKFLOW.md) | [Audit and pilots](../records/scientific-evidence/audits/2026-12-13-workflow.md). M1–M3 routes and Delay replay implemented. M4–M7 scoped verification, independent critique and literature tested on pilots. Wider producer coverage and separate skill activation require further evidence. M8 awaits scientific choices. M9 remains with Plan 08. |
+| 19 | [AI-assisted research](19_AI_SCIENTIFIC_WORKFLOW.md) | [Audit and second evaluation](../records/scientific-evidence/audits/2026-12-13-workflow.md#additional-delay-cases-and-activation). M1–M3 routes and Delay replay implemented. M4–M7 include stillness, vigor and trajectory checks. Scientific analysis and evidence review active. Suggest critique and literature guides when relevant. Expand other producer coverage only with tested bindings. M8 deferred. M9 remains with Plan 08. |
 
 Renumbered consecutively on 2026-10-12. The map is recorded in [plan renumbering](../records/repository-archive/plan-renumbering-20261012/record.json). Old identifiers in the historical tables below refer to their original numbering.
 

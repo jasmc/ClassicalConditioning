@@ -66,7 +66,7 @@ before rebuilding downstream cohort, LME, and ratio-figure artifacts.
 
 ## Local evidence checks
 
-Run from Analysis with the project interpreter. [Claim review](candidates/evidence-review/SKILL.md) covers the manual path when a scope has no adapter. Check relevant changed evidence before answering. No hook or command here approves science.
+Run from Analysis with the project interpreter. [Evidence review](../../.agents/skills/evidence-review/SKILL.md) covers the manual path when a scope has no adapter. Check relevant changed evidence before answering. No hook or command here approves science.
 
 ```sh
 python -B -m scripts.reviews.evidence inspect figure2
@@ -75,6 +75,9 @@ python -B -m scripts.reviews.evidence changed figure2 --changed delay/fish-block
 python -B -m scripts.reviews.evidence explain figure2
 python -B -m scripts.reviews.evidence review cohort
 python -B -m scripts.reviews.evidence review delay
+python -B -m scripts.reviews.evidence review stillness
+python -B -m scripts.reviews.evidence review vigor
+python -B -m scripts.reviews.evidence review trajectory
 python -B -m scripts.paper.figure_03.learner_pilot
 ```
 
@@ -83,6 +86,8 @@ Inspect shows recorded inputs, environment and dependency keys. Changed checks c
 Figure 2 covers the December event-window version only. The block tables inherit the earlier windows. The observed trajectory uses event windows. Inspect the matching legend for exclusions and timing. Neither operation refits a model or validates intervals. The Figure 2 builder checks the producer manifest and dependency hashes before finishing. Publication also replays block and trial summaries and checks recorded final fit diagnostics. Retain the complete optimizer history, including rejected attempts. A successful retry cannot establish scientific validity. Delay summary publication rechecks bound components and records a new manifest when a chat ID is available. If receipt storage fails after publication, record the existing manifest using the receipt skill after verifying its digest. Do not republish to repair a receipt.
 
 The cohort and Delay adapters replay their entire bounded checks for every operation. Named changes apply only to Figure 2. The cohort adapter checks only the 6 December roster and dispositions. For the learner pilot, distinguish unavailable, measured but inconclusive, and flagged fish. Check controls, common coverage and threshold switches before interpretation. No pilot adopts a label.
+
+The additional Delay checks are read-only and version-specific. Stillness counts baseline-active trials and fish separately. Vigor reconstructs changes from saved curves, compares common fish and all contributors within matched strata and days, and checks withheld-window errors. Trajectory reconciles episode membership and joint assessments and compares centers. The commands authenticate directly bound evidence and summarize saved observations. They cannot establish learning, refit curves or certify all upstream processing.
 
 ## Output-review checklist
 

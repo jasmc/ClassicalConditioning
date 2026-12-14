@@ -1,0 +1,7 @@
+interface:
+  display_name: "Scientific Analysis"
+  short_description: "Compare scientific methods and test alternatives"
+  default_prompt: "Compare the alternatives on shared and all eligible observations using $scientific-analysis."
+
+policy:
+  allow_implicit_invocation: true
