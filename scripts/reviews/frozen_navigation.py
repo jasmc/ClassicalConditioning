@@ -21,7 +21,17 @@ def selection_inputs(number, repo):
     return [p for p in states if p.is_file()], records
 
 
+def is_assembly_release(record):
+    return record.get('whole_figure_frozen') is True and 'assembly' in record and 'panels' in record
+
+
 def panel_artwork(record):
+    if is_assembly_release(record):
+        scopes = record['panels']
+        if isinstance(scopes, dict):
+            return [('/'.join(scope.upper().split('-')), refs['working_svg'], refs['legend']['sha256'])
+                    for scope, refs in scopes.items()]
+        return [('/'.join(refs['panel_ids']), refs['artwork'], refs['legend']['sha256']) for refs in scopes]
     if 'approved_panels' in record:
         return [(p['id'], p, None) for p in record['panels'] if p['id'] in record['approved_panels']]
     if 'current_panels' in record:
@@ -48,10 +58,13 @@ def frozen_navigation(number, versions, repo, url=None):
     # A presentation freeze can supersede one panel in a multi-panel source record.
     overrides = {(d['previous_scoped_science']['sha256'], panel.upper())
                  for d in documents.values() if 'previous_scoped_science' in d for panel in d['panel_ids']}
+    released_scopes = {scope for document in documents.values() if is_assembly_release(document)
+                       for scope, _, _ in panel_artwork(document)}
     panels = {}
     for digest, document in documents.items():
+        release = is_assembly_release(document)
         for scope, ref, legend_hash in panel_artwork(document):
-            if (digest, scope) in overrides:
+            if (digest, scope) in overrides or (scope in released_scopes and not release):
                 continue
             if scope in panels:
                 raise ValueError(f'Conflicting accepted records for Figure {number} {scope}')
@@ -59,7 +72,12 @@ def frozen_navigation(number, versions, repo, url=None):
                           and (not legend_hash or v['legend'].get('sha256') == legend_hash)]
             label = html.escape(('Panels ' if '/' in scope else 'Panel ') + scope)
             if not candidates:
-                panels[scope] = label + ' (exact saved view unavailable)'
+                if release and url:
+                    original = resolve_artifact(ref['path'], repo=repo, expected_sha256=ref['sha256'],
+                                                allow_historical=False)
+                    panels[scope] = f'<a href="{html.escape(url(Path(original)), quote=True)}">{label} SVG</a>'
+                else:
+                    panels[scope] = label + ' (exact saved view unavailable)'
                 continue
             original = (ref.get('path') or ref.get('source') or '').replace('\\', '/').rsplit('/', 1)[-1]
             def rank(v):

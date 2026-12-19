@@ -9,6 +9,7 @@ from pathlib import Path
 import tempfile
 from urllib.parse import quote
 
+from classical_conditioning.external_artifacts import relocated_external_directory
 from classical_conditioning.pc_working_storage import PC_HOME, canonical_pc_reference, pc_destination
 from scripts.maintenance.storage_migration import publish_controls
 
@@ -45,9 +46,10 @@ def annotate(raw, home):
     """Add the same links to the live reader and subsequent full reader builds."""
     links = []
     for title, relative in ROUTES:
-        if not (home / relative).is_file():
-            raise FileNotFoundError(home / relative)
-        links.append(f'<li><a href="{quote(relative.as_posix())}">{title}</a></li>')
+        target = relocated_external_directory(home / relative)
+        if not target.is_file():
+            raise FileNotFoundError(target)
+        links.append(f'<li><a href="{quote(target.relative_to(home).as_posix())}">{title}</a></li>')
     section = ('<section id="folder-review"><h2>Folder tree and historical reviews</h2><ul>'
                + ''.join(links) + '</ul></section>').encode()
     if raw.count(section) == 1:
@@ -59,8 +61,6 @@ def annotate(raw, home):
 
 def publish_package(destination, source, names, inventory):
     target = pc_destination(PC_HOME / destination, write=True)
-    if target != PC_HOME / destination:
-        raise ValueError('Unverified package destination')
     payload = {}
     members = []
     for name in sorted(names):
@@ -125,7 +125,7 @@ def publish():
         create_atomic(backup, baseline)
     checked(backup, digest(baseline))
     guard_paths = set(list(files) + [backup, home / COMPARISON, Path(__file__), home / '.pc-working-storage.json']
-                      + [home / rel for _, rel in ROUTES])
+                      + [relocated_external_directory(home / rel) for _, rel in ROUTES])
     guards = []
     for path in guard_paths:
         raw = checked(path, files.get(path))

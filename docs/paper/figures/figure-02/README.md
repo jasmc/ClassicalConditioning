@@ -1,6 +1,6 @@
 # Figure 2: Population responses and inference
 
-A, D/E B and G LogMedian have accepted scoped freezes. B/C/F/H/I remain proposed.
+The 16 December Figure 2 presentation revision freezes linked groups A–C, D–F and G–I and the full assembly. It preserves the 7 December observational analysis and caption. The scoped state links the freeze manifests and the historical panel selections.
 
 - [Review concerns](review.md)
 

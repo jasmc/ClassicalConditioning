@@ -36,6 +36,25 @@ class EfficiencyTests(unittest.TestCase):
                 ticket=begin(root/'ticket.json',state)
                 self.assertNotIn('missing',ticket['starting_hashes'])
 
+    def test_frozen_svg_and_legend_display_without_html(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            scope = {}
+            for key, name in (('working_svg', 'art.svg'), ('legend', 'legend.md')):
+                p = root / name
+                p.write_text(name)
+                scope[key] = {'path': str(p), 'sha256': sha(p.read_bytes())}
+            state = root / 'state.json'
+            state.write_text(json.dumps({'draft': {}, 'default_display': 'frozen_display',
+                                         'default_display_format': 'svg-and-legend', 'frozen_display': scope}))
+            with patch('scripts.paper.shared.working_copy.resolve_artifact', side_effect=lambda path, **_: Path(path)):
+                target = display_target(state)
+                self.assertEqual(target['svg'], scope['working_svg'])
+                self.assertEqual(target['legend'], scope['legend'])
+                self.assertNotIn('html', target)
+                start = begin(root / 'ticket.json', state)
+                self.assertEqual(start['starting_hashes'][scope['working_svg']['path']], scope['working_svg']['sha256'])
+
     def test_figure2_display_uses_verified_presentation_checkpoint(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

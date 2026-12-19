@@ -109051,9 +109051,259 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/shared/collection-history/2026-10-27-storage/main-paper-figures.html",
       "sha256": "4bd2d140419d5e1fd89dd33a433e22fe131a32e386a8490441eb40f09bf1a834",
       "bytes": 36678647
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v10-editing/figure-01-v10-editing.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v10-editing/figure-01-v10-editing.html",
+      "sha256": "b43bec317309026656fe425fe0d07a68673a077e37d3b95fadb37342c2a28b5d",
+      "bytes": 10171749
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v11-editing/figure-01-v11-editing.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v11-editing/figure-01-v11-editing.html",
+      "sha256": "e7ab00f8d2c75702b3120c280b547b8d77a4b13ea712367cf782b0e5d7deaeeb",
+      "bytes": 10177667
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v11-editing/figure-01-v11-editing.svg": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v11-editing/figure-01-v11-editing.svg",
+      "sha256": "2eb35c0b44adc25f52c739b8e95a85a388aaf0726752081073e45e79e7510434",
+      "bytes": 10173461
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v12-editing/figure-01-v12-editing.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v12-editing/figure-01-v12-editing.html",
+      "sha256": "2d29150688245822bcfb777438c2241fc11dcfb50eda1f554a4b52b78793e582",
+      "bytes": 10177654
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v12-editing/figure-01-v12-editing.svg": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v12-editing/figure-01-v12-editing.svg",
+      "sha256": "4bcd00719630b81e2d2eff40a05000bd9b53ce45cf01b2eaaac8bc8380bd6a78",
+      "bytes": 10173448
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v13-editing/figure-01-v13-editing.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v13-editing/figure-01-v13-editing.html",
+      "sha256": "ecca46bc4dcc36056aa10cdf8bf2d8b3ec172a3451076c7e709bc4b02098cd3a",
+      "bytes": 10177150
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v13-editing/figure-01-v13-editing.svg": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v13-editing/figure-01-v13-editing.svg",
+      "sha256": "3218707174e77eff705de77e77d1635cd8397e3ba16107587289113f2db6fbc1",
+      "bytes": 10172944
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v14-editing/figure-01-v14-editing.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v14-editing/figure-01-v14-editing.html",
+      "sha256": "2b7083d270feeee30495230b0a711135316a6c450136af174dec64a1bcc229be",
+      "bytes": 10177287
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v14-editing/figure-01-v14-editing.svg": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v14-editing/figure-01-v14-editing.svg",
+      "sha256": "5ccf3ae75d67c70e50e42da310c888e3a4b84cdc3bd541bf088c05e611f94683",
+      "bytes": 10173081
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-working-v10/figure-01-working-v10.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-working-v10/figure-01-working-v10.html",
+      "sha256": "d8a8f38d3f1ec09dde55dcf788982ef4d2bb84a05ae82067df068f7aa37af500",
+      "bytes": 39264899
+    },
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v10-editing/figure-01-v10-editing.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v10-editing/figure-01-v10-editing.html",
+      "sha256": "b43bec317309026656fe425fe0d07a68673a077e37d3b95fadb37342c2a28b5d",
+      "bytes": 10171749
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v10-editing/figure-01-v10-editing.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v10-editing/figure-01-v10-editing.html",
+      "sha256": "b43bec317309026656fe425fe0d07a68673a077e37d3b95fadb37342c2a28b5d",
+      "bytes": 10171749
+    },
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v11-editing/figure-01-v11-editing.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v11-editing/figure-01-v11-editing.html",
+      "sha256": "e7ab00f8d2c75702b3120c280b547b8d77a4b13ea712367cf782b0e5d7deaeeb",
+      "bytes": 10177667
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v11-editing/figure-01-v11-editing.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v11-editing/figure-01-v11-editing.html",
+      "sha256": "e7ab00f8d2c75702b3120c280b547b8d77a4b13ea712367cf782b0e5d7deaeeb",
+      "bytes": 10177667
+    },
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v11-editing/figure-01-v11-editing.svg": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v11-editing/figure-01-v11-editing.svg",
+      "sha256": "2eb35c0b44adc25f52c739b8e95a85a388aaf0726752081073e45e79e7510434",
+      "bytes": 10173461
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v11-editing/figure-01-v11-editing.svg": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v11-editing/figure-01-v11-editing.svg",
+      "sha256": "2eb35c0b44adc25f52c739b8e95a85a388aaf0726752081073e45e79e7510434",
+      "bytes": 10173461
+    },
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v12-editing/figure-01-v12-editing.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v12-editing/figure-01-v12-editing.html",
+      "sha256": "2d29150688245822bcfb777438c2241fc11dcfb50eda1f554a4b52b78793e582",
+      "bytes": 10177654
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v12-editing/figure-01-v12-editing.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v12-editing/figure-01-v12-editing.html",
+      "sha256": "2d29150688245822bcfb777438c2241fc11dcfb50eda1f554a4b52b78793e582",
+      "bytes": 10177654
+    },
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v12-editing/figure-01-v12-editing.svg": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v12-editing/figure-01-v12-editing.svg",
+      "sha256": "4bcd00719630b81e2d2eff40a05000bd9b53ce45cf01b2eaaac8bc8380bd6a78",
+      "bytes": 10173448
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v12-editing/figure-01-v12-editing.svg": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v12-editing/figure-01-v12-editing.svg",
+      "sha256": "4bcd00719630b81e2d2eff40a05000bd9b53ce45cf01b2eaaac8bc8380bd6a78",
+      "bytes": 10173448
+    },
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v13-editing/figure-01-v13-editing.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v13-editing/figure-01-v13-editing.html",
+      "sha256": "ecca46bc4dcc36056aa10cdf8bf2d8b3ec172a3451076c7e709bc4b02098cd3a",
+      "bytes": 10177150
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v13-editing/figure-01-v13-editing.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v13-editing/figure-01-v13-editing.html",
+      "sha256": "ecca46bc4dcc36056aa10cdf8bf2d8b3ec172a3451076c7e709bc4b02098cd3a",
+      "bytes": 10177150
+    },
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v13-editing/figure-01-v13-editing.svg": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v13-editing/figure-01-v13-editing.svg",
+      "sha256": "3218707174e77eff705de77e77d1635cd8397e3ba16107587289113f2db6fbc1",
+      "bytes": 10172944
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v13-editing/figure-01-v13-editing.svg": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v13-editing/figure-01-v13-editing.svg",
+      "sha256": "3218707174e77eff705de77e77d1635cd8397e3ba16107587289113f2db6fbc1",
+      "bytes": 10172944
+    },
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v14-editing/figure-01-v14-editing.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v14-editing/figure-01-v14-editing.html",
+      "sha256": "2b7083d270feeee30495230b0a711135316a6c450136af174dec64a1bcc229be",
+      "bytes": 10177287
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v14-editing/figure-01-v14-editing.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v14-editing/figure-01-v14-editing.html",
+      "sha256": "2b7083d270feeee30495230b0a711135316a6c450136af174dec64a1bcc229be",
+      "bytes": 10177287
+    },
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v14-editing/figure-01-v14-editing.svg": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v14-editing/figure-01-v14-editing.svg",
+      "sha256": "5ccf3ae75d67c70e50e42da310c888e3a4b84cdc3bd541bf088c05e611f94683",
+      "bytes": 10173081
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v14-editing/figure-01-v14-editing.svg": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v14-editing/figure-01-v14-editing.svg",
+      "sha256": "5ccf3ae75d67c70e50e42da310c888e3a4b84cdc3bd541bf088c05e611f94683",
+      "bytes": 10173081
+    },
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-working-v10/figure-01-working-v10.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-working-v10/figure-01-working-v10.html",
+      "sha256": "d8a8f38d3f1ec09dde55dcf788982ef4d2bb84a05ae82067df068f7aa37af500",
+      "bytes": 39264899
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-working-v10/figure-01-working-v10.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-working-v10/figure-01-working-v10.html",
+      "sha256": "d8a8f38d3f1ec09dde55dcf788982ef4d2bb84a05ae82067df068f7aa37af500",
+      "bytes": 39264899
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/candidate.svg": {
+      "path": "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v02/candidate.svg",
+      "sha256": "b480a26eead5d7a55380dcc668ae02f072e37be16e056662f4c4003c8baa7ad9",
+      "bytes": 4905666
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/candidate.svg": {
+      "path": "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v02/candidate.svg",
+      "sha256": "b480a26eead5d7a55380dcc668ae02f072e37be16e056662f4c4003c8baa7ad9",
+      "bytes": 4905666
+    },
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/candidate.svg": {
+      "path": "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v02/candidate.svg",
+      "sha256": "b480a26eead5d7a55380dcc668ae02f072e37be16e056662f4c4003c8baa7ad9",
+      "bytes": 4905666
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/effective-presentation.json": {
+      "path": "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v02/effective-presentation.json",
+      "sha256": "b814c11b141e4c9d3ee2ff4df58f0521d5385a34368b73ecc81a090339190a99",
+      "bytes": 1496278
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/effective-presentation.json": {
+      "path": "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v02/effective-presentation.json",
+      "sha256": "b814c11b141e4c9d3ee2ff4df58f0521d5385a34368b73ecc81a090339190a99",
+      "bytes": 1496278
+    },
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/effective-presentation.json": {
+      "path": "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v02/effective-presentation.json",
+      "sha256": "b814c11b141e4c9d3ee2ff4df58f0521d5385a34368b73ecc81a090339190a99",
+      "bytes": 1496278
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/layout-evidence.json": {
+      "path": "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v02/layout-evidence.json",
+      "sha256": "9fe428dcea609d811c2705c245ed0821955a2873bb12ca795b5ad22412866104",
+      "bytes": 737
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/layout-evidence.json": {
+      "path": "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v02/layout-evidence.json",
+      "sha256": "9fe428dcea609d811c2705c245ed0821955a2873bb12ca795b5ad22412866104",
+      "bytes": 737
+    },
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/layout-evidence.json": {
+      "path": "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v02/layout-evidence.json",
+      "sha256": "9fe428dcea609d811c2705c245ed0821955a2873bb12ca795b5ad22412866104",
+      "bytes": 737
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/layout-review.html": {
+      "path": "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v02/layout-review.html",
+      "sha256": "a1148fec1b14c2a7f3c84389b9bf56bb1349d869a3ab7e2e300aa4ff8312571f",
+      "bytes": 6555207
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/layout-review.html": {
+      "path": "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v02/layout-review.html",
+      "sha256": "a1148fec1b14c2a7f3c84389b9bf56bb1349d869a3ab7e2e300aa4ff8312571f",
+      "bytes": 6555207
+    },
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/layout-review.html": {
+      "path": "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v02/layout-review.html",
+      "sha256": "a1148fec1b14c2a7f3c84389b9bf56bb1349d869a3ab7e2e300aa4ff8312571f",
+      "bytes": 6555207
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/manifest.json": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-02-october-v01-retirement/retained-provenance/payload/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/manifest.json",
+      "sha256": "c0bedaf966d26c19781de83e55dc4d204fb071cbba998238945d851a8a5342bb",
+      "bytes": 17854
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/manifest.json": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-02-october-v01-retirement/retained-provenance/payload/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/manifest.json",
+      "sha256": "c0bedaf966d26c19781de83e55dc4d204fb071cbba998238945d851a8a5342bb",
+      "bytes": 17854
+    },
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/manifest.json": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-02-october-v01-retirement/retained-provenance/payload/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/manifest.json",
+      "sha256": "c0bedaf966d26c19781de83e55dc4d204fb071cbba998238945d851a8a5342bb",
+      "bytes": 17854
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/review.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-02-october-v01-retirement/retained-provenance/payload/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/review.html",
+      "sha256": "68dd44ac35d407f7df3abc4600dff0b95cefcad872259e9c72fbe5d10f4ba843",
+      "bytes": 8916058
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/review.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-02-october-v01-retirement/retained-provenance/payload/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/review.html",
+      "sha256": "68dd44ac35d407f7df3abc4600dff0b95cefcad872259e9c72fbe5d10f4ba843",
+      "bytes": 8916058
+    },
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/review.html": {
+      "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-02-october-v01-retirement/retained-provenance/payload/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/review.html",
+      "sha256": "68dd44ac35d407f7df3abc4600dff0b95cefcad872259e9c72fbe5d10f4ba843",
+      "bytes": 8916058
     }
   },
   "external_directory_moves": {
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-main-paper-draft-20261016": "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016",
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-main-paper-draft-20261016": "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016",
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-03/assembly/current/figure3-main-paper-single-path-20261016": "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016",
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/current/figure3-main-paper-single-path-20261016": "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016",
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-03/figure-03-delay-expression-cs-us-20261207-v01.svg": "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/preview.svg",
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/figure-03-delay-expression-cs-us-20261207-v01.svg": "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/preview.svg",
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-03/figure-03-delay-expression-cs-us-20261207-v01-legend.md": "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/legend.md",
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/figure-03-delay-expression-cs-us-20261207-v01-legend.md": "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/legend.md",
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-03/figure-03-delay-expression-cs-us-20261207-v01-atlas.pdf": "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/atlas.pdf",
+    "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/figure-03-delay-expression-cs-us-20261207-v01-atlas.pdf": "F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/atlas.pdf",
     "/Volumes/JOAQUIM/Raw Data": "/Volumes/JOAQUIM/Analysis + Paper/Raw Data",
     "/Volumes/JOAQUIM/Digested Data": "/Volumes/JOAQUIM/Analysis + Paper/Digested Data",
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs",

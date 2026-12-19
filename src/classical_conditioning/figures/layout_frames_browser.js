@@ -39,7 +39,11 @@ globalThis.collectLayoutFrames = async function(svgText, collectorHash, {appeara
       await new Promise((resolve,reject)=>{const image=new Image();image.onload=resolve;image.onerror=()=>reject(Error('Embedded image decode failed'));image.src=href;});
     }
     const vb=live.viewBox.baseVal;
-    if(!vb.width || !vb.height || Math.abs(vb.width/vb.height-size[0]/size[1])>1e-7) issue('Final physical size/viewBox aspect mismatch');
+    // SVGAnimatedRect stores float32 values; check authored dimensions before that rounding.
+    const authoredBox=(live.getAttribute('viewBox')||'').trim().split(/[\s,]+/).map(Number);
+    const [, , authoredWidth, authoredHeight]=authoredBox;
+    if(authoredBox.length!==4 || !authoredBox.every(Number.isFinite) || !(authoredWidth>0 && authoredHeight>0) ||
+       !vb.width || !vb.height || Math.abs(authoredWidth/authoredHeight-size[0]/size[1])>1e-7) issue('Final physical size/viewBox aspect mismatch');
     for(const n of live.querySelectorAll('*')) {
       if(n.closest('defs,clipPath,mask,marker,pattern,symbol'))continue;
       const s=getComputedStyle(n);

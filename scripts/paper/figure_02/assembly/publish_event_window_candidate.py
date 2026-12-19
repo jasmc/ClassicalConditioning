@@ -8,6 +8,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 from classical_conditioning.artifacts import artifact_staging, write_json_atomic
+from classical_conditioning.external_artifacts import relocated_external_directory
 from classical_conditioning.figure_workspace import Snapshot, publish_state
 from scripts.paper.figure_02.assembly.build_event_window_candidate import (
     CANONICAL, STATE, VERSION, digest,
@@ -96,7 +97,7 @@ def publish_figure(source):
         raise ValueError("Missing visual inspection")
     ET.parse(source / "Figure-2.svg")
     ticket = read(source / "starting-state.json")
-    target = VERSIONS / VERSION
+    target = relocated_external_directory(VERSIONS, for_write=True) / VERSION
     files = {**manifest["files"], "manifest.json": manifest_sha,
              measurements_path.name: digest(measurements_path), visual_path.name: digest(visual_path)}
     lock_path = source / "version-lock.json"

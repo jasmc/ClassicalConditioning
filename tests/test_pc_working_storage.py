@@ -54,6 +54,51 @@ class PCWorkingStorageTests(unittest.TestCase):
         with self.assertRaisesRegex(FileNotFoundError, 'no verified activation'):
             relocated_external_directory(self.logical_role + '/next', repo=self.root, for_write=True)
 
+    def test_technical_sibling_serves_old_scope_without_old_physical_path(self):
+        technical = self.home / pc.TECHNICAL
+        artwork = technical / 'figures/figure-01/panel.svg'
+        artwork.parent.mkdir(parents=True)
+        artwork.write_bytes(b'frozen svg')
+        digest = hashlib.sha256(artwork.read_bytes()).hexdigest()
+        self.assertFalse((self.home / pc.OUTPUTS).exists())
+        self.activate(prefixes=[pc.TECHNICAL, pc.OUTPUTS])
+        relative = 'figures/figure-01/panel.svg'
+        for old in (self.logical_role + '/' + relative, self.home / pc.OUTPUTS / relative):
+            self.assertEqual(resolve_artifact(old, repo=self.root, expected_sha256=digest), artwork)
+        self.assertEqual(relocated_external_directory(self.logical_role, repo=self.root), technical)
+        self.assertEqual(relocated_external_directory(self.home / pc.OUTPUTS, repo=self.root),
+                         self.home / pc.OUTPUTS)
+        self.assertEqual(relocated_external_directory(
+            self.home / pc.OUTPUTS / 'figures/next', repo=self.root, for_write=True,
+        ), technical / 'figures/next')
+        self.assertEqual(pc.pc_destination(self.home / pc.OUTPUTS / 'all-paper-figures.html'),
+                         self.home / pc.OUTPUTS / 'all-paper-figures.html')
+        with self.assertRaises((FileNotFoundError, ValueError)):
+            resolve_artifact(self.logical_role + '/' + relative, repo=self.root,
+                             expected_sha256='0' * 64)
+
+    def test_technical_route_preserves_exact_retired_version(self):
+        relative = f'{pc.OUTPUTS}/figures/figure-01/view.svg'
+        live = f'{pc.TECHNICAL}/figures/figure-01/view.svg'
+        historic = f'{pc.ARCHIVE}/preserved/view.svg'
+        for path, data in ((live, b'new'), (historic, b'old')):
+            file = self.home / path
+            file.parent.mkdir(parents=True)
+            file.write_bytes(data)
+        new_digest, old_digest = (hashlib.sha256(data).hexdigest() for data in (b'new', b'old'))
+        self.activate(
+            prefixes=[pc.TECHNICAL, pc.OUTPUTS],
+            files=[{'relative_path': live, 'bytes': 3, 'sha256': new_digest}],
+            retired_source_files=[{'relative_path': relative, 'target': historic,
+                                   'bytes': 3, 'sha256': old_digest}],
+        )
+        reference = pc.LOGICAL_HOME + relative
+        self.assertEqual(resolve_artifact(reference, repo=self.root), self.home / live)
+        self.assertEqual(resolve_artifact(reference, repo=self.root, expected_sha256=old_digest),
+                         self.home / historic)
+        self.assertEqual(resolve_artifact(reference, repo=self.root, expected_sha256=new_digest),
+                         self.home / live)
+
     def test_active_files_pinned_but_unmigrated_history_still_resolves(self):
         active = self.home / self.role / 'picked.svg'
         active.parent.mkdir()

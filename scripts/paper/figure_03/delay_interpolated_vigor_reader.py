@@ -237,6 +237,9 @@ if __name__ == "__main__":
     parser.add_argument("--run", type=Path, default=RUN)
     parser.add_argument("--out", type=Path, default=STUDY)
     args = parser.parse_args()
+    from classical_conditioning.external_artifacts import relocated_external_directory
+
+    args.out = relocated_external_directory(args.out, for_write=True)
     if args.out.exists():
         raise FileExistsError(args.out)
     args.out.parent.mkdir(parents=True, exist_ok=True)

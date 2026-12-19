@@ -3,7 +3,7 @@
   "figure_id": "fig2",
   "default_display": "draft",
   "default_display_format": "html-svg-and-legend",
-  "whole_figure_frozen": false,
+  "whole_figure_frozen": true,
   "scientific_selection": {
     "records": [
       {
@@ -17,11 +17,34 @@
       {
         "path": "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/configs/paper-figures/selections/figure2-G-logmedian-freeze-20261009.json",
         "sha256": "3fab5e0af9a43c811ef6c5388de7fa38f7de8c431e7696aacdb80ed66b472321"
+      },
+      {
+        "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-16-figure-02-presentation-revision\\figure-02-event-windows-20261216-v02-release.json",
+        "sha256": "e92b8c3e6e960fe1bc92461d194dc86814ec36d674c2f32bd1d385da703a2a41"
       }
-    ]
+    ],
+    "whole_figure_frozen": true
   },
   "frozen_display": {
-    "status": "scoped A, D/E and G freezes; no whole-figure freeze"
+    "status": "Accepted December Figure 2 presentation revision v02",
+    "working_svg": {
+      "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\frozen\\figure-02-event-windows-20261216-v02\\figure-02-event-windows-20261216-v02.svg",
+      "sha256": "713b9e2f7e19275590c6ae61aff8dc6138b8e6369453ccef446a1cd31674ca62"
+    },
+    "legend": {
+      "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\frozen\\figure-02-event-windows-20261216-v02\\figure-02-event-windows-20261216-v02-legend.md",
+      "sha256": "23962808e753530d0ae9b8ba920c085336fc9a0fcb318d2151f83f66ec4c66cb"
+    },
+    "freeze_manifest": {
+      "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\frozen\\figure-02-event-windows-20261216-v02\\freeze.json",
+      "sha256": "748b7e5b0a3963e6193e74b8d4a1a3f734d051ed44e2b09826c70ebc75f6ba2c"
+    },
+    "layout_frames": {
+      "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-16-figure-02-presentation-revision\\abcdefghi-v02-accepted-layout.json",
+      "sha256": "e1548fe7843ff6086e98682e18347898fa60342297504c9172aab43ebf537c1a"
+    },
+    "checked_elements": 785,
+    "scientific_status": "7 December provisional observational analysis"
   },
   "draft": {
     "status": "Unfrozen scientific draft; A\u2013C robust baseline z-scores after equal-fish pooling; D\u2013I unchanged",
@@ -1384,5 +1407,143 @@
         }
       }
     }
-  }
+  },
+  "december_as_assembled_panel_freezes": {
+    "status": "complete",
+    "parent_assembly": {
+      "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\frozen\\figure-02-event-windows-20261216-v02\\figure-02-event-windows-20261216-v02.svg",
+      "sha256": "713b9e2f7e19275590c6ae61aff8dc6138b8e6369453ccef446a1cd31674ca62"
+    },
+    "panel_groups": [
+      {
+        "panel_ids": [
+          "A",
+          "B",
+          "C"
+        ],
+        "freeze_manifest": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\frozen\\figure-02-panels-a-b-c-heatmaps-20261216-v01\\freeze.json",
+          "sha256": "fd357d7258397dbd6676a1934d57a2b84f9e210cc4ec610439c4fea3c633a293"
+        },
+        "artwork": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\frozen\\figure-02-panels-a-b-c-heatmaps-20261216-v01\\figure-02-panels-a-b-c-heatmaps-20261216-v01.svg",
+          "sha256": "6bea56e3140f6454967b5a124d370c70a0e2b20a0401a769a4ff83d580316b31"
+        },
+        "legend": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\frozen\\figure-02-panels-a-b-c-heatmaps-20261216-v01\\figure-02-panels-a-b-c-heatmaps-20261216-v01-legend.md",
+          "sha256": "3647b74b6ac2030f3c9537f1e3703bb61f4273da1e21a438b7a24ea643c124b7"
+        },
+        "letter_placement": {
+          "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-16-figure-02-presentation-revision\\abc-visual-and-letter-review.json",
+          "sha256": "6b4df81736379e6cbc596a8e03ba56f833003828560e4fa42829de2a592e58e4"
+        },
+        "checked_elements": 165,
+        "published_at": "2026-12-16T17:45:42.699508+00:00",
+        "binding_to_corrected_assembly": {
+          "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-16-figure-02-presentation-revision\\abc-v02-publishable-gate-report.json",
+          "sha256": "0b85666f925da461585a77419b192d1d1609484f0a1bad3a2c62ae5718daf6cf"
+        },
+        "relationship": "Exact previously frozen SVG verified against corrected assembly."
+      },
+      {
+        "panel_ids": [
+          "D",
+          "E",
+          "F"
+        ],
+        "freeze_manifest": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\frozen\\figure-02-panels-d-e-f-block-summaries-20261216-v02\\freeze.json",
+          "sha256": "2d6d9491170af141628cf0acde0e9108e50f7993f9049c66e181825bf6d9d97d"
+        },
+        "artwork": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\frozen\\figure-02-panels-d-e-f-block-summaries-20261216-v02\\figure-02-panels-d-e-f-block-summaries-20261216-v02.svg",
+          "sha256": "c7c8d22402eed718d9c4abc8f4fb3af164762ee0ef7b6705feb1c6e8d8995eae"
+        },
+        "legend": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\frozen\\figure-02-panels-d-e-f-block-summaries-20261216-v02\\figure-02-panels-d-e-f-block-summaries-20261216-v02-legend.md",
+          "sha256": "bfc1e19c24376db0b37e0eae43cbb2e1ef3c7a9f2f3134582e334daac0f3c62c"
+        },
+        "letter_placement": {
+          "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-16-figure-02-presentation-revision\\def-v02-visual-and-letter-review.json",
+          "sha256": "ae2a2e43610caeec9e4a968f3d50f7dade79c795c27cf73d3d737ed4b9cf9569"
+        },
+        "checked_elements": 443,
+        "published_at": "2026-12-16T17:49:13.962982+00:00"
+      },
+      {
+        "panel_ids": [
+          "G",
+          "H",
+          "I"
+        ],
+        "freeze_manifest": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\frozen\\figure-02-panels-g-h-i-event-windows-20261216-v01\\freeze.json",
+          "sha256": "bf80bb17b58aa1f45ce587204852cfe402b13dfdd99981f757ec110aa726244c"
+        },
+        "artwork": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\frozen\\figure-02-panels-g-h-i-event-windows-20261216-v01\\figure-02-panels-g-h-i-event-windows-20261216-v01.svg",
+          "sha256": "5a5839c5d51116cd647ffb5c84a51cfe745380ee02781b1326f660cfc164702a"
+        },
+        "legend": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\frozen\\figure-02-panels-g-h-i-event-windows-20261216-v01\\figure-02-panels-g-h-i-event-windows-20261216-v01-legend.md",
+          "sha256": "92fee82283b1cf2e4e19701f92a703ff7b30dafeaf66686b681bcdb07eae6c60"
+        },
+        "letter_placement": {
+          "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-16-figure-02-presentation-revision\\ghi-visual-and-letter-review.json",
+          "sha256": "31f26b750140617853e12602d73515edc0bd8206f2048695524cb0964e69221d"
+        },
+        "checked_elements": 179,
+        "published_at": "2026-12-16T17:45:44.785128+00:00",
+        "binding_to_corrected_assembly": {
+          "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-16-figure-02-presentation-revision\\ghi-v02-publishable-gate-report.json",
+          "sha256": "630ce7e0135d1390c363f27be6215e373138069fbebd826a8342f16cc7bd9a22"
+        },
+        "relationship": "Exact previously frozen SVG verified against corrected assembly."
+      }
+    ],
+    "assembly": {
+      "panel_ids": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "freeze_manifest": {
+        "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\frozen\\figure-02-event-windows-20261216-v02\\freeze.json",
+        "sha256": "748b7e5b0a3963e6193e74b8d4a1a3f734d051ed44e2b09826c70ebc75f6ba2c"
+      },
+      "artwork": {
+        "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\frozen\\figure-02-event-windows-20261216-v02\\figure-02-event-windows-20261216-v02.svg",
+        "sha256": "713b9e2f7e19275590c6ae61aff8dc6138b8e6369453ccef446a1cd31674ca62"
+      },
+      "legend": {
+        "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\frozen\\figure-02-event-windows-20261216-v02\\figure-02-event-windows-20261216-v02-legend.md",
+        "sha256": "23962808e753530d0ae9b8ba920c085336fc9a0fcb318d2151f83f66ec4c66cb"
+      },
+      "letter_placement": {
+        "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-16-figure-02-presentation-revision\\abcdefghi-v02-visual-and-letter-review.json",
+        "sha256": "83aa72a1bec2c6d569e3a22158bd15445ad46972fb93dc1e7fbeb905b16b1a7b"
+      },
+      "checked_elements": 785,
+      "published_at": "2026-12-16T17:49:16.289746+00:00"
+    },
+    "publication": {
+      "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-16-figure-02-presentation-revision\\figure-02-event-windows-20261216-v02-release.json",
+      "sha256": "e92b8c3e6e960fe1bc92461d194dc86814ec36d674c2f32bd1d385da703a2a41"
+    },
+    "whole_figure_frozen": true,
+    "prior_scoped_display": {
+      "status": "scoped A, D/E and G freezes; no whole-figure freeze"
+    },
+    "superseded_release": {
+      "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-16-figure-02-presentation-revision\\figure-02-event-windows-20261216-release.json",
+      "sha256": "16da930c21a494dfe3f9be2702b2f4c72ed8145577bdf61aa690f0d5685b1295"
+    }
+  },
+  "updated_at": "2026-12-16T17:49:16.328552+00:00"
 }

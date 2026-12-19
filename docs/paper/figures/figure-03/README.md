@@ -1,5 +1,7 @@
 # Figure 3: Individual learning representation and validation
 
+**The descriptive A–E presentation is frozen.** [Assembly SVG](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/frozen/figure-03-delay-expression-cs-us-20261216-v01/figure-03-delay-expression-cs-us-20261216-v01.svg>) · [Legend](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/frozen/figure-03-delay-expression-cs-us-20261216-v01/figure-03-delay-expression-cs-us-20261216-v01-legend.md>) · [Scoped state](current-state.json). It uses the 7 December event-window data. Cohort adjudication and the learner method remain open.
+
 A–E have a single-path main-paper draft; individual-learning method and validation gates remain open.
 
 The [vigor trajectories](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/studies/learning-performance/delay-interpolated-vigor-20261207-v1/study.html>) interpolate internal gaps in each fish's speed measurements.

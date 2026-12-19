@@ -14,7 +14,13 @@ PC_HOME = Path('F:/Analysis + Paper')
 SOURCE_VOLUME_GUID = '5d44422c-0000-0000-0000-100000000000'
 PC_VOLUME_GUID = '625ef089-50dc-4795-a4f4-f81bab67b26e'
 ACTIVATION = '.pc-working-storage.json'
-ROLES = ('ClassicalConditioning Outputs', 'Maintenance')
+OUTPUTS = 'ClassicalConditioning Outputs'
+TECHNICAL = 'ClassicalConditioning Technical'
+ROLES = (OUTPUTS, TECHNICAL, 'Maintenance')
+TECHNICAL_MEMBERS = frozenset({
+    'figures', 'for-review', 'review-library', 'shared', 'workspace',
+    'current', 'orger-joaquim', 'readme.md', 'review-library.md', 'start-here.html',
+})
 ARCHIVE = 'ClassicalConditioning-Archive'
 DIGESTED = 'Digested Data'
 RAW = 'Raw Data'
@@ -208,6 +214,12 @@ def pc_destination(value, *, write=False, directory=False, read_pointer=None,
         return None
     files, directories, prefixes, existing, retired, retired_directories = enrollment
     key = relative.as_posix().casefold()
+    technical_active = TECHNICAL.casefold() in prefixes
+    legacy_technical = role_name == OUTPUTS and technical_active and (
+        (not suffix and (not explicit or write))
+        or suffix.partition('/')[0].casefold() in TECHNICAL_MEMBERS
+    )
+    live_relative = PurePosixPath(TECHNICAL, suffix) if legacy_technical else relative
     if not explicit and not write and key in retired:
         target, identity = retired[key]
         if role_name == RAW:
@@ -215,15 +227,15 @@ def pc_destination(value, *, write=False, directory=False, read_pointer=None,
                 raise ValueError(f'Unexpected raw-data volume for {target}')
             return _dependency(_unredirected(target), identity)
         if target != relative:
-            if expected_sha256 is None and key in files:
-                return _under_home(relative)
+            if expected_sha256 is None and live_relative.as_posix().casefold() in files:
+                return _under_home(live_relative)
             if expected_sha256 is not None and expected_sha256 != identity[1]:
-                current = _under_home(relative)
+                current = _under_home(live_relative)
                 if current.is_file():
                     return _dependency(current, (current.stat().st_size, expected_sha256))
-        return _dependency(_under_home(target), identity)
+        return _dependency(_under_home(live_relative if target == relative else target), identity)
     if not explicit and not write and directory and key in retired_directories:
-        return _under_home(relative)
+        return _under_home(live_relative)
     if role_name == DIGESTED:
         if key in existing and not explicit:
             return _dependency(canonical_pc_reference(PC_HOME.parent.joinpath(*relative.parts)), existing[key])
@@ -234,6 +246,9 @@ def pc_destination(value, *, write=False, directory=False, read_pointer=None,
         if explicit and not directory:
             raise FileNotFoundError(f'PC archive dependency has no verified enrollment: {relative}')
         return None
+    if legacy_technical:
+        relative = live_relative
+        key = relative.as_posix().casefold()
     enrolled = (key in files or (directory and key in directories)
                 or any(parent.as_posix() in prefixes for parent in PurePosixPath(key).parents)
                 or key in prefixes)

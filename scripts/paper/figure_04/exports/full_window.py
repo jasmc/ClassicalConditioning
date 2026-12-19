@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import kurtosis
 from classical_conditioning.figure_workspace import Snapshot, sha, publish_state
-from classical_conditioning.external_artifacts import resolve_artifact
+from classical_conditioning.external_artifacts import relocated_external_directory, resolve_artifact
 from classical_conditioning.analysis.review.figure4_assay_profiles import ProfileSpec, model_data, fit_bootstrap, GROUPS
 
 STATE = ROOT/'docs/paper/figures/figure-04/export-current-state.json'
@@ -215,4 +215,6 @@ def publish(directory):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('stage',choices=['analyze','render','publish']);p.add_argument('--directory',type=Path,default=DEFAULT);a=p.parse_args()
-    {'analyze':analyze,'render':render,'publish':publish}[a.stage](a.directory)
+    {'analyze':analyze,'render':render,'publish':publish}[a.stage](
+        relocated_external_directory(a.directory, for_write=True)
+    )

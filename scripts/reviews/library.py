@@ -108,7 +108,7 @@ def check(catalogue, repo=ROOT, outputs=OUTPUTS, archive=ARCHIVE, *, external=Fa
                         issues.append('Classified supporting file changed: ' + row['path'] + ' (' + str(error) + ')')
             def identity(storage, path):
                 value = normalized_reference(path, repo)
-                if value.startswith('/Volumes/JOAQUIM'):
+                if value.startswith('/Volumes/JOAQUIM') or Path(value).is_absolute():
                     value = str(relocated_external_directory(value, repo=repo))
                 return storage, value.replace('\\', '/')
             recorded = {identity(r['storage'], r['path']) for r in model['inventory']

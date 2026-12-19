@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "figure_id": "fig1",
-  "updated_at": "2026-11-13T12:54:24.239751+00:00",
+  "updated_at": "2026-12-16T16:58:04.766755+00:00",
   "default_display": "draft",
   "active_edit_scope": [
     "Figure 1"
   ],
   "scientific_selection": {
     "authority": "scoped accepted freezes; this state file does not select new science",
-    "whole_figure_frozen": false,
+    "whole_figure_frozen": true,
     "records": [
       {
         "path": "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/configs/paper-figures/selections/figure1-freeze.json",
@@ -25,22 +25,43 @@
       {
         "path": "configs/paper-figures/selections/figure1-panel-a-arial-freeze-20261113.json",
         "sha256": "4947709c5d01361d547168fa265897597138652f1e658bc5db13977b3b4f5125"
+      },
+      {
+        "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-15-figure-01-panel-freeze\\figure-01-robust-z-score-20261216-release.json",
+        "sha256": "fa41494ead931d099289572ccd91c620e638ef2d2b9ab4515bc68a75f3da9522"
       }
     ]
   },
   "frozen_display": {
-    "status": "Historical assembled frozen display includes superseded F/G/H V12; newest scoped F/G/H freeze is integrated in the active draft.",
-    "working_svg": null,
+    "status": "Accepted December robust-z-score freeze",
+    "working_svg": {
+      "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\frozen\\figure-01-robust-z-score-20261216-v01\\figure-01-robust-z-score-20261216-v01.svg",
+      "sha256": "4f6a26582289a84899693a43a5b22443acacd65cadbf5eefa6858d286ffa96fa"
+    },
     "structural_elements": 1940,
     "mapped_scientific_elements": 276,
     "registry_limitations": "Legacy A-D have structural handles/source provenance; no complete new freeze registry is invented. Draft registry meanings require review after label/layout changes.",
-    "source_assembly_sha256": "11f3ac65b38288412d439b2aac5a09c5348582f844a79fb854b5f85239e4e3c8",
+    "source_assembly_sha256": "4f6a26582289a84899693a43a5b22443acacd65cadbf5eefa6858d286ffa96fa",
     "effective_presentation": {
       "path": "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/records/figure-reviews/figure-01/frozen-effective-presentation-2026-10-12-v3.json",
       "sha256": "4b3de651ba5892e463c18f9bac68749781acb9d36056fd4b2479293f353dfaed"
     },
     "semantic_relationships_verified": 16,
-    "display_policy": "Explicit frozen-selection requests only; no standalone frozen working copy is active"
+    "display_policy": "Explicit frozen-selection requests only; no standalone frozen working copy is active",
+    "legend": {
+      "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\frozen\\figure-01-robust-z-score-20261216-v01\\figure-01-robust-z-score-20261216-v01-legend.md",
+      "sha256": "584efe3031a59b174169084e4be606f7bf07d60bb213cb9720a59ffc0897ac69"
+    },
+    "freeze_manifest": {
+      "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\frozen\\figure-01-robust-z-score-20261216-v01\\freeze.json",
+      "sha256": "71e3e5f9f6a774494933494f3a76d74a265e17aed8022753251c2f54c09c40b7"
+    },
+    "layout_frames": {
+      "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-15-figure-01-panel-freeze\\figure-01-protocol-axis-spacing-review-20261216-bound-frames.json",
+      "sha256": "cc055ac363a392b2227c077881847c76b068891a1d441756225deb552e1b4e3e"
+    },
+    "scope": "A\u2013H full assembly",
+    "checked_elements": 622
   },
   "draft": {
     "status": "Unfrozen Figure 1 draft with the linked 3sTrace example in D, E and H",
@@ -2636,5 +2657,177 @@
       "sha256": "d0ba561920a2295728fec3db868d1057bf2e2336adf5af3ece283211c1b801b8"
     },
     "whole_figure_frozen": false
+  },
+  "december_as_assembled_panel_freezes": {
+    "status": "complete December panel and assembly freeze",
+    "parent_assembly": {
+      "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\frozen\\figure-01-robust-z-score-20261216-v01\\figure-01-robust-z-score-20261216-v01.svg",
+      "sha256": "4f6a26582289a84899693a43a5b22443acacd65cadbf5eefa6858d286ffa96fa"
+    },
+    "record": {
+      "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-15-figure-01-panel-freeze\\figure-01-published-partial-freeze-set.json",
+      "sha256": "2c87e7dccb16b09ce83ca9492aecf9af0c81a01c70722a92c87e528c50f68db9"
+    },
+    "panel_groups": [
+      {
+        "panel_ids": [
+          "A"
+        ],
+        "freeze_manifest": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panel-a\\versions\\figure-01-panel-a-20261215-v02\\freeze.json",
+          "sha256": "b46456899500f2c28544cb9e589e5fa7ea98c99673d853e1581313776e15681d"
+        },
+        "artwork": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panel-a\\versions\\figure-01-panel-a-20261215-v02\\figure-01-panel-a-20261215-v02.svg",
+          "sha256": "d4cb72c432e14b03129207ef8a56c5a6633af104511a73d56e0d3643b163545d"
+        },
+        "legend": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panel-a\\versions\\figure-01-panel-a-20261215-v02\\figure-01-panel-a-20261215-v02-legend.md",
+          "sha256": "e9b8d2ad6ba4fe82a210711b2b793d670a092284dc1d08b2df85492ba2ca3cdb"
+        },
+        "placement": {
+          "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-15-figure-01-panel-freeze\\figure-01-panel-a-20261215-v02-panel-placement-and-review.json",
+          "sha256": "060b7cfbafa1eb3eae8981591908ed4411b5beefa81211717ffdf8ed93ef47ff"
+        },
+        "checked_elements": 38
+      },
+      {
+        "panel_ids": [
+          "D",
+          "E"
+        ],
+        "freeze_manifest": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panels-d-e\\versions\\figure-01-panels-d-e-20261215-v02\\freeze.json",
+          "sha256": "a3674f2ea4119136ffbac8863744a86a080fbd6f80192541ac810bd9c0557061"
+        },
+        "artwork": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panels-d-e\\versions\\figure-01-panels-d-e-20261215-v02\\figure-01-panels-d-e-20261215-v02.svg",
+          "sha256": "7dbc4d6431bc6e87412b192c971a8bbaa46e0b55081b2a53b04a0a2cc6f7684a"
+        },
+        "legend": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panels-d-e\\versions\\figure-01-panels-d-e-20261215-v02\\figure-01-panels-d-e-20261215-v02-legend.md",
+          "sha256": "d729d2bb95ae9aae933ca99d9b7ee2daca0d44ea0efd817d5d2dde93ad305ea6"
+        },
+        "placement": {
+          "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-15-figure-01-panel-freeze\\figure-01-panels-d-e-20261215-v02-panel-placement-and-review.json",
+          "sha256": "78f88260a24efe6a296dfb5df01a4c4744b78a1eb274409cf32ec401b9086d83"
+        },
+        "checked_elements": 345
+      },
+      {
+        "panel_ids": [
+          "F",
+          "G",
+          "H"
+        ],
+        "freeze_manifest": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panels-f-g-h\\versions\\figure-01-panels-f-g-h-20261215-v01\\freeze.json",
+          "sha256": "6bdaeb8b6e5556e225f65d48a09dcc51cd7113b7970ac3eacb845b857f346fbe"
+        },
+        "artwork": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panels-f-g-h\\versions\\figure-01-panels-f-g-h-20261215-v01\\figure-01-panels-f-g-h-20261215-v01.svg",
+          "sha256": "35375e263ad1e50045ed260e4019687bc62fbbdce7f31f8d1d88d7e20c9ce1ef"
+        },
+        "legend": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panels-f-g-h\\versions\\figure-01-panels-f-g-h-20261215-v01\\figure-01-panels-f-g-h-20261215-v01-legend.md",
+          "sha256": "a919c8bd13bee0dd329e7df773a5bb9a5e5072fa8363fabd2a1e8ebb1e462e96"
+        },
+        "placement": {
+          "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-15-figure-01-panel-freeze\\figure-01-panels-f-g-h-20261215-v01-panel-placement-and-review.json",
+          "sha256": "9cb63ac27d5bab90cb77d4c4fb23238edb3c41db57af172a0e8c873451919b37"
+        },
+        "checked_elements": 125
+      },
+      {
+        "panel_ids": [
+          "B"
+        ],
+        "freeze_manifest": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\frozen\\figure-01-panel-b-protocol-20261216-v01\\freeze.json",
+          "sha256": "41e3cc46f41ef3079e0ce199974e1fdb20c7073bf8bdbe7464afdba70a10210c"
+        },
+        "artwork": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\frozen\\figure-01-panel-b-protocol-20261216-v01\\figure-01-panel-b-protocol-20261216-v01.svg",
+          "sha256": "6fcd57fd51e69d32a8598e1aae5ed0b5c2485345548039a5211d2ab7ae2089e5"
+        },
+        "legend": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\frozen\\figure-01-panel-b-protocol-20261216-v01\\figure-01-panel-b-protocol-20261216-v01-legend.md",
+          "sha256": "be3affa834d9c8edf59a6974d0e4fb3edaba5c9ffb8d0064124aee0889c22efa"
+        },
+        "placement": {
+          "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-15-figure-01-panel-freeze\\figure-01-panel-b-20261215-v01-20261216-scientific-structure-visual-review.json",
+          "sha256": "822ba2caca64277c87db8f837a7fdc2b0523205b5523ed4d1e7d8deac9cc6c3b"
+        },
+        "checked_elements": 72
+      },
+      {
+        "panel_ids": [
+          "C"
+        ],
+        "freeze_manifest": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\frozen\\figure-01-panel-c-session-20261216-v01\\freeze.json",
+          "sha256": "90e39c90715e9f369c1433bf068781e2d85437ea6d153cba99d855493f38790e"
+        },
+        "artwork": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\frozen\\figure-01-panel-c-session-20261216-v01\\figure-01-panel-c-session-20261216-v01.svg",
+          "sha256": "330a4738d652edcb5ee92afffc7b3c4c60327cd564ece15a13046a082e6b5de0"
+        },
+        "legend": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\frozen\\figure-01-panel-c-session-20261216-v01\\figure-01-panel-c-session-20261216-v01-legend.md",
+          "sha256": "c2a6fad2586104c2efe8503b8fadbf77330a5622b63a9cc1de7966a4d6453734"
+        },
+        "placement": {
+          "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-15-figure-01-panel-freeze\\figure-01-panel-c-20261215-v01-20261216-scientific-structure-visual-review.json",
+          "sha256": "2d0fdfa73307dd27c277be5b79fdd2b597bb1118ee0cd712dc88543e32f5230c"
+        },
+        "checked_elements": 41
+      }
+    ],
+    "whole_figure_frozen": true,
+    "earlier_scope_profile_snapshot": {
+      "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-15-figure-01-panel-freeze\\panel-freeze-figure-elements.json",
+      "sha256": "7a45f4b6594d01e35ff2e1ef0040c19d1eaa5c4cec7e3118c8eba17d57633cc9"
+    },
+    "latest_checked_parent_assembly": {
+      "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-15-figure-01-panel-freeze\\figure-01-fgh-axis-spacing-review.svg",
+      "sha256": "83a7ecb8e6610a135bc229d2393c6a79d068d3a193a79df1c1447bed0ad5f436"
+    },
+    "latest_panel_publication": {
+      "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-15-figure-01-panel-freeze\\figure-01-published-fgh-freeze.json",
+      "sha256": "05e7dbb0b0c23df7828a742c7c809f7345f2c2aef309eb8e5f108a73e4e6d10d"
+    },
+    "assembly": {
+      "panel_ids": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "freeze_manifest": {
+        "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\frozen\\figure-01-robust-z-score-20261216-v01\\freeze.json",
+        "sha256": "71e3e5f9f6a774494933494f3a76d74a265e17aed8022753251c2f54c09c40b7"
+      },
+      "artwork": {
+        "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\frozen\\figure-01-robust-z-score-20261216-v01\\figure-01-robust-z-score-20261216-v01.svg",
+        "sha256": "4f6a26582289a84899693a43a5b22443acacd65cadbf5eefa6858d286ffa96fa"
+      },
+      "legend": {
+        "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\frozen\\figure-01-robust-z-score-20261216-v01\\figure-01-robust-z-score-20261216-v01-legend.md",
+        "sha256": "584efe3031a59b174169084e4be606f7bf07d60bb213cb9720a59ffc0897ac69"
+      },
+      "placement": {
+        "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-15-figure-01-panel-freeze\\figure-01-protocol-axis-spacing-review-20261216-scientific-structure-visual-review.json",
+        "sha256": "197e0843d61eefccb474c886d003f474f8e7b0bee246889dd3f4aa7b839cbf3b"
+      },
+      "checked_elements": 622
+    },
+    "publication": {
+      "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-15-figure-01-panel-freeze\\figure-01-robust-z-score-20261216-release.json",
+      "sha256": "fa41494ead931d099289572ccd91c620e638ef2d2b9ab4515bc68a75f3da9522"
+    }
   }
 }

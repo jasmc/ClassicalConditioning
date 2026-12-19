@@ -62,14 +62,21 @@ class ReconstructReviewTest(unittest.TestCase):
             (old/'review/index.html').write_bytes(b'<a href="data.txt">data</a>')
             (old/'review/data.txt').write_bytes(b'old')
             (pc/'review/data.txt').write_bytes(b'new')
+            technical = pc / 'ClassicalConditioning Technical' / 'figures'
+            technical.mkdir(parents=True)
+            (technical / 'frozen.txt').write_bytes(b'new')
             rows = [{'relative_path': 'review/data.txt', 'bytes': 3,
-                     'sha256': hashlib.sha256(b'new').hexdigest()}]
+                     'sha256': hashlib.sha256(b'new').hexdigest()},
+                    {'relative_path': 'ClassicalConditioning Technical/figures/frozen.txt',
+                     'bytes': 3, 'sha256': hashlib.sha256(b'new').hexdigest()}]
             server = ThreadingHTTPServer(('127.0.0.1', 0), make_handler(pc, old, rows))
             thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()
             try:
                 base = f'http://127.0.0.1:{server.server_port}/review/'
                 self.assertIn(b'data.txt', urlopen(base+'index.html').read())
                 self.assertEqual(urlopen(base+'data.txt').read(), b'new')
+                legacy = f'http://127.0.0.1:{server.server_port}/ClassicalConditioning%20Outputs/figures/frozen.txt'
+                self.assertEqual(urlopen(legacy).read(), b'new')
                 (pc/'review/data.txt').write_bytes(b'bad')
                 from urllib.error import HTTPError
                 with self.assertRaises(HTTPError):

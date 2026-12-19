@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 
 import pandas as pd
 
+from classical_conditioning.external_artifacts import relocated_external_directory
 from scripts.paper.figure_03.delay_expression_summary import authenticate, digest
 from scripts.paper.figure_03.delay_study_profiles import profile_html
 
@@ -20,7 +21,7 @@ def md_table(headers, rows):
 
 
 def link(label, path):
-    return f"[{label}](<{path.resolve().as_uri()}>)"
+    return f"[{label}](<{relocated_external_directory(path).resolve().as_uri()}>)"
 
 
 def counted(g, field):

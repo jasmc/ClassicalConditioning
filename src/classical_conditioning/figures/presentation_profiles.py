@@ -20,7 +20,7 @@ STYLE_PROPERTIES = {
     'alpha', 'behind_all_data', 'cmap', 'color', 'color_source', 'direction',
     'edge_visible', 'end_caps', 'facecolor', 'font_size_pt', 'font_weight',
     'frame_visible', 'grid', 'length_pt', 'linestyle', 'linewidth_pt',
-    'missing_color', 'outline_linewidth_pt', 'pad_pt', 'zorder',
+    'missing_color', 'outline_linewidth_pt', 'pad_pt', 'preserve_source_opacity', 'zorder',
 }
 
 
@@ -164,6 +164,8 @@ def load_presentation_profile(
     for name, style in contract["styles"].items():
         if set(style) - STYLE_PROPERTIES:
             raise ValueError(f'Unknown style property: {name}')
+        if "preserve_source_opacity" in style and (style["preserve_source_opacity"] is not True or "alpha" in style):
+            raise ValueError(f"Source opacity rule must preserve paint without a fixed alpha: {name}")
         if "alpha" in style and not 0 <= style["alpha"] <= 1:
             raise ValueError(f"Profile opacity outside valid range: {name}")
         if "font_size_pt" in style:

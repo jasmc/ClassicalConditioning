@@ -45,6 +45,36 @@ def _passed_review(value) -> bool:
     return isinstance(value, dict) and value.get("status") == "passed" and bool(value.get("evidence"))
 
 
+def _verify_overlap_opacity(evidence, leaves, baseline, source):
+    """Compare visible per-mark opacity without confusing it with group compositing."""
+    original = baseline.leaves(source) if baseline is not None and source is not None else []
+    if not leaves or len(original) != len(leaves):
+        raise ValueError("Overlap opacity requires one matching authored shape per rendered mark")
+
+    def paint(svg, leaf):
+        for ancestor in svg.chain(leaf)[:-1]:
+            if float(_properties(ancestor).get("opacity", 1)) != 1 and len(svg.leaves(ancestor)) > 1:
+                raise ValueError("Shared group opacity needs separate compositing review")
+        props, _, _ = svg.presentation(leaf)
+        if props.get("display") == "none" or props.get("visibility") == "hidden":
+            raise ValueError("Overlap opacity requires visible data marks")
+        opacity = svg.paint_opacities(leaf)
+        if not opacity or not all(0 <= alpha <= 1 for alpha in opacity.values()):
+            raise ValueError("Overlap opacity requires valid fill or stroke opacity")
+        if not any(alpha > 0 for alpha in opacity.values()):
+            raise ValueError("Overlap opacity requires visible data marks")
+        return opacity
+
+    source_paint = [paint(baseline, leaf) for leaf in original]
+    final_paint = [paint(evidence, leaf) for leaf in leaves]
+    if not any(0 < alpha < 1 for mark in source_paint for alpha in mark.values()):
+        raise ValueError("Authored data marks have no translucent paint channel")
+    for old, new in zip(source_paint, final_paint, strict=True):
+        if old.keys() != new.keys() or any(not math.isclose(old[channel], new[channel], abs_tol=1e-9) for channel in old):
+            raise ValueError("Data mark changed the authored fill or stroke opacity")
+    return [dict(channels) for channels in sorted({tuple(sorted(mark.items())) for mark in source_paint})]
+
+
 def digest(path: Path) -> str:
     result = hashlib.sha256()
     with path.open("rb") as stream:
@@ -158,8 +188,19 @@ def _embedded_font_hashes(css: str) -> set[str]:
     return hashes
 
 
+def _straight_segment(node):
+    if _tag(node) == "line":
+        return tuple(_length(node.get(k, "0")) for k in ("x1", "y1", "x2", "y2"))
+    if _tag(node) == "path":
+        pattern = rf"\s*M\s*({NUMBER})[ ,]+({NUMBER})\s*L\s*({NUMBER})[ ,]+({NUMBER})\s*"
+        match = re.fullmatch(pattern, node.get("d", ""))
+        if match:
+            return tuple(map(float, match.groups()))
+    return None
+
+
 class SvgEvidence:
-    def __init__(self, path: Path, final_width_mm: float):
+    def __init__(self, path: Path, final_width_mm: float, *, physical_strokes=False):
         self.root = ET.parse(path).getroot()
         self.nodes = list(self.root.iter()); self.parent = {c: p for p in self.nodes for c in p}
         self.ids = {}
@@ -181,6 +222,16 @@ class SvgEvidence:
         if len(box) != 4 or box[2] <= 0 or box[3] <= 0:
             raise ValueError("SVG requires a positive viewBox for final-size verification")
         self.root_scale = final_width_mm*72/25.4/box[2]
+        self.physical_strokes = physical_strokes and self._fixed_viewport(box, final_width_mm)
+
+    def _fixed_viewport(self, box, final_width_mm):
+        dimensions = [re.fullmatch(rf"({NUMBER})mm", self.root.get(key, ""))
+                      for key in ("width", "height")]
+        if not all(dimensions):
+            return False
+        width, height = (float(match[1]) for match in dimensions)
+        return (math.isclose(width, final_width_mm, abs_tol=1e-7)
+                and math.isclose(height / width, box[3] / box[2], rel_tol=1e-6))
 
     def chain(self, node):
         result = [node]
@@ -191,6 +242,7 @@ class SvgEvidence:
     def presentation(self, node):
         properties = {"fill": "black", "stroke": "none", "stroke-width": "1", "font-weight": "normal", "font-style": "normal"}
         opacity = 1.; matrix = (1., 0., 0., 1., 0., 0.); display_none = False
+        stroke_template = node
         for ancestor in self.chain(node):
             local = _properties(ancestor)
             if local.get("display") == "none":
@@ -198,7 +250,12 @@ class SvgEvidence:
             if "transform" in local and local["transform"] != ancestor.get("transform"):
                 raise ValueError("CSS transforms must be resolved into SVG transform attributes")
             for unsupported in ("mask", "filter", "mix-blend-mode", "vector-effect"):
-                if local.get(unsupported, "none") not in {"none", "normal"}:
+                value = local.get(unsupported, "none")
+                if (unsupported == "vector-effect" and self.physical_strokes
+                        and value == "non-scaling-stroke" and ancestor is node
+                        and _tag(node) != "use"):
+                    continue
+                if value not in {"none", "normal"}:
                     raise ValueError(f"Unsupported SVG presentation requires resolution: {unsupported}")
             if _tag(ancestor) == "use":
                 target = self.ids.get(ancestor.get("href", ancestor.get("{http://www.w3.org/1999/xlink}href", "")).removeprefix("#"))
@@ -207,6 +264,16 @@ class SvgEvidence:
                 target_props = _properties(target)
                 if _tag(target) not in DRAWABLE or target.get("transform"):
                     raise ValueError("SVG use needs a simple untransformed drawable template")
+                stroke_template = target
+                if self.physical_strokes:
+                    keys = ("fill", "stroke", "stroke-width", "fill-opacity", "stroke-opacity")
+                    # An inherited template paint comes from the use element or
+                    # its ancestors. Concrete conflicting paints still fail.
+                    target_props = {key: value for key, value in target_props.items()
+                                    if key not in keys or value != "inherit"}
+                for unsupported in ("mask", "filter", "mix-blend-mode", "vector-effect"):
+                    if target_props.get(unsupported, "none") not in {"none", "normal"}:
+                        raise ValueError(f"Unsupported SVG use template: {unsupported}")
                 for key in ("fill", "stroke", "stroke-width", "fill-opacity", "stroke-opacity", "opacity"):
                     if key in target_props and key in local and target_props[key] != local[key]:
                         raise ValueError("Conflicting SVG use/template presentation needs resolution")
@@ -222,12 +289,47 @@ class SvgEvidence:
                 if ancestor.get("preserveAspectRatio", "xMidYMid meet") != "none":
                     sx = sy = max(sx, sy) if "slice" in ancestor.get("preserveAspectRatio", "") else min(sx, sy)
                 matrix = _multiply(matrix, (sx, 0, 0, sy, 0, 0))
-        sx, sy = math.hypot(matrix[0], matrix[1]), math.hypot(matrix[2], matrix[3])
-        if not math.isclose(sx, sy, rel_tol=1e-6) or not math.isclose(matrix[0]*matrix[2]+matrix[1]*matrix[3], 0, abs_tol=1e-6):
-            raise ValueError("Nonuniform/sheared assembly scale requires resolution")
+        a, b, c, d, _, _ = matrix
+        sx, sy = math.hypot(a, b), math.hypot(c, d)
+        uniform = math.isclose(sx, sy, rel_tol=1e-6) and math.isclose(a*c+b*d, 0, abs_tol=1e-6)
+        tangent_scale = stroke_scale = self.root_scale*sx
+        if not uniform:
+            if not self.physical_strokes or _tag(node) == "text":
+                raise ValueError("Nonuniform/sheared assembly scale requires resolution")
+            segment = _straight_segment(stroke_template)
+            if segment is not None:
+                x1, y1, x2, y2 = segment
+                dx, dy = x2-x1, y2-y1
+                length = math.hypot(dx, dy)
+                transformed = math.hypot(a*dx+c*dy, b*dx+d*dy)
+                if length <= 0 or transformed <= 0 or abs(a*d-b*c) == 0:
+                    raise ValueError("Degenerate transformed stroke")
+                stretch = transformed / length
+                tangent_scale = self.root_scale * stretch
+                # A line's painted width is perpendicular to its rendered
+                # direction. Area scaling gives that component under shear.
+                stroke_scale = self.root_scale * abs(a*d-b*c) / stretch
+            elif (properties.get("stroke", "none") != "none"
+                  and properties.get("vector-effect") != "non-scaling-stroke"):
+                raise ValueError("Nonuniform/sheared assembly scale requires resolution")
+        if self.physical_strokes and properties.get("vector-effect") == "non-scaling-stroke":
+            stroke_scale = 72/96
+            properties["_dash_scale"] = stroke_scale
+        properties["_stroke_scale"] = stroke_scale
+        # An SVG line has no painted interior, even with inherited fill.
+        if _tag(stroke_template) == "line":
+            properties["fill"] = "none"
         if display_none:
             properties["display"] = "none"
-        return properties, opacity, self.root_scale*sx
+        return properties, opacity, tangent_scale
+
+    def paint_opacities(self, node):
+        props, opacity, _ = self.presentation(node)
+        return {
+            channel: opacity * float(props.get(channel + "-opacity", 1)) * _paint(props[channel])[1]
+            for channel in ("fill", "stroke")
+            if props.get(channel, "none") != "none"
+        }
 
     def leaves(self, node):
         return [n for n in node.iter() if _tag(n) in DRAWABLE and not any(_tag(p) in {"defs", "clipPath", "mask"} for p in self.chain(n))]
@@ -279,8 +381,8 @@ class SvgEvidence:
                 target = self.ids.get(href.removeprefix("#"))
             if target is None:
                 raise ValueError("Tick anchor has no source template")
-            coordinates = [float(v) for v in re.findall(NUMBER, target.get("d", ""))]
-            if len(coordinates) != 4:
+            coordinates = _straight_segment(target)
+            if coordinates is None:
                 raise ValueError("Tick anchor needs a simple source line template")
             chain = [(_tag(part), sorted((key, value) for key, value in part.attrib.items()
                       if key in (PROTECTED_ATTRIBUTES-{"d", "href"}) | {"viewBox", "preserveAspectRatio"}))
@@ -356,7 +458,9 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
             raise ValueError("Record source_to_final_transforms, including identity if unscaled")
         if svg is None or original is None:
             raise ValueError("A hashed SVG export and an original_svg source are required")
-        evidence = SvgEvidence(svg, width); baseline = SvgEvidence(original, width)
+        physical_strokes = specification.get("schema_version") == 2
+        evidence = SvgEvidence(svg, width, physical_strokes=physical_strokes)
+        baseline = SvgEvidence(original, width, physical_strokes=physical_strokes)
         for resource_hash in evidence.embedded_font_hashes | baseline.embedded_font_hashes:
             if resource_hash not in {a['sha256'] for a in artifacts}:
                 raise ValueError('Embedded font needs a hash-authenticated source artifact')
@@ -415,6 +519,7 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
     if not isinstance(records, dict):
         issue("registry", "element_registry must be keyed by unique element_id"); records = {}
     covered = set(); data_order = []; reference_order = []
+    overlap_opacities = {}
     for element_id, record in records.items():
         try:
             contract = specification["element_record_contract"]
@@ -432,19 +537,29 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
                 raise ValueError("Explicit/high classification with evidence is required; unknowns remain unresolved")
             if record.get("protection") not in {"presentation", "annotation", "scientific-text", "axis-definition", "data-geometry", "resource"}:
                 raise ValueError("Declare an explicit protection class")
-            scientific_geometry = role.startswith(("trace.", "trajectory.", "observation.", "summary.", "uncertainty.", "heatmap.", "stimulus.", "reference.")) or role in {"baseline.window", "phase.separator.heatmap", "phase.boundary", "annotation.example_trial"}
+            scientific_geometry = role.startswith(("trace.", "trajectory.", "observation.", "summary.", "uncertainty.", "heatmap.", "stimulus.", "reference.")) or role in {"baseline.window", "phase.separator.heatmap", "phase.boundary", "phase.window.scoring", "annotation.example_trial", "colorbar.ramp", "annotation.display_clip", "annotation.inference_mark"}
             if scientific_geometry and record["protection"] != "data-geometry":
                 raise ValueError("Scientific data/event geometry cannot be assigned weaker presentation protection")
             protected = scientific_geometry or record["protection"] == "data-geometry"
-            scientific_text = role in {"phase.label", "label.fish_id", "title.condition", "axis.label", "axis.tick_label", "annotation.statistical_label"}
+            if role == "schematic.translucent_layer" and not protected:
+                raise ValueError("Translucent schematic layers require source geometry protection")
+            scientific_text = role in {"phase.label", "label.fish_id", "title.condition", "axis.label", "axis.tick_label", "annotation.statistical_label", "annotation.within_condition_statistical_label"}
             if scientific_text and record["protection"] not in {"scientific-text", "axis-definition"}:
                 raise ValueError("Scientific labels require scientific-text/axis-definition protection")
             if not isinstance(record["scientific_context"], dict) or not record["scientific_context"]:
                 raise ValueError("Scientific context must be explicit, including not-applicable where appropriate")
             fixed_reference = {"reference.time.zero": ("x", 0), "reference.signal.zero": ("y", 0),
-                               "reference.response_ratio.equal_baseline": ("y", 1)}.get(role)
+                               "reference.score.zero": ("x", 0), "reference.response_ratio.equal_baseline": ("y", 1)}.get(role)
             if fixed_reference and (record["geometry"].get("dimension"), record["geometry"].get("value")) != fixed_reference:
                 raise ValueError("Scientific zero/one reference dimension/value does not match its role")
+            if role == "phase.window.scoring":
+                window = record["geometry"]
+                start, end = window.get("start"), window.get("end")
+                if (record["coordinate_system"] != "data" or window.get("dimension") != "x"
+                        or type(start) is not int or type(end) is not int or start > end
+                        or not record["scientific_context"].get("scoring_epoch")
+                        or not record["scientific_context"].get("measure")):
+                    raise ValueError("Scoring window requires ordered scheduled trials, named epoch and score")
             if record["coordinate_system"] not in specification["element_record_contract"]["coordinate_systems"]:
                 raise ValueError("Unknown coordinate system")
             for additional_role in record.get("scientific_roles", []):
@@ -452,6 +567,8 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
                     raise ValueError("Unknown additional scientific role")
             if any(mapped not in records for mapped in record.get("mappable_ids", [])):
                 raise ValueError("Composite/mappable relationship refers to an unknown element")
+            if role == "colorbar.ramp" and (not record.get("mappable_ids") or not record.get("color_evidence")):
+                raise ValueError("Colour ramp requires explicit mappables and palette evidence")
             if record.get("composite_id") and not record.get("composite_part"):
                 raise ValueError("Composite membership requires a named composite_part")
             if role in {"axis.tick", "axis.tick_label"}:
@@ -474,6 +591,19 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
                     if key in applied and applied[key] != exception["value"]:
                         raise ValueError("Conflicting approved exceptions for the same element/property")
                     applied[key] = exception["value"]
+            overlap_reason = record.get("overlap_opacity_reason")
+            if "overlap_opacity_reason" in record:
+                if (role not in contract.get("overlap_opacity_roles", []) or not protected
+                        or not isinstance(overlap_reason, str) or not overlap_reason.strip()):
+                    raise ValueError("Overlap opacity requires a supported data role and an explicit reason")
+                if "alpha" in applied or "alpha" in record["resolved_style"]:
+                    raise ValueError("Overlap opacity and a fixed alpha cannot govern the same data mark")
+                if not _passed_review(record.get("style_verification", {}).get("overlap_opacity")):
+                    raise ValueError("Overlap opacity requires final-scale legibility review evidence")
+                expected.pop("alpha", None)
+                expected["opacity_source"] = "original_svg"
+            elif "opacity_source" in record["resolved_style"]:
+                raise ValueError("Source opacity requires an explicit overlap reason and review")
             for key, value in expected.items():
                 if record["resolved_style"].get(key) != value:
                     raise ValueError(f"Style deviation needs approved exception: {key} expected {value!r}")
@@ -481,6 +611,7 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
             # cannot be recovered reliably from SVG. Require explicit evidence
             # instead of treating declared resolved_style values as proof.
             measured_keys = {"color", "linewidth_pt", "alpha", "linestyle", "font_size_pt", "font_weight", "length_pt", "direction", "edge_visible", "behind_all_data"}
+            measured_keys.update(("preserve_source_opacity", "opacity_source"))
             for key in set(expected)-measured_keys:
                 if not _passed_review(record.get("style_verification", {}).get(key)):
                     raise ValueError(f"Unmeasured style property needs completed review evidence: {key}")
@@ -489,6 +620,9 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
                 resolved_color = record.get("resolved_color")
                 if not resolved_color or not record.get("color_evidence"):
                     raise ValueError("Semantic color source requires resolved_color and color_evidence")
+            channel_colors = isinstance(resolved_color, dict)
+            if channel_colors and (role != "stimulus.symbol" or not set(resolved_color) <= {"fill", "stroke"}):
+                raise ValueError("Per-channel colours require a schematic stimulus symbol")
             required = record["required_in_svg"] in (True, "true")
             if not evidence:
                 continue
@@ -506,6 +640,24 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
                 raise ValueError("Required artist has no independently mapped visible geometry/text")
             if not container and "font_size_pt" in expected and not any(_tag(leaf) == "text" for leaf in leaves):
                 raise ValueError("Typography verification requires editable SVG text; outlined glyphs need a text export")
+            if overlap_reason:
+                source = baseline.ids.get(record.get("source_element_id", element_id)) if baseline else None
+                paints = _verify_overlap_opacity(evidence, leaves, baseline, source)
+                standard = contract.get("overlap_opacity_standard")
+                if standard is not None and any(
+                    0 < opacity < 1 and not math.isclose(opacity, standard, abs_tol=.002)
+                    for mark in paints for opacity in mark.values()
+                ):
+                    raise ValueError(f"Overlap opacity must match the shared {standard:.0%} standard")
+                overlap_opacities[element_id] = paints
+            if expected.get("preserve_source_opacity"):
+                source = baseline.ids.get(record.get("source_element_id", element_id)) if baseline else None
+                if len(leaves) != 1 or source is None or _tag(source) != _tag(leaves[0]):
+                    raise ValueError("Translucent layer requires one matching authored source shape")
+                if not any(0 < alpha < 1 for alpha in baseline.paint_opacities(source).values()):
+                    raise ValueError("Authored source is missing a translucent paint channel")
+                if evidence.paint_opacities(leaves[0]) != baseline.paint_opacities(source):
+                    raise ValueError("Translucent layer changed the authored fill or stroke opacity")
             for leaf in leaves:
                 props, opacity, scale = evidence.presentation(leaf)
                 if props.get("display") == "none" or props.get("visibility") == "hidden":
@@ -517,20 +669,25 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
                 if _tag(leaf) == "text":
                     if "font_size_pt" in expected and not math.isclose(_length(props.get("font-size", ""))*scale, expected["font_size_pt"], abs_tol=.02):
                         raise ValueError("Rendered font size differs at final assembly scale")
-                    if props.get("font-family", "").strip("\"'") != specification["typography"]["family"]:
+                    family = props.get("font-family", "")
+                    if evidence.physical_strokes:
+                        family = family.split(",", 1)[0].strip()
+                    if family.strip("\"'") != specification["typography"]["family"]:
                         raise ValueError("Rendered font family differs from specification")
                     if props.get("font-weight", "normal") not in {expected.get("font_weight", "normal"), "400" if expected.get("font_weight", "normal") == "normal" else "700"}:
                         raise ValueError("Rendered font weight differs")
                     if props.get("font-style", "normal") != specification["typography"]["font_style"]:
                         raise ValueError("Rendered font style differs")
                 if props.get("stroke", "none") != "none" and "linewidth_pt" in expected:
-                    if not math.isclose(_length(props["stroke-width"])*scale, expected["linewidth_pt"], abs_tol=.02):
+                    if not math.isclose(_length(props["stroke-width"])*props["_stroke_scale"],
+                                        expected["linewidth_pt"], abs_tol=.02):
                         raise ValueError("Rendered stroke width differs at final assembly scale")
                     pattern = props.get("stroke-dasharray", "none")
                     if expected.get("linestyle") == "solid" and pattern not in {"none", ""}:
                         raise ValueError("Solid scientific line was rendered with a dash pattern")
                     if expected.get("linestyle") in {"dashed", "dotted"}:
-                        lengths = [_length(v)*scale for v in re.split(r"[ ,]+", pattern)]
+                        lengths = [_length(v)*props.get("_dash_scale", scale)
+                                   for v in re.split(r"[ ,]+", pattern)]
                         if len(lengths) < 2 or min(lengths) <= 0:
                             raise ValueError("Scientific line requires a valid dash pattern")
                         is_dotted = lengths[0] <= expected["linewidth_pt"]*1.1
@@ -544,8 +701,8 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
                     target = leaf
                     if _tag(leaf) == "use":
                         target = evidence.ids.get(leaf.get("href", leaf.get("{http://www.w3.org/1999/xlink}href", "")).removeprefix("#"))
-                    coordinates = [float(v) for v in re.findall(NUMBER, target.get("d", ""))] if target is not None else []
-                    if len(coordinates) != 4 or not re.fullmatch(r"\s*M\s*"+NUMBER+r"[ ,]+"+NUMBER+r"\s*L\s*"+NUMBER+r"[ ,]+"+NUMBER+r"\s*", target.get("d", "")):
+                    coordinates = _straight_segment(target) if target is not None else None
+                    if coordinates is None:
                         raise ValueError("Tick length needs an explicit simple line template")
                     if not math.isclose(math.hypot(coordinates[2]-coordinates[0], coordinates[3]-coordinates[1])*scale, expected["length_pt"], abs_tol=.02):
                         raise ValueError("Rendered tick length differs at final assembly scale")
@@ -556,6 +713,9 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
                     if not {"left": dx < 0 and dy == 0, "right": dx > 0 and dy == 0,
                             "top": dy < 0 and dx == 0, "bottom": dy > 0 and dx == 0}[side]:
                         raise ValueError("Rendered tick is not outward for its declared side")
+                if channel_colors and set(resolved_color) != {
+                        channel for channel in ("fill", "stroke") if props.get(channel, "none") != "none"}:
+                    raise ValueError("Stimulus symbol paint channels differ from its mapping")
                 for channel in ["stroke", "fill"]:
                     if props.get(channel, "none") == "none":
                         continue
@@ -569,7 +729,8 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
                         expected_alpha = expected_alpha[channel]
                     if expected_alpha is not None and not math.isclose(actual_alpha, expected_alpha, abs_tol=.002):
                         raise ValueError("Rendered effective opacity differs")
-                    if resolved_color and color != _paint(resolved_color)[0]:
+                    expected_color = resolved_color[channel] if channel_colors else resolved_color
+                    if expected_color and color != _paint(expected_color)[0]:
                         raise ValueError("Rendered color differs")
             if protected and baseline:
                 source_id = record.get("source_element_id", element_id)
@@ -615,7 +776,8 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
                 issue("stacking", "Reference is drawn above scientific data", element_id)
     return {"valid": not issues, "issues": issues, "candidate_sha256": hashlib.sha256(candidate_bytes).hexdigest(),
             "specification_sha256": digest(specification_path), "specification_version": specification["specification_version"],
-            "specification_id": specification["specification_id"], "checked_artifacts": artifacts, "checked_elements": len(records)}
+            "specification_id": specification["specification_id"], "checked_artifacts": artifacts, "checked_elements": len(records),
+            "checked_overlap_opacities": overlap_opacities}
 
 
 def check_candidate(candidate_path: Path, specification_path: Path = DEFAULT_SPECIFICATION) -> dict:

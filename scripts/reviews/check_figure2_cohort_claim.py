@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import re
 
+from classical_conditioning.external_artifacts import relocated_external_directory
+
 
 ROOT = Path(__file__).resolve().parents[2]
 REVIEW = ROOT / 'records/figure-reviews/figure-02/2026-12-06-afternoon-cohort-check.md'
@@ -63,7 +65,8 @@ def main():
     parser.add_argument('--project-home', type=Path, default=ROOT.parent)
     args = parser.parse_args()
     try:
-        result = check(REVIEW, args.project_home / PACKAGE)
+        package = relocated_external_directory(args.project_home / PACKAGE)
+        result = check(REVIEW, package)
     except (OSError, KeyError, ValueError, TypeError, csv.Error) as error:
         result = dict(status='insufficient evidence', reason=str(error), review=str(REVIEW))
     print(json.dumps(result, indent=2))

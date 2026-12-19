@@ -62,8 +62,11 @@ def selected_scope(state):
         scope = state.get(state.get('default_display', 'draft'))
     else:
         scope = state
-    if not isinstance(scope, dict) or not all(k in scope for k in ('review', 'working_svg', 'legend')):
-        raise ValueError('Unsupported figure state: review, working_svg and legend required')
+    required = ('working_svg', 'legend')
+    if state.get('default_display_format') != 'svg-and-legend':
+        required = ('review', *required)
+    if not isinstance(scope, dict) or not all(k in scope for k in required):
+        raise ValueError('Unsupported figure state, missing display inputs: ' + ', '.join(required))
     return scope
 
 
@@ -97,6 +100,8 @@ def display_target(path=STATE, *, for_edit=False):
         for ref in records:
             resolve_artifact(ref['path'], expected_sha256=ref['sha256'], repo=ROOT)
         for key, output in [('review', 'html'), ('working_svg', 'svg'), ('legend', 'legend')]:
+            if key == 'review' and key not in scope and state.get('default_display_format') == 'svg-and-legend':
+                continue
             ref = scope[key]
             local = resolve_artifact(ref['path'], expected_sha256=ref['sha256'], repo=ROOT,
                                      allow_historical=False)
@@ -146,13 +151,14 @@ def begin(ticket, path=STATE):
     if sha(raw) != target['state_sha256']:
         raise StaleFigureState('Current state advanced before ticket capture')
     paths = [Path(path), *command_sources(__file__)]
-    paths.extend(Path(target[k]['path']) for k in ('html', 'svg', 'legend'))
+    artifact_keys = [key for key in ('html', 'svg', 'legend') if key in target]
+    paths.extend(Path(target[key]['path']) for key in artifact_keys)
     for ref in state.get('scientific_selection', {}).get('records', []):
         paths.append(resolve_artifact(ref['path'], expected_sha256=ref['sha256'], repo=ROOT))
     snapshot = Snapshot(paths)
     if snapshot.hashes[str(Path(path).resolve())] != sha(raw):
         raise StaleFigureState('Current state advanced while capturing ticket')
-    for k in ('html', 'svg', 'legend'):
+    for k in artifact_keys:
         if snapshot.hashes[str(Path(target[k]['path']).resolve())] != target[k]['sha256']:
             raise StaleFigureState('Selected artifact advanced while capturing ticket')
     value = dict(schema_version=1, figure_id=state.get('figure_id', state.get('scope')),

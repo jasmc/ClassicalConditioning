@@ -17,7 +17,8 @@ from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
-from classical_conditioning.pc_working_storage import activation
+from classical_conditioning.pc_working_storage import activation, pc_destination
+from scripts.reviews.pc_union_reader import enrolled_review_files
 
 
 def digest(path):
@@ -46,11 +47,13 @@ def relative_path(text):
     return path
 
 
-def package_members(pc, old, package, enrolled):
+def package_members(pc, old, package, enrolled, *, pc_scope=None):
     """List the union, rejecting unsafe entries and unequal duplicate bytes."""
     members = {}
     for root, is_pc in ((old, False), (pc, True)):
-        scope = root.joinpath(*package.parts)
+        scope = pc_scope if is_pc and pc_scope is not None else root.joinpath(*package.parts)
+        if not scope.is_relative_to(root):
+            raise ValueError(f'Package scope escapes project root: {scope}')
         if not scope.is_dir():
             if not is_pc:
                 raise FileNotFoundError(f'Cannot verify complete package while JOAQUIM scope is unavailable: {scope}')
@@ -69,7 +72,8 @@ def package_members(pc, old, package, enrolled):
                     raise ValueError(f'Reparse point in package: {path}')
             for name in names:
                 path = Path(directory)/name
-                rel = PurePosixPath(path.relative_to(root).as_posix()); key = rel.as_posix().casefold()
+                rel = package / path.relative_to(scope).as_posix()
+                key = rel.as_posix().casefold()
                 if is_pc and key not in enrolled:
                     raise ValueError(f'Unenrolled PC package member: {path}')
                 prior = members.get(key)
@@ -88,13 +92,14 @@ def reconstruct(pc, old, relative, includes=(), complete_package=None):
     if digest(manifest_path) != pointer['sha256']:
         raise ValueError('Activation manifest changed')
     rows = json.loads(manifest_path.read_bytes())['files']
-    enrolled = {r['relative_path'].casefold(): r for r in rows}
+    enrolled = enrolled_review_files(rows)
     requested = [relative_path(relative), *(relative_path(x) for x in includes)]
     if complete_package:
         package = relative_path(complete_package)
         if not requested[0].is_relative_to(package):
             raise ValueError('Requested page must be inside the complete package')
-        requested.extend(package_members(pc, old, package, enrolled))
+        pc_scope = pc_destination(pc.joinpath(*package.parts), directory=True)
+        requested.extend(package_members(pc, old, package, enrolled, pc_scope=pc_scope))
     # Each invocation uses a new directory; no existing user path is replaced.
     base = pc/'Maintenance/repository-history/2026-12-06-pc-working-storage'
     destination = Path(tempfile.mkdtemp(prefix='review-reconstruction-', dir=base))
@@ -104,7 +109,8 @@ def reconstruct(pc, old, relative, includes=(), complete_package=None):
         if key in copied:
             continue
         row = enrolled.get(key)
-        source = (pc if row else old).joinpath(*rel.parts)
+        physical = relative_path(row['relative_path']) if row else rel
+        source = (pc if row else old).joinpath(*physical.parts)
         if not source.is_file():
             raise FileNotFoundError(f'Required review resource unavailable: {source}')
         root = pc if row else old

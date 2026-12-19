@@ -11,6 +11,9 @@ import json
 from pathlib import Path
 import re
 
+from classical_conditioning.external_artifacts import resolve_artifact
+from classical_conditioning.pc_working_storage import DIGESTED, PC_HOME, on_working_pc
+
 
 def digest(path):
     h = hashlib.sha256()
@@ -38,16 +41,19 @@ def main():
     refs += list(bindings['core_runtime'].values())
     for fish in bindings['fish'].values():
         refs.extend(fish['files'].values())
+    resolved = {}
     for ref in refs:
         path = Path(ref['path'])
-        if not path.is_file() or digest(path) != ref['sha256']:
-            issues.append('Missing or changed input: ' + str(path))
-    gate = json.loads(Path(bindings['gate_verified_index']['path']).read_text(encoding='utf-8'))
+        former_data = PC_HOME.parent / DIGESTED
+        if on_working_pc() and path.is_relative_to(former_data) and not path.exists():
+            path = PC_HOME / DIGESTED / path.relative_to(former_data)
+        resolved[ref['path']] = resolve_artifact(path, repo=args.repo, expected_sha256=ref['sha256'])
+    gate = json.loads(resolved[bindings['gate_verified_index']['path']].read_text(encoding='utf-8'))
     for fish_id, fish in bindings['fish'].items():
         verified = [r for r in fish['files'].values() if Path(r['path']).name == 'verified.json']
         if len(verified) != 1 or gate['recordings'].get(fish_id) != verified[0]['sha256']:
             issues.append('Gate index does not bind fish: ' + fish_id)
-        elif json.loads(Path(verified[0]['path']).read_text(encoding='utf-8')).get('status') != 'verified':
+        elif json.loads(resolved[verified[0]['path']].read_text(encoding='utf-8')).get('status') != 'verified':
             issues.append('Fish gate status is not verified: ' + fish_id)
     for relative, ref in bindings['core_runtime'].items():
         current = args.repo / 'src/classical_conditioning' / relative
@@ -66,7 +72,8 @@ def main():
     if summary.get('acquisitions_sha256') != current:
         issues.append('Current summary does not bind the acquisition snapshot')
     saved = bindings['catalog_snapshot']['sha256']
-    saved_summary = json.loads((Path(bindings['catalog_snapshot']['path']).parent / 'summary.json').read_text(encoding='utf-8'))
+    saved_catalog = resolved[bindings['catalog_snapshot']['path']]
+    saved_summary = json.loads((saved_catalog.parent / 'summary.json').read_text(encoding='utf-8'))
     if manifest['snapshot']['sha256'] != saved:
         issues.append('Manifest and input snapshot disagree')
     if saved_summary.get('acquisitions_sha256') != saved:
@@ -76,7 +83,7 @@ def main():
     def rows(path):
         with path.open(encoding='utf-8-sig', newline='') as stream:
             return {row['recording_id']: row for row in csv.DictReader(stream)}
-    prior, now = rows(Path(bindings['catalog_snapshot']['path'])), rows(current_csv)
+    prior, now = rows(saved_catalog), rows(current_csv)
     fields = ('assignments', 'memberships', 'protocol_sha256', 'camera_sha256',
               'tracking_sha256', 'receipt_sha256', 'current_rule_eligible',
               'policy_sha256', 'current_rule_signal_checks_complete',

@@ -119,11 +119,15 @@ def reconcile(folder, expected):
     path = folder / 'manifest.json'
     raw = read(path, expected)
     data = json.loads(raw)
-    expected_members = {'study.md', 'study.html'} if folder == STUDY else {'status-counts.csv'}
+    expected_members = {'study.md', 'study.html'} if folder == pc_destination(STUDY) else {'status-counts.csv'}
     if set(data['members']) != expected_members:
         raise ValueError('Unexpected publication members')
     for name, binding in data['members'].items():
-        if identity(folder / name, read(folder / name, binding['sha256'])) != binding:
+        installed = folder / name
+        recorded = Path(binding['path'])
+        if (pc_destination(recorded) or recorded) != installed:
+            raise ValueError(f'Member path mismatch: {name}')
+        if identity(recorded, read(installed, binding['sha256'])) != binding:
             raise ValueError(f'Member identity mismatch: {name}')
     verify_inputs(data['inputs'])
     ledger = pc_destination(PC_HOME / 'Maintenance/chat-artifact-review/receipts.sqlite')
@@ -143,8 +147,8 @@ def main():
     args = p.parse_args()
     if os.name != 'nt' or not activation():
         raise RuntimeError('Verified PC activation required')
-    folder = EXPORT if args.kind == 'export' else STUDY
-    if folder == STUDY and pc_destination(folder, write=True) != folder:
+    folder = EXPORT if args.kind == 'export' else pc_destination(STUDY, write=True)
+    if folder is None:
         raise RuntimeError('Study destination unavailable')
     if not canonical_pc_reference(RUN).is_dir() or not canonical_pc_reference(folder).is_absolute():
         raise ValueError('Missing project or redirected publication path')

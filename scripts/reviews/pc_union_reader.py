@@ -14,12 +14,20 @@ import mimetypes
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote, unquote, urlsplit
 
-from classical_conditioning.pc_working_storage import activation
+from classical_conditioning.pc_working_storage import OUTPUTS, TECHNICAL, activation
+
+
+def enrolled_review_files(rows):
+    enrolled = {row['relative_path'].casefold(): row for row in rows}
+    for key, row in tuple(enrolled.items()):
+        if key.startswith(TECHNICAL.casefold() + '/'):
+            enrolled.setdefault(OUTPUTS.casefold() + key[len(TECHNICAL):], row)
+    return enrolled
 
 
 def make_handler(pc, old, rows):
     pc, old = Path(pc).resolve(), Path(old).resolve()
-    enrolled = {row['relative_path'].casefold(): row for row in rows}
+    enrolled = enrolled_review_files(rows)
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
@@ -30,7 +38,8 @@ def make_handler(pc, old, rows):
                 self.send_error(400); return
             row = enrolled.get(text.casefold())
             root = pc if row else old
-            candidate = root.joinpath(*parts.parts)
+            physical = PurePosixPath(row['relative_path']) if row else parts
+            candidate = root.joinpath(*physical.parts)
             try:
                 if not candidate.resolve().is_relative_to(root):
                     raise ValueError('Path escapes source root')

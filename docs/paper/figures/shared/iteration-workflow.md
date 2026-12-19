@@ -626,7 +626,10 @@ line caps/joins, physical dash arrays and offsets, marker/arrowhead sizes and
 error-bar cap dimensions by role; the profile names measurements still needed
 in the pilot. Fill-only bands/cells need no artificial border. An alpha of 0.2
 is opacity, not a 0.2-pt stroke. Keep meaningful translucent layers distinct and
-inspect their composite against the actual background.
+inspect their composite against the actual background. For authored translucent
+schematic layers, bind each drawable to its source shape and preserve effective
+opacity independently for fill and stroke. Scientific data traces use their own
+opacity rules.
 
 Use the bound CS/US, condition and colormap tokens; a palette example is not an
 instruction to recolor selected scientific data. Inspect color-vision confusion,
@@ -943,10 +946,22 @@ axes or painted content, measure actual gaps at final size and recheck after edi
 
 Use profile roles and rendered glyph bounds for absolute physical gaps, preserving
 tick coordinates. Register intentional tickless axes and inapplicable gap checks.
+When bracket colour distinguishes within-condition from between-condition
+comparisons, bind the bracket and its significance label to the named condition.
+Use condition-coloured boundary glyphs for values outside a display range, and
+bind their direction and count to the saved data. When statistical support is
+shown on named method rows, bind each mark and any endpoint connector to the
+method and trial. The named rows carry the distinction between methods.
+Schematic cue symbols can bind fill and stroke independently when a neutral
+outline or interior distinguishes the encoded stimulus type. Verify both channels
+against the renderer and bind legend samples to their mark or missing-value rule.
 Keys carry canonical `legend.key` and specific condition/stimulus-key tags; align
 their right edge to a named reference within 0.01 mm. Direct schematic labels are
 annotations. Keep cohort counts in captions and preserve `3sTrace`/`10sTrace` names.
 Figure-specific example-label/heading relationships belong in the assembly guides.
+Phase labels use the phase-label style. In a separate phase or example-label
+column, check column position and clearance from the quantity title in the
+structure review. Axis-label padding applies to the axis itself.
 
 ### Nature presentation migration of selected main drafts
 
@@ -1046,7 +1061,17 @@ version-bound freeze set:
    element role, property/value, reason, scope and actual approval evidence.
    The freeze request authorizes freezing; ask only about unresolved decisions
    after independent candidate work is complete.
-4. Perform scientific-mapping, structure and visual reviews. Check effective
+4. Perform scientific-mapping, structure and visual reviews. For overlapping
+   points or traces in a supported data role, review whether partial opacity
+   makes overlapping and isolated marks readable at final scale. Record the
+   reason and the review in the element registry. Use 70% opacity where
+   overlapping data marks need transparency. Put zero and experimental phase
+   guides behind data. For opaque heatmaps, use aligned marks on the frame
+   edge so the phase boundaries stay visible and no cell is covered.
+   The gate measures individual
+   fill and stroke opacity against the authenticated source and records the
+   measured values. Shared SVG group opacity requires separate compositing
+   review because it can change what overlaps look like. Check effective
    opacity, stacking, shared axes, clipping, colourbar meaning and raster pixels.
    Record real evidence for renderer properties the SVG cannot prove.
 5. Run the explicit [freeze gate](../../../../scripts/freeze_figure.py) in

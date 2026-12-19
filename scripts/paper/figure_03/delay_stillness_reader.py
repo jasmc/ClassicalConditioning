@@ -148,4 +148,6 @@ if __name__ == "__main__":
     parser.add_argument("--run", type=Path, default=RUN)
     parser.add_argument("--output", type=Path, default=STUDY)
     args = parser.parse_args()
-    build(args.run, args.output)
+    from classical_conditioning.external_artifacts import relocated_external_directory
+
+    build(args.run, relocated_external_directory(args.output, for_write=True))

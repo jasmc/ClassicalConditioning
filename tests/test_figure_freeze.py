@@ -87,6 +87,33 @@ class FigureFreezeTests(unittest.TestCase):
         self.assertFalse(freeze.freeze_candidate(self.candidate_path, output, self.specification_path)["valid"])
         self.assertFalse(output.exists())
 
+    def test_fixed_viewport_resolves_physical_strokes_without_flattening(self):
+        self.svg.write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="50.8mm" height="25.4mm" '
+            'viewBox="0 0 144 72"><defs>'
+            '<path id="tick" d="M 0 0 L 0 2" style="stroke:inherit;stroke-width:inherit"/>'
+            '</defs><g transform="scale(2 3)">'
+            '<line id="horizontal" x2="4" stroke="black" stroke-width="1"/>'
+            '<circle id="non-scaling" r="2" stroke="black" stroke-width=".8px" '
+            'vector-effect="non-scaling-stroke"/>'
+            '<circle id="unresolved" r="2" stroke="black"/>'
+            '<use id="instance" href="#tick" stroke="black" stroke-width=".5"/>'
+            '</g></svg>',
+            encoding="utf-8",
+        )
+        evidence = freeze.SvgEvidence(self.svg, 50.8, physical_strokes=True)
+        props, _, scale = evidence.presentation(evidence.ids["horizontal"])
+        self.assertAlmostEqual(scale, 2)
+        self.assertAlmostEqual(props["_stroke_scale"], 3)
+        props, _, _ = evidence.presentation(evidence.ids["non-scaling"])
+        self.assertAlmostEqual(freeze._length(props["stroke-width"]) * props["_stroke_scale"], .6)
+        props, _, scale = evidence.presentation(evidence.ids["instance"])
+        self.assertEqual(props["stroke-width"], ".5")
+        self.assertAlmostEqual(props["_stroke_scale"], 2)
+        self.assertAlmostEqual(scale, 3)
+        with self.assertRaisesRegex(ValueError, "Nonuniform"):
+            evidence.presentation(evidence.ids["unresolved"])
+
     def test_valid_freeze_and_no_overwrite(self):
         self.assertTrue(self.check()["valid"])
         output = self.folder/"frozen.json"
@@ -320,6 +347,90 @@ class FigureFreezeTests(unittest.TestCase):
                               style_verification={"zorder": {"status": "passed", "evidence": "Fixture renderer"}})
                 self.svg.write_text(original.replace("stroke-width:0.6", f"stroke-width:0.7;stroke-dasharray:{pattern}", 1).replace("stroke:#000000", f"stroke:{color}", 1))
                 self.assertTrue(self.check()["valid"], self.check())
+
+    def test_svg_line_has_no_painted_fill_and_still_checks_stroke(self):
+        svg = self.svg.read_text().replace(
+            '<path d="M 0 50 L 100 50" style="fill:none;stroke:#000000;stroke-width:0.6"/>',
+            '<line x1="0" y1="50" x2="100" y2="50" stroke="#0d8136" stroke-width="0.7"/>',
+        )
+        self.svg.write_text(svg)
+        self.original.write_bytes(self.svg.read_bytes())
+        self.candidate["source_artifacts"][0]["sha256"] = freeze.digest(self.original)
+        record = self.candidate["element_registry"]["reference"]
+        record.update(scientific_role="stimulus.cs.onset", style_role="stimulus_cs_onset",
+                      resolved_style=copy.deepcopy(SPEC["styles"]["stimulus_cs_onset"]),
+                      style_verification={"zorder": {"status": "passed", "evidence": "Fixture renderer"}})
+        self.assertTrue(self.check()["valid"], self.check())
+        self.svg.write_text(svg.replace('stroke="#0d8136"', 'stroke="#112233"', 1))
+        self.assert_invalid("Rendered color differs")
+
+    def test_translucent_schematic_layer_preserves_both_source_paint_channels(self):
+        svg = self.svg.read_text().replace(
+            '<path d="M 0 50 L 100 50" style="fill:none;stroke:#000000;stroke-width:0.6"/>',
+            '<circle id="overlay" cx="30" cy="50" r="20" fill="#ffffff" fill-opacity="0.15" stroke="#000000"/>',
+        )
+        self.svg.write_text(svg)
+        self.original.write_bytes(self.svg.read_bytes())
+        self.candidate["source_artifacts"][0]["sha256"] = freeze.digest(self.original)
+        style = {"preserve_source_opacity": True}
+        contract = json.loads(self.specification_path.read_bytes())
+        contract["styles"]["schematic_translucent_layer"] = style
+        contract["roles"]["schematic.translucent_layer"] = {
+            "artist_types": ["SVG.circle"], "style": "schematic_translucent_layer"
+        }
+        self.specification_path.write_text(json.dumps(contract))
+        record = self.candidate["element_registry"].pop("reference")
+        record.update(element_id="overlay", scientific_role="schematic.translucent_layer", artist_type="SVG.circle",
+                      style_role="schematic_translucent_layer", resolved_style=style)
+        self.candidate["element_registry"]["overlay"] = record
+        self.assertTrue(self.check()["valid"], self.check())
+        self.svg.write_text(svg.replace('fill-opacity="0.15"', 'fill-opacity="1"'))
+        self.assert_invalid("changed the authored fill or stroke opacity")
+        self.svg.write_text(svg.replace('stroke="#000000"/>', 'stroke="#000000" stroke-opacity="0.5"/>', 1))
+        self.assert_invalid("changed the authored fill or stroke opacity")
+        self.svg.write_text(svg)
+        record["protection"] = "presentation"
+        self.assert_invalid("require source geometry protection")
+
+    def test_overlap_opacity_preserves_individual_marker_paint(self):
+        points = ('<defs><circle id="point" r="3"/></defs><g id="trace">'
+                  '<use href="#point" x="30" y="40" fill="#ec008c" fill-opacity="0.72"/>'
+                  '<use href="#point" x="31" y="40" fill="#ec008c" fill-opacity="0.74"/>'
+                  '</g>')
+        text = self.svg.read_text().replace(
+            '<g id="trace"><path d="M 0 40 L 100 60" style="fill:none;stroke:#000000;stroke-width:0.6"/></g>',
+            points)
+        self.svg.write_text(text)
+        self.original.write_text(text)
+        self.candidate["source_artifacts"][0]["sha256"] = freeze.digest(self.original)
+        contract = json.loads(self.specification_path.read_bytes())
+        current = json.loads(freeze.DEFAULT_SPECIFICATION.read_bytes())
+        contract["element_record_contract"]["overlap_opacity_roles"] = current["element_record_contract"]["overlap_opacity_roles"]
+        self.specification_path.write_text(json.dumps(contract))
+        style = copy.deepcopy(contract["styles"]["fish_points"])
+        style.pop("alpha")
+        style["opacity_source"] = "original_svg"
+        record = self.candidate["element_registry"]["trace"]
+        record.update(scientific_role="observation.fish", artist_type="PathCollection",
+                      style_role="fish_points", resolved_style=style, resolved_color="#ec008c",
+                      color_evidence="Synthetic condition mapping", overlap_opacity_reason="Show near-coincident points",
+                      style_verification={key: {"status": "passed", "evidence": "Synthetic fixture review"}
+                                          for key in ("overlap_opacity", "zorder", "color_source")})
+        result = self.check()
+        self.assertTrue(result["valid"], result)
+        self.assertEqual(result["checked_overlap_opacities"], {"trace": [{"fill": .72}, {"fill": .74}]})
+        contract["element_record_contract"]["overlap_opacity_standard"] = .7
+        self.specification_path.write_text(json.dumps(contract))
+        self.assert_invalid("Overlap opacity must match the shared 70% standard")
+        del contract["element_record_contract"]["overlap_opacity_standard"]
+        self.specification_path.write_text(json.dumps(contract))
+        self.svg.write_text(text.replace('fill-opacity="0.72"', 'fill-opacity="1"'))
+        self.assert_invalid("Data mark changed the authored fill or stroke opacity")
+        self.svg.write_text(text.replace('<g id="trace">', '<g id="trace" opacity="0.9">'))
+        self.assert_invalid("Shared group opacity needs separate compositing review")
+        self.svg.write_text(text)
+        record["style_verification"].pop("overlap_opacity")
+        self.assert_invalid("Overlap opacity requires final-scale legibility review evidence")
 
     def test_condition_color_is_measured_not_only_named(self):
         record = self.candidate["element_registry"]["trace"]

@@ -1,15 +1,20 @@
 {
   "schema_version": 1,
   "figure_id": "fig3",
-  "default_display": "draft",
-  "default_display_format": "html-svg-and-legend",
-  "whole_figure_frozen": false,
+  "default_display": "frozen_display",
+  "default_display_format": "svg-and-legend",
+  "whole_figure_frozen": true,
   "scientific_selection": {
-    "status": "unfrozen; single descriptive G acquisition path",
-    "records": []
+    "status": "Descriptive Delay presentation frozen. Final cohort and learner method open.",
+    "records": [
+      {
+        "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-16-figure-03-presentation-check\\figure-03-delay-expression-cs-us-20261216-v01-release.json",
+        "sha256": "0fc99e8b98cb3c401032936299d98d989f39a9190d1af2cb41df1234b3523d93"
+      }
+    ]
   },
   "draft": {
-    "status": "Main-paper draft A-E; one G acquisition path; descriptive, validation unresolved",
+    "status": "Historical October single-path main-paper draft",
     "working_svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-03/assembly/current/figure3-main-paper-single-path-20261016/figure3.svg",
       "sha256": "b59762ec789801abf7ad6d925c3e938f268253122bebed8d4bc7a1ff9ebf6b25"
@@ -83,6 +88,152 @@
       "before": "caf57a1d0a6e805f523c6bd473220c883dd3f6f3f125033bc73758b834336157",
       "after": "caf57a1d0a6e805f523c6bd473220c883dd3f6f3f125033bc73758b834336157",
       "changed_outside_this_task": false
+    }
+  },
+  "frozen_display": {
+    "status": "Frozen descriptive presentation of the 7 December observational Delay draft. Cohort adjudication and learner-method validation (Gate L) remain open.",
+    "working_svg": {
+      "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-03\\frozen\\figure-03-delay-expression-cs-us-20261216-v01\\figure-03-delay-expression-cs-us-20261216-v01.svg",
+      "sha256": "54724bb22d884bef06d62e7d99c3acf7a9dff6f265276c886b51eaac935e09e5"
+    },
+    "legend": {
+      "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-03\\frozen\\figure-03-delay-expression-cs-us-20261216-v01\\figure-03-delay-expression-cs-us-20261216-v01-legend.md",
+      "sha256": "1560e80dd63214c9f61d41b231ac463df67ca16e0673c8d13d22c41d6bf71615"
+    },
+    "freeze_manifest": {
+      "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-03\\frozen\\figure-03-delay-expression-cs-us-20261216-v01\\freeze.json",
+      "sha256": "0e2e2f344d77ba9590d09de7f1e403acffdfe477932cd3495435360048a6424f"
+    },
+    "layout_frames": {
+      "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-16-figure-03-presentation-check\\figure-03-final-assembly-layout.json",
+      "sha256": "c89b88d54eff40b2be87b56a2dff0cdb91f8f24d06ea60529710b476fe8aecb5"
+    },
+    "checked_elements": 226,
+    "verified_overlap_opacities": {
+      "PathCollection_1": [
+        {
+          "fill": 0.72
+        }
+      ],
+      "PathCollection_2": [
+        {
+          "fill": 0.72
+        }
+      ],
+      "PathCollection_3": [
+        {
+          "fill": 0.72
+        }
+      ],
+      "PathCollection_4": [
+        {
+          "fill": 0.72
+        }
+      ],
+      "PathCollection_5": [
+        {
+          "fill": 0.74
+        }
+      ],
+      "PathCollection_6": [
+        {
+          "fill": 0.74
+        }
+      ],
+      "PathCollection_7": [
+        {
+          "fill": 0.74
+        }
+      ]
+    },
+    "linked_panels": {
+      "a-b": {
+        "status": "Frozen descriptive presentation of the 7 December observational Delay draft. Cohort adjudication and learner-method validation (Gate L) remain open.",
+        "working_svg": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-03\\frozen\\figure-03-panels-a-b-expression-scores-20261216-v01\\figure-03-panels-a-b-expression-scores-20261216-v01.svg",
+          "sha256": "88c0c5f886b74fa506771c1b3c74c32c3b357d83d4d0f2519525fad9d18d89e8"
+        },
+        "legend": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-03\\frozen\\figure-03-panels-a-b-expression-scores-20261216-v01\\figure-03-panels-a-b-expression-scores-20261216-v01-legend.md",
+          "sha256": "2f5b5f38b577f432d5e0c3cb750cae0315d7b1fa990f3e774516f662925e8a34"
+        },
+        "freeze_manifest": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-03\\frozen\\figure-03-panels-a-b-expression-scores-20261216-v01\\freeze.json",
+          "sha256": "1b4f29a40ac7daf736a6564aac1877066bef07edfefe9551238d426f83da7c57"
+        },
+        "layout_frames": {
+          "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-16-figure-03-presentation-check\\figure-03-a-b-linked-layout-assessment-verified.json",
+          "sha256": "8585978f6e376e47347c96102f699b3db3ab9522e6aad46dd1cc3688157bdb54"
+        },
+        "checked_elements": 48,
+        "verified_overlap_opacities": {
+          "PathCollection_1": [
+            {
+              "fill": 0.72
+            }
+          ],
+          "PathCollection_2": [
+            {
+              "fill": 0.72
+            }
+          ],
+          "PathCollection_3": [
+            {
+              "fill": 0.72
+            }
+          ],
+          "PathCollection_4": [
+            {
+              "fill": 0.72
+            }
+          ]
+        }
+      },
+      "c-d-e": {
+        "status": "Frozen descriptive presentation of the 7 December observational Delay draft. Cohort adjudication and learner-method validation (Gate L) remain open.",
+        "working_svg": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-03\\frozen\\figure-03-panels-c-d-e-delay-examples-20261216-v01\\figure-03-panels-c-d-e-delay-examples-20261216-v01.svg",
+          "sha256": "e4e99ef9f03cad675d0ce8c3f41b32bb50483b284a8c866d985c0553dc7cbab8"
+        },
+        "legend": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-03\\frozen\\figure-03-panels-c-d-e-delay-examples-20261216-v01\\figure-03-panels-c-d-e-delay-examples-20261216-v01-legend.md",
+          "sha256": "4821766469e6fae48eb1c2f661399c1580011688ee66a739b826c3a261f1caed"
+        },
+        "freeze_manifest": {
+          "path": "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-03\\frozen\\figure-03-panels-c-d-e-delay-examples-20261216-v01\\freeze.json",
+          "sha256": "19b378e109b287393aaa1bec8f88e3097f8de74d88cfc4af5e1cf182c359d31c"
+        },
+        "layout_frames": {
+          "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-16-figure-03-presentation-check\\figure-03-c-d-e-linked-layout-assessment-verified.json",
+          "sha256": "6984036935f3321070f9ae9c07a1cd4d194ebe1cb6699611ad00bf9e1c6291db"
+        },
+        "checked_elements": 172,
+        "verified_overlap_opacities": {
+          "PathCollection_5": [
+            {
+              "fill": 0.74
+            }
+          ],
+          "PathCollection_6": [
+            {
+              "fill": 0.74
+            }
+          ],
+          "PathCollection_7": [
+            {
+              "fill": 0.74
+            }
+          ]
+        }
+      }
+    },
+    "panel_letter_geometry": {
+      "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-16-figure-03-presentation-check\\figure-03-panel-letter-placement.json",
+      "sha256": "83e74a28e9ab761f1659748c2e9d57242da75b3199b76263e038b3d3bf430d8a"
+    },
+    "release": {
+      "path": "F:\\Analysis + Paper\\Maintenance\\repository-history\\2026-12-16-figure-03-presentation-check\\figure-03-delay-expression-cs-us-20261216-v01-release.json",
+      "sha256": "0fc99e8b98cb3c401032936299d98d989f39a9190d1af2cb41df1234b3523d93"
     }
   }
 }

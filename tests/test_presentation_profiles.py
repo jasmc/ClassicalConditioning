@@ -215,8 +215,38 @@ class PresentationProfileTests(unittest.TestCase):
         expected_roles = copy.deepcopy(old.contract["roles"])
         expected_roles["stimulus.symbol"]["artist_types"].insert(2, "SVG.line")
         expected_roles["schematic.preparation"]["artist_types"][2:2] = ["SVG.line", "SVG.polygon"]
+        expected_roles["phase.label"].update(
+            style="phase_label", meaning=current.contract["roles"]["phase.label"]["meaning"])
+        expected_roles["schematic.translucent_layer"] = current.contract["roles"]["schematic.translucent_layer"]
+        expected_roles["colorbar.ramp"] = current.contract["roles"]["colorbar.ramp"]
+        expected_roles["legend.glyph"] = current.contract["roles"]["legend.glyph"]
+        for role in ("annotation.display_clip", "annotation.inference_mark",
+                     "annotation.within_condition_comparison", "annotation.within_condition_statistical_label"):
+            expected_roles[role] = current.contract["roles"][role]
+        for role in ("reference.score.zero", "phase.window.scoring"):
+            expected_roles[role] = current.contract["roles"][role]
+        expected_roles["summary.median"]["artist_types"].append("LineCollection")
         self.assertEqual(current.contract["roles"], expected_roles)
-        for key in ("styles", "typography", "colors", "plot_families"):
+        expected_styles = copy.deepcopy(old.contract["styles"])
+        expected_styles["phase_label"] = {key: value for key, value in expected_styles["label"].items()
+                                          if key != "pad_pt"}
+        expected_styles["schematic_translucent_layer"] = {"preserve_source_opacity": True}
+        expected_styles["colorbar_ramp"] = {"alpha": 1.0, "edge_visible": False}
+        expected_styles["legend_glyph"] = {"alpha": 1.0, "color_source": "referenced_mark"}
+        expected_styles["display_clip_marker"] = {"color_source": "condition", "linewidth_pt": 0.5, "alpha": 1.0}
+        expected_styles["inference_mark"] = {"color": "#000000", "linewidth_pt": 0.7, "alpha": 1.0}
+        expected_styles["condition_statistical_line"] = dict(expected_styles["statistical_line"])
+        del expected_styles["condition_statistical_line"]["color"]
+        expected_styles["condition_statistical_line"]["color_source"] = "condition"
+        expected_styles["condition_statistical_label"] = dict(expected_styles["annotation"])
+        del expected_styles["condition_statistical_label"]["color"]
+        expected_styles["condition_statistical_label"]["color_source"] = "condition"
+        expected_styles["scoring_epoch_window"] = {
+            "color": "#e5e9ec", "alpha": 1.0, "edge_visible": False, "behind_all_data": True}
+        for guide in ("phase_boundary", "heatmap_phase_separator"):
+            expected_styles[guide]["behind_all_data"] = True
+        self.assertEqual(current.contract["styles"], expected_styles)
+        for key in ("typography", "colors", "plot_families"):
             self.assertEqual(old.contract[key], current.contract[key])
         self.assertEqual(old.layout, current.layout)
         self.assertEqual(old.theme_parameters(), current.theme_parameters())

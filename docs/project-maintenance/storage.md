@@ -42,7 +42,13 @@ Author SSD disposition, 2 December 2026. Keep the 14 increasing-trace recordings
 
 The physical role folders are under `Analysis + Paper/`. Historical volume-root references resolve through the recorded directory relocations; the environment variable below identifies the volume root, not the project folder. Direct readers that bypass the resolver need their own path update and verification.
 
-The figure-led destination is `Analysis + Paper/ClassicalConditioning Outputs/figures/figure-NN/`.
+The verified Windows activation determines the technical destination. Once the
+`ClassicalConditioning Technical` role is activated, save figure packages under
+`Analysis + Paper/ClassicalConditioning Technical/figures/figure-NN/` and open
+`Analysis + Paper/ClassicalConditioning Outputs/` for the compact Explorer view.
+The resolver maps the former technical branches to the enrolled sibling.
+Until that activation, keep the existing `ClassicalConditioning Outputs/figures/`
+route. Preserve historical path literals in hash-bound records.
 Each populated assembly, individual panel or inseparable joint-panel scope owns
 `current/`, `versions/` and `studies/` as needed. Shared studies and cross-figure
 reviews live under `Outputs/shared/`. Scoped repository state still selects
