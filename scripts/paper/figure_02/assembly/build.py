@@ -20,7 +20,7 @@ import shutil
 import xml.etree.ElementTree as ET
 
 from scripts.paper.shared.assemble_svg import digest, export_with_inkscape, render, storage_root
-from classical_conditioning.external_artifacts import pc_read_path
+from classical_conditioning.external_artifacts import joaquim_root, relocated_external_directory
 
 REPO = _COMMAND_REPOSITORY
 LAYOUT = REPO / "configs/paper-figures/figure2-assembly.json"
@@ -30,7 +30,7 @@ DEFAULT_ROOTS = [
     Path('J:/ClassicalConditioning Outputs/figures/figure-02'),
     Path("J:/Digested Data"),
     Path("J:/Raw Data"),
-    Path("F:/Digested Data"),
+    REPO.parent / "Processed Data",
 ]
 
 
@@ -38,7 +38,17 @@ def inventory(roots: list[Path], destination: Path) -> dict:
     """Persist exhaustive figure candidates; record inaccessible roots as errors."""
     result = {"created_utc": datetime.now(timezone.utc).isoformat(), "roots": [], "candidates": []}
     pattern = re.compile(r"fig(?:ure)?[-_ ]?2|assembly|paper-panel-run|plot-versions", re.I)
-    for root in roots:
+    seen = set()
+    for reference in roots:
+        try:
+            root = relocated_external_directory(reference).resolve()
+        except FileNotFoundError as error:
+            result["roots"].append(dict(path=str(reference), status="unavailable",
+                                        errors=[str(error)], file_count=0))
+            continue
+        if root in seen:
+            continue
+        seen.add(root)
         record = {"path": str(root), "status": "complete", "errors": [], "file_count": 0}
         if not root.is_dir():
             record.update(status="unavailable", errors=["Directory missing or inaccessible"])
@@ -73,7 +83,13 @@ def inventory(roots: list[Path], destination: Path) -> dict:
                     on_error(error)
         result["roots"].append(record)
     # Assets at the SSD top level are Figure 1 apparatus/timing sources.
-    for path in Path("J:/").glob("Asset *.svg"):
+    try:
+        volume = joaquim_root()
+    except FileNotFoundError as error:
+        result["roots"].append(dict(path="JOAQUIM/Asset *.svg", status="unavailable",
+                                    errors=[str(error)], file_count=0))
+        return result
+    for path in volume.glob("Asset *.svg"):
         result["candidates"].append({"path": str(path), "bytes": path.stat().st_size,
                                      "sha256": digest(path), "extension": ".svg",
                                      "selection": "Figure 1 scheme; excluded from Figure 2"})
@@ -131,8 +147,7 @@ def main() -> None:
     version = base / "versions" / stamp
     version.mkdir(parents=True)
     if args.inventory:
-        roots = list(dict.fromkeys(pc_read_path(root).resolve() for root in DEFAULT_ROOTS))
-        payload = inventory(roots, base)
+        payload = inventory(DEFAULT_ROOTS, base)
         (version / "inventory.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
         shutil.copy2(version / "inventory.json", base / "inventory.json")
     # Font files are reusable SSD assets, sourced from the active plotting runtime.

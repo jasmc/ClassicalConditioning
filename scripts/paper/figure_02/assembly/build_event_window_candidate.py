@@ -22,7 +22,7 @@ UNCHANGED_ASSAY_ARTIFACTS = ("heatmap-cells.csv", "fish-blocks.csv", "block-Holm
 NS = "{http://www.w3.org/2000/svg}"
 STATE = Path("docs/paper/figures/figure-02/current-state.json")
 VERSION = "figure-02-event-windows-20261207-v1"
-CANONICAL = Path("F:/Analysis + Paper/Digested Data/paper-behavioral-reanalysis/cs-us-event-windows-20261207-v1")
+CANONICAL = Path("F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis/cs-us-event-windows-20261207-v1")
 
 
 def digest(path):

@@ -22,7 +22,7 @@ VIGOR = "legacy_distal_angular_speed_rad_per_ms"
 PARENT_MANIFEST = "manifest.json"
 PARENT_LOCK_SHA256 = "19a3f71aeca1dcce3fc4ae2a36ec534c10bf2331ad566e88b078112a0da27030"
 PHASE_MAP = Path(
-    "F:/Analysis + Paper/Digested Data/behavioral-reanalysis-review-20261204/"
+    "F:/Analysis + Paper/Processed Data/behavioral-reanalysis-review-20261204/"
     "training-first-20261205/phase-resolution-v1/resolved-phases.json"
 )
 KEY = ["fish_id", "assay", "group", "acquisition_cs"]

@@ -1,7 +1,7 @@
 interface:
   display_name: "Scientific Analysis"
-  short_description: "Compare scientific methods and test alternatives"
-  default_prompt: "Compare the alternatives on shared and all eligible observations using $scientific-analysis."
+  short_description: "Investigate scientific questions and test alternatives"
+  default_prompt: "Use $scientific-analysis to examine this question, test alternatives and explain the limits."
 
 policy:
   allow_implicit_invocation: true

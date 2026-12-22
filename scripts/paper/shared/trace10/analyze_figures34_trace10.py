@@ -20,7 +20,7 @@ from classical_conditioning.analysis.movement_state import resolve_candidate_met
 OUT=Path('J:/ClassicalConditioning Outputs/current/reviews/figures-03-04-10strace-20261020')
 DATA=OUT.parent/'figure-02-10strace-20261020'
 OLD=OUT.parent/'figure-01-trace10-learner-selection-20261020'
-PROJECT=Path('F:/Digested Data/all10sTrace-full-v1')
+PROJECT=Path('F:/Analysis + Paper/Processed Data/all10sTrace-full-v1')
 METRIC='legacy_distal_angular_speed'
 OCTOBER_PLAN_SHA256 = '74d5d97ca2a5928b1b4f269a7d06baa056b6841286d036093e6b564ccca98de5'
 def load(p): return json.loads(Path(p).read_text(encoding='utf-8'))

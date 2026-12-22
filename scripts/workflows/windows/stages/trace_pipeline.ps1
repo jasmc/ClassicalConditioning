@@ -9,7 +9,7 @@ complete fixed-trace/control triplet and records incomplete groups separately.
 #>
 param(
     [string]$RawDir = 'J:\Raw Data\all3sTtrace',
-    [string]$DigestedDir = 'F:\Digested Data',
+    [string]$DigestedDir = 'F:\Analysis + Paper\Processed Data',
     [string]$PythonPath = 'C:\Users\joaquim\.local\bin\python3.12.exe',
     [string]$UvPath = 'C:\Users\joaquim\.local\bin\uv.exe',
     [switch]$AllowIncomplete

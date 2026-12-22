@@ -2,6 +2,7 @@
 import base64
 import importlib.util
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -29,7 +30,7 @@ class ArchiveTests(unittest.TestCase):
         return archive.transfer(self.manifest,self.repo,self.dest,check_mount=False)
 
     def test_missing_drive_changes_nothing(self):
-        with patch.dict('os.environ', {'CLASSICAL_CONDITIONING_JOAQUIM_ROOT': ''}), patch.object(archive.os.path,'ismount',return_value=False):
+        with patch('os.environ', dict(os.environ, CLASSICAL_CONDITIONING_JOAQUIM_ROOT='')), patch.object(archive.os.path,'ismount',return_value=False):
             with self.assertRaises(FileNotFoundError): archive.transfer(self.manifest,self.repo,self.dest)
         self.assertTrue(self.source.exists()); self.assertFalse(self.dest.parent.exists())
 
@@ -147,9 +148,14 @@ class ArchiveTests(unittest.TestCase):
             resolve_artifact('reviews/result.csv', repo=self.repo)
 
     def test_new_output_does_not_fabricate_volume(self):
-        with patch.dict('os.environ',{},clear=True),patch('os.path.ismount',return_value=False):
-            with self.assertRaises(FileNotFoundError):external_output('reviews/new.html')
-        with patch.dict('os.environ',{'CLASSICAL_CONDITIONING_ARTIFACT_ROOT':str(ROOT)}):
+        with patch('os.environ', {}), patch('os.path.ismount', return_value=False), \
+                patch('classical_conditioning.pc_working_storage.on_working_pc', return_value=False), \
+                patch('classical_conditioning.external_artifacts.on_working_pc', return_value=False):
+            with self.assertRaises(FileNotFoundError):
+                external_output('figures/figure-02/new.html')
+            with self.assertRaisesRegex(ValueError, 'explicit figure/panel'):
+                external_output('reviews/new.html')
+        with patch('os.environ', dict(os.environ, CLASSICAL_CONDITIONING_ARTIFACT_ROOT=str(ROOT))):
             with self.assertRaises(ValueError):external_output('reviews/new.html')
 
     def test_chained_document_moves_allow_current_guidance_but_check_explicit_hash(self):

@@ -28,6 +28,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 from classical_conditioning.command_provenance import command_sources
+from classical_conditioning.external_artifacts import resolve_artifact
 from classical_conditioning.figure_workspace import Snapshot, publish_state
 
 XLINK = '{http://www.w3.org/1999/xlink}href'
@@ -46,8 +47,7 @@ def image_array(node):
 
 
 def local_data(record):
-    path = record['path']
-    return Path('/Volumes/JOAQUIM') / path[3:].replace('\\', '/') if path.startswith('J:\\') else Path(path)
+    return resolve_artifact(record['path'], expected_sha256=record['sha256'])
 
 
 def prepare(args):

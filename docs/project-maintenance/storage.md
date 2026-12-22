@@ -2,21 +2,21 @@
 
 The author's Windows D:\ and the physical volume labelled `paper raw data HDD` are permanently read-only for project work, including via mount aliases. Preserve every file there. Inventory, hashing and reading a source to copy elsewhere are permitted. Keep cleanup plans, temporary files, logs, receipts, restored copies and generated outputs on other volumes.
 
-D: is the intended home for original raw acquisitions. On JOAQUIM, retire a raw recording copy only when a live D: file matches its size and SHA-256, with both volume identities checked. Keep unmatched, changed and unreadable SSD files in place pending source reconciliation. Record the exact paths and verified digest in the [raw retirement audit](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-06-joaquim-raw-retirement/>). The PC activation manifest redirects approved historical raw file paths to their exact D: originals. It binds each file separately because names can differ and some historical copies have different bytes. Use the current per-fish receipt and output bindings to identify December processed results on F:. A later file copy or export date does not supersede a producing run.
+D: is the intended home for original raw acquisitions. On JOAQUIM, retire a raw recording copy only when a live D: file matches its size and SHA-256, with both volume identities checked. Keep unmatched, changed and unreadable SSD files in place pending source reconciliation. Record the exact paths and verified digest in the [raw retirement audit](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Maintenance%20Records/repository-history/2026-12-06-joaquim-raw-retirement/>). The PC activation manifest redirects approved historical raw file paths to their exact D: originals. It binds each file separately because names can differ and some historical copies have different bytes. Use the current per-fish receipt and output bindings to identify December processed results on F:. A later file copy or export date does not supersede a producing run.
 
 Before bulk hashing a cleanup batch, trace one representative item through its normal reader. In an isolated test, check whether that reader can open and verify a retained copy when its original path is absent. If the reader requires the original path, classify the batch as dependent on that path until a compatibility route passes the same check. Report potential recovery separately from space ready to reclaim.
 
 Before retiring intake staging, check original and recovery plans, event logs, preservation inventories and code that reconstructs per-fish paths. Literal path searches and identical published copies can miss a historical replay dependency. Report that dependency and what a restore would require in the author's disposition question.
 
-On the author's Windows PC, use [the PC project home](<F:/Analysis + Paper/START-HERE.html>) and its [processed data projects](<F:/Analysis + Paper/Digested Data/>). The previous `F:/Digested Data` address is a compatibility junction. Start new workers from the physical path, especially when they reject reparse points. The active Analysis checkout is [ClassicalConditioning](<F:/Analysis + Paper/ClassicalConditioning/>). Its former Documents path is a compatibility junction. See the [post-restart verification](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-06-pc-working-storage/post-restart-verification.json>). The manuscript checkout is [ClassicalConditioningPaper](<F:/Analysis + Paper/ClassicalConditioningPaper/>). The former C: address opens that same checkout. The [data cutover](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-06-data-root-cutover.json>) and [Paper cutover](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-06-paper-root-cutover.json>) bind the root identities. Historical-only material on JOAQUIM awaits separate review. Preserve frozen paths in evidence and verify the scoped inputs for current science.
+On the author's Windows PC, use [the PC project home](<F:/Analysis + Paper/START-HERE.html>) and its [processed data projects](<F:/Analysis + Paper/Processed Data>). Use the physical Processed Data path for new workers. The artifact resolver understands recorded legacy paths. The active Analysis checkout is [Analysis](<F:/Analysis + Paper/Analysis/>). See the [post-restart verification](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Maintenance%20Records/repository-history/2026-12-06-pc-working-storage/post-restart-verification.json>). The manuscript checkout is [Manuscript](<F:/Analysis + Paper/Manuscript/>). The artifact resolver recognizes the former Manuscript paths. The [data cutover](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Maintenance%20Records/repository-history/2026-12-06-data-root-cutover.json>) and [Paper cutover](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Maintenance%20Records/repository-history/2026-12-06-paper-root-cutover.json>) bind the root identities. Historical-only material on JOAQUIM awaits separate review. Preserve frozen paths in evidence and verify the scoped inputs for current science.
 
 For older processed data and drafts, ask **“Why would I want to keep this later?”** Name the current or frozen result it supports, the decision or manual work it preserves, or the specific comparison or replay it enables. If there is no supported use and the result can be rebuilt or safely given up, propose removing the bulky copy and retaining any evidence that still matters. When the value is unclear, ask the author by group and explain what would be lost and what space would be recovered. Temporary archival custody during a move leaves the retention decision open.
 
 For Figures 1 and 2, the author selected the latest December versions for retention and authorized cleanup of superseded work produced before 4 December 2026. Trace each candidate to its processing or rendering version. Preserve inputs, artwork, code and legends still needed by the December versions, including older components. Review shared data under the scopes that consume it. The [pipeline disposition record](../../records/repository-history/2026-12-06-pipeline-families.md) tracks completed groups and their practical consequences.
 
-Use the PC start page to find retained versions and current work. The retired JOAQUIM start page survives as an exact [historical review record](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-07-joaquim-landing-retirement/START-HERE.original.html>). Its links record the original SSD layout.
+Use the PC start page to find retained versions and current work. The retired JOAQUIM start page survives as an exact [historical review record](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Maintenance%20Records/repository-history/2026-12-07-joaquim-landing-retirement/START-HERE.original.html>). Its links record the original SSD layout.
 
-The [7 December PC cutover](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-07-joaquim-project-retirement/readers-verified.json>) verified F: copies of Digested Data, Outputs, the archive, and Maintenance and tested supported readers with JOAQUIM unavailable to the resolver. Windows repaired the JOAQUIM exFAT allocation bitmap. All four J: copies were removed after matching each file's SHA-256 to its retained F: counterpart, and Windows confirmed that the volume was clean after removal. The [retirement receipt](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-07-joaquim-project-retirement/summary-project-folders.json>) records the outcome and measured space recovered. The retirement plan and per-folder journals in the same directory retain the exact paths, hashes and dispositions.
+The [7 December PC cutover](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Maintenance%20Records/repository-history/2026-12-07-joaquim-project-retirement/readers-verified.json>) verified F: copies of Digested Data, Outputs, the archive, and Maintenance and tested supported readers with JOAQUIM unavailable to the resolver. Windows repaired the JOAQUIM exFAT allocation bitmap. All four J: copies were removed after matching each file's SHA-256 to its retained F: counterpart, and Windows confirmed that the volume was clean after removal. The [retirement receipt](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Maintenance%20Records/repository-history/2026-12-07-joaquim-project-retirement/summary-project-folders.json>) records the outcome and measured space recovered. The retirement plan and per-folder journals in the same directory retain the exact paths, hashes and dispositions.
 
 Current media, HTML reviews and figure-specific numerical payloads on this PC belong in its figure workspace. Earlier JOAQUIM packages and superseded candidate code keep their historical role until disposition. One self-contained review embeds requested versions, legends and provenance; one recorded working SVG per frozen/draft state is permitted by the figure workflow. Temporary previews are removed after verification.
 
@@ -27,13 +27,13 @@ notebook migrations follow [Figure 2 G/H/I audit](../paper/figures/figure-02/sta
 
 Use an explicit external destination or `CLASSICAL_CONDITIONING_ARTIFACT_ROOT`; the configured directory must exist outside the repository. Never fabricate a missing mount. `CLASSICAL_CONDITIONING_ARCHIVE_ROOT` can identify a verified archive.
 
-`Raw Data` holds acquisition originals. `Digested Data` holds processed pipeline
+`Raw Data` holds acquisition originals. `Processed Data` holds processed pipeline
 projects, including reusable recording/cohort/analysis tables, processing
 metadata, quality checks and run-generated figures. `ClassicalConditioning
 Outputs` holds figure and paper workspaces: artwork, legends, figure-specific
 results, studies and retained versions. Figure work references required
 processed datasets through recorded paths and hashes; it does not duplicate
-complete data projects. `ClassicalConditioning-Archive` holds preserved
+complete data projects. `Archive` holds preserved
 historical material and recovery evidence. Existing frozen and path-bound
 dependencies remain protected. The [pipeline directory contract](../running-analysis/outputs-and-provenance.md#directory-contract)
 defines the contents of each processed project.
@@ -42,20 +42,18 @@ Author SSD disposition, 2 December 2026. Keep the 14 increasing-trace recordings
 
 The physical role folders are under `Analysis + Paper/`. Historical volume-root references resolve through the recorded directory relocations; the environment variable below identifies the volume root, not the project folder. Direct readers that bypass the resolver need their own path update and verification.
 
-The verified Windows activation determines the technical destination. Once the
-`ClassicalConditioning Technical` role is activated, save figure packages under
-`Analysis + Paper/ClassicalConditioning Technical/figures/figure-NN/` and open
-`Analysis + Paper/ClassicalConditioning Outputs/` for the compact Explorer view.
-The resolver maps the former technical branches to the enrolled sibling.
-Until that activation, keep the existing `ClassicalConditioning Outputs/figures/`
-route. Preserve historical path literals in hash-bound records.
+On this Windows PC, save figure packages under
+`Analysis + Paper/Paper Figures/Workspace/Figures/figure-NN/`. Open
+`Analysis + Paper/Paper Figures/START-HERE.html` for the Explorer shelf.
+The activation maps stable logical role names to the physical folders.
+Preserve historical path literals in hash-bound records.
 Each populated assembly, individual panel or inseparable joint-panel scope owns
 `current/`, `versions/` and `studies/` as needed. Shared studies and cross-figure
-reviews live under `Outputs/shared/`. Scoped repository state still selects
+reviews live under `Paper Figures/Workspace/Shared Studies/` on this PC. Scoped repository state still selects
 current work; directory names and dates do not select science. A dated snapshot
 or archived source can supply an accepted panel.
 
-Published archives under `ClassicalConditioning-Archive/` preserve `payload/<original-path>` and immutable transfer inventories. Control records are local under [repository archive](../../records/repository-archive/README.md). Resolve old references with `resolve_artifact(reference, expected_sha256=...)`; explicit hashes select exact recovered bytes and mismatches fail.
+Published archives under `Archive/` preserve `payload/<original-path>` and immutable transfer inventories. Control records are local under [repository archive](../../records/repository-archive/README.md). Resolve old references with `resolve_artifact(reference, expected_sha256=...)`; explicit hashes select exact recovered bytes and mismatches fail.
 
 Storage consolidation can relocate those payloads without editing historical
 inventories. Exact `external_moves` and uniform `external_directory_moves` in
@@ -260,3 +258,15 @@ independent backup; this organization makes no new backup claim.
 Follow the [single maintenance-retention policy](structure.md#maintenance-retention)
 for Git-only retirement, accessible controls and minimal compatibility pointers.
 This storage guide owns verified external transfer and exact recovery.
+
+## Paper figure cleanup checks
+
+For any move, retirement, deduplication or link repair affecting Paper Figures, run the following read-only check from Analysis with the project interpreter. Save its JSON output before changing paths, while the original paths are unavailable in the reversible trial, and after publication.
+
+```sh
+python -B -m scripts.reviews.browser_links
+```
+
+Check all four figure viewers and Shared Studies, including unselected versions. The command authenticates viewer pages against the publication and resolves the embedded artwork or iframe URL, original source and legend relative to each page. An explicitly unavailable original may have no source URL. A missing required target, unreadable catalogue or incomplete check blocks sign-off. For an existing gap, record the baseline, repair it or document the approved retirement, and verify again before completing cleanup.
+
+Compare selected IDs and reference counts with the baseline. Explain every change and check saved version bookmarks for affected IDs. Test new JavaScript routing or new link fields in the rendered browser and extend the checker when the viewer changes. Keep the static link, hash, frozen dependency, replay and catalogue checks. Run normal readers with the old paths absent. Restore the prior state if a change breaks a reader.

@@ -16,13 +16,14 @@ from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
 
+from classical_conditioning.external_artifacts import relocated_external_directory
+from classical_conditioning.pc_working_storage import LOGICAL_HOME, TECHNICAL, canonical_pc_reference, DIGESTED, data_root, recorded_input_hash
 from classical_conditioning.figures.theme import apply_theme
 
 
-ROOT = Path("F:/Analysis + Paper")
 NAME = "delay-trajectory-band-20261207-v1"
-RUN = ROOT / "Digested Data/paper-behavioral-reanalysis" / NAME
-STUDY = ROOT / "ClassicalConditioning Outputs/figures/figure-03/assembly/studies/learning-performance" / NAME
+RUN = data_root(DIGESTED) / "paper-behavioral-reanalysis" / NAME
+STUDY = Path(LOGICAL_HOME) / TECHNICAL / "figures/figure-03/assembly/studies/learning-performance" / NAME
 EXAMPLES = ("20221115_01", "20221117_04")
 PHASES = [("Pre", 5, 14), ("Train", 15, 64), ("Test", 65, 94)]
 INK, FISH, LIMIT, CONTROL, SHADE = "#1d3842", "#006e66", "#a2481e", "#8d9ba4", "#fcf0e7"
@@ -140,7 +141,7 @@ def validation_text(run, fish, manifests):
         manifest_path = run / folder / "manifest.json"
         manifests[str(manifest_path)] = digest(manifest_path)
         manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
-        if manifest["inputs"][str(run / "manifest.json")] != digest(run / "manifest.json"):
+        if recorded_input_hash(manifest["inputs"], run / "manifest.json") != digest(run / "manifest.json"):
             raise ValueError(f"{folder} was run against a different primary analysis")
         for name in names:
             path = run / folder / name
@@ -377,6 +378,8 @@ if __name__ == "__main__":
     parser.add_argument("--run", type=Path, default=RUN)
     parser.add_argument("--out", type=Path, default=STUDY)
     args = parser.parse_args()
+    args.run = canonical_pc_reference(args.run)
+    args.out = relocated_external_directory(args.out, for_write=True)
     if args.out.exists():
         raise FileExistsError(f"Existing study folder: {args.out}")
     args.out.parent.mkdir(parents=True, exist_ok=True)

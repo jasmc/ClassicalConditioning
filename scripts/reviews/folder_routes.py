@@ -72,7 +72,7 @@ def publish_package(destination, source, names, inventory):
             raise ValueError(key)
         payload[name] = raw
         original = path
-        if ROOT == PC_HOME / 'ClassicalConditioning' and path.is_relative_to(ROOT):
+        if ROOT.parent == PC_HOME and ROOT.name in ('ClassicalConditioning', 'Analysis') and path.is_relative_to(ROOT):
             original = Path('C:/Users/joaquim/Documents/ClassicalConditioning') / path.relative_to(ROOT)
             if canonical_pc_reference(original) != path:
                 raise ValueError('Historical preview reference no longer resolves to its exact source')

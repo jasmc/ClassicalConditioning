@@ -40,7 +40,7 @@ ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
 
 REPO = _COMMAND_REPOSITORY
 sys.path.insert(0, str(REPO / "src"))
-from classical_conditioning.external_artifacts import resolve_artifact
+from classical_conditioning.external_artifacts import relocated_external_directory, resolve_artifact
 
 CONTENT = REPO / "docs/paper/figures/figure-02/panel-g/analysis-guide.md"
 NOTEBOOK = REPO / "src/classical_conditioning/reviews/assets/figure2_g_notebook.js"
@@ -476,9 +476,10 @@ def main():
     p.add_argument('--node',default=shutil.which('node'))
     p.add_argument('--node-modules',type=Path)
     args=p.parse_args()
-    if not Path('/Volumes/JOAQUIM').is_mount():raise SystemExit('JOAQUIM is not mounted; no substitute output location is allowed.')
-    output=args.output_dir.resolve()
-    if not output.is_relative_to(OUTPUTS.resolve()):raise SystemExit('Guide output must be on JOAQUIM ClassicalConditioning Outputs.')
+    output_root = relocated_external_directory(OUTPUTS, for_write=True).resolve()
+    output = relocated_external_directory(args.output_dir, for_write=True).resolve()
+    if not output.is_relative_to(output_root):
+        raise SystemExit(f'Guide output must be inside {output_root}.')
     if output.exists():raise SystemExit('Output already exists; use a new version/draft directory to preserve it.')
     if not args.node:raise SystemExit('Provide --node and, if necessary, --node-modules for marked.')
     output.parent.mkdir(parents=True,exist_ok=True)

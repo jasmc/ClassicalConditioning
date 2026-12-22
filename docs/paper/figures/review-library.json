@@ -80,8 +80,8 @@
         {
           "id": "g-guide",
           "title": "Read first: analysis and discussion guide",
-          "storage": "outputs",
-          "path": "figures/figure-02/panel-g/studies/analysis-guide/review.html",
+          "storage": "archive",
+          "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/review.html",
           "status": "Discussion guide · updated 23 October",
           "description": "Existing models, alternatives, exclusions and chapter 14 clarifications; includes the original review notebook.",
           "sha256": "c25b2fc2f91bee06720ff59b8d60f4cc6fe181b786449988db8ad8decbe1ae95"
@@ -89,8 +89,8 @@
         {
           "id": "g-manuscript",
           "title": "Guide manuscript and chapter 14 discussion",
-          "storage": "outputs",
-          "path": "figures/figure-02/panel-g/studies/analysis-guide/study.md",
+          "storage": "archive",
+          "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/study.md",
           "status": "Markdown discussion",
           "description": "Editable explanatory source; published snapshots remain separately hash-bound.",
           "sha256": "49097862d9f1c6f187c48b0c9b8099ff043975403e8689d1289df1449dd5d0c8"
@@ -115,8 +115,8 @@
         {
           "id": "g-independent",
           "title": "Independent analysis report",
-          "storage": "outputs",
-          "path": "figures/figure-02/panel-g/versions/figure2-G-independent-review/20261014-analysis-01/review.html",
+          "storage": "archive",
+          "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/versions/figure2-G-independent-review/20261014-analysis-01/review.html",
           "status": "Independent scientific draft",
           "description": "Saved diagnostics, robustness and calibration; no primary method selected.",
           "sha256": "72446d020053b80f22cce648889ca97f2797158757a3e15c69e2ecc6495dccca"
@@ -124,8 +124,8 @@
         {
           "id": "g-comparison",
           "title": "Accepted G versus independent results",
-          "storage": "outputs",
-          "path": "figures/figure-02/panel-g/studies/comparisons/current-G-comparison-2026-10-15.md",
+          "storage": "archive",
+          "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/comparisons/current-G-comparison-2026-10-15.md",
           "status": "Dated scientific comparison",
           "description": "Explains different outcomes, estimands, uncertainty and limitations.",
           "sha256": "1c304e33a59ddb4ee47924f3018989278012587b05d1bf2e2e6b546a186df9c5"
@@ -141,8 +141,8 @@
         {
           "id": "g-history",
           "title": "Historical Delay versions in one HTML",
-          "storage": "outputs",
-          "path": "figures/figure-02/assembly/versions/figure2_delay_all_versions_20261009/figure2_delay_all_versions_20261009.html",
+          "storage": "archive",
+          "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure2_delay_all_versions_20261009/figure2_delay_all_versions_20261009.html",
           "status": "Historical comparison",
           "description": "Consolidated older model/outcome alternatives and embedded source archive.",
           "sha256": "774f8cc7769503b8a9363271dfccfbc1fc65ac90275425e2e1dafc4f4dac4599"
@@ -159,8 +159,8 @@
         {
           "id": "study-source-15",
           "title": "Implementation and review 2026 10 15",
-          "storage": "outputs",
-          "path": "figures/figure-02/panel-g/studies/comparisons/implementation-and-review-2026-10-15.md",
+          "storage": "archive",
+          "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/comparisons/implementation-and-review-2026-10-15.md",
           "sha256": "a5fc34bc112b3d89c362cafbf8134e2148065698618a22f36df18033491b3683",
           "status": "Study source · discussion, not approval",
           "description": "Canonical Markdown moved from records/scientific-evidence/analyses/figure-02-g-independent/implementation-and-review-2026-10-15.md. Existing HTML guides retain their original paths."
@@ -168,8 +168,8 @@
         {
           "id": "study-source-16",
           "title": "Review 2026 10 14",
-          "storage": "outputs",
-          "path": "figures/figure-02/panel-g/studies/comparisons/review-2026-10-14.md",
+          "storage": "archive",
+          "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/comparisons/review-2026-10-14.md",
           "sha256": "fd1fbfee25a9baae05b1dd07d2f49423e7ef1c1927184365843a24ffb81e9eca",
           "status": "Study source · discussion, not approval",
           "description": "Canonical Markdown moved from records/scientific-evidence/analyses/figure-02-g-independent/review-2026-10-14.md. Existing HTML guides retain their original paths."
@@ -177,8 +177,8 @@
         {
           "id": "figure2-g-saved-statistical-audit",
           "title": "Figure 2 G/H/I — saved statistical audit",
-          "storage": "outputs",
-          "path": "figures/figure-02/panels-g-h-i/studies/statistical-audit/report/study.html",
+          "storage": "archive",
+          "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panels-g-h-i/studies/statistical-audit/report/study.html",
           "sha256": "a7716a0d394fafcb0f3b4f436ce20193e17673795f45bbd711b0aab73dae6ee0",
           "status": "Arithmetic and named SVG annotations verified; scientific/provenance limits open",
           "description": "One shared report for the selected G/H/I sources: transformations, model settings, contrasts, correction families, saved bootstrap replay and explicit recovery gaps. No model refit or scientific selection."
@@ -245,8 +245,8 @@
         {
           "id": "figure2-h-saved-statistical-audit",
           "title": "Figure 2 G/H/I — saved statistical audit",
-          "storage": "outputs",
-          "path": "figures/figure-02/panels-g-h-i/studies/statistical-audit/report/study.html",
+          "storage": "archive",
+          "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panels-g-h-i/studies/statistical-audit/report/study.html",
           "sha256": "a7716a0d394fafcb0f3b4f436ce20193e17673795f45bbd711b0aab73dae6ee0",
           "status": "Arithmetic and named SVG annotations verified; scientific/provenance limits open",
           "description": "One shared report for the selected G/H/I sources: transformations, model settings, contrasts, correction families, saved bootstrap replay and explicit recovery gaps. No model refit or scientific selection."
@@ -306,8 +306,8 @@
         {
           "id": "i-pooling",
           "title": "Median-pooling experiment",
-          "storage": "outputs",
-          "path": "figures/figure-02/assembly/versions/figure-02-median-pooling-20261020/figure2.html",
+          "storage": "archive",
+          "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-median-pooling-20261020/figure2.html",
           "status": "Exploratory pooling alternative",
           "description": "A distinct estimator/display experiment; do not substitute it silently for G or Figure 3.",
           "sha256": "1490d7419ded5f85912bd45cc740189cbd45fd1c7b472e88ad1edef0c99fc5ed"
@@ -323,8 +323,8 @@
         {
           "id": "figure2-i-saved-statistical-audit",
           "title": "Figure 2 G/H/I — saved statistical audit",
-          "storage": "outputs",
-          "path": "figures/figure-02/panels-g-h-i/studies/statistical-audit/report/study.html",
+          "storage": "archive",
+          "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panels-g-h-i/studies/statistical-audit/report/study.html",
           "sha256": "a7716a0d394fafcb0f3b4f436ce20193e17673795f45bbd711b0aab73dae6ee0",
           "status": "Arithmetic and named SVG annotations verified; scientific/provenance limits open",
           "description": "One shared report for the selected G/H/I sources: transformations, model settings, contrasts, correction families, saved bootstrap replay and explicit recovery gaps. No model refit or scientific selection."
@@ -383,11 +383,11 @@
         },
         {
           "id": "f3-delay",
-          "title": "Repository-selected Delay single-path draft",
-          "storage": "outputs",
-          "path": "figures/figure-03/assembly/current/figure3-main-paper-single-path-20261016/review.html",
-          "status": "Selected presentation draft · unfrozen science",
-          "description": "Continuous acquisition scores and illustrative fish; selected by repository Figure 3 state.",
+          "title": "Archived Delay single-path draft",
+          "storage": "archive",
+          "path": "figures/figure-03/assembly/figure3-main-paper-single-path-20261016/review.html",
+          "status": "Historical presentation draft",
+          "description": "October 2026 presentation draft with continuous acquisition scores and illustrative fish.",
           "sha256": "cbcae84651686311cd9032678f8b5d4b30196ecf19bd14ae7162eb6bdd913be6"
         },
         {
@@ -667,8 +667,8 @@
         {
           "id": "figure2-ghi-audit-manuscript",
           "title": "Figure 2 G/H/I — editable audit manuscript",
-          "storage": "outputs",
-          "path": "figures/figure-02/panels-g-h-i/studies/statistical-audit/report/study.md",
+          "storage": "archive",
+          "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panels-g-h-i/studies/statistical-audit/report/study.md",
           "sha256": "9d972b1eac4d54c53b63fc008d7d0d1a43508c2e901a3ce9b2d80361044e60ea",
           "status": "Canonical editable study source; discussion is not approval",
           "description": "Markdown source beside the shared G/H/I statistical audit HTML. Existing G, H and I guides and notebook origins remain unchanged."

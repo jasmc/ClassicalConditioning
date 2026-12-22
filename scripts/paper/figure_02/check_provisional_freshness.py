@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 
 from classical_conditioning.external_artifacts import resolve_artifact
-from classical_conditioning.pc_working_storage import DIGESTED, PC_HOME, on_working_pc
+from classical_conditioning.pc_working_storage import DIGESTED, PC_HOME, data_root, on_working_pc
 
 
 def digest(path):
@@ -46,7 +46,7 @@ def main():
         path = Path(ref['path'])
         former_data = PC_HOME.parent / DIGESTED
         if on_working_pc() and path.is_relative_to(former_data) and not path.exists():
-            path = PC_HOME / DIGESTED / path.relative_to(former_data)
+            path = data_root(DIGESTED) / path.relative_to(former_data)
         resolved[ref['path']] = resolve_artifact(path, repo=args.repo, expected_sha256=ref['sha256'])
     gate = json.loads(resolved[bindings['gate_verified_index']['path']].read_text(encoding='utf-8'))
     for fish_id, fish in bindings['fish'].items():

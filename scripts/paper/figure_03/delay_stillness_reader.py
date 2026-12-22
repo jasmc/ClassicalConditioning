@@ -13,11 +13,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from classical_conditioning.external_artifacts import relocated_external_directory
+from classical_conditioning.pc_working_storage import LOGICAL_HOME, TECHNICAL, canonical_pc_reference
 from classical_conditioning.figures.theme import apply_theme
-from scripts.paper.figure_03.delay_stillness import ROOT, RUN, digest
+from scripts.paper.figure_03.delay_stillness import RUN, digest
 
 
-STUDY = ROOT / "ClassicalConditioning Outputs/figures/figure-03/assembly/studies/learning-performance" / RUN.name
+STUDY = Path(LOGICAL_HOME) / TECHNICAL / "figures/figure-03/assembly/studies/learning-performance" / RUN.name
 ARMS = {"Delay": ("Paired Delay", "#006e60"), "Control": ("Unpaired", "#9d4418")}
 EXAMPLE = "20221117_08"
 
@@ -148,6 +150,6 @@ if __name__ == "__main__":
     parser.add_argument("--run", type=Path, default=RUN)
     parser.add_argument("--output", type=Path, default=STUDY)
     args = parser.parse_args()
-    from classical_conditioning.external_artifacts import relocated_external_directory
+    args.run = canonical_pc_reference(args.run)
 
     build(args.run, relocated_external_directory(args.output, for_write=True))

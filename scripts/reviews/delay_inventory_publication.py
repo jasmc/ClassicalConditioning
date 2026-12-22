@@ -20,7 +20,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'src')]
 from classical_conditioning.pc_working_storage import activation, canonical_pc_reference, pc_destination, PC_HOME
 from classical_conditioning.protected_storage import require_writable_storage
 
-RUN = Path('F:/Digested Data/paper-behavioral-reanalysis')
+RUN = Path('F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis')
 SNAPSHOT = '9bd2bd91bd605df605ba155242fcad19cd9a55bdc2771a0d2d8667cb946bea2b'
 SOURCE = RUN / 'delay-pooled-observations-20261205-v1' / 'snapshots' / SNAPSHOT
 SNAPSHOT_HASH = '851682022c8e45dfa7230a814f00416ef7912d0aff9e10acd92a67df2a9a1bb4'

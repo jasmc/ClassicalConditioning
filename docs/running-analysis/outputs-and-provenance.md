@@ -89,7 +89,15 @@ The cohort and Delay adapters replay their entire bounded checks for every opera
 
 The additional Delay checks are read-only and version-specific. Stillness counts baseline-active trials and fish separately. Vigor reconstructs changes from saved curves, compares common fish and all contributors within matched strata and days, and checks withheld-window errors. Trajectory reconciles episode membership and joint assessments and compares centers. The commands authenticate directly bound evidence and summarize saved observations. They cannot establish learning, refit curves or certify all upstream processing.
 
+For the [6 December Figure 2 cohort statement](../../records/figure-reviews/figure-02/2026-12-06-afternoon-cohort-check.md), run `python -m scripts.reviews.check_figure2_cohort_claim` from Analysis with the project interpreter. It reads the claim and lock digest from the review, verifies the roster and inclusion table, and counts distinct recording IDs and fish–assay pairs. A contradiction or insufficient evidence returns a nonzero exit code. For a panel-specific denominator, inspect the saved contribution table and the eligibility of the individual statistic. For an independent check, give a fresh reviewer the scientific question and project entry point, withhold the expected counts, and compare the resulting evidence chains.
+
+For the December Delay analyses, resolve learner definitions in the [learning notes](../paper/figures/figure-03/learning-notes.md). For vigor compare matched days within series. Leave-one-day ranges describe sensitivity. For classification compare assessable identities, disagreements among common fish and controls lost by requiring both phases. In these analyses reduced movement can change measurement opportunity. Missing responses cannot date extinction.
+
 ## Output-review checklist
+
+Start with the exact claim and the version that produced it. Use [local evidence checks](#local-evidence-checks) where their scope matches. Otherwise follow [evidence review](../../.agents/skills/evidence-review/SKILL.md) with the actual source records. Preserve failed checks and the distinction between observed and inferred results.
+
+For outputs of the project pipeline:
 
 1. Read the pipeline run ledger in `Metadata/` to see config, selected IDs,
    skips, failures, and generated figures.
@@ -102,8 +110,6 @@ The additional Delay checks are read-only and version-specific. Stillness counts
 Apply this check before reporting results in every analysis chat, including a brief answer, a new analysis and a manuscript handoff. Identify the claim and locate its exact saved result row, output version, input identities and measure or comparator. Check units, biological replication, cohort and relevant scope against Methods and the applicable scientific selection. Recompute the quantity or cross-check a separate saved record when feasible. Check claims about execution against the recorded run ledger, diagnostics or audit output. Report the producer, command and environment to the extent recorded. A reproduction recipe alone establishes only how to run the work.
 
 Return each statement with its source, scientific status and finding (supported, contradicted, or insufficient evidence). Identify the specific missing record or mismatch. Use existing manifests and exact recovery. Refit or rerun only when separately requested. Routine figure display follows its scoped route.
-
-For the [6 December Figure 2 cohort statement](../../records/figure-reviews/figure-02/2026-12-06-afternoon-cohort-check.md), run `python -m scripts.reviews.check_figure2_cohort_claim` from Analysis with the project interpreter. It reads the claim and lock digest from the review, verifies the roster and inclusion table, and counts distinct recording IDs and fish–assay pairs. A contradiction or insufficient evidence returns a nonzero exit code. For a panel-specific denominator, inspect the saved contribution table and the eligibility of the individual statistic. For an independent check, give a fresh reviewer the scientific question and project entry point, withhold the expected counts, and compare the resulting evidence chains.
 
 For filename examples and the directory table, see the [directory contract](#directory-contract). The exact recipe-bearing suffix
 is intentionally variable and should be read from the marker rather than

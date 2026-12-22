@@ -28,7 +28,7 @@ from classical_conditioning.external_artifacts import resolve_artifact
 from classical_conditioning.artifacts import sha256_file
 
 ROOT = next(p for p in Path(__file__).resolve().parents if (p/'pyproject.toml').is_file() and (p/'src/classical_conditioning').is_dir())
-PROJECT = Path(r'F:\Digested Data\all3sTrace-full-v1')
+PROJECT = Path(r'F:\Analysis + Paper\Processed Data\all3sTrace-full-v1')
 BASE = Path(r'J:\ClassicalConditioning Outputs\current\reviews\figure-02-3strace')
 OUT = Path(r'J:\ClassicalConditioning Outputs\current\reviews\figures-03-04-3strace-20261020')
 METRIC = 'legacy_distal_angular_speed'

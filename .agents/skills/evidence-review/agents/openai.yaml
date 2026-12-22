@@ -1,6 +1,6 @@
 interface:
   display_name: "Evidence Review"
-  short_description: "Verify research claims against saved results and runs"
+  short_description: "Check claims and run evidence for familiar or new results"
   default_prompt: "Check this result and its execution record using $evidence-review."
 
 policy:

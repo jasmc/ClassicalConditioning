@@ -1,0 +1,49 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -7 +7 @@
+-- The author wants one working copy on this PC. Use F:\Analysis + Paper\Digested Data for processed projects and F:\Analysis + Paper for current figure and maintenance packages. Verify current work and its required dependencies before retiring a source. Old-only material on JOAQUIM remains pending review. Use the [storage procedure](docs/project-maintenance/storage.md) and its PC activation manifest.
++- The author wants one working copy on this PC. Use F:\Analysis + Paper\Processed Data for numerical outputs, F:\Analysis + Paper\Paper Figures\Workspace for figure packages, and F:\Analysis + Paper\Paper Figures for browsing the selected figures. Use the [storage procedure](docs/project-maintenance/storage.md) and the [current folder roles](docs/project-maintenance/structure.md#routing-generated-outputs). Verify the retained files and readers before retiring a source. Old-only material on JOAQUIM remains pending review.
+@@ -11,0 +12 @@
++- Keep distinct analysis ideas and substantive comparisons in the owning [Markdown comparison log](docs/project-maintenance/analysis-and-paper.md#markdown-comparison-log) before handoff.
+--- a/.agents/skills/scientific-analysis/SKILL.md
++++ b/.agents/skills/scientific-analysis/SKILL.md
+@@ -3 +3 @@
+-description: Explore conditioning data, compare methods or thresholds, and test sensitivity to eligibility or missingness. Excludes simple lookups and presentation edits.
++description: Investigate unexpected or suspicious results, explore conditioning data, compare methods or thresholds, and test sensitivity to eligibility or missingness. Excludes simple lookups and presentation edits.
+@@ -14 +14,5 @@
+-Return a recommendation with counterevidence. The author decides contested exclusions, scientific interpretation, adoption, downstream labels, freeze and publication.
++For surprising results, including convenient ones, preserve the original and state the discrepancy before adjusting anything. Reproduce the smallest affected case alongside an unaffected comparison. Trace matched IDs and missing values through accessible inputs, transformations and decisions to the first divergence. Predict what one proposed cause would change, vary it alone and check the prediction. For unequal repeated observations, compare pooled and equal-fish weighting when relevant and name the quantity each estimates. Separate a localized discrepancy from its cause. Report unresolved explanations and any inaccessible steps. Never tune toward the expected biology.
++
++Before handoff, add or update the entry for a distinct analysis idea or substantive comparison using the [Markdown comparison log](../../../docs/project-maintenance/analysis-and-paper.md#markdown-comparison-log).
++
++Return a recommendation with counterevidence. In consequential answers briefly disclose which choices you inherited (cite the decision), which you made or tested (why and with what effect), and what still needs the author. Flag post hoc choices. Skip this summary for routine lookups. The author decides contested exclusions, scientific interpretation, adoption, downstream labels, freeze and publication.
+--- a/scripts/reviews/publication_hook.py
++++ b/scripts/reviews/publication_hook.py
+@@ -37 +37,3 @@
+-    for folder in (EXPORT, STUDY):
++    for folder in (EXPORT, pc_destination(STUDY)):
++        if folder is None:
++            continue
+--- a/docs/project-maintenance/analysis-and-paper.md
++++ b/docs/project-maintenance/analysis-and-paper.md
+@@ -6 +6 @@
+-`ClassicalConditioningPaper` owns manuscript text, bibliography and the LaTeX
++`Manuscript` owns manuscript text, bibliography and the LaTeX
+@@ -36 +36 @@
+-| Explore or compare alternatives | Apply [scientific-analysis](../../.agents/skills/scientific-analysis/SKILL.md) automatically. Run reversible comparisons within the request independently. No approval round for routine investigation. |
++| Explore or compare alternatives | Apply [scientific-analysis](../../.agents/skills/scientific-analysis/SKILL.md) automatically. Run reversible comparisons within the request independently. No approval round for routine investigation. Record substantive alternatives in the [Markdown comparison log](#markdown-comparison-log). |
+@@ -46 +46 @@
+-| Maintain the repository | Start with the [rules map](rules.md) and follow the owning procedure. Keep open implementation work in its numbered plan or, for learner analysis, in the [Figure 3 learning notes](../paper/figures/figure-03/learning-notes.md). Record workstream progress in the implementation index. Keep other author notes in to_implement.md and Plans/extra/, dated evidence in records or its designated SSD home. |
++| Maintain the repository | Start with the [rules map](rules.md) and the [current folder roles](structure.md#routing-generated-outputs). For Archive and rollback reviews follow [maintenance retention](structure.md#maintenance-retention). Independent audits can run in parallel. Use one writer for shared route publication and the approved filesystem batch. Keep open implementation work in its owning plan and record progress in the implementation index. |
+@@ -48,0 +49,8 @@
++
++## Markdown comparison log
++
++When work produces a distinct analysis idea or a meaningful comparison the author may revisit, add a short entry to the owning Markdown before closing the task. This applies to a concrete proposal discussed in chat as well as an approach tested or run. A different question, outcome, window, cohort rule, estimator or interpretation can merit an entry. Routine edits, unchanged reruns, layout changes, exports and file moves stay in their existing records.
++
++Use one existing methods note or plan for the topic. For Figures 2â€“4, append under [Figure 2 version legends](../../Plans/03.2_FIGURE_2_PANEL_METHODS.md#version-legends), [Figure 3 version legends](../paper/figures/figure-03/learning-notes.md#version-legends) or [Figure 4 version legends](../paper/figures/figure-04/version-legends.md). For another scope, add a section to its existing plan or study notes at the first qualifying comparison. Use one entry per distinct comparison and link multiple outputs there when they answer the same question.
++
++Use a date and short title, plus the saved version ID if one exists. Record the question and comparator, what changed and why, the finding or open question, and the main limitation. Link the matching method, legend, run record or other saved evidence. Mark ideas as **proposed**, analyses with verified execution as **run**, and missing or unsupported evidence as **unverified**. When the same idea advances, add its dated evidence to the same entry. Preserve earlier findings and disagreements. Author decisions and exact release legends retain their existing homes.
+@@ -100 +108 @@
+-When the author asks to start fresh or prepare a handoff after a long discussion, give them a short, paste-ready brief: the goal, decisions and their sources, verified work, open questions and the next action. Include any uncommitted work the next chat needs to preserve. Carry forward triggered review findings. When revising a handoff, recheck destinations for the next run against the current host storage record and [output routing table](structure.md#routing-generated-outputs). Date earlier paths and verification results and identify the revision they cover. Before describing a processed output as current, match its inputs and producer to the [applicable scientific decision](../paper/decisions.md). If that evidence is missing, carry the lineage check forward as open work.
++When the author asks to start fresh or prepare a handoff after a long discussion, give them a short, paste-ready brief: the goal, decisions and their sources, verified work, open questions and the next action. Include any uncommitted work the next chat needs to preserve. Carry forward triggered review findings and link any relevant [Markdown comparison entries](#markdown-comparison-log). When revising a handoff, recheck destinations for the next run against the current host storage record and [output routing table](structure.md#routing-generated-outputs). Date earlier paths and verification results and identify the revision they cover. Before describing a processed output as current, match its inputs and producer to the [applicable scientific decision](../paper/decisions.md). If that evidence is missing, carry the lineage check forward as open work.

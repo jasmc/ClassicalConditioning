@@ -1,15 +1,15 @@
 # Review library
 
-The [Delay inventory publication pilot](<F:/Analysis + Paper/ClassicalConditioning Outputs/shared/studies/delay-inventory-publication-20261206-v1/study.html>) opens the offline study. Its editable Markdown and publication manifest are linked at the foot of the page. The [companion numerical export](<F:/Analysis + Paper/Digested Data/paper-behavioral-reanalysis/delay-inventory-export-20261206-v1/status-counts.csv>) reports recording counts by processing status for the pinned inventory.
+The [Delay inventory publication pilot](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Shared%20Studies/studies/delay-inventory-publication-20261206-v1/study.html>) opens the offline study. Its editable Markdown and publication manifest are linked at the foot of the page. The [companion numerical export](<F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis/delay-inventory-export-20261206-v1/status-counts.csv>) reports recording counts by processing status for the pinned inventory.
 
-Open [the SSD review library](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html>)
-or its [Markdown index](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/REVIEW-LIBRARY.md>).
+Open [the review library](<../../../../Paper Figures/Workspace/START-HERE.html>)
+or its [Markdown index](<../../../../Paper Figures/Workspace/REVIEW-LIBRARY.md>).
 The **Current panels** links on the landing page open Figures 1–4. Each panel row
 links the selected artwork and its matching legend, the accepted scientific
 record for that scope, and any mapped active comparison. A full assembly link
 means the panel is shown in that assembly. The table identifies proposed panels
 with missing artwork and scopes awaiting scientific selection. Link directly to
-a row with an anchor such as `figures/figure-02/INDEX.html#current-panel-g`.
+a row with an anchor such as `Figures/figure-02/INDEX.html#current-panel-g`.
 Open **Browse saved versions and frozen artwork** for earlier versions, saved
 families and their original identifiers. The legacy 59-fish Figure 4 family
 expands on demand. Shared discussions and file accounting follow the figures.
@@ -67,20 +67,20 @@ navigation refresh or artwork regeneration.
 Storage and revision ownership follow [the artifact policy](../../project-maintenance/review-artifacts.md).
 
 <a id="figure-2-g"></a>
-Figure 2 G: [guide and alternatives](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html#figure-2-g>).
+Figure 2 G: [guide and alternatives](<../../../../Paper Figures/Workspace/START-HERE.html#figure-2-g>).
 
 <a id="figure-2-h"></a>
-Figure 2 H: [sources and alternatives](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html#figure-2-h>).
+Figure 2 H: [sources and alternatives](<../../../../Paper Figures/Workspace/START-HERE.html#figure-2-h>).
 
 <a id="figure-2-i"></a>
-Figure 2 I: [sources and alternatives](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html#figure-2-i>).
+Figure 2 I: [sources and alternatives](<../../../../Paper Figures/Workspace/START-HERE.html#figure-2-i>).
 
 <a id="figure-3"></a>
-Open the [Delay learner-candidate comparison and all-fish viewer](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/studies/learning-performance/delay-comparison-20261207-v2/study.html>) for the early-Test and training-corroborated fractions.
+Open the [Delay learner-candidate comparison and all-fish viewer](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/delay-comparison-20261207-v2/study.html>) for the early-Test and training-corroborated fractions.
 
-Figure 3: [7 December Delay event-window draft](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/preview.html>),
-[5 December Delay draft](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html>)
-and [retained explanations and discussions](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html#figure-3>).
+Figure 3: [7 December Delay event-window draft](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/preview.html>),
+[5 December Delay draft](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html>)
+and [retained explanations and discussions](<../../../../Paper Figures/Workspace/START-HERE.html#figure-3>).
 
 <a id="figure-4"></a>
-Figure 4: [discussion and approaches](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/START-HERE.html#figure-4>).
+Figure 4: [discussion and approaches](<../../../../Paper Figures/Workspace/START-HERE.html#figure-4>).

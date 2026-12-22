@@ -14,6 +14,7 @@ os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
 sys.path.insert(0,str(_COMMAND_REPOSITORY/'src'))
 from threadpoolctl import threadpool_limits
 from classical_conditioning.analysis.inference.panel_g_technical import run_technical_followup
+from classical_conditioning.external_artifacts import relocated_external_directory, resolve_artifact
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
@@ -21,5 +22,10 @@ if __name__=='__main__':
     parser.add_argument('--output-dir',type=Path,required=True)
     args=parser.parse_args()
     namespace=Path('/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/versions/figure2-G-independent-review')
-    if not args.output_dir.resolve().is_relative_to(namespace):raise ValueError('Use the dedicated external G namespace')
-    with threadpool_limits(1):run_technical_followup(args.parent,args.output_dir)
+    namespace = relocated_external_directory(namespace, for_write=True).resolve()
+    output = relocated_external_directory(args.output_dir, for_write=True).resolve()
+    if not output.is_relative_to(namespace):
+        raise ValueError(f'Use the dedicated external G namespace at {namespace}')
+    parent = resolve_artifact(args.parent / "artifact-manifest.json").parent
+    with threadpool_limits(1):
+        run_technical_followup(parent, output)

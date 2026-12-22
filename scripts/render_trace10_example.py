@@ -27,7 +27,7 @@ from classical_conditioning.figures.theme import apply_theme,style_axes
 from classical_conditioning.figures.layout_frames import load_policy
 
 FISH='20230307_04'
-PROJECT=Path(r'F:\Digested Data\all10sTrace-full-v1')
+PROJECT=Path(r'F:\Analysis + Paper\Processed Data\all10sTrace-full-v1')
 OUT=Path('J:/ClassicalConditioning Outputs/current/reviews/figure-01-10strace-example-20261019')
 SCOPE=REPO/'docs/paper/figures/figure-01/10strace-example/current-state.json'
 PARENT=REPO/'docs/paper/figures/figure-01/current-state.json'

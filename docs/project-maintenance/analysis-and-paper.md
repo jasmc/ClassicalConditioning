@@ -3,7 +3,7 @@
 Use **Analysis + Paper** in the Codex desktop app on either computer.
 `ClassicalConditioning` owns analyses, scientific decisions and scoped figure
 selections. That checkout may be named `Analysis` on another computer.
-`ClassicalConditioningPaper` owns manuscript text, bibliography and the LaTeX
+`Manuscript` owns manuscript text, bibliography and the LaTeX
 build. Each repository has its own branches and commits.
 
 ## AI workflow
@@ -33,19 +33,28 @@ flowchart TD
 
 | Request | Start here |
 |---|---|
-| Explore or compare alternatives | Apply [scientific-analysis](../../.agents/skills/scientific-analysis/SKILL.md) automatically. Run reversible comparisons within the request independently. No approval round for routine investigation. |
+| Explore or compare alternatives | Apply [scientific-analysis](../../.agents/skills/scientific-analysis/SKILL.md) automatically. Run reversible comparisons within the request independently. No approval round for routine investigation. Record substantive alternatives in the [Markdown comparison log](#markdown-comparison-log). |
 | Execute an analysis | Follow [running analysis](../running-analysis/README.md) with the locked environment. Authenticate inputs, isolate versions and retain the producer record including failed fits. |
 | Explain or check a claim | Apply [evidence-review](../../.agents/skills/evidence-review/SKILL.md) automatically. Check [Methods](../paper/methods/README.md), [decisions](../paper/decisions.md) and the specific producer. |
 | Challenge a conclusion | Use [scientific critique](../running-analysis/candidates/scientific-review/SKILL.md) and independent review below. |
 | Investigate prior work | Use [literature review](../running-analysis/candidates/literature-review/SKILL.md) to check the precise proposition and contrary evidence. |
 | Resume work | Recover the question, alternatives tried, decisions, contrary evidence, unresolved discrepancies and uncommitted changes from the [handoff](#fresh-chat-handoff) and owning records. |
+| Review a figure or panel | Apply the [six review levels](../../.agents/skills/paper-figures/SKILL.md#comprehensive-figure-and-panel-reviews) to comprehensive reviews. For a narrow question check the affected components and relationships. |
 | Show or change a figure | Use [paper-figures](../../.agents/skills/paper-figures/SKILL.md) and the [figure task routes](../paper/figures/shared/iteration-workflow.md#task-routes). Resolve scientific approval from the exact scoped selection and current artwork from the scoped presentation state. |
 | Save material to study, review or discuss later | Use the [panel's study and discussion folder](review-artifacts.md#panel-study-and-discussion-folders). Group related reading by topic, with a short index that links to the evidence and any active implementation plan. |
 | Save a substantial study or analysis comparison | Use [analysis-review-guide](../../.agents/skills/analysis-review-guide/SKILL.md) and the [study policy](review-artifacts.md). A quick explanation can stay in chat. |
 | Write or review manuscript text | Read the Paper checkout’s root `AGENTS.md`. Follow `main.tex` to the active section and bibliography. Use the evidence trail below for scientific statements. |
-| Maintain the repository | Start with the [rules map](rules.md) and follow the owning procedure. Keep open implementation work in its numbered plan or, for learner analysis, in the [Figure 3 learning notes](../paper/figures/figure-03/learning-notes.md). Record workstream progress in the implementation index. Keep other author notes in to_implement.md and Plans/extra/, dated evidence in records or its designated SSD home. |
+| Maintain the repository | Start with the [rules map](rules.md) and the [current folder roles](structure.md#routing-generated-outputs). For Archive and rollback reviews follow [maintenance retention](structure.md#maintenance-retention). Independent audits can run in parallel. Use one writer for shared route publication and the approved filesystem batch. Keep open implementation work in its owning plan and record progress in the implementation index. |
 
 Use both active skills when an investigation includes claims. Reuse verified evidence within the task. For a scientific inference or external precedent, name the relevant review and briefly explain why it helps. Apply the review directly when in scope. Suggest an optional follow-up only if it would change a decision. The critique and literature guides remain linked procedures outside skill discovery. A cosmetic edit alone needs neither. Personal communication preferences belong in the local profile. Defer manuscript automation until the author decides the relevant figures.
+
+## Markdown comparison log
+
+When work produces a distinct analysis idea or a meaningful comparison the author may revisit, add a short entry to the owning Markdown before closing the task. This applies to a concrete proposal discussed in chat as well as an approach tested or run. A different question, outcome, window, cohort rule, estimator or interpretation can merit an entry. Routine edits, unchanged reruns, layout changes, exports and file moves stay in their existing records.
+
+Use one existing methods note or plan for the topic. For Figures 2â€“4, append under [Figure 2 version legends](../../Plans/03.2_FIGURE_2_PANEL_METHODS.md#version-legends), [Figure 3 version legends](../paper/figures/figure-03/learning-notes.md#version-legends) or [Figure 4 version legends](../paper/figures/figure-04/version-legends.md). For another scope, add a section to its existing plan or study notes at the first qualifying comparison. Use one entry per distinct comparison and link multiple outputs there when they answer the same question.
+
+Use a date and short title, plus the saved version ID if one exists. Record the question and comparator, what changed and why, the finding or open question, and the main limitation. Link the matching method, legend, run record or other saved evidence. Mark ideas as **proposed**, analyses with verified execution as **run**, and missing or unsupported evidence as **unverified**. When the same idea advances, add its dated evidence to the same entry. Preserve earlier findings and disagreements. Author decisions and exact release legends retain their existing homes.
 
 ## Delegation and verification
 
@@ -53,9 +62,11 @@ Use both active skills when an investigation includes claims. Reuse verified evi
 - Assign one writer to each shared change. Others can investigate in parallel. The writer integrates their findings and publishes once the inputs and publishing code are stable.
 - Verify through the reader's normal entry point. Follow a figure link and check the selected panel and legend, or open a backup with the intended recovery tool and verify the restored bytes.
 
-Invoke `$self-improvement` for a retrospective on a task or selected chats.
+When a recurring problem, a missed safeguard or a repeatable success warrants a retrospective, finish the immediate task and suggest `$self-improvement` once. Name the concrete evidence and what a replay could prevent or preserve. Skip isolated preferences, routine successes and repeated reminders without new evidence. If the author already requested a retrospective, perform it directly for the named scope.
 
-When the author repeats a correction or a check misses a real problem, replay the failure and a known-good case. Change the owning instructions only if they miss the failure or reject the good case, then rerun both. For a broader rule, define success from the evidence and test an independent example that was not used to design the change. Report what we learned, what changed and what remains open.
+A suggestion does not start a separate review or authorize persistent changes. Keep the required replay below. Implement changes only when requested.
+
+When the author repeats a correction or a check misses a real problem, replay the failure and a known-good case. When authorized, change the owning instructions only if they miss the failure or reject the good case, then rerun both. For a broader rule, define success from the evidence and test an independent example that was not used to design the change. Report what we learned, what changed and what remains open.
 
 The four dormant
 drafts under Paper’s `Helpers/Agent_Prompts/` cover figure and claim tracing
@@ -95,9 +106,9 @@ Before adding a skill, test repeated cases against a single-agent baseline, incl
 
 ## Fresh-chat handoff
 
-The PC landing page links the folder tree, frozen Figure 1 F/G/H source, two historical Figure 2 Delay previews and the editable Delay inventory study. Choose the [output owner](structure.md#routing-generated-outputs) before creating a folder. The Codex project hook configuration calls the advisory [receipt checker](../../scripts/reviews/publication_hook.py). It handles the named inventory study and export, verifies a committed digest for the initiating session, and reports a missing receipt at close. The Delay expression summary records its new manifest directly. Other producers use their publication manifest and the receipt skill. Codex requires review and trust of the installed project hook in its own client.
+Choose the [output owner](structure.md#routing-generated-outputs) before creating a folder. The advisory [receipt checker](../../scripts/reviews/publication_hook.py) reconciles only supported publications for the initiating session. Codex requires review and trust of the installed project hook in its own client. Follow the [receipt procedure](../../.agents/skills/chat-artifact-review/SKILL.md) even when hooks are unavailable.
 
-When the author asks to start fresh or prepare a handoff after a long discussion, give them a short, paste-ready brief: the goal, decisions and their sources, verified work, open questions and the next action. Include any uncommitted work the next chat needs to preserve. Carry forward triggered review findings. When revising a handoff, recheck destinations for the next run against the current host storage record and [output routing table](structure.md#routing-generated-outputs). Date earlier paths and verification results and identify the revision they cover. Before describing a processed output as current, match its inputs and producer to the [applicable scientific decision](../paper/decisions.md). If that evidence is missing, carry the lineage check forward as open work.
+When the author asks to start fresh or prepare a handoff after a long discussion, give them a short, paste-ready brief: the goal, decisions and their sources, verified work, open questions and the next action. Include any uncommitted work the next chat needs to preserve. Carry forward triggered review findings and link any relevant [Markdown comparison entries](#markdown-comparison-log). When revising a handoff, recheck destinations for the next run against the current host storage record and [output routing table](structure.md#routing-generated-outputs). Date earlier paths and verification results and identify the revision they cover. Before describing a processed output as current, match its inputs and producer to the [applicable scientific decision](../paper/decisions.md). If that evidence is missing, carry the lineage check forward as open work.
 
 ## Resume on the other computer
 
@@ -133,7 +144,7 @@ Before delivering a new or changed scientific claim, trace the stated value, pan
 
 | Capability | Local implementation and limits |
 |---|---|
-| Check a reported claim against what ran | The [output-review checklist](../running-analysis/outputs-and-provenance.md#output-review-checklist) includes the executable Figure 2 cohort check. It verifies the pinned files and independently counts the units. The SessionStart callback points to this checklist when hooks are enabled. Other claims require an explicit comparison with the saved evidence. |
+| Check a reported claim against what ran | Use the [output-review checklist](../running-analysis/outputs-and-provenance.md#output-review-checklist) and trace the claim to its source. Verify the computation independently when feasible. Startup reminders are optional. |
 | Obtain independent scientific review | Codex can open a fresh review with the question and project location. The [Figure 2 record](../../records/figure-reviews/figure-02/2026-12-06-afternoon-cohort-check.md) documents a real trial. The primary agent selects consequential questions for review, integrates discrepancies and leaves author decisions pending. |
 | Trace a versioned artifact | Scoped selections, matched artwork and legends, manifests, hashes and the SSD browser support exact-version lookup. Report producer, inputs, execution and environment to the extent recorded. Historical coverage varies. [Project provenance](../running-analysis/outputs-and-provenance.md) · [Claude Science artifacts](https://claude.com/docs/claude-science/artifacts) |
 | Check a literature citation | For a named citation, match the bibliography entry to the DOI or PMID, inspect the primary paper and identify the passage or result supporting the wording. Flag inaccessible evidence or a mismatch. Apply this during research whenever a recommendation relies on literature. A dedicated literature connector remains an optional trial on a real question. [Claude Science connectors](https://claude.com/docs/claude-science/connectors-and-skills) |

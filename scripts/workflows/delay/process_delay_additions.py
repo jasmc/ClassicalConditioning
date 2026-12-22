@@ -42,7 +42,7 @@ def main() -> None:
     args = parser.parse_args()
     report = json.loads(args.discovery.read_text(encoding="utf-8"))
     project = Path(report["current_project"]).resolve()
-    if project != Path(r"F:\Digested Data\allDelay-full-v1").resolve():
+    if project != Path(r"F:\Analysis + Paper\Processed Data\allDelay-full-v1").resolve():
         raise ValueError("This run is restricted to the author's existing Delay project")
     prefix = project / "Metadata" / args.run_id
     rows = report["fish"]

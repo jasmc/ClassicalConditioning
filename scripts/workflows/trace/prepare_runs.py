@@ -190,7 +190,7 @@ def prepare(raw: Path, digested: Path, config_dir: Path, *, allow_incomplete: bo
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw-dir", type=Path, default=Path(r"J:\Raw Data\all3sTtrace"))
-    parser.add_argument("--digested-dir", type=Path, default=Path(r"F:\Digested Data"))
+    parser.add_argument("--digested-dir", type=Path, default=Path(r"F:\Analysis + Paper\Processed Data"))
     parser.add_argument("--config-dir", type=Path, default=_COMMAND_REPOSITORY / "configs")
     parser.add_argument("--audit-dir", type=Path, help="Preflight evidence destination; defaults to records/scientific-evidence/audits beside configs")
     parser.add_argument("--allow-incomplete", action="store_true",

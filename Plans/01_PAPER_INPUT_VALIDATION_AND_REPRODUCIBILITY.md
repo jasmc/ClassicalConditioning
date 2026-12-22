@@ -29,7 +29,7 @@ The [reported-vigor lock](../docs/paper/decisions.md#within-bout-angular-vigor-o
 
 Use the [capture-clock audit](../records/scientific-evidence/audits/2026-12-03-native-capture-clock.md),
 [raw-boundary replay](../records/scientific-evidence/audits/2026-12-03-native-raw-bouts.md),
-[matched angle study](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/studies/2026-12-03-step2-tail-angle-vigor/study.html>)
+[matched angle study](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-01/panels-f-g-h/studies/2026-12-03-step2-tail-angle-vigor/study.html>)
 and [Figure 2 working methods](../docs/paper/figures/figure-02/current-methods.md).
 
 The matched angle study keeps its editable Markdown and saved replay scripts

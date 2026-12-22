@@ -11,7 +11,7 @@ not an active presentation or scientific selection.
 
 - [Figure 1 snapshot](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/offline-layout-20261015/figure-01.html>)
   and its matching editable SVG, legend, state snapshot and manifest share that folder.
-- [Figure 2 snapshot](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/offline-layout-20261015/figure-02.html>)
+- [Figure 2 snapshot](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Scientific%20Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/offline-layout-20261015/figure-02.html>)
   retains the same five source roles. Its historical C/F/I placeholders are preserved.
 - Exact duplicate frozen SVGs reuse their existing SSD source homes. Dated selection
   and freeze-record copies remain in each figure's archive sources.

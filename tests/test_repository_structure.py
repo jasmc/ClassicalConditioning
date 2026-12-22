@@ -56,6 +56,28 @@ class StructureChecks(unittest.TestCase):
         self.assertEqual(report['issues'], [])
         self.assertEqual(report['external_verification'], 'not-requested')
 
+    def test_file_urls_split_before_decoding_and_check_targets_and_headings(self):
+        target = self.repo / 'docs/paper/A + B #1 (50%) %23 café.md'
+        target.write_text('# Read here\n', encoding='utf-8')
+        guide = self.repo / 'README.md'
+        uri = target.as_uri()
+        for link in (uri, uri.replace('%2B', '+'), uri.replace('file:///', 'file://localhost/')):
+            guide.write_text(f'[Read](<{link}#read%2Dhere>)')
+            self.assertEqual(structure.check(self.repo)['issues'], [])
+        guide.write_text(f'[Read](<{uri}#absent>)')
+        self.assertIn('Broken heading link:', structure.check(self.repo)['issues'][0])
+        guide.write_text(f'[Read](<{uri}.missing>)')
+        self.assertIn('Broken active link:', structure.check(self.repo)['issues'][0])
+
+    def test_windows_file_url_preserves_drive_plus_and_literal_delimiters(self):
+        self.assertEqual(structure.link_parts('file:///F:/A%20%2B%20B/+%23%25.md#abc'),
+                         ('F:/A + B/+#%.md', 'abc'))
+        self.assertEqual(structure.link_parts('FILE:///C%3A/a%20b/?view=1'), ('C:/a b/', ''))
+        self.assertEqual(structure.link_parts('../x%23y.md#part'), ('../x#y.md', 'part'))
+        for link in ('file:relative', 'file://other/F:/guide.md', 'file:///F:/%00.md'):
+            (self.repo / 'README.md').write_text(f'[Read](<{link}>)')
+            self.assertIn('Invalid active link:', structure.check(self.repo)['issues'][0])
+
     def test_relocated_checkout_checks_local_science_and_draft_bytes(self):
         old = '/old/work/ClassicalConditioning'
         policy_path = self.repo/'docs/project-maintenance/structure-policy.json'

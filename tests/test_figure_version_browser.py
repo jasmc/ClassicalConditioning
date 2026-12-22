@@ -221,7 +221,7 @@ class FigureVersions(unittest.TestCase):
         saved=self.scope/'recovered.svg';saved.write_bytes(SVG)
         original=[dict(id='retained',source=dict(path='old.svg',sha256=sha(SVG)),legend={})]
         transitions=[dict(kind='source',path='old.svg',sha256=sha(SVG),recovered_path=str(saved))]
-        with patch.dict(os.environ, {'CLASSICAL_CONDITIONING_JOAQUIM_ROOT': self.temp.name}):
+        with patch('os.environ', dict(os.environ, CLASSICAL_CONDITIONING_JOAQUIM_ROOT=self.temp.name)):
             updated,_=reconcile_version_bindings(original,transitions,repo=self.repo)
             logical=updated[0]['source']['recovered_path']
             self.assertTrue(logical.startswith('/Volumes/JOAQUIM/'))

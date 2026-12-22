@@ -11,7 +11,7 @@ from classical_conditioning.intake import RecordingSources, intake_recording
 from classical_conditioning.pc_working_storage import PC_VOLUME_GUID, _volume_guid
 from classical_conditioning.protected_storage import RAW_VOLUME
 
-BASE = Path("F:/Analysis + Paper/Digested Data/paper-behavioral-reanalysis")
+BASE = Path("F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis")
 OLD = BASE / "mk801-delay-fixed3s-20261206-v1"
 MIRROR = BASE / "mk801-raw-triplet-reanalysis-20261206-v1"
 RUN = BASE / "mk801-direct-D-45-20261206-v1"

@@ -14,6 +14,48 @@ class FolderPublicationTests(unittest.TestCase):
         context = hook.handle(event)['hookSpecificOutput']['additionalContext']
         self.assertIn('docs/running-analysis/outputs-and-provenance.md', context)
 
+    def test_scientific_routes_work_without_startup(self):
+        root = Path(__file__).resolve().parents[1]
+        entry = (root / "AGENTS.md").read_text(encoding="utf-8")
+        for skill in ("scientific-analysis", "evidence-review"):
+            route = f".agents/skills/{skill}/SKILL.md"
+            self.assertIn(f"]({route})", entry)
+            guide = (root / route).read_text(encoding="utf-8")
+            self.assertIn(f"name: {skill}\n", guide)
+            config = (root / route).parent / "agents/openai.yaml"
+            self.assertIn("allow_implicit_invocation: true", config.read_text(encoding="utf-8"))
+            self.assertNotRegex(guide, r"(?i)figure[- ]?\d|learner_pilot|December Delay|03\.1_FIGURE")
+        self.assertIn("outputs-and-provenance.md#output-review-checklist", entry)
+
+    def test_retrospective_is_suggested_without_automatic_invocation(self):
+        root = Path(__file__).resolve().parents[1]
+        entry = (root / "AGENTS.md").read_text(encoding="utf-8")
+        skill = root / ".agents/skills/self-improvement"
+        self.assertIn("suggest [self-improvement](.agents/skills/self-improvement/SKILL.md)", entry)
+        self.assertTrue((skill / "SKILL.md").is_file())
+        policy = (skill / "agents/openai.yaml").read_text(encoding="utf-8")
+        self.assertIn("allow_implicit_invocation: false", policy)
+
+    def test_comprehensive_review_routes_cover_each_level(self):
+        root = Path(__file__).resolve().parents[1]
+        route = ".agents/skills/paper-figures/SKILL.md"
+        for owner in ("AGENTS.md", "docs/project-maintenance/analysis-and-paper.md"):
+            self.assertIn(route + "#comprehensive-figure-and-panel-reviews",
+                          (root / owner).read_text(encoding="utf-8"))
+        guide = (root / route).read_text(encoding="utf-8")
+        section = guide.split("## Comprehensive figure and panel reviews\n", 1)[1]
+        levels = [line.split("|")[1].strip() for line in section.splitlines()
+                  if line.startswith("| ") and not line.startswith("| Level |")]
+        self.assertCountEqual(levels, ["Semantic", "Scientific", "Plot", "Graphical",
+                                      "Compositional", "Provenance"])
+
+    def test_startup_is_independent_of_study_and_producer(self):
+        msg = hook.handle(dict(hook_event_name="SessionStart", session_id="fresh"))
+        context = msg["hookSpecificOutput"]["additionalContext"]
+        self.assertNotRegex(context, r"(?i)figure[- ]?\d|delay|learner_pilot|scripts\.")
+        for item in ("structure.md", "receipt", "session ID"):
+            self.assertIn(item, context)
+
     def test_recovered_receipt_at_physical_path_survives_cutover_retry(self):
         from scripts.reviews import delay_inventory_publication as publication
 

@@ -13,6 +13,9 @@ from tempfile import TemporaryDirectory
 import numpy as np
 import pandas as pd
 
+from classical_conditioning.external_artifacts import pc_read_path
+from classical_conditioning.pc_working_storage import canonical_pc_reference, recorded_input_hash
+
 
 SHARD = "delay-cs-us-event-window-shard-20261207-v1"
 MOVEMENT = "figure3-delay-early-test-candidate-v2"
@@ -34,7 +37,7 @@ def authenticate(data):
     inputs = {}
 
     def bind(path, expected=None):
-        path = Path(path)
+        path = pc_read_path(canonical_pc_reference(path))
         actual = digest(path)
         if expected is not None and actual != expected:
             raise ValueError(f"Digest mismatch: {path}")
@@ -78,7 +81,7 @@ def authenticate(data):
         manifest = record(data / folder / "run.json")
         for name, value in manifest["sha256"].items():
             bind(name, value)
-        if manifest["sha256"][str((data / SHARD / "input-provenance.json").resolve())] != replay["verified_shard_sha256"]:
+        if recorded_input_hash(manifest["sha256"], data / SHARD / "input-provenance.json") != replay["verified_shard_sha256"]:
             raise ValueError("Joint pilot input generation mismatch")
     return inputs, replay
 
@@ -318,4 +321,4 @@ if __name__ == "__main__":
     parser.add_argument("--data", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    run(args.data.resolve(), args.output.resolve())
+    run(canonical_pc_reference(args.data.resolve()), canonical_pc_reference(args.output.resolve()))

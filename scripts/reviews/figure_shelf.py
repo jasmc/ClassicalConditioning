@@ -4,10 +4,12 @@ import json
 import re
 from pathlib import Path
 
+OUTPUTS = Path("/Volumes/JOAQUIM/ClassicalConditioning Outputs")
+
 
 def guide(outputs, number, raw, bind=None):
     root = Path(outputs)
-    path = root / 'review-library' / f'guide-{number:02}.json'
+    path = root/browser_path(root,'review-library') / f'guide-{number:02}.json'
     if not path.exists():
         return raw
     data = path.read_bytes()
@@ -56,3 +58,14 @@ def retire_versions(raw,packages):
  page=re.sub(pattern,update,page,flags=re.S)
  page=re.sub(r'<li(?:\s[^>]*)?>.*?</li>',lambda m:'' if any(name in m[0] for name in names) else m[0],page,flags=re.S)
  return page.encode()
+
+
+def browser_path(outputs, relative):
+    '''Translate logical navigation paths only in a migrated workspace.'''
+    if not (Path(outputs) / 'Review Library').is_dir():
+        return relative
+    member, sep, tail = relative.partition('/')
+    folders = {'review-library': 'Review Library', 'shared': 'Shared Studies',
+               'workspace': 'Figures/Panel Browser', 'for-review': 'Figures/Draft Review',
+               'figures': 'Figures'}
+    return folders.get(member, member) + sep + tail

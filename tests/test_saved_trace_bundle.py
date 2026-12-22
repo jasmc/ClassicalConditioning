@@ -35,6 +35,8 @@ class SavedTraceBundleTests(unittest.TestCase):
                           set(), set(), {})
             with patch.object(bundle, 'relocated_external_path', side_effect=lambda p, **_: physical[p]), \
                     patch.object(bundle, 'PC_HOME', pc), \
+                    patch('classical_conditioning.pc_working_storage.PC_HOME', pc), \
+                    patch('classical_conditioning.pc_working_storage._activation_info', return_value={}), \
                     patch.object(bundle, 'on_working_pc', return_value=True), \
                     patch.object(bundle, 'activation', return_value=activation):
                 _, members = bundle.verify_calculation('logical/calculation.json')

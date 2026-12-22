@@ -45,6 +45,27 @@ class DelayChecks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "stale"):
                 delay_cases.authenticate(root, anchor)
 
+    def test_relocated_input_still_requires_pinned_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            moved = root / "moved"
+            moved.write_bytes(b"original")
+            pin = evidence.digest(moved)
+            (root / "result").write_bytes(b"original")
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps(dict(command=["run"], inputs={"former": pin},
+                                                files={"result": pin})))
+            anchor = evidence.digest(manifest)
+            with patch.object(delay_cases, "evidence_path", return_value=moved) as resolve:
+                delay_cases.authenticate(root, anchor)
+                resolve.assert_called_once_with("former")
+                moved.write_bytes(b"changed")
+                with self.assertRaisesRegex(ValueError, "stale"):
+                    delay_cases.authenticate(root, anchor)
+                moved.unlink()
+                with self.assertRaisesRegex(ValueError, "incomplete"):
+                    delay_cases.authenticate(root, anchor)
+
     def test_wrong_scope_fails_closed(self):
         with patch("sys.argv", ["evidence", "verify", "stillness", "--measure", "log-difference"]), \
                 patch("sys.stderr"), self.assertRaises(SystemExit) as caught:

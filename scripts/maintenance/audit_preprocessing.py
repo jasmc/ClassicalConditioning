@@ -29,7 +29,7 @@ def main():
             with contextlib.redirect_stdout(io.StringIO()): cfg=get_experiment_config(route.value)
             result['routes'].append({'route':route.value,'configured':True,'conditions':cfg.cond_types,'cs_duration_s':cfg.cs_duration,'minimum_cs':cfg.min_number_cs_trials,'minimum_us':cfg.min_number_us_trials,'raw_path':str(cfg.path_home),'raw_path_exists':cfg.path_home.exists(),'shared_preprocessing':True})
         except Exception as e: result['routes'].append({'route':route.value,'configured':False,'error':str(e)})
-    projects=[pc_read_path('J:/Digested Data/allDelay-full-v1'),Path('F:/Digested Data/all3sTrace-full-v1')]
+    projects=[pc_read_path('J:/Digested Data/allDelay-full-v1'),Path('F:/Analysis + Paper/Processed Data/all3sTrace-full-v1')]
     for project in projects:
         manifests=sorted((project/'Metadata').glob('*_source_manifest.json'))
         selected={}

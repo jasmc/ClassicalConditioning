@@ -37,7 +37,7 @@ from classical_conditioning.analysis.trial_outcomes import verify_candidate_tria
 from classical_conditioning.analysis.review.bout_block_review import calculate_trials, read_windows, COL
 from scripts.paper.figure_02.panel_g.reproduction.render_legacy_metric_lme import bootstrap_trajectories
 
-PROJECT = Path(r'F:\Digested Data\all3sTrace-full-v1')
+PROJECT = Path(r'F:\Analysis + Paper\Processed Data\all3sTrace-full-v1')
 OUT = Path('J:/ClassicalConditioning Outputs/current/reviews/figure-02-3strace')
 BASELINE = REPO / 'records/figure-reviews/figure-02/trace3-panels-start-20261019.json'
 STATE = REPO / 'docs/paper/figures/figure-02/panels-b-e-h/current-state.json'

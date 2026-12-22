@@ -9,7 +9,7 @@ The cohort analysis is deliberately separate because the raw cohort is still
 receiving files.
 #>
 param(
-    [string]$ProjectDir = 'J:\Digested Data\all3sTrace-full-v1',
+    [string]$ProjectDir = 'F:\Analysis + Paper\Processed Data\all3sTrace-full-v1',
     [int]$IntakePid = 0,
     [string]$UvPath = 'C:\Users\joaquim\.local\bin\uv.exe'
 )

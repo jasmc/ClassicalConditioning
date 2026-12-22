@@ -4,6 +4,7 @@ import base64
 import json
 import os
 from pathlib import Path
+from scripts.reviews.figure_shelf import browser_path
 import re
 from scripts.reviews.incremental import archive_supporting_rows
 from scripts.reviews.versions import figure_page
@@ -39,9 +40,9 @@ def publish(output_root, archive_root, repo, manifest_path, expected_publication
     for path,ref in ((zip_path,manifest['archive']),(backup,manifest['backup'])):
         if not path.is_file() or path.stat().st_size!=ref['bytes'] or sha(path.read_bytes())!=ref['sha256']:
             raise ValueError('Archive or backup identity mismatch: '+str(path))
-    control=outputs/'review-library/catalogue-publication.json'
-    journal=outputs/'review-library/supporting-archive-journal.json'
-    with state_lock(outputs/'review-library/browser-publication'):
+    control=outputs/browser_path(outputs,'review-library/catalogue-publication.json')
+    journal=outputs/browser_path(outputs,'review-library/supporting-archive-journal.json')
+    with state_lock(outputs/browser_path(outputs,'review-library/browser-publication')):
         recover_interrupted(journal,control)
     control_raw=control.read_bytes()
     current=json.loads(control_raw).get('supporting_archive',{})
@@ -75,7 +76,7 @@ def publish(output_root, archive_root, repo, manifest_path, expected_publication
     snapshot.bind_hashes({str(control):sha(control_raw),str(model_path):sha(model_raw),str(ledger_path):sha(ledger_raw),str(manifest_path):sha(manifest_raw),str(zip_path):manifest['archive']['sha256'],str(backup):manifest['backup']['sha256'],**{str((outputs/r['path']).resolve()):r['sha256'] for r in prior['generated_pages']}})
     generated={}
     for number in [1,2,3,4,0]:
-        target=outputs/(f'figures/figure-{number:02}/INDEX.html' if number else 'shared/INDEX.html')
+        target=outputs/(f'figures/figure-{number:02}/INDEX.html' if number else browser_path(outputs,'shared/INDEX.html'))
         old=target.read_text(encoding='utf8'); match=re.search(r'(<h2>Studies and reading</h2>.*?)<details><summary>All retained files',old,re.S)
         generated[target]=figure_page(number,model,outputs,reading_html=match[1] if match else '',figure_links=[1,2,3,4],repo=repo,bind=snapshot.bind_hashes)
     generated[model_path]=(json.dumps(model,indent=2,ensure_ascii=False)+'\n').encode()
@@ -98,7 +99,7 @@ def publish(output_root, archive_root, repo, manifest_path, expected_publication
     publication['supporting_archive']=dict(manifest=str(manifest_path),manifest_sha256=sha(manifest_raw),archive_sha256=manifest['archive']['sha256'],count=len(manifest['entries']))
     new_control=(json.dumps(publication,indent=2,allow_nan=False)+'\n').replace('\n',os.linesep).encode()
     recovery=dict(old_control=sha(control_raw),new_control=sha(new_control),updates=[dict(path=str(p),old=sha(p.read_bytes()),new=sha(data),bytes=base64.b64encode(p.read_bytes()).decode()) for p,data in generated.items()])
-    with state_lock(outputs/'review-library/browser-publication'):
+    with state_lock(outputs/browser_path(outputs,'review-library/browser-publication')):
         snapshot.check()
         with journal.open('xb') as f:f.write(json.dumps(recovery).encode());f.flush();os.fsync(f.fileno())
         try:

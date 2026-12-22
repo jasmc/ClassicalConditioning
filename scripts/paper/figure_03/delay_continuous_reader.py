@@ -15,13 +15,14 @@ from matplotlib.lines import Line2D
 import numpy as np
 import pandas as pd
 
+from classical_conditioning.external_artifacts import relocated_external_directory
+from classical_conditioning.pc_working_storage import LOGICAL_HOME, TECHNICAL, canonical_pc_reference, DIGESTED, data_root
 from classical_conditioning.figures.theme import apply_theme
 
 
-ROOT = Path("F:/Analysis + Paper")
 NAME = "delay-continuous-movement-20261207-v1"
-RUN = ROOT / "Digested Data/paper-behavioral-reanalysis" / NAME
-STUDY = ROOT / "ClassicalConditioning Outputs/figures/figure-03/assembly/studies/learning-performance" / NAME
+RUN = data_root(DIGESTED) / "paper-behavioral-reanalysis" / NAME
+STUDY = Path(LOGICAL_HOME) / TECHNICAL / "figures/figure-03/assembly/studies/learning-performance" / NAME
 EXAMPLE = "20221117_08"
 ENDPOINTS = [("vigor_log", "vigor_smooth_log", "Vigor while swimming", "ln speed difference"),
              ("immobility_pp", "immobility_smooth_pp", "Time spent still", "percentage points")]
@@ -280,6 +281,8 @@ if __name__ == "__main__":
     parser.add_argument("--run",type=Path,default=RUN)
     parser.add_argument("--out",type=Path,default=STUDY)
     args = parser.parse_args()
+    args.run = canonical_pc_reference(args.run)
+    args.out = relocated_external_directory(args.out, for_write=True)
     if args.out.exists():
         raise FileExistsError(args.out)
     args.out.parent.mkdir(parents=True, exist_ok=True)

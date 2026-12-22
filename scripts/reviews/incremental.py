@@ -1,5 +1,6 @@
 """Append explicitly retained bundles without scanning unrelated archive trees."""
 from pathlib import Path
+from scripts.reviews.figure_shelf import browser_path
 import copy
 import json
 import re
@@ -14,7 +15,7 @@ from classical_conditioning.external_artifacts import normalized_reference, relo
 def build_changed(output_root, archive_root, repo, changed, scopes):
     outputs=relocated_external_directory(output_root, for_write=True).resolve()
     archive=relocated_external_directory(archive_root).resolve();repo=Path(repo).resolve()
-    control=outputs/'review-library/catalogue-publication.json'
+    control=outputs/browser_path(outputs,'review-library/catalogue-publication.json')
     if not control.is_file():raise ValueError('Incremental update requires an explicit full build first')
     raw=control.read_bytes();prior=json.loads(raw);publication=copy.deepcopy(prior)
     paths=[control,*(outputs/r['path'] for r in prior['generated_pages'])]
@@ -31,7 +32,7 @@ def build_changed(output_root, archive_root, repo, changed, scopes):
     sources=[]; advanced=set()
     for value in changed:
         p=Path(value).resolve()
-        if not p.is_relative_to(outputs) or p.is_relative_to(outputs/'review-library'):
+        if not p.is_relative_to(outputs) or p.is_relative_to(outputs/browser_path(outputs,'review-library')):
             raise ValueError('Changed bundles must be retained under the output root')
         if p.is_dir() and ('versions' not in p.relative_to(outputs).parts or p.name=='versions'):
             raise ValueError('Directory updates require one explicit retained version bundle; use file arguments otherwise')
@@ -50,7 +51,7 @@ def build_changed(output_root, archive_root, repo, changed, scopes):
                 else:continue
             sources.append(('outputs',f))
     if not sources:return {'status':'unchanged','coverage':'no global scan'}
-    with tempfile.TemporaryDirectory(dir=outputs/'review-library',prefix='.incremental-') as tmp:
+    with tempfile.TemporaryDirectory(dir=outputs/browser_path(outputs,'review-library'),prefix='.incremental-') as tmp:
         discovery=Catalogue(outputs,archive,repo,Path(tmp),load_history=False)
         allowed={int(re.search(r'figure-0*(\d+)',s)[1]) for s in scopes if re.search(r'figure-0*(\d+)',s)}
         state_paths=[p for n in allowed for p in (repo/f'docs/paper/figures/figure-{n:02}').rglob('*state.json')]
@@ -83,7 +84,7 @@ def build_changed(output_root, archive_root, repo, changed, scopes):
             'last_full_snapshot':prior.get('last_full_snapshot',prior['snapshot']),'global_scan_performed':False}
         generated={};artifacts=[]
         for item in discovery.payloads.values():
-            target=outputs/'review-library'/item['path'];payload=Path(item['source']).read_bytes()
+            target=outputs/browser_path(outputs,'review-library')/item['path'];payload=Path(item['source']).read_bytes()
             target.parent.mkdir(parents=True,exist_ok=True)
             if target.exists():
                 if sha(target.read_bytes())!=sha(payload):raise ValueError('Payload collision')
@@ -114,7 +115,7 @@ def build_changed(output_root, archive_root, repo, changed, scopes):
         if sha(guard_raw)!=guard_ref['sha256']:raise ValueError('Source ledger changed')
         guards=json.loads(guard_raw)+list(discovery.guards.values())
         guard_bytes=(json.dumps(guards,indent=2)+'\n').encode()
-        guard_target=outputs/'review-library'/('incremental-'+sha(guard_bytes)[:16]+'.json')
+        guard_target=outputs/browser_path(outputs,'review-library')/('incremental-'+sha(guard_bytes)[:16]+'.json')
         if not guard_target.exists():artifacts.append((guard_target,guard_bytes))
         publication['source_guards']={'path':guard_target.relative_to(outputs).as_posix(),'sha256':sha(guard_bytes)}
         publication['last_full_snapshot']=prior.get('last_full_snapshot',prior['snapshot'])
@@ -252,7 +253,7 @@ def reconcile_browser(output_root, archive_root, repo, classification, transitio
     from scripts.reviews.ordered_library import verify_package
     outputs=relocated_external_directory(output_root, for_write=True).resolve()
     archive=relocated_external_directory(archive_root).resolve();repo=Path(repo).resolve()
-    control=outputs/'review-library/catalogue-publication.json'
+    control=outputs/browser_path(outputs,'review-library/catalogue-publication.json')
     prior_raw=control.read_bytes()
     if expected_publication_sha256 and sha(prior_raw)!=expected_publication_sha256:
         raise ValueError('Expected browser publication changed')
@@ -318,7 +319,7 @@ def reconcile_browser(output_root, archive_root, repo, classification, transitio
                  prior_model_sha256=sha(model_raw),transitions=transitions,current_sources=current,
                  classification_sha256=sha(classification_raw),
                  classified_supporting_files=len(additions))
-    with tempfile.TemporaryDirectory(dir=outputs/'review-library',prefix='.reconcile-') as tmp:
+    with tempfile.TemporaryDirectory(dir=outputs/browser_path(outputs,'review-library'),prefix='.reconcile-') as tmp:
         discovery=Catalogue(outputs,archive,repo,Path(tmp),load_history=False)
         discovery.discover_states()
         selected_paths={Path(path) for path,_,_ in discovery.current}
@@ -346,7 +347,7 @@ def reconcile_browser(output_root, archive_root, repo, classification, transitio
               'previous_model_sha256':sha(model_raw)}
         generated={};artifacts=[]
         for item in discovery.payloads.values():
-            target=outputs/'review-library'/item['path'];data=Path(item['source']).read_bytes()
+            target=outputs/browser_path(outputs,'review-library')/item['path'];data=Path(item['source']).read_bytes()
             if target.exists():
                 if sha(target.read_bytes())!=sha(data):raise ValueError('Payload collision')
             else:artifacts.append((target,data))
@@ -354,7 +355,7 @@ def reconcile_browser(output_root, archive_root, repo, classification, transitio
             if not any(r['path']==payload_path for r in publication['payloads']):
                 publication['payloads'].append({'path':payload_path,'sha256':sha(data),'bytes':len(data)})
         for number in [1,2,3,4,0]:
-            target=outputs/(f'figures/figure-{number:02}/INDEX.html' if number else 'shared/INDEX.html')
+            target=outputs/(f'figures/figure-{number:02}/INDEX.html' if number else browser_path(outputs,'shared/INDEX.html'))
             old=target.read_text(encoding='utf8')
             match=re.search(r'(<h2>Studies and reading</h2>.*?)<details><summary>All retained files',old,re.S)
             generated[target]=figure_page(number,model,outputs,reading_html=match[1] if match else '',figure_links=[1,2,3,4],repo=repo,bind=snapshot.bind_hashes)
@@ -374,10 +375,10 @@ def reconcile_browser(output_root, archive_root, repo, classification, transitio
                                                 relative_path=retained.name,recovery_method='Exact prior reconciled navigation'))
         generated[locations]=(json.dumps(registry,indent=2)+'\n').encode()
         ledger=json.loads(ledger_raw)+list(discovery.guards.values())+current
-        ledger_data=(json.dumps(ledger,indent=2)+'\n').encode();ledger_target=outputs/'review-library'/('incremental-'+sha(ledger_data)[:16]+'.json')
+        ledger_data=(json.dumps(ledger,indent=2)+'\n').encode();ledger_target=outputs/browser_path(outputs,'review-library')/('incremental-'+sha(ledger_data)[:16]+'.json')
         if not ledger_target.exists():artifacts.append((ledger_target,ledger_data))
         elif ledger_target.read_bytes()!=ledger_data:raise ValueError('Ledger collision')
-        receipt_data=(json.dumps(receipt,indent=2,ensure_ascii=False)+'\n').encode();receipt_target=outputs/'review-library'/('reconciliation-'+sha(receipt_data)[:16]+'.json')
+        receipt_data=(json.dumps(receipt,indent=2,ensure_ascii=False)+'\n').encode();receipt_target=outputs/browser_path(outputs,'review-library')/('reconciliation-'+sha(receipt_data)[:16]+'.json')
         if not receipt_target.exists():artifacts.append((receipt_target,receipt_data))
         elif receipt_target.read_bytes()!=receipt_data:raise ValueError('Receipt collision')
         publication['source_guards']=dict(path=ledger_target.relative_to(outputs).as_posix(),sha256=sha(ledger_data))
@@ -401,12 +402,12 @@ def republish_pages(output_root, archive_root, repo):
     """Regenerate viewer pages from the unchanged, authenticated model only."""
     outputs=relocated_external_directory(output_root, for_write=True).resolve()
     archive=Path(archive_root).resolve(); repo=Path(repo).resolve()
-    control=outputs/'review-library/catalogue-publication.json'
+    control=outputs/browser_path(outputs,'review-library/catalogue-publication.json')
     control_raw=control.read_bytes(); publication=json.loads(control_raw)
     model_path=outputs/publication['versions']['path']; model_raw=model_path.read_bytes()
     if sha(model_raw)!=publication['versions']['sha256']:raise ValueError('Version model changed')
     model=json.loads(model_raw)
-    targets={outputs/(f'figures/figure-{n:02}/INDEX.html' if n else 'shared/INDEX.html'):n for n in [1,2,3,4,0]}
+    targets={outputs/(f'figures/figure-{n:02}/INDEX.html' if n else browser_path(outputs,'shared/INDEX.html')):n for n in [1,2,3,4,0]}
     home = outputs / 'START-HERE.html'
     targets[home] = None
     recorded={outputs/r['path']:r['sha256'] for r in publication['generated_pages']}
@@ -453,6 +454,6 @@ def republish_pages(output_root, archive_root, repo):
     generated[locations]=(json.dumps(registry,indent=2)+'\n').encode()
     if home in generated:
         publication['html_sha256'] = sha(generated[home])
-    with state_lock(outputs/'review-library/browser-publication'):
+    with state_lock(outputs/browser_path(outputs,'review-library/browser-publication')):
         publish_state(control,publication,snapshot,artifacts=artifacts,evidence_updates=list(generated.items()))
     return {'status':'published','pages':len(generated)-1,'model_sha256':sha(model_raw)}

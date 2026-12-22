@@ -17,12 +17,28 @@ ACTIVATION = '.pc-working-storage.json'
 OUTPUTS = 'ClassicalConditioning Outputs'
 TECHNICAL = 'ClassicalConditioning Technical'
 ROLES = (OUTPUTS, TECHNICAL, 'Maintenance')
+FIGURE_ROOT_NAMES = {OUTPUTS: 'Paper Figures', TECHNICAL: 'Figure Workspace'}
 TECHNICAL_MEMBERS = frozenset({
     'figures', 'for-review', 'review-library', 'shared', 'workspace',
     'current', 'orger-joaquim', 'readme.md', 'review-library.md', 'start-here.html',
 })
 ARCHIVE = 'ClassicalConditioning-Archive'
 DIGESTED = 'Digested Data'
+DATA_ROOT_NAMES = {DIGESTED: 'Processed Data', ARCHIVE: 'Archive'}
+NESTED_FIGURE_ROOT_NAMES = {**FIGURE_ROOT_NAMES, TECHNICAL: 'Paper Figures/Workspace'}
+NESTED_DATA_ROOT_NAMES = {**DATA_ROOT_NAMES, ARCHIVE: 'Paper Figures/Recovery/Archive'}
+NESTED_MAINTENANCE_ROOT = 'Paper Figures/Recovery/Records'
+MIGRATED_MAINTENANCE_ROOT = 'Paper Figures/Recovery/Maintenance Records'
+MIGRATED_DATA_ROOT_NAMES = {**NESTED_DATA_ROOT_NAMES, ARCHIVE: 'Paper Figures/Recovery/Scientific Archive'}
+MIGRATED_TECHNICAL_ROOTS = {
+    'figures': 'Paper Figures/Workspace/Figures',
+    'shared': 'Paper Figures/Workspace/Shared Studies',
+    'review-library': 'Paper Figures/Workspace/Review Library',
+    'workspace': 'Paper Figures/Workspace/Figures/Panel Browser',
+    'for-review': 'Paper Figures/Workspace/Figures/Draft Review',
+}
+PREVIOUS_ROOT_NAMES = {**FIGURE_ROOT_NAMES, **DATA_ROOT_NAMES, 'Maintenance': 'Maintenance'}
+CHECKOUT_ROOT_NAMES = {'ClassicalConditioning': 'Analysis', 'ClassicalConditioningPaper': 'Manuscript'}
 RAW = 'Raw Data'
 RAW_VOLUME_GUID = '4b9fd86d-a280-4fe3-a728-923bad054295'
 LOGICAL_HOME = '/Volumes/JOAQUIM/Analysis + Paper/'
@@ -64,7 +80,14 @@ def _managed_relative(value, roles=ROLES):
     return path
 
 
-def _under_home(relative):
+def _under_home(relative, roots=None):
+    if roots:
+        # Longest logical prefix wins, including relocated technical members.
+        for logical, physical in sorted(roots.items(), key=lambda item: -len(PurePosixPath(item[0]).parts)):
+            prefix = PurePosixPath(logical)
+            if relative.is_relative_to(prefix):
+                return _unredirected(PC_HOME.joinpath(physical, *relative.relative_to(prefix).parts))
+        return _unredirected(PC_HOME.joinpath(*relative.parts))
     return _unredirected(PC_HOME.joinpath(*relative.parts))
 
 
@@ -78,8 +101,21 @@ def canonical_pc_reference(path):
     """Translate only this PC's exact working-root junctions, rejecting nested redirects."""
     path = Path(path)
     if on_working_pc():
+        checkout_path = _checkout_path(path)
+        if checkout_path is not None:
+            return checkout_path
         checkout = 'ClassicalConditioning'
-        aliases = ((PC_HOME.parent / DIGESTED, PC_HOME / DIGESTED),
+        old_data = PC_HOME.parent / DIGESTED
+        for former in (old_data, PC_HOME / DIGESTED):
+            if not path.is_relative_to(former):
+                continue
+            data = data_root(DIGESTED)
+            if data.name != DIGESTED:
+                suffix = path.relative_to(former)
+                if '..' in suffix.parts:
+                    raise ValueError(f'Invalid working-root reference: {path}')
+                return _unredirected(data / suffix)
+        aliases = ((old_data, PC_HOME / DIGESTED),
                    (Path('C:/Users/joaquim/Documents') / checkout, PC_HOME / checkout))
         for former, current in aliases:
             if not path.is_relative_to(former) or not former.is_junction():
@@ -100,6 +136,15 @@ def canonical_pc_reference(path):
                     raise ValueError(f'Redirected working-root component: {part}')
             return _unredirected(candidate)
     return _unredirected(path)
+
+
+def recorded_input_hash(bindings, path):
+    """Look up one exact input across enrolled PC roots without changing ledger keys."""
+    target = canonical_pc_reference(path)
+    matches = [sha for name, sha in bindings.items() if canonical_pc_reference(name) == target]
+    if len(matches) != 1:
+        raise ValueError(f'Expected exactly one recorded input for {path}, found {len(matches)}')
+    return matches[0]
 
 
 def _file_identities(rows, roles):
@@ -166,8 +211,7 @@ def _manifest(path, expected, size, mtime_ns, inode):
     return files, directories, prefixes, existing, retired, retired_directories
 
 
-def activation(read_pointer=None, bind_manifest=None):
-    """Return enrolled paths from an authenticated, published cutover pointer."""
+def _activation_info(read_pointer=None):
     if _volume_guid(PC_HOME.anchor) != PC_VOLUME_GUID:
         raise ValueError(f'Unexpected F: volume identity for PC working storage: {PC_HOME.anchor}')
     pointer = _under_home(PurePosixPath(ACTIVATION))
@@ -179,6 +223,96 @@ def activation(read_pointer=None, bind_manifest=None):
             or info.get('pc_volume_guid') != PC_VOLUME_GUID
             or not _digest(info.get('sha256'))):
         raise ValueError(f'Invalid PC working-storage activation or F: volume identity: {pointer}')
+    if 'checkout_roots' in info and (not isinstance(info['checkout_roots'], dict) or
+            not info['checkout_roots'] or any(CHECKOUT_ROOT_NAMES.get(role) != name
+                                            for role, name in info['checkout_roots'].items())):
+        raise ValueError(f'Unsupported physical checkout roots in {pointer}')
+    nested = 'maintenance_root' in info
+    if 'technical_roots' in info:
+        if (info['technical_roots'] != MIGRATED_TECHNICAL_ROOTS
+                or info.get('maintenance_root') != MIGRATED_MAINTENANCE_ROOT
+                or info.get('data_roots') != MIGRATED_DATA_ROOT_NAMES
+                or info.get('figure_roots') != NESTED_FIGURE_ROOT_NAMES
+                or not _relative(info['manifest']).is_relative_to(PurePosixPath(MIGRATED_MAINTENANCE_ROOT))):
+            raise ValueError(f'Unsupported migrated physical roots in {pointer}')
+    elif nested:
+        if (info['maintenance_root'] != NESTED_MAINTENANCE_ROOT
+                or info.get('data_roots') != NESTED_DATA_ROOT_NAMES
+                or info.get('figure_roots') != NESTED_FIGURE_ROOT_NAMES
+                or not _relative(info['manifest']).is_relative_to(PurePosixPath(NESTED_MAINTENANCE_ROOT))):
+            raise ValueError(f'Unsupported consolidated physical roots in {pointer}')
+    else:
+        if 'data_roots' in info and info['data_roots'] != DATA_ROOT_NAMES:
+            raise ValueError(f'Unsupported physical data roots in {pointer}')
+        if 'figure_roots' in info and info['figure_roots'] != FIGURE_ROOT_NAMES:
+            raise ValueError(f'Unsupported physical figure roots in {pointer}')
+    return info
+
+
+def _checkout_path(path, read_pointer=None):
+    documents = Path('C:/Users/joaquim/Documents')
+    for role, name in CHECKOUT_ROOT_NAMES.items():
+        for former in (PC_HOME / role, documents / role):
+            if not path.is_relative_to(former):
+                continue
+            roots = (_activation_info(read_pointer) or {}).get('checkout_roots', {})
+            if role in roots:
+                relative = path.relative_to(former)
+                if '..' in relative.parts:
+                    raise ValueError(f'Invalid historical checkout reference: {path}')
+                return _unredirected(PC_HOME / name / relative)
+    return None
+
+
+def _physical_names(info):
+    info = info or {}
+    roots = {**info.get('figure_roots', {}), **info.get('data_roots', {})}
+    if 'maintenance_root' in info:
+        roots['Maintenance'] = info['maintenance_root']
+    roots.update({f'{TECHNICAL}/{member}': path
+                  for member, path in info.get('technical_roots', {}).items()})
+    return roots
+
+
+def _physical_reference(relative, roots):
+    # A nested role wins over the Paper Figures parent. Part comparisons use
+    # Windows path rules and never match an incomplete component.
+    relative = PureWindowsPath(relative)
+    for role, name in sorted(roots.items(), key=lambda item: -len(PureWindowsPath(item[1]).parts)):
+        prefix = PureWindowsPath(name)
+        if relative.is_relative_to(prefix):
+            return role, '/'.join(relative.relative_to(prefix).parts)
+    return None, ''
+
+
+def data_root(role, read_pointer=None):
+    if role not in DATA_ROOT_NAMES:
+        raise ValueError(f'Invalid data role: {role}')
+    info = _activation_info(read_pointer) if on_working_pc() else None
+    return _under_home(PurePosixPath(role), _physical_names(info))
+
+
+def figure_root(role, read_pointer=None):
+    # Return the physical home of an enrolled logical figure role.
+    if role not in FIGURE_ROOT_NAMES:
+        raise ValueError(f'Invalid figure role: {role}')
+    info = _activation_info(read_pointer) if on_working_pc() else None
+    return _under_home(PurePosixPath(role), (info or {}).get('figure_roots'))
+
+
+def enrolled_relative(path):
+    # Translate a physical PC path back to its stable enrollment key.
+    relative = Path(path).relative_to(PC_HOME)
+    info = _activation_info() if on_working_pc() else None
+    role, suffix = _physical_reference(relative, _physical_names(info))
+    return PurePosixPath(role, suffix) if role is not None else PurePosixPath(relative)
+
+
+def activation(read_pointer=None, bind_manifest=None):
+    # Load the authenticated enrollment bound by the cutover pointer.
+    info = _activation_info(read_pointer)
+    if info is None:
+        return None
     manifest = _under_home(_relative(info['manifest']))
     stat = manifest.stat()
     if bind_manifest is not None:
@@ -192,8 +326,19 @@ def pc_destination(value, *, write=False, directory=False, read_pointer=None,
     if not on_working_pc():
         return None
     text = str(value).replace('\\', '/')
+    checkout = _checkout_path(Path(text), read_pointer)
+    if checkout is not None:
+        if write:
+            require_writable_storage(checkout)
+        return checkout
     explicit = PureWindowsPath(text).is_relative_to(PureWindowsPath(PC_HOME))
-    if explicit:
+    former_data = PureWindowsPath(PC_HOME.parent / DIGESTED)
+    is_former_data = PureWindowsPath(text).is_relative_to(former_data)
+    if is_former_data:
+        suffix = PureWindowsPath(text).relative_to(former_data).as_posix()
+        relative_text = DIGESTED + ('' if suffix == '.' else '/' + suffix)
+        explicit = True
+    elif explicit:
         relative_text = PureWindowsPath(text).relative_to(PureWindowsPath(PC_HOME)).as_posix()
     elif text.startswith(LOGICAL_HOME):
         relative_text = text[len(LOGICAL_HOME):]
@@ -202,12 +347,37 @@ def pc_destination(value, *, write=False, directory=False, read_pointer=None,
     role, _, suffix = relative_text.partition('/')
     role_name = next((name for name in (*ROLES, ARCHIVE, DIGESTED, RAW)
                       if role.casefold() == name.casefold()), None)
-    if role_name is None:
+    previous_maps = (PREVIOUS_ROOT_NAMES, {**NESTED_FIGURE_ROOT_NAMES,
+                     **NESTED_DATA_ROOT_NAMES, 'Maintenance': NESTED_MAINTENANCE_ROOT})
+    previous_matches = []
+    for old_roots in previous_maps:
+        name, tail = _physical_reference(relative_text, old_roots)
+        if name is not None:
+            previous_matches.append((len(PureWindowsPath(old_roots[name]).parts), name, tail))
+    _, previous_name, previous_suffix = max(previous_matches, default=(0, None, ''))
+    if role_name is None and previous_name is None:
         return None
+    info = _activation_info(read_pointer)
+    roots = _physical_names(info)
+    canonical_name, canonical_suffix = _physical_reference(relative_text, roots)
+    # Legacy nested paths can lie under the broader current Paper Figures root.
+    if previous_name is not None and (previous_name != 'Maintenance' or 'Maintenance' in roots):
+        old_depth = max(item[0] for item in previous_matches)
+        current_prefix = roots.get(canonical_name, '')
+        if canonical_name is None or old_depth > len(PureWindowsPath(current_prefix).parts):
+            canonical_name, canonical_suffix = previous_name, previous_suffix
+    if is_former_data and DIGESTED not in roots:
+        return None
+    if canonical_name is not None:
+        if canonical_name not in roots:
+            raise FileNotFoundError(f'Physical PC root has no verified activation: {role}')
+        logical = PurePosixPath(canonical_name, canonical_suffix)
+        role_name, *suffix_parts = logical.parts
+        suffix = '/'.join(suffix_parts)
     relative = _relative(role_name + ('/' + suffix if suffix else ''))
     if write and role_name not in ROLES:
         raise ValueError(f'PC storage dependency is read-only for working outputs: {value}')
-    enrollment = activation(read_pointer, bind_manifest)
+    enrollment = activation(lambda _: info, bind_manifest) if info is not None else None
     if enrollment is None:
         if write or explicit:
             raise FileNotFoundError(f'PC working storage has no verified activation: {PC_HOME / ACTIVATION}')
@@ -215,7 +385,7 @@ def pc_destination(value, *, write=False, directory=False, read_pointer=None,
     files, directories, prefixes, existing, retired, retired_directories = enrollment
     key = relative.as_posix().casefold()
     technical_active = TECHNICAL.casefold() in prefixes
-    legacy_technical = role_name == OUTPUTS and technical_active and (
+    legacy_technical = role_name == OUTPUTS and canonical_name is None and technical_active and (
         (not suffix and (not explicit or write))
         or suffix.partition('/')[0].casefold() in TECHNICAL_MEMBERS
     )
@@ -228,21 +398,32 @@ def pc_destination(value, *, write=False, directory=False, read_pointer=None,
             return _dependency(_unredirected(target), identity)
         if target != relative:
             if expected_sha256 is None and live_relative.as_posix().casefold() in files:
-                return _under_home(live_relative)
+                return _under_home(live_relative, roots)
             if expected_sha256 is not None and expected_sha256 != identity[1]:
-                current = _under_home(live_relative)
+                current = _under_home(live_relative, roots)
                 if current.is_file():
                     return _dependency(current, (current.stat().st_size, expected_sha256))
-        return _dependency(_under_home(live_relative if target == relative else target), identity)
+        return _dependency(_under_home(live_relative if target == relative else target, roots), identity)
     if not explicit and not write and directory and key in retired_directories:
-        return _under_home(live_relative)
+        return _under_home(live_relative, roots)
     if role_name == DIGESTED:
+        if DIGESTED in roots:
+            target = _under_home(relative, roots)
+            if key in existing and not explicit:
+                return _dependency(target, existing[key])
+            if explicit or directory and target.is_dir():
+                return target
         if key in existing and not explicit:
             return _dependency(canonical_pc_reference(PC_HOME.parent.joinpath(*relative.parts)), existing[key])
         return None
     if role_name == ARCHIVE:
         if key in files:
-            return _dependency(_under_home(relative), files[key])
+            return _dependency(_under_home(relative, roots), files[key])
+        if ARCHIVE in roots and directory and (explicit or not suffix):
+            return _under_home(relative, roots)
+        if ARCHIVE in roots and explicit and expected_sha256:
+            target = _under_home(relative, roots)
+            return _dependency(target, (target.stat().st_size, expected_sha256))
         if explicit and not directory:
             raise FileNotFoundError(f'PC archive dependency has no verified enrollment: {relative}')
         return None
@@ -254,12 +435,12 @@ def pc_destination(value, *, write=False, directory=False, read_pointer=None,
                 or key in prefixes)
     if not (write or explicit or enrolled):
         return None
-    result = _under_home(relative)
+    result = _under_home(relative, roots)
     if write:
         role = relative.parts[0].casefold()
         if role not in directories and role not in prefixes:
             raise FileNotFoundError(f'PC working-storage role has no verified enrollment: {relative.parts[0]}')
-        root = _under_home(PurePosixPath(relative.parts[0]))
+        root = _under_home(PurePosixPath(relative.parts[0]), roots)
         if not root.is_dir():
             raise FileNotFoundError(f'PC working-storage role is missing: {root}')
         require_writable_storage(result)

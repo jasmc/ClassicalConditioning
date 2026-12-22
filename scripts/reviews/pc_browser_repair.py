@@ -11,8 +11,10 @@ import hashlib
 import json
 import tempfile
 from pathlib import Path
+from scripts.reviews.figure_shelf import browser_path
 
-from classical_conditioning.pc_working_storage import activation
+from classical_conditioning.pc_working_storage import activation, _physical_names
+from classical_conditioning.external_artifacts import relocated_external_directory
 from scripts.maintenance.storage_migration import publish_controls
 
 
@@ -20,26 +22,29 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def repair(raw, paths):
+def repair(raw, paths, roots=None):
     text = raw.decode('utf-8')
     if 'id="pc-working-storage-routes"' in text:
         raise ValueError('Browser already has a PC route overlay')
     routes = json.dumps(paths, ensure_ascii=True).replace('</', '<\\/')
+    physical = json.dumps(roots or {}, ensure_ascii=True).replace('</', '<\\/')
     overlay = '''<script id="pc-working-storage-routes">
-(()=>{const paths=new Set(ROUTES.map(x=>x.toLowerCase()));
+(()=>{const paths=new Set(ROUTES.map(x=>x.toLowerCase()));const roots=ROOT_PATHS;
 function fix(e){for(const attr of ['href','src']){if(!e.hasAttribute?.(attr))continue;
  const original=e.getAttribute(attr);if(!original||original.startsWith('#'))continue;
  let u;try{u=new URL(original,document.baseURI)}catch{continue}
  if(u.protocol!=='file:')continue;let p;try{p=decodeURIComponent(u.pathname)}catch{continue}
  const base='/J:/Analysis + Paper/';if(!p.toLowerCase().startsWith(base.toLowerCase()))continue;
  const relative=p.slice(base.length);if(!paths.has(relative.toLowerCase()))continue;
- const target=new URL('file:///F:/Analysis%20%2B%20Paper/'+relative.split('/').map(encodeURIComponent).join('/'));
+ const [role,...rest]=relative.split('/');const nested=roots[role+'/'+rest[0]] || (role==='ClassicalConditioning Outputs' && roots['ClassicalConditioning Technical/'+rest[0]]);
+ const physical=nested?nested.split('/').concat(rest.slice(1)):(roots[role]||role).split('/').concat(rest);
+ const target=new URL('file:///F:/Analysis%20%2B%20Paper/'+physical.map(encodeURIComponent).join('/'));
  target.search=u.search;target.hash=u.hash;e.setAttribute(attr,target.href);}}
 function walk(node){if(node.nodeType!==1)return;fix(node);node.querySelectorAll('[href],[src]').forEach(fix)}
 new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='attributes')fix(m.target);else m.addedNodes.forEach(walk)}))
  .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href','src']});
 document.addEventListener('DOMContentLoaded',()=>walk(document.documentElement));})();
-</script>'''.replace('ROUTES', routes)
+</script>'''.replace('ROUTES', routes).replace('ROOT_PATHS', physical)
     opening = '<html lang="en">'
     if text.count(opening) != 1:
         raise ValueError('Unrecognized browser page')
@@ -62,16 +67,16 @@ def main():
     manifest = json.loads(manifest_raw)
     paths = [r['relative_path'] for r in manifest['files']]
     outputs = args.source / 'ClassicalConditioning Outputs'
-    control = outputs / 'review-library/catalogue-publication.json'
+    control = outputs/browser_path(outputs,'review-library/catalogue-publication.json')
     control_raw = control.read_bytes(); publication = json.loads(control_raw)
     prepared = []
     for row in publication['generated_pages']:
-        if row['path'] not in {f'figures/figure-{n:02}/INDEX.html' for n in range(1, 5)}:
+        if row['path'].lower() not in {f'figures/figure-{n:02}/index.html' for n in range(1, 5)}:
             continue
         target = outputs / row['path']; old = target.read_bytes()
         if sha(old) != row['sha256']:
             raise ValueError(f'Browser has unrecorded edits: {target}')
-        new = repair(old, paths)
+        new = repair(old, paths, _physical_names(p))
         prepared.append((target, old, new)); row['sha256'] = sha(new)
     if len(prepared) != 4:
         raise ValueError('Expected exactly four registered figure entry pages')
@@ -79,7 +84,7 @@ def main():
     print(f'Prepared {len(prepared)} browser pages for {len(paths)} enrolled files')
     if not args.publish:
         return
-    backup = args.home / 'Maintenance/repository-history/2026-12-06-pc-working-storage/browser-originals'
+    backup = relocated_external_directory(args.home / 'Maintenance/repository-history/2026-12-06-pc-working-storage/browser-originals')
     backup.mkdir(parents=True, exist_ok=False)
     receipt = []
     for target, old, new in [*prepared, (control, control_raw, new_control)]:
@@ -99,7 +104,7 @@ def main():
                   [(pointer, pointer_raw), (manifest_path, manifest_raw)]]
         guards.extend({'path': str(args.home / row['relative_path']), 'sha256': row['sha256'],
                        'bytes': row['bytes']} for row in manifest['files'])
-        publish_controls({'lock': str(outputs/'review-library/browser-publication'),
+        publish_controls({'lock': str(outputs/browser_path(outputs,'review-library/browser-publication')),
                           'controls': rows, 'guards': guards, 'guard_checkpoints': 'publication-phases'})
     print('Browser repair published; original bytes and receipt retained at', backup)
 

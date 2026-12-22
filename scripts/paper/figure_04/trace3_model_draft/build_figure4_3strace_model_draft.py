@@ -42,7 +42,7 @@ from classical_conditioning.figure_workspace import Snapshot, StaleFigureState, 
 TICKET = ROOT / "records/figure-reviews/figure-04/3strace-model-draft-start-20261022.json"
 STATE = ROOT / "docs/paper/figures/figure-04/3strace-model-draft-state.json"
 ATLAS = Path(r"J:\ClassicalConditioning Outputs\current\reviews\figures-03-04-3strace-20261020")
-PROJECT = Path(r"F:\Digested Data\all3sTrace-full-v1")
+PROJECT = Path(r"F:\Analysis + Paper\Processed Data\all3sTrace-full-v1")
 OUT = Path(r"J:\ClassicalConditioning Outputs\current\reviews\figure4-3strace-model-draft-20261022")
 METRIC = "legacy_distal_angular_speed"
 SVG = "{http://www.w3.org/2000/svg}"

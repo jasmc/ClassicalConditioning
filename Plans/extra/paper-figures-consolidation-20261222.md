@@ -1,0 +1,55 @@
+# Paper Figures consolidation
+
+2026-12-22. Proposed layout and cutover sequence. Explorer users open Paper Figures for the current artwork, legends and drafts. The same folder also houses figure production and recovery, each under a dedicated subfolder.
+
+```text
+F:/Analysis + Paper/
+  START-HERE.html                    project-wide landing page
+  Paper Figures/
+    START-HERE.html
+    all-paper-figures.html
+    figure-01/                       frozen assembly, selected panels and legend
+    figure-02/                       frozen assembly, selected panels and legend
+    figure-03/                       draft and methods index
+    figure-04/                       draft and methods index
+    Workspace/                       current Figure Workspace tree
+    Recovery/
+      Archive/                       current Archive tree
+      Records/                       current Maintenance tree
+  Analysis/                          analysis code, plans and methods
+  Manuscript/                        paper sources and build
+  Processed Data/                    inputs used by the analyses
+```
+
+Open [the Explorer home](<../../../Paper Figures/START-HERE.html>) to find a figure by number. The [frozen HTML packet](<../../../Paper Figures/all-paper-figures.html>) covers Figures 1 and 2 and their legends. Keep their verified regular-file assembly, panel and legend copies on the shelf so they open directly in Explorer. Figures 3 and 4 stay draft work with separate findable checkpoints and methods. Keep the Figure 2 A–C and G–I alternatives in their existing methods Markdown and the comparable single version-legend document for each figure. Readers can get from a version legend to the recorded analysis, parameter choices, statistics and evidence where available.
+
+Move the three trees intact in the proposed layout. This consolidates the entrances and does not change the payload size. Workspace owns working figure packages, code and per-figure production history. Recovery/Archive holds named recovery inputs and evidence, including repository recovery material with its own readers. Recovery/Records holds activation data, receipt and transaction ledgers, dated verifications, the successful cutover records and the 316 retained rollback exceptions. Keep Archive and Records separate within Recovery because their readers and retention decisions differ. Use ordinary directories, regular files and HTML links. The proposed Workspace and Recovery destinations did not yet exist during the planning check.
+
+The Workspace nesting estimate found 9,763 affected physical link occurrences across 27 sampled entry pages. It counts links in the sample and excludes dynamic catalogue routes. Regenerate indexes from their sources and run the complete staged link check. See `figure-root-nesting-link-impact.json` in the [link inventory](<../../../Paper%20Figures/Recovery/Maintenance%20Records/repository-history/2026-12-22-maintenance-rollback-retirement-proposal/review-evidence.zip>).
+
+## Archive work on the path to consolidation
+
+1. Preserve the [rollback verification](<../../../Paper%20Figures/Recovery/Maintenance%20Records/repository-history/2026-12-22-maintenance-rollback-retirement/verification.json>) and its companion manifest, journal and membership proof in Records. The old rollback snapshot now has a restricted recovery scope. Carry the exact exception identities from `rollback-316-exception-review.csv` in the link inventory ZIP forward with the receipt. Keep the approved path list and journal for partial restoration from enrolled survivors. Preserve original recorded paths inside historical evidence and map them through the current resolver.
+2. With its own authorized change, repair the existing Figure 2 `g-history` catalogue target in `Analysis/docs/paper/figures/review-library.json` using the exact retained Archive version and hash documented in the [Archive retention plan](<archive-minimum-retention-20261222.md>). Verify the catalogue and its local assets. Bind this result into the consolidation baseline.
+3. Rehearse the reusable path migration on the [56-file Figure 3 pilot](<../../../Paper%20Figures/Recovery/Maintenance%20Records/repository-history/2026-12-22-archive-and-rollback-retention-plan/archive-figure-03-pilot-exact-move-map.csv>). Move the two draft packages together when authorized. Preserve their shared inputs, assembly pins, contents links, legends and the f3-delay record. Require all 56 artifact pins and 58 contents links to pass while both old Archive package paths are unavailable. If consolidation goes first, regenerate the exact destinations beneath `Paper Figures/Workspace` and the old package prefixes beneath `Paper Figures/Recovery/Scientific Archive` before using the move map. The original pilot scratch check is recorded in the Archive retention plan.
+4. Keep the three Figure 1 replay roots, the registered Archive catalogue sources, the live methods links, and all unresolved preserved aliases until their consumers pass with a retained replacement. Use the [exact reader map](<../../../Paper%20Figures/Recovery/Maintenance%20Records/repository-history/2026-12-22-archive-and-rollback-retention-plan/archive-required-reader-map.csv>) to reduce Archive by dependency in its own approved batch. Preservation includes the frozen reproducibility chain, the Figure 3 and 4 draft and checkpoint packages, and unique scientific logs and run receipts. The root consolidation never grants authority to retire payload files.
+
+## Reader and writer changes
+
+| Entry point | Change and test |
+| --- | --- |
+| `F:/Analysis + Paper/.pc-working-storage.json`, `Analysis/src/classical_conditioning/pc_working_storage.py`, and `external_artifacts.py` | Keep the bootstrap at project root. Add the supported physical destinations for Workspace, Archive and Maintenance to the activation schema, including the new manifest location. Resolve the longest matching physical prefix before the public Paper Figures parent. Round-trip nested, historical and current logical paths through `enrolled_relative` and `pc_destination`. Verify logical IDs and enrolled hashes, reject escapes and unsupported destinations, and keep raw dependencies read-only. Confirm readers and permitted writes for all three relocated roles plus Paper Figures, Processed Data, Analysis and Manuscript. |
+| `Analysis/records/repository-archive/relocations.json` and `verified-artifact-locations.json` | Rebind locations through exact enrolled aliases, retaining evidence and completed journals in their original wording. Authenticate the four Figure 4 legacy exports and old evidence paths through the normal resolver. Sample reconstruction of a nested package from the retained rollback survivor ledger to prove the ledger is still usable. |
+| `Analysis/scripts/reviews/pc_landing.py`, `library.py`, `ordered_library.py`, `figure_shelf.py`, `check_pc_union_links.py` and the figure publishers | Stage the public and Workspace guides, catalogue publication and input guards together. Validate generated and hand-edited links from the project landing page, public landing page and four figure folders, Workspace indexes, review library, all-paper HTML and Maintenance handoff. Inspect the active figure publisher for hard-coded paths and run staged publication. Use regular files for the display shelf, including the published panel exports. |
+| `Analysis/docs/paper/study-sources.json`, `Analysis/docs/paper/figures/review-library.json`, figure methods and legends, and Manuscript readers | Apply retained aliases and update relative paths as needed. Authenticate the catalogue, assets, study routes, figure/viewer links and manuscript figure inclusion. Run the existing representative replay checks and a draft build of Manuscript/main.tex with the previous roots unavailable. Use `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex` in the staged manuscript checkout if available, following the manuscript build instructions. Preserve selected assembly identities and filenames. |
+| `Analysis/.agents/skills/chat-artifact-review/scripts/receipts.py`, active activation records and handoff | Route the receipt database through the enrolled Maintenance role. Pause receipt and publication writers for the move. Read and verify old records and do a write/readback against staged state. Retain the successful cutover evidence and verify the new F: enrollment digest and path before releasing writers. |
+| `Analysis/AGENTS.md`, `Analysis/docs/project-maintenance/structure.md`, storage and figure workflow guidance | Publish the final physical role map and retain the current figure naming, panel and assembly style rules. Preserve one version-legend Markdown per figure and update it when a distinct analysis is tried or published. Record the version, question, sample, method, parameters, comparisons, outcome, status and provenance. Require a named producer or recovery consumer for every new Archive item. |
+
+## Staging, validation and cutover
+
+1. Inventory the three roots, including hidden files, and build an exact old-to-new physical path map. Check the planned destinations for conflicts and confirm F: identity and path lengths. Scan direct absolute links, relative URLs, generated catalogues, manifests, commands and write defaults across the project. Classify live endpoints versus historical paths that must be preserved as evidence.
+2. Preserve baseline source hashes and reader logs, then stage the resolver, manifests, publishers and link edits against a candidate layout. Exercise one coordinated rehearsal with all three old roots physically unavailable. Do not retain both trees as an ongoing fallback. Keep a reverse move map and the previously active pointer and edited control files so the cutover can be reversed.
+3. During the cutover, pause figure writers and receipt writers. Move the three trees to their exact targets on F:, rerun the candidate readers with the previous physical roots absent, then switch the live pointer and staged guides. Keep the old pointer and controls until the verification is complete. If a reader fails, restore the previous roots and controls using the reverse map and rerun the live checks.
+4. Compare against the retained baseline. Require all 458 immediate frozen dependency checks, 64 frozen package file checks, 29 replay reader routes, 11 current draft artifact pins and four methods Markdown files to pass. Verify the public shelf files against their selected sources, open the Figure 1–2 packet and all four figure entrances, check the catalogue and local HTML assets, and confirm the exact exception set and retention records. Run staged publication, verify the receipt database and complete the manuscript build. Record producer logs and any scientific replay limits before calling the cutover complete.
+
+Obtain approval for the exact move map before cutover, and for any future payload retirement separately. Keep one durable cutover journal and one post-cutover verification record in Recovery/Records.

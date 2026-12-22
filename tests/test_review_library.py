@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 from html.parser import HTMLParser
 from urllib.parse import unquote
 
@@ -37,6 +38,31 @@ class ReadingLibrary(unittest.TestCase):
         (self.outputs / "review.html").unlink()
         self.assertEqual(library.check(self.catalogue, self.repo, self.outputs, self.archive)["issues"], [])
         self.assertTrue(library.check(self.catalogue, self.repo, self.outputs, self.archive, external=True)["issues"])
+
+    def test_bad_inventory_path_is_reported_without_hiding_other_missing_sources(self):
+        self.catalogue['version_browser'] = 1
+        folder = self.outputs / 'review-library'
+        folder.mkdir()
+        moved = self.archive / 'moved.md'
+        moved.write_text('retained')
+        rows = [dict(storage='outputs', path=str(self.outputs / 'changed.md')),
+                dict(storage='outputs', path=str(moved)),
+                dict(storage='repo', path='other.md')]
+        (folder / 'versions.json').write_text(json.dumps({'inventory': rows}))
+        with patch('scripts.reviews.ordered_library.verify_package', return_value=[]), \
+                patch('scripts.reviews.browser_links.check_links', return_value={'issues': []}), \
+                patch('scripts.reviews.versions.source_files', return_value=[]), \
+                patch.dict(library.check.__globals__, relocated_external_directory=self.fail_resolution):
+            issues = library.check(self.catalogue, self.repo, self.outputs, self.archive, external=True)['issues']
+        self.assertTrue(any('changed.md' in i and 'size mismatch' in i for i in issues), issues)
+        self.assertIn('Inventoried browser source outside current outputs inventory: ' + moved.as_posix(), issues)
+        self.assertIn('Inventoried browser source missing: other.md', issues)
+
+    @staticmethod
+    def fail_resolution(path, **kwargs):
+        if Path(path).name == 'moved.md':
+            return Path(path)
+        raise ValueError('size mismatch')
 
     def test_figure_layout_does_not_promote_retired_transport_guidance(self):
         self.catalogue['storage_layout']='figure-panel-v1'

@@ -22,7 +22,9 @@ class ExternalVolumePortabilityTests(unittest.TestCase):
         self.repo = self.root / 'repo'
         self.index = self.repo / 'records/repository-archive/relocations.json'
         self.index.parent.mkdir(parents=True)
-        self.config = patch.dict(os.environ, {'CLASSICAL_CONDITIONING_JOAQUIM_ROOT': str(self.volume)})
+        # Isolate the simulated mount from the local activation and the process
+        # environment. Clearing and restoring os.environ loses empty Git values on Windows.
+        self.config = patch('os.environ', dict(os.environ, CLASSICAL_CONDITIONING_JOAQUIM_ROOT=str(self.volume)))
         self.config.start()
         self.addCleanup(self.config.stop)
 
@@ -44,7 +46,8 @@ class ExternalVolumePortabilityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'mismatch'):
             resolve_artifact(r'J:\old.svg', repo=self.repo, expected_sha256=digest)
 
-    def test_project_home_roles_keep_volume_root_and_historical_chains(self):
+    @patch('classical_conditioning.pc_working_storage.on_working_pc', return_value=False)
+    def test_project_home_roles_keep_volume_root_and_historical_chains(self, _portable):
         roles = ('Raw Data', 'Digested Data', 'ClassicalConditioning Outputs', 'ClassicalConditioning-Archive')
         moves = {f'/Volumes/JOAQUIM/{role}': f'/Volumes/JOAQUIM/Analysis + Paper/{role}' for role in roles}
         moves['/Volumes/JOAQUIM/ClassicalConditioning Outputs/old'] = '/Volumes/JOAQUIM/ClassicalConditioning Outputs/current'

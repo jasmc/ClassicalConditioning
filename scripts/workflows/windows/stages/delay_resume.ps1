@@ -11,7 +11,7 @@ while (-not (Test-Path -LiteralPath (Join-Path $commandRepo 'pyproject.toml'))) 
 $ErrorActionPreference = "Stop"
 
 $uv = "C:\Users\joaquim\.local\bin\uv.exe"
-$project = "F:\Digested Data\allDelay-full"
+$project = "F:\Analysis + Paper\Processed Data\allDelay-full"
 $inventoryPath = Join-Path $project "Metadata\recording_inventory.json"
 $configPath = Join-Path $commandRepo "configs\allDelay-full-windows.json"
 

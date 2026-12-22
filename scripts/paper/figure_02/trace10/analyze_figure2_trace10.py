@@ -25,7 +25,7 @@ from classical_conditioning.analysis.trial_outcomes import verify_candidate_tria
 from classical_conditioning.analysis.review.bout_block_review import calculate_trials,read_windows,COL
 from scripts.paper.figure_02.trace3 import build_figure2_trace3_panels as reference
 
-PROJECT=Path(r'F:\Digested Data\all10sTrace-full-v1')
+PROJECT=Path(r'F:\Analysis + Paper\Processed Data\all10sTrace-full-v1')
 META=PROJECT/'Metadata'
 RUN=META/'trace10-additions-20261019-recovery-plan.json'
 COMPLETION=META/'trace10-additions-20261019-recovery-completion.json'

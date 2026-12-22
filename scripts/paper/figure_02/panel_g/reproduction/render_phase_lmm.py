@@ -6,6 +6,8 @@ _COMMAND_REPOSITORY = next(p for p in _CommandPath(__file__).resolve().parents
                            if (p / "pyproject.toml").is_file() and (p / "src/classical_conditioning").is_dir())
 _command_sys.path[:0] = [str(_COMMAND_REPOSITORY), str(_COMMAND_REPOSITORY / "src")]
 
+from classical_conditioning.external_artifacts import external_output, relocated_external_directory, resolve_artifact
+
 from datetime import datetime, timezone
 from dataclasses import replace
 from pathlib import Path
@@ -143,15 +145,18 @@ def render(summary,tables,out):
 def main():
     global ROOT, SOURCE
     parser=argparse.ArgumentParser()
-    parser.add_argument('--review-root',type=Path,default=ROOT)
+    parser.add_argument('--review-root',type=Path,help='Directory for a new reproduction output')
     parser.add_argument('--analysis-dir',type=Path,default=SOURCE)
     args=parser.parse_args()
-    ROOT, SOURCE=args.review_root,args.analysis_dir
+    ROOT = (relocated_external_directory(args.review_root, for_write=True)
+            if args.review_root is not None else external_output('figures/figure-02/panel-g/versions'))
+    SOURCE = resolve_artifact(args.analysis_dir / "model-input.parquet").parent
     out=ROOT/(datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'-delay-phase-lmm')
     out.mkdir(exist_ok=False)
     print('OUTPUT_DIRECTORY='+str(out),flush=True)
     side=json.loads((SOURCE/'Fig2_PanelG_delay_legacy_LME_bootstrap5000.figure.json').read_text())
-    for item in side['outputs']: assert sha(item['path'])==item['sha256'],item['path']
+    for item in side['outputs']:
+        resolve_artifact(item['path'], expected_sha256=item['sha256'])
     data=pd.read_parquet(SOURCE/'model-input.parquet')
     summary=pd.read_parquet(SOURCE/'bootstrap-summary.parquet')
     features=phase_features()

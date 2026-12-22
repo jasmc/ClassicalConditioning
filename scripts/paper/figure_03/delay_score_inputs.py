@@ -11,6 +11,7 @@ from scripts.paper.figure_03.delay_event_windows import (
     FRAME, STATE, VIGOR, replay_event_windows,
 )
 from classical_conditioning.analysis.cs_us_windows import counts_in_runs, pulse_bounds, validate_finite_support
+from classical_conditioning.pc_working_storage import canonical_pc_reference
 from classical_conditioning.preprocessing.bout_detector import DETECTOR_SETTINGS
 
 # These workflow entry points import sibling modules by executable-script name.
@@ -52,7 +53,7 @@ def physical_samples(row, bindings, *, verify_full_grid=False):
 
     def checked_columns(path, digest, columns):
         bindings[str(path)] = digest
-        with path.open("rb") as handle:
+        with canonical_pc_reference(path).open("rb") as handle:
             if hashlib.file_digest(handle, "sha256").hexdigest() != digest:
                 raise ValueError(f"{path}: sample file digest differs")
             handle.seek(0)
@@ -111,7 +112,7 @@ def physical_samples(row, bindings, *, verify_full_grid=False):
                      "candidate-grid700_activity_summary.json", "figure-positive-bout-vigor.parquet")
     compact_available = (
         receipt.name != "manifest.sha256" and "files" in doc and
-        all((folder / f).is_file() for f in compact_names)
+        all(canonical_pc_reference(folder / f).is_file() for f in compact_names)
     )
     if not compact_available or verify_full_grid:
         signal = checked_columns(paths[FRAME], hashes[FRAME], ["FrameID", VIGOR])
@@ -199,6 +200,22 @@ def fish_scores(trials):
     return pd.DataFrame(rows)
 
 
+def read_pool_tables(row, original, expected):
+    """Give the byte-pinned reader physical paths, retaining the saved identities."""
+    def physical(record, fields):
+        return {**record, **{key: str(canonical_pc_reference(record[key]))
+                             for key in fields if record.get(key)}}
+
+    bins, trials, inputs = pool.read_fish(
+        physical(row, ("receipt", "cs_bins", "cs_results")),
+        physical(original, ("cs_one_second_table", "cs_trial_table")),
+    )
+    bound = {str(canonical_pc_reference(key)): sha for key, sha in expected.items()}
+    if len(bound) != len(expected) or inputs != bound:
+        raise ValueError(f"{row['recording_id']}: source identities differ from the selected snapshot")
+    return bins, trials
+
+
 def load_inputs():
     """Return scores, trial outcomes, individual heatmap cells, inventory and bindings."""
     snapshot = pool.ROOT / "snapshots" / SNAPSHOT
@@ -217,9 +234,7 @@ def load_inputs():
     trial_tables, bin_tables, sample_sources, upstream_grids = [], [], {}, {}
     for completed, row in enumerate(passed.to_dict("records"), start=1):
         rid = row["fish"]
-        bins, trials, inputs = pool.read_fish(row, originals[rid])
-        if inputs != manifest["inputs"][rid]:
-            raise ValueError(f"{rid}: source identities differ from the selected snapshot")
+        bins, trials = read_pool_tables(row, originals[rid], manifest["inputs"][rid])
         bins = bins.rename(columns={"acquisition_cs": "trial"})
         bins["bin_start_s"] = bins.bin_start_ms / 1000
         bins["condition"] = row["condition"]

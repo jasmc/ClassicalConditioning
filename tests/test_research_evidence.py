@@ -156,7 +156,7 @@ class ComputationTests(unittest.TestCase):
         self.assertFalse(result["release_ready"])
         self.assertEqual(result["status"], "insufficient evidence")
 
-    @unittest.skipUnless(Path("F:/Analysis + Paper/ClassicalConditioning Outputs").is_dir(), "PC only")
+    @unittest.skipUnless(Path("F:/Analysis + Paper/Paper Figures/Workspace").is_dir(), "PC only")
     def test_real_recipe_and_wrong_claim(self):
         for measure, status in (("log-difference", "supported"), ("arithmetic-ratio", "contradicted")):
             out = {}

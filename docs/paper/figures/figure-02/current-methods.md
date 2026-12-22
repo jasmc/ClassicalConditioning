@@ -19,7 +19,7 @@ retains that companion outcome, uses all finite moving-vigor samples
 including zeros, compares both margins on common-defined trials, and records
 unrelated US overlap by window. The displayed G–I estimand is the log-vigor
 difference. Consult the saved legend for the refitted model and the supplement
-for defined counts and overlap counts. [Figure 2 and its legend](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-event-windows-20261207-v1/Figure-2.html>) · [Canonical window manifest](<F:/Analysis + Paper/Digested Data/paper-behavioral-reanalysis/cs-us-event-windows-20261207-v1/manifest.json>)
+for defined counts and overlap counts. [Figure 2 and its legend](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-02/assembly/versions/figure-02-event-windows-20261207-v1/Figure-2.html>) · [Canonical window manifest](<file:///F:/Analysis%20%2B%20Paper/Processed%20Data/paper-behavioral-reanalysis/cs-us-event-windows-20261207-v1/manifest.json>)
 
 The [scoped selection index](../../../../records/frozen-analyses/selections.md)
 continues to select accepted science for A, D/E version B, and G.

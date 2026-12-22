@@ -5,8 +5,7 @@ description: Create or revise a requested substantial ClassicalConditioning HTML
 
 # Analysis Review Guide
 
-Short interpretations and simple figure comparisons stay in chat unless a study
-artifact is requested. Use the project figure workflow for exploratory previews.
+Short interpretations and simple visual comparisons stay in chat unless a study artifact is requested. Record distinct analysis ideas and substantive comparisons using the [Markdown comparison log](../../../docs/project-maintenance/analysis-and-paper.md#markdown-comparison-log), including when no HTML guide is needed. Use the project figure workflow for exploratory previews.
 
 Create a guide the user can understand and question without another AI explanation.
 It explains saved evidence and its limits; it does not select methods, approve
@@ -57,7 +56,7 @@ Resolve canonical study sources through the [project storage policy](../../../do
 canonical editable source (normally Markdown, or an existing structured source)
 with its HTML in the designated artifact store. Plans, durable instructions,
 approved definitions, supported code/tests and authority records keep their
-project homes. On the author's Windows PC, save new studies under the owning scope in `F:/Analysis + Paper/ClassicalConditioning Outputs/`. Use the [physical output routes](../../../docs/project-maintenance/structure.md#routing-generated-outputs). Read an existing study through its registered source, including historical JOAQUIM material.
+project homes. On the author's Windows PC, save new studies under the owning scope in `F:/Analysis + Paper/Paper Figures/Workspace/`. Use the [physical output routes](../../../docs/project-maintenance/structure.md#routing-generated-outputs). Read an existing study through its registered source, including historical JOAQUIM material.
 Do not import another project's mount, counts or panel structure.
 
 Use one canonical topic workspace and stable guide/section IDs. Preserve manual

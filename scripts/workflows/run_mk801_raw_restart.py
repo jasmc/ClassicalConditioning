@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import sys
 
-HOME = Path("F:/Analysis + Paper/Digested Data/paper-behavioral-reanalysis")
+HOME = Path("F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis")
 OLD = HOME / "mk801-delay-fixed3s-20261206-v1"
 RUN = HOME / "mk801-raw-triplet-reanalysis-20261206-v1"
 sys.path.insert(0, str(OLD / "resume-after-analysis-cutover-v2"))

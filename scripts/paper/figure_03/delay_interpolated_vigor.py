@@ -17,7 +17,7 @@ from scipy.interpolate import PchipInterpolator
 from classical_conditioning.analysis.cs_us_windows import event_windows, grid_edges
 from scripts.paper.figure_03.delay_training_comparison import digest, load_trials
 
-DATA = Path("F:/Analysis + Paper/Digested Data/paper-behavioral-reanalysis")
+DATA = Path("F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis")
 NAME = "delay-interpolated-vigor-20261207-v1"
 SHARD = "delay-cs-us-event-window-shard-20261207-v1"
 QUANTITIES = ("pre_curve", "train_curve", "test_curve", "train_change", "test_change")

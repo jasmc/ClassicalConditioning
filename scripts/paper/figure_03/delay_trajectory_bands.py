@@ -16,7 +16,7 @@ import pandas as pd
 from classical_conditioning.analysis.cs_us_windows import event_windows, grid_edges
 from scripts.paper.figure_03.delay_training_comparison import load_trials
 
-DATA = Path("F:/Analysis + Paper/Digested Data/paper-behavioral-reanalysis")
+DATA = Path("F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis")
 NAME = "delay-trajectory-band-20261207-v1"
 PREVIOUS = "delay-expression-comparison-20261207-v1"
 PREVIOUS_SHA = "60d8284ce2b94fd2bf61c7b698ebd4222ac4c2d4e13cd579a787424ea029ad54"

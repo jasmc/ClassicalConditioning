@@ -23,7 +23,7 @@ from classical_conditioning.cohort import load_cohort_manifest
 from classical_conditioning.external_artifacts import external_output
 
 
-PROJECT = Path(r"F:\Digested Data\all3sTrace-full-v1")
+PROJECT = Path(r"F:\Analysis + Paper\Processed Data\all3sTrace-full-v1")
 RAW = Path(r"J:\Raw Data\all3sTtrace")
 COHORT = "all3sTrace-full-exploratory"
 METRIC = "legacy_distal_angular_speed"

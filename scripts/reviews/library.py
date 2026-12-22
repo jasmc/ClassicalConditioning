@@ -22,10 +22,10 @@ import re
 import tempfile
 from urllib.parse import quote
 from classical_conditioning.external_artifacts import relocated_external_directory
+from scripts.reviews.figure_shelf import OUTPUTS, browser_path
 
 ROOT = _COMMAND_REPOSITORY
 CATALOGUE = ROOT / "docs/paper/figures/review-library.json"
-OUTPUTS = Path("/Volumes/JOAQUIM/ClassicalConditioning Outputs")
 ARCHIVE = Path("/Volumes/JOAQUIM/ClassicalConditioning-Archive")
 
 
@@ -48,6 +48,7 @@ def contained(root, relative):
 
 
 def check(catalogue, repo=ROOT, outputs=OUTPUTS, archive=ARCHIVE, *, external=False, check_browser_sources=True):
+    live_library = outputs == OUTPUTS
     if external:
         try:
             if outputs == OUTPUTS:
@@ -71,6 +72,8 @@ def check(catalogue, repo=ROOT, outputs=OUTPUTS, archive=ARCHIVE, *, external=Fa
             storage = entry["storage"]
             try:
                 path = contained(roots[storage], entry["path"])
+                if external and storage == "outputs":
+                    path = relocated_external_directory(path, repo=repo)
                 if storage != "repo" and not re.fullmatch(r"[0-9a-f]{64}", entry.get("sha256", "")):
                     raise ValueError("External review needs its exact observed hash")
                 if storage == "repo" or external:
@@ -78,10 +81,10 @@ def check(catalogue, repo=ROOT, outputs=OUTPUTS, archive=ARCHIVE, *, external=Fa
                         raise ValueError("Missing reading target: " + str(path))
                     raw = path.read_bytes()
                     if entry.get('kind') == 'generated_navigation':
-                        publication = outputs / 'review-library/catalogue-publication.json'
+                        publication = outputs/browser_path(outputs,'review-library/catalogue-publication.json')
                         saved = json.loads(publication.read_bytes()) if publication.is_file() else {}
                         expected = next((r['sha256'] for r in saved.get('generated_pages', [])
-                                         if r['path'] == entry['path']), entry.get('sha256'))
+                                         if Path(r['path']) == path.relative_to(outputs)), entry.get('sha256'))
                         if digest(raw) != expected:
                             raise ValueError('Generated reading target has unrecorded edits: ' + str(path))
                     elif entry.get("sha256") and digest(raw) != entry["sha256"]:
@@ -91,8 +94,12 @@ def check(catalogue, repo=ROOT, outputs=OUTPUTS, archive=ARCHIVE, *, external=Fa
                 issues.append(entry["id"] + ": " + str(error))
     if external and catalogue.get('version_browser') == 1:
         from scripts.reviews.ordered_library import verify_package
-        issues.extend(verify_package(outputs, sources=check_browser_sources, historical_gaps=historical_gaps))
-        model_path = outputs / 'review-library/versions.json'
+        from scripts.reviews.browser_links import check_links
+        issues.extend(check_links(outputs, require_publication=live_library)['issues'])
+        from classical_conditioning.external_artifacts import ResolutionSession
+        with ResolutionSession():
+            issues.extend(verify_package(outputs, sources=check_browser_sources, historical_gaps=historical_gaps))
+        model_path = outputs/browser_path(outputs,'review-library/versions.json')
         if check_browser_sources and model_path.is_file():
             from scripts.reviews.versions import source_files, GENERATED
             from classical_conditioning.external_artifacts import normalized_reference, resolve_artifact
@@ -111,14 +118,27 @@ def check(catalogue, repo=ROOT, outputs=OUTPUTS, archive=ARCHIVE, *, external=Fa
                 if value.startswith('/Volumes/JOAQUIM') or Path(value).is_absolute():
                     value = str(relocated_external_directory(value, repo=repo))
                 return storage, value.replace('\\', '/')
-            recorded = {identity(r['storage'], r['path']) for r in model['inventory']
-                        if r.get('storage') and r.get('path') and not r.get('archive_member') and Path(r['path']).name not in GENERATED}
-            observed = {identity(storage, str(path)) for storage, path in source_files(outputs.resolve(), archive.resolve())
-                        if path.name not in GENERATED}
+            def identities(rows):
+                result = set()
+                for storage, path in rows:
+                    try:
+                        result.add(identity(storage, path))
+                    except (OSError, ValueError) as error:
+                        issues.append(f'Browser source resolution failed: {path} ({error})')
+                return result
+            with ResolutionSession():
+                recorded = identities((r['storage'], r['path']) for r in model['inventory']
+                                      if r.get('storage') and r.get('path') and not r.get('archive_member')
+                                      and Path(r['path']).name not in GENERATED)
+                observed = identities((storage, str(path)) for storage, path in source_files(outputs.resolve(), archive.resolve())
+                                      if path.name not in GENERATED)
             for _, path in sorted(observed - recorded):
                 issues.append('Uninventoried browser source; rebuild required: ' + path)
-            for _, path in sorted(recorded - observed):
-                issues.append('Inventoried browser source missing: ' + path)
+            for storage, path in sorted(recorded - observed):
+                if Path(path).is_absolute() and Path(path).is_file():
+                    issues.append(f'Inventoried browser source outside current {storage} inventory: {path}')
+                else:
+                    issues.append('Inventoried browser source missing: ' + path)
     return {"issues": issues, "groups": len(groups), "entries": len(ids),
             "checked": checked, "external": external, "historical_gaps": historical_gaps}
 
@@ -163,7 +183,7 @@ def build(catalogue, output_root, archive_root=ARCHIVE, repo=ROOT):
         raise ValueError("\n".join(report["issues"]))
     index = output_root / "START-HERE.html"
     markdown_index = output_root / "REVIEW-LIBRARY.md"
-    control = output_root / "review-library/catalogue-publication.json"
+    control = output_root/browser_path(output_root,"review-library/catalogue-publication.json")
     before = index.read_bytes() if index.exists() else None
     markdown_before = markdown_index.read_bytes() if markdown_index.exists() else None
     if before is not None:
@@ -178,15 +198,15 @@ def build(catalogue, output_root, archive_root=ARCHIVE, repo=ROOT):
         for path in sorted(root.rglob("*")):
             rel = path.relative_to(root)
             if catalogue.get('storage_layout') == 'figure-panel-v1':
-                if rel.parts[0] not in {'figures', 'shared'} or 'reading-originals' in rel.parts:
+                if rel.parts[0] not in {'figures','shared','Figures','Shared Studies'} or 'reading-originals' in rel.parts:
                     continue
             if (path.is_file() and path.suffix.lower() in {".html", ".md"}
-                    and "review-library" not in rel.parts and not path.name.startswith("._")
+                    and not {"Review Library","review-library"}.intersection(rel.parts) and not path.name.startswith("._")
                     and path.name not in {"START-HERE.html", "REVIEW-LIBRARY.md"}):
                 inventory.append({"storage": storage, "path": rel.as_posix()})
     fingerprint = digest(packed({"catalogue": catalogue, "sources": identities,
                                 "inventory": inventory}))[:16]
-    relative = "review-library/" + fingerprint
+    relative = browser_path(output_root, "review-library/") + fingerprint
     destination = output_root / relative
     files = {"catalogue.json": packed(catalogue)}
     roots = {"repo": repo, "outputs": output_root, "archive": archive_root}
@@ -201,6 +221,8 @@ def build(catalogue, output_root, archive_root=ARCHIVE, repo=ROOT):
         stable_markdown.extend(["## " + group["title"], "", group["context"], ""])
         for entry in group["entries"]:
             source = contained(roots[entry["storage"]], entry["path"])
+            if entry["storage"] == "outputs":
+                source = relocated_external_directory(source, repo=repo)
             raw = source.read_bytes()
             if digest(raw) != identities[entry["id"]]:
                 raise ValueError("Source changed during build: " + str(source))

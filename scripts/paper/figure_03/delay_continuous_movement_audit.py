@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 
-ROOT = Path("F:/Analysis + Paper/Digested Data/paper-behavioral-reanalysis")
+ROOT = Path("F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis")
 SHARD = "delay-cs-us-event-window-shard-20261207-v1"
 RUN = "delay-continuous-movement-20261207-v1"
 INDEX = ["fish", "trial"]

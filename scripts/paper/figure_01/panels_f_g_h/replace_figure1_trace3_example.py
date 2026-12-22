@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 import io
 import html as html_module
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import re
 import sys
 import zipfile
@@ -36,6 +36,9 @@ from classical_conditioning.figure_workspace import Snapshot, publish_state, sha
 from classical_conditioning.figures.presentation_profiles import load_presentation_profile
 from classical_conditioning.figures.theme import apply_theme
 from classical_conditioning.figures.layout_frames import assess
+from classical_conditioning.external_artifacts import (
+    normalized_reference, relocated_external_directory, relocated_external_path,
+)
 
 
 def svg_editing_page(svg, **kwargs):
@@ -73,7 +76,9 @@ def configure(args):
     global OUTPUT, CANDIDATE_REVIEW, TICKET, FISH, PREVIOUS
     global EVIDENCE, MEASURES, BROWSER, LAYOUT, BACKUP
     FISH, PREVIOUS = args.fish, args.previous_fish
-    OUTPUT, TICKET, CANDIDATE_REVIEW = args.output_dir.resolve(), args.ticket.resolve(), args.candidate_review.resolve()
+    OUTPUT = relocated_external_directory(args.output_dir, for_write=True).resolve()
+    TICKET = relocated(args.ticket)
+    CANDIDATE_REVIEW = relocated(args.candidate_review)
     EVIDENCE = OUTPUT / 'figure-01-H-replacement-20261020.json'
     MEASURES = OUTPUT / 'figure-01-H-effective-presentation-20261020.json'
     BROWSER = OUTPUT / 'figure-01-H-browser-20261020.json'
@@ -97,11 +102,13 @@ def load(path):
 def relocated(path):
     """Resolve the recorded Mac checkout/JOAQUIM roots on this Windows host."""
     text = str(path).replace('\\', '/')
-    if '/Volumes/JOAQUIM/' in text:
-        return Path('J:/' + text.split('/Volumes/JOAQUIM/', 1)[1])
-    if 'ClassicalConditioning/' in text and not Path(path).is_file():
-        return ROOT / text.split('ClassicalConditioning/', 1)[1]
-    return Path(path)
+    # The Windows edit ticket captured Mac paths with the checkout drive prefixed.
+    if text.startswith('C:/Volumes/JOAQUIM/'):
+        text = text[2:]
+    key = normalized_reference(text, ROOT)
+    if key.startswith('/Volumes/JOAQUIM/') or Path(key).is_absolute():
+        return relocated_external_path(key)
+    return ROOT / key
 
 
 def bound(path, expected):
@@ -190,8 +197,8 @@ def prepare(work):
     svg_path = bound(state['draft']['working_svg']['path'], state['draft']['working_svg']['sha256'])
     html_path = bound(state['draft']['review']['path'], state['draft']['review']['sha256'])
     bound(state['draft']['legend']['path'], state['draft']['legend']['sha256'])
-    new_record, new_bins = DATA / (FISH + '.json'), DATA / (FISH + '-bins.parquet')
-    old_bins = DATA / (PREVIOUS + '-bins.parquet')
+    recorded = (DATA / (FISH + '.json'), DATA / (FISH + '-bins.parquet'), DATA / (PREVIOUS + '-bins.parquet'))
+    new_record, new_bins, old_bins = map(relocated, recorded)
     profile = load_presentation_profile('nature-main')
     paths = [*ticket_paths, TICKET, STATE, LEGEND, README, svg_path, html_path, new_record, new_bins, old_bins,
              CANDIDATE_REVIEW, Path(__file__),
@@ -216,8 +223,8 @@ def prepare(work):
                 found = find_hash(value, key)
                 if found: return found
         return None
-    for path in (new_record, new_bins, old_bins):
-        expected = find_hash(report, str(path))
+    for path in recorded:
+        expected = find_hash(report, str(PureWindowsPath(path)))
         if expected is None: raise ValueError('Candidate source absent from prior review: ' + str(path))
         bound(path, expected)
     values, old_values = matrix(new_bins), matrix(old_bins)

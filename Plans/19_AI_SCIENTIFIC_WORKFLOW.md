@@ -2,6 +2,8 @@
 
 Provide independent, reversible exploration with verifiable evidence. The author decides scientific adoption, unresolved exclusions, interpretation, freezes and release. Follow the [shared workflow](../docs/project-maintenance/analysis-and-paper.md) and [implementation index](IMPLEMENTATION_STEP_INDEX.md) for progress.
 
+**22 December 2026. M1-M7 closed for the AI workflow.** [Evaluation and limits](../records/scientific-evidence/audits/2026-12-13-workflow.md#generic-workflow-evaluation). Investigation and claim review start from the question. Use matching verified checks or reconstruct the relevant quantity from source records. M8 awaits author decisions on the figures. M9 stays with Plan 08. No scientific adoption or release is implied.
+
 | Milestone | Work and acceptance |
 |---|---|
 | M1 | Record instruction owners, baseline tasks, existing conflicts and measured outcomes before changing routes. |

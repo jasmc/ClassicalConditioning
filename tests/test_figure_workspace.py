@@ -29,7 +29,8 @@ class FigureWorkspaceTests(unittest.TestCase):
         from contextlib import redirect_stderr
         import io
         state = Path(workspace.__file__).resolve().parents[2] / 'docs/paper/figures/synthetic.json'
-        with patch.dict(workspace.os.environ, CODEX_THREAD_ID='test-chat'), \
+        # Restoring the native environment drops empty Git configuration values on Windows.
+        with patch.object(workspace.os, 'environ', dict(workspace.os.environ, CODEX_THREAD_ID='test-chat')), \
                 patch.object(workspace.subprocess, 'run', side_effect=OSError('unavailable')), \
                 redirect_stderr(io.StringIO()) as messages:
             workspace._record_chat_publication(state, None)

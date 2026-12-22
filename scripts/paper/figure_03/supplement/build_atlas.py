@@ -30,6 +30,9 @@ import numpy as np
 import pandas as pd
 from classical_conditioning.analysis.review.individual_atlas import prepare,classify,sha,save_json,VARIANTS
 from classical_conditioning.command_provenance import command_sources
+from classical_conditioning.external_artifacts import (
+    ResolutionSession, joaquim_root, relocated_external_directory, resolve_artifact,
+)
 from classical_conditioning.figure_workspace import Snapshot,publish_state,state_lock
 from classical_conditioning.figures.individual_atlas import render,results_for,decision,feature_value,score_value,COLOURS,HEATMAP_LIMIT
 
@@ -141,17 +144,17 @@ def render_guarded(out):
         classification_manifest(out)
 
 
-def verify(out,deep=False):
+def verify(out,deep=False,*,historical=False):
     check_outputs(out)
     checks=json.loads((out/'data-checks.json').read_text())
     manifest=pd.read_csv(out/'classification-manifest.csv')
     if checks['fish']!=57 or len(manifest)!=228:raise ValueError('Incomplete atlas inventory')
     if deep:
         for i,r in enumerate(json.loads((out/'input-lineage.json').read_text()),1):
-            if sha(r['path'])!=r['sha256']:raise ValueError('Changed bound input '+r['path'])
+            resolve_artifact(r['path'], expected_sha256=r['sha256'], allow_historical=historical)
             if i%30==0:print(f'Final source authentication {i}',flush=True)
     for r in json.loads((out/'render-inputs.json').read_text()):
-        if sha(r['path'])!=r['sha256']:raise ValueError('Changed rendering dependency '+r['path'])
+        resolve_artifact(r['path'], expected_sha256=r['sha256'], allow_historical=historical)
     return {'fish':57,'fish_method_rows':228,'scheduled_trial_rows':checks['scheduled_trials'],
             'deep_source_authentication':deep,'rendered_outputs_verified':True}
 
@@ -267,20 +270,27 @@ def main():
     parser.add_argument('--preview',action='store_true')
     parser.add_argument('--inputs-dir',type=Path)
     parser.add_argument('--fish',action='append',default=[])
-    from classical_conditioning.external_artifacts import relocated_external_directory, joaquim_root
     args=parser.parse_args()
     if args.preview:
         if args.stage!='render' or not args.inputs_dir:parser.error('--preview requires render, --inputs-dir and --fish')
-        print(json.dumps(preview_fish(args.inputs_dir,args.output_dir,args.fish)));return
+        print(json.dumps(preview_fish(relocated_external_directory(args.inputs_dir),args.output_dir,args.fish)));return
     out=relocated_external_directory(args.output_dir).resolve()
+    if args.stage=='verify':
+        with ResolutionSession():
+            result = verify(out, deep=True, historical=True)
+        print(json.dumps(result))
+        return
     volume=joaquim_root().resolve()
-    args.g_root=relocated_external_directory(args.g_root)
     if not out.is_relative_to(volume) or not out.is_dir():
         raise ValueError('Use an existing explicit directory on mounted JOAQUIM')
-    if args.stage=='prepare':prepare(args.g_root,out)
+    if args.stage=='prepare':
+        if args.g_root == G_ROOT:
+            g_root = resolve_artifact(G_ROOT / "analysis-state.json").parent
+        else:
+            g_root = relocated_external_directory(args.g_root)
+        prepare(g_root, out)
     elif args.stage=='classify':classify(out)
     elif args.stage=='render':render_guarded(out)
-    elif args.stage=='verify':print(json.dumps(verify(out,deep=True)))
     elif args.stage=='publish':publish(out)
 
 

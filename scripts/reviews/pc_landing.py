@@ -16,12 +16,12 @@ import os
 import subprocess
 import sys
 import tempfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.parse import quote
 
 from classical_conditioning.external_artifacts import relocated_external_directory, resolve_artifact
 from classical_conditioning.figure_workspace import state_lock
-from classical_conditioning.pc_working_storage import OUTPUTS, TECHNICAL, activation, canonical_pc_reference
+from classical_conditioning.pc_working_storage import OUTPUTS, TECHNICAL, activation, canonical_pc_reference, _physical_names
 from scripts.maintenance.storage_migration import publish_controls
 from scripts.reviews.panel_defaults import PANELS, panel_defaults
 
@@ -37,20 +37,27 @@ def build(home, source, repo=REPO, *, activation_pointer=None):
     figures = relocated_external_directory(home / 'ClassicalConditioning Outputs/figures', repo=repo)
     bindings = {}
     routes = {}
+    figure_roots = {}
+
+    def local_copy(relative):
+        root, *parts = PurePosixPath(relative).parts
+        return home.joinpath(figure_roots.get(root, root), *parts)
     if activation() is not None:
         pointer = activation_pointer or home / '.pc-working-storage.json'
         pointer_raw = pointer.read_bytes()
-        manifest_path = home / json.loads(pointer_raw)['manifest']
+        pointer_info = json.loads(pointer_raw)
+        figure_roots = _physical_names(pointer_info)
+        manifest_path = home / pointer_info['manifest']
         manifest_raw = manifest_path.read_bytes()
         bind_pointer = {str(pointer): hashlib.sha256(pointer_raw).hexdigest(),
                         str(manifest_path): hashlib.sha256(manifest_raw).hexdigest()}
         manifest = json.loads(manifest_raw)
         for row in manifest['files']:
             rel = row['relative_path']
-            routes[str(source / rel).replace('\\', '/')] = str(home / rel).replace('\\', '/')
+            routes[str(source / rel).replace('\\', '/')] = str(local_copy(rel)).replace('\\', '/')
             if rel.startswith(TECHNICAL + '/'):
                 old_rel = OUTPUTS + rel[len(TECHNICAL):]
-                routes[(source / old_rel).as_posix()] = (home / rel).as_posix()
+                routes[(source / old_rel).as_posix()] = local_copy(rel).as_posix()
         retired_roles = set()
         for row in manifest.get('retired_source_files', []):
             rel, target = row['relative_path'], row['target']
@@ -58,10 +65,10 @@ def build(home, source, repo=REPO, *, activation_pointer=None):
             if role != 'Raw Data':
                 retired_roles.add(role)
             if rel != target:
-                routes[(source / rel).as_posix()] = (home / target).as_posix()
+                routes[(source / rel).as_posix()] = local_copy(target).as_posix()
         complete_roles = set(manifest.get('retired_complete_roles', []))
         for role in sorted(complete_roles):
-            routes[(source / role).as_posix() + '/'] = (home / role).as_posix() + '/'
+            routes[(source / role).as_posix() + '/'] = local_copy(role).as_posix() + '/'
     else:
         bind_pointer = {}
         retired_roles = set()
@@ -92,7 +99,7 @@ def build(home, source, repo=REPO, *, activation_pointer=None):
             bind({str(old_path): sha(old_path), str(path): sha(path)})
             routes[str(old_path).replace('\\', '/')] = str(path).replace('\\', '/')
         try:
-            candidate = home / path.relative_to(source)
+            candidate = local_copy(path.relative_to(source).as_posix())
         except ValueError:
             candidate = None
         if candidate is not None and candidate.is_file():
@@ -133,13 +140,13 @@ def build(home, source, repo=REPO, *, activation_pointer=None):
             studies.append(f'<li><a href="{html.escape(url(path), quote=True)}">'
                            f'{html.escape(entry["title"])}</a> — {html.escape(entry["status"])}</li>')
     catalogue = source / 'Maintenance/repository-history/2026-12-06-cross-drive-catalogue/index.html'
-    copied_catalogue = home / 'Maintenance/repository-history/2026-12-06-cross-drive-catalogue/index.html'
+    copied_catalogue = local_copy('Maintenance/repository-history/2026-12-06-cross-drive-catalogue/index.html')
     catalogue_input = copied_catalogue if copied_catalogue.is_file() else catalogue
     if not catalogue_input.is_file():
         raise FileNotFoundError(catalogue_input)
     bind({str(catalogue_input): sha(catalogue_input)})
-    pc_catalogue = home / 'Maintenance/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html'
-    data = canonical_pc_reference(home / 'Digested Data')
+    pc_catalogue = local_copy('Maintenance/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html')
+    data = local_copy('Digested Data')
     if not data.is_dir():
         data = canonical_pc_reference(home.parent / 'Digested Data')
     if not data.is_dir():
@@ -209,7 +216,7 @@ def build(home, source, repo=REPO, *, activation_pointer=None):
     page = f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analysis + Paper · current work</title>
 <style>body{{max-width:90rem;margin:2rem auto;padding:0 1rem;font:1rem/1.5 system-ui;color:#183037}}a{{color:#075968}}table{{border-collapse:collapse;width:100%}}td,th{{border:1px solid #ccd8d8;padding:.5rem;text-align:left;vertical-align:top}}section{{overflow-x:auto}}details pre{{white-space:pre-wrap}}</style>
 <h1>Analysis + Paper · current work</h1><p>Windows entry point. The selections and scientific decisions remain in the project records. Copies on F: are linked only when their bytes match the authenticated retained source. {historical_storage}</p>
-<nav><a href="ClassicalConditioning%20Outputs/">Paper figures in Explorer</a> · <a href="#panels">Current panels</a> · <a href="#studies">Studies</a> · <a href="{html.escape(url(data), quote=True)}">Processed data on F:</a> · <a href="{html.escape(url(pc_catalogue), quote=True)}">Dated cross-drive catalogue</a> · <a href="{html.escape(url(copied_catalogue), quote=True)}">Original dated catalogue on F:</a></nav>
+<nav><a href="{html.escape(url(local_copy('ClassicalConditioning Outputs')), quote=True)}/">Paper figures in Explorer</a> · <a href="#panels">Current panels</a> · <a href="#studies">Studies</a> · <a href="{html.escape(url(data), quote=True)}">Processed data on F:</a> · <a href="{html.escape(url(pc_catalogue), quote=True)}">Dated cross-drive catalogue</a> · <a href="{html.escape(url(copied_catalogue), quote=True)}">Original dated catalogue on F:</a></nav>
 <section><h2>Recent reviews</h2><ul>{''.join(recent_links)}</ul>{freshness_note}</section><main id="panels">{panels}</main><section id="studies"><h2>Studies and comparisons</h2><ul>{''.join(studies)}</ul></section></html>'''
     from scripts.reviews.folder_routes import ADG56, annotate
     raw_page = page.encode('utf-8')
@@ -265,10 +272,10 @@ def main():
         page, routes, source_catalogue, freshness_guard = build(args.home, args.source)
         reader = pc_catalogue(source_catalogue, routes)
         destination = args.home / 'START-HERE.html'
-        target_catalogue = args.home / 'Maintenance/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html'
+        target_catalogue = relocated_external_directory(args.home / 'Maintenance/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html')
         pairs = [(target_catalogue, reader), (destination, page)]
         originals = [(target, target.read_bytes(), new) for target, new in pairs]
-        base = args.home / 'Maintenance/repository-history/2026-12-06-pc-working-storage'
+        base = relocated_external_directory(args.home / 'Maintenance/repository-history/2026-12-06-pc-working-storage')
         backup = Path(tempfile.mkdtemp(prefix='reader-refresh-originals-', dir=base))
         receipt = []
         for target, old, new in originals:
@@ -301,7 +308,7 @@ def main():
             if destination.exists():
                 raise FileExistsError(destination)
             page, routes, source_catalogue, freshness_guard = build(args.home, args.source)
-            target_catalogue = args.home / 'Maintenance/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html'
+            target_catalogue = relocated_external_directory(args.home / 'Maintenance/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html')
             if sha(source_catalogue) != sha(target_catalogue.with_name('index.html')):
                 raise ValueError('Copied dated catalogue differs from retained original')
             reader = pc_catalogue(source_catalogue, routes)

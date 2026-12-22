@@ -1777,11 +1777,6 @@
       "sha256": "6dde6894148ef87f00c7e6d8873c31287723373816c8cc8c3fe4159f60e2f340",
       "bytes": 160331
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/figure1-exploratory-B.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/figure1-exploratory-B.png",
-      "sha256": "52500ac1a3fb97549dda2aefedd193a8aef28c8968c8e990d9b9e2ed10c1e60f",
-      "bytes": 199526
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/figure1-exploratory-B.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/figure1-exploratory-B.svg",
       "sha256": "a17fb364c135e756344d135886dc89b8fbeacb77fa5d44c347b5d4801fd37696",
@@ -1791,11 +1786,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/figure1-exploratory-B.svg.json",
       "sha256": "672b71e7635e4112ca3abe74a36f5671bc0e2bf3adb39a73701f792d26a2fdd9",
       "bytes": 4320
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/figure1-exploratory-BC.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/figure1-exploratory-BC.png",
-      "sha256": "fe548f6715813c8f47724c0b99d8c7ec6d59123b0dba857ff9740b646d2d4949",
-      "bytes": 230913
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/figure1-exploratory-BC.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/figure1-exploratory-BC.svg",
@@ -1832,11 +1822,6 @@
       "sha256": "5302ea863ebb8ba86b2c92ab9d9e137defb197f2edc1d3352dc325e6f549cc04",
       "bytes": 3619
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/figure1-legacy-vigor-review-v3.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/figure1-legacy-vigor-review-v3.png",
-      "sha256": "cf7215b7cd574bb2087798c29b6b1d6f0f43f415820e61a6ae77210bc82eeb1e",
-      "bytes": 743675
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/figure1-legacy-vigor-review-v3.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/figure1-legacy-vigor-review-v3.svg",
       "sha256": "17b390072e5d137d8e1b1dfe2dabf887d7f5ef572e42d23a1b08d5c4ffb82925",
@@ -1852,11 +1837,6 @@
       "sha256": "19a6025cd3726e5d522ab43857e043c844fc86e894155a1862524a08e2e75b8a",
       "bytes": 4286
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/figure1-legacy-vigor-review-v4.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/figure1-legacy-vigor-review-v4.png",
-      "sha256": "d6273f940be410838b38171b6c030ad0347df483c1670d926c40babd71d14bdc",
-      "bytes": 747602
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/figure1-legacy-vigor-review-v4.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/figure1-legacy-vigor-review-v4.svg",
       "sha256": "450bd620e380752e3745f1988779c1525f3e37d116b872d307d32659cd616305",
@@ -1866,16 +1846,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/figure1-legacy-vigor-review-v4.svg.json",
       "sha256": "090fd2a8d94186ff53d80e00d0d26a8968809d4635de37d857cfc52010a3a051",
       "bytes": 5231
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/figure1-preview.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/figure1-preview.pdf",
-      "sha256": "5c69a9cafbb05f21fa83d3e2c2370e4baf6644b417db417e6ec98437adefbf34",
-      "bytes": 66175
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/figure1-preview.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/figure1-preview.png",
-      "sha256": "d6273f940be410838b38171b6c030ad0347df483c1670d926c40babd71d14bdc",
-      "bytes": 747602
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/figure1-preview.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/figure1-preview.svg",
@@ -1912,20 +1882,10 @@
       "sha256": "9de4b38e9dc4ae4bf886298ee230cc9947e44ae9c579ec6d19560f172dfbbd7c",
       "bytes": 4017
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/audit-camera-gaps-and-bin-mapping-20261006/column2_to_column3.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/audit-camera-gaps-and-bin-mapping-20261006/column2_to_column3.png",
-      "sha256": "d37e10dc2e12646e652c474b42d30b48d4545517f5d129f1bf3b98c6bfc230bc",
-      "bytes": 46038
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/audit-camera-gaps-and-bin-mapping-20261006/column2_to_column3.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/audit-camera-gaps-and-bin-mapping-20261006/column2_to_column3.svg",
       "sha256": "536f6b8b6f17661b771693dea04f3923a8632f572e77cb18f96561bb098829d1",
       "bytes": 24467
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/audit-camera-gaps-and-bin-mapping-20261006/direct_bout_to_bin_review.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/audit-camera-gaps-and-bin-mapping-20261006/direct_bout_to_bin_review.png",
-      "sha256": "7f928b54aa6d2b7ef943f5eca44d1beeec82bb14256304445b00829ed0e36177",
-      "bytes": 176082
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/audit-camera-gaps-and-bin-mapping-20261006/direct_bout_to_bin_review.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/audit-camera-gaps-and-bin-mapping-20261006/direct_bout_to_bin_review.svg",
@@ -1977,11 +1937,6 @@
       "sha256": "09714b5bdf25a0abe894544c26317e890ed1cc6012836a7b1620d5aca3d3f928",
       "bytes": 27927180
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/audit-legacy-cadence-20261006/presumed_cadence_review.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/audit-legacy-cadence-20261006/presumed_cadence_review.png",
-      "sha256": "cf962bbc7b0f258fd386915f990c92bcc9bd44703e983d6d5d8e5e5ca8b66e71",
-      "bytes": 195119
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/audit-legacy-cadence-20261006/presumed_cadence_review.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/audit-legacy-cadence-20261006/presumed_cadence_review.svg",
       "sha256": "3737da3ea35505186df39402ea27d58ef9095f0113e0ce050af9b733ab6169f7",
@@ -1996,11 +1951,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/audit-vigor-alignment-20261006/bins.csv",
       "sha256": "0925a15c37cf2fedeed88b82fbfade0ccd676ad920b8a72f7670048fd7f07a2f",
       "bytes": 27698
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/audit-vigor-alignment-20261006/diagnostic.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/audit-vigor-alignment-20261006/diagnostic.png",
-      "sha256": "30f72801ce7c6f00760295648d246bf9e62dbc1c71e392a6252a56cffb162280",
-      "bytes": 123631
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/audit-vigor-alignment-20261006/diagnostic.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/audit-vigor-alignment-20261006/diagnostic.svg",
@@ -2032,11 +1982,6 @@
       "sha256": "66fa0c3f044cf8a66088f5d2329f470ee02ae483738027692f9de1bf957deca7",
       "bytes": 29158559
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/audit-vigor-explicit-nans-repeat-20261006/same_frame_vigor_review.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/audit-vigor-explicit-nans-repeat-20261006/same_frame_vigor_review.png",
-      "sha256": "84d5942785e115f7634ecc140de4e015d25b71004fff162aa9f4fedcf6a607aa",
-      "bytes": 207102
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/audit-vigor-explicit-nans-repeat-20261006/same_frame_vigor_review.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/audit-vigor-explicit-nans-repeat-20261006/same_frame_vigor_review.svg",
       "sha256": "a3be8ad3a523e070ab108ac45928f407393d5c8ee55ee56690b2373c0e058d58",
@@ -2051,11 +1996,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/audit-vigor-same-frames-20261006/same_frame_vigor.parquet",
       "sha256": "17f55e82a6b0fdcde38d6b9c10fc1de6a65403d628b3d3ae4deda722090da740",
       "bytes": 9406912
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/audit-vigor-same-frames-20261006/same_frame_vigor_review.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/audit-vigor-same-frames-20261006/same_frame_vigor_review.png",
-      "sha256": "84d5942785e115f7634ecc140de4e015d25b71004fff162aa9f4fedcf6a607aa",
-      "bytes": 207102
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/audit-vigor-same-frames-20261006/same_frame_vigor_review.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/audit-vigor-same-frames-20261006/same_frame_vigor_review.svg",
@@ -2146,16 +2086,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/cadence-review-v5-20261007/build_manifest.json",
       "sha256": "b3dfdf9ad10b44723c31d4c6150ef1f97eee655c10a60863f32ec39de08993bf",
       "bytes": 55337
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/cadence-review-v5-20261007/figure1-presumed-acquisition-review-v5.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/cadence-review-v5-20261007/figure1-presumed-acquisition-review-v5.pdf",
-      "sha256": "4f19bfc8589ab2cff33f43b38b985fc5e8a08a05a7bf5f771263f85751fa6e09",
-      "bytes": 1226619
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/cadence-review-v5-20261007/figure1-presumed-acquisition-review-v5.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/cadence-review-v5-20261007/figure1-presumed-acquisition-review-v5.png",
-      "sha256": "d06c996fb2595843d8313c3a63fa7537500b0a45fbc6fe28c6e57b40499d85f8",
-      "bytes": 693590
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/cadence-review-v5-20261007/figure1-presumed-acquisition-review-v5.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/cadence-review-v5-20261007/figure1-presumed-acquisition-review-v5.svg",
@@ -3102,11 +3032,6 @@
       "sha256": "b340fa58419bb8bdc017180dfd0c583740f1e280439f8062fe2592f42a69b216",
       "bytes": 53827304
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/baseline_diagnostics.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/baseline_diagnostics.png",
-      "sha256": "a429e0a9efe035756f3a7c18442a5d009fe913810db4c9eda83702466529ea87",
-      "bytes": 486231
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/baseline_trial_audit.csv": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/baseline_trial_audit.csv",
       "sha256": "6740ee240a74575c887e8433534abbdbb6fc35a6e2a1c55ec45106640cef1961",
@@ -3117,25 +3042,10 @@
       "sha256": "55ea5b67fa80c25eaf8287ba65bbc953d85facc88318596ff685cd5b18fa144c",
       "bytes": 690782
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/candidate_gallery.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/candidate_gallery.pdf",
-      "sha256": "67e052894ee653769cc5d3e9eea7b581f7d99fd211554a84400b48105a56238b",
-      "bytes": 275611
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/candidate_gallery.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/candidate_gallery.png",
-      "sha256": "9bc5e53aad06701f3dbf3de750b0a0010a04a5d4e6d9a7c6805490ae9d118be2",
-      "bytes": 751642
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/candidate_gallery.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/candidate_gallery.svg",
       "sha256": "90d1e8706f5c91ae54246d3f4991dda93183b244bb9f0d1ca94fb21fb07efc94",
       "bytes": 797192
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/current_E_reference_GH_crop.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/current_E_reference_GH_crop.png",
-      "sha256": "537b6ae9495cf896f5d6c19cf0c0ef1cf14d49e0dc7f5f6c624b8261785c3212",
-      "bytes": 234031
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/index.html": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/index.html",
@@ -3157,80 +3067,10 @@
       "sha256": "cfdb27e0dcb85a0a983bd49d90778b53b06d45e716ebbb14f090eb4bd40e452a",
       "bytes": 61497
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/saved_F_v1.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/saved_F_v1.png",
-      "sha256": "3b10fd22e0c50b3e3fa22036e89a814384aa9a2df43d2a8a57e029310c5ed84a",
-      "bytes": 108294
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/saved_F_v2.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/saved_F_v2.png",
-      "sha256": "d9089f4eeadf938049e397755e93db3d43be2ba6d172ebb7169a91922c37978f",
-      "bytes": 108663
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/saved_F_v5.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/saved_F_v5.png",
-      "sha256": "c9bbf7656ce52e38363573c2fe69620cdb97fc51d7949c1ba65742c175efca8a",
-      "bytes": 126325
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/saved_G_v1.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/saved_G_v1.png",
-      "sha256": "340224d8f584b4dfbfb1f8513bdf7beb09c96a2443ffb541f5f56bc842fa734a",
-      "bytes": 123284
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/saved_G_v2.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/saved_G_v2.png",
-      "sha256": "907ecd1826921fc9933fa73df1263f69ce2b0b0708c99bd8036738f118ade5a0",
-      "bytes": 123822
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/saved_G_v5.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/saved_G_v5.png",
-      "sha256": "a1399690d429301a513264691db55d851fabff4591c2238ffc4fddfec1159687",
-      "bytes": 122285
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/saved_H_v1.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/saved_H_v1.png",
-      "sha256": "6e6ef0f1ed011efec5a953897a264565497e26b8de8025b248bc6c9b1c7a3b35",
-      "bytes": 107352
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/saved_H_v2.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/saved_H_v2.png",
-      "sha256": "2009dd6121eaa2671812feb0a86d8b4541ff497757da1d39a9ac954e4f7dfe9d",
-      "bytes": 107734
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/saved_H_v5.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/saved_H_v5.png",
-      "sha256": "2f28b2d90ac614da766e05330fbfb258bfda27ec20eac1a30571dee809f39ece",
-      "bytes": 111011
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/saved_alternative_inventory.csv": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/saved_alternative_inventory.csv",
       "sha256": "10d846cab54387fb2a3503e6a013ac48d69feededa95d6167d948da1b99a66a1",
       "bytes": 45840
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/saved_assembly_heatmaps.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/saved_assembly_heatmaps.png",
-      "sha256": "8a61e404ea2c9256c7befab860a4edbdc501bc10a1d7e7296342949cbd3d3591",
-      "bytes": 772949
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/saved_gallery_01.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/saved_gallery_01.png",
-      "sha256": "6a38c9c8c76f4cef9b7354947702ecea2c881b11871b110a3d3a288b85d3a37c",
-      "bytes": 598108
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/saved_gallery_02.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/saved_gallery_02.png",
-      "sha256": "51d21ac9e99dd3fd04d3bd7ea0a9b8408c7a4a635c63716f9ec4fe762e08a1b1",
-      "bytes": 402336
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/saved_gallery_03.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/saved_gallery_03.png",
-      "sha256": "71a8f2e1cbd54f8fcade188a6c1812ae02aeb73872be4337b8e2d413e18d1ee5",
-      "bytes": 532215
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/saved_gallery_04.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/saved_gallery_04.png",
-      "sha256": "aea76c4341f19825f511e6cb020aeb36d2b4915aea2512b99e86dd3200e79366",
-      "bytes": 407216
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/heatmap-reference-review-20261007/saved_v1_v2_comparison.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/heatmap-reference-review-20261007/saved_v1_v2_comparison.json",
@@ -3652,16 +3492,6 @@
       "sha256": "d55dd0dfc2c192de3eace095281591b7158f7b71f1bc7ed1cffcc4bf5869d724",
       "bytes": 1674086
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-individual-bout-means-20261007/Fig1_PanelE_individual-bout-means.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-individual-bout-means-20261007/Fig1_PanelE_individual-bout-means.pdf",
-      "sha256": "e4f260ee7def157845f7e4ea682e0ad7872b67fcd74a88075bf75e6cc5250d48",
-      "bytes": 543917
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-individual-bout-means-20261007/Fig1_PanelE_individual-bout-means.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-individual-bout-means-20261007/Fig1_PanelE_individual-bout-means.png",
-      "sha256": "a139ddc600a9a46c6d2c1121e6b37d4dc0c91e770798ceea5963a1f2d05982ff",
-      "bytes": 139777
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-individual-bout-means-20261007/Fig1_PanelE_individual-bout-means.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-individual-bout-means-20261007/Fig1_PanelE_individual-bout-means.svg",
       "sha256": "1fd3c601f875f7e20e452a25f529b2df469dcb07b842f844e4512cdd907a317c",
@@ -3687,16 +3517,6 @@
       "sha256": "4f4d0843fa1a173952f9341a28a8e6b21b53f6d3d8727fbc2c9532e3c8c76b05",
       "bytes": 6916635
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-individual-bout-means-20261007/figure1-individual-bout-means-review.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-individual-bout-means-20261007/figure1-individual-bout-means-review.pdf",
-      "sha256": "6eddd0aed97fe8f63d76984a4bbd332e5df6a6946402fcba53cdd88c4e2abaea",
-      "bytes": 1437310
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-individual-bout-means-20261007/figure1-individual-bout-means-review.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-individual-bout-means-20261007/figure1-individual-bout-means-review.png",
-      "sha256": "304b8b6f463dda0cdd4cfb2deb7ebadd38e70369e22622e5e59b396a2ee01909",
-      "bytes": 692502
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-individual-bout-means-20261007/figure1-individual-bout-means-review.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-individual-bout-means-20261007/figure1-individual-bout-means-review.svg",
       "sha256": "9255b2d46181acc0c8af81db68a5b162899c693ef8e400f11d131427fdc8849b",
@@ -3712,16 +3532,6 @@
       "sha256": "eec3ecdaf70f48d4b26da44e2c7d305c2de06768791c8e193a8ec9dbc1b51286",
       "bytes": 371
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_A_pair.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_A_pair.pdf",
-      "sha256": "65a7376da0845b65db0f77c03b5f987c258ff7470f998b852e3e3067e2168e86",
-      "bytes": 806218
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_A_pair.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_A_pair.png",
-      "sha256": "f1df7c7461dbe56d8aad4694da3f0ffa68175bcc2220f58946292fe6bd649aa3",
-      "bytes": 115461
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_A_pair.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_A_pair.svg",
       "sha256": "0c23d899fd57ef4cb554155a68c7b532b8b86c077be808dd065a6b2e543141bb",
@@ -3731,16 +3541,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_A_pair.svg.json",
       "sha256": "7d993d4427536c1aa71bd47d02b449e04573336e4b6f3335973ab58c0aaaa188",
       "bytes": 1139
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_B_raw.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_B_raw.pdf",
-      "sha256": "0b621bbcdb9f97c2a156e5e382c9a733164c148cbd18e43c0101e5ba17622a4a",
-      "bytes": 513171
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_B_raw.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_B_raw.png",
-      "sha256": "6fd046a5cd8aa8e4b76309a1577270111c32ab36ce12c1d0be1ddd465a799df3",
-      "bytes": 101427
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_B_raw.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_B_raw.svg",
@@ -3752,16 +3552,6 @@
       "sha256": "eb2adc19b168be5fd6ff09bf90aa851a81fb21d7e59d6398c152be984c5d5ea7",
       "bytes": 1143
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_C_zoom.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_C_zoom.pdf",
-      "sha256": "f09ecdfada22cef12a7442fad60479574de4263d7224683c81579691bd4d7d2e",
-      "bytes": 656447
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_C_zoom.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_C_zoom.png",
-      "sha256": "ab805f526c627ba68d7fb4fb937cc47fbb0d76df199fcda4a2cd6831341dd9b0",
-      "bytes": 108788
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_C_zoom.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_C_zoom.svg",
       "sha256": "5bfedd938f0bc81046f0c19e37231eb928b7beea361150dfb3ce26f678ec43a2",
@@ -3771,16 +3561,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_C_zoom.svg.json",
       "sha256": "ac08c4a39fb6cd3c4a650484a9a20d9f12d42d662f5b0d6c7bf6aa11460cb7a2",
       "bytes": 1159
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_D_inset.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_D_inset.pdf",
-      "sha256": "965c5e2940eb5fedecd332ea0cd462adb00fe78ad828d275b194b9bd88296001",
-      "bytes": 656799
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_D_inset.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_D_inset.png",
-      "sha256": "cb9405baf88401f10a2a276e55e8c0a1381df9b48228366598764296b2f9b8ca",
-      "bytes": 115162
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_D_inset.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_D_inset.svg",
@@ -3792,16 +3572,6 @@
       "sha256": "d5182dde6de88529661f93fcc39603a6119bcfb66eeb72ba414d16a044670f1e",
       "bytes": 1159
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_E_frame.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_E_frame.pdf",
-      "sha256": "a20a6ba28a264fbbcb896d149520c7f8423fa0554cf42daeb7bc71bfc2818b10",
-      "bytes": 1046078
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_E_frame.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_E_frame.png",
-      "sha256": "946f6604b32ec44744f0dde5c28a29ef5b12b2619f4db0d486a97b0f79b19f3a",
-      "bytes": 205986
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_E_frame.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_E_frame.svg",
       "sha256": "29b925fd9db6414644d847ddfe004654c6ec48669a296e920df1b6e0085146ce",
@@ -3811,16 +3581,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_E_frame.svg.json",
       "sha256": "21ac9b26129f3e960df25a20cba2ad52e5e3d6e83dec6f3acfdf662be334cbf9",
       "bytes": 1150
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_F_bout.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_F_bout.pdf",
-      "sha256": "5677ecf86b1a9db1b7cf84721d68f07a537816a987cd0cc95f5a652b5971c195",
-      "bytes": 818241
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_F_bout.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_F_bout.png",
-      "sha256": "3113db66a7cc538cb3da7afd36f07c20265b803fdef11eb532ceb63208eaaee1",
-      "bytes": 126194
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_F_bout.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_F_bout.svg",
@@ -3832,16 +3592,6 @@
       "sha256": "c5791d5783ce309808d478fedcc3d3885beb97cdd5bc2ff5b10e4f7c94230539",
       "bytes": 1148
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_G_bins.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_G_bins.pdf",
-      "sha256": "3c84b902516d15591c750ac93d058b5c5dc23979c97f7800e730a783740eb27e",
-      "bytes": 538223
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_G_bins.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_G_bins.png",
-      "sha256": "e7bdc3db3a34c414fb64bddd23e2e7bc47c28d18f6f357df2fffc205ae8e73b8",
-      "bytes": 118947
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_G_bins.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_G_bins.svg",
       "sha256": "962be51e674efdf380c21431749cacd1ab138f1f26cee9506f2fe707a88d50b4",
@@ -3852,16 +3602,6 @@
       "sha256": "e78ca523710e99ada874b8e51b69b505ef33ef1a5e0db8f8277139d489835581",
       "bytes": 1150
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_H_yzoom.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_H_yzoom.pdf",
-      "sha256": "179bdb91696e40cc725a1cfe937d803d73da2ed296a078e38bb1dd0ef3b43f9e",
-      "bytes": 1045898
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_H_yzoom.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_H_yzoom.png",
-      "sha256": "99d7c64a8ba355351081aa741e1a7555c0275eeb0ba396fb9132f7fbf8cbeecd",
-      "bytes": 149059
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/PanelE_H_yzoom.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_H_yzoom.svg",
       "sha256": "a3efb02128ef54842cd897eda01cdc809c7e0306aa51aeb24ebc3a833215e268",
@@ -3871,16 +3611,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/PanelE_H_yzoom.svg.json",
       "sha256": "bd241ffcaf545aab584f883d875dce6e8135447158b28b21628df0135f84f8cd",
       "bytes": 1149
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/gallery-grayscale.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/gallery-grayscale.png",
-      "sha256": "50ec3882f956d637f5a369861244f0fb52f0c19790f65f96a03cbdda74d078bb",
-      "bytes": 419347
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/gallery.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/gallery.png",
-      "sha256": "e938a2e826001fa2d441aee393cf1620c017b73639e6b71293c592214096f5d3",
-      "bytes": 842800
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-presentation-review-20261007/index.html": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/index.html",
@@ -3896,16 +3626,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-presentation-review-20261007/manifest.json",
       "sha256": "e332afd82d99cc826c52e8cc7e7fef1cea923636fc2da686e31a72eea88069c5",
       "bytes": 10288
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-scaled-bout-means-full-duration-20261007/Fig1_PanelE_individual-bout-means.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-scaled-bout-means-full-duration-20261007/Fig1_PanelE_individual-bout-means.pdf",
-      "sha256": "1185eb1eb9ca771279dd9c1332899018bebb5bee8ebdc347ed910b677b8fdd32",
-      "bytes": 541842
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-scaled-bout-means-full-duration-20261007/Fig1_PanelE_individual-bout-means.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-scaled-bout-means-full-duration-20261007/Fig1_PanelE_individual-bout-means.png",
-      "sha256": "26970918777c3366ab61404834b586db592cec108a4116dcbafc2add24db9d13",
-      "bytes": 134068
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-scaled-bout-means-full-duration-20261007/Fig1_PanelE_individual-bout-means.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-scaled-bout-means-full-duration-20261007/Fig1_PanelE_individual-bout-means.svg",
@@ -3932,16 +3652,6 @@
       "sha256": "a1885920d523ad64c309a452045bfbf17e674c1f6fb62face7eb456faf1a4f84",
       "bytes": 7476303
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-scaled-bout-means-full-duration-20261007/figure1-individual-bout-means-review.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-scaled-bout-means-full-duration-20261007/figure1-individual-bout-means-review.pdf",
-      "sha256": "4c33a48c5c74633f043cf6baff66164094d4d37cd1bc77cf5de5f96925e7c484",
-      "bytes": 1405467
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-scaled-bout-means-full-duration-20261007/figure1-individual-bout-means-review.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-scaled-bout-means-full-duration-20261007/figure1-individual-bout-means-review.png",
-      "sha256": "e206ce82060d51f2f9d379e6d2d0bde67f6b6efaa4dfff4ec008924941edc294",
-      "bytes": 689242
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panel-e-scaled-bout-means-full-duration-20261007/figure1-individual-bout-means-review.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/panel-e-scaled-bout-means-full-duration-20261007/figure1-individual-bout-means-review.svg",
       "sha256": "c6849defcd5b7e1362b0122cc7607c864c8f8d0e120fbbdf3b37c9e7ad832b9b",
@@ -3957,11 +3667,6 @@
       "sha256": "2e7e036f2727b39a220b3da158fe4c3e45d1f4ce51bd8aee9e2a286e23535bde",
       "bytes": 381
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panels/Fig1_PanelA.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/panels/Fig1_PanelA.png",
-      "sha256": "cf5359d7257da33ce17c9497b6e935449ad041972882900b8443a746758b8eb8",
-      "bytes": 26062
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panels/Fig1_PanelA.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/panels/Fig1_PanelA.svg",
       "sha256": "039f81c27caa6440dbf5b6f0675a10a8ec62a8ca4db2bb7cc1a3d20bc91aebed",
@@ -3971,11 +3676,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/panels/Fig1_PanelA.svg.json",
       "sha256": "b6d04e2de33c463cf70b96c63b8cffbfbe4f7f55000a7d3d0c0d7ae37e20bf91",
       "bytes": 1335
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panels/Fig1_PanelB.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/panels/Fig1_PanelB.png",
-      "sha256": "b596870f52596e2326071c051b3dc071725ae5c3d288dc1db4188aafe18b9e54",
-      "bytes": 40241
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panels/Fig1_PanelB.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/panels/Fig1_PanelB.svg",
@@ -3987,11 +3687,6 @@
       "sha256": "76d6121842938ee7eb77c1bf581c8a751fc8b6faaeeae51dd743027a6b215229",
       "bytes": 1370
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panels/Fig1_PanelB_exploratory.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/panels/Fig1_PanelB_exploratory.png",
-      "sha256": "495460c046501f40052340f81c1245ab1d42c5265a640f6835e3afe70808ea5d",
-      "bytes": 51393
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panels/Fig1_PanelB_exploratory.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/panels/Fig1_PanelB_exploratory.svg",
       "sha256": "61733da9baf4cfb498cda0a2ff23b16ba508969ec6b4994510c146eb48bd0e29",
@@ -4001,11 +3696,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/panels/Fig1_PanelB_exploratory.svg.json",
       "sha256": "0f8abe9428841b2cd7df173fb5e904bc0ce97c5183c6b770a99a1caf324d8db7",
       "bytes": 1429
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panels/Fig1_PanelB_exploratory_v2.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/panels/Fig1_PanelB_exploratory_v2.png",
-      "sha256": "7db6268f675b742ffe4f61c716db039487f8fc168c5a774c159be3aed3ab4754",
-      "bytes": 57114
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panels/Fig1_PanelB_exploratory_v2.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/panels/Fig1_PanelB_exploratory_v2.svg",
@@ -4017,11 +3707,6 @@
       "sha256": "91a7a56111e1f83e0c2f28af272856d958c34a2bd76bd6bd7d41342e2500b951",
       "bytes": 1456
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panels/Fig1_PanelC.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/panels/Fig1_PanelC.png",
-      "sha256": "7ff8869daa104b425a9e1fa1daa28c69180ad69af29f215d3f871786baa69229",
-      "bytes": 74814
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panels/Fig1_PanelC.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/panels/Fig1_PanelC.svg",
       "sha256": "0abd8c8093abda7959131de9aa1adcc03ff6f5912abe4af92997250a68d4e3aa",
@@ -4032,11 +3717,6 @@
       "sha256": "36e54b649496a455794b3eed3d8dd1a3efc5752c96dc177ea1886663f4a6a8f1",
       "bytes": 1353
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panels/Fig1_PanelC_exploratory_v1.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/panels/Fig1_PanelC_exploratory_v1.png",
-      "sha256": "c6906cfc13937f7283f5e254be03bc11fa6c9ec7d4d3653bd8cd77cdf9e48082",
-      "bytes": 101991
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panels/Fig1_PanelC_exploratory_v1.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/panels/Fig1_PanelC_exploratory_v1.svg",
       "sha256": "6b587368a5893e1eaf2257bb30698eb2a94bd6bacf6bc6833556f39d2783e00a",
@@ -4046,11 +3726,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/panels/Fig1_PanelC_exploratory_v1.svg.json",
       "sha256": "a2a3e6244843ca1b24e541435089d4727d10330789fc950ef95defa11c9ea5e6",
       "bytes": 1439
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panels/Fig1_PanelC_source5-review.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/panels/Fig1_PanelC_source5-review.png",
-      "sha256": "db6b4359a776b2fb1fb6167a610f0c8dc35803df5085050a0c5a29d579367b54",
-      "bytes": 89927
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/panels/Fig1_PanelD.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/panels/Fig1_PanelD.svg",
@@ -4312,30 +3987,10 @@
       "sha256": "2ef9cf471fc73b4c13eebece9a90b1ac433ad56563052b5ca58a52a0f6340813",
       "bytes": 339
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/trial-centred-managua-review-20261007/Fig1_F-G-H_trial-centred_managua-r.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/trial-centred-managua-review-20261007/Fig1_F-G-H_trial-centred_managua-r.pdf",
-      "sha256": "d46d7567405be53a39bde7b5736920f2d220a4a5b6ce778faa3c0b6935addca6",
-      "bytes": 160355
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/trial-centred-managua-review-20261007/Fig1_F-G-H_trial-centred_managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/trial-centred-managua-review-20261007/Fig1_F-G-H_trial-centred_managua-r.png",
-      "sha256": "aa787525e666bcff17feb44134a1ffb9f15e6aeffdc3e100c104d60820011e01",
-      "bytes": 344345
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/trial-centred-managua-review-20261007/Fig1_F-G-H_trial-centred_managua-r.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/trial-centred-managua-review-20261007/Fig1_F-G-H_trial-centred_managua-r.svg",
       "sha256": "5a0013b844ca74e1342fd32339681f0343116af4b4438b520f430f0c9fed951d",
       "bytes": 1674439
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/trial-centred-managua-review-20261007/Fig1_PanelF_Delay_trial-centred_managua-r.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/trial-centred-managua-review-20261007/Fig1_PanelF_Delay_trial-centred_managua-r.pdf",
-      "sha256": "d0d6778519dddad46f345432429f8a0263476b3b40873022d843b054daf709c8",
-      "bytes": 68893
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/trial-centred-managua-review-20261007/Fig1_PanelF_Delay_trial-centred_managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/trial-centred-managua-review-20261007/Fig1_PanelF_Delay_trial-centred_managua-r.png",
-      "sha256": "0f47177fe346355a99fc3c7fd0d432b9a73ce4fa977be93b0f98d6d1214a614a",
-      "bytes": 126170
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/trial-centred-managua-review-20261007/Fig1_PanelF_Delay_trial-centred_managua-r.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/trial-centred-managua-review-20261007/Fig1_PanelF_Delay_trial-centred_managua-r.svg",
@@ -4347,16 +4002,6 @@
       "sha256": "6a0c8e426ee38fdaa4753e73c4d2eafb2b17f466848058c73d0568cc5dee548d",
       "bytes": 15954
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/trial-centred-managua-review-20261007/Fig1_PanelG_3sTrace_trial-centred_managua-r.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/trial-centred-managua-review-20261007/Fig1_PanelG_3sTrace_trial-centred_managua-r.pdf",
-      "sha256": "28bb7ec88c9c528f8212646e8d3a3e50c9ac784d295ed40338f642b680e891ce",
-      "bytes": 66991
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/trial-centred-managua-review-20261007/Fig1_PanelG_3sTrace_trial-centred_managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/trial-centred-managua-review-20261007/Fig1_PanelG_3sTrace_trial-centred_managua-r.png",
-      "sha256": "6190059813deacbb6956e6c7e6976c9a45918a426a986f49a1a40be90d3b8ddc",
-      "bytes": 122283
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/trial-centred-managua-review-20261007/Fig1_PanelG_3sTrace_trial-centred_managua-r.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/trial-centred-managua-review-20261007/Fig1_PanelG_3sTrace_trial-centred_managua-r.svg",
       "sha256": "2ab199a0ff765f28b451699a8c21ce8ab13bbb98ca52145457b0151c695cd92c",
@@ -4366,16 +4011,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/trial-centred-managua-review-20261007/Fig1_PanelG_3sTrace_trial-centred_managua-r.svg.json",
       "sha256": "2912a4afb9c5befef4c0202d0e8eee91c802b680de507f88e922b0389986d9cd",
       "bytes": 15994
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/trial-centred-managua-review-20261007/Fig1_PanelH_Control_trial-centred_managua-r.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/trial-centred-managua-review-20261007/Fig1_PanelH_Control_trial-centred_managua-r.pdf",
-      "sha256": "5b2e8682d3d12b18359a63f90c0bf51ddfec943c86c6666988e5cae885ffb3d4",
-      "bytes": 61656
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/trial-centred-managua-review-20261007/Fig1_PanelH_Control_trial-centred_managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/trial-centred-managua-review-20261007/Fig1_PanelH_Control_trial-centred_managua-r.png",
-      "sha256": "a0d44c1bb1c3956327e6c2ddf594869443fde8eb3192839ef17decccb6e12767",
-      "bytes": 110875
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/trial-centred-managua-review-20261007/Fig1_PanelH_Control_trial-centred_managua-r.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/trial-centred-managua-review-20261007/Fig1_PanelH_Control_trial-centred_managua-r.svg",
@@ -4391,16 +4026,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/trial-centred-managua-review-20261007/build_manifest.json",
       "sha256": "0b34362c3859ab44667c83ecf113ad4a9092d79bb1abca826ba4713d65d02764",
       "bytes": 62368
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/trial-centred-managua-review-20261007/figure1_trial-centred_managua-r.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/trial-centred-managua-review-20261007/figure1_trial-centred_managua-r.pdf",
-      "sha256": "4190340f6f692a41e78adf56b204a60e54375fc95f2332a87e0dd0a917771523",
-      "bytes": 1226619
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/trial-centred-managua-review-20261007/figure1_trial-centred_managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/trial-centred-managua-review-20261007/figure1_trial-centred_managua-r.png",
-      "sha256": "d06c996fb2595843d8313c3a63fa7537500b0a45fbc6fe28c6e57b40499d85f8",
-      "bytes": 693590
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-assembly/trial-centred-managua-review-20261007/figure1_trial-centred_managua-r.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/trial-centred-managua-review-20261007/figure1_trial-centred_managua-r.svg",
@@ -4427,11 +4052,6 @@
       "sha256": "e73a699fb8d75efb407c6db678af3052da99ce6be3d0426a3b9bfad228e2d3a9",
       "bytes": 52119
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre15.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre15.png",
-      "sha256": "eaf2d012a20cb41743fd4fe63e9ba419a9a9862447490aee1cd3e28982d69eef",
-      "bytes": 343776
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre15_panel-data.parquet": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre15_panel-data.parquet",
       "sha256": "80ed83618a4236f0b6e904e9c0e45e883f7a721851702cb97d4715a182a585a1",
@@ -4441,11 +4061,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre20.figure.json",
       "sha256": "1284b4e2f53884989d7284ea00648d711573aea92477c190c799014926b363fc",
       "bytes": 52119
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre20.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre20.png",
-      "sha256": "6459dc4b160635bbce32cccb9984aa09fa61ec57526cd6b15db6f4219e77e90f",
-      "bytes": 345290
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre20_panel-data.parquet": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre20_panel-data.parquet",
@@ -4457,11 +4072,6 @@
       "sha256": "55f185b2eb3dedaac5c3b102ebde67f7b24d93616ad4fce69c9bbb376303a684",
       "bytes": 52131
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre15.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre15.png",
-      "sha256": "856d5b4f8c3492d03005a850d3cd1bad481fb85e965421cb2bf0afc7823f909e",
-      "bytes": 296843
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre15_panel-data.parquet": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre15_panel-data.parquet",
       "sha256": "658dfbc0ab368f52e11ebb2f648d8fdd2e0555a6be420a2ae39eeb7b7f66d3b9",
@@ -4471,11 +4081,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre20.figure.json",
       "sha256": "03d30f37e7f7179c6e12f1c2dedd03e68fb6fe51da6fb4e20d97edbc806a17ec",
       "bytes": 52131
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre20.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre20.png",
-      "sha256": "a149dd7e7b0951f87432333cbcd45d201af1ec196b77d3419bf33bdd8ec5fde3",
-      "bytes": 297649
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre20_panel-data.parquet": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre20_panel-data.parquet",
@@ -4518,7 +4123,7 @@
       "bytes": 4096
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure2-G-independent-review/20261014-analysis-01/._review.html": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/versions/figure2-G-independent-review/20261014-analysis-01/._review.html",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/versions/figure-02-g-exploratory-20261016/._review.html",
       "sha256": "0aa876dca21286802bf38a247ce5ec5e24af7008f98ec2c891a040a959b2ba75",
       "bytes": 4096
     },
@@ -14823,7 +14428,7 @@
       "bytes": 763
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure2-G-independent-review/20261014-analysis-02/stages/report-7bb6bd520060/review.html": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/versions/figure2-G-independent-review/20261014-analysis-02/stages/report-7bb6bd520060/review.html",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources/analysis-review.html",
       "sha256": "f7e8a7f2e79f8a12f6f0cdd10b9dcbc996c0c2f27335259ef2422ab16e25fba5",
       "bytes": 7557908
     },
@@ -20623,7 +20228,7 @@
       "bytes": 3592
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure2-G-independent-review/20261014-analysis-02/stages/validation-review-7c10c409ada4/review.html": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/versions/figure2-G-independent-review/20261014-analysis-02/stages/validation-review-7c10c409ada4/review.html",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/versions/figure2-G-independent-review/20261014-analysis-02/stages/report-51905c5b2257/review.html",
       "sha256": "48c4e60ada9c3c5f89d88c4db329fbef45fa8e4dcea136e5914bf7c320079ca2",
       "bytes": 7552987
     },
@@ -30917,11 +30522,6 @@
       "sha256": "34c22580fc1534749d095ad4b00137119d89dd19f9cd0b778ac928cabfbe7a80",
       "bytes": 728
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure-01-panel-H-five-options-20261020/panel-H-options-display.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-h/versions/figure-01-panel-H-five-options-20261020/panel-H-options-display.png",
-      "sha256": "688191ed62a9734f06e1628d71dfe195cf56fa53f222dc28596dc76d18ceae6e",
-      "bytes": 472031
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure-01-panel-H-five-options-20261020/panel-H-options.html": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-h/versions/figure-01-panel-H-five-options-20261020/panel-H-options.html",
       "sha256": "f8ca5eadfddbac51c65a625e7f8576cbaf72ad9a396f7b6eedffa40bb3688114",
@@ -38063,7 +37663,7 @@
       "bytes": 763
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure-02-g-analysis-guide-20261017-preview01/sources/analysis-review.html": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview01/sources/analysis-review.html",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources/analysis-review.html",
       "sha256": "f7e8a7f2e79f8a12f6f0cdd10b9dcbc996c0c2f27335259ef2422ab16e25fba5",
       "bytes": 7557908
     },
@@ -38323,7 +37923,7 @@
       "bytes": 16372
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure-02-g-analysis-guide-20261017-preview01/sources/old-review.html": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview01/sources/old-review.html",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources/old-review.html",
       "sha256": "6ebf338595492b7930145eac9de74232992be59824c4b4a92c1444e2f307d9a3",
       "bytes": 24583841
     },
@@ -38783,7 +38383,7 @@
       "bytes": 763
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure-02-g-analysis-guide-20261017-preview02/sources/analysis-review.html": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview02/sources/analysis-review.html",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources/analysis-review.html",
       "sha256": "f7e8a7f2e79f8a12f6f0cdd10b9dcbc996c0c2f27335259ef2422ab16e25fba5",
       "bytes": 7557908
     },
@@ -39043,7 +38643,7 @@
       "bytes": 16372
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure-02-g-analysis-guide-20261017-preview02/sources/old-review.html": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview02/sources/old-review.html",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources/old-review.html",
       "sha256": "6ebf338595492b7930145eac9de74232992be59824c4b4a92c1444e2f307d9a3",
       "bytes": 24583841
     },
@@ -39503,7 +39103,7 @@
       "bytes": 763
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure-02-g-analysis-guide-20261017-preview03/sources/analysis-review.html": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview03/sources/analysis-review.html",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources/analysis-review.html",
       "sha256": "f7e8a7f2e79f8a12f6f0cdd10b9dcbc996c0c2f27335259ef2422ab16e25fba5",
       "bytes": 7557908
     },
@@ -39768,7 +39368,7 @@
       "bytes": 16372
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure-02-g-analysis-guide-20261017-preview03/sources/old-review.html": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview03/sources/old-review.html",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources/old-review.html",
       "sha256": "6ebf338595492b7930145eac9de74232992be59824c4b4a92c1444e2f307d9a3",
       "bytes": 24583841
     },
@@ -41228,7 +40828,7 @@
       "bytes": 763
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure-02-g-analysis-guide-20261023-before-completion/sources/analysis-review.html": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261023-before-completion/sources/analysis-review.html",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources/analysis-review.html",
       "sha256": "f7e8a7f2e79f8a12f6f0cdd10b9dcbc996c0c2f27335259ef2422ab16e25fba5",
       "bytes": 7557908
     },
@@ -41493,7 +41093,7 @@
       "bytes": 16372
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure-02-g-analysis-guide-20261023-before-completion/sources/old-review.html": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261023-before-completion/sources/old-review.html",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources/old-review.html",
       "sha256": "6ebf338595492b7930145eac9de74232992be59824c4b4a92c1444e2f307d9a3",
       "bytes": 24583841
     },
@@ -42378,7 +41978,7 @@
       "bytes": 4096
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure-02-production-20261025/history/._review.html": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/history/._review.html",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/versions/figure-02-g-exploratory-20261016/._review.html",
       "sha256": "0aa876dca21286802bf38a247ce5ec5e24af7008f98ec2c891a040a959b2ba75",
       "bytes": 4096
     },
@@ -63642,300 +63242,150 @@
       "sha256": "f8ecb92def7250a17239c479bb28014455222a22e96f8bfbd9afb87051199b64",
       "bytes": 304742
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.png",
-      "sha256": "3d80899c8542f4b50b57e06f84ce93aaaf84ea3b905bceefa6cffc43f56f4427",
-      "bytes": 319000
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json",
       "sha256": "3e8f227526efebaac2876ce6c95b60b2bba56fc65f623a99184c53cc9bdaa7e1",
       "bytes": 307902
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.png",
-      "sha256": "95e9d2dd4fdda7086fbf4fecd09df64611a8a6d86dc890929955a3b36e796705",
-      "bytes": 391541
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json",
       "sha256": "ab210c292231d1873357f6567f719832461c87aada50a0d95d561ebc08371cc2",
       "bytes": 311242
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png",
-      "sha256": "7f8eb87d06a54a2f59fcb2ad4842046ded1ca753bb70d6981be6d2511956ebaa",
-      "bytes": 380685
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-full-y_legacy_distal_angular_speed_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-full-y_legacy_distal_angular_speed_9-17-63-66-93.figure.json",
       "sha256": "62bcb3b454e4021af9c41e9f10e56ab5c57bdc52e2eb64ea0a88490742946fd7",
       "bytes": 45225
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-full-y_legacy_distal_angular_speed_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-full-y_legacy_distal_angular_speed_9-17-63-66-93.png",
-      "sha256": "8c643faa20446064b35b9b731dbebf3eec2b54116fb2db0a9ea8482f78a18cb2",
-      "bytes": 192253
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-full-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-full-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json",
       "sha256": "99f733f24e66ad3bd51f7c4292f345aacaeaad108febe4346466e2301c143843",
       "bytes": 42915
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-full-y_tail_length_weighted_angular_l1_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-full-y_tail_length_weighted_angular_l1_9-17-63-66-93.png",
-      "sha256": "cf03f6f1df1d66d2b2a82195508b5e53a7bd1707202b3466bb6873a2630c24cd",
-      "bytes": 187131
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-full-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-full-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json",
       "sha256": "1cbb027fc73beaa2be11fb83db21d4cf9403764de9b30b920b5f3512d97c4e68",
       "bytes": 45753
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-full-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/figure-1-D-raw-vigor-full-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png",
-      "sha256": "d1a7709938ba90b9a0a37ca860bc3380a545905257d0074d0538f0ef9493c223",
-      "bytes": 188436
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-all-frame-continuous/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-all-frame-continuous/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.figure.json",
       "sha256": "8b1eca052c5db5f5a88de41c66cf37ffb19463277e4b779893de15fd240640c2",
       "bytes": 82942
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-all-frame-continuous/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-all-frame-continuous/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.png",
-      "sha256": "303d1c61453fbc95f8360baa472be8144634fcb62b2bb62cbf7022303d0a3149",
-      "bytes": 331320
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-all-frame-continuous/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-all-frame-continuous/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json",
       "sha256": "065152271bc40d0a5f0761e0bba9b2efd2a974641d2a1ca126adda69ae30f5ee",
       "bytes": 83286
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-all-frame-continuous/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-all-frame-continuous/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.png",
-      "sha256": "540ca24f837b12a4cb7c08938cf96cf4c805dbaaf2cbbaa7aa4369878414c15b",
-      "bytes": 408848
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-all-frame-continuous/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-all-frame-continuous/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json",
       "sha256": "1e129b6564263dd96f23466b24c0426581064d59d38efde9726938d0908b6622",
       "bytes": 83810
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-all-frame-continuous/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-all-frame-continuous/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png",
-      "sha256": "5b2a4a50eab3a0e2d7523ec70e29cabebc310499c0705e2c113bcc4fc8de13d4",
-      "bytes": 400042
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-bin-first-log/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-bin-first-log/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.figure.json",
       "sha256": "8bebaa480a768d5d06ae2dfc3104565731f4ab877cca549150ef9cbd5ccb0ea3",
       "bytes": 293242
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-bin-first-log/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-bin-first-log/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.png",
-      "sha256": "8687eca93562e286bb9885c10a5e51f0cc136658e9478abaf0a5338037077c64",
-      "bytes": 320864
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-bin-first-log/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-bin-first-log/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json",
       "sha256": "07961b2f5260a7aec5b122a0eb4720fe138925fa11f4c4d214739d05be16515c",
       "bytes": 296418
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-bin-first-log/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-bin-first-log/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.png",
-      "sha256": "33823e3bb8333f8d0421801d8ed9b50b19d1c14a9c507a23e8c1ed5ac0c8663e",
-      "bytes": 392456
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-bin-first-log/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-bin-first-log/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json",
       "sha256": "8d059ad1593da38b3a5d3db8a2f730a65a1bf354b39bef61c87da9e93a935fa4",
       "bytes": 299774
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-bin-first-log/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-bin-first-log/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png",
-      "sha256": "6cc8383da4df8a206ef81ed26cfaf5b7ea3c19d8b762f5f41474071d6459c718",
-      "bytes": 384494
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-conditional-bout-only/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-conditional-bout-only/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.figure.json",
       "sha256": "3304c6a1eec7b82a615f74b28c4f6da923c7cd8865e3f54872a5910604ee318c",
       "bytes": 82554
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-conditional-bout-only/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-conditional-bout-only/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.png",
-      "sha256": "88467ac356c3c01a60051f08ac0c5e530866a40be43e8df2776d1c09709e1d11",
-      "bytes": 327517
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-conditional-bout-only/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-conditional-bout-only/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json",
       "sha256": "2b107fe5ce1c03cd493b62e217fe573df47eb34862970e760bdeda7ecf7fbe27",
       "bytes": 82898
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-conditional-bout-only/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-conditional-bout-only/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.png",
-      "sha256": "0b8580676693fb152f94d75ae469f434b525d6b7fdb350442f969f643359dd25",
-      "bytes": 395028
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-conditional-bout-only/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-conditional-bout-only/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json",
       "sha256": "6ec2eda0cac146f3545bbe68df6827122715c1986964da0d519dbd8319a48c36",
       "bytes": 83422
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-conditional-bout-only/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-conditional-bout-only/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png",
-      "sha256": "1c9dd50742afc682d04ffb872f93482abf7511871aada5a25cced31ab742d57b",
-      "bytes": 389641
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-linear-conditional/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-linear-conditional/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.figure.json",
       "sha256": "6da8c554232a2e0c2b1b651ee6d8112018d7690f6a4b55f3b27761d3d1eea9bd",
       "bytes": 275664
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-linear-conditional/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-linear-conditional/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.png",
-      "sha256": "3dc24d14e02f6fdbab9db88fa08d370c12723e5d95c116d4ebb579340e348e17",
-      "bytes": 319144
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-linear-conditional/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-linear-conditional/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json",
       "sha256": "b2c9e5495a32a3169c4a71f74b5c6015be53b363e4c2f9bfd65ddea097329a57",
       "bytes": 278840
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-linear-conditional/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-linear-conditional/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.png",
-      "sha256": "11dfb399f6b9cc1f8cdbe58e956ef31b105c0bf4cd0e0846c828427b05bc52be",
-      "bytes": 391694
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-linear-conditional/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-linear-conditional/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json",
       "sha256": "ee35462eb3c34855b6eb7f1130bc28007a73b977b4775d9dacfe91a16e2ea538",
       "bytes": 282196
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-linear-conditional/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-linear-conditional/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png",
-      "sha256": "a72ff192a6580aa0e5ef84b6f3250b0e4eae6746d31c7cffa97119bcf8b5e70f",
-      "bytes": 384684
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-pre20-p10p90/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-pre20-p10p90/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.figure.json",
       "sha256": "97045cae456a8847a77c49b62f0648808e87c03e17fd27e7c814ed4a8af0ea1b",
       "bytes": 303604
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-pre20-p10p90/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-pre20-p10p90/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.png",
-      "sha256": "1820e4d41e532c5405673cf2204c83fcf21cdb3b1a4bd1d4f4fec5497defffb5",
-      "bytes": 324617
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-pre20-p10p90/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-pre20-p10p90/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json",
       "sha256": "17c2db8a791590de1f9871d3e01f2c01353686a14546b566bf0c6238e2952425",
       "bytes": 306764
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-pre20-p10p90/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-pre20-p10p90/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.png",
-      "sha256": "e2bb3ac754c224f55ba18236747acfe7b09e1ebffce8d2e48d00252e37ed8b69",
-      "bytes": 401482
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-pre20-p10p90/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-pre20-p10p90/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json",
       "sha256": "d9afca3e1966ed83847c97aabd674827ec1cb68f4d503abd5e626031d2a0eef3",
       "bytes": 310104
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-pre20-p10p90/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-pre20-p10p90/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png",
-      "sha256": "d9600542f641024d17f6317c087f968eef1a8a11706b0667ff70d1f57c0f0c42",
-      "bytes": 388486
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-short-baseline-log/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-short-baseline-log/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.figure.json",
       "sha256": "049c632f6aa774fe7683df34f72853d011b010afffdbee4083440f16a6d01128",
       "bytes": 303604
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-short-baseline-log/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-short-baseline-log/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.png",
-      "sha256": "15e5174f7868420ce81886cb65882a51fb43aa9879d7969438ff406ac9698a3c",
-      "bytes": 322562
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-short-baseline-log/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-short-baseline-log/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json",
       "sha256": "6f5bd647be0325d43bc1a45ed4e8b5479232c3e76df469e8413d7acc88cbed7d",
       "bytes": 306764
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-short-baseline-log/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-short-baseline-log/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.png",
-      "sha256": "8a382f4e8f8f0e1afef08911a942d0911f2a1bec690d20b76abfa27d68b63bd1",
-      "bytes": 399348
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-short-baseline-log/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-short-baseline-log/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json",
       "sha256": "4d66ae479b548c6d7b4d8b47387e766aaacc1505cabfb73fb9e22e176d01e377",
       "bytes": 310104
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-short-baseline-log/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-short-baseline-log/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png",
-      "sha256": "5edf0a518727521145c346d43449d079929b9101b82bede1615580d0115c643d",
-      "bytes": 385841
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.figure.json",
       "sha256": "6a27599f3ffea57c9fb6e4f4decd6a698a2a4beb82ab4253d5caa472bc0e167b",
       "bytes": 40598
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-focus-y_legacy_distal_angular_speed_9-17-63-66-93.png",
-      "sha256": "edd6da0c36f591d1d5707cfe68b07716cb36c6c955cd449bc31505dc860bcb1d",
-      "bytes": 306176
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json",
       "sha256": "dbe40ac739b807e0da9f49bb0526c136b0a21350cf1a184bf2756922174329e6",
       "bytes": 40762
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-focus-y_tail_length_weighted_angular_l1_9-17-63-66-93.png",
-      "sha256": "31c3e9c47aa4bed2f5123e7dd3ecbb417d8e74c7d3b99cbb5ad8579962e59bc1",
-      "bytes": 360827
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json",
       "sha256": "37129633ec9df216ed20accbe4e3e7377bf90d65e6b0b1365dc02b41f90c3bc5",
       "bytes": 41146
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-focus-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png",
-      "sha256": "e17e3b048b4df3b3ac7bf490b28ef69666140acf2f74a98cd8e2c321b12de3c3",
-      "bytes": 346915
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-full-y_legacy_distal_angular_speed_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-full-y_legacy_distal_angular_speed_9-17-63-66-93.figure.json",
       "sha256": "4a5db0f30e68772d6363ab49f30708db30d955c8c7cad2688e9222a9fd307726",
       "bytes": 40316
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-full-y_legacy_distal_angular_speed_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-full-y_legacy_distal_angular_speed_9-17-63-66-93.png",
-      "sha256": "40fe978df3d253b7c022c92462cdeec3ea6c6bb7ede516076b080de5b51bfc3d",
-      "bytes": 201087
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-full-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-full-y_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json",
       "sha256": "f9980b07c520169813a9054bc03bca744a07dbb211eee6d8ab36e676603d15b3",
       "bytes": 40500
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-full-y_tail_length_weighted_angular_l1_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-full-y_tail_length_weighted_angular_l1_9-17-63-66-93.png",
-      "sha256": "f73498d64274fc9cd1b6ce9a0af31a278d621af4fbfff4c5ccdd477a411f9f6b",
-      "bytes": 215852
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-full-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-full-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json",
       "sha256": "5d3e00f57e5f3feb144809fd0a0a630391632cac83f6d52d7c17bd4387d1a1a7",
       "bytes": 40844
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-full-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-D-raw-vigor-zoom/previous-x-zoom/figure-1-D-raw-vigor-full-y_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png",
-      "sha256": "37a372dd7b212ccbb64ebc4b69ebd121937bf48e3f1fef7d25f3945fd92ea74c",
-      "bytes": 185580
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-cd-baseline-review/README.md": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-01/reading-originals/3d20dcb739f0a9135497ec68dbda80f82d057533202504101f7bf0a63a181fde/README.md",
@@ -63947,11 +63397,6 @@
       "sha256": "352fcd9fd5604aa4f211e9822264598501c4deb3f604f8049546c09a31b0658d",
       "bytes": 50219
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre15.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre15.png",
-      "sha256": "eaf2d012a20cb41743fd4fe63e9ba419a9a9862447490aee1cd3e28982d69eef",
-      "bytes": 343776
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre15_panel-data.parquet": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre15_panel-data.parquet",
       "sha256": "80ed83618a4236f0b6e904e9c0e45e883f7a721851702cb97d4715a182a585a1",
@@ -63961,11 +63406,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre20.figure-519eaca5b5.json",
       "sha256": "519eaca5b55724eb2fb52267e816b335ae4328f1ec4481d7bd3edaf6a4f400f1",
       "bytes": 50219
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre20.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre20.png",
-      "sha256": "6459dc4b160635bbce32cccb9984aa09fa61ec57526cd6b15db6f4219e77e90f",
-      "bytes": 345290
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre20_panel-data.parquet": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre20_panel-data.parquet",
@@ -63977,11 +63417,6 @@
       "sha256": "3f741cf376aeff66b47945bde05549e4692f931e56975cb71d73d4bd8c0e44b0",
       "bytes": 50231
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre15.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre15.png",
-      "sha256": "856d5b4f8c3492d03005a850d3cd1bad481fb85e965421cb2bf0afc7823f909e",
-      "bytes": 296843
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre15_panel-data.parquet": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre15_panel-data.parquet",
       "sha256": "658dfbc0ab368f52e11ebb2f648d8fdd2e0555a6be420a2ae39eeb7b7f66d3b9",
@@ -63991,11 +63426,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre20.figure-53ee462502.json",
       "sha256": "53ee46250242fc5c9712cf5c672a021307d01f20475e4b41b9abc3bd3576cb45",
       "bytes": 50231
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre20.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre20.png",
-      "sha256": "a149dd7e7b0951f87432333cbcd45d201af1ec196b77d3419bf33bdd8ec5fde3",
-      "bytes": 297649
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre20_panel-data.parquet": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre20_panel-data.parquet",
@@ -64012,60 +63442,30 @@
       "sha256": "110bba088214fe4fd3c2753745a5fd933c870c123723ef0d444b44b9c3c37c13",
       "bytes": 45040
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples/20221115_07/figure-1-CD_legacy_distal_angular_speed_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples/20221115_07/figure-1-CD_legacy_distal_angular_speed_9-17-63-66-93.png",
-      "sha256": "ba70c4e40140f5ec4ca9d68c872f18feab8d2b72f4093589501cd5ac24686528",
-      "bytes": 215490
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples/20221115_07/figure-1-CD_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples/20221115_07/figure-1-CD_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json",
       "sha256": "4fdd02bb0a89e9a32e2188de310613d866417142340e147078a16edaf4332e9c",
       "bytes": 46624
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples/20221115_07/figure-1-CD_tail_length_weighted_angular_l1_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples/20221115_07/figure-1-CD_tail_length_weighted_angular_l1_9-17-63-66-93.png",
-      "sha256": "364d0dff246c9e671e8c21f2c6e1a01a234446e32223b6d1fe201fb6d119980f",
-      "bytes": 257417
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples/20221115_07/figure-1-CD_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples/20221115_07/figure-1-CD_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json",
       "sha256": "e497883d16a9c5fd8db41405fe7b443182328e443d9b4403e43d9cd315834752",
       "bytes": 45226
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples/20221115_07/figure-1-CD_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples/20221115_07/figure-1-CD_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png",
-      "sha256": "300ef4a62fc2334b532611114ebdd8fc04ad6e386c028a89d2b183c6e6c570e8",
-      "bytes": 241413
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples/20221115_09/figure-1-CD_legacy_distal_angular_speed_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples/20221115_09/figure-1-CD_legacy_distal_angular_speed_9-17-63-66-93.figure.json",
       "sha256": "6e2d1d134076f0964c4267a4570a49c4ec3242f50a4146c2deed860e0b10ebc2",
       "bytes": 45740
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples/20221115_09/figure-1-CD_legacy_distal_angular_speed_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples/20221115_09/figure-1-CD_legacy_distal_angular_speed_9-17-63-66-93.png",
-      "sha256": "8289f2585e81ce69fbed824f91d64f68be3d70c3ab972a9e62d19c66a28dcc5b",
-      "bytes": 201454
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples/20221115_09/figure-1-CD_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples/20221115_09/figure-1-CD_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json",
       "sha256": "8df10c828572fe2926d93b87135f3ff955ef56a37eaa0f8874c494b8be62b6d9",
       "bytes": 45788
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples/20221115_09/figure-1-CD_tail_length_weighted_angular_l1_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples/20221115_09/figure-1-CD_tail_length_weighted_angular_l1_9-17-63-66-93.png",
-      "sha256": "7f99a50918fe17ef45fa4391ad8b2743a4019c77894e0410fb6887cf26772c8e",
-      "bytes": 229569
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples/20221115_09/figure-1-CD_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples/20221115_09/figure-1-CD_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json",
       "sha256": "5b04be90678297964679c708e1cf56e798f4eab49963b6154e93d414a7de37be",
       "bytes": 45926
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples/20221115_09/figure-1-CD_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples/20221115_09/figure-1-CD_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png",
-      "sha256": "977271a6a2b68edeaa29d05cba24fa16a6ac7b2801326cdc62fec34719653f5e",
-      "bytes": 226236
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples-zoom/README.md": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples-zoom/README.md",
@@ -64077,60 +63477,30 @@
       "sha256": "787e41c34ddc2ebfc13e2a6a015fbc0313a15b9e57c76c44d1abd505c1db0db1",
       "bytes": 45050
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples-zoom/20221115_07/figure-1-CD_legacy_distal_angular_speed_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples-zoom/20221115_07/figure-1-CD_legacy_distal_angular_speed_9-17-63-66-93.png",
-      "sha256": "c46a41841587f69e05139b60b4a3c5b922ab189849d1e4e318d0f727bf4d86f3",
-      "bytes": 210716
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples-zoom/20221115_07/figure-1-CD_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples-zoom/20221115_07/figure-1-CD_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json",
       "sha256": "e5749dbf1961bddf85f88bbb04e5921696f492a0c460ef1a353569bfbd608342",
       "bytes": 46634
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples-zoom/20221115_07/figure-1-CD_tail_length_weighted_angular_l1_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples-zoom/20221115_07/figure-1-CD_tail_length_weighted_angular_l1_9-17-63-66-93.png",
-      "sha256": "fc66cca86ffe75349406f8403c9fadf4003303ff0049f1f5832ba514ab3f465e",
-      "bytes": 251517
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples-zoom/20221115_07/figure-1-CD_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples-zoom/20221115_07/figure-1-CD_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json",
       "sha256": "4ec50f6ba3a5774e97d45e3b119d06e7ad0d453fee945be452861c35e5a2347a",
       "bytes": 45236
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples-zoom/20221115_07/figure-1-CD_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples-zoom/20221115_07/figure-1-CD_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png",
-      "sha256": "f0d3c4a37bc005ddecc2e14248722df0e58ba4e1e85be8e89a28d7d430c36fb1",
-      "bytes": 239725
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples-zoom/20221115_09/figure-1-CD_legacy_distal_angular_speed_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples-zoom/20221115_09/figure-1-CD_legacy_distal_angular_speed_9-17-63-66-93.figure.json",
       "sha256": "e371db08f7fec24faa86d9c4f66f060f9ed1394b0f389a604b2d980e2eaa6717",
       "bytes": 44890
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples-zoom/20221115_09/figure-1-CD_legacy_distal_angular_speed_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples-zoom/20221115_09/figure-1-CD_legacy_distal_angular_speed_9-17-63-66-93.png",
-      "sha256": "1bff9f29cbdd0ba12b5dd4aff9517d54c11018173546d4315a277fa14c5dd986",
-      "bytes": 194352
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples-zoom/20221115_09/figure-1-CD_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples-zoom/20221115_09/figure-1-CD_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json",
       "sha256": "f08c21041908fbc31031dacd620c62c05355f44e898a15672ff42e8b8c74ab02",
       "bytes": 44938
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples-zoom/20221115_09/figure-1-CD_tail_length_weighted_angular_l1_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples-zoom/20221115_09/figure-1-CD_tail_length_weighted_angular_l1_9-17-63-66-93.png",
-      "sha256": "7e649c83263e62d39d0cb0141904e4b2550be4a3d94b9bc4e502e2ba8eef00c0",
-      "bytes": 221833
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples-zoom/20221115_09/figure-1-CD_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples-zoom/20221115_09/figure-1-CD_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json",
       "sha256": "baf19288c67389059c4483d9949a79390befeff30c7936d0eec49451f6900436",
       "bytes": 45076
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-examples-zoom/20221115_09/figure-1-CD_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples-zoom/20221115_09/figure-1-CD_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png",
-      "sha256": "40a26d11d4ffb2363d3f3a2fc9afd6642874e1c65f4977b651edfeb184bfa831",
-      "bytes": 218115
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/README.md": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/README.md",
@@ -64142,30 +63512,15 @@
       "sha256": "5b18a775863f41e50649b6cd2385609e7eeaa0fb6d4777122dae12627635c714",
       "bytes": 31059
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/figure-1-E_delay-control_legacy_distal_angular_speed.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/figure-1-E_delay-control_legacy_distal_angular_speed.png",
-      "sha256": "f4636ba7124607aba22bbc80bcf0e9b30b6b2d944bd751c8701963c2773a325d",
-      "bytes": 140697
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/figure-1-E_delay-control_tail_length_weighted_angular_l1.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/figure-1-E_delay-control_tail_length_weighted_angular_l1.figure.json",
       "sha256": "1b6d0f9dd3594428f745e8961104d3610d3db0a3b02ed60ef9e48a9db8d1a681",
       "bytes": 31159
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/figure-1-E_delay-control_tail_length_weighted_angular_l1.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/figure-1-E_delay-control_tail_length_weighted_angular_l1.png",
-      "sha256": "95dde6e180bf4e24e65302b75309d35a24eb7c70b4cd1c9dd65aefcf49442ebc",
-      "bytes": 141355
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized.figure.json",
       "sha256": "2b3ec7506ad74228c1752c2a8c373d1e22de1210129fe5243a156590a1c8da38",
       "bytes": 31259
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized.png",
-      "sha256": "c9f84f6b40738ad6e9e92ca253f6f91b636e0ec43dd5efbff1694f6d31e058f5",
-      "bytes": 140132
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/figure-1-example-per-trial-scaled-vigor_panel-data.parquet": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/figure-1-example-per-trial-scaled-vigor_panel-data.parquet",
@@ -64182,30 +63537,15 @@
       "sha256": "8660b1dc8ce39f079a08ce2677428f66f3be207c95c1e308fae0fba41c6309aa",
       "bytes": 30250
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/all-frame-review/figure-1-E_delay-control_legacy_distal_angular_speed_all-frame.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/all-frame-review/figure-1-E_delay-control_legacy_distal_angular_speed_all-frame.png",
-      "sha256": "d438b08f59d9a167cc0ee3dd81372bbdcdf850e7cb75c02ffcedbf731d9c5e85",
-      "bytes": 164424
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/all-frame-review/figure-1-E_delay-control_tail_length_weighted_angular_l1_all-frame.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/all-frame-review/figure-1-E_delay-control_tail_length_weighted_angular_l1_all-frame.figure.json",
       "sha256": "acd5fa467916e5fc4c2eb0e8a6dee4b96f6d5174152d1296602460ab0b85cc33",
       "bytes": 30350
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/all-frame-review/figure-1-E_delay-control_tail_length_weighted_angular_l1_all-frame.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/all-frame-review/figure-1-E_delay-control_tail_length_weighted_angular_l1_all-frame.png",
-      "sha256": "66c0f01ef857d7ef8cd0854a918616e379377f2ef1c4589213c3ee56b4fc5eb6",
-      "bytes": 166424
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/all-frame-review/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_all-frame.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/all-frame-review/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_all-frame.figure.json",
       "sha256": "c583b6eee45b95b4fda6a2827a9f1f7d1c72f602da872f2687271b32ef3c1a31",
       "bytes": 30450
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/all-frame-review/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_all-frame.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/all-frame-review/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_all-frame.png",
-      "sha256": "b8fe0976da3d84107c1758b15a1f4a13c725fa22c7c7421233f661eee2045930",
-      "bytes": 161939
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/all-frame-review/figure-1-all-frame-scaled-vigor_panel-data.parquet": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/all-frame-review/figure-1-all-frame-scaled-vigor_panel-data.parquet",
@@ -64217,90 +63557,45 @@
       "sha256": "73ed66c0327ff80d09e903e4456de3d743f65d129f61f57f5957d317d14e864d",
       "bytes": 29731
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/all-frame-review/managua-r-review/figure-1-E_delay-control_legacy_distal_angular_speed_managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/all-frame-review/managua-r-review/figure-1-E_delay-control_legacy_distal_angular_speed_managua-r.png",
-      "sha256": "6b478ccd2037bc9f0fb8ee233418c090615b45731b8dbd979621c2b6fdf5702b",
-      "bytes": 163108
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/all-frame-review/managua-r-review/figure-1-E_delay-control_tail_length_weighted_angular_l1_managua-r.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/all-frame-review/managua-r-review/figure-1-E_delay-control_tail_length_weighted_angular_l1_managua-r.figure.json",
       "sha256": "567f5e586a1dd1edfaec1475141b0f9fd320f4928eed76e9422a764e9c4eb93b",
       "bytes": 29831
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/all-frame-review/managua-r-review/figure-1-E_delay-control_tail_length_weighted_angular_l1_managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/all-frame-review/managua-r-review/figure-1-E_delay-control_tail_length_weighted_angular_l1_managua-r.png",
-      "sha256": "631a130be9fb4e1895ac86e41d6225246ba50047dc217bcb9e4a7ef834ebadc3",
-      "bytes": 164323
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/all-frame-review/managua-r-review/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_managua-r.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/all-frame-review/managua-r-review/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_managua-r.figure.json",
       "sha256": "8a71ca27fa33de3d00c559cbd7ecc31868f0cd32f1253f9bf3e3250e406ea17b",
       "bytes": 29931
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/all-frame-review/managua-r-review/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/all-frame-review/managua-r-review/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_managua-r.png",
-      "sha256": "f5a957a0a9c4802a50ac0bd0320825c77ce000d41850a639c0ccc23c9bea5617",
-      "bytes": 161086
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/managua-r-review/figure-1-E_delay-control_legacy_distal_angular_speed_managua-r.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/managua-r-review/figure-1-E_delay-control_legacy_distal_angular_speed_managua-r.figure.json",
       "sha256": "b35fd519214231a4c90618662258a49974aaeeb73c6931e7c8672fad9a1625fb",
       "bytes": 29847
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/managua-r-review/figure-1-E_delay-control_legacy_distal_angular_speed_managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/managua-r-review/figure-1-E_delay-control_legacy_distal_angular_speed_managua-r.png",
-      "sha256": "b96a1fe03b99fa1864045fa7bfbdb987543cd217b08c4b63ffdce36f045316df",
-      "bytes": 142496
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/managua-r-review/figure-1-E_delay-control_tail_length_weighted_angular_l1_managua-r.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/managua-r-review/figure-1-E_delay-control_tail_length_weighted_angular_l1_managua-r.figure.json",
       "sha256": "bc96e9ed5f511819ac3be0b7a9032aa10aa419b648f770e3d6faa912f1df6671",
       "bytes": 29947
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/managua-r-review/figure-1-E_delay-control_tail_length_weighted_angular_l1_managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/managua-r-review/figure-1-E_delay-control_tail_length_weighted_angular_l1_managua-r.png",
-      "sha256": "e3d977162757984ee8c4ed10c591e24a42a6a553801dfb3e8575ab3324ba925b",
-      "bytes": 143033
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/managua-r-review/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_managua-r.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/managua-r-review/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_managua-r.figure.json",
       "sha256": "aaae5b0a64aa9ae54d0f482abdd6803bd6f4b8dde5a2c8399184cffd33082cd3",
       "bytes": 30047
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/managua-r-review/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/managua-r-review/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_managua-r.png",
-      "sha256": "2b54523bf13978e588aa057c6273619e3bd4cc31915d2f5cba1e735c885b7f50",
-      "bytes": 141887
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-bin-first-log-managua-r/figure-1-E_delay-control_legacy_distal_angular_speed_log-managua-r.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-bin-first-log-managua-r/figure-1-E_delay-control_legacy_distal_angular_speed_log-managua-r.figure.json",
       "sha256": "9e22e40dd21ac9888929374e57af949e9ac865d8c4f62f7bd4c5cb150ddfcb4a",
       "bytes": 31066
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-bin-first-log-managua-r/figure-1-E_delay-control_legacy_distal_angular_speed_log-managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-bin-first-log-managua-r/figure-1-E_delay-control_legacy_distal_angular_speed_log-managua-r.png",
-      "sha256": "bf380fe6ac0736352b14687d132a0970ddeac6504f83e3dab8069e3a630218a1",
-      "bytes": 148512
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-bin-first-log-managua-r/figure-1-E_delay-control_tail_length_weighted_angular_l1_log-managua-r.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-bin-first-log-managua-r/figure-1-E_delay-control_tail_length_weighted_angular_l1_log-managua-r.figure.json",
       "sha256": "c67b52706a3fc1d5d87d1b62364f292b111e8b37de688c53e7a3108f5865bc92",
       "bytes": 31166
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-bin-first-log-managua-r/figure-1-E_delay-control_tail_length_weighted_angular_l1_log-managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-bin-first-log-managua-r/figure-1-E_delay-control_tail_length_weighted_angular_l1_log-managua-r.png",
-      "sha256": "3609bcecafc7f5bfada2ca090ea4d8431c429e5ef601356fd155d68443fd9e8d",
-      "bytes": 147413
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-bin-first-log-managua-r/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_log-managua-r.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-bin-first-log-managua-r/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_log-managua-r.figure.json",
       "sha256": "e65dccb7c10a9aff1cd6c509ef68a7baf3ced3bdbf30e708a246bde304c73eff",
       "bytes": 31266
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-bin-first-log-managua-r/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_log-managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-bin-first-log-managua-r/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_log-managua-r.png",
-      "sha256": "34151bd4fffba2a2419f65a35ffc721a4f5302d9bb786cac059d7d343eda97a1",
-      "bytes": 148429
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-bin-first-log-managua-r/figure-1-log-scaled-vigor_panel-data.parquet": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-bin-first-log-managua-r/figure-1-log-scaled-vigor_panel-data.parquet",
@@ -64312,30 +63607,15 @@
       "sha256": "2ae22f0f3a08c73253d18a99a3abd9861bd821edef1e13c0e42c97eeacf6a5d6",
       "bytes": 31368
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-pre20-p10p90-log-managua-r/figure-1-E_delay-control_legacy_distal_angular_speed_log-managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-pre20-p10p90-log-managua-r/figure-1-E_delay-control_legacy_distal_angular_speed_log-managua-r.png",
-      "sha256": "ad956065d0c4f22ee834ac7c392ea03485cfc54b13be8519d01df0dc12039167",
-      "bytes": 138612
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-pre20-p10p90-log-managua-r/figure-1-E_delay-control_tail_length_weighted_angular_l1_log-managua-r.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-pre20-p10p90-log-managua-r/figure-1-E_delay-control_tail_length_weighted_angular_l1_log-managua-r.figure.json",
       "sha256": "803abeead189f32d91b216fa8e29fd02b4468857cf491a2f93339de46042c9f6",
       "bytes": 31468
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-pre20-p10p90-log-managua-r/figure-1-E_delay-control_tail_length_weighted_angular_l1_log-managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-pre20-p10p90-log-managua-r/figure-1-E_delay-control_tail_length_weighted_angular_l1_log-managua-r.png",
-      "sha256": "25fd7a8381664b14442ab9ad9c0d47c67af2facedb3852ce6752e60772f46411",
-      "bytes": 138758
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-pre20-p10p90-log-managua-r/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_log-managua-r.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-pre20-p10p90-log-managua-r/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_log-managua-r.figure.json",
       "sha256": "1cd91fefc8ab315a565de00574643ba145d10bccd0213c77ff3da52a2ec3b87d",
       "bytes": 31568
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-pre20-p10p90-log-managua-r/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_log-managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-pre20-p10p90-log-managua-r/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_log-managua-r.png",
-      "sha256": "2355123203022dbc035120b1bc917938556d91fb9d040fc7fc3f9ee94766e592",
-      "bytes": 138425
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-pre20-p10p90-log-managua-r/figure-1-log-scaled-vigor_panel-data.parquet": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-pre20-p10p90-log-managua-r/figure-1-log-scaled-vigor_panel-data.parquet",
@@ -64347,30 +63627,15 @@
       "sha256": "7c7c66c05f9cc8b4f8ad80f9acbe02f96dee8122716d644dd03216fa2c82b069",
       "bytes": 31376
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-short-baseline-log-managua-r/figure-1-E_delay-control_legacy_distal_angular_speed_log-managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-short-baseline-log-managua-r/figure-1-E_delay-control_legacy_distal_angular_speed_log-managua-r.png",
-      "sha256": "de57fa12a14261d2c8a1f9ed2510a36473cee574040b00045c168f3d1fd46f8b",
-      "bytes": 132023
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-short-baseline-log-managua-r/figure-1-E_delay-control_tail_length_weighted_angular_l1_log-managua-r.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-short-baseline-log-managua-r/figure-1-E_delay-control_tail_length_weighted_angular_l1_log-managua-r.figure.json",
       "sha256": "8a0e45248d2b93974b40999a42270b5fd5f20ef976cf64aed8f5c9cad8e26938",
       "bytes": 31476
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-short-baseline-log-managua-r/figure-1-E_delay-control_tail_length_weighted_angular_l1_log-managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-short-baseline-log-managua-r/figure-1-E_delay-control_tail_length_weighted_angular_l1_log-managua-r.png",
-      "sha256": "dd5af423be64668ed7416e7efc2b202f5f2d29eb5ba96f67541d1f47fb490823",
-      "bytes": 132205
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-short-baseline-log-managua-r/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_log-managua-r.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-short-baseline-log-managua-r/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_log-managua-r.figure.json",
       "sha256": "0fe114b02d7387e1cf35a3c651d29335d5dbcebccfbe564ba9fd9c515a7576f8",
       "bytes": 31576
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-short-baseline-log-managua-r/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_log-managua-r.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-short-baseline-log-managua-r/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized_log-managua-r.png",
-      "sha256": "07efb6ddb093dc91a10411590bd1276585d6c5493b111f9bc823b3000654c237",
-      "bytes": 131748
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-short-baseline-log-managua-r/figure-1-log-scaled-vigor_panel-data.parquet": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-short-baseline-log-managua-r/figure-1-log-scaled-vigor_panel-data.parquet",
@@ -64382,30 +63647,15 @@
       "sha256": "d809d138be08b4d60a36df6e1ce9b1a36cb1bba3510450a8bcbc46014e4b660e",
       "bytes": 31543
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-signed-log/figure-1-E_delay-control_legacy_distal_angular_speed.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-signed-log/figure-1-E_delay-control_legacy_distal_angular_speed.png",
-      "sha256": "aef75e440b0c6c9cf27fcba1f6d0be9b0175ed8a70a993c23730520a90b2868f",
-      "bytes": 136401
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-signed-log/figure-1-E_delay-control_tail_length_weighted_angular_l1.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-signed-log/figure-1-E_delay-control_tail_length_weighted_angular_l1.figure.json",
       "sha256": "1623650efc7b41b3768f17add556dcd077ae5320c7d6f9207465114c892be043",
       "bytes": 31643
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-signed-log/figure-1-E_delay-control_tail_length_weighted_angular_l1.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-signed-log/figure-1-E_delay-control_tail_length_weighted_angular_l1.png",
-      "sha256": "fc8a4d73b97c0c21a697e86d2994bd5cabaa195aed7e8e119b09b017fee7e679",
-      "bytes": 141333
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-signed-log/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-signed-log/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized.figure.json",
       "sha256": "a168bb76d1e6d551c92211a0039cbe5f3562681a251e9a747efec9546d847daf",
       "bytes": 31743
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-signed-log/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-signed-log/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized.png",
-      "sha256": "1ac4fba7b5485d7ef26f980b5f8df8da0ea601357e195a87194cb57eef88825a",
-      "bytes": 136279
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/previous-signed-log/figure-1-example-signed-log-vigor_panel-data.parquet": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/previous-signed-log/figure-1-example-signed-log-vigor_panel-data.parquet",
@@ -64417,30 +63667,15 @@
       "sha256": "cc5f0869c92385687f7529dc8653d34bab6c040b68039c2e8d8d7a92026a10f3",
       "bytes": 31620
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/signed-log-pre20/figure-1-E_delay-control_legacy_distal_angular_speed.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/signed-log-pre20/figure-1-E_delay-control_legacy_distal_angular_speed.png",
-      "sha256": "f4921811e02294057b2586de4ea73c02c9d04b28101da717844a7e331267f357",
-      "bytes": 138631
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/signed-log-pre20/figure-1-E_delay-control_tail_length_weighted_angular_l1.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/signed-log-pre20/figure-1-E_delay-control_tail_length_weighted_angular_l1.figure.json",
       "sha256": "c497252adf81901104c51676e491a518a03044419f6190fc4dbfe22d7e1cadd4",
       "bytes": 31720
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/signed-log-pre20/figure-1-E_delay-control_tail_length_weighted_angular_l1.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/signed-log-pre20/figure-1-E_delay-control_tail_length_weighted_angular_l1.png",
-      "sha256": "9601a3dabbd1337005f13053371d9a3cb437b8d2bb1a80d1d7501dc4c9bf792d",
-      "bytes": 143317
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/signed-log-pre20/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/signed-log-pre20/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized.figure.json",
       "sha256": "85e0377357dbe08fced659fc1641e9f88cf1cd787a9afacc8cf4e1bdb988b919",
       "bytes": 31820
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/signed-log-pre20/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/signed-log-pre20/figure-1-E_delay-control_whole_tail_xy_mean_speed_normalized.png",
-      "sha256": "4172e26e57efa5eeed5a49683542b6335330742e2a62aa3a8fc72232dcbe42b3",
-      "bytes": 138956
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-heatmaps/signed-log-pre20/figure-1-example-signed-log-vigor_panel-data.parquet": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1-heatmaps/signed-log-pre20/figure-1-example-signed-log-vigor_panel-data.parquet",
@@ -64457,30 +63692,15 @@
       "sha256": "3e6ea76dba919f025c9da2a2fe6a0297cc40e76e36b437758dbc9e42e23ed23f",
       "bytes": 40726
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-vigor-zoom/withdrawn-scaled-bins/figure-1-D-vigor-zoom_legacy_distal_angular_speed_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-vigor-zoom/withdrawn-scaled-bins/figure-1-D-vigor-zoom_legacy_distal_angular_speed_9-17-63-66-93.png",
-      "sha256": "4c714b6a67b4c9042922caf79718b488fc9408a195596330eee8c6687b1a65a4",
-      "bytes": 269796
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-vigor-zoom/withdrawn-scaled-bins/figure-1-D-vigor-zoom_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-vigor-zoom/withdrawn-scaled-bins/figure-1-D-vigor-zoom_tail_length_weighted_angular_l1_9-17-63-66-93.figure.json",
       "sha256": "5526dacd398fce428c87895513d75cc9a2a60512f3faa121d1d34d97210bbcc5",
       "bytes": 40890
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-vigor-zoom/withdrawn-scaled-bins/figure-1-D-vigor-zoom_tail_length_weighted_angular_l1_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-vigor-zoom/withdrawn-scaled-bins/figure-1-D-vigor-zoom_tail_length_weighted_angular_l1_9-17-63-66-93.png",
-      "sha256": "0a706060e8e80b55504de89246ec9457ddbd1b82e34b89d7e8fd787348fb1d3a",
-      "bytes": 269940
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-vigor-zoom/withdrawn-scaled-bins/figure-1-D-vigor-zoom_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-vigor-zoom/withdrawn-scaled-bins/figure-1-D-vigor-zoom_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.figure.json",
       "sha256": "c5762178f8aeab07d59ee63f39634bda7943b7933e6e5e90ed201cc670869d04",
       "bytes": 41054
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure1-vigor-zoom/withdrawn-scaled-bins/figure-1-D-vigor-zoom_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-vigor-zoom/withdrawn-scaled-bins/figure-1-D-vigor-zoom_whole_tail_xy_mean_speed_normalized_9-17-63-66-93.png",
-      "sha256": "6a50d379756f81e4b3f086f90f4c46cc83ffda5b2a4d73d3cface9c8ad5f7687",
-      "bytes": 267230
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/outputs/figure2-delay/README.md": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure2-delay/README.md",
@@ -69587,16 +68807,6 @@
       "sha256": "e73239ebb1a7a86b033b4fe1074b7b1e22b5c076464167c98430ba1c2aeeba34",
       "bytes": 21028
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/fgh_v1_layout_freeze_20261009/polished-layout/FGH_C_BoutSamples_polished.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/polished-layout/FGH_C_BoutSamples_polished.pdf",
-      "sha256": "2431029a5a3dae0b33be219343be3492ccde3671b1a8ecfa3096a988da05013f",
-      "bytes": 616217
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/fgh_v1_layout_freeze_20261009/polished-layout/FGH_C_BoutSamples_polished.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/polished-layout/FGH_C_BoutSamples_polished.png",
-      "sha256": "e361084d2488edfde1caa29d6d618db6ca051ca17084c5a845e0a269f2cfe30e",
-      "bytes": 225760
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/fgh_v1_layout_freeze_20261009/polished-layout/Fig1_PanelF_C_BoutSamples_polished.pdf": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/polished-layout/Fig1_PanelF_C_BoutSamples_polished.pdf",
       "sha256": "d6a6a32d4b267f48169adc97f3da4dc729438e4da6330025e0167da640e1a4f8",
@@ -69647,45 +68857,10 @@
       "sha256": "4d2bf1890c0b87b80bd8a7166d094abb0164f075a58fbb9ddb3d4bc551ff52ec",
       "bytes": 6617
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/fgh_v1_layout_freeze_20261009/polished-layout/pdf_checks/FGH_pdf_readback.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/polished-layout/pdf_checks/FGH_pdf_readback.png",
-      "sha256": "1fefb183b3ac787ec10567d6a7123b1649210feab1e915579939598ab29b71f6",
-      "bytes": 162200
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/fgh_v1_layout_freeze_20261009/polished-layout/pdf_checks/PanelF.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/polished-layout/pdf_checks/PanelF.png",
-      "sha256": "1a41729f595ff493961a89a4065088f9e872f5fd0049487b6f561566729f3eed",
-      "bytes": 78084
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/fgh_v1_layout_freeze_20261009/polished-layout/pdf_checks/PanelG.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/polished-layout/pdf_checks/PanelG.png",
-      "sha256": "bb6e98bc347760267666850348f09abc8453f6aabedb82419cba3811351f5d43",
-      "bytes": 70800
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/fgh_v1_layout_freeze_20261009/polished-layout/pdf_checks/PanelH.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/polished-layout/pdf_checks/PanelH.png",
-      "sha256": "f1dd7ab66c59e05c75f1f70e5f787fc8b8841a39363520ca0f25048c30df2680",
-      "bytes": 54916
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/fgh_v1_layout_freeze_20261009/references/legacy_style.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/references/legacy_style.png",
-      "sha256": "100f48d476f6ce2ee0784e1c23bc8c470adcf8cfea892c623de27ccfe5c66a78",
-      "bytes": 1351395
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/fgh_v1_layout_freeze_20261009/references/legacy_style.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/references/legacy_style.svg",
       "sha256": "847a4204b848b29452779afd3049a7cb15399e68fa4500a53bc03b801c0b911b",
       "bytes": 66997
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/fgh_v1_layout_freeze_20261009/references/legacy_style_preview.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/references/legacy_style_preview.png",
-      "sha256": "4208f7fb5951f0741cc22a4764b49ac75f8e1815a83a52146cd29b01d3c86319",
-      "bytes": 139247
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/fgh_v1_layout_freeze_20261009/references/pooled_style.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/references/pooled_style.png",
-      "sha256": "a70e97d2b8bb27a4be4571b6fe6069f15ae0cfc24db2e94323e104f01dede070",
-      "bytes": 16634738
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/fgh_v1_layout_freeze_20261009/references/pooled_style.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/references/pooled_style.svg",
@@ -69697,30 +68872,10 @@
       "sha256": "6414d3cbba94924b6b0b6f6cc79483d85bbf022e8857b457dc6c26ae47e608ea",
       "bytes": 5679
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/fgh_v1_layout_freeze_20261009/references/pooled_style_preview.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/references/pooled_style_preview.png",
-      "sha256": "c84ea4d31e57037959586c487dd3aeb33489bf0470f4c12911c45fe576b4def3",
-      "bytes": 319696
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/fgh_v1_layout_freeze_20261009/shared-colourbar/FGH_C_BoutSamples_shared_colourbar.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/shared-colourbar/FGH_C_BoutSamples_shared_colourbar.pdf",
-      "sha256": "ba49e336b0c4b53a00e992061da746ecd6ed9fa18fc441f1e990041031783960",
-      "bytes": 568595
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/fgh_v1_layout_freeze_20261009/shared-colourbar/FGH_C_BoutSamples_shared_colourbar.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/shared-colourbar/FGH_C_BoutSamples_shared_colourbar.png",
-      "sha256": "9980ab3ea55c29c6676180786c6ee0f81eaec8eab6185cdf79e46840b2cd732d",
-      "bytes": 227501
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/fgh_v1_layout_freeze_20261009/shared-colourbar/FGH_C_BoutSamples_shared_colourbar.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/shared-colourbar/FGH_C_BoutSamples_shared_colourbar.svg",
       "sha256": "04be31c0a88932e06b9bd2560a7d985f642fe564dd05d211c19bbe16fee90a2d",
       "bytes": 3506558
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/fgh_v1_layout_freeze_20261009/shared-colourbar/pdf_readback.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/shared-colourbar/pdf_readback.png",
-      "sha256": "67397957bedb9c9217f0bab4dc1d77f085234fe6300b16fddc035c1d857ffb6c",
-      "bytes": 146633
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/fgh_v1_layout_freeze_20261009/shared-colourbar/validation.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/shared-colourbar/validation.json",
@@ -96277,40 +95432,20 @@
       "sha256": "e73a699fb8d75efb407c6db678af3052da99ce6be3d0426a3b9bfad228e2d3a9",
       "bytes": 52119
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre15.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre15.png",
-      "sha256": "eaf2d012a20cb41743fd4fe63e9ba419a9a9862447490aee1cd3e28982d69eef",
-      "bytes": 343776
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre20.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre20.figure.json",
       "sha256": "1284b4e2f53884989d7284ea00648d711573aea92477c190c799014926b363fc",
       "bytes": 52119
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre20.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_all-valid_pre20.png",
-      "sha256": "6459dc4b160635bbce32cccb9984aa09fa61ec57526cd6b15db6f4219e77e90f",
-      "bytes": 345290
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre15.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre15.figure.json",
       "sha256": "55f185b2eb3dedaac5c3b102ebde67f7b24d93616ad4fce69c9bbb376303a684",
       "bytes": 52131
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre15.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre15.png",
-      "sha256": "856d5b4f8c3492d03005a850d3cd1bad481fb85e965421cb2bf0afc7823f909e",
-      "bytes": 296843
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre20.figure.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre20.figure.json",
       "sha256": "03d30f37e7f7179c6e12f1c2dedd03e68fb6fe51da6fb4e20d97edbc806a17ec",
       "bytes": 52131
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/outputs/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre20.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-c-d/versions/figure1-cd-baseline-review/figure-1-CD-scaled-log_20221115_07_tail_length_weighted_angular_l1_moving-bouts_pre20.png",
-      "sha256": "a149dd7e7b0951f87432333cbcd45d201af1ec196b77d3419bf33bdd8ec5fde3",
-      "bytes": 297649
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/outputs/figure1-examples/README.md": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure1-examples/README.md",
@@ -96818,7 +95953,7 @@
       "bytes": 617
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/figure2_delay_all_versions_20261009.html": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure2_delay_all_versions_20261009/figure2_delay_all_versions_20261009-6ebf338595.html",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources/old-review.html",
       "sha256": "6ebf338595492b7930145eac9de74232992be59824c4b4a92c1444e2f307d9a3",
       "bytes": 24583841
     },
@@ -98287,16 +97422,6 @@
       "sha256": "1d0590a421d3df7846b16169737230ff8b92a0143966152b4f61c90f97e8e0e0",
       "bytes": 21536
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/fgh_v1_layout_freeze_20261009/polished-layout/FGH_C_BoutSamples_polished.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/polished-layout/FGH_C_BoutSamples_polished.pdf",
-      "sha256": "2431029a5a3dae0b33be219343be3492ccde3671b1a8ecfa3096a988da05013f",
-      "bytes": 616217
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/fgh_v1_layout_freeze_20261009/polished-layout/FGH_C_BoutSamples_polished.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/polished-layout/FGH_C_BoutSamples_polished.png",
-      "sha256": "e361084d2488edfde1caa29d6d618db6ca051ca17084c5a845e0a269f2cfe30e",
-      "bytes": 225760
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/fgh_v1_layout_freeze_20261009/polished-layout/Fig1_PanelF_C_BoutSamples_polished.pdf": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/polished-layout/Fig1_PanelF_C_BoutSamples_polished.pdf",
       "sha256": "d6a6a32d4b267f48169adc97f3da4dc729438e4da6330025e0167da640e1a4f8",
@@ -98347,45 +97472,10 @@
       "sha256": "7aac6a68175697abde5119c25c28af90c4854c945a89c4684e00c36413f32da4",
       "bytes": 6802
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/fgh_v1_layout_freeze_20261009/polished-layout/pdf_checks/FGH_pdf_readback.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/polished-layout/pdf_checks/FGH_pdf_readback.png",
-      "sha256": "1fefb183b3ac787ec10567d6a7123b1649210feab1e915579939598ab29b71f6",
-      "bytes": 162200
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/fgh_v1_layout_freeze_20261009/polished-layout/pdf_checks/PanelF.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/polished-layout/pdf_checks/PanelF.png",
-      "sha256": "1a41729f595ff493961a89a4065088f9e872f5fd0049487b6f561566729f3eed",
-      "bytes": 78084
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/fgh_v1_layout_freeze_20261009/polished-layout/pdf_checks/PanelG.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/polished-layout/pdf_checks/PanelG.png",
-      "sha256": "bb6e98bc347760267666850348f09abc8453f6aabedb82419cba3811351f5d43",
-      "bytes": 70800
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/fgh_v1_layout_freeze_20261009/polished-layout/pdf_checks/PanelH.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/polished-layout/pdf_checks/PanelH.png",
-      "sha256": "f1dd7ab66c59e05c75f1f70e5f787fc8b8841a39363520ca0f25048c30df2680",
-      "bytes": 54916
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/fgh_v1_layout_freeze_20261009/references/legacy_style.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/references/legacy_style.png",
-      "sha256": "100f48d476f6ce2ee0784e1c23bc8c470adcf8cfea892c623de27ccfe5c66a78",
-      "bytes": 1351395
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/fgh_v1_layout_freeze_20261009/references/legacy_style.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/references/legacy_style-4944009938.svg",
       "sha256": "4944009938fef65c6c3ae40bb9be91118708a7298e2a9367fd304a986fecb0ad",
       "bytes": 67209
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/fgh_v1_layout_freeze_20261009/references/legacy_style_preview.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/references/legacy_style_preview.png",
-      "sha256": "4208f7fb5951f0741cc22a4764b49ac75f8e1815a83a52146cd29b01d3c86319",
-      "bytes": 139247
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/fgh_v1_layout_freeze_20261009/references/pooled_style.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/references/pooled_style.png",
-      "sha256": "a70e97d2b8bb27a4be4571b6fe6069f15ae0cfc24db2e94323e104f01dede070",
-      "bytes": 16634738
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/fgh_v1_layout_freeze_20261009/references/pooled_style.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/references/pooled_style-ade2e4e952.svg",
@@ -98397,30 +97487,10 @@
       "sha256": "aa4fca7eaece980ac80972924f2774d67edea3de9f5f98a4fea81315626db050",
       "bytes": 5824
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/fgh_v1_layout_freeze_20261009/references/pooled_style_preview.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/references/pooled_style_preview.png",
-      "sha256": "c84ea4d31e57037959586c487dd3aeb33489bf0470f4c12911c45fe576b4def3",
-      "bytes": 319696
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/fgh_v1_layout_freeze_20261009/shared-colourbar/FGH_C_BoutSamples_shared_colourbar.pdf": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/shared-colourbar/FGH_C_BoutSamples_shared_colourbar.pdf",
-      "sha256": "ba49e336b0c4b53a00e992061da746ecd6ed9fa18fc441f1e990041031783960",
-      "bytes": 568595
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/fgh_v1_layout_freeze_20261009/shared-colourbar/FGH_C_BoutSamples_shared_colourbar.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/shared-colourbar/FGH_C_BoutSamples_shared_colourbar.png",
-      "sha256": "9980ab3ea55c29c6676180786c6ee0f81eaec8eab6185cdf79e46840b2cd732d",
-      "bytes": 227501
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/fgh_v1_layout_freeze_20261009/shared-colourbar/FGH_C_BoutSamples_shared_colourbar.svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/shared-colourbar/FGH_C_BoutSamples_shared_colourbar-d1b5b5dd20.svg",
       "sha256": "d1b5b5dd2049c609fa558813b51d9861aff1d2618c34742f8696264922c300a8",
       "bytes": 3639936
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/fgh_v1_layout_freeze_20261009/shared-colourbar/pdf_readback.png": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/shared-colourbar/pdf_readback.png",
-      "sha256": "67397957bedb9c9217f0bab4dc1d77f085234fe6300b16fddc035c1d857ffb6c",
-      "bytes": 146633
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/fgh_v1_layout_freeze_20261009/shared-colourbar/validation.json": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/shared-colourbar/validation-e444572c51.json",
@@ -109291,6 +108361,206 @@
       "path": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-16-figure-02-october-v01-retirement/retained-provenance/payload/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/review.html",
       "sha256": "68dd44ac35d407f7df3abc4600dff0b95cefcad872259e9c72fbe5d10f4ba843",
       "bytes": 8916058
+    },
+    "F:/Analysis + Paper/Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/00-trial-data.parquet": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/00-trial-data.parquet",
+      "sha256": "94c6fad0d07588b456d693e5c4b90c32731f02c49a7f77c6964076da8235d634",
+      "bytes": 1187594
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/00-trial-data.parquet": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/00-trial-data.parquet",
+      "sha256": "94c6fad0d07588b456d693e5c4b90c32731f02c49a7f77c6964076da8235d634",
+      "bytes": 1187594
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/00-trial-data.parquet": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/00-trial-data.parquet",
+      "sha256": "94c6fad0d07588b456d693e5c4b90c32731f02c49a7f77c6964076da8235d634",
+      "bytes": 1187594
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-main-paper-draft-20261016/source-snapshots/00-trial-data.parquet": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/00-trial-data.parquet",
+      "sha256": "94c6fad0d07588b456d693e5c4b90c32731f02c49a7f77c6964076da8235d634",
+      "bytes": 1187594
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-main-paper-draft-20261016/source-snapshots/00-trial-data.parquet": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/00-trial-data.parquet",
+      "sha256": "94c6fad0d07588b456d693e5c4b90c32731f02c49a7f77c6964076da8235d634",
+      "bytes": 1187594
+    },
+    "F:/Analysis + Paper/Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/01-g-logmedian-outcomes.csv": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/01-g-logmedian-outcomes.csv",
+      "sha256": "4864288de4efd945550e94a65f67cb5bae93d15298806ae88627e0aeaf359ad4",
+      "bytes": 450556
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/01-g-logmedian-outcomes.csv": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/01-g-logmedian-outcomes.csv",
+      "sha256": "4864288de4efd945550e94a65f67cb5bae93d15298806ae88627e0aeaf359ad4",
+      "bytes": 450556
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/01-g-logmedian-outcomes.csv": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/01-g-logmedian-outcomes.csv",
+      "sha256": "4864288de4efd945550e94a65f67cb5bae93d15298806ae88627e0aeaf359ad4",
+      "bytes": 450556
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-main-paper-draft-20261016/source-snapshots/01-g-logmedian-outcomes.csv": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/01-g-logmedian-outcomes.csv",
+      "sha256": "4864288de4efd945550e94a65f67cb5bae93d15298806ae88627e0aeaf359ad4",
+      "bytes": 450556
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-main-paper-draft-20261016/source-snapshots/01-g-logmedian-outcomes.csv": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/01-g-logmedian-outcomes.csv",
+      "sha256": "4864288de4efd945550e94a65f67cb5bae93d15298806ae88627e0aeaf359ad4",
+      "bytes": 450556
+    },
+    "F:/Analysis + Paper/Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/02-heatmaps.npz": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/02-heatmaps.npz",
+      "sha256": "cc38de345981bceb8db5897d0a4acb6d5654f134a9b313b899a693cfcf9a3200",
+      "bytes": 3591470
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/02-heatmaps.npz": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/02-heatmaps.npz",
+      "sha256": "cc38de345981bceb8db5897d0a4acb6d5654f134a9b313b899a693cfcf9a3200",
+      "bytes": 3591470
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/02-heatmaps.npz": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/02-heatmaps.npz",
+      "sha256": "cc38de345981bceb8db5897d0a4acb6d5654f134a9b313b899a693cfcf9a3200",
+      "bytes": 3591470
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-main-paper-draft-20261016/source-snapshots/02-heatmaps.npz": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/02-heatmaps.npz",
+      "sha256": "cc38de345981bceb8db5897d0a4acb6d5654f134a9b313b899a693cfcf9a3200",
+      "bytes": 3591470
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-main-paper-draft-20261016/source-snapshots/02-heatmaps.npz": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/02-heatmaps.npz",
+      "sha256": "cc38de345981bceb8db5897d0a4acb6d5654f134a9b313b899a693cfcf9a3200",
+      "bytes": 3591470
+    },
+    "F:/Analysis + Paper/Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/03-fish-inventory.csv": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/03-fish-inventory.csv",
+      "sha256": "6e673331b3876b71cfda31c35335b7c5a2a0e303b70702a95d132aa1570c6ae7",
+      "bytes": 25271
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/03-fish-inventory.csv": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/03-fish-inventory.csv",
+      "sha256": "6e673331b3876b71cfda31c35335b7c5a2a0e303b70702a95d132aa1570c6ae7",
+      "bytes": 25271
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/03-fish-inventory.csv": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/03-fish-inventory.csv",
+      "sha256": "6e673331b3876b71cfda31c35335b7c5a2a0e303b70702a95d132aa1570c6ae7",
+      "bytes": 25271
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-main-paper-draft-20261016/source-snapshots/03-fish-inventory.csv": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/03-fish-inventory.csv",
+      "sha256": "6e673331b3876b71cfda31c35335b7c5a2a0e303b70702a95d132aa1570c6ae7",
+      "bytes": 25271
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-main-paper-draft-20261016/source-snapshots/03-fish-inventory.csv": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots/03-fish-inventory.csv",
+      "sha256": "6e673331b3876b71cfda31c35335b7c5a2a0e303b70702a95d132aa1570c6ae7",
+      "bytes": 25271
+    },
+    "F:/Analysis + Paper/Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v1-stacked.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v1-stacked.png",
+      "sha256": "0b05554b11d0288daa3ceb13af0afd440e5caf1ba691bb5ce44d92ee523c7e58",
+      "bytes": 721490
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v1-stacked.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v1-stacked.png",
+      "sha256": "0b05554b11d0288daa3ceb13af0afd440e5caf1ba691bb5ce44d92ee523c7e58",
+      "bytes": 721490
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v1-stacked.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v1-stacked.png",
+      "sha256": "0b05554b11d0288daa3ceb13af0afd440e5caf1ba691bb5ce44d92ee523c7e58",
+      "bytes": 721490
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v1-stacked.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v1-stacked.png",
+      "sha256": "0b05554b11d0288daa3ceb13af0afd440e5caf1ba691bb5ce44d92ee523c7e58",
+      "bytes": 721490
+    },
+    "/Volumes/JOAQUIM/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v1-stacked.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v1-stacked.png",
+      "sha256": "0b05554b11d0288daa3ceb13af0afd440e5caf1ba691bb5ce44d92ee523c7e58",
+      "bytes": 721490
+    },
+    "F:/Analysis + Paper/Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v2-compact-grid.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v2-compact-grid.png",
+      "sha256": "ae025d63f0f6eefa6dacfc747e739c938cb741d4b47f60c19bdb6b20446ffd76",
+      "bytes": 1097447
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v2-compact-grid.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v2-compact-grid.png",
+      "sha256": "ae025d63f0f6eefa6dacfc747e739c938cb741d4b47f60c19bdb6b20446ffd76",
+      "bytes": 1097447
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v2-compact-grid.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v2-compact-grid.png",
+      "sha256": "ae025d63f0f6eefa6dacfc747e739c938cb741d4b47f60c19bdb6b20446ffd76",
+      "bytes": 1097447
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v2-compact-grid.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v2-compact-grid.png",
+      "sha256": "ae025d63f0f6eefa6dacfc747e739c938cb741d4b47f60c19bdb6b20446ffd76",
+      "bytes": 1097447
+    },
+    "/Volumes/JOAQUIM/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v2-compact-grid.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v2-compact-grid.png",
+      "sha256": "ae025d63f0f6eefa6dacfc747e739c938cb741d4b47f60c19bdb6b20446ffd76",
+      "bytes": 1097447
+    },
+    "F:/Analysis + Paper/Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-control-grid.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v3-control-grid.png",
+      "sha256": "82163b9014a9b88e1e930b11fdecd671e2da5497a0aaecba2a79c5c0e5def15b",
+      "bytes": 645788
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-control-grid.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v3-control-grid.png",
+      "sha256": "82163b9014a9b88e1e930b11fdecd671e2da5497a0aaecba2a79c5c0e5def15b",
+      "bytes": 645788
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-control-grid.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v3-control-grid.png",
+      "sha256": "82163b9014a9b88e1e930b11fdecd671e2da5497a0aaecba2a79c5c0e5def15b",
+      "bytes": 645788
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-control-grid.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v3-control-grid.png",
+      "sha256": "82163b9014a9b88e1e930b11fdecd671e2da5497a0aaecba2a79c5c0e5def15b",
+      "bytes": 645788
+    },
+    "/Volumes/JOAQUIM/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-control-grid.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v3-control-grid.png",
+      "sha256": "82163b9014a9b88e1e930b11fdecd671e2da5497a0aaecba2a79c5c0e5def15b",
+      "bytes": 645788
+    },
+    "F:/Analysis + Paper/Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-trace-grid.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v3-trace-grid.png",
+      "sha256": "51a019541acc3fddbff6c256ef13ae5d9e0880b83073062a365eb0a52924d44f",
+      "bytes": 732785
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-trace-grid.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v3-trace-grid.png",
+      "sha256": "51a019541acc3fddbff6c256ef13ae5d9e0880b83073062a365eb0a52924d44f",
+      "bytes": 732785
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-trace-grid.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v3-trace-grid.png",
+      "sha256": "51a019541acc3fddbff6c256ef13ae5d9e0880b83073062a365eb0a52924d44f",
+      "bytes": 732785
+    },
+    "/Volumes/JOAQUIM/Analysis + Paper/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-trace-grid.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v3-trace-grid.png",
+      "sha256": "51a019541acc3fddbff6c256ef13ae5d9e0880b83073062a365eb0a52924d44f",
+      "bytes": 732785
+    },
+    "/Volumes/JOAQUIM/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-trace-grid.png": {
+      "path": "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish/figure-4_v3-trace-grid.png",
+      "sha256": "51a019541acc3fddbff6c256ef13ae5d9e0880b83073062a365eb0a52924d44f",
+      "bytes": 732785
     }
   },
   "external_directory_moves": {

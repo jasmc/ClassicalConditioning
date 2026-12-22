@@ -18485,6 +18485,770 @@
       "archive_root": "F:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\storage-consolidation-20261214-figure-01-fgh",
       "relative_path": "figure-01-panels-fgh-current/figure-01-panels-fgh-current.html",
       "recovery_method": "Verified relocation of retired Figure 1 F-G-H comparison package"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\ClassicalConditioning\\configs\\paper-figures\\figure-elements.json"
+      ],
+      "sha256": "06272bc1756bedd1b6b1698aa401854d78b7900ccea28b21429fe476c31210d7",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-15-figure-01-panel-freeze",
+      "relative_path": "figure-01-20261216-freeze-figure-elements.json",
+      "recovery_method": "Exact saved copy retained during the Figure 1 assembly freeze",
+      "source_sha256": "06272bc1756bedd1b6b1698aa401854d78b7900ccea28b21429fe476c31210d7"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\ClassicalConditioning\\configs\\paper-figures\\figure-elements.json"
+      ],
+      "sha256": "7a45f4b6594d01e35ff2e1ef0040c19d1eaa5c4cec7e3118c8eba17d57633cc9",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-15-figure-01-panel-freeze",
+      "relative_path": "panel-freeze-figure-elements.json",
+      "recovery_method": "Exact saved copy retained during the Figure 1 panel freeze",
+      "source_sha256": "7a45f4b6594d01e35ff2e1ef0040c19d1eaa5c4cec7e3118c8eba17d57633cc9"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\ClassicalConditioning\\src\\classical_conditioning\\figures\\layout_frames_browser.js"
+      ],
+      "sha256": "d5250e320162ddbcded8311291c49a34de6fd983e18822718773d398bd42e761",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-20-paper-figures-workspace-cutover/recovered-frozen-dependencies",
+      "relative_path": "layout_frames_browser.js",
+      "recovery_method": "Exact content recovered from Git commit f7fab724e9e5f3527bd6049badfb251593e014cf",
+      "source_sha256": "d5250e320162ddbcded8311291c49a34de6fd983e18822718773d398bd42e761"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-01\\reviewed-history\\payload\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-delay-pipeline-comparison\\current\\Processed data\\20221115_07\\tracking.parquet",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-pipeline-comparison/current/Processed data/20221115_07/tracking.parquet",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-pipeline-comparison/current/Processed data/20221115_07/tracking.parquet",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-pipeline-comparison/current/Processed data/20221115_07/tracking.parquet",
+        "F:\\Analysis + Paper\\Figure Workspace\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-delay-pipeline-comparison\\current\\Processed data\\20221115_07\\tracking.parquet"
+      ],
+      "sha256": "3b6fcd41c1d7ac53836b005a412595ea840a2bb9671013d807f3c048f5ec6ae3",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-capture-production/run/Processed data/20221115_07",
+      "relative_path": "tracking.parquet",
+      "recovery_method": "Figure 1 replay input deduplication exact copy",
+      "source_sha256": "3b6fcd41c1d7ac53836b005a412595ea840a2bb9671013d807f3c048f5ec6ae3"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-01\\reviewed-history\\payload\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-native-capture-clock-independent-review\\real-delay-replay\\Processed data\\20221115_07\\tracking.parquet",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-native-capture-clock-independent-review/real-delay-replay/Processed data/20221115_07/tracking.parquet",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/figures/figure-01/panels-f-g-h/studies/2026-12-03-native-capture-clock-independent-review/real-delay-replay/Processed data/20221115_07/tracking.parquet",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/studies/2026-12-03-native-capture-clock-independent-review/real-delay-replay/Processed data/20221115_07/tracking.parquet",
+        "F:\\Analysis + Paper\\Figure Workspace\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-native-capture-clock-independent-review\\real-delay-replay\\Processed data\\20221115_07\\tracking.parquet"
+      ],
+      "sha256": "3b6fcd41c1d7ac53836b005a412595ea840a2bb9671013d807f3c048f5ec6ae3",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-capture-production/run/Processed data/20221115_07",
+      "relative_path": "tracking.parquet",
+      "recovery_method": "Figure 1 replay input deduplication exact copy",
+      "source_sha256": "3b6fcd41c1d7ac53836b005a412595ea840a2bb9671013d807f3c048f5ec6ae3"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-01\\reviewed-history\\payload\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-delay-pipeline-comparison\\current\\Processed data\\20221115_07\\camera.parquet",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-pipeline-comparison/current/Processed data/20221115_07/camera.parquet",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-pipeline-comparison/current/Processed data/20221115_07/camera.parquet",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-pipeline-comparison/current/Processed data/20221115_07/camera.parquet",
+        "F:\\Analysis + Paper\\Figure Workspace\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-delay-pipeline-comparison\\current\\Processed data\\20221115_07\\camera.parquet"
+      ],
+      "sha256": "8b8ae9e15096482d89a1cbb238e7e25065f8ff2af2c385a93295fa24f5460b74",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-capture-production/run/Processed data/20221115_07",
+      "relative_path": "camera.parquet",
+      "recovery_method": "Figure 1 replay input deduplication exact copy",
+      "source_sha256": "8b8ae9e15096482d89a1cbb238e7e25065f8ff2af2c385a93295fa24f5460b74"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-01\\reviewed-history\\payload\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-native-capture-clock-independent-review\\real-delay-replay\\Processed data\\20221115_07\\camera.parquet",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-native-capture-clock-independent-review/real-delay-replay/Processed data/20221115_07/camera.parquet",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/figures/figure-01/panels-f-g-h/studies/2026-12-03-native-capture-clock-independent-review/real-delay-replay/Processed data/20221115_07/camera.parquet",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/studies/2026-12-03-native-capture-clock-independent-review/real-delay-replay/Processed data/20221115_07/camera.parquet",
+        "F:\\Analysis + Paper\\Figure Workspace\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-native-capture-clock-independent-review\\real-delay-replay\\Processed data\\20221115_07\\camera.parquet"
+      ],
+      "sha256": "8b8ae9e15096482d89a1cbb238e7e25065f8ff2af2c385a93295fa24f5460b74",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-capture-production/run/Processed data/20221115_07",
+      "relative_path": "camera.parquet",
+      "recovery_method": "Figure 1 replay input deduplication exact copy",
+      "source_sha256": "8b8ae9e15096482d89a1cbb238e7e25065f8ff2af2c385a93295fa24f5460b74"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-01\\reviewed-history\\payload\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-native-capture-clock-independent-review\\real-delay-replay\\Processed data\\20221115_07\\frame_preprocessed_capture.parquet",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-native-capture-clock-independent-review/real-delay-replay/Processed data/20221115_07/frame_preprocessed_capture.parquet",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/figures/figure-01/panels-f-g-h/studies/2026-12-03-native-capture-clock-independent-review/real-delay-replay/Processed data/20221115_07/frame_preprocessed_capture.parquet",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/studies/2026-12-03-native-capture-clock-independent-review/real-delay-replay/Processed data/20221115_07/frame_preprocessed_capture.parquet",
+        "F:\\Analysis + Paper\\Figure Workspace\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-native-capture-clock-independent-review\\real-delay-replay\\Processed data\\20221115_07\\frame_preprocessed_capture.parquet"
+      ],
+      "sha256": "7757070dd38387f765be13667a64d129365f4665f4f700a63c204095167383b3",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-capture-production/run/Processed data/20221115_07",
+      "relative_path": "frame_preprocessed_capture.parquet",
+      "recovery_method": "Figure 1 replay input deduplication exact copy",
+      "source_sha256": "7757070dd38387f765be13667a64d129365f4665f4f700a63c204095167383b3"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Figure Workspace\\figures\\figure-01\\panels-f-g-h\\studies\\figure_01_archive_inputs.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/figures/figure-01/panels-f-g-h/studies/figure_01_archive_inputs.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/studies/figure_01_archive_inputs.py"
+      ],
+      "sha256": "663cd445be3b62074f02f9158fbaa9c5395060151bc22067506d3cf75a60833a",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-01-archive-replay-dedup/original-readers/Figure Workspace/figures/figure-01/panels-f-g-h/studies",
+      "relative_path": "figure_01_archive_inputs.py",
+      "recovery_method": "Figure 1 replay input deduplication exact copy",
+      "source_sha256": "663cd445be3b62074f02f9158fbaa9c5395060151bc22067506d3cf75a60833a"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Figure Workspace\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-delay-frame-clock\\analyze.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-frame-clock/analyze.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-frame-clock/analyze.py"
+      ],
+      "sha256": "0332de53ea03be03c077032086ebd401bc5eb22d3fed12ed1fe5407186542110",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-01-archive-replay-dedup/original-readers/Figure Workspace/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-frame-clock",
+      "relative_path": "analyze.py",
+      "recovery_method": "Figure 1 replay input deduplication exact copy",
+      "source_sha256": "0332de53ea03be03c077032086ebd401bc5eb22d3fed12ed1fe5407186542110"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Figure Workspace\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-delay-frame-clock\\historical-event-replay.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-frame-clock/historical-event-replay.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-frame-clock/historical-event-replay.py"
+      ],
+      "sha256": "44a9e87f6816d67f94b8d05876d84d20a6b8862eb5cba20bcf34b37fff858c66",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-01-archive-replay-dedup/original-readers/Figure Workspace/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-frame-clock",
+      "relative_path": "historical-event-replay.py",
+      "recovery_method": "Figure 1 replay input deduplication exact copy",
+      "source_sha256": "44a9e87f6816d67f94b8d05876d84d20a6b8862eb5cba20bcf34b37fff858c66"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Figure Workspace\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-delay-pipeline-independent-review\\verify-saved-runs.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-pipeline-independent-review/verify-saved-runs.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-pipeline-independent-review/verify-saved-runs.py"
+      ],
+      "sha256": "2b7c3cf3c9876eb9521033a26668d29d90f4bdc1c0ee7ff408045c46da9bfd8f",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-01-archive-replay-dedup/original-readers/Figure Workspace/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-pipeline-independent-review",
+      "relative_path": "verify-saved-runs.py",
+      "recovery_method": "Figure 1 replay input deduplication exact copy",
+      "source_sha256": "2b7c3cf3c9876eb9521033a26668d29d90f4bdc1c0ee7ff408045c46da9bfd8f"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-01\\reviewed-history\\payload\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-delay-frame-clock\\analyze.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-frame-clock/analyze.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-frame-clock/analyze.py",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-delay-frame-clock\\analyze.py"
+      ],
+      "sha256": "08edb62710fd53b9804e32b296d99ad97d0ec33cf4adcacb182e417fa1f9d24f",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-01-archive-replay-dedup/original-readers/Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-frame-clock",
+      "relative_path": "analyze.py",
+      "recovery_method": "Figure 1 replay input deduplication exact copy",
+      "source_sha256": "08edb62710fd53b9804e32b296d99ad97d0ec33cf4adcacb182e417fa1f9d24f"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-01\\reviewed-history\\payload\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-delay-frame-clock\\historical-event-replay.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-frame-clock/historical-event-replay.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-frame-clock/historical-event-replay.py",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-delay-frame-clock\\historical-event-replay.py"
+      ],
+      "sha256": "3da31b06dc162c2d4ab57748b255626a74a940031546502c20b47330e16a93af",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-01-archive-replay-dedup/original-readers/Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-frame-clock",
+      "relative_path": "historical-event-replay.py",
+      "recovery_method": "Figure 1 replay input deduplication exact copy",
+      "source_sha256": "3da31b06dc162c2d4ab57748b255626a74a940031546502c20b47330e16a93af"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-01\\reviewed-history\\payload\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-delay-pipeline-independent-review\\verify-saved-runs.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-pipeline-independent-review/verify-saved-runs.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-pipeline-independent-review/verify-saved-runs.py",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-delay-pipeline-independent-review\\verify-saved-runs.py"
+      ],
+      "sha256": "60a69a56b9b0d15093498e3977ea24ff656f9812093e6ce79b3067f20cfa83e4",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-01-archive-replay-dedup/original-readers/Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-pipeline-independent-review",
+      "relative_path": "verify-saved-runs.py",
+      "recovery_method": "Figure 1 replay input deduplication exact copy",
+      "source_sha256": "60a69a56b9b0d15093498e3977ea24ff656f9812093e6ce79b3067f20cfa83e4"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-01\\reviewed-history\\payload\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-native-capture-clock-independent-review\\verify-delay-preprocess.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-native-capture-clock-independent-review/verify-delay-preprocess.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/studies/2026-12-03-native-capture-clock-independent-review/verify-delay-preprocess.py",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-native-capture-clock-independent-review\\verify-delay-preprocess.py"
+      ],
+      "sha256": "630968e1c1fd780f77ce82458127a1a7384b8f96e1d677a2509b53d4c635667f",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-01-archive-replay-dedup/original-readers/Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-native-capture-clock-independent-review",
+      "relative_path": "verify-delay-preprocess.py",
+      "recovery_method": "Figure 1 replay input deduplication exact copy",
+      "source_sha256": "630968e1c1fd780f77ce82458127a1a7384b8f96e1d677a2509b53d4c635667f"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-01\\reviewed-history\\payload\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-native-capture-clock-independent-review\\replay-clock.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-native-capture-clock-independent-review/replay-clock.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/studies/2026-12-03-native-capture-clock-independent-review/replay-clock.py",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panels-f-g-h\\studies\\2026-12-03-native-capture-clock-independent-review\\replay-clock.py"
+      ],
+      "sha256": "50daf4d43281248c5b7e212f0b3f8e118c2b2ad568e387714ce8d19edf54fb58",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-01-archive-replay-dedup/original-readers/Archive/figures/figure-01/reviewed-history/payload/figures/figure-01/panels-f-g-h/studies/2026-12-03-native-capture-clock-independent-review",
+      "relative_path": "replay-clock.py",
+      "recovery_method": "Figure 1 replay input deduplication exact copy",
+      "source_sha256": "50daf4d43281248c5b7e212f0b3f8e118c2b2ad568e387714ce8d19edf54fb58"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\assembly\\versions\\figure2_delay_all_versions_20261009\\figure2_delay_all_versions_20261009-6ebf338595.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure2_delay_all_versions_20261009/figure2_delay_all_versions_20261009-6ebf338595.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure2_delay_all_versions_20261009/figure2_delay_all_versions_20261009-6ebf338595.html"
+      ],
+      "sha256": "6ebf338595492b7930145eac9de74232992be59824c4b4a92c1444e2f307d9a3",
+      "source_sha256": "6ebf338595492b7930145eac9de74232992be59824c4b4a92c1444e2f307d9a3",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources",
+      "relative_path": "old-review.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\history\\figure-02-g-analysis-guide-20261017-preview01\\sources\\old-review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview01/sources/old-review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview01/sources/old-review.html"
+      ],
+      "sha256": "6ebf338595492b7930145eac9de74232992be59824c4b4a92c1444e2f307d9a3",
+      "source_sha256": "6ebf338595492b7930145eac9de74232992be59824c4b4a92c1444e2f307d9a3",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources",
+      "relative_path": "old-review.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\history\\figure-02-g-analysis-guide-20261017-preview02\\sources\\old-review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview02/sources/old-review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview02/sources/old-review.html"
+      ],
+      "sha256": "6ebf338595492b7930145eac9de74232992be59824c4b4a92c1444e2f307d9a3",
+      "source_sha256": "6ebf338595492b7930145eac9de74232992be59824c4b4a92c1444e2f307d9a3",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources",
+      "relative_path": "old-review.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\history\\figure-02-g-analysis-guide-20261017-preview03\\sources\\old-review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview03/sources/old-review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview03/sources/old-review.html"
+      ],
+      "sha256": "6ebf338595492b7930145eac9de74232992be59824c4b4a92c1444e2f307d9a3",
+      "source_sha256": "6ebf338595492b7930145eac9de74232992be59824c4b4a92c1444e2f307d9a3",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources",
+      "relative_path": "old-review.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\history\\figure-02-g-analysis-guide-20261023-before-completion\\sources\\old-review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261023-before-completion/sources/old-review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261023-before-completion/sources/old-review.html"
+      ],
+      "sha256": "6ebf338595492b7930145eac9de74232992be59824c4b4a92c1444e2f307d9a3",
+      "source_sha256": "6ebf338595492b7930145eac9de74232992be59824c4b4a92c1444e2f307d9a3",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources",
+      "relative_path": "old-review.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\history\\figure-02-g-analysis-guide-20261017-preview01\\sources\\analysis-review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview01/sources/analysis-review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview01/sources/analysis-review.html"
+      ],
+      "sha256": "f7e8a7f2e79f8a12f6f0cdd10b9dcbc996c0c2f27335259ef2422ab16e25fba5",
+      "source_sha256": "f7e8a7f2e79f8a12f6f0cdd10b9dcbc996c0c2f27335259ef2422ab16e25fba5",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources",
+      "relative_path": "analysis-review.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\history\\figure-02-g-analysis-guide-20261017-preview02\\sources\\analysis-review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview02/sources/analysis-review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview02/sources/analysis-review.html"
+      ],
+      "sha256": "f7e8a7f2e79f8a12f6f0cdd10b9dcbc996c0c2f27335259ef2422ab16e25fba5",
+      "source_sha256": "f7e8a7f2e79f8a12f6f0cdd10b9dcbc996c0c2f27335259ef2422ab16e25fba5",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources",
+      "relative_path": "analysis-review.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\history\\figure-02-g-analysis-guide-20261017-preview03\\sources\\analysis-review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview03/sources/analysis-review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview03/sources/analysis-review.html"
+      ],
+      "sha256": "f7e8a7f2e79f8a12f6f0cdd10b9dcbc996c0c2f27335259ef2422ab16e25fba5",
+      "source_sha256": "f7e8a7f2e79f8a12f6f0cdd10b9dcbc996c0c2f27335259ef2422ab16e25fba5",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources",
+      "relative_path": "analysis-review.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\history\\figure-02-g-analysis-guide-20261023-before-completion\\sources\\analysis-review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261023-before-completion/sources/analysis-review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261023-before-completion/sources/analysis-review.html"
+      ],
+      "sha256": "f7e8a7f2e79f8a12f6f0cdd10b9dcbc996c0c2f27335259ef2422ab16e25fba5",
+      "source_sha256": "f7e8a7f2e79f8a12f6f0cdd10b9dcbc996c0c2f27335259ef2422ab16e25fba5",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources",
+      "relative_path": "analysis-review.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\panel-g\\versions\\figure2-G-independent-review\\20261014-analysis-02\\stages\\report-7bb6bd520060\\review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/versions/figure2-G-independent-review/20261014-analysis-02/stages/report-7bb6bd520060/review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/versions/figure2-G-independent-review/20261014-analysis-02/stages/report-7bb6bd520060/review.html"
+      ],
+      "sha256": "f7e8a7f2e79f8a12f6f0cdd10b9dcbc996c0c2f27335259ef2422ab16e25fba5",
+      "source_sha256": "f7e8a7f2e79f8a12f6f0cdd10b9dcbc996c0c2f27335259ef2422ab16e25fba5",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/sources",
+      "relative_path": "analysis-review.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\panel-g\\versions\\figure2-G-independent-review\\20261014-analysis-02\\stages\\validation-review-7c10c409ada4\\review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/versions/figure2-G-independent-review/20261014-analysis-02/stages/validation-review-7c10c409ada4/review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/versions/figure2-G-independent-review/20261014-analysis-02/stages/validation-review-7c10c409ada4/review.html"
+      ],
+      "sha256": "48c4e60ada9c3c5f89d88c4db329fbef45fa8e4dcea136e5914bf7c320079ca2",
+      "source_sha256": "48c4e60ada9c3c5f89d88c4db329fbef45fa8e4dcea136e5914bf7c320079ca2",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/versions/figure2-G-independent-review/20261014-analysis-02/stages/report-51905c5b2257",
+      "relative_path": "review.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\assembly\\versions\\figure-02-production-20261025\\history\\._review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-production-20261025/history/._review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/history/._review.html"
+      ],
+      "sha256": "0aa876dca21286802bf38a247ce5ec5e24af7008f98ec2c891a040a959b2ba75",
+      "source_sha256": "0aa876dca21286802bf38a247ce5ec5e24af7008f98ec2c891a040a959b2ba75",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/versions/figure-02-g-exploratory-20261016",
+      "relative_path": "._review.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\panel-g\\versions\\figure2-G-independent-review\\20261014-analysis-01\\._review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/versions/figure2-G-independent-review/20261014-analysis-01/._review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/versions/figure2-G-independent-review/20261014-analysis-01/._review.html"
+      ],
+      "sha256": "0aa876dca21286802bf38a247ce5ec5e24af7008f98ec2c891a040a959b2ba75",
+      "source_sha256": "0aa876dca21286802bf38a247ce5ec5e24af7008f98ec2c891a040a959b2ba75",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/versions/figure-02-g-exploratory-20261016",
+      "relative_path": "._review.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\assembly\\versions\\figure-02-production-20261025\\CONTENTS.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-production-20261025/CONTENTS.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/CONTENTS.html",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\assembly\\versions\\figure-02-production-20261025\\CONTENTS.html"
+      ],
+      "sha256": "8b3794c701d58078ccb7442441d2e544e7f2866bf1b346606d72375b4c0a03db",
+      "source_sha256": "8b3794c701d58078ccb7442441d2e544e7f2866bf1b346606d72375b4c0a03db",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-02-archive-html-dedup/original-review-pages/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-production-20261025",
+      "relative_path": "CONTENTS.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\assembly\\versions\\figure2_delay_all_versions_20261009\\CONTENTS.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure2_delay_all_versions_20261009/CONTENTS.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure2_delay_all_versions_20261009/CONTENTS.html",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\assembly\\versions\\figure2_delay_all_versions_20261009\\CONTENTS.html"
+      ],
+      "sha256": "ab7ae5fa9bca8c558dce54e94bfe8fefa6295570281e3dedb510a8c0772eaad0",
+      "source_sha256": "ab7ae5fa9bca8c558dce54e94bfe8fefa6295570281e3dedb510a8c0772eaad0",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-02-archive-html-dedup/original-review-pages/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure2_delay_all_versions_20261009",
+      "relative_path": "CONTENTS.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\CONTENTS.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/CONTENTS.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/CONTENTS.html",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\CONTENTS.html"
+      ],
+      "sha256": "170bfb796cec9b090aad7da59568be1fb4dbfa8ec7ff6216095a790296eb6a18",
+      "source_sha256": "170bfb796cec9b090aad7da59568be1fb4dbfa8ec7ff6216095a790296eb6a18",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-02-archive-html-dedup/original-review-pages/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide",
+      "relative_path": "CONTENTS.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\history\\figure-02-g-analysis-guide-20261017-preview01\\review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview01/review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview01/review.html",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\history\\figure-02-g-analysis-guide-20261017-preview01\\review.html"
+      ],
+      "sha256": "2d78081ef020897660062fe0bf5807cf5ba1d14cab4f091700391d33b56515ea",
+      "source_sha256": "2d78081ef020897660062fe0bf5807cf5ba1d14cab4f091700391d33b56515ea",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-02-archive-html-dedup/original-review-pages/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview01",
+      "relative_path": "review.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\history\\figure-02-g-analysis-guide-20261017-preview02\\review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview02/review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview02/review.html",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\history\\figure-02-g-analysis-guide-20261017-preview02\\review.html"
+      ],
+      "sha256": "d19e7d8180463b54f98ca0f1e18784278f56f6c2d4da72961ab634e3b03f6aa5",
+      "source_sha256": "d19e7d8180463b54f98ca0f1e18784278f56f6c2d4da72961ab634e3b03f6aa5",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-02-archive-html-dedup/original-review-pages/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview02",
+      "relative_path": "review.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\history\\figure-02-g-analysis-guide-20261017-preview03\\review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview03/review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview03/review.html",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\history\\figure-02-g-analysis-guide-20261017-preview03\\review.html"
+      ],
+      "sha256": "8bea0aa66dd9f67dc0292612e2328ddbaca40ed5c8dc5b881e8da733c1fb4350",
+      "source_sha256": "8bea0aa66dd9f67dc0292612e2328ddbaca40ed5c8dc5b881e8da733c1fb4350",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-02-archive-html-dedup/original-review-pages/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview03",
+      "relative_path": "review.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\history\\figure-02-g-analysis-guide-20261018-links\\before-link-repair\\html.reading.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261018-links/before-link-repair/html.reading.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261018-links/before-link-repair/html.reading.html",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\history\\figure-02-g-analysis-guide-20261018-links\\before-link-repair\\html.reading.html"
+      ],
+      "sha256": "a87e776baabb6046364d19cc1f0b9801d08e60c95611a6e6fabc5d8fdb5cc640",
+      "source_sha256": "a87e776baabb6046364d19cc1f0b9801d08e60c95611a6e6fabc5d8fdb5cc640",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-02-archive-html-dedup/original-review-pages/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261018-links/before-link-repair",
+      "relative_path": "html.reading.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\history\\figure-02-g-analysis-guide-20261023-before-completion\\review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261023-before-completion/review.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261023-before-completion/review.html",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\panel-g\\studies\\analysis-guide\\history\\figure-02-g-analysis-guide-20261023-before-completion\\review.html"
+      ],
+      "sha256": "4dac30f24140af5bf88fa917871d6fdc252787364e7bce19bcc49c8df771e8b4",
+      "source_sha256": "4dac30f24140af5bf88fa917871d6fdc252787364e7bce19bcc49c8df771e8b4",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-02-archive-html-dedup/original-review-pages/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261023-before-completion",
+      "relative_path": "review.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-02\\reviewed-history\\payload\\figures\\figure-02\\panel-g\\versions\\figure2-G-independent-review\\CONTENTS.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/versions/figure2-G-independent-review/CONTENTS.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/versions/figure2-G-independent-review/CONTENTS.html",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\panel-g\\versions\\figure2-G-independent-review\\CONTENTS.html"
+      ],
+      "sha256": "95f86a365b8c7029e71ffb712efb31ecdcf9987ae79d4b36d6f7a9f58c92f6ea",
+      "source_sha256": "95f86a365b8c7029e71ffb712efb31ecdcf9987ae79d4b36d6f7a9f58c92f6ea",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-02-archive-html-dedup/original-review-pages/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/versions/figure2-G-independent-review",
+      "relative_path": "CONTENTS.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Figure Workspace\\figures\\figure-02\\INDEX.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/figures/figure-02/INDEX.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/INDEX.html"
+      ],
+      "sha256": "3339177a3cb72e579534776d833ee0287b7fe759ad41801443fa39056330ff6c",
+      "source_sha256": "3339177a3cb72e579534776d833ee0287b7fe759ad41801443fa39056330ff6c",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-02-archive-html-dedup/original-review-pages/Figure Workspace/figures/figure-02",
+      "relative_path": "INDEX.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Figure Workspace\\workspace\\figure-02\\studies\\INDEX.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/workspace/figure-02/studies/INDEX.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/workspace/figure-02/studies/INDEX.html"
+      ],
+      "sha256": "a2caaca5ebd279e62fbaa8bc6e451b331b40c72074192642c9927c1aead99f48",
+      "source_sha256": "a2caaca5ebd279e62fbaa8bc6e451b331b40c72074192642c9927c1aead99f48",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figure-02-archive-html-dedup/original-review-pages/Figure Workspace/workspace/figure-02/studies",
+      "relative_path": "INDEX.html",
+      "recovery_method": "Figure 2 archived review deduplication exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-03\\assembly\\figure3-main-paper-draft-20261016\\source-snapshots\\00-trial-data.parquet",
+        "F:/Analysis + Paper/Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/00-trial-data.parquet",
+        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/00-trial-data.parquet",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/00-trial-data.parquet",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-main-paper-draft-20261016/source-snapshots/00-trial-data.parquet",
+        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-main-paper-draft-20261016/source-snapshots/00-trial-data.parquet"
+      ],
+      "sha256": "94c6fad0d07588b456d693e5c4b90c32731f02c49a7f77c6964076da8235d634",
+      "source_sha256": "94c6fad0d07588b456d693e5c4b90c32731f02c49a7f77c6964076da8235d634",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots",
+      "relative_path": "00-trial-data.parquet",
+      "recovery_method": "Figure 3 and 4 draft duplicate exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-03\\assembly\\figure3-main-paper-draft-20261016\\source-snapshots\\01-g-logmedian-outcomes.csv",
+        "F:/Analysis + Paper/Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/01-g-logmedian-outcomes.csv",
+        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/01-g-logmedian-outcomes.csv",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/01-g-logmedian-outcomes.csv",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-main-paper-draft-20261016/source-snapshots/01-g-logmedian-outcomes.csv",
+        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-main-paper-draft-20261016/source-snapshots/01-g-logmedian-outcomes.csv"
+      ],
+      "sha256": "4864288de4efd945550e94a65f67cb5bae93d15298806ae88627e0aeaf359ad4",
+      "source_sha256": "4864288de4efd945550e94a65f67cb5bae93d15298806ae88627e0aeaf359ad4",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots",
+      "relative_path": "01-g-logmedian-outcomes.csv",
+      "recovery_method": "Figure 3 and 4 draft duplicate exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-03\\assembly\\figure3-main-paper-draft-20261016\\source-snapshots\\02-heatmaps.npz",
+        "F:/Analysis + Paper/Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/02-heatmaps.npz",
+        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/02-heatmaps.npz",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/02-heatmaps.npz",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-main-paper-draft-20261016/source-snapshots/02-heatmaps.npz",
+        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-main-paper-draft-20261016/source-snapshots/02-heatmaps.npz"
+      ],
+      "sha256": "cc38de345981bceb8db5897d0a4acb6d5654f134a9b313b899a693cfcf9a3200",
+      "source_sha256": "cc38de345981bceb8db5897d0a4acb6d5654f134a9b313b899a693cfcf9a3200",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots",
+      "relative_path": "02-heatmaps.npz",
+      "recovery_method": "Figure 3 and 4 draft duplicate exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-03\\assembly\\figure3-main-paper-draft-20261016\\source-snapshots\\03-fish-inventory.csv",
+        "F:/Analysis + Paper/Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/03-fish-inventory.csv",
+        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/03-fish-inventory.csv",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/source-snapshots/03-fish-inventory.csv",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-main-paper-draft-20261016/source-snapshots/03-fish-inventory.csv",
+        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-main-paper-draft-20261016/source-snapshots/03-fish-inventory.csv"
+      ],
+      "sha256": "6e673331b3876b71cfda31c35335b7c5a2a0e303b70702a95d132aa1570c6ae7",
+      "source_sha256": "6e673331b3876b71cfda31c35335b7c5a2a0e303b70702a95d132aa1570c6ae7",
+      "archive_root": "F:/Analysis + Paper/Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016/source-snapshots",
+      "relative_path": "03-fish-inventory.csv",
+      "recovery_method": "Figure 3 and 4 draft duplicate exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\repository-history\\2026-12-07-joaquim-project-variants\\payload\\Digested Data\\all3sTrace-full-v1\\Figures\\Review versions\\20261006-legacy-59fish\\figure-4_v1-stacked.png",
+        "F:/Analysis + Paper/Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v1-stacked.png",
+        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v1-stacked.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v1-stacked.png",
+        "/Volumes/JOAQUIM/Analysis + Paper/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v1-stacked.png",
+        "/Volumes/JOAQUIM/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v1-stacked.png"
+      ],
+      "sha256": "0b05554b11d0288daa3ceb13af0afd440e5caf1ba691bb5ce44d92ee523c7e58",
+      "source_sha256": "0b05554b11d0288daa3ceb13af0afd440e5caf1ba691bb5ce44d92ee523c7e58",
+      "archive_root": "F:/Analysis + Paper/Figure Workspace/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish",
+      "relative_path": "figure-4_v1-stacked.png",
+      "recovery_method": "Figure 3 and 4 draft duplicate exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\repository-history\\2026-12-07-joaquim-project-variants\\payload\\Digested Data\\all3sTrace-full-v1\\Figures\\Review versions\\20261006-legacy-59fish\\figure-4_v2-compact-grid.png",
+        "F:/Analysis + Paper/Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v2-compact-grid.png",
+        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v2-compact-grid.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v2-compact-grid.png",
+        "/Volumes/JOAQUIM/Analysis + Paper/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v2-compact-grid.png",
+        "/Volumes/JOAQUIM/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v2-compact-grid.png"
+      ],
+      "sha256": "ae025d63f0f6eefa6dacfc747e739c938cb741d4b47f60c19bdb6b20446ffd76",
+      "source_sha256": "ae025d63f0f6eefa6dacfc747e739c938cb741d4b47f60c19bdb6b20446ffd76",
+      "archive_root": "F:/Analysis + Paper/Figure Workspace/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish",
+      "relative_path": "figure-4_v2-compact-grid.png",
+      "recovery_method": "Figure 3 and 4 draft duplicate exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\repository-history\\2026-12-07-joaquim-project-variants\\payload\\Digested Data\\all3sTrace-full-v1\\Figures\\Review versions\\20261006-legacy-59fish\\figure-4_v3-control-grid.png",
+        "F:/Analysis + Paper/Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-control-grid.png",
+        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-control-grid.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-control-grid.png",
+        "/Volumes/JOAQUIM/Analysis + Paper/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-control-grid.png",
+        "/Volumes/JOAQUIM/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-control-grid.png"
+      ],
+      "sha256": "82163b9014a9b88e1e930b11fdecd671e2da5497a0aaecba2a79c5c0e5def15b",
+      "source_sha256": "82163b9014a9b88e1e930b11fdecd671e2da5497a0aaecba2a79c5c0e5def15b",
+      "archive_root": "F:/Analysis + Paper/Figure Workspace/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish",
+      "relative_path": "figure-4_v3-control-grid.png",
+      "recovery_method": "Figure 3 and 4 draft duplicate exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\repository-history\\2026-12-07-joaquim-project-variants\\payload\\Digested Data\\all3sTrace-full-v1\\Figures\\Review versions\\20261006-legacy-59fish\\figure-4_v3-trace-grid.png",
+        "F:/Analysis + Paper/Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-trace-grid.png",
+        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-trace-grid.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-trace-grid.png",
+        "/Volumes/JOAQUIM/Analysis + Paper/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-trace-grid.png",
+        "/Volumes/JOAQUIM/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/figure-4_v3-trace-grid.png"
+      ],
+      "sha256": "51a019541acc3fddbff6c256ef13ae5d9e0880b83073062a365eb0a52924d44f",
+      "source_sha256": "51a019541acc3fddbff6c256ef13ae5d9e0880b83073062a365eb0a52924d44f",
+      "archive_root": "F:/Analysis + Paper/Figure Workspace/figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/Review versions/20261006-legacy-59fish",
+      "relative_path": "figure-4_v3-trace-grid.png",
+      "recovery_method": "Figure 3 and 4 draft duplicate exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\figures\\figure-03\\assembly\\figure3-main-paper-draft-20261016\\CONTENTS.html",
+        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016/CONTENTS.html"
+      ],
+      "sha256": "fe1f339335375043af3cd3146f0813e801c543ff1fe58359852766b899394116",
+      "source_sha256": "fe1f339335375043af3cd3146f0813e801c543ff1fe58359852766b899394116",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figures-03-04-archive-dedup/original-review-pages/Archive/figures/figure-03/assembly/figure3-main-paper-draft-20261016",
+      "relative_path": "CONTENTS.html",
+      "recovery_method": "Figure 3 and 4 draft duplicate exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Archive\\repository-history\\2026-12-07-joaquim-project-variants\\payload\\Digested Data\\all3sTrace-full-v1\\Figures\\Review versions\\20261006-legacy-59fish\\comparison.html",
+        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish/comparison.html"
+      ],
+      "sha256": "0b1ed7f0861e8adc21d42a57e63c5793a2340d16784bee1207e952f3cc36ba70",
+      "source_sha256": "0b1ed7f0861e8adc21d42a57e63c5793a2340d16784bee1207e952f3cc36ba70",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figures-03-04-archive-dedup/original-review-pages/Archive/repository-history/2026-12-07-joaquim-project-variants/payload/Digested Data/all3sTrace-full-v1/Figures/Review versions/20261006-legacy-59fish",
+      "relative_path": "comparison.html",
+      "recovery_method": "Figure 3 and 4 draft duplicate exact copy"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Figure Workspace\\figures\\figure-03\\INDEX.html",
+        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/figures/figure-03/INDEX.html"
+      ],
+      "sha256": "41be635ea3a767338b844c6c6e65ef3fe02e215a4d6134560d690703231c968b",
+      "source_sha256": "41be635ea3a767338b844c6c6e65ef3fe02e215a4d6134560d690703231c968b",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figures-03-04-archive-dedup/original-review-pages/Figure Workspace/figures/figure-03",
+      "relative_path": "INDEX.html",
+      "recovery_method": "Figure 3 and 4 draft duplicate exact copy"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/reviews/figure2-current-minimal.svg"
+      ],
+      "sha256": "31e7ad0979ce797548bc708290be5d40f620ec3fb5ec5f45e1d1ed2a7bcb6365",
+      "source_sha256": "31e7ad0979ce797548bc708290be5d40f620ec3fb5ec5f45e1d1ed2a7bcb6365",
+      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panels-b-e-h/versions/figure-02-3strace/matched-delay-statistics/column-alignment",
+      "relative_path": "figure2-columns.svg",
+      "recovery_method": "Exact selected_svg and evidence.svg in records/figure-reviews/figure-02/column-alignment-20261019.json, also retained in the 10sTrace previous-selected package"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Figure Workspace\\workspace\\figure-03\\archive\\INDEX.html",
+        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Technical/workspace/figure-03/archive/INDEX.html"
+      ],
+      "sha256": "9372502ca112120d0d1579ea0afb86c90bd224522f8007ffe4e510d90d1ea5ef",
+      "source_sha256": "9372502ca112120d0d1579ea0afb86c90bd224522f8007ffe4e510d90d1ea5ef",
+      "archive_root": "F:/Analysis + Paper/Maintenance/repository-history/2026-12-22-figures-03-04-archive-dedup/original-review-pages/Figure Workspace/workspace/figure-03/archive",
+      "relative_path": "INDEX.html",
+      "recovery_method": "Figure 3 and 4 draft duplicate exact copy"
+    },
+    {
+      "references": [
+        "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/src/classical_conditioning/analysis/legacy_learner_worker.py"
+      ],
+      "sha256": "b964de25b3bf1d4e84b615d482f2af0aad0c34c0974d770475f5fa8fb5b2ace8",
+      "source_sha256": "b964de25b3bf1d4e84b615d482f2af0aad0c34c0974d770475f5fa8fb5b2ace8",
+      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure3-learner-exploration-g-style-20261015",
+      "relative_path": "source-snapshots/final-g-outcome-layout/03-legacy_learner_worker.py",
+      "recovery_method": "Exact Figure 3 render-inputs.json and source-snapshots/final-g-outcome-layout/sources.json binding"
+    },
+    {
+      "references": [
+        "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/src/classical_conditioning/figures/layout_frames_browser.js"
+      ],
+      "sha256": "d70337842622808ea89cf7b2b6c1b95f7f963d32d9a1b4841f75c4eb9ee35fce",
+      "source_sha256": "d70337842622808ea89cf7b2b6c1b95f7f963d32d9a1b4841f75c4eb9ee35fce",
+      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure3-learner-exploration-g-style-20261015",
+      "relative_path": "source-snapshots/final-g-outcome-layout/05-layout_frames_browser.js",
+      "recovery_method": "Exact Figure 3 render-inputs.json and source-snapshots/final-g-outcome-layout/sources.json binding"
+    },
+    {
+      "references": [
+        "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/legacy/scripts/6_LearnersQuantification.py"
+      ],
+      "sha256": "de2e67bf9354d5d535439943ebc43af90703b951b801aa5abd7210485e3ccc6d",
+      "source_sha256": "de2e67bf9354d5d535439943ebc43af90703b951b801aa5abd7210485e3ccc6d",
+      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure3-learner-exploration-g-style-20261015",
+      "relative_path": "source-snapshots/final-g-outcome-layout/07-6_LearnersQuantification.py",
+      "recovery_method": "Exact Figure 3 render-inputs.json and source-snapshots/final-g-outcome-layout/sources.json binding"
+    },
+    {
+      "references": [
+        "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/legacy/scripts/6_LearnersQuantification_WIP.py"
+      ],
+      "sha256": "370274baf0bf6d287cab60ae9f228ac223c89ce934733f3f82b2bb288a9d9cea",
+      "source_sha256": "370274baf0bf6d287cab60ae9f228ac223c89ce934733f3f82b2bb288a9d9cea",
+      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure3-learner-exploration-g-style-20261015",
+      "relative_path": "source-snapshots/final-g-outcome-layout/08-6_LearnersQuantification_WIP.py",
+      "recovery_method": "Exact Figure 3 render-inputs.json and source-snapshots/final-g-outcome-layout/sources.json binding"
+    },
+    {
+      "references": [
+        "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/legacy/scripts/6_LearnersQuantification_improved.py"
+      ],
+      "sha256": "8cef203b63d44c406779f70a0e322b1b039e97f8219ce3223d68fdc3bddd5dd8",
+      "source_sha256": "8cef203b63d44c406779f70a0e322b1b039e97f8219ce3223d68fdc3bddd5dd8",
+      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure3-learner-exploration-g-style-20261015",
+      "relative_path": "source-snapshots/final-g-outcome-layout/09-6_LearnersQuantification_improved.py",
+      "recovery_method": "Exact Figure 3 render-inputs.json and source-snapshots/final-g-outcome-layout/sources.json binding"
+    },
+    {
+      "references": [
+        "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/legacy/scripts/6_LearnersQuantification_new.py"
+      ],
+      "sha256": "e6294ff19819854864ae6674b94dc4291747b49872ac449f95e19ef58dc813ae",
+      "source_sha256": "e6294ff19819854864ae6674b94dc4291747b49872ac449f95e19ef58dc813ae",
+      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure3-learner-exploration-g-style-20261015",
+      "relative_path": "source-snapshots/final-g-outcome-layout/10-6_LearnersQuantification_new.py",
+      "recovery_method": "Exact Figure 3 render-inputs.json and source-snapshots/final-g-outcome-layout/sources.json binding"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/png-pdf-export-20261029-phase-separators/figure-02-600dpi.png"
+      ],
+      "sha256": "e9d7915b62171b7f3a7527b03a8e9fd2580dc39e9a24c9ae5765b7f37fc3bf58",
+      "source_sha256": "e9d7915b62171b7f3a7527b03a8e9fd2580dc39e9a24c9ae5765b7f37fc3bf58",
+      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/locked-current-20261029",
+      "relative_path": "figure-02-600dpi.png",
+      "recovery_method": "Exact Figure 2 phase separators export matched by versions.json and retained locked-current-20261029 artwork"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/png-pdf-export-20261029-phase-separators/figure-02.pdf"
+      ],
+      "sha256": "7f7898b90adfae8155da44740ba31fd624540ea34ff01ff35da8febd9f03b7ef",
+      "source_sha256": "7f7898b90adfae8155da44740ba31fd624540ea34ff01ff35da8febd9f03b7ef",
+      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/locked-current-20261029",
+      "relative_path": "figure-02.pdf",
+      "recovery_method": "Exact Figure 2 phase separators export matched by versions.json and retained locked-current-20261029 artwork"
     }
   ]
 }

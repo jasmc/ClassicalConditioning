@@ -4,7 +4,7 @@ Use this reference when deciding which historical analyses to rerun. The version
 
 ## December reference
 
-The [6 December Figure 1 review](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-december-reanalysis-20261206-1533/Figure-1.html>) uses 1 s log-vigor medians from the December 700 Hz processing generation. Per-trial scores subtract the median of finite baseline-bin values over [−15, 0) s and divide by the baseline median absolute deviation divided by 0.6744897501960817. The display scale saturates at ±2. E uses the matching H colours. See the [saved inputs and verification](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-december-reanalysis-20261206-1533/verification.json>).
+The [6 December Figure 1 review](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-01/assembly/versions/figure-01-december-reanalysis-20261206-1533/Figure-1.html>) uses 1 s log-vigor medians from the December 700 Hz processing generation. Per-trial scores subtract the median of finite baseline-bin values over [−15, 0) s and divide by the baseline median absolute deviation divided by 0.6744897501960817. The display scale saturates at ±2. E uses the matching H colours. See the [saved inputs and verification](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-01/assembly/versions/figure-01-december-reanalysis-20261206-1533/verification.json>).
 
 The [accepted October F–H selection](../../configs/paper-figures/selections/figure1-fgh-historical-one-second-managua-freeze-20261013.json) is a separate historical freeze. Check the analysis and display version before reusing a result. For new calculations use the [December processing boundary](../../docs/paper/decisions.md#valid-processed-data-for-current-analyses--6-december-2026).
 
@@ -41,7 +41,7 @@ The [accepted October F–H selection](../../configs/paper-figures/selections/fi
 ## Rerun from the saved evidence
 
 1. Pick a numbered version and look up its source ID, exact file hash, entry and legend in the numbered comparison record. The [supplementary comparison record](../../records/figure-reviews/figure-01/fgh-all-versions-comparison-2026-10-13.json) preserves additional source and display context.
-2. Use the [recovery manifest](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-14-figure-01-fgh-retirement/plan.json>) to recover the original recipe, renderer, sidecars and inputs at their recorded hashes. The manifest also identifies the separate packages below. Keep the software environment and recording IDs fixed for a historical reproduction.
+2. Use the [recovery manifest](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Maintenance%20Records/repository-history/2026-12-14-figure-01-fgh-retirement/plan.json>) to recover the original recipe, renderer, sidecars and inputs at their recorded hashes. The manifest also identifies the separate packages below. Keep the software environment and recording IDs fixed for a historical reproduction.
 3. For a fresh analysis from current data, bind the current processed output, trial windows, eligibility and missingness before running the historical method. Record any differences in processing or selected fish. Compare the saved analysis definitions before interpreting the result.
 
 ## Separate packages retired from Outputs

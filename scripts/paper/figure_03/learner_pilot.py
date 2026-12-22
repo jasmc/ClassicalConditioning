@@ -8,12 +8,13 @@ from pathlib import Path, PureWindowsPath
 import pandas as pd
 from scipy.stats import binomtest
 
+from classical_conditioning.pc_working_storage import DIGESTED, data_root
 from scripts.paper.figure_03 import delay_test_comparison as study
 
 
 PACKAGE = "delay-expression-comparison-20261207-v1"
 MANIFEST = "f2f0be02861fc5f7ebb16b830051cfcb9509e77e96d0374da3599f0a7db9b4b4"
-DEFAULT_DATA = Path("F:/Analysis + Paper/Digested Data/paper-behavioral-reanalysis")
+DEFAULT_DATA = data_root(DIGESTED) / "paper-behavioral-reanalysis"
 RULES = ("repeat", "median")
 
 
@@ -40,7 +41,8 @@ def inputs(data):
     for name, digest in run["inputs"].items():
         path = PureWindowsPath(name)
         if "paper-behavioral-reanalysis" in path.parts:
-            verify(data / path.relative_to(PureWindowsPath(DEFAULT_DATA)), digest)
+            project = "paper-behavioral-reanalysis"
+            verify(data.joinpath(*path.parts[path.parts.index(project) + 1:]), digest)
         else:
             verify(repo / path.relative_to("F:/Analysis + Paper/ClassicalConditioning"),
                    digest, source=True)

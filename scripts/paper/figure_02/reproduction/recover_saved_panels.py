@@ -277,7 +277,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--heatmaps',action='store_true')
     parser.add_argument('--delay-project',type=Path,default=Path('J:/Digested Data/allDelay-full-v1'))
-    parser.add_argument('--trace-project',type=Path,default=Path('F:/Digested Data/all3sTrace-full-v1'))
+    parser.add_argument('--trace-project',type=Path,default=Path('F:/Analysis + Paper/Processed Data/all3sTrace-full-v1'))
     args=parser.parse_args()
     layout=json.loads(LAYOUT.read_text())
     base=Path(layout['storage_root']);stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')

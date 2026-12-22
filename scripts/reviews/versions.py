@@ -12,6 +12,7 @@ import io
 import json
 import os
 from pathlib import Path
+from scripts.reviews.figure_shelf import browser_path
 import re
 import zipfile
 from scripts.reviews.legacy_exports import LEGACY_EXPORTS_JS
@@ -51,7 +52,7 @@ def scope_key(scope):
 def location(path, root):
     rel = path.relative_to(root)
     parts = rel.parts
-    if len(parts)>2 and parts[0]=='figures' and re.fullmatch(r'figure-\d+',parts[1]):
+    if len(parts)>2 and parts[0] in ('Figures','figures') and re.fullmatch(r'figure-\d+',parts[1]):
         fig=int(parts[1][7:]);scope=parts[2]
         if scope not in {'assembly'} and not re.fullmatch(r'panels?-[a-z](?:-[a-z])*',scope):
             scope='assembly'
@@ -69,19 +70,23 @@ def source_files(outputs, archive):
     paths=[]
     outputs=relocated_external_directory(outputs);archive=relocated_external_directory(archive)
     generated = set()
-    desk = outputs / 'review-library' / 'guide-00.json'
+    desk = outputs/browser_path(outputs,'review-library') / 'guide-00.json'
     if desk.is_file():
         model = json.loads(desk.read_bytes())
         for name, expected in model.get('files', {}).items():
             candidate = outputs / name
-            if (name.startswith(('workspace/', 'for-review/')) and '..' not in Path(name).parts
+            if (name.startswith(('workspace/', 'for-review/', 'Figures/Panel Browser/', 'Figures/Draft Review/')) and '..' not in Path(name).parts
                     and candidate.suffix in ('.html', '.png', '.txt') and candidate.is_file()
                     and hashlib.sha256(candidate.read_bytes()).hexdigest() == expected):
                 generated.add(candidate)
         for name in model.get('shortcuts', []):
             child = Path(name)
             if not child.anchor and '..' not in child.parts and child.suffix == '.lnk':
-                generated.add(outputs / 'workspace' / child)
+                generated.add(outputs / browser_path(outputs,'workspace') / child)
+    # These two cutovers retained actual Figure 1 packages under repository-history.
+    # They are source trees, including their scientific and reproduction sidecars.
+    figure_packages = {'storage-consolidation-20261214-figure-01-ef',
+                       'storage-consolidation-20261214-figure-01-fgh'}
     for storage,root in [('outputs',outputs),('archive',archive)]:
         if not root.is_dir():raise ValueError('Unavailable storage: '+str(root))
         if str(root).startswith('/Volumes/') and not Path('/Volumes/JOAQUIM').is_mount():
@@ -89,8 +94,8 @@ def source_files(outputs, archive):
         for base,dirs,names in os.walk(root):
             # Git object databases and maintenance evidence are reproduction/control,
             # not another artwork tree. Their original inventories remain evidence.
-            dirs[:]=sorted(d for d in dirs if d not in {'.git','review-library'} and
-                          not (storage=='archive' and Path(base)==root/'repository-history' and
+            dirs[:]=sorted(d for d in dirs if d not in {'.git','Review Library','review-library'} and
+                          not (storage=='archive' and Path(base)==root/'repository-history' and d not in figure_packages and
                                (d.startswith(('storage-consolidation-','ordered-figure-library-')) or d=='incremental-browser')))
             for name in sorted(names):
                 p=Path(base)/name
@@ -308,7 +313,20 @@ class Catalogue:
         if locator:ref['locator']=locator
         if member:ref['member']=member
         # Identity includes origin and association; visual equality never merges versions.
-        identity=sha(packed(dict(source=ref,figures=owner,scope=scope,role=role)))[:24]
+        identity_ref = dict(ref)
+        # Preserve source identities when only the output folder names moved.
+        original = Path(identity_ref['path'])
+        if original.is_relative_to(self.outputs) and (self.outputs/'Review Library').is_dir():
+            parts = original.relative_to(self.outputs).parts
+            old_roots = {'Figures': 'figures', 'Shared Studies': 'shared', 'Review Library': 'review-library'}
+            if parts and parts[0] in old_roots:
+                tail = list(parts[1:])
+                if parts[0] == 'Figures' and tail and tail[0] in {'Panel Browser', 'Draft Review'}:
+                    old_root = {'Panel Browser': 'workspace', 'Draft Review': 'for-review'}[tail.pop(0)]
+                else:
+                    old_root = old_roots[parts[0]]
+                identity_ref['path'] = str(self.outputs.joinpath(old_root, *tail))
+        identity=sha(packed(dict(source=identity_ref,figures=owner,scope=scope,role=role)))[:24]
         if any(r['id']==identity for r in self.entries):return
         artifact=raw if raw is not None else None
         if artifact is not None:
@@ -649,14 +667,18 @@ def scope_label(value):
 
 
 def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=(), repo=None, bind=None):
-    page_path=outputs/f'figures/figure-{number:02}/INDEX.html' if number else outputs/'shared/INDEX.html'
+    page_path=outputs/f'figures/figure-{number:02}/INDEX.html' if number else outputs/browser_path(outputs,'shared/INDEX.html')
     def url(path):
         reference = normalized_reference(path)
         if reference == '/Volumes/JOAQUIM' or reference.startswith('/Volumes/JOAQUIM/'):
             path = relocated_external_directory(reference)
-        elif os.name == 'nt' and not path.is_absolute():
-            reference = Path(reference)
-            path = reference.absolute() if reference.anchor else REPOSITORY / reference
+        elif os.name == 'nt':
+            from classical_conditioning.pc_working_storage import PC_HOME
+            if path.is_absolute() and path.is_relative_to(PC_HOME):
+                path = relocated_external_directory(path)
+            elif not path.is_absolute():
+                reference = Path(reference)
+                path = reference.absolute() if reference.anchor else REPOSITORY / reference
         if path.drive and path.drive.casefold() != page_path.drive.casefold():
             return path.as_uri()
         return quote(Path(os.path.relpath(path, page_path.parent)).as_posix(), safe='/._-')
@@ -664,6 +686,12 @@ def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=(),
     # A moved source is usable for that view only at its recorded artwork hash.
     recovered_previews = {(v['source']['path'], v['source']['sha256']): v['source']['recovered_path']
                           for v in catalogue['versions'] if v['source'].get('recovered_path')}
+    reading_paths = {}
+    for row in catalogue['inventory']:
+        repair = row.get('reader_repair')
+        if repair:
+            reading_paths[str(Path(row['path']))] = resolve_artifact(
+                repair['path'], expected_sha256=repair['sha256'], allow_historical=False)
     entries=[]
     for entry in catalogue['versions']:
         if (number and number not in entry['figures']) or (not number and entry['figures']):continue
@@ -680,8 +708,8 @@ def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=(),
         elif preview == Path(source['path']):
             preview = Path(source_path)
         elif not preview.anchor:
-            preview = outputs/'review-library'/preview
-        e.update(url=url(preview), source_url=None if source.get('unavailable_reason') else url(Path(source_path)),
+            preview = outputs/browser_path(outputs,'review-library')/preview
+        e.update(url=url(preview), source_url=None if source.get('unavailable_reason') else url(reading_paths.get(str(Path(source_path)), Path(source_path))),
                  scope_label=scope_label(e['scope']), legend_url=url(Path(legend_path)) if legend_path else None)
         entries.append(e)
     scope_set={e['scope'] for e in entries}
@@ -696,11 +724,20 @@ def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=(),
         if not row.get('path') or 'relative_path' not in row:continue
         p=Path(row['path'])
         if number and f'figure-{number:02}' not in p.parts:continue
-        if not number and 'shared' not in p.parts:continue
+        if not number and not {'shared','Shared Studies'}.intersection(p.parts):continue
         if row.get('archive_member'):
             archive_groups.setdefault(row['archive_path'],[]).append(row)
             continue
         target=Path(row.get('archive_path',row['path']))
+        target = reading_paths.get(str(target), target)
+        # Generated navigation belongs to the active tree and can be rebuilt.
+        if (row.get('storage') == 'outputs' and row.get('role') == 'generated navigation'
+                and not row.get('archive_path')):
+            relative = Path(row['relative_path'])
+            current = outputs / relative
+            if (not relative.anchor and '..' not in relative.parts
+                    and (current == page_path or current.is_file())):
+                target = current
         member=('; ZIP member: '+row['archive_member']) if row.get('archive_member') else ''
         inventory.append('<li><a href="'+url(target)+'">'+html.escape(row['relative_path'])+'</a> <small>'+html.escape(row['role']+member)+'</small></li>')
     for archive_path,rows in archive_groups.items():
@@ -727,7 +764,7 @@ def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=(),
 <button id="previous" type="button">Previous version</button> <button id="next" type="button">Next version</button> <button id="current" type="button">Selected working view</button> <small id="count" aria-live="polite"></small></div>
 <div id="related" class="buttons" aria-label="Related joint-panel versions"></div><section class="workspace" aria-label="Selected version"><h2 id="version-title"></h2><p id="status"></p><div id="artwork"></div><h3>Associated legend / saved context</h3><div id="legend"></div><details><summary>Original and downloads</summary><p id="sources"></p></details></section>
 </details>{reading_html}<details><summary>All retained files for this figure</summary><ul>{''.join(inventory)}</ul></details>
-<details><summary>Coverage and documented gaps ({len(issues)} exceptions)</summary><ul>{gap_html}{''.join(issues)}</ul><p><a href="{url(outputs/'review-library/versions.json')}">Complete version and source inventory</a></p></details>
+<details><summary>Coverage and documented gaps ({len(issues)} exceptions)</summary><ul>{gap_html}{''.join(issues)}</ul><p><a href="{url(outputs/browser_path(outputs,'review-library/versions.json'))}">Complete version and source inventory</a></p></details>
 <script type="application/json" id="version-catalogue">{encoded}</script><script>{LEGACY_EXPORTS_JS}{BROWSER_JS}</script></main></html>'''
     raw = content.encode()
     # Keep a PC-only navigation overlay when the normal library is rebuilt.
@@ -738,6 +775,7 @@ def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=(),
             enrollment = activation()
             if enrollment is not None:
                 from scripts.reviews.pc_browser_repair import repair
+                from classical_conditioning.pc_working_storage import _physical_names
                 pointer = PC_HOME / '.pc-working-storage.json'
                 pointer_raw = pointer.read_bytes()
                 manifest = PC_HOME / json.loads(pointer_raw)['manifest']
@@ -745,7 +783,8 @@ def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=(),
                 if bind is not None:
                     bind({str(pointer.resolve()): hashlib.sha256(pointer_raw).hexdigest(),
                           str(manifest.resolve()): hashlib.sha256(manifest_raw).hexdigest()})
-                raw = repair(raw, [row['relative_path'] for row in json.loads(manifest_raw)['files']])
+                raw = repair(raw, [row['relative_path'] for row in json.loads(manifest_raw)['files']],
+                             _physical_names(json.loads(pointer_raw)))
                 from scripts.reviews.figure_shelf import guide
                 raw = guide(outputs, number, raw, bind)
     return raw

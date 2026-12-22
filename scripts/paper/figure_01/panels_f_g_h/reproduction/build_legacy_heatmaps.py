@@ -45,7 +45,7 @@ FISH = (
     ("F", "Delay", "20221115_07", "J:/Digested Data/allDelay-full-v1",
      "frame_activity_candidates-corrected-v1.parquet",
      "movement_state_candidates-corrected-v2.parquet", "delay", 9),
-    ("G", "3 s Trace", "20230307_12", "F:/Digested Data/all3sTrace-full-v1",
+    ("G", "3 s Trace", "20230307_12", "F:/Analysis + Paper/Processed Data/all3sTrace-full-v1",
      "frame_activity_candidates-corrected.parquet",
      "movement_state_candidates-corrected.parquet", "trace", 13),
     ("H", "Control", "20221115_09", "J:/Digested Data/allDelay-full-v1",

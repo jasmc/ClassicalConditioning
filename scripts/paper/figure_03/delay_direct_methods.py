@@ -9,6 +9,8 @@ from tempfile import TemporaryDirectory
 import numpy as np
 import pandas as pd
 
+from classical_conditioning.pc_working_storage import canonical_pc_reference
+from classical_conditioning.external_artifacts import pc_read_path, resolve_artifact
 from classical_conditioning.analysis.cs_us_windows import event_windows, grid_edges
 from scripts.paper.figure_03 import delay_pilot_comparison as pilots
 from scripts.paper.figure_03.classify_delay_vigor import digest, read_inputs
@@ -41,8 +43,9 @@ def verified(p, expected):
 
 def frames_for_fish(fish, prov):
     records = prov["sample_sources"][fish] | prov["upstream_grids"][fish]
-    candidates = [(Path(k), h) for k,h in records.items()
-                  if k.endswith("frame_activity_candidates-grid700.parquet") and Path(k).is_file()]
+    candidates = [(path, h) for k, h in records.items()
+                  if k.endswith("frame_activity_candidates-grid700.parquet")
+                  and (path := canonical_pc_reference(k)).is_file()]
     if not candidates:
         return None, None, "bound full frame grid unavailable"
     if len(candidates) != 1:
@@ -150,7 +153,13 @@ def historical(versions, trials, inv, binds):
     main=versions/MAIN
     manifest_path=main/"artifact-manifest.json"
     evidence=Path(__file__).resolve().parents[3]/"records/figure-reviews/figure-03/main-paper-draft-2026-10-16.json"
-    checksum=json.loads(evidence.read_text())["verification"]["artifact_manifest"]["sha256"]
+    binding=json.loads(evidence.read_text())["verification"]["artifact_manifest"]
+    checksum=binding["sha256"]
+    # The October package was archived separately from the other versions.
+    # Never replace an existing, incomplete or changed local copy.
+    if not main.exists():
+        manifest_path=resolve_artifact(binding["path"], expected_sha256=checksum)
+        main=manifest_path.parent
     record=json.loads(verified(manifest_path,checksum).read_text())
     old_inputs=main/"build-inputs.json"
     inputs=json.loads(verified(old_inputs,record["artifacts"]["build-inputs.json"]).read_text())
@@ -324,4 +333,4 @@ if __name__=="__main__":
     for name in ("data","versions","output"):
         parser.add_argument("--"+name,type=Path,required=True)
     args=parser.parse_args()
-    run(args.data,args.versions,args.output)
+    run(canonical_pc_reference(args.data), pc_read_path(args.versions), canonical_pc_reference(args.output))

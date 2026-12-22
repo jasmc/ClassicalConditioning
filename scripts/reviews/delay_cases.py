@@ -6,10 +6,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from scripts.reviews.evidence import Binding, check_graph, require_matches
+from scripts.reviews.evidence import Binding, check_graph, evidence_path, require_matches
 
 
-DATA = Path("F:/Analysis + Paper/Digested Data/paper-behavioral-reanalysis")
+DATA = Path("F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis")
 PINS = {
     "stillness": ("delay-stillness-20261207-v1", "c18d507773692f0ecb3a4f2071f366ae36abcf9a9c36142b54ac029edf25b92a"),
     "vigor": ("delay-interpolated-vigor-20261207-v1", "bef646eded062d2d2f6b3ec55786e91af784c252e32dac97a9587b9d71fbf355"),
@@ -31,7 +31,7 @@ def authenticate(folder, pin):
     gap_record = pin == VALIDATION["vigor"] and "gap-check.py" in outputs
     if not run["inputs"] or not outputs or not (run.get("command") or gap_record):
         raise ValueError("Incomplete execution record")
-    nodes = {key: Binding(Path(key), sha) for key, sha in run["inputs"].items()}
+    nodes = {key: Binding(evidence_path(key), sha) for key, sha in run["inputs"].items()}
     for name, sha in outputs.items():
         nodes[name] = Binding(folder / name, sha, tuple(run["inputs"]))
     require_matches(check_graph(nodes))

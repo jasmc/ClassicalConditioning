@@ -13,6 +13,20 @@ from classical_conditioning.external_artifacts import (
 
 
 class PCWorkingStorageTests(unittest.TestCase):
+    def test_figure_inventory_reports_unmounted_roots_and_deduplicates_aliases(self):
+        from scripts.paper.figure_02.assembly import build
+        (self.home / 'figure-2.md').write_text('inventory fixture')
+        roots = [self.old, self.home, self.home]
+        with patch.object(build, 'relocated_external_directory',
+                          side_effect=[FileNotFoundError('offline'), self.home, self.home]), \
+                patch.object(build, 'joaquim_root', side_effect=FileNotFoundError('offline')):
+            result = build.inventory(roots, self.root / 'out')
+        self.assertEqual([r['status'] for r in result['roots']], ['unavailable', 'complete', 'unavailable'])
+        self.assertEqual(len(result['candidates']), 1)
+        with patch.object(build, 'relocated_external_directory', side_effect=ValueError('bad identity')):
+            with self.assertRaisesRegex(ValueError, 'bad identity'):
+                build.inventory(roots, self.root / 'out')
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -32,7 +46,7 @@ class PCWorkingStorageTests(unittest.TestCase):
         for env in (
             patch.object(pc, 'PC_HOME', self.home), patch.object(pc, 'on_working_pc', return_value=True),
             patch.object(pc, '_volume_guid', return_value=pc.PC_VOLUME_GUID),
-            patch.dict(os.environ, {'CLASSICAL_CONDITIONING_JOAQUIM_ROOT': str(self.old)}),
+            patch('os.environ', dict(os.environ, CLASSICAL_CONDITIONING_JOAQUIM_ROOT=str(self.old))),
         ):
             env.start()
             self.addCleanup(env.stop)
@@ -76,6 +90,28 @@ class PCWorkingStorageTests(unittest.TestCase):
         with self.assertRaises((FileNotFoundError, ValueError)):
             resolve_artifact(self.logical_role + '/' + relative, repo=self.root,
                              expected_sha256='0' * 64)
+
+    def test_renamed_figure_roots_preserve_legacy_reference_routes(self):
+        self.activate(prefixes=[pc.TECHNICAL, pc.OUTPUTS])
+        pointer = self.home / pc.ACTIVATION
+        info = json.loads(pointer.read_bytes())
+        info['figure_roots'] = pc.FIGURE_ROOT_NAMES
+        pointer.write_text(json.dumps(info), encoding='utf-8')
+        shelf = self.home / 'Paper Figures'
+        workspace = self.home / 'Figure Workspace'
+        shelf.mkdir()
+        (workspace / 'figures').mkdir(parents=True)
+        self.assertFalse((self.home / pc.OUTPUTS).exists())
+        self.assertFalse((self.home / pc.TECHNICAL).exists())
+        self.assertEqual(pc.figure_root(pc.OUTPUTS), shelf)
+        self.assertEqual(pc.figure_root(pc.TECHNICAL), workspace)
+        self.assertEqual(pc.enrolled_relative(workspace / 'figures/view.svg').as_posix(),
+                         pc.TECHNICAL + '/figures/view.svg')
+        for ref in (self.logical_role + '/figures', self.home / pc.OUTPUTS / 'figures',
+                    self.home / pc.TECHNICAL / 'figures', workspace / 'figures'):
+            self.assertEqual(relocated_external_directory(ref, repo=self.root), workspace / 'figures')
+        self.assertEqual(pc.pc_destination(shelf / 'all-paper-figures.html'), shelf / 'all-paper-figures.html')
+        self.assertEqual(relocated_external_directory(shelf / 'figures', repo=self.root), shelf / 'figures')
 
     def test_technical_route_preserves_exact_retired_version(self):
         relative = f'{pc.OUTPUTS}/figures/figure-01/view.svg'
@@ -151,6 +187,93 @@ class PCWorkingStorageTests(unittest.TestCase):
                 self.assertEqual(relocated_external_directory(self.logical_role, repo=self.root),
                                  self.home / self.role)
                 (self.home / 'transfer.json').write_text('{}', encoding='utf-8')
+
+    def test_renamed_data_roots_serve_enrolled_and_local_paths(self):
+        data = self.home / 'Processed Data' / 'case' / 'result.json'
+        archived = self.home / 'Archive' / 'case' / 'result.json'
+        for path in (data, archived):
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b'checked')
+        digest = hashlib.sha256(b'checked').hexdigest()
+        archive_key = f'{pc.ARCHIVE}/case/result.json'
+        data_key = f'{pc.DIGESTED}/case/result.json'
+        self.activate(files=[{'relative_path': archive_key, 'bytes': 7, 'sha256': digest}],
+                      existing_pc_files=[{'relative_path': data_key, 'bytes': 7, 'sha256': digest}])
+        pointer = self.home / pc.ACTIVATION
+        info = json.loads(pointer.read_bytes())
+        info['data_roots'] = pc.DATA_ROOT_NAMES
+        pointer.write_text(json.dumps(info), encoding='utf-8')
+        for ref, target in (
+            (pc.LOGICAL_HOME + archive_key, archived),
+            (pc.LOGICAL_HOME + data_key, data),
+            (self.home / archive_key, archived),
+            (self.home / data_key, data),
+            (self.home.parent / data_key, data),
+        ):
+            self.assertEqual(resolve_artifact(ref, repo=self.root, expected_sha256=digest), target)
+        self.assertEqual(pc.canonical_pc_reference(self.home.parent / data_key), data)
+        bindings = {str(self.home / data_key): digest}
+        self.assertEqual(pc.recorded_input_hash(bindings, data), digest)
+        self.assertEqual(bindings, {str(self.home / data_key): digest})
+        with self.assertRaises(ValueError):
+            pc.recorded_input_hash(bindings, data.parent.parent / 'other' / data.name)
+        with self.assertRaises(ValueError):
+            pc.recorded_input_hash({**bindings, str(data): digest}, data)
+        self.assertEqual(pc.data_root(pc.ARCHIVE), archived.parents[1])
+        self.assertFalse((self.home / pc.ARCHIVE).exists())
+
+    def test_pool_reader_preserves_recorded_keys_and_checks_exact_bindings(self):
+        from scripts.paper.figure_03 import delay_score_inputs as scores
+        self.activate()
+        pointer = self.home / pc.ACTIVATION
+        info = json.loads(pointer.read_bytes())
+        info['data_roots'] = pc.DATA_ROOT_NAMES
+        pointer.write_text(json.dumps(info))
+        current = self.home / 'Processed Data' / 'case.csv'
+        former = str(self.home.parent / pc.DIGESTED / current.name)
+        row = dict(recording_id='fish', cs_bins=former)
+        original = dict(cs_one_second_table=former)
+        with patch.object(scores.pool, 'read_fish', return_value=('bins', 'trials', {str(current): 'sha'})) as reader:
+            self.assertEqual(scores.read_pool_tables(row, original, {former: 'sha'}), ('bins', 'trials'))
+            self.assertEqual(reader.call_args.args[0]['cs_bins'], str(current))
+            self.assertEqual(reader.call_args.args[1]['cs_one_second_table'], str(current))
+            self.assertEqual(row['cs_bins'], former)
+            for wrong in ({}, {former: 'other'}, {former: 'sha', str(current): 'sha'}):
+                with self.assertRaisesRegex(ValueError, 'source identities'):
+                    scores.read_pool_tables(row, original, wrong)
+
+    def test_stillness_rejects_missing_stale_and_wrong_generation_before_loading(self):
+        from scripts.paper.figure_03 import delay_stillness as still
+        shard = self.home / 'shard'
+        shard.mkdir()
+        with self.assertRaises(FileNotFoundError):
+            still.observed_inputs(shard)
+        record = shard / 'input-provenance.json'
+        replay = self.home / 'shard-replay.json'
+        record.write_text(json.dumps({'manifest_sha256': 'other-generation'}))
+        replay.write_text(json.dumps({'verified_shard_sha256': still.digest(record)}))
+        with self.assertRaisesRegex(ValueError, 'changed'):
+            still.observed_inputs(shard)
+        with patch.object(still, 'SOURCE_SHA', still.digest(record)), patch.object(still, 'REPLAY_SHA', still.digest(replay)):
+            with self.assertRaisesRegex(ValueError, 'lineage'):
+                still.observed_inputs(shard)
+
+    def test_october_manifest_relocation_does_not_mask_an_altered_local_version(self):
+        from scripts.paper.figure_03 import delay_direct_methods as direct
+        versions = self.home / 'versions'
+        versions.mkdir()
+        missing = versions / direct.MAIN
+        with patch.object(direct, 'resolve_artifact', side_effect=FileNotFoundError('unavailable')) as resolve:
+            with self.assertRaisesRegex(FileNotFoundError, 'unavailable'):
+                direct.historical(versions, None, None, {})
+            self.assertIn(direct.MAIN, resolve.call_args.args[0])
+            self.assertEqual(len(resolve.call_args.kwargs['expected_sha256']), 64)
+            resolve.reset_mock()
+            missing.mkdir()
+            (missing / 'artifact-manifest.json').write_text('{}')
+            with self.assertRaisesRegex(ValueError, 'Digest mismatch'):
+                direct.historical(versions, None, None, {})
+            resolve.assert_not_called()
 
     def test_exact_read_only_dependencies(self):
         relative = f'{pc.ARCHIVE}/support/legend.md'

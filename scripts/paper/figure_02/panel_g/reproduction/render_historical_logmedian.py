@@ -15,7 +15,7 @@ import json
 import os
 import sys
 import argparse
-from classical_conditioning.external_artifacts import resolve_artifact
+from classical_conditioning.external_artifacts import external_output, relocated_external_directory, resolve_artifact
 
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
 os.environ.setdefault('OMP_NUM_THREADS','1')
@@ -196,13 +196,17 @@ def render(summary,tables,dtests,local,out):
 def main():
     global ROOT, SOURCE, PHASE_SOURCE, PANEL_SOURCE
     parser=argparse.ArgumentParser()
-    parser.add_argument('--review-root',type=Path,default=ROOT)
+    parser.add_argument('--review-root',type=Path,help='Directory for a new reproduction output')
     parser.add_argument('--analysis-dir',type=Path,default=SOURCE)
     parser.add_argument('--phase-dir',type=Path,default=PHASE_SOURCE)
     parser.add_argument('--source-panel',type=Path,default=PANEL_SOURCE)
     parser.add_argument('--extraction-dir',type=Path)
     args=parser.parse_args()
-    ROOT, SOURCE, PHASE_SOURCE, PANEL_SOURCE=args.review_root,args.analysis_dir,args.phase_dir,args.source_panel
+    ROOT = (relocated_external_directory(args.review_root, for_write=True)
+            if args.review_root is not None else external_output('figures/figure-02/panel-g/versions'))
+    SOURCE = resolve_artifact(args.analysis_dir / "model-input.parquet").parent
+    PHASE_SOURCE = resolve_artifact(args.phase_dir / "phase-contrasts.csv").parent
+    PANEL_SOURCE = resolve_artifact(args.source_panel)
     out=ROOT/(datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'-delay-logmedian')
     out.mkdir(exist_ok=False); print('OUTPUT_DIRECTORY='+str(out),flush=True)
     if args.extraction_dir:

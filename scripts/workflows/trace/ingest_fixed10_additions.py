@@ -25,9 +25,9 @@ import sys
 import time
 import traceback
 
-PROJECT = Path(r"F:\Digested Data\all10sTrace-full-v1")
-INVENTORY = Path(r"F:\Digested Data\trace10-additions-20261018-inventory.json")
-TRACE3 = Path(r"F:\Digested Data\all3sTrace-full-v1")
+PROJECT = Path(r"F:\Analysis + Paper\Processed Data\all10sTrace-full-v1")
+INVENTORY = Path(r"F:\Analysis + Paper\Processed Data\trace10-additions-20261018-inventory.json")
+TRACE3 = Path(r"F:\Analysis + Paper\Processed Data\all3sTrace-full-v1")
 SUFFIXES = {"camera": "cam.txt", "tracking": "mp tail tracking.txt", "protocol": "stim control.txt"}
 ALIASES = {"10strace": "trace", "10sfixedtrace": "trace", "trace": "trace", "control": "control"}
 

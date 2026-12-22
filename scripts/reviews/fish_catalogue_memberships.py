@@ -13,7 +13,7 @@ import zipfile
 from classical_conditioning.pc_working_storage import PC_VOLUME_GUID, _volume_guid
 
 HOME = Path("F:/Analysis + Paper")
-DATA = HOME / "Digested Data"
+DATA = HOME / "Processed Data"
 CATALOGUE = HOME / "Maintenance/repository-history/2026-12-06-cross-drive-catalogue"
 MK = DATA / "paper-behavioral-reanalysis/mk801-delay-fixed3s-20261206-v1"
 WORKBOOK = Path("outputs/catalog-review-2026-12-02/Historical experiment and fish inventory - corrected 2026-12-02.xlsx")

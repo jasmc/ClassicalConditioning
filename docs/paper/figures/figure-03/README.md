@@ -1,12 +1,14 @@
 # Figure 3: Individual learning representation and validation
 
-**The descriptive A–E presentation is frozen.** [Assembly SVG](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/frozen/figure-03-delay-expression-cs-us-20261216-v01/figure-03-delay-expression-cs-us-20261216-v01.svg>) · [Legend](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/frozen/figure-03-delay-expression-cs-us-20261216-v01/figure-03-delay-expression-cs-us-20261216-v01-legend.md>) · [Scoped state](current-state.json). It uses the 7 December event-window data. Cohort adjudication and the learner method remain open.
+**Treat all Figure 3 material as draft work and retain it.** This includes alternatives, studies, archived packages, and the 16 December descriptive presentation checkpoint and its records. Keep Figure 3 out of cleanup proposals under the current retention decision. Cohort adjudication and the learner method remain open. [Saved checkpoint SVG](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/frozen/figure-03-delay-expression-cs-us-20261216-v01/figure-03-delay-expression-cs-us-20261216-v01.svg>) · [Legend](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/frozen/figure-03-delay-expression-cs-us-20261216-v01/figure-03-delay-expression-cs-us-20261216-v01-legend.md>) · [Scoped state](current-state.json)
+
+[Open the Figure 3 draft shelf](<F:/Analysis + Paper/Paper Figures/figure-03/index.html>) for saved drafts, legends and studies. The [Markdown version legends](learning-notes.md#version-legends) describe the method behind each linked draft.
 
 A–E have a single-path main-paper draft; individual-learning method and validation gates remain open.
 
-The [vigor trajectories](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/studies/learning-performance/delay-interpolated-vigor-20261207-v1/study.html>) interpolate internal gaps in each fish's speed measurements.
+The [vigor trajectories](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/delay-interpolated-vigor-20261207-v1/study.html>) interpolate internal gaps in each fish's speed measurements.
 
-The [stillness analysis](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/studies/learning-performance/delay-stillness-20261207-v1/study.html>) measures how the cue changes the fraction of tracked time spent still.
+The [stillness analysis](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/delay-stillness-20261207-v1/study.html>) measures how the cue changes the fraction of tracked time spent still.
 
 The [trajectory-first Delay experiment](../../../../records/figure-reviews/figure-03/delay-trajectory-band-2026-12-07.md) locates training episodes using an individual-control prediction limit and tests whether measured interruptions can be recovered.
 
@@ -14,16 +16,16 @@ The [Delay learner-method comparison](../../../../records/figure-reviews/figure-
 
 The [Figure 3 learning notes](learning-notes.md) bring together the Delay criteria, February and March classifier history, validation decisions and Figure 4 handoff.
 
-The [Delay expression comparison and all-fish viewer](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/studies/learning-performance/delay-comparison-20261207-v2/study.html>) reports the two exploratory fractions, held-out unpaired controls and timing simulations. The [review record](../../../../records/figure-reviews/figure-03/delay-expression-comparison-2026-12-07.md) binds the study and numerical evidence.
+The [Delay expression comparison and all-fish viewer](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/delay-comparison-20261207-v2/study.html>) reports the two exploratory fractions, held-out unpaired controls and timing simulations. The [review record](../../../../records/figure-reviews/figure-03/delay-expression-comparison-2026-12-07.md) binds the study and numerical evidence.
 The [scoped draft state](current-state.json) selects its SVG, HTML and legend.
 Reproduction and limitations are in the [main-paper draft guide](../../../running-analysis/figure3-main-paper-draft.md).
 
-The [7 December observational Delay draft](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/preview.html>)
-uses the logged CS–US endpoint rule for panels a–e. Open its [fish scores](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/fish.csv>),
-[individual atlas](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/atlas.pdf>),
-[trial margin comparisons](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/margin-summaries.csv>)
+The [7 December observational Delay draft](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/preview.html>)
+uses the logged CS–US endpoint rule for panels a–e. Open its [fish scores](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/fish.csv>),
+[individual atlas](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/atlas.pdf>),
+[trial margin comparisons](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/margin-summaries.csv>)
 or [verification record](../../../../records/figure-reviews/figure-03/delay-event-window-correction-2026-12-07.md).
-The [5 December draft](<F:/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html>)
+The [5 December draft](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html>)
 retains its original windows and matched legend.
 
 Author direction, 2026-10-15: Figure 3 uses only tail bend angular speed

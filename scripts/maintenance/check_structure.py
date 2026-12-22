@@ -17,7 +17,7 @@ import json
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import sys
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 ROOT = _COMMAND_REPOSITORY
 sys.path.insert(0, str(ROOT / 'src'))
@@ -25,6 +25,22 @@ from classical_conditioning.external_artifacts import resolve_artifact, sha256, 
 from classical_conditioning.pc_working_storage import pc_destination
 
 LINK = re.compile(r'(?<!!)\[[^\]]+\]\((<[^>]+>|[^)]+)\)')
+
+
+def link_parts(reference: str) -> tuple[str, str]:
+    """Split before decoding so escaped #, + and % remain filename characters."""
+    if reference.lower().startswith('file:'):
+        url = urlsplit(reference)
+        if url.netloc.lower() not in ('', 'localhost') or not url.path.startswith('/'):
+            raise ValueError('Expected an absolute local file URL')
+        target = unquote(url.path, errors='strict')
+        if re.match(r'^/[a-zA-Z]:/', target):
+            target = target[1:]
+        if target.startswith('//') or '\x00' in target:
+            raise ValueError('Invalid local file path')
+        return target, url.fragment
+    target, _, fragment = reference.partition('#')
+    return unquote(target), fragment
 
 
 def recorded_path(value: str, repo: Path, aliases=(), *, base: Path | None = None) -> Path:
@@ -180,8 +196,11 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
             target = match[1].strip('<>')
             if target.startswith(('http:', 'https:', 'app:', 'codex:', 'mailto:')):
                 continue
-            target, _, fragment = target.partition('#')
-            target = unquote(target)
+            try:
+                target, fragment = link_parts(target)
+            except ValueError as error:
+                issues.append(f'Invalid active link: {key} -> {target} ({error})')
+                continue
             if PureWindowsPath(target).drive:
                 logical = normalized_reference(target, repo)
                 if logical.startswith('/Volumes/JOAQUIM/'):

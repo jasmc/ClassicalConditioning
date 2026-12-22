@@ -9,7 +9,10 @@
       "path": "figures/figure-03/assembly/studies/learning-performance/delay-continuous-movement-20261207-v1/study.md",
       "sha256": "17fef5670f92e701861fa9d5f1358fd180bbc8381ba42b9f6d426e626aadc7c7",
       "role": "continuous bout-vigor and immobility estimates and individual Delay study",
-      "consumers": ["docs/paper/figures/figure-03/README.md", "records/figure-reviews/figure-03/delay-continuous-movement-2026-12-07.md"]
+      "consumers": [
+        "docs/paper/figures/figure-03/README.md",
+        "records/figure-reviews/figure-03/delay-continuous-movement-2026-12-07.md"
+      ]
     },
     {
       "reference": "figures/figure-03/assembly/studies/learning-performance/delay-trajectory-band-20261207-v1/study.md",
@@ -17,7 +20,10 @@
       "path": "figures/figure-03/assembly/studies/learning-performance/delay-trajectory-band-20261207-v1/study.md",
       "sha256": "dfd37b0cd83cda8914b5331317779bd3b4580da34cd4ca57595e49e56f8cf34e",
       "role": "editable exploratory Delay trajectory-first study and individual-fish atlas",
-      "consumers": ["docs/paper/figures/figure-03/README.md", "records/figure-reviews/figure-03/delay-trajectory-band-2026-12-07.md"]
+      "consumers": [
+        "docs/paper/figures/figure-03/README.md",
+        "records/figure-reviews/figure-03/delay-trajectory-band-2026-12-07.md"
+      ]
     },
     {
       "reference": "figures/figure-03/assembly/studies/learning-performance/delay-methods-comparison-20261207-v1/study.md",
@@ -25,7 +31,10 @@
       "path": "figures/figure-03/assembly/studies/learning-performance/delay-methods-comparison-20261207-v1/study.md",
       "sha256": "1ab7a1ea046333b4115843e356474d22205c2b4e129d3e6c54f73ea9f679cdd4",
       "role": "editable Delay classifier comparison with historical replays and control validation",
-      "consumers": ["docs/paper/figures/figure-03/README.md", "records/figure-reviews/figure-03/delay-methods-comparison-2026-12-07.md"]
+      "consumers": [
+        "docs/paper/figures/figure-03/README.md",
+        "records/figure-reviews/figure-03/delay-methods-comparison-2026-12-07.md"
+      ]
     },
     {
       "reference": "docs/paper/figures/figure-03/learning-notes.md",
@@ -33,7 +42,11 @@
       "path": "figures/figure-03/assembly/studies/learning-performance/discussion.md",
       "sha256": "f9b9bcb3eeab58fe32b22915dcb33972eaf27b8a7d312a9a4a93901ba42cf9f0",
       "role": "living Figure 3 learner notes, historical classifier reconstruction and scientific decision agenda",
-      "consumers": ["Plans/IMPLEMENTATION_STEP_INDEX.md", "docs/paper/figures/figure-03/README.md", "docs/running-analysis/individual-learning-interfaces.md"]
+      "consumers": [
+        "Plans/IMPLEMENTATION_STEP_INDEX.md",
+        "docs/paper/figures/figure-03/README.md",
+        "docs/running-analysis/individual-learning-interfaces.md"
+      ]
     },
     {
       "reference": "figures/figure-03/assembly/studies/learning-performance/delay-comparison-20261207-v2/study.md",
@@ -41,7 +54,10 @@
       "path": "figures/figure-03/assembly/studies/learning-performance/delay-comparison-20261207-v2/study.md",
       "sha256": "7d5f2ae4699dfd0a4ecc390d9baae86cfe12bfc3d71f75116dfc815d5511dcf4",
       "role": "editable December Delay learner-candidate comparison",
-      "consumers": ["docs/paper/figures/figure-03/README.md", "records/figure-reviews/figure-03/delay-expression-comparison-2026-12-07.md"]
+      "consumers": [
+        "docs/paper/figures/figure-03/README.md",
+        "records/figure-reviews/figure-03/delay-expression-comparison-2026-12-07.md"
+      ]
     },
     {
       "reference": "records/scientific-evidence/audits/2026-12-04-behavioral-method-decisions.md#100-ms-pilot",
@@ -69,9 +85,9 @@
     },
     {
       "reference": "docs/paper/figures/figure-02/panel-g/analysis-guide.md",
-      "path": "figures/figure-02/panel-g/studies/analysis-guide/study.md",
+      "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/study.md",
       "sha256": "49097862d9f1c6f187c48b0c9b8099ff043975403e8689d1289df1449dd5d0c8",
-      "role": "editable study source",
+      "role": "archived study source",
       "original": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/history/source-migration-2026-10-23/payload/docs/paper/figures/figure-02/panel-g/analysis-guide.md",
       "consumers": [
         "plans/12_STUDY_ARTIFACT_STORAGE.md",
@@ -84,7 +100,8 @@
         "records/repository-history/2026-10-17-organization-reconciliation/starting-state.json",
         "records/figure-reviews/figure-02/g-analysis-guide-20261017.json",
         "docs/paper/figures/review-library.json"
-      ]
+      ],
+      "root": "F:/Analysis + Paper/ClassicalConditioning-Archive"
     },
     {
       "reference": "records/figure-reviews/figure-04/conversation-summary-2026-10-23.md",
@@ -296,9 +313,9 @@
     },
     {
       "reference": "records/scientific-evidence/analyses/figure-02-g-independent/implementation-and-review-2026-10-15.md",
-      "path": "figures/figure-02/panel-g/studies/comparisons/implementation-and-review-2026-10-15.md",
+      "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/comparisons/implementation-and-review-2026-10-15.md",
       "sha256": "a5fc34bc112b3d89c362cafbf8134e2148065698618a22f36df18033491b3683",
-      "role": "editable study source",
+      "role": "archived study source",
       "original": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/history/source-migration-2026-10-23/payload/records/scientific-evidence/analyses/figure-02-g-independent/implementation-and-review-2026-10-15.md",
       "consumers": [
         "plans/03_FIGURE_2_LEARNING_ONSET.md",
@@ -314,13 +331,14 @@
         "records/figure-reviews/figure-03/explanation-guide-2026-10-17.json",
         "docs/running-analysis/figure2-g-independent-review.md",
         "docs/paper/figures/figure-03/individual-fish-display.md"
-      ]
+      ],
+      "root": "F:/Analysis + Paper/ClassicalConditioning-Archive"
     },
     {
       "reference": "records/scientific-evidence/analyses/figure-02-g-independent/review-2026-10-14.md",
-      "path": "figures/figure-02/panel-g/studies/comparisons/review-2026-10-14.md",
+      "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/comparisons/review-2026-10-14.md",
       "sha256": "fd1fbfee25a9baae05b1dd07d2f49423e7ef1c1927184365843a24ffb81e9eca",
-      "role": "editable study source",
+      "role": "archived study source",
       "original": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/history/source-migration-2026-10-23/payload/records/scientific-evidence/analyses/figure-02-g-independent/review-2026-10-14.md",
       "consumers": [
         "scripts/build_figure2_g_analysis_guide.py",
@@ -328,13 +346,14 @@
         "records/repository-history/2026-10-17-organization-reconciliation/script-inventory.json",
         "records/repository-history/2026-10-17-organization-reconciliation/starting-state.json",
         "records/scientific-evidence/analyses/figure-02-g-independent/review-evidence-2026-10-14.json"
-      ]
+      ],
+      "root": "F:/Analysis + Paper/ClassicalConditioning-Archive"
     },
     {
       "reference": "records/scientific-evidence/analyses/figure-02-g-independent/current-G-comparison-2026-10-15.md",
-      "path": "figures/figure-02/panel-g/studies/comparisons/current-G-comparison-2026-10-15.md",
+      "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/comparisons/current-G-comparison-2026-10-15.md",
       "sha256": "1c304e33a59ddb4ee47924f3018989278012587b05d1bf2e2e6b546a186df9c5",
-      "role": "editable study source",
+      "role": "archived study source",
       "original": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/history/source-migration-2026-10-23/payload/records/scientific-evidence/analyses/figure-02-g-independent/current-G-comparison-2026-10-15.md",
       "consumers": [
         "plans/03_FIGURE_2_LEARNING_ONSET.md",
@@ -345,7 +364,8 @@
         "records/repository-history/2026-10-17-organization-reconciliation/starting-state.json",
         "docs/paper/figures/review-library.json",
         "docs/paper/figures/review-library.md"
-      ]
+      ],
+      "root": "F:/Analysis + Paper/ClassicalConditioning-Archive"
     },
     {
       "reference": "docs/paper/figures/figure-03/blup-comparison.md",
@@ -360,14 +380,15 @@
     },
     {
       "reference": "docs/paper/figures/figure-02/statistical-audit.md",
-      "path": "figures/figure-02/panels-g-h-i/studies/statistical-audit/report/study.md",
+      "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panels-g-h-i/studies/statistical-audit/report/study.md",
       "sha256": "9d972b1eac4d54c53b63fc008d7d0d1a43508c2e901a3ce9b2d80361044e60ea",
-      "role": "editable saved-statistics audit and review; no scientific selection",
+      "role": "archived saved-statistics audit and review; no scientific selection",
       "consumers": [
         "docs/paper/figures/figure-02/current-methods.md",
         "docs/paper/figures/review-library.json",
         "scripts/paper/figure_02/panels_g_h_i/audit_saved_statistics.py"
-      ]
+      ],
+      "root": "F:/Analysis + Paper/ClassicalConditioning-Archive"
     },
     {
       "reference": "shared/studies/fish-discarding-review/study.md",

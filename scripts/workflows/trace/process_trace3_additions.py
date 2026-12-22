@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 
-PROJECT = Path(r"F:\Digested Data\all3sTrace-full-v1")
+PROJECT = Path(r"F:\Analysis + Paper\Processed Data\all3sTrace-full-v1")
 PKL_ROOT = Path(r"F:\Results (paper)\2025_3sTrace\Processed data\pkl files\1. Original")
 SUFFIXES = {"camera": "_cam.txt", "tracking": "_mp tail tracking.txt", "protocol": "_stim control.txt"}
 CATCHES = {25, 39, 53, 59}

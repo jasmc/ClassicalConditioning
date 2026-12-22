@@ -19,9 +19,7 @@ def handle(event):
                 'Pass the initiating session ID to background producers. '
                 'For a scientific claim, follow the output-review checklist in '
                 'docs/running-analysis/outputs-and-provenance.md and report the saved evidence. '
-                'Use python -B -m scripts.reviews.evidence review figure2 for the event-window '
-                'presentation or python -B -m scripts.paper.figure_03.learner_pilot for the '
-                'exploratory Delay early-Test comparison. Neither approves a method.'}}
+                'Verify unfamiliar results from their sources. Distinguish evidence from approval.'}}
     if kind not in ('PostToolUse', 'Stop') or os.name != 'nt':
         return {}
     result = json.dumps(event.get('tool_response', ''), ensure_ascii=False)
@@ -34,7 +32,9 @@ def handle(event):
     ledger = pc_destination(PC_HOME / 'Maintenance/chat-artifact-review/receipts.sqlite')
     if not ledger:
         return {}
-    for folder in (EXPORT, STUDY):
+    for folder in (EXPORT, pc_destination(STUDY)):
+        if folder is None:
+            continue
         path = folder / 'manifest.json'
         if not path.is_file():
             continue

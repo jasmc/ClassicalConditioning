@@ -68,7 +68,7 @@ def main(output=None):
     ])
     for panel, loader, project, minimum in [
         ("D", load_delay, pc_read_path("J:/Digested Data/allDelay-full-v1"), 3),
-        ("E", load_trace, Path("F:/Digested Data/all3sTrace-full-v1"), 1),
+        ("E", load_trace, Path("F:/Analysis + Paper/Processed Data/all3sTrace-full-v1"), 1),
     ]:
         outcomes, cohort, cohort_hash, evidence = loader(project)
         assert outcomes.vigor_sample_policy.eq(VIGOR_SAMPLE_POLICY).all()

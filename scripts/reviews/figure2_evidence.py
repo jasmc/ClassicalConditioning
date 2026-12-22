@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from scripts.reviews.evidence import Binding, check_graph, digest, package_nodes
+from scripts.reviews.evidence import Binding, check_graph, digest, evidence_path, package_nodes
 
 ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / "docs/paper/figures/figure-02/current-state.json"
@@ -149,7 +149,7 @@ def ledger_sources(manifest, lock=None):
         binding = lock["numerical_source"]
         if Path(binding["path"]) != ledger or binding["sha256"] != inputs[str(ledger)]:
             raise ValueError("Presentation and numerical source disagree")
-    run = authenticated(ledger, inputs[str(ledger)])
+    run = authenticated(evidence_path(ledger) if lock is not None else ledger, inputs[str(ledger)])
     if (run["version"] != "cs-us-event-windows-20261207-v1" or not run["command"]
             or run["files"][windows.name] != inputs[str(windows)]
             or inputs[str(parent)] != PARENT_LOCK_SHA256
@@ -178,7 +178,7 @@ def verify_candidate(folder, manifest):
 
 def assess(out, operation, changed, measure):
     pointer = json.loads(STATE.read_bytes())["presentation_lock"]
-    lockfile = Path(pointer["path"])
+    lockfile = evidence_path(pointer["path"])
     folder = lockfile.parent
     lock = authenticated(lockfile, pointer["sha256"])
     members = lock["files_relative_to_package"]
@@ -190,9 +190,14 @@ def assess(out, operation, changed, measure):
         if members[name]["sha256"] != nodes[name].sha256:
             raise ValueError(f"Lock disagrees with producer: {name}")
     inputs = manifest["inputs_and_sources"]
+    # Resolve only the review graph. Publication still checks literal candidate paths.
+    for key in inputs:
+        nodes[key] = Binding(evidence_path(key), inputs[key])
     parent, windows = ledger_sources(manifest, lock)
-    old = authenticated(parent, inputs[str(parent)])["files_relative_to_package"]
-    source = parent.parent / "fish-trials.parquet"
+    windows = nodes[str(windows)].path
+    parent_file = nodes[str(parent)].path
+    old = authenticated(parent_file, inputs[str(parent)])["files_relative_to_package"]
+    source = parent_file.parent / "fish-trials.parquet"
     nodes["parent-trials"] = Binding(source, old[source.name]["sha256"], (str(parent),))
     for sub in ASSAYS.values():
         key = sub + "/fish-blocks.csv"

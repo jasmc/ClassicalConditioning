@@ -16,13 +16,14 @@ import numpy as np
 import pandas as pd
 from scipy.interpolate import PchipInterpolator
 
+from classical_conditioning.external_artifacts import relocated_external_directory
+from classical_conditioning.pc_working_storage import LOGICAL_HOME, TECHNICAL, canonical_pc_reference, DIGESTED, data_root
 from classical_conditioning.figures.theme import apply_theme
 
 
-ROOT = Path("F:/Analysis + Paper")
 NAME = "delay-interpolated-vigor-20261207-v1"
-RUN = ROOT / "Digested Data/paper-behavioral-reanalysis" / NAME
-STUDY = ROOT / "ClassicalConditioning Outputs/figures/figure-03/assembly/studies/learning-performance" / NAME
+RUN = data_root(DIGESTED) / "paper-behavioral-reanalysis" / NAME
+STUDY = Path(LOGICAL_HOME) / TECHNICAL / "figures/figure-03/assembly/studies/learning-performance" / NAME
 ARMS = {"Delay": ("Paired Delay", "#006e60"), "Control": ("Unpaired", "#9d4418")}
 STAGES = [(5, 14), (15, 15), (16, 64), (65, 69), (70, 94)]
 EXAMPLE = "20221115_10"
@@ -237,7 +238,7 @@ if __name__ == "__main__":
     parser.add_argument("--run", type=Path, default=RUN)
     parser.add_argument("--out", type=Path, default=STUDY)
     args = parser.parse_args()
-    from classical_conditioning.external_artifacts import relocated_external_directory
+    args.run = canonical_pc_reference(args.run)
 
     args.out = relocated_external_directory(args.out, for_write=True)
     if args.out.exists():

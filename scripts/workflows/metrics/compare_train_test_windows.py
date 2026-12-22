@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 
-ROOT = Path(r"F:\Digested Data\allDelay-full-v1\Processed data")
+ROOT = Path(r"F:\Analysis + Paper\Processed Data\allDelay-full-v1\Processed data")
 
 METRICS = {
     "tail_length_weighted_angular_l1": "Weighted angular L1",

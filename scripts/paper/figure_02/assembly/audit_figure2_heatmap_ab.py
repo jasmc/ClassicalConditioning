@@ -112,7 +112,7 @@ def main():
                 'median_abs_quantiles':np.quantile(absmed,[.025,.5,.975]).tolist()})
     report['matched_size_B_subsets']=resampling
     # Original versus verified additions; source plan is an intake history, not a new selection.
-    additions=Path('F:/Digested Data/all3sTrace-full-v1/Metadata/trace3-additions-20261018-verified-run-plan.json')
+    additions=Path('F:/Analysis + Paper/Processed Data/all3sTrace-full-v1/Metadata/trace3-additions-20261018-verified-run-plan.json')
     history=load(additions);added={r['recording_id'] for r in history['selected']};report['addition_plan']=ref(additions)
     subgroup=[]
     for panel,data in all_data.items():

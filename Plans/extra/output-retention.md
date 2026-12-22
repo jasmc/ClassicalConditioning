@@ -2,7 +2,7 @@
 
 13 December 2026 · Review only. No deletion authorized.
 
-[Inventory and decision files](<F:/Analysis + Paper/Maintenance/repository-history/2026-12-12-output-retention-review>) cover ClassicalConditioning Outputs on F. The 12 December scan found 22,575 files totalling 25,309,147,157 logical bytes. It reused 22,450 baseline hashes where identity, size and modification time matched, and freshly hashed 125 files. Rehash before action. Free space depends on allocation and recovery copies.
+[Inventory and decision files](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Maintenance%20Records/repository-history/2026-12-12-output-retention-review>) cover ClassicalConditioning Outputs on F. The 12 December scan found 22,575 files totalling 25,309,147,157 logical bytes. It reused 22,450 baseline hashes where identity, size and modification time matched, and freshly hashed 125 files. Rehash before action. Free space depends on allocation and recovery copies.
 
 ## Decide by group
 

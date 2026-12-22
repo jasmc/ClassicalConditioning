@@ -6,6 +6,8 @@ _COMMAND_REPOSITORY = next(p for p in _CommandPath(__file__).resolve().parents
                            if (p / "pyproject.toml").is_file() and (p / "src/classical_conditioning").is_dir())
 _command_sys.path[:0] = [str(_COMMAND_REPOSITORY), str(_COMMAND_REPOSITORY / "src")]
 
+from classical_conditioning.external_artifacts import external_output, resolve_artifact
+
 from datetime import datetime, timezone
 from pathlib import Path
 import hashlib
@@ -56,16 +58,17 @@ def trial_tests(result, data):
 
 
 def main():
-    out = ROOT / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '-delay-lmm-audit')
+    source = resolve_artifact(SOURCE / "model-input.parquet").parent
+    out = external_output('figures/figure-02/panel-g/versions') / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '-delay-lmm-audit')
     out.mkdir(exist_ok=False)
     print('AUDIT_DIRECTORY='+str(out), flush=True)
-    side = json.loads((SOURCE/'Fig2_PanelG_delay_legacy_LME_bootstrap5000.figure.json').read_text())
+    side = json.loads((source/'Fig2_PanelG_delay_legacy_LME_bootstrap5000.figure.json').read_text())
     for item in side['outputs']:
-        assert sha(item['path']) == item['sha256'], item['path']
-    data = pd.read_parquet(SOURCE/'model-input.parquet')
-    original = pd.read_csv(SOURCE/'all-fit-diagnostics.csv')
-    oldtrials = pd.read_csv(SOURCE/'trial-tests-FDR.csv')
-    spec = json.loads((SOURCE/'prespecified-review-config.json').read_text())
+        resolve_artifact(item['path'], expected_sha256=item['sha256'])
+    data = pd.read_parquet(source/'model-input.parquet')
+    original = pd.read_csv(source/'all-fit-diagnostics.csv')
+    oldtrials = pd.read_csv(source/'trial-tests-FDR.csv')
+    spec = json.loads((source/'prespecified-review-config.json').read_text())
     assert len(data)==4811 and data.fish_id.nunique()==57
     np.testing.assert_allclose(data.log_response, np.log(data.conditional_intensity))
     np.testing.assert_allclose(data.log_baseline, np.log(data.baseline_conditional_intensity))
@@ -91,7 +94,7 @@ def main():
             correct, singular_hessian = model.hessian(result.params_object)
             wrong, _ = model.hessian(result.params)
             eigen = np.linalg.eigvalsh((correct+correct.T)/2)
-            old = pd.read_csv(SOURCE/(name+'-coefficients.csv')).set_index('term')
+            old = pd.read_csv(source/(name+'-coefficients.csv')).set_index('term')
             diff = np.max(abs(result.fe_params-old.loc[names,'estimate']))
             residual = np.asarray(result.resid)
             row = dict(model=name, observations=len(sub), fish=sub.fish_key.nunique(),
@@ -130,7 +133,7 @@ def main():
                     pre_average_estimate=float(table.estimate.iloc[:10].mean()),
                     pre_significant=int((table.p_fdr.iloc[:10]<.05).sum())))
                 if name=='longitudinal-model':
-                    np.testing.assert_allclose(matrix,np.load(SOURCE/'trial-contrast-matrix.npy'),atol=1e-12)
+                    np.testing.assert_allclose(matrix,np.load(source/'trial-contrast-matrix.npy'),atol=1e-12)
                     np.testing.assert_allclose(table.estimate,oldtrials.learning_contrast,atol=1e-10)
                     np.testing.assert_allclose(table.se,oldtrials.standard_error,atol=1e-10)
                     np.testing.assert_allclose(table.p_fdr,oldtrials.p_fdr,atol=1e-8)
@@ -143,7 +146,7 @@ def main():
     local=pd.DataFrame(local_rows)
     for label in ['mean','slope']:
         local[label+'_p_fdr']=multipletests(local[label+'_p_raw'],method='fdr_bh')[1]
-    oldlocal=pd.read_csv(SOURCE/'MR-local-block-tests.csv')
+    oldlocal=pd.read_csv(source/'MR-local-block-tests.csv')
     for col in ['mean_estimate','slope_estimate','mean_p_raw','slope_p_raw','mean_p_fdr','slope_p_fdr']:
         np.testing.assert_allclose(local[col],oldlocal[col],atol=1e-8)
     local.to_csv(out/'MR-independent-recalculation.csv',index=False)
@@ -152,11 +155,11 @@ def main():
     joint=float(beta@np.linalg.solve(cov,beta))
     d_raw=2*norm.sf(abs(block.fe_params.loc[terms]/block.bse_fe.loc[terms]))
     d_holm=multipletests(d_raw,method='holm')[1]
-    oldd=pd.read_csv(SOURCE/'D-interaction-tests.csv')
+    oldd=pd.read_csv(source/'D-interaction-tests.csv')
     np.testing.assert_allclose(d_holm,oldd.p_holm,atol=1e-8)
-    joint_old=pd.read_csv(SOURCE/'joint-interaction-test.csv').iloc[0]
+    joint_old=pd.read_csv(source/'joint-interaction-test.csv').iloc[0]
     np.testing.assert_allclose(joint,joint_old.wald_chi_square,atol=1e-8)
-    influence=pd.read_csv(SOURCE/'leave-one-fish-out.csv')
+    influence=pd.read_csv(source/'leave-one-fish-out.csv')
     report={'source':str(SOURCE),'model_count':len(rows),'all_coefficients_reproduced':True,
             'D_M_R_trial_algebra_and_multiplicity_reproduced':True,
             'joint_wald':joint,'joint_p':float(chi2.sf(joint,8)),
@@ -168,7 +171,7 @@ def main():
     (out/'audit-summary.json').write_text(json.dumps(report,indent=2)+'\n')
     (out/'audit-script.py').write_bytes(Path(__file__).read_bytes())
     (out/'learning-onset-script.py').write_bytes(Path('src/classical_conditioning/analysis/inference/learning_onset.py').read_bytes())
-    manifest={'source_sidecar':{'path':str(SOURCE/'Fig2_PanelG_delay_legacy_LME_bootstrap5000.figure.json'),'sha256':sha(SOURCE/'Fig2_PanelG_delay_legacy_LME_bootstrap5000.figure.json')},
+    manifest={'source_sidecar':{'path':str(source/'Fig2_PanelG_delay_legacy_LME_bootstrap5000.figure.json'),'sha256':sha(source/'Fig2_PanelG_delay_legacy_LME_bootstrap5000.figure.json')},
               'outputs':[{'path':str(p),'sha256':sha(p)} for p in sorted(out.iterdir()) if p.is_file()]}
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print(json.dumps(report,indent=2),flush=True)

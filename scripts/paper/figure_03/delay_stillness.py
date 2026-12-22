@@ -10,11 +10,11 @@ from tempfile import TemporaryDirectory
 import numpy as np
 import pandas as pd
 
+from classical_conditioning.pc_working_storage import DIGESTED, data_root, canonical_pc_reference
 from classical_conditioning.analysis.cs_us_windows import event_windows, grid_edges
 
 
-ROOT = Path("F:/Analysis + Paper")
-DATA = ROOT / "Digested Data/paper-behavioral-reanalysis"
+DATA = data_root(DIGESTED) / "paper-behavioral-reanalysis"
 RUN = DATA / "delay-stillness-20261207-v1"
 SHARD = DATA / "delay-cs-us-event-window-shard-20261207-v1"
 SOURCE_SHA = "5ea92eb65c440aae0397282bd526393d220af62441a8db5b681ba1d18b1de767"
@@ -154,4 +154,4 @@ if __name__ == "__main__":
     parser.add_argument("--shard", type=Path, default=SHARD)
     parser.add_argument("--output", type=Path, default=RUN)
     args = parser.parse_args()
-    run(args.shard, args.output)
+    run(canonical_pc_reference(args.shard), canonical_pc_reference(args.output))

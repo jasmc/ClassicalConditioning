@@ -39,6 +39,9 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [maintenance/archive.py](maintenance/archive.py) | Audit repository content and transfer payloads only after JOAQUIM verification. |
 | [maintenance/audit_preprocessing.py](maintenance/audit_preprocessing.py) | Read-only preprocessing evidence; writes only a new audit directory. |
 | [maintenance/check_structure.py](maintenance/check_structure.py) | Read-only ownership, active-link, relocation and evidence checks. |
+| [maintenance/stage_figure_library_cutover.py](maintenance/stage_figure_library_cutover.py) | Historical cutover. Verify the copied technical tree and stage its enrollment. |
+| [maintenance/rehearse_figure_library_cutover.py](maintenance/rehearse_figure_library_cutover.py) | Historical cutover. Rehearse activation with the staged enrollment. |
+| [maintenance/publish_figure_library_cutover.py](maintenance/publish_figure_library_cutover.py) | Historical cutover. Publish the verified library activation. |
 
 ## Paper
 
@@ -129,6 +132,7 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [paper/shared/reconcile_saved_draft.py](paper/shared/reconcile_saved_draft.py) | Reconcile authenticated saved artwork, caption and scoped state through existing guards; preserve SVG/HTML and frozen selections. |
 | [paper/shared/register_axes.py](paper/shared/register_axes.py) | Extend existing draft registries with explicit axis identities; never edit SVGs. |
 | [paper/shared/stage_annotations.py](paper/shared/stage_annotations.py) | Stage author-requested legend/heading semantics on measured axis candidates. |
+| [paper/shared/build_frozen_explorer.py](paper/shared/build_frozen_explorer.py) | Stage the Explorer library and offline packet from exact freeze releases. |
 | [paper/shared/stage_nature.py](paper/shared/stage_nature.py) | Stage and guard the selected main-paper SVG presentation migration. |
 | [paper/shared/strengthen_heatmap_cs_guides.py](paper/shared/strengthen_heatmap_cs_guides.py) | Retained dated Figure 1/2 CS-guide presentation recipe with fixed 2026-10-31 destinations. `prepare` stages candidates; publication requires matching visual-review evidence and updates scoped states. Preserve existing versions; not a general styling command. |
 | [paper/shared/style_nature_presentation.cjs](paper/shared/style_nature_presentation.cjs) | Explicit profile-bound candidate styling; counterpart verify_nature_presentation.cjs verifies saved artwork |
@@ -143,6 +147,7 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 
 | Command | Scope |
 |---|---|
+| [reviews/browser_links.py](reviews/browser_links.py) | Read-only checks of published viewer links and version references. |
 | [reviews/library.py](reviews/library.py) | Check review links and publish a portable SSD reading library without rewriting existing reviews or scientific state. |
 
 ## Workflows
@@ -254,7 +259,7 @@ its recorded identity. They read historical outputs under the October methods.
 The 10sTrace command reports the historical starting SVG separately from saved
 numerical and render inputs. On this Windows PC, write operations in these
 commands and the 10sTrace calculation command require `--output-dir` under
-`F:/Analysis + Paper/ClassicalConditioning Outputs`. Start an independent
+`F:/Analysis + Paper/Paper Figures/Workspace/Figures`. Start an independent
 candidate directory for a render or assembly. Current analyses follow the
 [December processed-data decision](../docs/paper/decisions.md#valid-processed-data-for-current-analyses--6-december-2026).
 

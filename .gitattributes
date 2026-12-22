@@ -1,5 +1,6 @@
 # Exact bytes for protection inventories and authenticated repository inputs.
 "/.gitattributes" -text
+"/scripts/workflows/metrics/pool_delay_observations.py" -text
 "/records/figure-history/shared/contracts/2026-10-31/configs/paper-figures/figure-elements.json" -text
 "/records/figure-history/shared/contracts/2026-10-31/configs/paper-figures/nature-main.json" -text
 "/records/figure-history/shared/contracts/2026-10-31/configs/paper-figures/layout-frames.json" -text

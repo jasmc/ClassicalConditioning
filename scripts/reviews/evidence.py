@@ -13,6 +13,14 @@ class Binding:
     needs: tuple[str, ...] = ()
 
 
+def evidence_path(recorded):
+    """Resolve enrolled PC moves for reading only. Keep manifest keys and hashes intact."""
+    from classical_conditioning.external_artifacts import pc_read_path
+    from classical_conditioning.pc_working_storage import canonical_pc_reference, on_working_pc
+    path = Path(recorded)
+    return pc_read_path(canonical_pc_reference(path)) if on_working_pc() else path
+
+
 def digest(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
@@ -126,7 +134,7 @@ def main():
                 result.update(thresholds=pilot["thresholds"], threshold_switches=pilot["threshold_switches"])
         elif args.scope == "cohort":
             from scripts.reviews.check_figure2_cohort_claim import PACKAGE, REVIEW, ROOT, check
-            report = check(REVIEW, ROOT.parent / PACKAGE)
+            report = check(REVIEW, evidence_path(ROOT.parent / PACKAGE))
             result.update(report, computation=report["status"], integrity="roster and dispositions matched")
         else:
             from scripts.reviews.figure2_evidence import assess

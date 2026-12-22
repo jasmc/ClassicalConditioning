@@ -14,10 +14,12 @@ from html import escape
 from pathlib import Path
 from uuid import uuid4
 
+from classical_conditioning.pc_working_storage import canonical_pc_reference
+
 
 QUEUE_SHA = "f6228bef920465f5ce302d85a540050b2b86367f9945e4e9622e9aa607a6fd63"
-QUEUE = Path("F:/Digested Data/behavioral-reanalysis-review-20261204/training-first-20261205")
-GEN = Path("F:/Digested Data/paper-behavioral-reanalysis")
+QUEUE = Path("F:/Analysis + Paper/Processed Data/behavioral-reanalysis-review-20261204/training-first-20261205")
+GEN = Path("F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis")
 DEFAULT_OUTPUT = GEN / "cohort-observation-review-20261205-v1"
 PHASE_SHA = "a2cfbbed54e13680b7b0bbb17cc15f1cfaafe11f53580a1fa77bdfa9486d14ae"
 
@@ -27,7 +29,7 @@ def csv_rows(data):
 
 
 def checked(path, expected):
-    data = path.read_bytes()
+    data = canonical_pc_reference(path).read_bytes()
     if hashlib.sha256(data).hexdigest() != expected:
         raise ValueError(f"Evidence identity changed: {path}")
     return data
@@ -428,7 +430,7 @@ def write_report(rows, output, current):
                              ("receipt", "Receipt")):
             path = Path(r[field])
             if r[field] and path.is_absolute():
-                evidence.append(f'<a href="{escape(path.as_uri(), quote=True)}">{label}</a>')
+                evidence.append(f'<a href="{escape(canonical_pc_reference(path).as_uri(), quote=True)}">{label}</a>')
         measured = "yes" if r["status"] == "checks complete, flagged" else "no"
         items.append(f'<details data-measured="{measured}"><summary>{escape(r["recording_id"])} · {escape(r["assignments"])}</summary>'
                      f'<p>{escape(r["review_reason"])}</p><p>{escape(r["status"])}. '

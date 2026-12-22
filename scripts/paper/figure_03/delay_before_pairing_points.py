@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 import pandas as pd
 
+from classical_conditioning.pc_working_storage import recorded_input_hash
 from classical_conditioning.analysis.cs_us_windows import event_windows, grid_edges
 from scripts.paper.figure_03.delay_trajectory_bands import DATA, NAME, digest
 
@@ -19,7 +20,8 @@ def build():
     for file in ("fish.csv","points.csv"):
         assert digest(out/file)==manifest["files"][file]
     trial_file = DATA/"delay-cs-us-event-window-shard-20261207-v1/trials.parquet"
-    assert digest(trial_file)==manifest["inputs"][str(trial_file)]
+    if digest(trial_file) != recorded_input_hash(manifest["inputs"], trial_file):
+        raise ValueError("Trial ledger differs from the trajectory input")
     index = ["fish","trial"]
     points = pd.read_csv(out/"points.csv").set_index(index)
     keys = points.index[points.reason.eq("before prior pairing/opportunity")]

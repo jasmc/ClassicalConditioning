@@ -88,7 +88,7 @@ def prepare(out):
     frozen_record = next(r for r in records if r["path"].endswith("\\fish-logmedian-differences.parquet"))
     # A byte-identical replica is selected by hash, not by directory date.
     replica = MOUNT / 'ClassicalConditioning Outputs/figures/figure-02/panels-g-h-i/versions/row3-trial-ratio-review/20261009T145647405899Z-delay-logmedian/fish-logmedian-differences.parquet'
-    authenticate(replica, frozen_record["sha256"])
+    replica = resolve_artifact(replica, expected_sha256=frozen_record['sha256'])
     frozen_values = pd.read_parquet(replica)
     inventory = build_recording_inventory(MOUNT / "Raw Data/allDelay", hash_files=False,
                                           inspect_tracking_headers=True)
