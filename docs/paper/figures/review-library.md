@@ -2,7 +2,7 @@
 
 The [Delay inventory publication pilot](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Shared%20Studies/studies/delay-inventory-publication-20261206-v1/study.html>) opens the offline study. Its editable Markdown and publication manifest are linked at the foot of the page. The [companion numerical export](<F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis/delay-inventory-export-20261206-v1/status-counts.csv>) reports recording counts by processing status for the pinned inventory.
 
-Open [the review library](<../../../../Paper Figures/Workspace/START-HERE.html>)
+Open [the review library](<../../../../START-HERE.html#workspace-catalogue>)
 or its [Markdown index](<../../../../Paper Figures/Workspace/REVIEW-LIBRARY.md>).
 The **Current panels** links on the landing page open Figures 1–4. Each panel row
 links the selected artwork and its matching legend, the accepted scientific
@@ -66,20 +66,20 @@ navigation refresh or artwork regeneration.
 Storage and revision ownership follow [the artifact policy](../../project-maintenance/review-artifacts.md).
 
 <a id="figure-2-g"></a>
-Figure 2 G: [guide and alternatives](<../../../../Paper Figures/Workspace/START-HERE.html#figure-2-g>).
+Figure 2 G: [guide and alternatives](<../../../../START-HERE.html#workspace-guide-figure-2-g>).
 
 <a id="figure-2-h"></a>
-Figure 2 H: [sources and alternatives](<../../../../Paper Figures/Workspace/START-HERE.html#figure-2-h>).
+Figure 2 H: [sources and alternatives](<../../../../START-HERE.html#workspace-guide-figure-2-h>).
 
 <a id="figure-2-i"></a>
-Figure 2 I: [sources and alternatives](<../../../../Paper Figures/Workspace/START-HERE.html#figure-2-i>).
+Figure 2 I: [sources and alternatives](<../../../../START-HERE.html#workspace-guide-figure-2-i>).
 
 <a id="figure-3"></a>
 Open the [Delay learner-candidate comparison and all-fish viewer](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/delay-comparison-20261207-v2/study.html>) for the early-Test and training-corroborated fractions.
 
 Figure 3: [7 December Delay event-window draft](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/preview.html>),
 [5 December Delay draft](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html>)
-and [retained explanations and discussions](<../../../../Paper Figures/Workspace/START-HERE.html#figure-3>).
+and [retained explanations and discussions](<../../../../START-HERE.html#workspace-guide-figure-3>).
 
 <a id="figure-4"></a>
-Figure 4: [discussion and approaches](<../../../../Paper Figures/Workspace/START-HERE.html#figure-4>).
+Figure 4: [discussion and approaches](<../../../../START-HERE.html#workspace-guide-figure-4>).

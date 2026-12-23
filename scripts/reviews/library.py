@@ -182,7 +182,10 @@ def build(catalogue, output_root, archive_root=ARCHIVE, repo=ROOT):
     report = check(catalogue, repo, output_root, archive_root, external=True)
     if report["issues"]:
         raise ValueError("\n".join(report["issues"]))
-    index = output_root / "START-HERE.html"
+    from scripts.reviews.figure_shelf import landing_path, publish_landing
+    index = landing_path(output_root)
+    consolidated = index != output_root / "START-HERE.html"
+    consolidated = index.resolve() != (output_root / "START-HERE.html").resolve()
     markdown_index = output_root / "REVIEW-LIBRARY.md"
     control = output_root/browser_path(output_root,"review-library/catalogue-publication.json")
     before = index.read_bytes() if index.exists() else None
@@ -206,16 +209,18 @@ def build(catalogue, output_root, archive_root=ARCHIVE, repo=ROOT):
                     and path.name not in {"START-HERE.html", "REVIEW-LIBRARY.md"}):
                 inventory.append({"storage": storage, "path": rel.as_posix()})
     fingerprint = digest(packed({"catalogue": catalogue, "sources": identities,
-                                "inventory": inventory}))[:16]
+                                "inventory": inventory, **({"master_landing": True} if index != output_root / "START-HERE.html" else {})}))[:16]
     relative = browser_path(output_root, "review-library/") + fingerprint
     destination = output_root / relative
     files = {"catalogue.json": packed(catalogue)}
     roots = {"repo": repo, "outputs": output_root, "archive": archive_root}
     cards = []
+    landing_from_snapshot = quote(Path(os.path.relpath(index, destination)).as_posix(), safe="/.")
+    landing_from_outputs = quote(Path(os.path.relpath(index, output_root)).as_posix(), safe="/.")
     markdown = ["# Review library", "", catalogue["purpose"], "",
-                "Open [START-HERE.html](../../START-HERE.html) for the main reading page.", ""]
+                f"Open [START-HERE.html]({landing_from_snapshot}) for the main reading page.", ""]
     stable_markdown = ["# Review library", "", catalogue["purpose"], "",
-        "[Searchable HTML index](START-HERE.html). Reading navigation does not select science or artwork.", ""]
+        f"[Searchable HTML index]({landing_from_outputs}). Reading navigation does not select science or artwork.", ""]
     for group in catalogue["groups"]:
         entries = []
         markdown.extend(["## " + group["title"], "", group["context"], ""])
@@ -231,7 +236,7 @@ def build(catalogue, output_root, archive_root=ARCHIVE, repo=ROOT):
                 snapshot = "reading/" + ("" if entry["storage"] == "repo" else entry["storage"] + "/") + entry["path"]
                 files[snapshot] = raw
                 href = relative + "/" + snapshot
-                if source.suffix == ".md":
+                if source.suffix == ".md" and not consolidated:
                     viewer = snapshot + ".html"
                     back = quote(os.path.relpath(index, (destination / viewer).parent), safe="/.")
                     files[viewer] = page(entry["title"], f"<p><a href='{back}'>Back to review library</a></p>"
@@ -250,21 +255,26 @@ def build(catalogue, output_root, archive_root=ARCHIVE, repo=ROOT):
                 f"<small>{html.escape(entry['path'])}{extra}</small></article>")
         cards.append(f"<section id='{html.escape(group['id'])}'><h2>{html.escape(group['title'])}</h2><p>{html.escape(group['context'])}</p>{''.join(entries)}</section>")
     files["README.md"] = ("\n".join(markdown) + "\n").encode()
-    all_links = []
-    for item in inventory:
-        source = contained(roots[item["storage"]], item["path"])
-        link = quote(os.path.relpath(source, destination), safe="/.")
-        role = "Archive" if item["storage"] == "archive" else "Saved output"
-        if any(part in Path(item['path']).parts for part in ('sources', 'code-snapshot')):
-            role += ' · source snapshot'
-        if any(token in item["path"].lower() for token in ("/history/", "previous-selected", "preview", "-qa", "render-history")):
-            role += " · history/QA"
-        all_links.append(f"<article data-search><span class='status'>{role}</span>"
-                         f"<a href='{link}'>{html.escape(item['path'])}</a></article>")
-    files["ALL-REVIEWS.html"] = page("All saved reviews", f"<h1>All saved HTML and Markdown reviews</h1><p><a href='../../START-HERE.html'>Back to curated review library</a></p>"
-        "<p>This file inventory includes older reviews, source copies and QA. Its order does not select a current result.</p>"
-        "<label>Filter paths <input id='search' type='search'></label>" + "".join(all_links)
-        + "<script>document.querySelector('#search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('[data-search]').forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(q))})</script>")
+    if consolidated:
+        files["inventory.json"] = packed(inventory)
+        inventory_href = "inventory.json"
+    else:
+        inventory_href = "ALL-REVIEWS.html"
+        all_links = []
+        for item in inventory:
+            source = contained(roots[item["storage"]], item["path"])
+            link = quote(os.path.relpath(source, destination), safe="/.")
+            role = "Archive" if item["storage"] == "archive" else "Saved output"
+            if any(part in Path(item['path']).parts for part in ('sources', 'code-snapshot')):
+                role += ' · source snapshot'
+            if any(token in item["path"].lower() for token in ("/history/", "previous-selected", "preview", "-qa", "render-history")):
+                role += " · history/QA"
+            all_links.append(f"<article data-search><span class='status'>{role}</span>"
+                             f"<a href='{link}'>{html.escape(item['path'])}</a></article>")
+        files["ALL-REVIEWS.html"] = page("All saved reviews", f"<h1>All saved HTML and Markdown reviews</h1><p><a href='{landing_from_snapshot}'>Back to curated review library</a></p>"
+            "<p>This file inventory includes older reviews, source copies and QA. Its order does not select a current result.</p>"
+            "<label>Filter paths <input id='search' type='search'></label>" + "".join(all_links)
+            + "<script>document.querySelector('#search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('[data-search]').forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(q))})</script>")
     manifest = {"catalogue_sha256": digest(packed(catalogue)), "source_identities": report["checked"],
                 "files": [{"path": key, "sha256": digest(raw)} for key, raw in sorted(files.items())]}
     files["manifest.json"] = packed(manifest)
@@ -285,9 +295,9 @@ def build(catalogue, output_root, archive_root=ARCHIVE, repo=ROOT):
     content = (f"<h1>Classical Conditioning<br>Review library</h1><p>{html.escape(catalogue['purpose'])}</p>"
         f"<p>Reviewed {html.escape(catalogue['reviewed'])}. These are reading links. Accepted science and selected artwork remain in repository selection/state records.</p>"
         f"<nav>{navigation}</nav><p><label>Find a topic or approach <input id='search' type='search' placeholder='e.g. GAMM, 10sTrace, model'></label></p>"
-        f"<p><a href='REVIEW-LIBRARY.md'>Markdown index</a> · <a href='{relative}/manifest.json'>Source identities</a> · <a href='{relative}/ALL-REVIEWS.html'>All saved HTML and Markdown reviews</a></p>"
+        f"<p><a href='REVIEW-LIBRARY.md'>Markdown index</a> · <a href='{relative}/manifest.json'>Source identities</a> · <a href='{relative}/{inventory_href}'>Saved file inventory</a></p>"
         + "".join(cards) + "<script>document.querySelector('#search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('[data-search]').forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(q))})</script>")
-    result = page("Classical Conditioning — Review library", content)
+    result = publish_landing(output_root, page("Classical Conditioning — Review library", content), before)
     markdown_result = ("\n".join(stable_markdown) + "\n").encode()
     if (index.read_bytes() if index.exists() else None) != before:
         raise ValueError("Navigation edited during build; completed snapshot preserved, pointer unchanged")

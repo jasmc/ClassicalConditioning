@@ -4155,8 +4155,8 @@
     },
     {
       "sha256": "4c1781f4db5ef60b564b3a33ef3f124d09392e93d0fa3b3f65f5f926ea941539",
-      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Maintenance/repository-history/2026-10-28-folder-audit-implementation/source-originals",
-      "relative_path": "payload/configs/README.md",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/source-snapshots/2026-10-18/configs",
+      "relative_path": "README.md",
       "references": [
         "configs/README.md",
         "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/configs/README.md",
@@ -4199,8 +4199,8 @@
     },
     {
       "sha256": "0e3695cece15797cb9efdc40957bf0e9f985bc0f934e64685b5064cea6f8a89d",
-      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Maintenance/repository-history/2026-10-28-folder-audit-implementation/source-originals",
-      "relative_path": "payload/docs/running-analysis/learning-models.md",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/source-snapshots/2026-10-18/docs/running-analysis",
+      "relative_path": "learning-models.md",
       "references": [
         "docs/running-analysis/learning-models.md",
         "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/docs/running-analysis/learning-models.md",
@@ -4243,8 +4243,8 @@
     },
     {
       "sha256": "4199c10b882367b8947e5c47a1c40f095927aed80e25e90e778a0185372fe3b2",
-      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Maintenance/repository-history/2026-10-28-folder-audit-implementation/source-originals",
-      "relative_path": "payload/src/classical_conditioning/artifacts.py",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/source-snapshots/2026-10-18/src/classical_conditioning",
+      "relative_path": "artifacts.py",
       "references": [
         "src/classical_conditioning/artifacts.py",
         "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/src/classical_conditioning/artifacts.py",
@@ -4254,8 +4254,8 @@
     },
     {
       "sha256": "52ad14f1142b1c8dc6c1cc38512b58f988ce44d63dd07ce053c867567b708fd3",
-      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Maintenance/repository-history/2026-10-28-folder-audit-implementation/source-originals",
-      "relative_path": "payload/src/classical_conditioning/analysis/cohort_outcomes.py",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/source-snapshots/2026-10-18/src/classical_conditioning/analysis",
+      "relative_path": "cohort_outcomes.py",
       "references": [
         "src/classical_conditioning/analysis/cohort_outcomes.py",
         "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/src/classical_conditioning/analysis/cohort_outcomes.py",
@@ -4265,8 +4265,8 @@
     },
     {
       "sha256": "758afab9909e6cde0e504b1001e7ee0754a20024a0484e126d06e5788a775024",
-      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Maintenance/repository-history/2026-10-28-folder-audit-implementation/source-originals",
-      "relative_path": "payload/src/classical_conditioning/analysis/inference/fish_bootstrap.py",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/source-snapshots/2026-10-18/src/classical_conditioning/analysis/inference",
+      "relative_path": "fish_bootstrap.py",
       "references": [
         "src/classical_conditioning/analysis/inference/fish_bootstrap.py",
         "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/src/classical_conditioning/analysis/inference/fish_bootstrap.py",
@@ -4276,8 +4276,8 @@
     },
     {
       "sha256": "880060265ee5f7d924c2052ee7dee654838f575531126e18acc0a5d21dd26e6a",
-      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Maintenance/repository-history/2026-10-28-folder-audit-implementation/source-originals",
-      "relative_path": "payload/src/classical_conditioning/analysis/inference/fish_permutation.py",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/source-snapshots/2026-10-18/src/classical_conditioning/analysis/inference",
+      "relative_path": "fish_permutation.py",
       "references": [
         "src/classical_conditioning/analysis/inference/fish_permutation.py",
         "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/src/classical_conditioning/analysis/inference/fish_permutation.py",
@@ -4287,8 +4287,8 @@
     },
     {
       "sha256": "b332317f8c4436b23c019b7b1a5b0e2a5d13f99ccbd6ae0e098a257213fd6656",
-      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Maintenance/repository-history/2026-10-28-folder-audit-implementation/source-originals",
-      "relative_path": "payload/src/classical_conditioning/analysis/inference/mixed_effects.py",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/source-snapshots/2026-10-18/src/classical_conditioning/analysis/inference",
+      "relative_path": "mixed_effects.py",
       "references": [
         "src/classical_conditioning/analysis/inference/mixed_effects.py",
         "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/src/classical_conditioning/analysis/inference/mixed_effects.py",
@@ -4298,8 +4298,8 @@
     },
     {
       "sha256": "bcf01ec5df87a0689949ddffef5bb84a627672e6cf6155c480db928fdb43babd",
-      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Maintenance/repository-history/2026-10-28-folder-audit-implementation/source-originals",
-      "relative_path": "payload/src/classical_conditioning/analysis/inference/model_input.py",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/source-snapshots/2026-10-18/src/classical_conditioning/analysis/inference",
+      "relative_path": "model_input.py",
       "references": [
         "src/classical_conditioning/analysis/inference/model_input.py",
         "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/src/classical_conditioning/analysis/inference/model_input.py",
@@ -4309,8 +4309,8 @@
     },
     {
       "sha256": "688c87b75415a9cdef0c0177505010c0b6737974fd4f2288685c37e1c42c71c3",
-      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Maintenance/repository-history/2026-10-28-folder-audit-implementation/source-originals",
-      "relative_path": "payload/src/classical_conditioning/figures/individual_atlas.py",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/source-snapshots/2026-10-18/src/classical_conditioning/figures",
+      "relative_path": "individual_atlas.py",
       "references": [
         "src/classical_conditioning/figures/individual_atlas.py",
         "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/src/classical_conditioning/figures/individual_atlas.py",
@@ -4539,8 +4539,8 @@
     },
     {
       "sha256": "28665462405176078b1a394a42dc02e0b1e931b28f7f3fd4347488048e3c10eb",
-      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Maintenance/repository-history/2026-10-28-folder-audit-implementation/source-originals",
-      "relative_path": "payload/src/classical_conditioning/analysis/review/individual_atlas.py",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/source-snapshots/2026-10-18/src/classical_conditioning/analysis/review",
+      "relative_path": "individual_atlas.py",
       "references": [
         "src/classical_conditioning/analysis/review/individual_atlas.py",
         "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/src/classical_conditioning/analysis/review/individual_atlas.py",
@@ -4721,8 +4721,8 @@
     },
     {
       "sha256": "3d4f4c0c0861bbd468bf86bd9649e3ef53e389b1e58b97d98a6ffa781a6f09e6",
-      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Maintenance/repository-history/2026-10-29-repository-organization/source-originals",
-      "relative_path": "payload/src/classical_conditioning/figures/cohort_response.py",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/source-snapshots/2026-10-18/src/classical_conditioning/figures",
+      "relative_path": "cohort_response.py",
       "references": [
         "src/classical_conditioning/figures/cohort_response.py",
         "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/src/classical_conditioning/figures/cohort_response.py",
@@ -4732,8 +4732,8 @@
     },
     {
       "sha256": "8843968168a920a23e796cc914d03c0f6cbc8e2d3bed37e3f0781fefe15e04b7",
-      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Maintenance/repository-history/2026-10-29-repository-organization/source-originals",
-      "relative_path": "payload/src/classical_conditioning/analysis/movement_state.py",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/source-snapshots/2026-10-18/src/classical_conditioning/analysis",
+      "relative_path": "movement_state.py",
       "references": [
         "src/classical_conditioning/analysis/movement_state.py",
         "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/src/classical_conditioning/analysis/movement_state.py",
@@ -4743,8 +4743,8 @@
     },
     {
       "sha256": "2715bab30441b69f23fd97769dfd2f1324b543c6eebba4fff3341ac5e0ab19b7",
-      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Maintenance/repository-history/2026-10-29-repository-organization/source-originals",
-      "relative_path": "payload/src/classical_conditioning/figures/example_traces.py",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/source-snapshots/2026-10-18/src/classical_conditioning/figures",
+      "relative_path": "example_traces.py",
       "references": [
         "src/classical_conditioning/figures/example_traces.py",
         "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/src/classical_conditioning/figures/example_traces.py",
@@ -4754,8 +4754,8 @@
     },
     {
       "sha256": "f8b195336aa3fdf9f7b3193be2fd34fb48d434c60cd8e4410ec866bc94c02562",
-      "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Maintenance/repository-history/2026-10-29-repository-organization/source-originals",
-      "relative_path": "payload/src/classical_conditioning/figures/signed_bout_heatmap.py",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/source-snapshots/2026-10-18/src/classical_conditioning/figures",
+      "relative_path": "signed_bout_heatmap.py",
       "references": [
         "src/classical_conditioning/figures/signed_bout_heatmap.py",
         "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/src/classical_conditioning/figures/signed_bout_heatmap.py",
@@ -15113,16 +15113,6 @@
     },
     {
       "references": [
-        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panels-f-g-h\\versions\\fgh_version7_unpooled_recipe_20261009\\index-94f0f44dd9.reading.html",
-        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_version7_unpooled_recipe_20261009/index-94f0f44dd9.reading.html"
-      ],
-      "sha256": "79e4b600f7074b6e190c49748c48fd79d327f1c28a1b3a9e148856f1e71b9abd",
-      "archive_root": "F:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\storage-consolidation-20261214-figure-01-fgh",
-      "relative_path": "fgh_version7_unpooled_recipe_20261009/index-94f0f44dd9.reading.html",
-      "recovery_method": "Verified relocation of retired Figure 1 F-G-H comparison package"
-    },
-    {
-      "references": [
         "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panels-f-g-h\\versions\\fgh_version7_unpooled_recipe_20261009\\index.html",
         "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_version7_unpooled_recipe_20261009/index.html"
       ],
@@ -15369,16 +15359,6 @@
       "sha256": "fb6878a2e99a0303afe5093b1cb803f8d75f6c831eca4aa2b80cbb4255ce24df",
       "archive_root": "F:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\storage-consolidation-20261214-figure-01-fgh",
       "relative_path": "fgh_version7_unpooled_recipe_20261009/history/original_frame_centred/index-fb6878a2e9.html",
-      "recovery_method": "Verified relocation of retired Figure 1 F-G-H comparison package"
-    },
-    {
-      "references": [
-        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panels-f-g-h\\versions\\fgh_version7_unpooled_recipe_20261009\\history\\original_frame_centred\\index-fb6878a2e9.reading.html",
-        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_version7_unpooled_recipe_20261009/history/original_frame_centred/index-fb6878a2e9.reading.html"
-      ],
-      "sha256": "3608cd8ff1dd715df7afed3069ca7c305a737c42403150d5f7e08650152243bb",
-      "archive_root": "F:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\storage-consolidation-20261214-figure-01-fgh",
-      "relative_path": "fgh_version7_unpooled_recipe_20261009/history/original_frame_centred/index-fb6878a2e9.reading.html",
       "recovery_method": "Verified relocation of retired Figure 1 F-G-H comparison package"
     },
     {
@@ -15643,16 +15623,6 @@
     },
     {
       "references": [
-        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panels-f-g-h\\versions\\fgh_version7_unpooled_recipe_20261009\\history\\physical_bin_centred\\index-3d88443e39.reading.html",
-        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_version7_unpooled_recipe_20261009/history/physical_bin_centred/index-3d88443e39.reading.html"
-      ],
-      "sha256": "c994e6fe2de93db61c0850df94ad4d687469b20c951f9fb9febb12d4058917b3",
-      "archive_root": "F:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\storage-consolidation-20261214-figure-01-fgh",
-      "relative_path": "fgh_version7_unpooled_recipe_20261009/history/physical_bin_centred/index-3d88443e39.reading.html",
-      "recovery_method": "Verified relocation of retired Figure 1 F-G-H comparison package"
-    },
-    {
-      "references": [
         "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panels-f-g-h\\versions\\fgh_version7_unpooled_recipe_20261009\\history\\physical_bin_centred\\index.html",
         "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_version7_unpooled_recipe_20261009/history/physical_bin_centred/index.html"
       ],
@@ -15909,16 +15879,6 @@
       "sha256": "22fc01cc52d5b2589cc6fc2005e57862781b3683d0257ba33ff7892fcd83ed33",
       "archive_root": "F:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\storage-consolidation-20261214-figure-01-fgh",
       "relative_path": "fgh_version8_percentile_endpoints_20261009/index-cb185cc0b4.html",
-      "recovery_method": "Verified relocation of retired Figure 1 F-G-H comparison package"
-    },
-    {
-      "references": [
-        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-01\\panels-f-g-h\\versions\\fgh_version8_percentile_endpoints_20261009\\index-cb185cc0b4.reading.html",
-        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_version8_percentile_endpoints_20261009/index-cb185cc0b4.reading.html"
-      ],
-      "sha256": "df32139654ae586c603144d2fed44675a50505f6178ca809d718e70c4f8addfd",
-      "archive_root": "F:\\Analysis + Paper\\ClassicalConditioning-Archive\\repository-history\\storage-consolidation-20261214-figure-01-fgh",
-      "relative_path": "fgh_version8_percentile_endpoints_20261009/index-cb185cc0b4.reading.html",
       "recovery_method": "Verified relocation of retired Figure 1 F-G-H comparison package"
     },
     {
@@ -18022,6 +17982,1005 @@
       "relative_path": "cohorts-sources.json",
       "sha256": "cd614b2a2200c26e2142bba37ae2e27ea2e6ea349cb05c1bae9cd2c793679423",
       "recovery_method": "Exact copy already present on F; checked against the original Figure 2 stage manifest"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/locked-current-20261029/figure-01.svg"
+      ],
+      "sha256": "19a27dc0c0804c2976eecd9d91027babea897af0c1d8440953312272c7257ac8",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/cross-figure-reviews/authority-reconciliation-20261025/history/figure-01",
+      "relative_path": "working_svg.svg",
+      "recovery_method": "Verified exact retained Figure 1 assembly bytes"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\butterworth-event-rule-audit\\blocks\\20221115_07-block17.npz",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/butterworth-event-rule-audit/blocks/20221115_07-block17.npz",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/butterworth-event-rule-audit/blocks/20221115_07-block17.npz"
+      ],
+      "sha256": "db76f799d6b8654a3c14ea8ca442f5d03502f69301e97c8a30d04fd7b95c0b08",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "butterworth-event-rule-audit/blocks/20221115_07-block17.npz",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\butterworth-event-rule-audit\\blocks\\20221115_09-block17.npz",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/butterworth-event-rule-audit/blocks/20221115_09-block17.npz",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/butterworth-event-rule-audit/blocks/20221115_09-block17.npz"
+      ],
+      "sha256": "39917af33926bb82bd33cde1a48fa4cb1ea86dcf44d17598604638c5832c4cbf",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "butterworth-event-rule-audit/blocks/20221115_09-block17.npz",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\butterworth-event-rule-audit\\blocks\\20230309_07-block17.npz",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/butterworth-event-rule-audit/blocks/20230309_07-block17.npz",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/butterworth-event-rule-audit/blocks/20230309_07-block17.npz"
+      ],
+      "sha256": "e471c7987616713bd5dbb4b6d21592010498e27a81a5acb2bd5f3a03986dcd6c",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "butterworth-event-rule-audit/blocks/20230309_07-block17.npz",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\butterworth-event-rule-audit\\blocks\\20230309_07-gap.npz",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/butterworth-event-rule-audit/blocks/20230309_07-gap.npz",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/butterworth-event-rule-audit/blocks/20230309_07-gap.npz"
+      ],
+      "sha256": "59a99a1cf4b70eb600cb64b2c5b94038fc09fd8527e8a2f98e865f0f8956e1d0",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "butterworth-event-rule-audit/blocks/20230309_07-gap.npz",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\butterworth-event-rule-audit\\blocks\\20230419_10-block17.npz",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/butterworth-event-rule-audit/blocks/20230419_10-block17.npz",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/butterworth-event-rule-audit/blocks/20230419_10-block17.npz"
+      ],
+      "sha256": "d467ba84fb59443ccfa9c440bb1cd852a39ce10cbad80eedd226da6bfbe8c937",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "butterworth-event-rule-audit/blocks/20230419_10-block17.npz",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\01.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/01.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/01.png"
+      ],
+      "sha256": "7f45be2a4d26f234c941d253bbfb458a4980a1d919a5e2d8543a8ab126feedc4",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/01.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\02.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/02.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/02.png"
+      ],
+      "sha256": "55e952b6de98ee5ff5100f2c3b8b73ea166fa1fc7a9d37b546d1c6fc1812f71d",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/02.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\03.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/03.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/03.png"
+      ],
+      "sha256": "d8c391e34cd242a622f0f48a39f13fe56c4c78e222c74c2dc542cb182756496b",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/03.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\04.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/04.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/04.png"
+      ],
+      "sha256": "f6348e5fe0c55333e87f5ad11606730b6b048e6a8f0b1e6fbebc68b7c746fc1a",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/04.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\05.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/05.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/05.png"
+      ],
+      "sha256": "3124db331a8918ac86eb8731568c88118f7352ee11d137cb50f339aaf438aa06",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/05.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\06.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/06.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/06.png"
+      ],
+      "sha256": "92e6dad05857e2731651ad928d76c3e9e1983109ccaabca63466414f21b42c2f",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/06.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\07.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/07.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/07.png"
+      ],
+      "sha256": "296f54ac0e2646eb74a473e4423afe4d608e28c850c45c96317d3c9e2c3c115e",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/07.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\08.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/08.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/08.png"
+      ],
+      "sha256": "5e7e260dc161f53185cb9022b177e9a78b110a1647da4fb9600754e9682ca208",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/08.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\09.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/09.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/09.png"
+      ],
+      "sha256": "84953e5e3acf249fb3189242aa8729f585f3c247f467b051180a5378bb421087",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/09.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\10.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/10.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/10.png"
+      ],
+      "sha256": "c3363a781778ae8a76665a662748d166116269d87d46efc1fde9e7f227504703",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/10.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\11.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/11.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/11.png"
+      ],
+      "sha256": "181f4cfacbe330cf771897adcf84dadc9faec3baa9172895ffc2ae5dd873dff5",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/11.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\12.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/12.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/12.png"
+      ],
+      "sha256": "f2ba87e10a99025b24bd5c292f75e2ca4f26f5370fc26c77d2af9aac201c2c78",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/12.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\13.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/13.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/13.png"
+      ],
+      "sha256": "d56b408e5d02749af81328008827ea4edc0820a482038083d17ab14f60d3ce22",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/13.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\14.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/14.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/14.png"
+      ],
+      "sha256": "48c194dc1dc49ea0d5fa1a7fc2feff4b1351a53e7531a17899d0b4fa2b3e4587",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/14.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\15.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/15.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/15.png"
+      ],
+      "sha256": "5e39194cfebd79011e2e2338bba8a4a938db3f44ca4f34951df621439936e4ee",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/15.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\16.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/16.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/16.png"
+      ],
+      "sha256": "46833c2d8b8cc7a8d22b1b78e1efa894fc373c1ea0766a40fa0afaaad8aff87a",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/16.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\17.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/17.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/17.png"
+      ],
+      "sha256": "e7f6546b75f200c6b87ca7b3be882cceabca5c128ef90af4d57f949b931ebc36",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/17.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\18.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/18.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/18.png"
+      ],
+      "sha256": "4f4d2730577eeaad7b6bf068db7265b982accd11338cd1c68e27c7ac4a7079cb",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/18.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\19.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/19.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/19.png"
+      ],
+      "sha256": "bd6b76235969858f179ea5a5dc99b9d204f69fe5a5be2e0c02ae16953db9d905",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/19.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\20.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/20.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/20.png"
+      ],
+      "sha256": "2b0aee00ad3cfa2eebf60280fd538ed2d06a8734c00dd1228aa1ce6b1020df44",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/20.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\21.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/21.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/21.png"
+      ],
+      "sha256": "95742ddd376a850f2c01bcc2fc3d5d8950a206b80a68406a73f4aad0326ed3d1",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/21.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\22.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/22.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/22.png"
+      ],
+      "sha256": "42f5e1d7088f29166234ca563ab9eeb36b34fdf34f8483e2c9463f06c5c68ebd",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/22.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\23.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/23.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/23.png"
+      ],
+      "sha256": "8f83d820a9866db0724efc86905e06429431a179b73f36a331b4b3e2dabe8813",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/23.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\24.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/24.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/24.png"
+      ],
+      "sha256": "846f03917e2252f76bd3c63226aab8ed8561737dc1dff19acd95d0990b0be5f1",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/24.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\25.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/25.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/25.png"
+      ],
+      "sha256": "14d63f3a7f438935192465c55bd173f53d51a70cded45c5b824d57e97e9380ad",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/25.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\26.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/26.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/26.png"
+      ],
+      "sha256": "7fc897315d75c515986591a70368ad9d71319da14a58f8ab290d2f4d552afdb1",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/26.png",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\build.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/build.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/build.py"
+      ],
+      "sha256": "99119412f98a2e19ad79fa1db17fc5617a7cd82e573e4976d3dd3f2941b8479e",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/build.py",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\events.csv",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/events.csv",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/events.csv"
+      ],
+      "sha256": "647751e7c35dd04af3c147272efbc35e284de979a9354cc7e1f8f30a3f9c2946",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/events.csv",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\provenance.json",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/provenance.json",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/provenance.json"
+      ],
+      "sha256": "00a2e0e2cc6861726e3d77895029d045b2b3a13e68a4c56ebb617f3fa000cd7f",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/provenance.json",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\butterworth-40-60-merge20\\scores.csv",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/scores.csv",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/scores.csv"
+      ],
+      "sha256": "1accc15b61236c573d12bf7660d26f6546060e29bb65218845628e1723594476",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/butterworth-40-60-merge20/scores.csv",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\bw60-max-only-merge-10-vs-20\\index.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/index.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/2026-12-04-guided-detector-review/bw60-max-only-merge-10-vs-20/index.html"
+      ],
+      "sha256": "a828c4af512dc3710a440620f70c603561d4ce1e6b2ad7dcaa6973fa21238e39",
+      "archive_root": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Shared Studies\\studies\\2026-12-04-guided-detector-review\\frozen-bout-detector-40hz-20261204",
+      "relative_path": "bw60-max-only-merge-10-vs-20/index.html",
+      "recovery_method": "Exact member in the guided detector freeze"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-01/reading-originals/439a2e05b6589e661623cb6dc18c0624699c589c0757525b003eec3aa066c963/index.html"
+      ],
+      "sha256": "439a2e05b6589e661623cb6dc18c0624699c589c0757525b003eec3aa066c963",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/storage-consolidation-20261214-figure-01-fgh/fgh_version6_softer_high_20261009",
+      "relative_path": "index.reading.html",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-01/reading-originals/58cf183224850204d4038f7228ab3d7a5f2646316e866d29197c5274f20acf2d/index.html"
+      ],
+      "sha256": "58cf183224850204d4038f7228ab3d7a5f2646316e866d29197c5274f20acf2d",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/storage-consolidation-20261214-figure-01-fgh/fgh_version7_unpooled_recipe_20261009",
+      "relative_path": "index.reading.html",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/figures/figure-01/reading-originals/ef19b6480808d03147bae1c846100b6fa3ec7a6fc640ec72ddfd7fa812987cf4/index.html"
+      ],
+      "sha256": "ef19b6480808d03147bae1c846100b6fa3ec7a6fc640ec72ddfd7fa812987cf4",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/storage-consolidation-20261214-figure-01-fgh/fgh_version8_percentile_endpoints_20261009",
+      "relative_path": "index.reading.html",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/locked-current-20261029/figure-01.svg"
+      ],
+      "sha256": "19a27dc0c0804c2976eecd9d91027babea897af0c1d8440953312272c7257ac8",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Review Library/version-assets",
+      "relative_path": "19a27dc0c0804c2976eecd9d91027babea897af0c1d8440953312272c7257ac8.svg",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/frozen-version1/C_BoutSamples_PanelF.svg"
+      ],
+      "sha256": "5ac6abf2b8e4705c65bfc5fd7fdffdb72d544657722de9557a55c878572cc84e",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/storage-consolidation-20261214-figure-01-fgh/fgh_c_bout_vs_bins_20261008/outputs",
+      "relative_path": "C_BoutSamples_PanelF.svg",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/frozen-version1/C_BoutSamples_PanelG.svg"
+      ],
+      "sha256": "7f3503a82b92794903a31ad861ec9cd81f4d815f039803cf9ad01181dc3ffcb3",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/storage-consolidation-20261214-figure-01-fgh/fgh_c_bout_vs_bins_20261008/outputs",
+      "relative_path": "C_BoutSamples_PanelG.svg",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/frozen-version1/C_BoutSamples_PanelH.svg"
+      ],
+      "sha256": "08109ce612daf863b69b378cb988e48305c504f391106a2cc253b75910f32fde",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/storage-consolidation-20261214-figure-01-fgh/fgh_c_bout_vs_bins_20261008/outputs",
+      "relative_path": "C_BoutSamples_PanelH.svg",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-exploratory-range-20261020/previous-selected/figure2.html"
+      ],
+      "sha256": "0ef0f279fb65952eba368d36fcc2de07b978ecd8ee712fa38c13e18ec04c60a8",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/cross-figure-reviews/authority-reconciliation-20261025/history/figure-02",
+      "relative_path": "review.html",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-exploratory-range-20261020/previous-selected/figure2.svg"
+      ],
+      "sha256": "9523a63afb17b8af0ed8af9d18e8821f5023b4bc6bfe286741f3efe52d95b064",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/cross-figure-reviews/authority-reconciliation-20261025/history/figure-02",
+      "relative_path": "working_svg.svg",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-production-20261025/history/review.html"
+      ],
+      "sha256": "0ef0f279fb65952eba368d36fcc2de07b978ecd8ee712fa38c13e18ec04c60a8",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/cross-figure-reviews/authority-reconciliation-20261025/history/figure-02",
+      "relative_path": "review.html",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-production-20261025/history/working_svg.svg"
+      ],
+      "sha256": "9523a63afb17b8af0ed8af9d18e8821f5023b4bc6bfe286741f3efe52d95b064",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/cross-figure-reviews/authority-reconciliation-20261025/history/figure-02",
+      "relative_path": "working_svg.svg",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-row2-canvas-repair-20261028/before.html"
+      ],
+      "sha256": "0ef0f279fb65952eba368d36fcc2de07b978ecd8ee712fa38c13e18ec04c60a8",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/cross-figure-reviews/authority-reconciliation-20261025/history/figure-02",
+      "relative_path": "review.html",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-row2-canvas-repair-20261028/before.svg"
+      ],
+      "sha256": "9523a63afb17b8af0ed8af9d18e8821f5023b4bc6bfe286741f3efe52d95b064",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/cross-figure-reviews/authority-reconciliation-20261025/history/figure-02",
+      "relative_path": "working_svg.svg",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure2-delay/figure-2D_delay-control_legacy_distal_angular_speed.png"
+      ],
+      "sha256": "090d3d3f5c279ae44037099ef62944ed57b2476a168fee4cda9ea60542280e2e",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/studies/paper-figures/review-2026-09-24-delay/figure2/delay",
+      "relative_path": "figure-2D_delay-control_legacy_distal_angular_speed.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure2-delay/figure-2D_delay-control_tail_length_weighted_angular_l1.png"
+      ],
+      "sha256": "48660c538f9132f04ecc1d283d2bafd1e1a619cae0d338657045329e838e405d",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/studies/baseline-window-review/figure2-pre15",
+      "relative_path": "figure-2D_delay-control_tail_length_weighted_angular_l1.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure2-delay/figure-2D_delay-control_whole_tail_xy_mean_speed_normalized.png"
+      ],
+      "sha256": "4f30659c3a8221edd05dd663389733c09ca3f557b7d86c61cc92f9a192b02563",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/studies/paper-figures/review-2026-09-24-delay/figure2/delay",
+      "relative_path": "figure-2D_delay-control_whole_tail_xy_mean_speed_normalized.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure2-delay/figure-2G_delay-control_legacy_distal_angular_speed.png"
+      ],
+      "sha256": "60e2a39484edcd0d803bb303183ddce50d8c69007776e9ddbbce607e1cdfbb19",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/studies/paper-figures/review-2026-09-24-delay/figure2/delay",
+      "relative_path": "figure-2G_delay-control_legacy_distal_angular_speed.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure2-delay/figure-2G_delay-control_tail_length_weighted_angular_l1.png"
+      ],
+      "sha256": "92fa811543bdf51512020f2878f30a120ff31f84c1861bceca4cecc64dc59508",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/studies/baseline-window-review/figure2-pre15",
+      "relative_path": "figure-2G_delay-control_tail_length_weighted_angular_l1.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure2-delay/figure-2G_delay-control_whole_tail_xy_mean_speed_normalized.png"
+      ],
+      "sha256": "3fbbed39583dae8c31f48266668208634746a42fc89857076169a53f6d9d5ec3",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/studies/paper-figures/review-2026-09-24-delay/figure2/delay",
+      "relative_path": "figure-2G_delay-control_whole_tail_xy_mean_speed_normalized.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure2-delay/legacy-stats-lme-review/figure-2D_delay-control_tail_length_weighted_angular_l1_legacy-stars.png"
+      ],
+      "sha256": "9870f1b163568889fe46be5e56ea9cef4557b24abf23b713f432ccafdaae2c2d",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/studies/paper-figures/selected-metric-review/figure2/delay/inference-review",
+      "relative_path": "figure-2D_delay-control_tail_length_weighted_angular_l1_legacy-stars.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure2-delay/legacy-stats-lme-review/figure-2G_delay-control_tail_length_weighted_angular_l1_lme-review.png"
+      ],
+      "sha256": "ad6a7abe64c3ce002ea69a7603e3a0edacbdbf162d7198bbc3424b504f06e53f",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/studies/paper-figures/selected-metric-review/figure2/delay/inference-review",
+      "relative_path": "figure-2G_delay-control_tail_length_weighted_angular_l1_lme-review.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/legacy-collection/sources/20261008T200908002798Z/gallery/11-figure-2E_v1-legacy-boxplot.png"
+      ],
+      "sha256": "221df3aabf8463ad65173b49dec963fee20d317c730c2aaa0a63c816ea55c3e8",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/cross-figure-reviews/trace-plot-versions/20261006",
+      "relative_path": "figure-2E_v1-legacy-boxplot.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/legacy-collection/sources/20261008T200908002798Z/gallery/12-figure-2E_v2-descriptive-iqr.png"
+      ],
+      "sha256": "5d75da6a1c3068d1080ab0152508d8fd456ed70f483a5636b6c04ea03fdcb39b",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/cross-figure-reviews/trace-plot-versions/20261006",
+      "relative_path": "figure-2E_v2-descriptive-iqr.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/legacy-collection/sources/20261008T200908002798Z/gallery/13-figure-2E_v3-paired-legacy-tests.png"
+      ],
+      "sha256": "55b50c43e8ae10db5372527888ec318b8004221cf7073d780c5ac872c0c30b0f",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/cross-figure-reviews/trace-plot-versions/20261006",
+      "relative_path": "figure-2E_v3-paired-legacy-tests.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/legacy-collection/sources/20261008T200908002798Z/gallery/14-figure-2H_v1-legacy-bootstrap.png"
+      ],
+      "sha256": "2b4359227f156d3ce96121efc634473b71efa9ee9bade001cf6fe56eda7258b1",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/cross-figure-reviews/trace-plot-versions/20261006",
+      "relative_path": "figure-2H_v1-legacy-bootstrap.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/legacy-collection/sources/20261008T200908002798Z/gallery/15-figure-2H_v2-descriptive-iqr.png"
+      ],
+      "sha256": "8447d4d1ed2bed57c3876ea54c8aa8a0f1738ba57e5dc5d6f41c44997230b4cd",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/cross-figure-reviews/trace-plot-versions/20261006",
+      "relative_path": "figure-2H_v2-descriptive-iqr.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/legacy-collection/sources/20261008T200908002798Z/gallery/16-figure-2H_v3-separate-conditions.png"
+      ],
+      "sha256": "5bfe18abe6b6d1cdb1dd526dda38baef1e9ccb426973a91bf70fa6d19242c655",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/cross-figure-reviews/trace-plot-versions/20261006",
+      "relative_path": "figure-2H_v3-separate-conditions.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/legacy-collection/sources/20261008T200908002798Z/gallery/17-figure-2A_delay-control_tail_length_weighted_angular_l1.png"
+      ],
+      "sha256": "edc5a319448ff53cc0ee56122362571b65e572ff21dd9817fc5fd89effd1473c",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/studies/baseline-window-review/figure2-pre15",
+      "relative_path": "figure-2A_delay-control_tail_length_weighted_angular_l1.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/legacy-collection/sources/20261008T200908002798Z/gallery/18-figure-2B-3strace_signed_legacy_distal_angular_speed.png"
+      ],
+      "sha256": "9754fc4f629680b6bb87549c71b07d161d3dce6ce60b015aef4a0a46ba2594d3",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-04/assembly/versions/20261006-legacy-59fish-exports/PNG/Analyses/figure2-3strace-window13-legacy-53fish/signed-heatmap",
+      "relative_path": "figure-2B-3strace_signed_legacy_distal_angular_speed.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-a/versions/figure-02-a-six-map-freeze-2026-10-14/assembly-candidate.html"
+      ],
+      "sha256": "d7d80888e36a097fe7b2f78ed0318ca79f9a5757059852aab1cae07fa30a6247",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/studies/history/figure2-before-placeholder-match-20261015",
+      "relative_path": "figure2-current-minimal.html",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-a/versions/figure-02-a-six-map-freeze-2026-10-14/assembly-candidate.svg"
+      ],
+      "sha256": "755f6baee0fed937cbea93ead31cc728e21c37da12e24798449f9cbcebba3096",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/studies/history/figure2-before-placeholder-match-20261015",
+      "relative_path": "figure2-current-minimal.svg",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview01/assets/archive-14.png"
+      ],
+      "sha256": "4ca1d6eb5e78c1914b45d892c3034c0e52599778ac870538d441a7d3382cb7ba",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-14.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview01/assets/archive-15.png"
+      ],
+      "sha256": "7682270cdb8e7a9f0424ad3da9ef901983199b8b342abb0c8f713d8e7938aaa3",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-15.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview01/assets/archive-11.png"
+      ],
+      "sha256": "a6981e5c83dd7e4dc65d98bb94ffc363738a37dcfa61c93a2980d6fcf8e90d73",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-11.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview01/assets/archive-2.png"
+      ],
+      "sha256": "57113dc1c52a3b3249cb3943c475d2eb449d1666e2c925bb0c3f91c7a5d8007f",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-2.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview01/assets/archive-6.png"
+      ],
+      "sha256": "9b579e9862a2108df209cad8acd4125ba6a71b4e64d19d8ffda5c16133bf6b78",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-6.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview02/assets/archive-14.png"
+      ],
+      "sha256": "4ca1d6eb5e78c1914b45d892c3034c0e52599778ac870538d441a7d3382cb7ba",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-14.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview02/assets/archive-15.png"
+      ],
+      "sha256": "7682270cdb8e7a9f0424ad3da9ef901983199b8b342abb0c8f713d8e7938aaa3",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-15.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview02/assets/archive-11.png"
+      ],
+      "sha256": "a6981e5c83dd7e4dc65d98bb94ffc363738a37dcfa61c93a2980d6fcf8e90d73",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-11.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview02/assets/archive-2.png"
+      ],
+      "sha256": "57113dc1c52a3b3249cb3943c475d2eb449d1666e2c925bb0c3f91c7a5d8007f",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-2.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview02/assets/archive-6.png"
+      ],
+      "sha256": "9b579e9862a2108df209cad8acd4125ba6a71b4e64d19d8ffda5c16133bf6b78",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-6.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview03/assets/archive-14.png"
+      ],
+      "sha256": "4ca1d6eb5e78c1914b45d892c3034c0e52599778ac870538d441a7d3382cb7ba",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-14.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview03/assets/archive-15.png"
+      ],
+      "sha256": "7682270cdb8e7a9f0424ad3da9ef901983199b8b342abb0c8f713d8e7938aaa3",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-15.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview03/assets/archive-11.png"
+      ],
+      "sha256": "a6981e5c83dd7e4dc65d98bb94ffc363738a37dcfa61c93a2980d6fcf8e90d73",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-11.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview03/assets/archive-2.png"
+      ],
+      "sha256": "57113dc1c52a3b3249cb3943c475d2eb449d1666e2c925bb0c3f91c7a5d8007f",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-2.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview03/assets/archive-6.png"
+      ],
+      "sha256": "9b579e9862a2108df209cad8acd4125ba6a71b4e64d19d8ffda5c16133bf6b78",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-6.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261023-before-completion/assets/archive-14.png"
+      ],
+      "sha256": "4ca1d6eb5e78c1914b45d892c3034c0e52599778ac870538d441a7d3382cb7ba",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-14.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261023-before-completion/assets/archive-2.png"
+      ],
+      "sha256": "57113dc1c52a3b3249cb3943c475d2eb449d1666e2c925bb0c3f91c7a5d8007f",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-2.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261023-before-completion/assets/archive-6.png"
+      ],
+      "sha256": "9b579e9862a2108df209cad8acd4125ba6a71b4e64d19d8ffda5c16133bf6b78",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-6.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261023-before-completion/assets/archive-15.png"
+      ],
+      "sha256": "7682270cdb8e7a9f0424ad3da9ef901983199b8b342abb0c8f713d8e7938aaa3",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-15.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261023-before-completion/assets/archive-11.png"
+      ],
+      "sha256": "a6981e5c83dd7e4dc65d98bb94ffc363738a37dcfa61c93a2980d6fcf8e90d73",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-11.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panels-c-f-i/versions/figure-02-10strace-20261020/final-spacing/figure2.html"
+      ],
+      "sha256": "0ef0f279fb65952eba368d36fcc2de07b978ecd8ee712fa38c13e18ec04c60a8",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/cross-figure-reviews/authority-reconciliation-20261025/history/figure-02",
+      "relative_path": "review.html",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panels-c-f-i/versions/figure-02-10strace-20261020/final-spacing/figure2.svg"
+      ],
+      "sha256": "9523a63afb17b8af0ed8af9d18e8821f5023b4bc6bfe286741f3efe52d95b064",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/cross-figure-reviews/authority-reconciliation-20261025/history/figure-02",
+      "relative_path": "working_svg.svg",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panels-g-h-i/versions/row3-trial-ratio-review/20261009T144413666038Z-delay-phase-lmm/phase-residual-diagnostics.png"
+      ],
+      "sha256": "9b579e9862a2108df209cad8acd4125ba6a71b4e64d19d8ffda5c16133bf6b78",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/assets",
+      "relative_path": "archive-6.png",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/cross-figure-reviews/axis-geometry-reconciled-20261015/figure-02-layout.svg"
+      ],
+      "sha256": "7decdf68b414f4a34cc6f01a345ec5a1d7381768b86787cdf6aeca73379903d3",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-03/assembly/versions/figure3-learner-exploration-g-style-20261015/references",
+      "relative_path": "01-figure2-current-minimal.svg",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/cross-figure-reviews/main-paper-layout-20261015/figure-01-before-layout/selected.html"
+      ],
+      "sha256": "3abb0ae3f7ba30d5924c96e07b4e190bfe56640523e5d6256e605858ec665951",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/offline-layout-20261015",
+      "relative_path": "figure-01.html",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/cross-figure-reviews/main-paper-layout-20261015/figure-02-before-layout/selected.html"
+      ],
+      "sha256": "2e7a6ed54367b548fe0e0fd4aee0f0d5032adf83d8e1dd253548f27683f8b8b3",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/offline-layout-20261015",
+      "relative_path": "figure-02.html",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/cross-figure-reviews/nature-main-20261016/figure-02-source.svg"
+      ],
+      "sha256": "7decdf68b414f4a34cc6f01a345ec5a1d7381768b86787cdf6aeca73379903d3",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-03/assembly/versions/figure3-learner-exploration-g-style-20261015/references",
+      "relative_path": "01-figure2-current-minimal.svg",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26/study.html"
+      ],
+      "sha256": "c790446b2fb23e7e7a40b60010b8e1d4d1fd417d158340ca65ed5093dfd31d80",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/studies/repository/storage-dispositions-2026-10-26",
+      "relative_path": "study.html",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/versions/figure2-G-independent-review/20261014-analysis-01/._population-candidates.svg"
+      ],
+      "sha256": "0aa876dca21286802bf38a247ce5ec5e24af7008f98ec2c891a040a959b2ba75",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-production-20261025",
+      "relative_path": "._history",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/versions/figure-02-g-exploratory-20261016/._review.html"
+      ],
+      "sha256": "0aa876dca21286802bf38a247ce5ec5e24af7008f98ec2c891a040a959b2ba75",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-production-20261025",
+      "relative_path": "._history",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/versions/figure2-G-independent-review/20261014-analysis-01/adjusted_response/._model-diagnostics.svg"
+      ],
+      "sha256": "0aa876dca21286802bf38a247ce5ec5e24af7008f98ec2c891a040a959b2ba75",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-production-20261025",
+      "relative_path": "._history",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/versions/figure2-G-independent-review/20261014-analysis-01/difference/._model-diagnostics.svg"
+      ],
+      "sha256": "0aa876dca21286802bf38a247ce5ec5e24af7008f98ec2c891a040a959b2ba75",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-production-20261025",
+      "relative_path": "._history",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/versions/figure-02-g-exploratory-20261016/._figure2-G-exploratory.svg"
+      ],
+      "sha256": "0aa876dca21286802bf38a247ce5ec5e24af7008f98ec2c891a040a959b2ba75",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-production-20261025",
+      "relative_path": "._history",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-production-20261025/history/._working_svg.svg"
+      ],
+      "sha256": "0aa876dca21286802bf38a247ce5ec5e24af7008f98ec2c891a040a959b2ba75",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-production-20261025",
+      "relative_path": "._history",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/previous-selected.svg"
+      ],
+      "sha256": "19a27dc0c0804c2976eecd9d91027babea897af0c1d8440953312272c7257ac8",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Review Library/version-assets",
+      "relative_path": "19a27dc0c0804c2976eecd9d91027babea897af0c1d8440953312272c7257ac8.svg",
+      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
     }
   ]
 }

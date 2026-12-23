@@ -44,7 +44,7 @@ The physical role folders are under `Analysis + Paper/`. Historical volume-root 
 
 On this Windows PC, save figure packages under
 `Analysis + Paper/Paper Figures/Workspace/Figures/figure-NN/`. Open
-`Analysis + Paper/Paper Figures/START-HERE.html` for the Explorer shelf.
+`Analysis + Paper/START-HERE.html` for the Explorer shelf.
 The activation maps stable logical role names to the physical folders.
 Preserve historical path literals in hash-bound records.
 Each populated assembly, individual panel or inseparable joint-panel scope owns
@@ -130,7 +130,7 @@ They authorize no automatic deletion, scientific approval, restyling or freeze.
 
 ## Find retained reviews
 
-Open `F:/Analysis + Paper/Paper Figures/START-HERE.html`. Figure folders collect
+Open `F:/Analysis + Paper/START-HERE.html`. Figure folders collect
 artwork, legends, all distinct saved versions and studies across former computer
 sources. The maintained [review library](../paper/figures/review-library.md) owns
 curated reading links; its JSON catalogue supplies verified external identities.

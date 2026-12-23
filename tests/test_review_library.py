@@ -117,6 +117,32 @@ class ReadingLibrary(unittest.TestCase):
         self.assertIn('A &lt; B.', viewer)
         self.assertIn('reading/outputs/study.md.html', (self.outputs / 'START-HERE.html').read_text())
 
+    def test_master_publication_replaces_its_section_and_links_markdown(self):
+        old_outputs = self.outputs
+        self.outputs = old_outputs.parent / 'Paper Figures' / 'Workspace'
+        self.outputs.mkdir(parents=True)
+        (self.outputs / 'Review Library').mkdir()
+        (self.outputs / 'review.html').write_bytes((old_outputs / 'review.html').read_bytes())
+        master = old_outputs.parent / 'START-HERE.html'
+        master.write_text(
+            '<body><p>Author overview</p>'
+            '<!-- workspace-guide-start --><p>Prior library</p><!-- workspace-guide-end -->'
+            '</body>', encoding='utf-8')
+        control = self.outputs / 'Review Library' / 'catalogue-publication.json'
+        control.write_text(json.dumps({'html_sha256': library.digest(master.read_bytes())}))
+        result = self.build()
+        first = master.read_bytes()
+        self.assertIn(b'Author overview', first)
+        self.assertNotIn(b'Prior library', first)
+        self.assertIn(b"id='workspace-guide-search'", first)
+        self.assertIn(b'getElementById("workspace-guide-search")', first)
+        self.assertIn(b'reading/notes.md', first)
+        self.assertFalse((self.outputs / 'START-HERE.html').exists())
+        self.assertFalse(list((self.outputs / result['snapshot']).rglob('*.md.html')))
+        self.assertFalse((self.outputs / result['snapshot'] / 'ALL-REVIEWS.html').exists())
+        self.assertEqual(self.build()['html_sha256'], result['html_sha256'])
+        self.assertEqual(master.read_bytes(), first)
+
     def test_manual_navigation_edits_are_preserved(self):
         self.build()
         page = self.outputs / "START-HERE.html"

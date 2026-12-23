@@ -157,6 +157,7 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [workflows/metrics/cohort_observation_review.py](workflows/metrics/cohort_observation_review.py) | Reconcile the December behavioral inventory, selected stimulus logs and verified per-fish observations on F:. |
 | [workflows/metrics/pool_delay_observations.py](workflows/metrics/pool_delay_observations.py) | Pool QC-passing Delay and control observations with equal-fish weighting and publish the descriptive review on F:. |
 | [workflows/metrics/verify_butterworth_bout_freeze.py](workflows/metrics/verify_butterworth_bout_freeze.py) | Replay the frozen 40 Hz bout detector and compare all reviewed excerpts against the saved evidence. |
+| [workflows/metrics/replay_guided_detector_review.py](workflows/metrics/replay_guided_detector_review.py) | Replay the guided detector study from its frozen inputs. Exploratory builders run in temporary storage. |
 | [workflows/metrics/compare_train_test_windows.py](workflows/metrics/compare_train_test_windows.py) | Compare Pre-Train with pooled late-Train/early-Test CS trials for every fish. |
 | [workflows/trace/audit_increasing_trace_protocol.py](workflows/trace/audit_increasing_trace_protocol.py) | Classify every incTrace protocol using only Cycle and Reinforcer event times. |
 | [workflows/trace/prepare_runs.py](workflows/trace/prepare_runs.py) | Prepare an all-fish fixed-trace pipeline config from the raw folder. |

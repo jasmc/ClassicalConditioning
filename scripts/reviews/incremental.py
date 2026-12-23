@@ -1,13 +1,12 @@
 """Append explicitly retained bundles without scanning unrelated archive trees."""
 from pathlib import Path
-from scripts.reviews.figure_shelf import browser_path
+from scripts.reviews.figure_shelf import browser_path, landing_path, refresh_landing
 import copy
 import json
 import re
 import tempfile
 from contextlib import ExitStack
 from scripts.reviews.versions import Catalogue, figure_page, location
-from scripts.reviews.panel_defaults import home_panel_links
 from classical_conditioning.figure_workspace import Snapshot, sha, publish_state, state_lock
 from classical_conditioning.external_artifacts import normalized_reference, relocated_external_directory, resolve_artifact
 
@@ -95,7 +94,7 @@ def build_changed(output_root, archive_root, repo, changed, scopes):
             match=re.search(r'(<h2>Studies and reading</h2>.*?)<details><summary>All retained files',old,re.S)
             generated[target]=figure_page(n,model,outputs,reading_html=match[1] if match else '',figure_links=[1,2,3,4],repo=repo,bind=snapshot.bind_hashes)
         generated[model_path]=(json.dumps(model,indent=2,ensure_ascii=False)+'\n').encode()
-        home=outputs/'START-HERE.html'
+        home=landing_path(outputs)
         generated[home]=re.sub(r'\d+ source-bound artwork views; \d+ recorded coverage exceptions',
             f"{len(model['versions'])} source-bound artwork views; {len(model['issues'])} recorded coverage exceptions",home.read_bytes().decode('utf-8')).encode()
         # Keep exact previous navigation bytes reachable through the existing recovery resolver.
@@ -103,6 +102,7 @@ def build_changed(output_root, archive_root, repo, changed, scopes):
         snapshot.include([locations]);registry=json.loads(locations.read_bytes())
         history=archive/'repository-history/incremental-browser/navigation-originals';history.mkdir(parents=True,exist_ok=True)
         for target,payload in generated.items():
+            if target == home and home != outputs / 'START-HERE.html':continue
             old=target.read_bytes();h=sha(old);retained=history/(h+target.suffix)
             if not retained.exists():artifacts.append((retained,old))
             elif sha(retained.read_bytes())!=h:raise ValueError('Recovery collision')
@@ -360,13 +360,14 @@ def reconcile_browser(output_root, archive_root, repo, classification, transitio
             match=re.search(r'(<h2>Studies and reading</h2>.*?)<details><summary>All retained files',old,re.S)
             generated[target]=figure_page(number,model,outputs,reading_html=match[1] if match else '',figure_links=[1,2,3,4],repo=repo,bind=snapshot.bind_hashes)
         generated[model_path]=(json.dumps(model,indent=2,ensure_ascii=False)+'\n').encode()
-        home=outputs/'START-HERE.html'
+        home=landing_path(outputs)
         generated[home]=re.sub(r'\d+ source-bound artwork views; \d+ recorded coverage exceptions',
             f"{len(model['versions'])} source-bound artwork views; {len(model['issues'])} recorded coverage exceptions",home.read_text(encoding='utf8')).encode()
         locations=repo/'records/repository-archive/verified-artifact-locations.json';snapshot.include([locations])
         registry=json.loads(locations.read_bytes());history=archive/'repository-history/incremental-browser/navigation-originals'
         if not history.is_dir():raise FileNotFoundError('Existing navigation recovery directory unavailable')
         for target in generated:
+            if target == home and home != outputs / 'START-HERE.html':continue
             old=target.read_bytes();h=sha(old);retained=history/(h+target.suffix)
             if not retained.exists():artifacts.append((retained,old))
             elif sha(retained.read_bytes())!=h:raise ValueError('Recovery collision')
@@ -408,7 +409,7 @@ def republish_pages(output_root, archive_root, repo):
     if sha(model_raw)!=publication['versions']['sha256']:raise ValueError('Version model changed')
     model=json.loads(model_raw)
     targets={outputs/(f'figures/figure-{n:02}/INDEX.html' if n else browser_path(outputs,'shared/INDEX.html')):n for n in [1,2,3,4,0]}
-    home = outputs / 'START-HERE.html'
+    home = landing_path(outputs)
     targets[home] = None
     recorded={outputs/r['path']:r['sha256'] for r in publication['generated_pages']}
     if not set(targets).issubset(recorded):raise ValueError('Viewer pages missing from publication')
@@ -431,12 +432,12 @@ def republish_pages(output_root, archive_root, repo):
     for target,number in targets.items():
         old=target.read_bytes()
         match=re.search(r'(<h2>Studies and reading</h2>.*?)<details><summary>All retained files',old.decode('utf-8'),re.S)
-        from scripts.reviews.figure_shelf import guide
-        generated[target] = (guide(outputs, 0, home_panel_links(old), snapshot.bind_hashes) if target == home else
+        generated[target] = (refresh_landing(outputs, old, snapshot.bind_hashes) if target == home else
                              figure_page(number,model,outputs,reading_html=match[1] if match else '',figure_links=[1,2,3,4],repo=repo,bind=snapshot.bind_hashes))
         if generated[target]==old:
             del generated[target]
             continue
+        if target == home and home != outputs / 'START-HERE.html':continue
         h=sha(old); retained=history/(h+target.suffix)
         if retained.exists():
             if sha(retained.read_bytes())!=h:raise ValueError('Recovery collision')

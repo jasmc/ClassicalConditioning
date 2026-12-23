@@ -11,6 +11,12 @@ register or an implementation plan.
 
 ## Standard recording bout detector
 
+Run the [guided detector replay](../../../scripts/workflows/metrics/replay_guided_detector_review.py)
+from `Analysis` with the guided detector study directory as its argument. It
+opens the frozen snapshot for the selected replay. Use `--exploratory audit-check`
+or `--exploratory audit-scores` to check the earlier audit in temporary storage
+with the same frozen inputs.
+
 The [frozen shared detector](../../../records/frozen-analyses/shared/bout-detector-20261204/manifest.json) defines the bout membership for new analyses using this selection. On the full 700 Hz grid, split the supported spatial distal angle at missing nodes. Apply a third-order Butterworth forward and backward in degrees on each finite span, with odd reflection of 12 nodes and an effective two-pass half-power frequency of 40 Hz. Calculate absolute adjacent differences of the filtered angle in degrees per ms. Use the centered maximum over nodes i−10 through i+9, requiring full support. The first and last eligible nodes of each span are inactive. Threshold at ≥2°/ms, join crossings when next first index minus previous last index is strictly below 20, and retain intervals with last minus first ≥40 and internal peak speed ≥1°/ms. The retained interval itself supplies the edges. Quiet and unsupported samples are distinguished by a separate validity mask.
 
 | Parameter | Standard recording value |

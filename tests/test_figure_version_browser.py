@@ -269,6 +269,38 @@ class FigureVersions(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'both source generations'):
             reconciled_history(self.outputs, publication)
 
+    def test_reconciled_history_checks_exact_embedded_svg(self):
+        from scripts.reviews.ordered_library import reconciled_history
+        svg = self.scope / 'retired.svg'
+        wrapper = svg.with_suffix('.html')
+        wrapper.write_bytes(b'<body>' + SVG + b'</body>')
+        old = dict(path=str(svg), sha256=sha(b'prior'), bytes=5)
+
+        def record(name, value):
+            data = json.dumps(value).encode()
+            (self.outputs / name).write_bytes(data)
+            return sha(data)
+
+        receipt = dict(prior_ledger_path='old-ledger.json', prior_model_path='old-model.json',
+                       transitions=[dict(old, kind='source', unavailable_reason='Recorded gap')],
+                       current_sources=[
+                           dict(path=str(svg), sha256=sha(SVG), bytes=len(SVG)),
+                           dict(path=str(wrapper), sha256=sha(wrapper.read_bytes()),
+                                bytes=wrapper.stat().st_size),
+                       ])
+        receipt['prior_ledger_sha256'] = record('old-ledger.json', [old])
+        receipt['prior_model_sha256'] = record('old-model.json', {'versions': []})
+        publication = dict(
+            reconciliation=dict(path='receipt.json', sha256=record('receipt.json', receipt)),
+            retained_reconciliation_sources={str(svg): {'embedded_in': str(wrapper)}},
+        )
+        self.assertEqual(reconciled_history(self.outputs, publication),
+                         {(str(svg), sha(b'prior')), (str(svg), sha(SVG))})
+        wrapper.write_bytes(b'<body>' + SVG.replace(b'20 10', b'30 10') + b'</body>')
+        with self.assertRaises(ValueError):
+            reconciled_history(self.outputs, publication)
+        self.assertFalse(svg.exists())
+
     def test_guarded_reconciliation_preserves_prior_version_ids(self):
         from scripts.reviews.incremental import reconcile_browser
         image=self.scope/'v1.svg';image.write_bytes(SVG);(self.scope/'legend.md').write_text('Saved legend')
@@ -379,6 +411,47 @@ class FigureVersions(unittest.TestCase):
         self.assertEqual(library.check(cat,self.repo,self.outputs,self.archive,external=True)['issues'],[])
         (self.scope/'v2.svg').write_bytes(SVG.replace(b'20 10',b'30 10'))
         with self.assertRaisesRegex(ValueError,'Historical browser source changed'):library.build(cat,self.outputs,self.archive,self.repo)
+    def test_ordered_master_rebuild_keeps_one_html_landing(self):
+        base = self.outputs.parent
+        self.outputs = base / 'Paper Figures' / 'Workspace'
+        self.scope = self.outputs / 'figures/figure-01/assembly/versions/example'
+        self.scope.mkdir(parents=True)
+        (self.scope / 'v1.svg').write_bytes(SVG)
+        review = self.outputs / 'Review Library'
+        review.mkdir()
+        note = self.repo / 'notes.md'
+        note.write_text('The saved comparison.')
+        catalogue = self.catalogue()
+        catalogue['groups'][0]['entries'].append(dict(
+            id='notes', title='Notes', storage='repo', path='notes.md',
+            status='Discussion', description='Saved notes',
+        ))
+        initial = library.build(catalogue, self.outputs, self.archive, self.repo)
+        from scripts.reviews.figure_shelf import merge_workspace_guide
+        master = base / 'START-HERE.html'
+        prior_landing = self.outputs / 'START-HERE.html'
+        master.write_bytes(merge_workspace_guide(
+            b'<body><p>Project introduction</p></body>', prior_landing.read_bytes(), master, prior_landing,
+        ))
+        initial['html_sha256'] = sha(master.read_bytes())
+        for row in initial['generated_pages']:
+            if row['path'] == 'START-HERE.html':
+                row.update(path='../../START-HERE.html', sha256=initial['html_sha256'])
+        (review / 'catalogue-publication.json').write_text(json.dumps(initial))
+        prior_landing.unlink()
+
+        publication = library.build(catalogue, self.outputs, self.archive, self.repo)
+        page = master.read_bytes()
+        self.assertIn(b'Project introduction', page)
+        self.assertIn(b'reading/notes.md', page)
+        self.assertEqual(publication['html_sha256'], sha(page))
+        self.assertIn('../../START-HERE.html', [row['path'] for row in publication['generated_pages']])
+        self.assertFalse((self.outputs / 'START-HERE.html').exists())
+        snapshot = self.outputs / publication['snapshot']
+        self.assertFalse((snapshot / 'ALL-REVIEWS.html').exists())
+        self.assertFalse(list(snapshot.rglob('*.md.html')))
+        self.assertEqual(verify_package(self.outputs, sources=False), [])
+
     def test_manual_navigation_and_payload_edits_are_preserved(self):
         (self.scope/'a.html').write_text('<img src="data:image/png;base64,'+base64.b64encode(PNG).decode()+'">')
         cat=self.catalogue();report=library.build(cat,self.outputs,self.archive,self.repo)

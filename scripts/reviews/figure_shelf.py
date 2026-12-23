@@ -2,9 +2,110 @@
 import hashlib
 import json
 import re
+import os
 from pathlib import Path
+from urllib.parse import quote, urljoin, urlsplit, urlunsplit
+from urllib.request import url2pathname
 
 OUTPUTS = Path("/Volumes/JOAQUIM/ClassicalConditioning Outputs")
+
+
+def merge_workspace_guide(master, workspace, master_path, workspace_path):
+    """Embed a workspace body and rebase its local links into the master page.
+
+    Both inputs and the result are UTF-8 bytes. Existing marker contents are
+    replaced, allowing the publisher to refresh the section idempotently.
+    """
+    start = '<!-- workspace-guide-start -->'
+    end = '<!-- workspace-guide-end -->'
+    page = master.decode('utf-8')
+    source = workspace.decode('utf-8')
+    body = re.search(r'<body\b[^>]*>(.*?)</body\s*>', source, re.I | re.S)
+    if not body:
+        body = re.search(r'<main\b[^>]*>(.*?)</main\s*>', source, re.I | re.S)
+    if not body:
+        raise ValueError('Workspace guide has no body')
+    content = body.group(1)
+    identifiers = set(re.findall(r'\bid=["\']([^"\']+)["\']', content))
+    prefix = 'workspace-guide-'
+
+    def attribute(match):
+        name, delimiter, value = match.groups()
+        if name.lower() == 'id':
+            value = prefix + value
+        elif value.startswith('#'):
+            if value[1:] in identifiers:
+                value = '#' + prefix + value[1:]
+        else:
+            parsed = urlsplit(urljoin(Path(workspace_path).resolve().as_uri(), value))
+            if parsed.scheme == 'file' and parsed.netloc in ('', 'localhost'):
+                target = Path(url2pathname(parsed.path))
+                relative = os.path.relpath(target, Path(master_path).resolve().parent)
+                value = urlunsplit(('', '', quote(Path(relative).as_posix(), safe='/'),
+                                    parsed.query, parsed.fragment))
+        return name + '=' + delimiter + value + delimiter
+
+    content = re.sub(r'\b(id|href|src)\s*=\s*(["\'])(.*?)\2', attribute,
+                     content, flags=re.I | re.S)
+    for identifier in identifiers:
+        pattern = r'(getElementById\(\s*["\'])' + re.escape(identifier) + r'(["\']\s*\))'
+        content = re.sub(pattern, lambda m: m[1] + prefix + identifier + m[2], content)
+    content = re.sub(r"""document\.querySelector\((["'])input\1\)""",
+                     'document.getElementById("workspace-guide-search")', content)
+    content = re.sub(r"""document\.querySelector\((["'])#search\1\)""",
+                     'document.getElementById("workspace-guide-search")', content)
+    content = re.sub(r'document\.querySelectorAll\(', 'document.getElementById("workspace-catalogue").querySelectorAll(', content)
+    content = re.sub(r'</?main\b[^>]*>', '', content, flags=re.I)
+    block = start + '\n<section id="workspace-catalogue">\n' + content + '\n</section>\n' + end
+    if start in page or end in page:
+        if page.count(start) != 1 or page.count(end) != 1 or page.index(start) > page.index(end):
+            raise ValueError('Malformed workspace guide markers')
+        page = page[:page.index(start)] + block + page[page.index(end) + len(end):]
+    else:
+        closing = re.search(r'</body\s*>', page, re.I)
+        if not closing:
+            raise ValueError('Master page has no closing body')
+        page = page[:closing.start()] + block + page[closing.start():]
+    return page.encode('utf-8')
+
+def landing_path(outputs):
+    """Use the master only when this migrated workspace has an embedded catalogue."""
+    outputs = Path(outputs)
+    if outputs.name == 'Workspace' and outputs.parent.name == 'Paper Figures':
+        master = outputs / '../../START-HERE.html'
+        if master.is_file() and b'<!-- workspace-guide-start -->' in master.read_bytes():
+            return master
+    return outputs / 'START-HERE.html'
+
+
+def publish_landing(outputs, generated, previous):
+    """Refresh the catalogue without overwriting the surrounding master content."""
+    outputs = Path(outputs)
+    target = landing_path(outputs)
+    if target == outputs / 'START-HERE.html':
+        return generated
+    if previous is None:
+        raise ValueError('The master landing page disappeared during publication')
+    return merge_workspace_guide(previous, generated, target, outputs / 'START-HERE.html')
+
+
+def refresh_landing(outputs, raw, bind):
+    """Apply the current guide links to the standalone or embedded catalogue."""
+    outputs = Path(outputs)
+    target = landing_path(outputs)
+    if target == outputs / 'START-HERE.html':
+        from scripts.reviews.panel_defaults import home_panel_links
+        return guide(outputs, 0, home_panel_links(raw), bind)
+    marker = b'<!--figure-guide-->'
+    fragment = guide(outputs, 0, b'<main></main>', bind)
+    if marker not in fragment:
+        return raw
+    mapped = merge_workspace_guide(b'<body></body>', fragment, target, outputs / 'START-HERE.html')
+    _, snippet, _ = mapped.split(marker)
+    if raw.count(marker) != 2:
+        raise ValueError('Master catalogue has invalid figure guide markers')
+    before, _, after = raw.split(marker)
+    return before + marker + snippet + marker + after
 
 
 def guide(outputs, number, raw, bind=None):
