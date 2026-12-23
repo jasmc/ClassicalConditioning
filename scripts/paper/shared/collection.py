@@ -237,7 +237,7 @@ def validate_saved_wrapper(raw,figures,receipt,authored_builder,current_builder)
 
 
 def recover(*,receipt_path,receipt_sha256,builder_source,evidence_path,state_path=STATE):
-    """Publish only recovered repository evidence/state; preserve all SSD bytes."""
+    """Publish recovered evidence and state while preserving saved artwork bytes."""
     state_path=Path(state_path);evidence_path=Path(evidence_path)
     if not evidence_path.resolve().is_relative_to(ROOT/'records') or not evidence_path.parent.is_dir():
         raise ValueError('Use an existing repository evidence directory')

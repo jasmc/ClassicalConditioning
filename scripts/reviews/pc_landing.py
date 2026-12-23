@@ -1,10 +1,8 @@
 """Build the Windows current-work gateway from the existing scoped selections.
 
-Run only after copying and verifying the intended packages. The gateway is
-create-only: an existing landing page is never overwritten. The copied layout
-must mirror the project-home-relative layout on JOAQUIM. A matching F: copy is
-linked only after its bytes match the authenticated source; otherwise the link
-continues to the retained source on JOAQUIM.
+Run after copying and verifying the intended packages. The gateway creates a
+new landing page. It links an F: copy after checking its bytes against the
+authenticated source and otherwise uses the resolved source location.
 """
 from __future__ import annotations
 
@@ -22,7 +20,7 @@ from urllib.parse import quote
 from classical_conditioning.external_artifacts import relocated_external_directory, resolve_artifact
 from classical_conditioning.figure_workspace import state_lock
 from classical_conditioning.pc_working_storage import OUTPUTS, TECHNICAL, activation, canonical_pc_reference, _physical_names
-from scripts.maintenance.storage_migration import publish_controls
+from scripts.maintenance.storage_migration import create_atomic, publish_controls
 from scripts.reviews.panel_defaults import PANELS, panel_defaults
 
 REPO = Path(__file__).resolve().parents[2]
@@ -119,7 +117,7 @@ def build(home, source, repo=REPO, *, activation_pointer=None):
         try:
             panels += f'<h2>Figure {n}</h2>' + panel_defaults(n, repo, url, bind)
         except FileNotFoundError:
-            panels += f'<h2>Figure {n}</h2><p>Some historical selection evidence is unavailable while JOAQUIM is disconnected.</p>'
+            panels += f'<h2>Figure {n}</h2><p>Some historical selection evidence is unavailable from the retained project files.</p>'
     library = repo / 'docs/paper/figures/review-library.json'
     raw = library.read_bytes()
     bind({str(library): hashlib.sha256(raw).hexdigest()})
@@ -134,7 +132,7 @@ def build(home, source, repo=REPO, *, activation_pointer=None):
             try:
                 path = resolve_artifact(ref, repo=repo, expected_sha256=entry['sha256'])
             except FileNotFoundError:
-                studies.append(f'<li>{html.escape(entry["title"])} — historical item unavailable while JOAQUIM is disconnected.</li>')
+                studies.append(f'<li>{html.escape(entry["title"])} — historical item unavailable from the retained project files.</li>')
                 continue
             bind({str(path): entry['sha256']})
             studies.append(f'<li><a href="{html.escape(url(path), quote=True)}">'
@@ -244,19 +242,6 @@ def pc_catalogue(source, routes):
         raise ValueError('Unrecognized historical artwork navigation')
     return (raw if any('ClassicalConditioning Outputs/' in key for key in prefixes)
             else raw.replace(old, new)).encode('utf-8')
-
-
-def create_atomic(destination, content):
-    descriptor, temporary = tempfile.mkstemp(prefix='.landing-', dir=destination.parent)
-    try:
-        with os.fdopen(descriptor, 'wb') as stream:
-            stream.write(content)
-            stream.flush()
-            os.fsync(stream.fileno())
-        # Hard-link creation fails if the destination already exists.
-        os.link(temporary, destination)
-    finally:
-        os.unlink(temporary)
 
 
 def main():

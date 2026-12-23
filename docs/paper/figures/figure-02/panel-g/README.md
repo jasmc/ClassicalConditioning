@@ -38,9 +38,9 @@ artifact identities. No G payload was moved, merged or deleted by this review.
 
 | Explanatory-guide revision | What distinguishes it |
 | --- | --- |
-| [Preview 01](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Scientific%20Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview01/review.html>) | Earlier explanation and reader code; separate notebook key. |
-| [Preview 02](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Scientific%20Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview02/review.html>) | Added distinctions between planned contrasts, original D/M/R families and proposed versus executed methods; separate notebook key. |
-| [Preview 03](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Scientific%20Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview03/review.html>) | Same manuscript as preview 02, with different builder/reader behavior and an added freeze-record source; separate notebook key. |
+| Preview 01 (retired) | Earlier explanation and reader code; separate notebook key. |
+| Preview 02 (retired) | Added distinctions between planned contrasts, original D/M/R families and proposed versus executed methods; separate notebook key. |
+| Preview 03 (retired) | Same manuscript as preview 02, with different builder/reader behavior and an added freeze-record source; separate notebook key. |
 | [Before chapter 14 completion](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Scientific%20Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261023-before-completion/review.html>) | Corrected last-US explanation and link maintenance; its original 13 chapter sections remain byte-identical in the current guide. |
 | [Current discussion guide](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Scientific%20Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/review.html>) | Adds chapter 14; retains the pre-completion guide's notebook key. |
 

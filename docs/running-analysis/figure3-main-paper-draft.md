@@ -53,7 +53,7 @@ illustrated observation; five-trial median bars are descriptive.
 
 ## Reproduce and verify
 
-Use a new existing directory on mounted JOAQUIM, with a start-ticket.json
+Prepare a new directory in the [scope’s figure workspace](../project-maintenance/structure.md#routing-generated-outputs), with a start-ticket.json
 binding the selected atlas state and consumed inputs, previous Figure 3 state,
 protected other-figure pointers, intended outputs, previous working-copy hashes
 and analysis choices. The corrected single-path draft preserves the previous

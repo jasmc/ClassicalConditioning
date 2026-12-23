@@ -12,7 +12,7 @@ The panel map can be changed in the JSON without changing the composer.
 
 ## Rebuild
 
-From the repository root, the default output goes directly to the SSD:
+These repository-root commands document the original build sequence. Before rebuilding, resolve the selected sources and choose a new scoped output under the [current figure workspace](../../../project-maintenance/structure.md#routing-generated-outputs). The older assembly recipe still records its original storage locator.
 
 ```powershell
 & '.venv-trace\Scripts\python.exe' scripts/paper/figure_01/panel_a/build.py
@@ -26,8 +26,8 @@ From the repository root, the default output goes directly to the SSD:
 Use `--watch` to rebuild when a source SVG or the layout JSON changes. Use
 `--strict` only after every slot has a selected source; it rejects placeholders.
 For one-panel review, add `--panel A` (or another panel ID); this writes
-`panels/Fig1_PanelA.svg` and the requested PNG/PDF under the same SSD figure
-folder. Other figure manifests can set their own `figure_id` for the same
+`panels/Fig1_PanelA.svg` and the requested PNG/PDF under the resolved figure
+output folder. Other figure manifests can set their own `figure_id` for the same
 naming convention.
 For example, refine the A scheme at `schemes/Fig1_PanelA_Setup_DejaVuSans_v1.svg`, run
 `--panel A --export png`, inspect `panels/Fig1_PanelA.png`, then run the full command
@@ -45,17 +45,17 @@ only that panel's content on the next build. The output SVG embeds its sources
 as vector elements and prefixes their IDs and CSS classes. The `.svg.json`
 sidecar records input hashes and missing slots. The repository holds only the
 layout recipe and composer; scheme assets, fonts, assembled figures, and
-individual panel previews live under
+individual panel previews originally lived under
 `J:\ClassicalConditioning Outputs\ORGER-JOAQUIM\outputs\figure1-assembly\`.
 
-The five supplied J: drive SVGs are retained byte-for-byte in the SSD `schemes/`
-folder. Names ending `_source.svg` are archival artwork; versioned SVGs are
-editable proposals. The current layout selects A's font-normalized SVG,
+The 26 October disposition below records byte-for-byte retention of the five
+supplied J: drive SVGs in the original `schemes/` folder. Names ending
+`_source.svg` identify archival artwork. Versioned SVGs are editable proposals. The current layout selects A's font-normalized SVG,
 B exploratory v4, and C exploratory v2. Earlier B and C proposals remain in
 `schemes/`, with their earlier combined review at `figure1-exploratory-BC.svg`.
 The supplied files are named:
 
-| Original | SSD scheme name |
+| Original | Recorded scheme name |
 | --- | --- |
 | Asset 6 | `Fig1_PanelA_Setup_source.svg` |
 | Asset 10 | `Fig1_PanelB_ConditionTiming_source.svg` |
@@ -63,7 +63,7 @@ The supplied files are named:
 | Asset 11 | `Fig1_PanelsB-C_SessionTimeline_source.svg` |
 | Asset 5 | `Fig1_PanelsB-C_SessionTimelineAlternative_source.svg` |
 
-On 26 October 2026, the five redundant SSD-root SVG copies were removed after
+On 26 October 2026, the five redundant top-level SVG copies in the old layout were removed after
 direct byte comparison with these retained named sources. Old root/J: references
 resolve through the recovery index and relocation map; the PNG previews remain.
 The [disposition](../../../../records/repository-history/2026-10-26-storage-disposition-review/root-svg-disposition.json)
@@ -78,8 +78,8 @@ bytes remain unchanged; current selected artwork still resolves from scoped stat
 
 For an exploratory replacement without changing the selected panel in the
 layout, use `--replace-panel-source B=schemes/Fig1_PanelB_ConditionTiming_exploratory.svg`
-with `--output` set to a separate SSD SVG path. This works with `--panel B` for
-a standalone review and without it for the whole figure. The override and
+with `--output` set to a separate SVG path in the scoped figure workspace. Use
+`--panel B` for a standalone review and without it for the whole figure. The override and
 its source hash are recorded in the output's `.svg.json` sidecar.
 The override drops crop and font-repair instructions tied to the selected
 source, so a clean replacement C SVG is not cropped using the old compound
@@ -94,7 +94,7 @@ replaced with live DejaVu Sans text; its original vector artwork is retained
 in the untouched source asset. B/C exploratory versions use live text and
 consistent regular/bold roles. New figure layouts can set
 `font_family`; the default is DejaVu Sans. The regular and bold font files and
-their license are stored in the SSD `fonts/` folder. For Inkscape export,
+their license were supplied in the assembly package’s `fonts/` folder. For Inkscape export,
 `font_directory` supplies a local Fontconfig file so PNG/PDF use those same
 glyphs rather than substituting another system font.
 
@@ -126,7 +126,7 @@ Selected B v5 restores one shared Control bar with pale alternative US dots
 and unknown latency ticks. E retains its five full-range overview traces;
 `E-detail` is an auxiliary SVG belonging to E, with only Early and Late Train
 y zooms. F/G/H use heatmap v2 with trial-specific [−15, 0) s baselines.
-All prior versioned sources and review assemblies remain on SSD.
+Use the recovery records for earlier sources and review assemblies.
 
 Rebuild the changed assets and composition:
 
@@ -144,7 +144,7 @@ The heatmap builder independently validates its source artifacts. See
 
 ## 6 October 2026: E all-trial overlay review
 
-A–D use the hashed frozen SVG snapshots in `frozen/2026-10-05-ABCD`; the frozen baseline is [−15, 0) s. D was recentered to this interval before freezing (largest reference shift 0.49 degrees). E v4 now overlays untransformed raw vigor on the exact stored 0.5 s heatmap values for all five trials. All rows retain −20 to +20 s, with shared raw y limits 0–0.6 rad/ms and shared heatmap-value limits −1.25 to +0.75. The y display clips large raw peaks; earlier full-range SVGs remain available. Bars are behind the black trace and retain missing-bin gaps. There is no separate inset or x zoom. `scripts/build_figure1_vigor_overlay.py` regenerates E directly to the SSD and checks source hashes, baseline bounds, bin centers, and exact saved-value equality. F–H remain pending review. The review assembly uses this chat’s A–H lettering; older C/D review adapters retain historical names.
+A–D use the hashed frozen SVG snapshots in `frozen/2026-10-05-ABCD`; the frozen baseline is [−15, 0) s. D was recentered to this interval before freezing (largest reference shift 0.49 degrees). E v4 now overlays untransformed raw vigor on the exact stored 0.5 s heatmap values for all five trials. All rows retain −20 to +20 s, with shared raw y limits 0–0.6 rad/ms and shared heatmap-value limits −1.25 to +0.75. The y display clips large raw peaks; earlier full-range SVGs remain available. Bars are behind the black trace and retain missing-bin gaps. There is no separate inset or x zoom. `scripts/build_figure1_vigor_overlay.py` is the historical E overlay builder. It checks source hashes, baseline bounds, bin centers, and exact saved-value equality. F–H remain pending review. The review assembly uses this chat’s A–H lettering; older C/D review adapters retain historical names.
 
 ## Standing layout and scientific relationships
 

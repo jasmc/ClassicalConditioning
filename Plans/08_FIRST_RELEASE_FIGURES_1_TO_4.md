@@ -35,7 +35,7 @@ block-specific denominators and matched-control identities remain required.
 - Verify code/environment, source inventory, configuration/recipe, metric/detector, cohort, outcomes, statistical or learner method, diagnostics and panel inputs by identity and hash.
 - Check that unavailable/inconclusive assay inputs are represented honestly; do not invent 10sTrace data or approve a placeholder implicitly.
 - Freeze new accepted panels/assemblies only through the explicit figure-freeze command when authorized; preserve existing freezes.
-- Publish one immutable release manifest and tagged commit linking repository definitions/code to verified external numerical payloads and figure exports. Record reproduction commands and SSD/archive locations.
+- Publish one immutable release manifest and tagged commit linking repository definitions/code to verified external numerical payloads and figure exports. Record reproduction commands and verified artifact locations.
 
 ## Release preparation and acceptance gates
 

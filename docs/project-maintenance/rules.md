@@ -69,8 +69,8 @@ python -m unittest discover -s tests -p 'test_repository_*.py'
 ```
 
 The first command checks local organization and direct current bindings. The
-external check additionally needs JOAQUIM and authenticates archive payloads and
-exact recovered versions. Tests include the actual local repository policy,
+external check authenticates retained archive payloads and exact recovered
+versions through verified storage paths. Tests include the actual local repository policy,
 synthetic failures and strict transfer/prune protections. Passing these checks
 does not approve scientific results or certify rendered figures.
 
@@ -89,7 +89,7 @@ commands above remain supported without a GitHub Actions dependency.
 `recorded_repository_roots` in the structure policy maps only known historical
 checkout prefixes for local verification in another checkout; it never substitutes
 external payloads or rewrites frozen paths. External authentication still
-requires `--external` on the connected author machine.
+requires `--external` with the retained project storage available.
 
 ## Maintenance acceptance
 

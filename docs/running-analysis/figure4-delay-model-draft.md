@@ -22,9 +22,9 @@ Its [scoped draft state](../paper/figures/figure-04/delay-model-draft-state.json
 binds the editable SVG, minimal HTML review, legend, analysis, semantic registry
 and rendered layout evidence. It selects no scientific method or learner rule.
 
-The external directory is
+The October pilot recorded this output locator
 `J:\ClassicalConditioning Outputs\current\reviews\figure4-delay-model-draft-20261022`.
-JOAQUIM must be connected. The [starting ticket](../../records/figure-reviews/figure-04/delay-model-draft-start-20261022.json)
+The historical driver still references its original paths. Verify the retained sources and their bindings before attempting replay. The [starting ticket](../../records/figure-reviews/figure-04/delay-model-draft-start-20261022.json)
 captures previous authority and the authenticated Figure 3 exploratory atlas.
 Original versioned corrected-v1 metric, corrected-v2 movement and corrected-v3
 temporal files are authenticated against that atlas and temporal completion

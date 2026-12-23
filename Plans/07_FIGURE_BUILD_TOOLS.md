@@ -169,8 +169,7 @@ finding without checking the current selected bytes and latest author scope.
    classify each finding as confirmed, measured, source-derived or unverified.
    Evidence rows carry element/relationship ID, source hash, expected value,
    actual final measurement, unit/tolerance, reproduction and disposition.
-   If JOAQUIM is absent, continue code/docs and authenticated offline design;
-   stale local snapshots are not current authority. Record unavailable checks.
+   If the selected evidence is unavailable, continue code, documentation and authenticated offline design. Record the checks that could not run, and use only the selected evidence for current claims.
 2. **Rules and consumers (N04–N12, N27).** Use the implemented profile resolver
    and explicit `theme.py` adapter. Complete `export.py`, `figure_workspace.py`,
    scoped renderer integration and compatible freeze validation, with profile
@@ -271,7 +270,7 @@ not replacement selection pointers or blanket compliance claims:
 | Delivery evidence | Browser/responsive and two-page print review exist. Embedding screenshots have nonzero pixel differences; the DOM comparison includes hidden zero-box nodes and needs correction before numerical equivalence can be claimed. Actual production-PDF font/editability validation remains open. |
 | Scientific scope | Figure 2 C/F/I remain Pending. B/H retain distinct unfinished estimators; H ratios are not the D/E/G log-difference outcome. No whole-figure freeze or submission readiness follows. |
 
-The external review area is
+The original review locator was
 `/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/nature-main-20261016/`.
 `size-guide.html` and its evidence are an explicitly annotated review;
 `main-paper-figures.html` is the collection destination resolved through state.
@@ -310,7 +309,7 @@ an unselected candidate changing only those two fills; all other SVG bytes
 remain identical. Native before/after rendering restores the hidden LT points,
 labels and statistical marks, with no changed pixels outside the target canvas
 regions. Ten focused safety/publication tests pass. The exact candidate,
-matching HTML, original snapshots and evidence live on JOAQUIM.
+matching HTML, original snapshots and evidence were recorded in the historical review package above.
 
 Fresh exact browser frame measurements are still required before selecting that
 candidate. The old Edge report is not evidence for the changed SVG. Scientific/

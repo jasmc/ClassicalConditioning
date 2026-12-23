@@ -1,7 +1,7 @@
 """Guarded exploratory 3sTrace CR profile pilot; never selects a learner method.
 
 Run extract, model, render, then publish after exact browser/visual verification.
-Permanent data, SVG and HTML are stored only on the authenticated external SSD.
+The saved data, SVG and HTML belong to the versioned draft package.
 """
 from __future__ import annotations
 

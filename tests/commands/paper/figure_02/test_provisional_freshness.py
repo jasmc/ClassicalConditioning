@@ -11,7 +11,10 @@ import unittest
 from unittest.mock import patch
 
 
-SPEC = importlib.util.spec_from_file_location('figure2_freshness', Path(__file__).resolve().parents[1] / 'scripts/paper/figure_02/check_provisional_freshness.py')
+REPO = next(parent for parent in Path(__file__).resolve().parents
+            if (parent / 'pyproject.toml').is_file() and (parent / 'src/classical_conditioning').is_dir())
+SPEC = importlib.util.spec_from_file_location(
+    'figure2_freshness', REPO / 'scripts/paper/figure_02/check_provisional_freshness.py')
 CHECK = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CHECK)
 

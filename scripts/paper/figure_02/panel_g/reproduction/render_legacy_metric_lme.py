@@ -1,4 +1,4 @@
-"""Versioned Delay G mixed-effects review; fixed legacy metric, SSD outputs only.
+"""Versioned Delay G mixed-effects review using the fixed legacy metric.
 
 Reuses the active condition-aware LME fit/contrast code. Descriptive whole-fish
 bootstrap is separate from model-based inference. Never edits the assembly.
@@ -195,7 +195,7 @@ def main():
     args = parser.parse_args()
     out = args.output_dir or args.assembly_root / 'row3-trial-ratio-review' / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '-delay-boutonly-lme')
     if args.assembly_root.resolve() not in out.resolve().parents:
-        raise ValueError('Scientific outputs must stay under the designated SSD assembly root.')
+        raise ValueError('Scientific outputs must stay under the designated assembly root.')
     out.mkdir(parents=True, exist_ok=False)
     say('OUTPUT_DIRECTORY=' + str(out))
     old = json.loads(args.source_panel.read_text())

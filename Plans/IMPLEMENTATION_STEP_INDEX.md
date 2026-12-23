@@ -52,7 +52,7 @@ Renumbered consecutively on 2026-10-12. The map is recorded in [plan renumbering
 | Identifier | Record | Completion |
 |---|---|---|
 | 12 | [Study artifact storage](../records/repository-history/2026-12-06-plan-retirement/12_STUDY_ARTIFACT_STORAGE.md) | Source migration archived. Reader verification remains with the [Figure 2 G/H/I audit](../docs/paper/figures/figure-02/statistical-audit.md#reader-verification-follow-up) and [Figure 3 BLUP comparison](../docs/paper/figures/figure-03/blup-comparison.md#reader-verification-follow-up). |
-| 18 | [SSD project home](../records/repository-history/2026-12-06-plan-retirement/18_SSD_PROJECT_HOME.md) | Archived by author direction. Historical recovery gaps, platform checks and pending dispositions are recorded in the archive. |
+| 18 | [Historical project storage plan](../records/repository-history/2026-12-06-plan-retirement/18_SSD_PROJECT_HOME.md) | Archived by author direction. Historical recovery gaps, platform checks and pending dispositions are recorded in the archive. |
 | 18.1 | [AI output policy](../records/repository-history/2026-12-06-plan-retirement/18.1_AI_OUTPUT_POLICY.md) | Archived by author direction. The folder policy and publisher receipts own the operational workflow. Live-client trust checks remain unverified. |
 | 01.1 | [Current and legacy behavioral code audit](../records/scientific-evidence/audits/2026-12-03-behavioral-code/README.md) | Source review completed for all nine numbered scripts, including four learner variants. Three Terra reviews and lead handoff checks completed. Paper-scale numerical comparison remains open. [Exact retired plan](../records/scientific-evidence/audits/2026-12-03-behavioral-code/completed-plan-01.1.md) |
 | 17 | [Project-scoped Codex workflow](../records/repository-history/README.md#project-scoped-codex-workflow) | Verified project discovery, notebook compatibility, saved-result review and Paper handoff. |
@@ -65,7 +65,7 @@ Completed maintenance on 2026-10-17: [organization reconciliation](../records/re
 
 Maintenance follow-up on 2026-10-23: [script lifecycle and CI](../records/repository-history/README.md#retired-maintenance-prose) resolves the 14 pending classifications and five historical-candidate recommendations, catalogues the guide repair and initially implemented organization CI. The 25 October author direction removes CI; local checks remain supported. The later authorized script reorganization completed the proposed archive-helper disposition with verified external recovery.
 
-Maintenance on 2026-10-23: [repository and SSD review organization](../records/repository-history/README.md#retired-maintenance-prose) inventories project/output ownership, repairs maintained navigation and publishes a reading library for Figure 2 G/H/I and Figures 3/4. Scientific selections and gates are unchanged.
+Maintenance on 2026-10-23: [repository and review organization](../records/repository-history/README.md#retired-maintenance-prose) inventories project/output ownership, repairs maintained navigation and publishes a reading library for Figure 2 G/H/I and Figures 3/4. Scientific selections and gates are unchanged.
 
 ## Historical implementation record
 
@@ -112,13 +112,13 @@ Maintenance on 2026-10-25: [CI removal and regression follow-up](../records/repo
 
 Baseline/input validation → reviewed cohort → outcomes and justified inference → validated learner representation → Figure 4 analysis → reviewed Figures 1–4 → first release. Figure infrastructure and Figure 1/2 review can progress alongside upstream work; paper claims wait for their applicable scientific evidence.
 
-Supplementary composition, tail mechanistic analyses and imaging do not block the first release. Cleanup is independent of analysis order. Phase A retains pending payloads; Phase B requires verified JOAQUIM transfer.
+Supplementary composition, tail mechanistic analyses and imaging do not block the first release. Cleanup is independent of analysis order. Phase A retains pending payloads; Any future disposition requires verified retention and recovery under the [current storage procedure](../docs/project-maintenance/storage.md).
 
 ## Updating status
 
 Record only scoped accepted changes and their evidence. Keep completed descriptions in documentation, decisions in the decision register, and per-file transfer state in the archive inventory. Do not mark unrelated work complete.
 
-Completion follow-up on 2026-10-25: [guarded saved-draft reconciliation](../records/figure-reviews/authority-reconciliation-20261025/README.md) resolves all four Figure 1/2 artifact conflicts and refreshes the ordered collection. The [BLUP comparison](../docs/paper/figures/figure-03/blup-comparison.md) now contains completed numerical calibration/validation and an SSD-owned decision study. Accepted freezes, Figure 3 selection, primary cohort and Figure 4 alternatives remain unchanged.
+Completion follow-up on 2026-10-25: [guarded saved-draft reconciliation](../records/figure-reviews/authority-reconciliation-20261025/README.md) resolves all four Figure 1/2 artifact conflicts and refreshes the ordered collection. The [BLUP comparison](../docs/paper/figures/figure-03/blup-comparison.md) now contains completed numerical calibration/validation and a linked decision study. Accepted freezes, Figure 3 selection, primary cohort and Figure 4 alternatives remain unchanged.
 
 Documentation and statistics follow-up on 2026-10-25:
 [current Figure 2 methods](../docs/paper/figures/figure-02/current-methods.md)

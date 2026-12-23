@@ -83,7 +83,7 @@ def read_identity(port, path):
 
 def audit():
     if activation() is None or _volume_guid(OLD.anchor) != SOURCE_VOLUME_GUID:
-        raise ValueError('The verified PC cutover and the original JOAQUIM volume must be available')
+        raise ValueError('Historical dual-storage audit unavailable. It requires the verified PC cutover and original archive.')
     pointer_path = PC_HOME / ACTIVATION
     initial = pointer_path.read_bytes()
     pointer = json.loads(initial)

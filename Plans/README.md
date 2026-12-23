@@ -19,13 +19,13 @@ This folder contains future work, this navigation page and the [implementation i
 | [09 Supplementary figures](09_SUPPLEMENTARY_FIGURES.md) | Supporting controls, sensitivity analyses and supplementary panels |
 | [10 Tail mechanisms](backlog/10_TAIL_MECHANISTIC_ANALYSES.md) | Later tail-mechanism analyses |
 | [11 Behavior/imaging integration](backlog/11_BEHAVIOR_IMAGING_INTEGRATION.md) | Optional imaging integration |
-| 19 | [AI-assisted scientific research](19_AI_SCIENTIFIC_WORKFLOW.md) | Exploration, evidence checks, independent critique and later manuscript integration |
+| [19 AI-assisted scientific research](19_AI_SCIENTIFIC_WORKFLOW.md) | Exploration, evidence checks, independent critique and later manuscript integration |
 
 [Figure 1 F–H analysis versions and reruns](extra/figure-01-fgh-analysis-versions.md) preserves the historical recipes and recovery references.
 
 The first release covers main Figures 1–4 and necessary scientific evidence. Supplementary composition, tail mechanisms and imaging are separate. Required learner validation and main-claim controls remain mandatory.
 
-Plans 3.1 and 5.1 sit under their parent workstreams. The Figure 3 learning notes consolidate former Plans 04 and 4.1, including their open questions and future work.
+Plans 3.1, 3.2 and 5.1 sit under their parent workstreams. The Figure 3 learning notes consolidate former Plans 04 and 4.1, including their open questions and future work.
 
 [Author’s conditioning notes, 7 December 2026](extra/2026-12-07-conditioning-notes.md) collects the original notes, their links to the plans, unresolved terminology and later experiment ideas.
 

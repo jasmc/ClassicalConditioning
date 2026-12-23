@@ -10,8 +10,7 @@ Control/Learner/Nonlearner behavioral comparisons remain in Figure 4.
 
 The separate [exploratory state](../paper/figures/figure-03/exploratory-state.json)
 binds the self-contained `review.html`, editable `overview.svg`, legend, artifact
-manifest and exact-render layout evidence. All media and numerical payloads are
-under the explicit external destination:
+manifest and exact-render layout evidence. The original review and numerical payloads were published under this recorded locator:
 
 ```text
 /Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure3-learner-exploration-g-style-20261015
@@ -91,14 +90,14 @@ imply Trace fish were excluded or that their inventory has been reconciled.
 
 `scripts/paper/figure_03/supplement/build_atlas.py` separates `prepare`, `classify`,
 `render`, `verify` and `publish`. Use `.venv/bin/python` from the repository
-root and an existing directory on mounted JOAQUIM. `prepare` and `classify`
+root and an authenticated directory resolved from the [scoped state](../paper/figures/figure-03/exploratory-state.json) for verification. For new outputs use the [owning project folder](../project-maintenance/structure.md#routing-generated-outputs). `prepare` and `classify`
 are scientific rebuilds; do not run them to change presentation. `classify`
 uses the existing isolated legacy worker and leaves the four originals intact.
 
 For the current review, authenticate without rebuilding:
 
 ```sh
-.venv/bin/python scripts/paper/figure_03/supplement/build_atlas.py verify --output-dir '/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure3-learner-exploration-g-style-20261015'
+.venv/bin/python scripts/paper/figure_03/supplement/build_atlas.py verify --output-dir '<resolved atlas directory>'
 ```
 
 For an authorized presentation change, `render` checks the prior working-output

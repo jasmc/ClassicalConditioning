@@ -2,7 +2,7 @@
 
 The editable [audit manuscript](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Scientific%20Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panels-g-h-i/studies/statistical-audit/report/study.md>)
 and [HTML review](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Scientific%20Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panels-g-h-i/studies/statistical-audit/report/study.html>)
-live together on JOAQUIM. The source registry authenticates the manuscript;
+are retained together in the Scientific Archive. The source registry authenticates the manuscript, and
 the [compact audit record](../../../../records/scientific-evidence/analyses/figure-02-ghi-statistical-audit.json)
 binds inputs, outputs and remaining coverage gaps.
 

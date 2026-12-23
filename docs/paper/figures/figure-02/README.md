@@ -78,7 +78,7 @@ in state; final scientific and production acceptance remains separate.
 
 ## Review discussions and alternatives
 
-The [review library](../review-library.md) links G discussions and independent alternatives, plus the later [H](panel-h/README.md) and [I](panel-i/README.md) SSD drafts. The panel composition above reflects the reconciled working state. Separate
+The [review library](../review-library.md) links G discussions and independent alternatives, plus the later [H](panel-h/README.md) and [I](panel-i/README.md) saved drafts. The panel composition above reflects the reconciled working state. Separate
 range/pooling experiments remain alternatives; directory names such as final
 do not make them scientific freezes. See the [reconciliation record](../../../../records/figure-reviews/authority-reconciliation-20261025/README.md).
 

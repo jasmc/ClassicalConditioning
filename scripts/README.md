@@ -2,7 +2,7 @@
 
 Commands are grouped by figure/panel scope and role. Shared reusable implementation lives in `src/classical_conditioning/`; historical recipes retain their scientific definitions and are labelled reproduction. Folder membership does not approve an analysis.
 
-Seven standing root compatibility paths remain for standing instructions, local checks and the immutable element specification. Other old source identities resolve through archive/relocation records; use the scoped paths below for execution.
+The seven root paths in [Compatibility](#compatibility) preserve standing instructions, local checks and the immutable element specification. See [Scoped trace successors and retained entry points](#scoped-trace-successors-and-retained-entry-points) for the separate trace facades and source-bound root files. Use the scoped paths below for current work. Historical source identities resolve through the archive and relocation records.
 
 - [Current implementation record](../records/repository-archive/script-organization-20261024/README.md).
 - [Script lifecycle policy](../docs/project-maintenance/script-lifecycle.md).
@@ -52,7 +52,7 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [paper/figure_01/panel_b/build_protocol.py](paper/figure_01/panel_b/build_protocol.py) | Draw an exploratory, fully vector Figure 1B from active experiment timing. |
 | [paper/figure_01/panel_c/build_session.py](paper/figure_01/panel_c/build_session.py) | Build an editable SVG schematic of the Figure 1 session protocol. |
 | [paper/figure_01/panel_e/edit_display.py](paper/figure_01/panel_e/edit_display.py) | Guarded E-only display edits using the current trace and selected frozen F rows. |
-| [paper/figure_01/panels_d_e/reproduction/render_saved_traces.py](paper/figure_01/panels_d_e/reproduction/render_saved_traces.py) | Render Figure 1 example traces from the versioned allDelay-full-v1 SSD export. |
+| [paper/figure_01/panels_d_e/reproduction/render_saved_traces.py](paper/figure_01/panels_d_e/reproduction/render_saved_traces.py) | Render Figure 1 example traces from the versioned allDelay-full-v1 export. |
 | [paper/figure_01/panels_d_e/reproduction/render_scaled_log_traces.py](paper/figure_01/panels_d_e/reproduction/render_scaled_log_traces.py) | Compare Figure 1 C/D traces with trial-scaled log vigor baselines. |
 | [paper/figure_01/panels_e_f_g_h/reproduction/audit_camera_gaps.py](paper/figure_01/panels_e_f_g_h/reproduction/audit_camera_gaps.py) | Audit >10 ms intervals back to immutable camera/tracking text logs. |
 | [paper/figure_01/panels_e_f_g_h/reproduction/audit_legacy_cadence.py](paper/figure_01/panels_e_f_g_h/reproduction/audit_legacy_cadence.py) | Compare arrival-clock and legacy presumed-cadence processing for Figure 1. |
@@ -62,10 +62,10 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [paper/figure_01/panels_f_g_h/apply_robust_normalization.py](paper/figure_01/panels_f_g_h/apply_robust_normalization.py) | Prepare and guard publication of robust-normalized Figure 1 heatmaps and linked E bands. Scientific draft work, not a presentation-only edit or freeze. |
 | [paper/figure_01/panels_f_g_h/recolor_trace10_comparison.py](paper/figure_01/panels_f_g_h/recolor_trace10_comparison.py) | Change the standalone 10sTrace shortlist comparison's shared heatmap scale from authenticated numerical caches; exact raster reconstruction, staged review and guarded publication. |
 | [paper/figure_01/panels_f_g_h/reproduction/build_legacy_heatmaps.py](paper/figure_01/panels_f_g_h/reproduction/build_legacy_heatmaps.py) | Build matching, fully vector Figure 1 single-fish legacy-vigor heatmaps. |
-| [paper/figure_01/panels_f_g_h/reproduction/render_saved_heatmaps.py](paper/figure_01/panels_f_g_h/reproduction/render_saved_heatmaps.py) | Render paired single-fish Figure 1 heatmaps from versioned SSD artifacts. |
+| [paper/figure_01/panels_f_g_h/reproduction/render_saved_heatmaps.py](paper/figure_01/panels_f_g_h/reproduction/render_saved_heatmaps.py) | Render paired single-fish Figure 1 heatmaps from versioned processing artifacts. |
 | [paper/figure_01/panels_f_g_h/reproduction/render_trace_example.py](paper/figure_01/panels_f_g_h/reproduction/render_trace_example.py) | Render the historical 3sTrace example fish as a signed Figure 1G review heatmap. |
 | [paper/figure_01/reproduction/verify_abcd_freeze.py](paper/figure_01/reproduction/verify_abcd_freeze.py) | Verify the historical Figure 1 A-D freeze without changing its artifacts. |
-| [paper/figure_02/assembly/build.py](paper/figure_02/assembly/build.py) | Build the Figure 2 review layout, preserving SSD versions and source provenance. |
+| [paper/figure_02/assembly/build.py](paper/figure_02/assembly/build.py) | Build the Figure 2 review layout, preserving saved versions and source provenance. |
 | [paper/figure_02/assembly/replay_event_windows.py](paper/figure_02/assembly/replay_event_windows.py) | Reproduce nominal log medians from the locked December Figure 2 cohort, then evaluate the approved timing margins with the shared trial-window stage. Takes the starting figure package and a staging directory. |
 | [paper/figure_02/assembly/complete_event_window_ratios.py](paper/figure_02/assembly/complete_event_window_ratios.py) | Verify finite Trace vigor and combine it with the authenticated Delay shard into the canonical Figure 2 and Figure 3 trial ledger. `calculate` and `finalize` write staged data and provenance. |
 | [paper/figure_02/assembly/build_event_window_candidate.py](paper/figure_02/assembly/build_event_window_candidate.py) | Stage and refit the three G–I log-vigor panels with the December event windows, render the assembly, and bind its evidence to the canonical trial ledger. |
@@ -77,7 +77,6 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [paper/figure_02/assembly/align_statistics.py](paper/figure_02/assembly/align_statistics.py) | Restore statistical marks to the trajectory trial coordinates; abbreviate only row labels and bind their full explanations to the matching legend, preserving all results. |
 | [paper/figure_02/assembly/stats_phase_guides.py](paper/figure_02/assembly/stats_phase_guides.py) | Authenticate every G/H/I statistical mark against saved trial/block positions and restore phase separators, preserving all other artwork through guarded publication. |
 | [paper/figure_04/exports/shared_y.py](paper/figure_04/exports/shared_y.py) | Export-only shared signed-vigor y scale for the requested Delay/3sTrace catch panels; remap saved artwork without refitting or changing scientific draft selection. |
-| [paper/figure_04/exports/shared_x_window.py](paper/figure_04/exports/shared_x_window.py) | Historical axis-only export with unchanged narrow-window values. It does not provide full-window analysis or supported curves outside the original fit. |
 | [paper/figure_04/exports/full_window.py](paper/figure_04/exports/full_window.py) | Authenticate saved full-window trial tables, recompute fish summaries and refit six-df spline models with whole-fish bootstrap over [-20,20); separate render and guarded provisional publication stages. |
 | [paper/figure_04/exports/finish_full_window.py](paper/figure_04/exports/finish_full_window.py) | Attach scoped invisible frames and create the lossless PNG-based PDF at 600 effective dpi using bundled PDF dependencies. |
 | [paper/figure_04/exports/verify_full_window.py](paper/figure_04/exports/verify_full_window.py) | Check all saved plotted point centers, curve vertices and band polygons against full-window numerical outputs and common axes. |
@@ -90,13 +89,13 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [paper/figure_02/panel_g/build_study_guide.py](paper/figure_02/panel_g/build_study_guide.py) | Build an evidence-bound teaching guide; never fit models or publish figure state. |
 | [paper/figure_02/panel_g/reproduction/audit_delay_lmm.py](paper/figure_02/panel_g/reproduction/audit_delay_lmm.py) | Reproduce all saved Delay LMMs and independently check contrast algebra. |
 | [paper/figure_02/panel_g/reproduction/render_historical_logmedian.py](paper/figure_02/panel_g/reproduction/render_historical_logmedian.py) | Matched historical LogMedian outcome; unchanged corrected frames and cohort. |
-| [paper/figure_02/panel_g/reproduction/render_legacy_metric_lme.py](paper/figure_02/panel_g/reproduction/render_legacy_metric_lme.py) | Versioned Delay G mixed-effects review; fixed legacy metric, SSD outputs only. |
+| [paper/figure_02/panel_g/reproduction/render_legacy_metric_lme.py](paper/figure_02/panel_g/reproduction/render_legacy_metric_lme.py) | Prepare a versioned Delay G mixed-effects review using the fixed legacy metric and the designated assembly folder. |
 | [paper/figure_02/panel_g/reproduction/render_phase_lmm.py](paper/figure_02/panel_g/reproduction/render_phase_lmm.py) | Observed bout-only medians and separate global/phase-aware LMM contrasts. |
 | [paper/figure_02/panel_g/run_independent_review.py](paper/figure_02/panel_g/run_independent_review.py) | Run the isolated Figure 2 G analysis without changing any selected figure. |
 | [paper/figure_02/panel_g/run_technical_sensitivity.py](paper/figure_02/panel_g/run_technical_sensitivity.py) | Run the independent, source-only technical protocol sensitivity. |
-| [paper/figure_02/panel_g/verify_study_guide.cjs](paper/figure_02/panel_g/verify_study_guide.cjs) | Retained technical workflow helper |
+| [paper/figure_02/panel_g/verify_study_guide.cjs](paper/figure_02/panel_g/verify_study_guide.cjs) | Exercise the Figure 2 G guide, its artworks and notebook import/export in a fresh browser context. Write test exports, screenshots and a verification report to the supplied QA directory. |
 | [paper/figure_02/panels_g_h_i/audit_saved_statistics.py](paper/figure_02/panels_g_h_i/audit_saved_statistics.py) | Reconcile hash-bound saved outcomes, bootstrap draws, models and selected SVG statistical labels; produce an external audit without refitting or selecting science. |
-| [paper/figure_02/panels_a_d_g/reproduction/render_saved_delay.py](paper/figure_02/panels_a_d_g/reproduction/render_saved_delay.py) | Render descriptive Figure 2 A/D/G Delay-control panels from the SSD cohort. |
+| [paper/figure_02/panels_a_d_g/reproduction/render_saved_delay.py](paper/figure_02/panels_a_d_g/reproduction/render_saved_delay.py) | Render descriptive Figure 2 A/D/G Delay-control panels from the saved cohort. |
 | [paper/figure_02/panels_d_e/reproduction/audit_bout_statistics.py](paper/figure_02/panels_d_e/reproduction/audit_bout_statistics.py) | Recheck B rank tests and separately audit its zero-baseline reference. |
 | [paper/figure_02/panels_d_e/reproduction/review_block_log_median.py](paper/figure_02/panels_d_e/reproduction/review_block_log_median.py) | Compare selected D/E ratios with the legacy log-median outcome on corrected frames. |
 | [paper/figure_02/panels_d_e/reproduction/review_bout_only.py](paper/figure_02/panels_d_e/reproduction/review_bout_only.py) | Rebuild both active D/E outcomes under the standing bout-only vigor policy. |
@@ -104,43 +103,42 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [paper/figure_02/panels_d_g/reproduction/render_legacy_statistics.py](paper/figure_02/panels_d_g/reproduction/render_legacy_statistics.py) | Figure 2D legacy-style stars and Figure 2G authenticated LME review. |
 | [paper/figure_02/panels_e_h/reproduction/render_trace_legacy.py](paper/figure_02/panels_e_h/reproduction/render_trace_legacy.py) | Render exploratory Figure 2E/H using the archived normalized-vigor layout. |
 | [paper/figure_02/reproduction/recover_saved_panels.py](paper/figure_02/reproduction/recover_saved_panels.py) | Recover Figure 2 review panels from authenticated, existing processed data. |
-| [paper/figure_03/build_blup_study.py](paper/figure_03/build_blup_study.py) | Build an SSD-owned Markdown/HTML study from completed authenticated BLUP results; no model execution or scientific selection. |
+| [paper/figure_03/build_blup_study.py](paper/figure_03/build_blup_study.py) | Build a Markdown and HTML study from completed, authenticated BLUP results. |
 | [paper/figure_03/build_main_draft.py](paper/figure_03/build_main_draft.py) | Build and guard the Figure 3 main-paper draft; no classifier fit or freeze. |
 | [paper/figure_03/build_study_guide.py](paper/figure_03/build_study_guide.py) | Build a source-bound, offline educational guide; never select analysis/figure state. |
 | [paper/figure_03/reproduction/render_trace_legacy_classifier.py](paper/figure_03/reproduction/render_trace_legacy_classifier.py) | Render an exploratory 3sTrace learner review from the archived WIP rule. |
 | [paper/figure_03/run_blup_comparison.py](paper/figure_03/run_blup_comparison.py) | Authenticated, isolated Delay/control BLUP calibration and independent stress checks; no method selection or figure-state update. |
 | [paper/figure_03/supplement/build_atlas.py](paper/figure_03/supplement/build_atlas.py) | Build/verify/publish a guarded exploratory Figure 3 atlas on external storage. |
-| [paper/figure_03/supplement/verify_atlas.cjs](paper/figure_03/supplement/verify_atlas.cjs) | Retained technical workflow helper |
-| [paper/figure_03/verify_main_draft.cjs](paper/figure_03/verify_main_draft.cjs) | Retained technical workflow helper |
+| [paper/figure_03/supplement/verify_atlas.cjs](paper/figure_03/supplement/verify_atlas.cjs) | Check the atlas inventory, search, filters and embedded SVGs in a browser. Write frame measurements and UI reports to the candidate directory and screenshots to a supplied directory. |
+| [paper/figure_03/verify_main_draft.cjs](paper/figure_03/verify_main_draft.cjs) | Measure the saved Figure 3 draft SVG in a browser. Write a preview to the supplied path and the layout report beside the draft. |
 | [paper/figure_03/verify_reference_roles.py](paper/figure_03/verify_reference_roles.py) | Verify exact Figure 3 heatmap/color roles and G observed-outcome transfer. |
 | [paper/shared/apply_annotation_alignment.cjs](paper/shared/apply_annotation_alignment.cjs) | Explicit candidate annotation alignment; counterpart verify_annotations.cjs verifies saved artwork |
 | [paper/shared/apply_axis_geometry.cjs](paper/shared/apply_axis_geometry.cjs) | Explicit candidate-axis edits; counterpart verify_axis_geometry.cjs verifies saved artwork |
 | [paper/shared/assemble_svg.py](paper/shared/assemble_svg.py) | Compose replaceable SVG panels from a declarative paper-figure layout. |
 | [paper/shared/build_legend_review.py](paper/shared/build_legend_review.py) | Scoped candidate SVG/legend publication without recomputation; the separate no-candidate branch reconstructs Figure 1 numerical artwork. No freeze. |
 | [paper/shared/calibrate_layout_frames.py](paper/shared/calibrate_layout_frames.py) | Separate preset comparison; never rewrites selected figure artifacts or state. |
-| [paper/shared/collect_layout_evidence.cjs](paper/shared/collect_layout_evidence.cjs) | Retained technical workflow helper |
+| [paper/shared/collect_layout_evidence.cjs](paper/shared/collect_layout_evidence.cjs) | Open the prepared Figure 1 and 2 browser check pages and trigger saved-SVG measurement. Write browser reports to the candidate directory and screenshots to the supplied directory or the system temp directory. |
 | [paper/shared/collection.py](paper/shared/collection.py) | Apply explicit main-paper layout ownership to authenticated selected drafts. |
 | [paper/shared/correct_relationships.py](paper/shared/correct_relationships.py) | Correct typed panel relationships and named axis-title formatting in drafts. |
 | [paper/shared/freeze.py](paper/shared/freeze.py) | Standalone freeze gate, usable without importing the scientific libraries. |
 | [paper/shared/lock_versions.py](paper/shared/lock_versions.py) | Guarded byte-for-byte provisional presentation locks for explicitly selected artwork/PDFs; preserves all exploratory versions and scientific status. |
 | [paper/shared/layout.py](paper/shared/layout.py) | Apply explicit main-paper layout ownership to authenticated selected drafts. |
-| [paper/shared/measure_layout.cjs](paper/shared/measure_layout.cjs) | Retained technical workflow helper |
-| [paper/shared/measure_packing.cjs](paper/shared/measure_packing.cjs) | Retained technical workflow helper |
+| [paper/shared/measure_layout.cjs](paper/shared/measure_layout.cjs) | Read the supplied SVG inventory and measure panel bounds in a browser. Write the geometry to the supplied JSON path for layout preparation. |
+| [paper/shared/measure_packing.cjs](paper/shared/measure_packing.cjs) | Measure allocation bounds from the saved Figure 1 and 2 candidate SVGs. Write preliminary packing JSON beside the candidates. Final publication requires a separate painted-frame check. |
 | [paper/shared/publish_axis_geometry.py](paper/shared/publish_axis_geometry.py) | Guarded publication of measured axis presentation corrections; no science edits. |
-| [paper/shared/refine_composition.cjs](paper/shared/refine_composition.cjs) | Retained technical workflow helper |
+| [paper/shared/refine_composition.cjs](paper/shared/refine_composition.cjs) | Adjust Figure 1 headings and Figure 2 G scale in the prepared candidate SVGs. Save each starting SVG and rewrite the candidate artwork and presentation maps. |
 | [paper/shared/refresh_frame_evidence.py](paper/shared/refresh_frame_evidence.py) | Bind passing fresh browser measurements to an unchanged selected draft under state and source guards; preserves earlier evidence and scientific selection. |
 | [paper/shared/reconcile_saved_draft.py](paper/shared/reconcile_saved_draft.py) | Reconcile authenticated saved artwork, caption and scoped state through existing guards; preserve SVG/HTML and frozen selections. |
 | [paper/shared/register_axes.py](paper/shared/register_axes.py) | Extend existing draft registries with explicit axis identities; never edit SVGs. |
 | [paper/shared/stage_annotations.py](paper/shared/stage_annotations.py) | Stage author-requested legend/heading semantics on measured axis candidates. |
 | [paper/shared/build_frozen_explorer.py](paper/shared/build_frozen_explorer.py) | Stage the Explorer library and offline packet from exact freeze releases. |
 | [paper/shared/stage_nature.py](paper/shared/stage_nature.py) | Stage and guard the selected main-paper SVG presentation migration. |
-| [paper/shared/strengthen_heatmap_cs_guides.py](paper/shared/strengthen_heatmap_cs_guides.py) | Retained dated Figure 1/2 CS-guide presentation recipe with fixed 2026-10-31 destinations. `prepare` stages candidates; publication requires matching visual-review evidence and updates scoped states. Preserve existing versions; not a general styling command. |
 | [paper/shared/style_nature_presentation.cjs](paper/shared/style_nature_presentation.cjs) | Explicit profile-bound candidate styling; counterpart verify_nature_presentation.cjs verifies saved artwork |
-| [paper/shared/verify_annotations.cjs](paper/shared/verify_annotations.cjs) | Retained technical workflow helper |
-| [paper/shared/verify_axis_geometry.cjs](paper/shared/verify_axis_geometry.cjs) | Retained technical workflow helper |
-| [paper/shared/verify_collection.cjs](paper/shared/verify_collection.cjs) | Retained technical workflow helper |
+| [paper/shared/verify_annotations.cjs](paper/shared/verify_annotations.cjs) | Measure saved color-key and condition-heading alignment and write a JSON report. Use `--apply` to update the candidate artwork. |
+| [paper/shared/verify_axis_geometry.cjs](paper/shared/verify_axis_geometry.cjs) | Verify registered axis leaves in the saved candidate SVGs and write a geometry report. Use `--apply` for geometry edits or `--center-labels` for label centering. |
+| [paper/shared/verify_collection.cjs](paper/shared/verify_collection.cjs) | Check the Figure 1 and 2 collection at desktop, narrow and print sizes. Write screenshots, a print PDF and a JSON report to the supplied directory or the system temp directory. |
 | [paper/shared/verify_layout_frames.py](paper/shared/verify_layout_frames.py) | Read-only frame checks, browser review generation and bound evidence collection. |
-| [paper/shared/verify_nature_presentation.cjs](paper/shared/verify_nature_presentation.cjs) | Retained technical workflow helper |
+| [paper/shared/verify_nature_presentation.cjs](paper/shared/verify_nature_presentation.cjs) | Measure registered typography and stroke widths in the saved candidate SVGs and write a style report. Use `--apply` to update stroke widths in the candidate artwork. |
 | [paper/shared/working_copy.py](paper/shared/working_copy.py) | Prepare/reuse hash-verified editable frozen/draft SVGs, measure effective SVG properties and verify the scoped current state. |
 
 ## Reviews
@@ -148,7 +146,7 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | Command | Scope |
 |---|---|
 | [reviews/browser_links.py](reviews/browser_links.py) | Read-only checks of published viewer links and version references. |
-| [reviews/library.py](reviews/library.py) | Check review links and publish a portable SSD reading library without rewriting existing reviews or scientific state. |
+| [reviews/library.py](reviews/library.py) | Check review links and publish a portable reading library from existing reviews and scientific state. |
 
 ## Workflows
 
@@ -191,7 +189,7 @@ The dated audit is assessment evidence; this catalogue describes the current phy
   catalogue, reading-snapshot and recovery publication through review_library.py.
 - [Version discovery](reviews/versions.py): source-bound saved-artwork inventory,
   embedded payload adapters, declared panel views and single-version controls.
-- [Current panel views](reviews/panel_defaults.py) resolves current artwork, legends, accepted selections and comparison routes for the SSD browser.
+- [Current panel views](reviews/panel_defaults.py) resolves current artwork, legends, accepted selections and comparison routes for the project browser.
 - [Figure 4 legacy exports](reviews/legacy_exports.py) groups the 59-fish family
   for browsing and keeps each historical view searchable by its original identity.
 - [Frozen panel navigation](reviews/frozen_navigation.py) matches the artwork hashes
@@ -230,11 +228,10 @@ The dated audit is assessment evidence; this catalogue describes the current phy
 - [PC union reader](reviews/pc_union_reader.py) is an alternative read-only,
   foreground localhost server for relative browser links; it does not duplicate
   the two stores. It does not fix absolute filesystem links or native readers.
-- [PC union link audit](reviews/check_pc_union_links.py) verifies the projected
-  cross-drive relative HTML/SVG links against the local reader and binds the
-  report to the active transfer manifest. Run
-  `python -m scripts.reviews.check_pc_union_links --output <new-report.json>`
-  from Analysis with the original JOAQUIM volume available.
+- [PC union link audit](reviews/check_pc_union_links.py) is the historical
+  check of projected cross-drive HTML and SVG links. It binds its report to
+  the transfer manifest and requires the original archive. The current PC
+  browser uses [the published link checker](reviews/browser_links.py).
 
 ## Figure 4 local exploratory model pilots
 
@@ -248,8 +245,8 @@ The dated audit is assessment evidence; this catalogue describes the current phy
 These workflows are grouped by operation and scope. Their availability does not establish scientific approval.
 
 For the retained Figure 2 Trace bundles, use the project Python from the Analysis checkout.
-These checks follow each saved member across the PC and JOAQUIM and verify
-its recorded identity. They read historical outputs under the October methods.
+These checks use the project resolver to authenticate retained files by their
+recorded identities. They read historical outputs under the October methods.
 
 ```powershell
 .venv/Scripts/python.exe scripts/paper/figure_02/trace3/build_figure2_trace3_panels.py --verify-saved
@@ -257,8 +254,10 @@ its recorded identity. They read historical outputs under the October methods.
 ```
 
 The 10sTrace command reports the historical starting SVG separately from saved
-numerical and render inputs. On this Windows PC, write operations in these
-commands and the 10sTrace calculation command require `--output-dir` under
+numerical and render inputs. Verification requires the original
+`DE-corrections/render/render-evidence.json` and fails when that file is missing.
+On this Windows PC, write operations in these commands and the 10sTrace
+calculation command require `--output-dir` under
 `F:/Analysis + Paper/Paper Figures/Workspace/Figures`. Start an independent
 candidate directory for a render or assembly. Current analyses follow the
 [December processed-data decision](../docs/paper/decisions.md#valid-processed-data-for-current-analyses--6-december-2026).
@@ -340,10 +339,10 @@ explicit; existing selected/frozen artifacts are not regenerated by maintenance.
 | [workflows/trace/ingest_fixed10_additions.py](workflows/trace/ingest_fixed10_additions.py) | Existing fixed-trace intake/audit interface and protected source rules. |
 | [workflows/trace/resume_fixed10_additions.py](workflows/trace/resume_fixed10_additions.py) | Exact sealed-plan recovery contract; changed code or partial stages fail closed. |
 
-Seven corresponding old root paths remain compatibility facades. The exact
-[finish_trace10_example.py](finish_trace10_example.py) original remains a
-source-bound reproduction dependency; use the scoped successor for new work.
-All other root commands remain individually retained pending assessment.
+The [command-successor record](../records/repository-archive/folder-audit-follow-up-20261028/command-successors.json) identifies seven root trace facades. The exact
+[finish_trace10_example.py](finish_trace10_example.py) original is a
+source-bound reproduction dependency. The scoped example publisher imports
+[render_trace10_example.py](render_trace10_example.py) for its renderer and helpers.
 New entry points follow the [script lifecycle](../docs/project-maintenance/script-lifecycle.md).
 
 Historical sealed runs bind their original source tree. Do not reseal an old plan

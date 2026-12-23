@@ -4,11 +4,12 @@ import json
 from pathlib import Path
 import subprocess
 
-from scripts.reviews.evidence import Binding, check_graph, digest, evidence_path, package_nodes
+from classical_conditioning.reviews.evidence_graph import Binding, check_graph, digest, evidence_path, package_nodes
 
 ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / "docs/paper/figures/figure-02/current-state.json"
 VERSION = "figure-02-event-windows-20261207-v1"
+CANONICAL = Path("F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis/cs-us-event-windows-20261207-v1")
 VALUE = "Fish median response / baseline"  # compatibility field, never an estimator
 ASSAYS = {"Delay": "delay", "3 s trace": "trace3", "10 s trace": "trace10"}
 
@@ -159,7 +160,6 @@ def ledger_sources(manifest, lock=None):
 
 
 def verify_candidate(folder, manifest):
-    from scripts.paper.figure_02.assembly.build_event_window_candidate import CANONICAL
     check_record(folder, manifest)
     parent, windows = ledger_sources(manifest)
     if windows.parent != CANONICAL:

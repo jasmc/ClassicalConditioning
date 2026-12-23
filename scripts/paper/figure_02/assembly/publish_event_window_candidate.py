@@ -72,7 +72,7 @@ def publish_numerical(source):
 
 
 def publish_figure(source):
-    from scripts.reviews.evidence import check_graph, package_nodes, require_matches
+    from classical_conditioning.reviews.evidence_graph import check_graph, package_nodes, require_matches
     from scripts.reviews.figure2_evidence import verify_candidate
 
     manifest_path = source / "manifest.json"

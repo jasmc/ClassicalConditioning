@@ -43,6 +43,23 @@ def save_new(path, value):
         stream.write(packed(value))
 
 
+def create_atomic(destination, content):
+    """Publish complete bytes without replacing an existing destination."""
+    require_writable_storage(destination)
+    descriptor, temporary = tempfile.mkstemp(prefix='.landing-', dir=destination.parent)
+    try:
+        with os.fdopen(descriptor, 'wb') as stream:
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        if os.name == 'nt':
+            os.rename(temporary, destination)
+        else:
+            os.link(temporary, destination)
+    finally:
+        Path(temporary).unlink(missing_ok=True)
+
+
 def validate_mount(roots):
     for root in roots:
         root = Path(root)

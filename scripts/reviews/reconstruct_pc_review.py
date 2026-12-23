@@ -56,7 +56,7 @@ def package_members(pc, old, package, enrolled, *, pc_scope=None):
             raise ValueError(f'Package scope escapes project root: {scope}')
         if not scope.is_dir():
             if not is_pc:
-                raise FileNotFoundError(f'Cannot verify complete package while JOAQUIM scope is unavailable: {scope}')
+                raise FileNotFoundError(f'Cannot verify the complete package. Recorded historical scope unavailable: {scope}')
             continue
         for parent in [scope, *scope.parents]:
             if parent == root:

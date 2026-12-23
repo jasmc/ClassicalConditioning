@@ -20,7 +20,7 @@ class AlignedPairTests(unittest.TestCase):
     def test_import_does_not_require_external_scientific_inputs(self):
         code = '''from unittest.mock import patch
 with patch('classical_conditioning.external_artifacts.resolve_artifact',
-           side_effect=AssertionError('import must not read SSD inputs')):
+           side_effect=AssertionError('import must not read external scientific inputs')):
     from classical_conditioning.figures.aligned_example_pair import scale_bins, EXPECTED, ELIGIBILITY_PATH
 assert ELIGIBILITY_PATH in EXPECTED
 '''

@@ -1,7 +1,7 @@
-"""Render paired single-fish Figure 1 heatmaps from versioned SSD artifacts.
+"""Render paired single-fish Figure 1 heatmaps from versioned processing artifacts.
 
 The signal is the current signed bout-log-vigor candidate, computed from the
-SSD's corrected activity and shared movement detector. The colour scale is the
+saved corrected activity and shared movement detector. The colour scale is the
 March 2026 historical ``managua_r`` scale at -0.25 to +0.25.
 """
 

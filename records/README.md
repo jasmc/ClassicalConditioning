@@ -9,7 +9,7 @@ Documentation explains current work; records preserve the evidence and exact ver
 - [Repository archive](repository-archive/README.md): transfer manifests, hashes, recovery indexes and path aliases.
 - [Repository history](repository-history/README.md): completed maintenance and handoffs.
 
-Permanent figures, reviews and numerical payloads remain on JOAQUIM. Published checkpoints and frozen evidence retain their bytes; navigation and recovery indexes can evolve without replacing historical identities. Use [paper figures](../docs/paper/figures/README.md) for current selections and work.
+Use the [output routing table](../docs/project-maintenance/structure.md#routing-generated-outputs) for current figure, review and numerical storage. Published checkpoints and frozen evidence retain their exact bytes. Navigation and recovery indexes can evolve while preserving historical identities. Use [paper figures](../docs/paper/figures/README.md) for current selections and work.
 
 ## Placement and lifecycle
 

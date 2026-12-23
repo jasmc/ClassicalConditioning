@@ -133,14 +133,14 @@ The resulting expanded-cohort panels are scientific drafts, not new freezes.
 
 ## Build and completion
 
-Use `.venv-trace/Scripts/python.exe scripts/paper/figure_02/trace3/build_figure2_trace3_panels.py`.
+The October build used `.venv-trace/Scripts/python.exe scripts/paper/figure_02/trace3/build_figure2_trace3_panels.py`. Verify authenticated inputs and the resolved output route before replay.
 `--plan` seals inputs; `--calculate` creates authenticated per-fish caches and
 numerical summaries; `--render` creates the editable SVG and matching minimal
 SVG-and-legend HTML. A calculation lock excludes concurrent workers. Raw D: and
-processed F: are read-only in the worker; J: writes are limited to this scope.
+processed input storage were read-only in this worker. Writes went only to the scoped output.
 Uncommitted partial caches are preserved and require reconciliation.
 
-Permanent files are on JOAQUIM at
+The original output locator was
 `J:/ClassicalConditioning Outputs/current/reviews/figure-02-3strace/`.
 `plan.json` and `calculation-launch.json` bind inputs, cohort and worker code;
 `calculation-stdout.log` / `calculation-stderr.log` record progress.

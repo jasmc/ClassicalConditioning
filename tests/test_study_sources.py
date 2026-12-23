@@ -12,7 +12,7 @@ class StudySources(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         base = Path(self.temp.name)
         self.repo = base / 'repo'
-        self.root = base / 'ssd'
+        self.root = base / 'project-storage'
         self.root.mkdir()
         (self.repo / 'docs/paper').mkdir(parents=True)
         self.source = self.root / 'study.md'

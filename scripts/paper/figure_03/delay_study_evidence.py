@@ -3,7 +3,17 @@ import json
 
 import pandas as pd
 
-from scripts.paper.figure_03.delay_expression_study import link, md_table
+from classical_conditioning.external_artifacts import relocated_external_directory
+
+
+def md_table(headers, rows):
+    def line(r):
+        return "| " + " | ".join(str(x).replace("|", " / ") for x in r) + " |"
+    return "\n".join([line(headers), line(["---"] * len(headers)), *(line(r) for r in rows)])
+
+
+def link(label, path):
+    return f"[{label}](<{relocated_external_directory(path).resolve().as_uri()}>)"
 
 
 def evidence_sections(run):

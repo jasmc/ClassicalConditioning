@@ -12,9 +12,9 @@ splines with 6/12/20 basis columns, group-specific REML penalized cubic GAMMs wi
 k=20/30, and k=20 with AR(1), retaining each assay's current fish-effects family.
 The [R implementation](../../scripts/paper/figure_04/exports/compare_splines.R)
 runs through the [local WebR runner](../../scripts/paper/figure_04/exports/run_spline_comparison.mjs).
-Numerical records, full models, statuses and sources are on JOAQUIM under
-`ClassicalConditioning Outputs/figures/figure-04/assembly/versions/spline-comparison-20261029/`;
-`comparison-summary.json` binds exact outputs.
+The original locator for the numerical records, full models, statuses and sources was
+`ClassicalConditioning Outputs/figures/figure-04/assembly/versions/spline-comparison-20261029/`.
+On the current PC, the [retained comparison directory](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-04/assembly/versions/spline-comparison-20261029/>) contains `comparison-summary.json`, which binds exact outputs.
 
 Penalized k=20/30 curves are stable across basis size (maximum changes 0.00126
 for Delay and 0.000393 for 3sTrace). Equal-fish held-out RMSE is very similar to

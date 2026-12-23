@@ -11,11 +11,11 @@ Run from the repository root with `.venv/bin/python`:
 
 ```sh
 .venv/bin/python scripts/paper/figure_02/panel_g/run_independent_review.py \
-  --output-dir '/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure2-G-independent-review/NEW-ANALYSIS-ID' \
+  --output-dir '<new numerical run directory>' \
   --stage all --bootstrap 999 --workers 3
 ```
 
-The destination must be new and external. Each stage writes a new immutable
+Use a new run directory under the [current numerical output route](../project-maintenance/structure.md#routing-generated-outputs). The destination must be outside the Analysis checkout. Each stage writes a new immutable
 directory under `stages/`; `analysis-state.json` selects the latest complete
 directory. A run lock serializes writers. Source/output hashes and the artifact
 inventory are verified before the state pointer is published atomically.

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build an evidence-bound teaching guide; never fit models or publish figure state.
 
-Permanent output must be a NEW directory on mounted JOAQUIM. Markdown prose is
-resolved through the authenticated SSD source registry; numerical tables are
-read from saved artifacts.
+This historical builder requires a new directory under its original output
+root. Markdown prose comes from the authenticated source registry and numerical
+tables come from saved artifacts.
 Requires Node's `marked` package (the desktop dependency runtime supplies it).
 """
 from __future__ import annotations

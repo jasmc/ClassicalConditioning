@@ -302,7 +302,7 @@ def publish(out):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('stage',choices=['build','publish']);p.add_argument('--output-dir',type=Path,required=True)
     args=p.parse_args();out=args.output_dir.resolve()
-    if not os.path.ismount('/Volumes/JOAQUIM') or not out.is_relative_to('/Volumes/JOAQUIM') or not out.is_dir():raise ValueError('Use explicit existing mounted JOAQUIM directory')
+    if not os.path.ismount('/Volumes/JOAQUIM') or not out.is_relative_to('/Volumes/JOAQUIM') or not out.is_dir():raise ValueError('This historical command requires an existing directory under its original output root')
     if args.stage=='build':
         with state_lock(out/'build'):build(out)
     else:publish(out)

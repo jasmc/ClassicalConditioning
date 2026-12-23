@@ -29,8 +29,7 @@ Historical originals and notebook identities remain protected. Browsing does not
 select science or artwork. The version inventory records hashes, source bindings,
 reading derivatives, documented gaps and unresolved coverage.
 
-With JOAQUIM connected, use the [project interpreter](../../project-maintenance/analysis-and-paper.md#set-up-either-computer)
-to run `scripts/review_library.py check --external`.
+Use the [project interpreter](../../project-maintenance/analysis-and-paper.md#set-up-either-computer) to run `scripts/review_library.py check --external` against the current project layout. Record unresolved historical sources as unavailable.
 After changing only the viewer layout or navigation, use
 `scripts/review_library.py build --pages-only` to refresh it from the
 authenticated version catalogue.
@@ -61,7 +60,7 @@ original container is unavailable, the saved artwork and caption remain availabl
 and the viewer labels the missing original. The external check reports those
 historical gaps separately.
 
-Portability verification checks the existing SSD package; it does not request a
+Portability verification checks the existing retained package; it does not request a
 navigation refresh or artwork regeneration.
 
 Storage and revision ownership follow [the artifact policy](../../project-maintenance/review-artifacts.md).

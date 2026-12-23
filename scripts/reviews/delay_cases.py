@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from scripts.reviews.evidence import Binding, check_graph, evidence_path, require_matches
+from classical_conditioning.reviews.evidence_graph import Binding, check_graph, evidence_path, require_matches
 
 
 DATA = Path("F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis")

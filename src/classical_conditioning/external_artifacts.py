@@ -89,7 +89,7 @@ def joaquim_root() -> Path:
         if len(roots) > 1:
             raise ValueError('Ambiguous JOAQUIM volumes; configure CLASSICAL_CONDITIONING_JOAQUIM_ROOT')
         if not roots:
-            raise FileNotFoundError('JOAQUIM volume unavailable; mount it or configure CLASSICAL_CONDITIONING_JOAQUIM_ROOT')
+            raise FileNotFoundError('Historical archive root unavailable. A verified retained copy can be supplied through CLASSICAL_CONDITIONING_JOAQUIM_ROOT.')
         root = roots[0]
     if not root.is_absolute() or not root.is_dir():
         raise FileNotFoundError(f'JOAQUIM volume unavailable: {root}')
@@ -320,7 +320,7 @@ def resolve_artifact(value: str | Path, *, expected_sha256: str | None = None,
                 target = repo / target
             exact = relocated_external_path(target, repo=repo, expected_sha256=expected_sha256)
             if not exact.is_file():
-                raise FileNotFoundError(f'Artifact unavailable: {value}, SHA-256 {expected_sha256}. Connect JOAQUIM; the verified version is at {exact}.')
+                raise FileNotFoundError(f'Artifact unavailable: {value}, SHA-256 {expected_sha256}. Recorded location: {exact}.')
             if sha256(exact) != expected_sha256:
                 raise ValueError(f'Artifact SHA-256 mismatch: {exact}')
             return exact
@@ -346,7 +346,7 @@ def resolve_artifact(value: str | Path, *, expected_sha256: str | None = None,
                     or not candidate.resolve().is_relative_to(root.resolve())):
                 raise ValueError('Invalid study source location')
             if not candidate.is_file():
-                raise FileNotFoundError(f'Study source unavailable: {candidate}. Connect JOAQUIM; no local substitute was selected.')
+                raise FileNotFoundError(f'Study source unavailable at its recorded location: {candidate}.')
             if sha256(candidate) != (expected_sha256 or entry['sha256']):
                 raise ValueError(f'Study source SHA-256 mismatch: {candidate}')
             return candidate
@@ -404,7 +404,7 @@ def resolve_artifact(value: str | Path, *, expected_sha256: str | None = None,
         candidate = relocated_external_path(root / 'payload' / row['path'], repo=repo,
                                               expected_sha256=expected_sha256 or row['sha256'])
     if not candidate.is_file():
-        raise FileNotFoundError(f'Artifact unavailable: {value}. Connect JOAQUIM or supply its verified archive root; no substitute input was selected.')
+        raise FileNotFoundError(f'Artifact unavailable: {value}. A verified copy is required.')
     # Retained mutable guidance can change after an inventory checkpoint.
     # External payloads and immutable records still require exact bytes.
     immutable = moved.startswith(('records/frozen-analyses/', 'configs/paper-figures/selections/'))

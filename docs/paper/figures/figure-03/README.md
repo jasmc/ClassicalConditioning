@@ -31,7 +31,7 @@ retains its original windows and matched legend.
 Author direction, 2026-10-15: Figure 3 uses only tail bend angular speed
 (`legacy_distal_angular_speed`). The historical 59-fish and 53-fish 3sTrace
 legacy-metric drafts remain available. The angular-L1 Figure 3 draft and its
-sidecars were deleted from the three inventoried SSD copies by author request;
+sidecars were deleted from the three inventoried copies by author request;
 see the [disposition record](../../../../records/repository-archive/figure3-legacy-only-20261015/disposition.json).
 This metric restriction does not approve the historical classifier or a panel.
 
@@ -91,7 +91,7 @@ well as classified fish. Aggregate Control/Learner/Nonlearner behavioral
 comparisons within/across experiments belong in Figure 4 only. Controls here
 serve calibration/reference and individual audit purposes.
 
-Use the [review library](../review-library.md#figure-3) for the discussion guide, both Markdown conversation summaries, the selected Delay draft and later assay-specific SSD alternatives.
+Use the [review library](../review-library.md#figure-3) for the discussion guide, both Markdown conversation summaries, the selected Delay draft and later assay-specific alternatives.
 
 The [corrected BLUP comparison](blup-comparison.md) is now fully run for the
 57-fish Delay/control pilot, with refitted calibration and independent stress

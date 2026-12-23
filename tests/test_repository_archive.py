@@ -23,7 +23,7 @@ class ArchiveTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.repo = self.root/'repo'; self.repo.mkdir()
         self.source = self.repo/'reviews/result.csv';self.source.parent.mkdir();self.source.write_bytes(b'fish,value\nA,1\n')
-        self.dest = self.root/'ssd/archive'
+        self.dest = self.root/'project-storage/archive'
         self.manifest = dict(schema_version=1, archive_root=str(self.dest), files=[dict(path='reviews/result.csv',bytes=self.source.stat().st_size,sha256=sha256(self.source),action='archive_to_ssd',state='pending_transfer')])
 
     def transfer(self):
@@ -183,7 +183,7 @@ class ArchiveTests(unittest.TestCase):
     def test_expected_hash_selects_verified_version_without_replacing_local_variant(self):
         metadata = self.repo/'records/repository-archive'
         metadata.mkdir(parents=True)
-        exact = self.root/'ssd/exact.csv'
+        exact = self.root/'project-storage/exact.csv'
         exact.parent.mkdir(parents=True)
         exact.write_bytes(b'fish,value\r\nA,1\r\n')
         expected = sha256(exact)
@@ -199,7 +199,7 @@ class ArchiveTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             resolve_artifact('reviews/result.csv', expected_sha256=expected, repo=self.repo)
         exact.unlink()
-        with self.assertRaisesRegex(FileNotFoundError, 'Connect JOAQUIM'):
+        with self.assertRaisesRegex(FileNotFoundError, 'Recorded location:'):
             resolve_artifact('reviews/result.csv', expected_sha256=expected, repo=self.repo)
         self.assertEqual(self.source.read_bytes(), original)
 

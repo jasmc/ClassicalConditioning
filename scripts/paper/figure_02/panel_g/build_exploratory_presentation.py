@@ -365,6 +365,6 @@ if __name__ == '__main__':
         if args.stage!='render' or not args.inputs_dir:parser.error('--preview requires render and --inputs-dir')
         print(render(args.output_dir,asterisks=args.asterisks,preview=True,inputs_dir=args.inputs_dir));raise SystemExit(0)
     if not args.output_dir.resolve().is_relative_to('/Volumes/JOAQUIM') or not Path('/Volumes/JOAQUIM').is_mount():
-        raise ValueError('Use mounted JOAQUIM and a new explicit destination')
+        raise ValueError('This historical command requires its original output root and a new destination')
     if args.stage == 'render': render(args.output_dir.resolve(), asterisks=args.asterisks)
     else: publish(args.output_dir.resolve())

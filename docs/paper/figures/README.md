@@ -19,8 +19,7 @@ The first paper release covers Figures 1–4. Figure folders are the main worksp
 
 Current means explicitly selected for a scope, not newest filename. A frozen panel does not freeze its whole assembly. A current presentation draft does not supersede scientific selection. Historical freezes remain accepted evidence within their recorded scope.
 
-On JOAQUIM open **Analysis + Paper → ClassicalConditioning Outputs → START-HERE.html**,
-then choose a figure. **Frozen panels** opens the accepted artwork for each listed
+From the PC workspace above, choose a figure. **Frozen panels** opens the accepted artwork for each listed
 scope. For Figure 1 this includes the later Arial presentation for A and the
 joint F/G/H row. For Figure 2 it includes A, D, E and G. The working G analysis
 is exploratory; use the frozen G link for the accepted LogMedian result. Figures 3
@@ -42,4 +41,4 @@ Current F/G/H selection: [1 s direct log-frame medians, managua_r](../../../conf
 
 Current E selection: [unbinned raw-baseline-scaled traces, 0–5, current F bands](../../../configs/paper-figures/selections/figure1-panel-e-raw-frame-freeze-20261013.json); E only is frozen.
 
-[Review library](review-library.md): direct discussion, Markdown, HTML and alternative-approach links for Figure 2 G/H/I and Figures 3/4, including later SSD-only scientific drafts.
+[Review library](review-library.md): direct discussion, Markdown, HTML and alternative-approach links for Figure 2 G/H/I and Figures 3/4, including later retained scientific drafts.

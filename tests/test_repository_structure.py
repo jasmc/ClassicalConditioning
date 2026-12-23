@@ -1,4 +1,4 @@
-"""Synthetic ownership and provenance failures; no real data or SSD required."""
+"""Synthetic ownership and provenance cases using temporary fixtures."""
 import importlib.util
 import json
 from pathlib import Path

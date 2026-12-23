@@ -145,7 +145,7 @@ after verification. Permanent media belong on an explicit external destination.
 
 ### Ordered version browsing
 
-Author direction, 2026-10-27: the SSD review library presents Figures 1–4 in
+Author direction, 2026-10-27: the review library presents Figures 1–4 in
 numerical order, with one browsing page per figure. Panel letters and version
 labels are ordered naturally within their recorded families. Buttons display one
 saved version at a time with its associated legend/context and original sources.
@@ -192,12 +192,12 @@ the resulting bundle can resolve those resources from its own directory; copying
 the SVG alone is insufficient. Reuse the current review tab where practical and
 authenticate the served bytes after replacement, accounting for browser caching.
 On requested retention or freeze, preserve the final bundle and required recovery
-inputs on JOAQUIM. Keep recovery/intermediate inputs identified as dependencies,
+inputs in the [owning project folder](../../../project-maintenance/structure.md#routing-generated-outputs). Keep recovery and intermediate inputs identified as dependencies,
 separate from the author-selected versions in navigation.
 
 Retain only versions requested for saving, comparison or promotion:
 `figure_working_copy.py retain-preview --manifest <preview.json>
---output-dir <existing-SSD-version-directory> --scope <scope>`.
+--output-dir <existing-version-directory> --scope <scope>`.
 Retention preserves the bundle without selecting or freezing it. Finish retention
 by registering all chosen bundles in one browser update:
 `review_library.py build --changed <bundle-directory> --scope figure-02`.
@@ -213,7 +213,7 @@ Retention is distinct from selecting a managed draft or completing a formal free
 
 ## Operational commands and concurrency
 
-The author requested consolidation of the former Mac source cache into the SSD
+The author requested consolidation of the former Mac source cache into the archive
 on 2026-10-28. See [Artwork recovery guidance](offline-artwork.md) for its retained
 versions and exact recovery mapping. Dated source snapshots do not replace either
 figure's active presentation pointer or mirror raw analysis dependencies. A future
@@ -423,8 +423,7 @@ covariance, diagnostics, correction families and rendered annotation sources.
 Current command defaults do not establish historical run settings. The
 [G/H/I audit route](../../../../scripts/paper/figure_02/panels_g_h_i/audit_saved_statistics.py)
 reconciles saved arithmetic and selected SVG labels without refitting or changing
-science. Keep detailed Markdown/HTML discussion on JOAQUIM and compact evidence
-links locally. Missing source/runtime bindings and unverified renderer coverage
+science. Keep detailed Markdown and HTML together in the [owning study folder](../../../project-maintenance/structure.md#routing-generated-outputs) and compact evidence links in the repository. Missing source/runtime bindings and unverified renderer coverage
 remain explicit; successful arithmetic does not approve a model or freeze it.
 
 The registry supplies scientific meaning; the SVG structural inventory supplies
@@ -880,9 +879,7 @@ updating the atomic scoped presentation pointer.
 Calibration uses `scripts/paper/shared/calibrate_layout_frames.py --output <new-external.html>`
 with 1.0, 1.5 and 2.0 mm presets at 89 and 183 mm widths. It includes authenticated
 selected excerpts as reference, with no compliance claim. It never changes current
-SVG/HTML pairs or presentation pointers. Store permanent reviews on JOAQUIM;
-if storage or sources are unavailable, record the limitation and continue
-independent code work. Choose the inset only after reviewing the concrete page.
+SVG/HTML pairs or presentation pointers. Store permanent reviews in their [owning project folder](../../../project-maintenance/structure.md#routing-generated-outputs). If storage or sources are unavailable, record the limitation and continue independent code work. Choose the inset only after reviewing the concrete page.
 
 ## Main-paper collection
 
@@ -914,7 +911,7 @@ No journal-template compliance is claimed.
 Resolve the permanent HTML from the collection's `html.path` through
 `display-target`; do not reconstruct it from an older directory convention.
 For storage/portability verification, authenticate the state-selected saved
-wrapper with `display-target`; do not rebuild SSD artwork to make a check pass.
+wrapper with `display-target`; do not rebuild retained artwork to make a check pass.
 The final recovered wrapper is bound by its completion receipt and recovery
 evidence in the collection state.
 

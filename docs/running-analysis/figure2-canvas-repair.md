@@ -20,9 +20,9 @@ preserved. It neither recalculates science nor repacks the artwork.
 ## Saved candidate and evidence
 
 The [candidate review](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v02/review.html>)
-and matching editable SVG live on JOAQUIM under
+and matching editable SVG were published under
 `ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/`.
-That directory holds the pre-edit ticket, exact original history, implementation
+The historical package binds the pre-edit ticket, exact original history, implementation
 snapshot, candidate manifest and native-render review. The
 [compact record](../../records/figure-reviews/figure-02/canvas-overdraw-20261025.json)
 binds them. The candidate is unselected; selected Figure 2 and the collection

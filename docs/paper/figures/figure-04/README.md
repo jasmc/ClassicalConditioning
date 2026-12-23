@@ -12,7 +12,7 @@ The [7 December condition-only draft](<file:///F:/Analysis%20%2B%20Paper/Paper%2
 
 Browse the assay-specific evidence from [A, Delay](delay-model-draft-state.json),
 [B, fixed 3sTrace](3strace-model-draft-state.json), and [C, fixed 10sTrace shared analysis](../../../../scripts/paper/shared/trace10/).
-The [historical catalogue](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Maintenance%20Records/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html>) retains the grouped 59-fish export family. Some historical readers require JOAQUIM.
+The [historical catalogue](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Maintenance%20Records/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html>) retains the grouped 59-fish export family. Use the retained catalogue and record any unresolved source.
 
 - [Review concerns](review.md)
 

@@ -126,7 +126,7 @@ Before adding a skill, test repeated cases against a single-agent baseline, incl
    from the Paper root with its bibliography. When `latexmk` is available,
    `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex` is a draft
    build check. Follow Paper’s release checks when building for release.
-4. On the working PC, open the [figure and analysis workspace](<F:/Analysis + Paper/START-HERE.html>). Use the [storage procedure](storage.md#host-configuration-and-verification) to verify each required input. Connect JOAQUIM for historical material whose catalogue entry still points there.
+4. On the working PC, open the [figure and analysis workspace](<F:/Analysis + Paper/START-HERE.html>). Use the [storage procedure](storage.md#host-configuration-and-verification) to verify each required input against its retained copy. Report unavailable historical material at its recorded path.
 
 ## Fresh-chat handoff
 
@@ -170,7 +170,7 @@ Before delivering a new or changed scientific claim, trace the stated value, pan
 |---|---|
 | Check a reported claim against what ran | Use the [output-review checklist](../running-analysis/outputs-and-provenance.md#output-review-checklist) and trace the claim to its source. Verify the computation independently when feasible. Startup reminders are optional. |
 | Obtain independent scientific review | Codex can open a fresh review with the question and project location. The [Figure 2 record](../../records/figure-reviews/figure-02/2026-12-06-afternoon-cohort-check.md) documents a real trial. The primary agent selects consequential questions for review, integrates discrepancies and leaves author decisions pending. |
-| Trace a versioned artifact | Scoped selections, matched artwork and legends, manifests, hashes and the SSD browser support exact-version lookup. Report producer, inputs, execution and environment to the extent recorded. Historical coverage varies. [Project provenance](../running-analysis/outputs-and-provenance.md) · [Claude Science artifacts](https://claude.com/docs/claude-science/artifacts) |
+| Trace a versioned artifact | Scoped selections, matched artwork and legends, manifests, hashes and the figure browser support exact-version lookup. Report producer, inputs, execution and environment to the extent recorded. Historical coverage varies. [Project provenance](../running-analysis/outputs-and-provenance.md) · [Claude Science artifacts](https://claude.com/docs/claude-science/artifacts) |
 | Check a literature citation | For a named citation, match the bibliography entry to the DOI or PMID, inspect the primary paper and identify the passage or result supporting the wording. Flag inaccessible evidence or a mismatch. Apply this during research whenever a recommendation relies on literature. A dedicated literature connector remains an optional trial on a real question. [Claude Science connectors](https://claude.com/docs/claude-science/connectors-and-skills) |
 
 For example, the active Paper Results section cites `aizenbergCerebellarDependentLearningLarval2011` for prior larval zebrafish conditioning. The entry in `main.bib` resolves to DOI `10.1523/JNEUROSCI.6565-10.2011`. The paper reports enhanced responses to a visual cue after pairing with a tactile stimulus. This supports the prior-learning statement. Validation of the present optovin assay requires its own evidence. [Primary paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC6622926/)

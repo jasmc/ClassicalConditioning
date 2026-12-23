@@ -1,8 +1,8 @@
-"""Render Figure 1 example traces from the versioned allDelay-full-v1 SSD export.
+"""Render Figure 1 example traces from the versioned allDelay-full-v1 export.
 
 This compatibility entry point uses the shared Figure 1 trace preparation and
 renderer. It reads only row groups overlapping the requested CS windows, and
-checks the SSD completion markers before using their artifacts.
+checks the processing completion markers before using their artifacts.
 """
 
 from __future__ import annotations

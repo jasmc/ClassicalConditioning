@@ -10,6 +10,14 @@ from scripts.maintenance import storage_migration as migration
 
 
 class StorageMigrationTests(unittest.TestCase):
+    def test_create_atomic_preserves_an_existing_reader(self):
+        reader = self.root / 'reader.html'
+        migration.create_atomic(reader, b'original reader')
+        with self.assertRaises(FileExistsError):
+            migration.create_atomic(reader, b'concurrent replacement')
+        self.assertEqual(reader.read_bytes(), b'original reader')
+        self.assertEqual(list(self.root.glob('.landing-*')), [])
+
     def test_raw_drive_aliases_are_read_only(self):
         from classical_conditioning.protected_storage import RAW_VOLUME, require_writable_storage
         for path in ('D:/fish.dat', 'd:fish.dat', r'\\?\D:\fish.dat',

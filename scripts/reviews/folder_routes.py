@@ -11,7 +11,7 @@ from urllib.parse import quote
 
 from classical_conditioning.external_artifacts import relocated_external_directory
 from classical_conditioning.pc_working_storage import PC_HOME, canonical_pc_reference, pc_destination
-from scripts.maintenance.storage_migration import publish_controls
+from scripts.maintenance.storage_migration import create_atomic, publish_controls
 
 ROOT = Path(__file__).resolve().parents[2]
 PREVIEW = ROOT / 'tmp-delay-preview-c68ec860'
@@ -120,7 +120,6 @@ def publish():
         return
     backup = pc_destination(home / HISTORY / '2026-12-06-pc-working-storage' /
                             ('landing-before-folder-routes-' + digest(baseline) + '.html'), write=True)
-    from scripts.reviews.pc_landing import create_atomic
     if not backup.exists():
         create_atomic(backup, baseline)
     checked(backup, digest(baseline))

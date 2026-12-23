@@ -178,7 +178,7 @@ def build(catalogue, output_root, archive_root=ARCHIVE, repo=ROOT):
     if not output_root.is_dir() or output_root.is_relative_to(repo.resolve()):
         raise ValueError("Use an existing output root outside the repository")
     if str(output_root).startswith("/Volumes/") and not os.path.ismount("/Volumes/JOAQUIM"):
-        raise ValueError("JOAQUIM is not mounted; no mount will be fabricated")
+        raise ValueError("The historical output location is unavailable")
     report = check(catalogue, repo, output_root, archive_root, external=True)
     if report["issues"]:
         raise ValueError("\n".join(report["issues"]))

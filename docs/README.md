@@ -11,4 +11,4 @@ Start with the [paper figures](paper/figures/README.md). This is the everyday wo
 | [Preserved records](../records/README.md) | Exact freezes, audits, historical versions and archive recovery |
 | [Future work](../Plans/README.md) | Numbered implementation plans and the single progress index |
 
-Running-analysis documents explain **how to run the code**. Project-maintenance documents explain **how to organize and preserve this project**. The code itself stays in `src/` and `scripts/`. Evidence stays in records; permanent media and numerical payloads stay on JOAQUIM.
+Running-analysis documents explain **how to run the code**. Project-maintenance documents explain **how to organize and preserve this project**. The code stays in `src/` and `scripts/`, and scoped evidence stays in `records/`. Use the [output routing table](project-maintenance/structure.md#routing-generated-outputs) for current figure and numerical storage.

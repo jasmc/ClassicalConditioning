@@ -64,5 +64,4 @@ explicit scoped dispositions. An unavailable historical original may be recorded
 as unrecoverable after documented searches; any replacement analysis needs its
 own provenance and scientific acceptance. It must not be relabelled as the old run.
 No missing evidence, unsupported claim or unreviewed candidate becomes approved
-through this plan. Keep full study/discussion Markdown and HTML on JOAQUIM;
-retain plans, durable rules and compact evidence links in the repository.
+through this plan. Keep full study and discussion Markdown and HTML together in the [owning study folder](../docs/project-maintenance/structure.md#routing-generated-outputs). Retain plans, durable rules and compact evidence links in the repository.

@@ -282,7 +282,7 @@ def main():
         return
     volume=joaquim_root().resolve()
     if not out.is_relative_to(volume) or not out.is_dir():
-        raise ValueError('Use an existing explicit directory on mounted JOAQUIM')
+        raise ValueError('This historical command requires an existing directory under its original output root')
     if args.stage=='prepare':
         if args.g_root == G_ROOT:
             g_root = resolve_artifact(G_ROOT / "analysis-state.json").parent

@@ -1,4 +1,4 @@
-"""Audit explicit hash-bound saved G/H/I results and build an SSD review.
+"""Audit hash-bound saved G/H/I results and build a review package.
 
 No model fitting, new resampling, figure edits, cohort selection or freezing.
 """

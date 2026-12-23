@@ -73,6 +73,15 @@ repairs, extractions and per-figure/panel command organization. Preserve exact
 scientific definitions and historical bindings;
 extract shared code and verify consumers before renaming or retiring a recipe.
 
+When reviewing a command folder, record the immediate contents and the owning
+reader or workflow. Mark generated caches and protected boundaries without
+opening them. Use the catalogue to check discoverability, then trace imports,
+path-built loaders and saved manifests for each proposed retirement. Before and
+after a command move, run the local structure check and `python -m unittest
+tests.test_command_organization`, along with the command's focused checks. For
+an isolated trial, keep repository markers and package data that the command
+uses to find its root. Record existing reader failures before applying changes.
+
 ## Implemented audit dispositions
 
 Author direction to implement needed audit findings supersedes the earlier

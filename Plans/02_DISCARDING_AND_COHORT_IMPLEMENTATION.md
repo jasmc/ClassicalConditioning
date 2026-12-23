@@ -107,7 +107,7 @@ worksheet IDs to trace each deferred question to its owner.
 | 17–22 | [Plan 06](06_ANALYSIS_AND_STATISTICS.md#deferred-discarding-questions-rows-1722) owns mixed-model and other comparison eligibility, paired coverage, and fit warnings/failures. [Plan 3.1](03.1_FIGURE_2_ALTERNATIVE_ANALYSES.md#cohort-and-comparison-eligibility) applies these questions to Figure 2 candidates. |
 | 23–27 | [Figure 3 learning notes](../docs/paper/figures/figure-03/learning-notes.md#eligibility-and-denominators) cover learner inputs, epoch/block coverage, feature availability, feasibility and classification status. [Plan 5.1](05.1_FIGURE_4_BOUT_AVAILABILITY_AND_POOLING.md#consequences-of-learner-eligibility-for-figure-4) owns the consequences for Figure 4 profiles and contributor counts. |
 
-When updating the SSD worksheet, carry the decisions through row 16 and the
+When updating the editable worksheet, carry the decisions through row 16 and the
 model-plan handoff into its paired Markdown and HTML. Preserve the October
 worksheet version and refresh the source and review bindings for the new version.
 

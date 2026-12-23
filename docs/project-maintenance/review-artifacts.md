@@ -29,7 +29,7 @@ shared panel scope for a joint topic. Save the requested reading formats togethe
 such as a PDF guide, discussion notes and links to saved evidence or plans. Add a
 short `README.md` for a multi-file packet with a reading order and pointers to
 the evidence and implementation status. A short PDF packet can use its requested
-format. Substantial editable studies follow the Markdown and HTML workflow below.
+format. Substantial editable studies use the canonical source below; create HTML only when requested or required by the reader.
 
 Use the plan index to track implementation. If the author explicitly moves a
 numbered plan into a reading packet, keep one editable plan body and a short link
@@ -57,12 +57,9 @@ F:/Analysis + Paper/Paper Figures/Workspace/
   shared/studies/
 ```
 
-Within a topic, keep an editable explanatory source (normally `study.md`), its
-`study.html`, existing project-native evidence/provenance, required sources and
+Within a topic, keep an editable explanatory source (normally `study.md`), an HTML reader only when requested or required, existing project-native evidence/provenance, required sources and
 retained revisions. Add conversation files or exported notes only when needed.
-Keep the existing single-file HTML or relative-asset contract; a Markdown source
-does not replace the standalone reading artifact. Canonical manuscript edits
-belong on the SSD, not in two independent repository/SSD working copies.
+Preserve existing reader contracts and relative assets when a reading artifact is required. Edit each canonical study manuscript in its owning workspace on F:.
 
 The existing [review library](../paper/figures/review-library.md) remains the
 entry point. Its compact catalogue locates exact sources and reading artifacts;
@@ -80,11 +77,9 @@ or selection workflow. Study notes do not approve science or trigger a freeze.
 Existing bundles retain their paths until the reader, relative-link, source-hash
 and notebook-origin dependencies are reconciled under the
 [Figure 2 G/H/I audit](../paper/figures/figure-02/statistical-audit.md#reader-verification-follow-up) and [Figure 3 BLUP comparison](../paper/figures/figure-03/blup-comparison.md#reader-verification-follow-up). Preserve exact frozen
-and hash-bound originals. Verify SSD copies and recovery before removing any
-redundant working source; do not weaken preservation checks or substitute an
-older artifact. If the SSD is unavailable, record pending work and continue
-independent code or planning work without creating a new canonical study copy
-in Git.
+and hash-bound originals. Verify retained copies and recovery before removing a
+redundant working source. When a required source is unavailable, record the gap
+and continue independent work in the existing project structure.
 
 ## Current source resolution
 

@@ -199,7 +199,7 @@ def validate_volume(destination):
     volume = joaquim_root()
     resolved = destination.resolve()
     if volume.resolve() not in resolved.parents:
-        raise ValueError('Archive destination must be on mounted JOAQUIM')
+        raise ValueError('The destination is outside the historical archive root')
     if sys.platform == 'darwin':
         import plistlib
         info = plistlib.loads(subprocess.check_output(['diskutil', 'info', '-plist', str(volume)]))

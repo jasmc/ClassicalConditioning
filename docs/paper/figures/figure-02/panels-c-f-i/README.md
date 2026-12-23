@@ -118,7 +118,7 @@ Read the repository paper-figures skill and authoritative workflow. Resolve
 the latest scoped Figure 2 state and frozen scientific selections; the current
 assembly and legend can change while processing continues. Historical D/E/G
 scientific selections and the later B/E/H matched-statistics draft have different
-roles. Authenticate the selected sources/artwork on JOAQUIM before using them.
+roles. Authenticate the selected sources and artwork through their recorded paths and hashes before use.
 Do not use an older available artifact if the selected one is inaccessible.
 
 The current reference methods are documented in

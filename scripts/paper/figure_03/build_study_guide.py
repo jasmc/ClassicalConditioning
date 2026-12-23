@@ -259,5 +259,5 @@ const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.is
 
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output-dir',type=Path,required=True);p.add_argument('--update-current',action='store_true');a=p.parse_args();out=a.output_dir.resolve()
- if not os.path.ismount('/Volumes/JOAQUIM') or not out.is_relative_to('/Volumes/JOAQUIM') or not out.is_dir():raise ValueError('Use an existing explicit directory on mounted JOAQUIM')
+ if not os.path.ismount('/Volumes/JOAQUIM') or not out.is_relative_to('/Volumes/JOAQUIM') or not out.is_dir():raise ValueError('This historical command requires an existing directory under its original output root')
  build(out,a.update_current)

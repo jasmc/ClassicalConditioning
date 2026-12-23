@@ -19,8 +19,8 @@ Run from the repository root with the declared environment, for example:
 ```
 
 Choose focused tests for changed behavior before the full suite. External tests
-require the real mounted JOAQUIM root and authenticated inputs. Never create a
-fake mount or turn a missing external check into a pass. Current commands and
+require the recorded inputs or verified retained copies. Report checks blocked
+by unavailable historical material. Current commands and
 preservation checks are owned by the [rules map](../docs/project-maintenance/rules.md).
 
 ## Browser checks outside unittest discovery

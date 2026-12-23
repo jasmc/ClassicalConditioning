@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 from scripts.paper.figure_02.assembly.replay_event_windows import read_checked, PARENT_LOCK_SHA256
+from scripts.reviews.figure2_evidence import CANONICAL
 
 ASSAYS = {"Delay": "delay", "3 s trace": "trace3", "10 s trace": "trace10"}
 UNCHANGED_ASSAY_ARTIFACTS = ("heatmap-cells.csv", "fish-blocks.csv", "block-Holm18.csv",
@@ -22,7 +23,6 @@ UNCHANGED_ASSAY_ARTIFACTS = ("heatmap-cells.csv", "fish-blocks.csv", "block-Holm
 NS = "{http://www.w3.org/2000/svg}"
 STATE = Path("docs/paper/figures/figure-02/current-state.json")
 VERSION = "figure-02-event-windows-20261207-v1"
-CANONICAL = Path("F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis/cs-us-event-windows-20261207-v1")
 
 
 def digest(path):
@@ -229,7 +229,7 @@ def finish(parent, numerical, output):
                   if p.is_file() and p.suffix != ".pyc"
                   and p.name not in ("manifest.json", "primary-fish-trials.parquet")},
     }
-    from scripts.reviews.evidence import check_graph, package_nodes, require_matches
+    from classical_conditioning.reviews.evidence_graph import check_graph, package_nodes, require_matches
     from scripts.reviews.figure2_evidence import ledger_sources
     ledger_sources(manifest)
     require_matches(check_graph(package_nodes(output, manifest)))

@@ -161,7 +161,7 @@ visual review, during assessment or at its conclusion; unavailable plotting
 inputs remain an explicit unresolved case.
 
 The [editable combined rule worksheet](study-sources.json)
-resolves through the study-source registry to JOAQUIM. It collects the legacy
+is recorded in the study-source registry. It collects the legacy
 stages, AI recommendations and per-step author input. The inherited 0.4 s and
 0–5 s settings, exact trace/window and final exclusion actions remain for
 review. This author direction establishes assessment/review requirements; it
@@ -355,7 +355,7 @@ Author explicitly selected native bout-only Historical LogMedian with D/M/R and 
 
 Author-approved cleanup: the first release contains main Figures 1–4 and necessary scientific evidence. Supplementary figure composition, tail mechanistic work and imaging remain later/separate work; necessary main-claim validation is retained. This supersedes earlier wording requiring one final release after every follow-on analysis.
 
-Keep supported pipeline/tests/tools and exact frozen definitions/settings/manifests/code in the repository. Move figures, visual HTML archives, numerical payloads and unconsumed alternative code to JOAQUIM only after verified transfer. The author explicitly deferred transfer until the disconnected SSD is available. Existing freezes are neither restyled nor refrozen by this organizational decision.
+The author directed that supported pipeline code, tests, tools and exact frozen definitions, settings, manifests and code remain in the repository. The October plan deferred moving figures, HTML archives, numerical payloads and unused alternative code until their transfer could be verified. Use the [current storage procedure](../project-maintenance/storage.md) for subsequent dispositions. This organizational decision preserved the existing freezes.
 
 ## Fish-selection review scope — 2026-10-11
 
@@ -377,7 +377,7 @@ rebuild requirements are in [the pipeline guide](../running-analysis/run-pipelin
 Read-only source check: Delay `20221115_04` (stimulus-log SHA-256
 `2a24ffa397fc089196784de42c869983aaf30d4df8405c8938257f006df8d21f`)
 and fixed 3sTrace `20230306_01` (`e443d70e499098e450bd5689b42b9cd356143e48cfa0607a6f4cd191a591db54`)
-on JOAQUIM each contain 94 CSs and 79 USs, with 46 matched training pairings
+each contained 94 CSs and 79 USs in the inspected historical copies, with 46 matched training pairings
 beginning at US 19. One control from each assay remained unpaired-compatible;
 recorded pulse-duration deviations were retained as warnings. Fixed 10sTrace
 coverage for this code change is synthetic; no paper dataset was regenerated.

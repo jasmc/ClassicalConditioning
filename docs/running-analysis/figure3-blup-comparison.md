@@ -1,8 +1,7 @@
 # Corrected BLUP comparison
 
 The [study](../paper/figures/figure-03/blup-comparison.md) owns the full explanation,
-all-fish comparisons and questions. Its editable Markdown and HTML live together
-on JOAQUIM. The completed numerical run remains immutable at
+all-fish comparisons and questions. Use that study’s review-library route for the paired Markdown and HTML. The original locator for the completed numerical run is
 `ClassicalConditioning Outputs/studies/figure-03/blup-comparison-20261025/`.
 The selected Figure 3 remains the separate descriptive single-path draft.
 

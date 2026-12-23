@@ -127,7 +127,7 @@ use opposite condition orders. Neither identifies learning onset or extinction.
 ## Audit and remaining limits
 
 The [source-bound audit record](../../../../records/scientific-evidence/analyses/figure-02-ghi-statistical-audit.json)
-links the exact evidence and SSD-owned Markdown/HTML report. It reconciles saved
+links the exact evidence and paired Markdown and HTML report. It reconciles saved
 outcomes, contributing counts, coefficients, correction families, phase contrasts,
 bootstrap payloads and named SVG statistical annotations without refitting models.
 It separately records missing historical code/runtime bindings and the original

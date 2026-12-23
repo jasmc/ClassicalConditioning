@@ -95,10 +95,10 @@ class SvgFigureAssemblyTests(unittest.TestCase):
             self.assertIn("Pre-Train</text>", svg)
             self.assertNotIn("<tspan", svg)
 
-    def test_standalone_panel_uses_ssd_source_and_local_coordinates(self) -> None:
+    def test_standalone_panel_uses_external_source_and_local_coordinates(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            storage = root / "ssd"
+            storage = root / "project-storage"
             storage.mkdir()
             (storage / "scheme.svg").write_text(
                 '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">'

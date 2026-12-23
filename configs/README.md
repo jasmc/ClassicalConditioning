@@ -11,6 +11,7 @@ This folder contains supported settings and immutable scoped selection pointers.
 | `paper-figures/figure1-session-protocol.json` | Figure 1C session schematic settings; exploratory status retained |
 | `paper-figures/figure1-assembly.json`, `figure2-assembly.json` | Historical base layouts consumed by scoped builders; the embedded `current_assembly_tool` identifies an archived driver. Follow [current build tools](../docs/running-analysis/figure-build-tools.md) and scoped state; `scripts/main_paper_figures.py build` builds the ordered collection |
 | `paper-figures/behavior-paper.json` | Current 27-panel proposed registry for Figures 1–4; scoped freeze status is separate from first-release readiness |
+| [panel-comparisons.json](paper-figures/panel-comparisons.json) | Hash-bound comparison page links for draft panel navigation, read by [the panel route builder](../scripts/reviews/panel_defaults.py) |
 | `paper-figures/selections/` | Byte-preserved current/historical pointers; see the [freeze index](../records/frozen-analyses/selections.md) for scope |
 
 Preflight and protocol evidence live in [audits](../records/scientific-evidence/audits); past transfer records live in [transfers](../records/repository-history/transfers). The [historical review catalogue](../records/figure-history/shared/review-variants.json) preserves its original version labels and recipes; its old selected-method tags do not override current scoped freezes.

@@ -102,7 +102,7 @@ behavioral recomputation, frozen-record changes or manuscript edits.
 | Legacy `run_plot_protocols()` and `my_functions.plot_protocol()` | Reference for trial rasters and interval views only. Do not import the legacy experiment module: it creates folders and contains superseded settings. |
 
 Bounded read-only inspection on 31 October 2026 found 57 regular Delay stimulus
-files and 60 files in the fixed-3sTrace raw folder on JOAQUIM, all with 94 CS and
+files and 60 files in the historical fixed-3sTrace raw folder, all with 94 CS and
 79 US labels. These file counts do not define a cohort or prove assay provenance.
 Delay `20240624_03` also has an `_original` source with 95 CS labels; preserve
 both variants and expose their provenance. Delay `20221122_03` contains coarse
@@ -117,7 +117,7 @@ alignment evidence, not reusable current outcomes. Their stored Windows paths
 also require supported provenance/path resolution before normal authenticated
 loading on this Mac; do not rewrite historical manifests to bypass guards.
 
-The October check lacked real fixed-10sTrace inputs at the raw location inspected. On 2 December the JOAQUIM processed working copy at `Analysis + Paper/Digested Data/all10sTrace-full-v1/` was verified to contain six saved tables for each of 63 entries (32 control, 17 labelled 10sfixedtrace, 14 labelled 10strace). All 189 camera, stimulus and tracking source paths in their manifests resolve under `D:/2023 03_3-s vs 10-s fixed trace/Raw data/` on the Windows workstation. The 63 historical outcome sets remain available for comparison. Their rebuilt trial and temporal outcomes are in `Analysis + Paper/Digested Data/all10sTrace-trial-map-20261202/`. All 63 pass the current trial loader. The 189 D: source hashes, observed event identities, current block labels and the partial recording 20250715_08 (53 CS, 54 US) are documented in `Maintenance/repository-history/2026-12-02-fixed10-trial-map/verification.json` and its raw-check ledger. Paper cohort and protocol-timing review remain open. The saved Figure 2I fit used 61 fish. The transfer and per-recording checks live under `Analysis + Paper/Maintenance/repository-history/2026-12-02-digested-working-copy/`.
+The October check lacked real fixed-10sTrace inputs at the raw location inspected. On 2 December the then-active processed copy at `Analysis + Paper/Digested Data/all10sTrace-full-v1/` was verified to contain six saved tables for each of 63 entries (32 control, 17 labelled 10sfixedtrace, 14 labelled 10strace). All 189 camera, stimulus and tracking source paths in their manifests resolve under `D:/2023 03_3-s vs 10-s fixed trace/Raw data/` on the Windows workstation. The 63 historical outcome sets remain available for comparison. Their rebuilt trial and temporal outcomes are in `Analysis + Paper/Digested Data/all10sTrace-trial-map-20261202/`. All 63 pass the current trial loader. The 189 D: source hashes, observed event identities, current block labels and the partial recording 20250715_08 (53 CS, 54 US) are documented in `Maintenance/repository-history/2026-12-02-fixed10-trial-map/verification.json` and its raw-check ledger. Paper cohort and protocol-timing review remain open. The saved Figure 2I fit used 61 fish. The transfer and per-recording checks live under `Analysis + Paper/Maintenance/repository-history/2026-12-02-digested-working-copy/`.
 The generator was not found in the inspected code tree. Resolve its location,
 versions, intended schedules, seeds and batch assignments before generator-based
 inference. Specifically resolve whether 46 CSs were randomized with four fixed
@@ -350,7 +350,7 @@ to close original-run reproducibility gaps alongside paper input validation:
 
 Acceptance for this follow-up is an authenticated source/runtime/producer map,
 or explicit reviewed limitations and a separately traceable reproduction route.
-It is not another general repository/SSD cleanup audit.
+It is not another general repository or storage audit.
 
 ## Acceptance
 

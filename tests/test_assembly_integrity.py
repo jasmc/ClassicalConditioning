@@ -57,7 +57,7 @@ class AssemblyIntegrityTests(unittest.TestCase):
 
     def test_archive_resolver_handles_windows_source_and_disconnected_archive(self):
         repo=self.root/'repo'; metadata=repo/'records/repository-archive';metadata.mkdir(parents=True)
-        archive=self.root/'ssd/archive';target=archive/'payload/reviews/a.svg';target.parent.mkdir(parents=True);target.write_bytes(self.a.read_bytes())
+        archive=self.root/'project-storage/archive';target=archive/'payload/reviews/a.svg';target.parent.mkdir(parents=True);target.write_bytes(self.a.read_bytes())
         (metadata/'transfer-inventory.json').write_text(json.dumps({'archive_root':str(archive),'files':[{'path':'reviews/a.svg','sha256':assembly.digest(self.a),'action':'archive_to_ssd'}]}))
         self.data['storage_root']='C:/Users/joaquim/Documents/ClassicalConditioning'
         self.data['panels']=[{'id':'A','source':'reviews/a.svg','box':[0,0,10,10],'frozen_sha256':assembly.digest(self.a)}];self.save_layout()

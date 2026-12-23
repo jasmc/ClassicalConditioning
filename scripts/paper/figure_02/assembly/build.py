@@ -1,4 +1,4 @@
-"""Build the Figure 2 review layout, preserving SSD versions and source provenance.
+"""Build the Figure 2 review layout, preserving saved versions and source provenance.
 
 This command composes supplied panels only; it never calculates scientific data.
 """
@@ -82,7 +82,7 @@ def inventory(roots: list[Path], destination: Path) -> dict:
                 except (OSError, ET.ParseError) as error:
                     on_error(error)
         result["roots"].append(record)
-    # Assets at the SSD top level are Figure 1 apparatus/timing sources.
+    # Top-level layout assets supply the Figure 1 apparatus and timing artwork.
     try:
         volume = joaquim_root()
     except FileNotFoundError as error:
@@ -134,7 +134,7 @@ def validate(layout: dict, base: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--layout", type=Path, default=LAYOUT)
-    parser.add_argument("--inventory", action="store_true", help="Repeat repo, SSD and raw-project inventory")
+    parser.add_argument("--inventory", action="store_true", help="Repeat the repository, figure assets and raw project inventory")
     parser.add_argument("--no-preview", action="store_true")
     args = parser.parse_args()
     layout = json.loads(args.layout.read_text(encoding="utf-8"))
@@ -150,7 +150,7 @@ def main() -> None:
         payload = inventory(DEFAULT_ROOTS, base)
         (version / "inventory.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
         shutil.copy2(version / "inventory.json", base / "inventory.json")
-    # Font files are reusable SSD assets, sourced from the active plotting runtime.
+    # Reuse font files from the active plotting runtime.
     from matplotlib import font_manager
     font_dir = base / layout["font_directory"]
     font_dir.mkdir(exist_ok=True)

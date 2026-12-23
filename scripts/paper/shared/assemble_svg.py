@@ -644,10 +644,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("layout", type=Path)
     parser.add_argument("--output", type=Path,
-                        help="Override the layout's SSD output destination")
+                        help="Override the output destination recorded in the layout")
     parser.add_argument("--panel", help="Render one panel on its own canvas")
     parser.add_argument("--replace-panel-source", action="append", default=[], metavar="ID=PATH",
-                        help="Preview one alternate SSD source without changing the layout JSON")
+                        help="Preview one alternate artwork source without changing the layout JSON")
     parser.add_argument("--strict", action="store_true", help="Require every panel source")
     parser.add_argument("--plan", action="store_true", help="Check sources/hashes/geometry without rendering or writing")
     parser.add_argument("--baseline-manifest", type=Path, help="Verified assembly sidecar for replacement protection")

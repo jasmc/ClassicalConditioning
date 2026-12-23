@@ -336,7 +336,7 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
         except (FileNotFoundError, ValueError):
             volume = None
         if volume is None:
-            unavailable.append('JOAQUIM is not mounted; external verification incomplete')
+            unavailable.append('Historical archive unavailable. External verification is incomplete.')
         else:
             spec = importlib.util.spec_from_file_location('repository_archive_check', repo / 'scripts/maintenance/archive.py')
             module = importlib.util.module_from_spec(spec)

@@ -30,11 +30,13 @@ The [starting ticket](../../records/figure-reviews/figure-04/3strace-model-draft
 captures previous authority, working artifacts and input hashes. The source is
 the authenticated 2026-10-20 3sTrace assay review and its saved preliminary
 classification mapping. Its current roster contains 179 fish: 89 trace fish
-and 90 matched controls. The original processed project is still at its recorded
-`F:\Digested Data\all3sTrace-full-v1` location on this Windows host; it is absent
-from `J:\Digested Data`. No paths or drives are substituted. JOAQUIM contains
-the authenticated review cache and all new permanent outputs:
+and 90 matched controls. The starting ticket records the processed source under
+`F:\Digested Data\all3sTrace-full-v1` and the review under
 `J:\ClassicalConditioning Outputs\current\reviews\figure4-3strace-model-draft-20261022`.
+The builder reads `F:\Analysis + Paper\Processed Data\all3sTrace-full-v1` and
+still expects the historical J: paths for its atlas input and draft output.
+Use the [storage procedure](../project-maintenance/storage.md) to resolve the
+historical identities and find current output locations.
 
 Original corrected metric, movement and temporal files are authenticated against
 the saved per-fish source hashes. Temporal completion, upstream identity and
