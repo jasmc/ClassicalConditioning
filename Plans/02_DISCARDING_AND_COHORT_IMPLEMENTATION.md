@@ -66,6 +66,10 @@ This work was already planned on 2026-09-02 in Git revision `83cbeee`, `Plans/st
 
 ## Author-requested consolidation before later review
 
+The [author’s research checklist](extra/stimulus-behavior-imaging-notes.md#research-and-data-analysis) asks to define the cohorts and cover all experiments, including MK-801 and puromycin. Inventory each experiment, treatment/dose, corresponding protocol and controls, shared fish, and eligible comparison membership before scheduling analyses. Mark unclear assay assignments and missing recordings explicitly.
+
+During the discarding review, ask whether the proposed viability-test and long-US response checks refer to distinct observations, and specify which pulses, windows and response evidence each uses. Compare them with the standing terminal viability and training-US decisions and route disputed fish to the author. Evaluate the linked [NaN-fraction proposal](01_PAPER_INPUT_VALIDATION_AND_REPRODUCIBILITY.md#paper-scale-evidence) at its intended measurement level before considering any cohort consequence.
+
 On 2026-10-11 the author requested combining **all legacy discarding steps**, with review later. The combined review below covers preprocessing, propagation through grouping/scaled plots, normalized-vigor row/completeness and paired-test filters, all four learner variants and display selectors. Preserve each original rule, order, default, threshold/configuration, AND/OR logic and bypass; do not silently intersect all rules into a new primary population. Later review must approve the disposition and numerical policy before activation. Current automatic assessment omits some of these later families; documentation consolidation does not change that execution.
 
 ## Author interview notes through row 16 — 2026-12-03

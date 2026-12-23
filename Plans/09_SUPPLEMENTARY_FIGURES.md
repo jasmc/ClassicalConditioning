@@ -12,6 +12,7 @@ Prepare the supplementary data for a figure alongside that figure. Figure 4 supp
 
 ## Figure 1 support: preparation and individual behavior
 
+- Decide which dataset, supporting plot or protocol detail belongs in the supplement for each main figure. For the [alternative Figure 1 layout](07_FIGURE_BUILD_TOOLS.md#alternative-figure-1-layout), check whether the full stimulus schedule and phase-specific interval rules supply the detail omitted by the approximate main schematic. Record the chosen materials and figure cross-references in the existing completion list.
 - Show the full CS/US schedule, baseline and trial availability, detector and metric definitions, and raw-data/QC coverage.
 - Compare optovin/violet pulse durations, violet-only and sham controls, and any relevant direct US or illumination artifacts using authenticated source records.
 - Keep selected-fish tail-angle and vigor traces on the same measured-time axis. Retain the exploratory three-metric comparison and per-fish heatmaps as review data; identify the selected metric, fish, and trials in any final supplement.

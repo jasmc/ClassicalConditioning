@@ -11,6 +11,31 @@ from scripts.paper.shared.working_copy import display_target, begin
 
 
 class EfficiencyTests(unittest.TestCase):
+    def test_scoped_freeze_uses_only_bound_artwork(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            artwork = root / 'panel-g.svg'
+            artwork.write_bytes(b'<svg/>')
+            ref = {'path': str(artwork), 'sha256': sha(artwork.read_bytes())}
+            manifest = root / 'freeze.json'
+            state = root / 'current-state.json'
+            def select(export):
+                manifest.write_text(json.dumps({'exports': [export]}))
+                scope = {'working_svg': ref, 'freeze_manifest': {
+                    'path': str(manifest), 'sha256': sha(manifest.read_bytes())}}
+                state.write_text(json.dumps({'figure_id': 'fig2', 'default_display': 'frozen_display',
+                    'default_display_format': 'svg', 'frozen_display': scope,
+                    'presentation_lock': {'status': 'locked', 'review': {'path': 'old review'}}}))
+            select(ref)
+            with patch('scripts.paper.shared.working_copy.resolve_artifact', side_effect=lambda path, **_: Path(path)):
+                view = display_target(state)
+                self.assertEqual(view['svg'], ref)
+                self.assertNotIn('legend', view)
+                self.assertNotIn('html', view)
+                select(dict(ref, sha256='0' * 64))
+                with self.assertRaises(StaleFigureState):
+                    display_target(state)
+
     def test_metadata_parsed_once_but_same_size_mutation_detected(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'index.json';p.write_text('{"a":1}')

@@ -36,6 +36,16 @@ SELECTIONS=[ROOT/'configs/paper-figures/selections'/p for p in (
 def verify_state(path=STATE,expected_bytes=None):
     raw=path.read_bytes() if expected_bytes is None else expected_bytes
     state=json.loads(raw)
+    if state.get('default_display') == 'frozen_display' and 'draft' not in state:
+        target = display_target(path)
+        if target['state_sha256'] != sha(raw):
+            raise StaleFigureState('Frozen selection advanced while being read')
+        refs = list(state.get('preserved_figures', {}).values())
+        refs.extend(ref for ref in state['frozen_display'].values()
+                    if isinstance(ref, dict) and 'path' in ref and 'sha256' in ref)
+        for ref in refs:
+            resolve_artifact(ref['path'], expected_sha256=ref['sha256'], repo=ROOT)
+        return state
     if 'draft' not in state:
         display_target(path, for_edit=True)
         for ref in state.values():
@@ -58,13 +68,17 @@ def verify_state(path=STATE,expected_bytes=None):
     return state
 
 def selected_scope(state):
-    if 'draft' in state:
+    if 'draft' in state or state.get('default_display') == 'frozen_display':
         scope = state.get(state.get('default_display', 'draft'))
     else:
         scope = state
-    required = ('working_svg', 'legend')
-    if state.get('default_display_format') != 'svg-and-legend':
-        required = ('review', *required)
+    standalone = state.get('default_display') == 'frozen_display' and state.get('default_display_format') == 'svg'
+    if standalone:
+        required = ('working_svg', 'freeze_manifest')
+    else:
+        required = ('working_svg', 'legend')
+        if state.get('default_display_format') != 'svg-and-legend':
+            required = ('review', *required)
     if not isinstance(scope, dict) or not all(k in scope for k in required):
         raise ValueError('Unsupported figure state, missing display inputs: ' + ', '.join(required))
     return scope
@@ -94,18 +108,28 @@ def display_target(path=STATE, *, for_edit=False):
     with ResolutionSession():
         raw = Path(path).read_bytes()
         state = json.loads(raw)
-        scope = (None if for_edit else figure2_presentation_scope(state)) or selected_scope(state)
+        frozen = state.get('default_display') == 'frozen_display'
+        scope = (None if for_edit or frozen else figure2_presentation_scope(state)) or selected_scope(state)
         resolved = {}
         records = state.get('scientific_selection', {}).get('records', [])
         for ref in records:
             resolve_artifact(ref['path'], expected_sha256=ref['sha256'], repo=ROOT)
         for key, output in [('review', 'html'), ('working_svg', 'svg'), ('legend', 'legend')]:
+            if frozen and state.get('default_display_format') == 'svg' and key in ('review', 'legend'):
+                continue
             if key == 'review' and key not in scope and state.get('default_display_format') == 'svg-and-legend':
                 continue
             ref = scope[key]
             local = resolve_artifact(ref['path'], expected_sha256=ref['sha256'], repo=ROOT,
                                      allow_historical=False)
             resolved[output] = {**ref, 'path': str(local)}
+        if frozen and 'freeze_manifest' in scope:
+            ref = scope['freeze_manifest']
+            manifest = resolve_artifact(ref['path'], expected_sha256=ref['sha256'], repo=ROOT)
+            exports = {item['sha256'] for item in json.loads(manifest.read_bytes())['exports']}
+            if any(resolved[role]['sha256'] not in exports for role in ('svg', 'legend') if role in resolved):
+                raise StaleFigureState('Selected artwork or legend is not a frozen export')
+            resolved['freeze_manifest'] = {**ref, 'path': str(manifest)}
         if Path(path).read_bytes() != raw:
             raise StaleFigureState('Current state advanced while being read')
         return dict(figure_id=state.get('figure_id', state.get('scope')),
@@ -148,6 +172,8 @@ def begin(ticket, path=STATE):
     target = display_target(path, for_edit=True)
     raw = Path(path).read_bytes()
     state = json.loads(raw)
+    if state.get('default_display') == 'frozen_display' and 'draft' not in state:
+        raise StaleFigureState('Start a separate draft before editing frozen artwork')
     if sha(raw) != target['state_sha256']:
         raise StaleFigureState('Current state advanced before ticket capture')
     paths = [Path(path), *command_sources(__file__)]

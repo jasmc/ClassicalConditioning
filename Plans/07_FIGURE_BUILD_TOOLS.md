@@ -41,6 +41,12 @@ Exercise selected-panel preview, candidate replacement and reproduction on authe
 
 Where a selected Figure 1 fish also contributes an individually identifiable point or trajectory, carry its acquisition ID through the plot data and mark it consistently. Verify age against the acquisition record before reporting it. Explain phase-divider shading in the relevant legend and distinguish it from stimulus windows and uncertainty bands. For inferential panels, pair any caption p-value with its comparison, effect size and applicable adjustment. [Author’s presentation notes](extra/2026-12-07-conditioning-notes.md)
 
+### Alternative Figure 1 layout
+
+Keep the [author’s three-row sketch](extra/stimulus-behavior-imaging-notes.md#alternative-figure-1-layout) as a layout option. The first row pairs the setup with fish and a protocol schematic labeled with approximate times and a reference to the full supplementary schedule. The second row pairs a possible Delay tail-angle trace and vigor trace with individual Delay and Control heatmaps. The third row considers Delay and Control population normalized vigor per five-trial block and a per-trial view for when learning is established. Consider where the suggested pooled heatmaps fit. The author left LTM / MK-801 placement open, including the option of a separate figure.
+
+Check the population panels against [Figure 2’s learning-onset scope](03_FIGURE_2_LEARNING_ONSET.md) before assigning panel roles. Carry the [schedule verification task](01_PAPER_INPUT_VALIDATION_AND_REPRODUCIBILITY.md#protocol-schedule-notes-for-materials-and-methods) and [supplement planning](09_SUPPLEMENTARY_FIGURES.md#figure-1-support-preparation-and-individual-behavior) into the layout review.
+
 ### 3. Connect final assembly checks
 
 Apply existing semantic mappings, source identities, dimensions, effective fonts/strokes, clipping, legends and protected-payload checks at final assembly scale. Generic geometry and XML integrity checks are implemented; they do not verify scientific roles, visual appearance or effective styling across renderers.

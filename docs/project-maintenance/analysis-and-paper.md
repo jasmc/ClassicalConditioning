@@ -48,6 +48,16 @@ flowchart TD
 
 Use both active skills when an investigation includes claims. Reuse verified evidence within the task. For a scientific inference or external precedent, name the relevant review and briefly explain why it helps. Apply the review directly when in scope. Suggest an optional follow-up only if it would change a decision. The critique and literature guides remain linked procedures outside skill discovery. A cosmetic edit alone needs neither. Personal communication preferences belong in the local profile. Defer manuscript automation until the author decides the relevant figures.
 
+## Author handoff
+
+Start with the answer or change and its scope. For a saved output, give the version and a direct link to the file the author should open first. Pair artwork with its matching legend. Report what was verified, the strongest limitation and any decision the author still needs to make. Keep proposed work, verified execution, interpretation and approval distinct. Put detailed inventories and logs behind links. Omit empty sections and routine command transcripts.
+
+Use the [output routing table](structure.md#routing-generated-outputs) and [file naming rules](structure.md#output-filenames-and-versions). A question or quick check normally needs only a concise answer and an evidence pointer. Use the existing note for a comparison. Publish files when the author requests them or the owning procedure requires them. Avoid extra report copies and parallel formats without a reader.
+
+Use the [project home](<../../../START-HERE.html>) for figure navigation. Prefer a direct link to the artwork and its matching legend. Add a separate HTML page only for a requested deliverable, a distinct interactive function or a required verification record.
+
+After verifying a new figure or panel revision, include one cleanup recommendation from the [previous draft review](../../.agents/skills/chat-artifact-review/SKILL.md#review-earlier-drafts). If an earlier draft must stay, name the dependency. If the author already decided, report the outcome.
+
 ## Markdown comparison log
 
 When work produces a distinct analysis idea or a meaningful comparison the author may revisit, add a short entry to the owning Markdown before closing the task. This applies to a concrete proposal discussed in chat as well as an approach tested or run. A different question, outcome, window, cohort rule, estimator or interpretation can merit an entry. Routine edits, unchanged reruns, layout changes, exports and file moves stay in their existing records.
@@ -55,6 +65,20 @@ When work produces a distinct analysis idea or a meaningful comparison the autho
 Use one existing methods note or plan for the topic. For Figures 2â€“4, append under [Figure 2 version legends](../../Plans/03.2_FIGURE_2_PANEL_METHODS.md#version-legends), [Figure 3 version legends](../paper/figures/figure-03/learning-notes.md#version-legends) or [Figure 4 version legends](../paper/figures/figure-04/version-legends.md). For another scope, add a section to its existing plan or study notes at the first qualifying comparison. Use one entry per distinct comparison and link multiple outputs there when they answer the same question.
 
 Use a date and short title, plus the saved version ID if one exists. Record the question and comparator, what changed and why, the finding or open question, and the main limitation. Link the matching method, legend, run record or other saved evidence. Mark ideas as **proposed**, analyses with verified execution as **run**, and missing or unsupported evidence as **unverified**. When the same idea advances, add its dated evidence to the same entry. Preserve earlier findings and disagreements. Author decisions and exact release legends retain their existing homes.
+
+### Comparison entry
+
+Use the following fields in the existing section or table. Keep the existing layout. Update the same entry when the evidence advances.
+
+| Field | What to record |
+|---|---|
+| Date, short title and stable ID | Identify the comparison and group equivalent renders under it. |
+| Question and comparator | Name the reference version and the question the difference addresses. |
+| Method change | State what changed and why. Include relevant input generation, population, exclusions, outcome, units, window, estimator and uncertainty method. |
+| Evidence status | Mark **proposed**, **run** or **unverified**. Link the method, inputs, execution record and results as available. Mark missing evidence explicitly. |
+| Finding and limitation | Give the supported finding or open question, applicable denominators and missing observations, and the strongest limitation. |
+| Author decision | Link the scoped decision or mark pending. Record any freeze separately from execution and interpretation. |
+| Retained material | Link the legend, required artwork and reproducibility evidence. After cleanup, link the disposition record. Keep the entry readable without disposable previews. |
 
 ## Delegation and verification
 

@@ -45,6 +45,10 @@ Recover the author’s “correct SV in all single fish” example if possible. 
 
 ### Paper-scale evidence
 
+For the [author’s behavioral processing notes](extra/stimulus-behavior-imaging-notes.md#behavioral-processing), review the pre-stimulus quantile scaling in [legacy Script 3](../legacy/scripts/3_FishGrouping.py). Then locate the exact `4_` revision and intended `nan_discard` switch before testing a NaN-fraction threshold. Identify the window, denominator, cutoff, equality rule and whether the result invalidates a trial metric or enters a separate fish-level review. Report coverage changes on the matched inputs. Route fish eligibility to [Plan 02](02_DISCARDING_AND_COHORT_IMPLEMENTATION.md) and the raw-vigor `log_median` candidate to [Plan 06](06_ANALYSIS_AND_STATISTICS.md#candidate-vigor-normalization-and-two-epoch-model).
+
+Review the robust z-score in existing heatmap recipes against the [standing median/MAD direction](../docs/paper/decisions.md#2026-10-31--robust-baseline-normalization-for-all-heatmaps). Check baseline reference, aggregation order, zero MAD, missing samples and color scaling against the saved per-panel recipe. Record any difference before evaluating a new display.
+
 Use the [three-stream review record](../records/scientific-evidence/audits/2026-12-04-behavioral-method-decisions.md) for the selected ratio margin and the separate vigor and detector reviews.
 
 1. Produce the expected paper recording inventory by experiment/condition, with source paths/hashes and missing, incomplete, ambiguous and unavailable cases. Reconcile all raw triplets against that denominator; keep external source data in place.
@@ -63,6 +67,10 @@ unexplained. Start with the
 and use Plan 07 for presentation checks.
 
 ## Stimulus timing and control randomization QC
+
+### Protocol schedule notes for Materials and Methods
+
+The author clarified that the [transcribed table](extra/stimulus-behavior-imaging-notes.md#stimulus-timing) describes CS and US presentation rules. Reconcile it against the generator revision and authenticated event logs for the applicable conditions. Resolve ITI versus ISI, which protocol versions and edges define each entry, the scope of the 0.5 s rule, the interval immediately before a catch trial and what the nearly 15 minutes in Pre measures. Compare intended ranges with delivered intervals by phase and stimulus sequence. Use the confirmed approximate intervals and any applicable exceptions in the proposed Figure 1 schematic, supplement and Materials and Methods. Existing [timing gates](../docs/paper/decisions.md#stimulus-timing-gates--5-december-2026) continue to govern acquisition QC.
 
 ### Scope and implementation boundary
 

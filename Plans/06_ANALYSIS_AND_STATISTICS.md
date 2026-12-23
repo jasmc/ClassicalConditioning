@@ -36,6 +36,14 @@ The newer condition-aware implementation and its remaining paper gates are in
 Earlier statistics and learner plans remain in Git history. Their learner
 requirements are in the active learner plan.
 
+## Candidate vigor normalization and two-epoch model
+
+- After the [Script 3 and Script 4 review](01_PAPER_INPUT_VALIDATION_AND_REPRODUCIBILITY.md#paper-scale-evidence), evaluate the proposed `log_median`: take `log(raw_vigor)` before scaling and subtract the median of `log(raw_vigor_baseline)`. Specify the baseline window and the unit of centering, how zero vigor and missing samples are treated, and any response-window summary. Compare the candidate with the existing log-median definition and current outcome on matched fish, trials and windows. Keep the candidate status until reviewed.
+- Consider Train and Test as the two epochs. The author suggested paying particular attention to fish with few usable trials or noisy measurements. Explore an LME with an estimated control-group effect and evaluate whether less precise Delay-fish estimates should be pooled more strongly toward a control reference. Specify the features, which fish-level coefficient would be pooled, the control reference and how trial support and measurement uncertainty enter the model. Report single-fish BLUPs with an explicitly defined CI or SE and track information available per fish. Compare any multivariate distance from the control distribution on prespecified features, with control calibration and the same coverage accounting. If this is used for classification, link it to the [Figure 3 classifier inventory](../docs/paper/figures/figure-03/learning-notes.md#classifier-notes-to-recover).
+- After [Plan 02](02_DISCARDING_AND_COHORT_IMPLEMENTATION.md#author-requested-consolidation-before-later-review) reconciles the roster and control membership, scope analyses for all experiments, including MK-801 and puromycin. Define the outcome, comparison and time window for each assay before selecting a model or figure placement.
+
+[Author’s processing and modeling notes](extra/stimulus-behavior-imaging-notes.md#statistical-modeling)
+
 ## Questions to resolve before choosing a model
 
 1. What is the main biological claim: a conditioned-versus-control difference

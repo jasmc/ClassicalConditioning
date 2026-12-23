@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "figure_id": "fig2",
-  "default_display": "draft",
-  "default_display_format": "html-svg-and-legend",
+  "default_display": "frozen_display",
+  "default_display_format": "svg-and-legend",
   "whole_figure_frozen": true,
   "scientific_selection": {
     "records": [
@@ -46,8 +46,8 @@
     "checked_elements": 785,
     "scientific_status": "7 December provisional observational analysis"
   },
-  "draft": {
-    "status": "Unfrozen scientific draft; A\u2013C robust baseline z-scores after equal-fish pooling; D\u2013I unchanged",
+  "retired_draft": {
+    "status": "Unfrozen scientific draft; A–C robust baseline z-scores after equal-fish pooling; D–I unchanged",
     "working_svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-cs-guides-20261031/figure.svg",
       "sha256": "07ae96d0e49c1cb8122a93fe6bd897ad7043c52e475ed41da6337e221bf3ae3c"
@@ -166,7 +166,7 @@
           "E",
           "F"
         ],
-        "author_direction": "2026-10-15: move n=29/29/29-like counts and Fish median/IQR \u00b7 Holm36; dagger versus zero sign/BM methods to legend",
+        "author_direction": "2026-10-15: move n=29/29/29-like counts and Fish median/IQR · Holm36; dagger versus zero sign/BM methods to legend",
         "status": "verified",
         "properties": [
           "cohort block counts and method captions in legend",
@@ -428,7 +428,7 @@
             },
             "role": "axis.title",
             "renderer_artist": "edit-D-axis-title__d-delay__y",
-            "text": "(response \u2212 baseline)",
+            "text": "(response − baseline)",
             "expected": {
               "family": "DejaVu Sans",
               "size_pt": 8.0,
@@ -481,7 +481,7 @@
             },
             "role": "axis.title",
             "renderer_artist": "fig2__g__native__label-y",
-            "text": "(response \u2212 baseline)",
+            "text": "(response − baseline)",
             "expected": {
               "family": "DejaVu Sans",
               "size_pt": 8.0,
@@ -572,7 +572,7 @@
               "edit-D-axes__d-control__main",
               "edit-D-axes__d-delay__main"
             ],
-            "between_condition_annotations": "Symmetric ET\u2013ET comparison endpoints remain fixed; within-condition and zero annotations move with their condition"
+            "between_condition_annotations": "Symmetric ET–ET comparison endpoints remain fixed; within-condition and zero annotations move with their condition"
           },
           {
             "display_panel": "E",
@@ -588,7 +588,7 @@
               "edit-E-axes__e-control__main",
               "edit-E-axes__e-trace__main"
             ],
-            "between_condition_annotations": "Symmetric ET\u2013ET comparison endpoints remain fixed; within-condition and zero annotations move with their condition"
+            "between_condition_annotations": "Symmetric ET–ET comparison endpoints remain fixed; within-condition and zero annotations move with their condition"
           },
           {
             "display_panel": "F",
@@ -916,7 +916,7 @@
           "edit-D-axes__d-control__main",
           "edit-D-axes__d-delay__main"
         ],
-        "between_condition_annotations": "Symmetric ET\u2013ET comparison endpoints remain fixed; within-condition and zero annotations move with their condition"
+        "between_condition_annotations": "Symmetric ET–ET comparison endpoints remain fixed; within-condition and zero annotations move with their condition"
       },
       {
         "display_panel": "E",
@@ -932,7 +932,7 @@
           "edit-E-axes__e-control__main",
           "edit-E-axes__e-trace__main"
         ],
-        "between_condition_annotations": "Symmetric ET\u2013ET comparison endpoints remain fixed; within-condition and zero annotations move with their condition"
+        "between_condition_annotations": "Symmetric ET–ET comparison endpoints remain fixed; within-condition and zero annotations move with their condition"
       },
       {
         "display_panel": "F",
@@ -1353,7 +1353,7 @@
     "status": "locked",
     "kind": "provisional-presentation-lock",
     "date": "2026-12-07",
-    "scope": "A\u2013I provisional assembly with event-window correction to G\u2013I log vigor.",
+    "scope": "A–I provisional assembly with event-window correction to G–I log vigor.",
     "retain_other_versions": true,
     "future_edits_require_new_version": true,
     "publication_freeze_completed": false,
@@ -1369,7 +1369,7 @@
       "status": "locked",
       "kind": "provisional-presentation-lock",
       "date": "2026-12-06",
-      "scope": "Full A\u2013I presentation for the 289-fish applicable-run assembly and matching legend",
+      "scope": "Full A–I presentation for the 289-fish applicable-run assembly and matching legend",
       "retain_other_versions": true,
       "future_edits_require_new_version": true,
       "publication_freeze_completed": false,
@@ -1385,7 +1385,7 @@
         "status": "locked",
         "kind": "provisional-presentation-lock",
         "date": "2026-12-06",
-        "scope": "Full A\u2013I assembly and matching legend, with the D\u2013I axis design bound to this build.",
+        "scope": "Full A–I assembly and matching legend, with the D–I axis design bound to this build.",
         "retain_other_versions": true,
         "future_edits_require_new_version": true,
         "publication_freeze_completed": false,
@@ -1545,5 +1545,11 @@
       "sha256": "16da930c21a494dfe3f9be2702b2f4c72ed8145577bdf61aa690f0d5685b1295"
     }
   },
-  "updated_at": "2026-12-16T17:49:16.328552+00:00"
+  "updated_at": "2026-12-16T17:49:16.328552+00:00",
+  "display_policy": {
+    "scope": "Frozen assembly",
+    "artwork_reference": "frozen_display.working_svg",
+    "legend_reference": "frozen_display.legend",
+    "editable": false
+  }
 }

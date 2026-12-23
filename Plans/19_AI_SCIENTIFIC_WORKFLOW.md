@@ -17,3 +17,7 @@ Provide independent, reversible exploration with verifiable evidence. The author
 | M9 | Use [Plan 08](08_FIRST_RELEASE_FIGURES_1_TO_4.md) R01–R10, including evidence, export, citation and rendered PDF verification. Author approval remains separate. |
 
 Keep implementation evidence in [the audit](../records/scientific-evidence/audits/2026-12-13-workflow.md). Reuse existing manifests and decisions across both repositories. No new approval registry, cloud service or hosted workflow.
+
+## Gemini raw-data exploration question
+
+From the [author’s notes](extra/stimulus-behavior-imaging-notes.md#behavioral-processing), define what patterns to look for in raw behavioral data and what raw example or derived representation a Gemini pilot would need. Identify permitted inputs, whether API credits are available or needed, and how proposed patterns would be checked against the source data. Keep this as an exploration question.

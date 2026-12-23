@@ -78,7 +78,8 @@ def panel_defaults(number, repo, url, bind):
     main_state = document(folder / main)
     base = pair(main)
     lock_ref = main_state.get('presentation_lock', {})
-    if lock_ref.get('review'):
+    frozen = number in (1, 2) and main_state.get('default_display') == 'frozen_display' and 'freeze_manifest' in base
+    if lock_ref.get('review') and not frozen:
         lock_path = target(lock_ref)
         lock = document(lock_path)
         view = lock_ref['review']
@@ -120,7 +121,7 @@ def panel_defaults(number, repo, url, bind):
 
     comparison_routes = {}
     registry = Path(repo) / 'configs/paper-figures/panel-comparisons.json'
-    if registry.is_file():
+    if registry.is_file() and not frozen:
         for ref in document(registry).get(str(number), []):
             if 'windows_path' in ref:
                 page = Path(ref['windows_path'])
@@ -138,13 +139,17 @@ def panel_defaults(number, repo, url, bind):
     rows = []
     for letter in PANELS[number]:
         view = base
+        if frozen:
+            groups = main_state['december_as_assembled_panel_freezes']['panel_groups']
+            group, = (item for item in groups if letter in item['panel_ids'])
+            view = dict(group, working_svg=group['artwork'])
         generation = 'Input generation unverified'
         if view.get('working_svg', {}).get('sha256') in PRE_DECEMBER_PIPELINE_ARTWORK:
             generation = 'Historical data-bearing artwork, already recorded on 3 December'
         if number == 1 and letter in 'ABC':
             generation = 'Protocol or schematic'
         art_label = 'Full assembly'
-        if number == 2 and letter in 'GHI' and (folder / 'panels-g-h-i/current-state.json').exists():
+        if not frozen and number == 2 and letter in 'GHI' and (folder / 'panels-g-h-i/current-state.json').exists():
             view = pair('panels-g-h-i/current-state.json')
             art_label = 'G–I checkpoint'
             checkpoint = document(folder / 'panels-g-h-i/current-state.json').get('presentation_lock', {})
@@ -158,15 +163,22 @@ def panel_defaults(number, repo, url, bind):
             if letter == 'C':
                 view = {}
                 generation = 'No selected inputs'
-        art = selected_link(view, 'review', art_label) if view else 'No selected artwork'
+        if frozen:
+            art = selected_link(view, 'freeze_manifest', 'Panel freeze record')
+        else:
+            art = selected_link(view, 'review', art_label) if view else 'No selected artwork'
         if view.get('working_svg'):
             art += ' · ' + selected_link(view, 'working_svg', 'SVG')
         legend = selected_link(view, 'legend', 'Matching legend')
         comparison = list(comparison_routes.get(letter, []))
-        for letters, state_file, label in COMPARISONS[number]:
+        if frozen and number == 2 and letter == 'G':
+            standalone = pair('panel-g/exploratory/current-state.json')
+            comparison.append(selected_link(standalone, 'working_svg', 'Standalone frozen G'))
+            comparison.append(selected_link(standalone, 'freeze_manifest', 'G freeze record'))
+        for letters, state_file, label in (() if frozen else COMPARISONS[number]):
             if letter in letters and (folder / state_file).is_file():
                 comparison.append(selected_link(pair(state_file), 'review', label))
-        if number == 2 and letter == 'A' and (folder / 'panel-a/current-state.json').is_file():
+        if not frozen and number == 2 and letter == 'A' and (folder / 'panel-a/current-state.json').is_file():
             comparison.append(selected_link(pair('panel-a/current-state.json'), 'review', 'Standalone frozen A'))
         note = {'F': ' · source H', 'G': ' · source F', 'H': ' · source G'}.get(letter, '') if number == 1 else ''
         rows.append(f'<tr id="current-panel-{letter.lower()}"><th scope="row">{letter}{note}</th>'

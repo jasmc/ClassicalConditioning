@@ -286,7 +286,8 @@ class Catalogue:
                 if bound['sha256']!=legend['sha256']:
                     bound=self.ref(resolve_artifact(lp,expected_sha256=legend['sha256']))
             key=(str(art),number,scope)
-            self.current[key]=dict(state=self.ref(p),legend=bound,status='Selected working view',scope=scope)
+            status = 'Selected frozen view' if d.get('default_display') == 'frozen_display' else 'Selected working view'
+            self.current[key]=dict(state=self.ref(p),legend=bound,status=status,scope=scope)
             if selected.get('review'):
                 review=selected['review'];observed=self.ref(resolve_artifact(review['path'],expected_sha256=review['sha256'],repo=self.repo,allow_historical=historical))
                 if observed['sha256']!=review['sha256']:raise ValueError('Selected review changed')

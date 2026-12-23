@@ -43,6 +43,14 @@ def authenticate(ref,snapshot,*,allow_historical=True):
     return raw
 
 
+def review_reference(state, scope):
+    """A frozen SVG and legend are bound by their release manifest."""
+    if (state.get('default_display') == 'frozen_display'
+            and state.get('default_display_format') == 'svg-and-legend' and 'review' not in scope):
+        return scope['freeze_manifest']
+    return scope['review']
+
+
 def resolve(state_path=STATE,*,include_recovery=True):
     snapshot=Snapshot([*command_sources(__file__), *([state_path,Path(__file__),POLICY,COLLECTOR,COLLECTOR.with_name('layout_frames.py')])])
     state=json.loads(state_path.read_text(encoding='utf-8')) if state_path.exists() else {'schema_version':1,'figures':DEFAULT_FIGURES}
@@ -57,7 +65,7 @@ def resolve(state_path=STATE,*,include_recovery=True):
         d=s[s.get('default_display','draft')]
         historical=s.get('default_display','draft')!='draft'
         svg=authenticate(d['working_svg'],snapshot,allow_historical=historical);legend=authenticate(d['legend'],snapshot,allow_historical=historical).decode()
-        authenticate(d['review'],snapshot,allow_historical=historical)
+        authenticate(review_reference(s,d),snapshot,allow_historical=historical)
         for ref in s.get('scientific_selection',{}).get('records',[]):authenticate(ref,snapshot)
         frame=d.get('layout_frames')
         if not frame:raise ValueError(s['figure_id']+': verified layout-frame evidence required')
@@ -162,8 +170,8 @@ def display_target(state_path=STATE):
                 raise StaleFigureState('Collection source state advanced; run build explicitly')
             snapshot.hashes[str(path.resolve())]=sha(source)
             scoped=json.loads(source);active=scoped[scoped.get('default_display','draft')]
-            for name in ('working_svg','review','legend'):
-                authenticate(active[name],snapshot,allow_historical=scoped.get('default_display','draft')!='draft')
+            for ref in (active['working_svg'],review_reference(scoped,active),active['legend']):
+                authenticate(ref,snapshot,allow_historical=scoped.get('default_display','draft')!='draft')
             for ref in scoped.get('scientific_selection',{}).get('records',[]):authenticate(ref,snapshot)
         authenticate(state['html'],snapshot)
         if state.get('verification'):

@@ -2,11 +2,11 @@
   "schema_version": 1,
   "figure_id": "fig2",
   "panel_id": "g",
-  "scope": "separate exploratory presentation",
-  "default_display": "draft",
-  "default_display_format": "html-svg-and-legend",
-  "scientific_status": "unfrozen exploratory; main Figure 2 and accepted G unchanged",
-  "draft": {
+  "scope": "Standalone panel G",
+  "default_display": "frozen_display",
+  "default_display_format": "svg",
+  "scientific_status": "Individually frozen historical panel G. The December G–I group retains its separate selection.",
+  "retired_draft": {
     "working_svg": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/current/exploratory/figure2-G-exploratory.svg",
       "sha256": "1b069158e0e579064e8d2db79d459edcd5ce55642988d9d7c08486ce13ef19e8"
@@ -37,15 +37,17 @@
     "asterisk_decisions": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/versions/figure-02-g-exploratory-20261016-asterisks-v02/asterisk-decisions.json",
       "sha256": "19f7c617e189b2a79a9b5ff9331c3e559b310c51b192499b342aa2cff27fdeba"
-    }
+    },
+    "parent_analysis": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure2-G-independent-review/20261014-analysis-02/stages/report-7bb6bd520060",
+    "starting_ticket": {
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/versions/figure-02-g-exploratory-20261016-asterisks-v02/start-ticket.json",
+      "sha256": "b8c9d32b4a8a6b1ec6c39330a8329337d59b03b166605baf852bad76a11c9e0e"
+    },
+    "scientific_coverage": "Explicit plotted source/estimand mappings; model calibration remains unresolved; no freeze",
+    "presentation_variant": "asterisks from joint interval exclusion",
+    "scientific_status": "unfrozen exploratory; main Figure 2 and accepted G unchanged",
+    "scope": "separate exploratory presentation"
   },
-  "parent_analysis": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/ORGER-JOAQUIM/outputs/figure2-G-independent-review/20261014-analysis-02/stages/report-7bb6bd520060",
-  "starting_ticket": {
-    "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/versions/figure-02-g-exploratory-20261016-asterisks-v02/start-ticket.json",
-    "sha256": "b8c9d32b4a8a6b1ec6c39330a8329337d59b03b166605baf852bad76a11c9e0e"
-  },
-  "scientific_coverage": "Explicit plotted source/estimand mappings; model calibration remains unresolved; no freeze",
-  "presentation_variant": "asterisks from joint interval exclusion",
   "previous_versions": [
     {
       "variant": "without asterisks",
@@ -83,5 +85,16 @@
         "sha256": "d1bd5df419b571888e812810f34e323c4feed5936ce484698d74b830d157a58b"
       }
     }
-  ]
+  ],
+  "frozen_display": {
+    "status": "Native Historical LogMedian difference, phase-aware LMM",
+    "working_svg": {
+      "path": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Figures\\figure-02\\frozen\\figure-02-panel-g-logmedian-20261009-v01.svg",
+      "sha256": "0896fb8e0bff5c7040b1ecafb3e1513a858de25fcb9863f052ebae6c38ea3979"
+    },
+    "freeze_manifest": {
+      "path": "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Figures\\figure-02\\panel-g\\versions\\20261009-G-historical-logmedian\\Fig2_G_Historical_LogMedian.freeze.json",
+      "sha256": "d671069f122933a8a14f029e3063d6ddaab50504efdd58326331ebd79ce35dcb"
+    }
+  }
 }

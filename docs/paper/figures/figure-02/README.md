@@ -5,7 +5,7 @@ The 16 December Figure 2 presentation revision freezes linked groups A–C, D–
 - [Review concerns](review.md)
 
 - [Assembly instructions](assembly.md)
-- The [assembly state](current-state.json) binds the current review and matching legend. [Earlier assembly legend](legend.md)
+- The [assembly state](current-state.json) selects the frozen v02 SVG and matching legend. The December 7 presentation lock remains the evidence reference. [Earlier assembly legend](legend.md)
 - [Selected working-draft methods and historical differences](current-methods.md)
 - [Fish and source-experiment provenance audit](../../../../records/scientific-evidence/audits/behavioral-fish-source-audit-2026-11-14.md)
 
@@ -13,7 +13,7 @@ The 16 December Figure 2 presentation revision freezes linked groups A–C, D–
 
 | Scope | Saved reader and matching evidence |
 |---|---|
-| D, 54-fish preview | [Panel D](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-02/panel-d/versions/delay-54-c68ec860/figure2-delay-D-preview.svg>) · [Legend](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-02/panel-d/versions/delay-54-c68ec860/legend.txt>) · [File identities](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-02/panel-d/versions/delay-54-c68ec860/storage-manifest.json>) |
+| D, historical 54-fish preview | [Legend](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-02/panel-d/versions/delay-54-c68ec860/legend.txt>) · [File identities](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-02/panel-d/versions/delay-54-c68ec860/storage-manifest.json>) |
 | A/D/G, 56-fish assembly | [Assembly and legend](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-02/assembly/versions/figure-02-delay-reanalysis-9edb7b2b8bc9/figure.html>) · [Snapshot and inputs](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-02/assembly/versions/figure-02-delay-reanalysis-9edb7b2b8bc9/evidence.json>) |
 | Later D statistics comparison | [Assembly review](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Scientific%20Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-delay-D-statistics-20261205-81029c7f57a8/figure.html>) · [Panel D Holm18 statistics](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Scientific%20Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-delay-D-statistics-20261205-81029c7f57a8/D-statistics-Holm18.csv>) |
 

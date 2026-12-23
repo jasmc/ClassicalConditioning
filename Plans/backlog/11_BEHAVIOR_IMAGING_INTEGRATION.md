@@ -169,6 +169,14 @@ The following implementation mechanisms must be replaced:
 - broad exception handling that silently skips trials;
 - inconsistent file names, field case, and image dimension order.
 
+### Candidate checks from the author’s imaging notes
+
+- Start with raw images and plots of all ROIs. Align every trial on the CS at a common index while retaining timestamps from the original trial images. Specify the requested metadata attributes and image flag. Evaluate storing `DeltaF` as an `xarray` with named dimensions and time coordinates through the existing artifact schema.
+- The author is unsure whether the handwritten mark crosses out the whole-plane comparison or links it to the baseline. Keep the whole-plane versus trial-by-trial comparison open. If pursued, compare baseline and response calculations on the same images. Clarify what “motion-correction offset” means and test its possible effect on baseline F₀ before adopting any correction.
+- Compare ΔF/F followed by scaling to [0, 1] and Gaussian blur with σ = 2 as proposed visualization choices. Confirm scaling scope, filter axes and units, and the order of the display steps. Keep `(F − F₀)/(F₀ + c)` as a display-only candidate and record `c` when a display uses it. Inspect the maximum projection across planes and examine post-US frames directly for artifacts or missing data.
+
+[Author’s imaging transcription and ambiguity](../extra/stimulus-behavior-imaging-notes.md#imaging)
+
 ## 6. Final dependency architecture
 
 The complete architecture is diagrammed in

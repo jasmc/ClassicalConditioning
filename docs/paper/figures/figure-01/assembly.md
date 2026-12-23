@@ -8,6 +8,8 @@ condition-timing inset, C session sequence, D/E matched tail-angle/vigor
 traces, and F/G/H Delay/3sTrace/control single-fish heatmaps.
 The panel map can be changed in the JSON without changing the composer.
 
+[Historical panel comparisons](#historical-panel-comparisons--22-december-2026)
+
 ## Rebuild
 
 From the repository root, the default output goes directly to the SSD:
@@ -160,3 +162,45 @@ outside the Y title, never inside the title-to-tick-label strip. Condition headi
 center over their own data rectangles with a shared baseline. Keep E’s local
 shared-scale Y spine/ticks even when numerical labels and quantity titles are
 shared. Register authenticated scale mappings and recheck after affected edits.
+
+### Historical panel comparisons · 22 December 2026
+
+[A–C schematics](#ac-schematics) · [D–E measured traces](#de-measured-traces) · [D–H example selection and scaling](#dh-example-selection-and-scaling) · [F–H heatmaps](#fh-heatmaps)
+
+The 22 December 2026 comparison index and project home review draw on saved methods, legends and linked evidence. Execution remains **unverified** in those reviews. Release and panel decisions remain with the frozen packages.
+
+The following distinctions come from the saved SVG labels and freeze records. They describe earlier displays. Execution and scientific validity were not reassessed. Identifiers in parentheses are SHA-256 prefixes of the inspected artwork.
+
+#### A–C schematics
+
+Setup, cue timing and session timeline alternatives in A–C are schematic choices.
+
+See [Artwork changes in this preview](#artwork-changes-in-this-preview) for the apparatus, timing inset and session timeline revisions.
+
+#### D–E measured traces
+
+- **D and E, Delay example.** The distal tail-angle trace uses the pre-cue median as its centre (52fdc46). Frame vigor in rad/ms (952cc96) was also displayed with train zooms and an inset. The overlay (a7d8f56) places half-second heatmap values on a separate axis, leaves missing bins blank and clips the displayed raw peaks above 0.6 rad/ms. The display limit is not an exclusion rule.
+
+See the [6 October overlay review](#6-october-2026-e-all-trial-overlay-review) for the build and saved-value checks.
+
+#### D–H example selection and scaling
+
+- **Example choice and scaling · 20 October and 13 November.** The fixed 10 s Trace candidates used direct one-second medians from supported positive bout frames, centred on each trial’s baseline bins. The November assembly illustrates fixed 3 s Trace. Changing the example and assay changes what the panel illustrates. This comparison cannot establish a population effect. [10 s candidate legend](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-d-h/versions/figure-01-trace10-learner-selection-20261020/history/colour-range-30694e910c45/comparison-legend.md>) · [November assembly legend](<../../../../../Paper Figures/Workspace/Figures/figure-01/assembly/versions/figure-01-arial-panel-a-20261113/legend.md>)
+
+- **D–H, example selection.** The 3 s Trace runner-up comparison (63d47c6) juxtaposed ranks 2 and 3 using unsmoothed response-minus-baseline log vigor. Replacing an example changes the illustrated fish, without providing a group comparison.
+
+- **Angle sampling and heatmap scale · figure-01-december-reanalysis-20261206-v01.** The draft compares native samples with local angles interpolated on the reconstructed capture clock before summation at 700 Hz. Each view uses its own sampled baseline. For the heatmap the baseline median and scaled median absolute deviation set the centre and scale within each trial. The example fish were chosen visually, which limits generalization. [Draft legend](<../../../../../Paper Figures/Workspace/Figures/figure-01/figure-01-december-reanalysis-20261206-v01-legend.md>) · [Verification record](<../../../../../Paper Figures/Workspace/Figures/figure-01/assembly/versions/figure-01-december-reanalysis-20261206-1533/verification.json>)
+
+#### F–H heatmaps
+
+- **October F–H scoring and bin width.** The October 9 series compares full bouts with direct time bins, means with medians and alternative bin widths. These choices change the statistic or temporal support. A palette change alone supplies no independent comparison. [Binning history](<../../../../records/figure-history/figure-01/fgh-colour-and-binning-history-2026-10-09.md>) [Original assessment](<../../../../records/figure-history/figure-01/fgh-analysis-assessment-2026-10-08.md>)
+
+- **F–H, sample weighting.** The [October processing freeze](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-f-g-h/versions/fgh_v1_layout_freeze_20261009/frozen-version1/freeze.json>) assigns each visible bout’s median log vigor to its eligible samples. Baseline percentiles use eligible samples in [−15, 0) s. Subtract P50, divide by half the P90–P10 range and clip to [−1, 1]. A zero range leaves the scale undefined. The [one-second Trace illustration](#dh-example-selection-and-scaling) uses a separate scoring recipe.
+
+- **Baseline reference.** The baseline-window review compares 15 and 20 seconds of pre-cue support on the same example. A within-example change in display scaling cannot establish a preferred population baseline. [Window review](<../../../../records/figure-history/shared/baseline-window-review.md>)
+
+- **3 December timing and reconstruction.** The Delay replay contrasts clocks used to estimate tail speed and checks how native reconstruction changes the earlier heatmaps. Clock choice and the filtering of unsupported frames can both change the comparison. [Frame clock](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-f-g-h/studies/2026-12-03-delay-frame-clock/study.md>) [Native reconstruction](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-f-g-h/studies/2026-12-03-figures-1-2-native-bout-rebuild/study.md>)
+
+- **3 December movement boundaries.** The raw-boundary and dual-threshold examples examine which events count as movement when the onset and continuation rules differ. These case checks cannot establish sensitivity across all recordings. [Boundary examples](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-f-g-h/studies/2026-12-03-six-fish-raw-boundary-test/study.md>) [Dual thresholds](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-f-g-h/studies/2026-12-03-three-fish-dual-threshold/study.md>)
+
+- **4 December fixed-bout vigor.** Holding bout membership fixed isolates the effect of the angle signal on reported vigor. The follow-up compares smoothing of signed distal angle. Neither comparison tests how many bouts a new detector would admit. [Fixed bouts](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-f-g-h/studies/2026-12-04-fixed-bout-vigor/study.md>) [Filter follow-up](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-f-g-h/studies/2026-12-04-fixed-bout-vigor/angle-filter-followup/study.md>)

@@ -104,15 +104,16 @@ def check(catalogue, repo=ROOT, outputs=OUTPUTS, archive=ARCHIVE, *, external=Fa
             from scripts.reviews.versions import source_files, GENERATED
             from classical_conditioning.external_artifacts import normalized_reference, resolve_artifact
             model = json.loads(model_path.read_bytes())
-            for row in model['inventory']:
-                if row.get('classification') and not row.get('archive_member'):
-                    try:
-                        target = resolve_artifact(row['path'], repo=repo, expected_sha256=row['sha256'],
-                                                  allow_historical=False)
-                        if target.stat().st_size != row['bytes']:
-                            raise ValueError('Classified size differs')
-                    except (KeyError, OSError, ValueError) as error:
-                        issues.append('Classified supporting file changed: ' + row['path'] + ' (' + str(error) + ')')
+            with ResolutionSession():
+                for row in model['inventory']:
+                    if row.get('classification') and not row.get('archive_member'):
+                        try:
+                            target = resolve_artifact(row['path'], repo=repo, expected_sha256=row['sha256'],
+                                                      allow_historical=False)
+                            if target.stat().st_size != row['bytes']:
+                                raise ValueError('Classified size differs')
+                        except (KeyError, OSError, ValueError) as error:
+                            issues.append('Classified supporting file changed: ' + row['path'] + ' (' + str(error) + ')')
             def identity(storage, path):
                 value = normalized_reference(path, repo)
                 if value.startswith('/Volumes/JOAQUIM') or Path(value).is_absolute():

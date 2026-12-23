@@ -29,6 +29,8 @@ Plans 3.1 and 5.1 sit under their parent workstreams. The Figure 3 learning note
 
 [Author’s conditioning notes, 7 December 2026](extra/2026-12-07-conditioning-notes.md) collects the original notes, their links to the plans, unresolved terminology and later experiment ideas.
 
+[Author’s notes on stimulus timing, behavior and imaging](extra/stimulus-behavior-imaging-notes.md) preserves the new transcription, its open questions and links to the owning plans.
+
 ## Completed plan accounts
 
 - [Plans 12, 18 and 18.1](../records/repository-history/2026-12-06-plan-retirement/README.md) were archived on 6 December 2026. Study reader follow-up lives with the [Figure 2 G/H/I audit](../docs/paper/figures/figure-02/statistical-audit.md#reader-verification-follow-up) and [Figure 3 BLUP comparison](../docs/paper/figures/figure-03/blup-comparison.md#reader-verification-follow-up).

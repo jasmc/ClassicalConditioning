@@ -1,18 +1,14 @@
 # Figure 1: Protocol and individual behavioral examples
 
-A–D, E and F/G/H 1 s medians (2026-10-13) have accepted scoped freezes. The whole figure is not frozen.
+The 16 December freeze covers the full robust-z-score assembly and its panels. Earlier scoped freezes remain documented separately.
 
 The [6 December reanalysis review](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-01/assembly/versions/figure-01-december-reanalysis-20261206-1533/Figure-1.html>) shows the selected example fish against the 15:33 acquisition snapshot. It includes the matched legend, an editable SVG, a print PDF and the day's per-fish processing comparison.
 
-Resolve the sole active working SVG and its matching minimal HTML/legend
-from [current presentation state](current-state.json), using
-`scripts/figure_working_copy.py display-target`. Display that selected pair for
-annotation; open its matching SVG when requested. The whole-figure draft remains
-unfrozen. Historical reviews and accepted scientific sources remain preserved.
+Use `scripts/figure_working_copy.py display-target` to resolve the frozen SVG and its matching legend. The October approval and November draft are historical. Neither selects the active artwork. Start a separate draft for edits.
 
 - [Review concerns](review.md)
 
-- [Current presentation state](current-state.json): frozen display and active draft, separately authenticated.
+- [Current presentation state](current-state.json): frozen artwork, matching legend and freeze record.
 - [Assembly instructions](assembly.md)
 - [Editable legend](legend.md)
 
@@ -24,7 +20,7 @@ A shows preparation/illumination; B shows the four within-trial contingencies; C
 
 E’s scoped 2026-10-13 freeze uses unbinned raw-baseline-scaled black traces (0–5) and exact rows from frozen source panel F (Delay, displayed as G). The joint [F/G/H definition](panels-f-g-h/README.md#frozen-scientific-definition) owns their processing, eligibility, normalization and display units. E’s current scientific definition is accepted by its separate scoped freeze; D and whole-figure draft changes remain separately recorded in [state](current-state.json).
 
-## Current robust-normalized draft
+## Historical October robust-normalized draft
 
 The 31 October working assembly applies the [standing robust normalization decision](../../decisions.md#2026-10-31--robust-baseline-normalization-for-all-heatmaps)
 to F/G/H and the exact linked E colour bands, with a shared dimensionless
@@ -32,8 +28,8 @@ colour scale of ±2. E black traces retain their separate raw-frame scaling.
 Control displayed trial 12 is undefined because its single baseline bin has
 zero MAD. Current state binds the normalized data, numerical checks and browser
 review; earlier scoped freezes remain immutable and are not replaced. The
-composition descriptions below retain those historical sources; the current
-heatmap method is this robust-normalized draft.
+composition descriptions below retain those historical sources; the October
+heatmap method is recorded here for comparison.
 
 ## Panel composition
 

@@ -17,6 +17,22 @@ SVG=b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 10"><path d="M0 0L
 PNG=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=')
 
 class FigureVersions(unittest.TestCase):
+    def test_retained_figure_packages_in_consolidation_history_are_inventoried(self):
+        from scripts.reviews.versions import source_files
+        history = self.archive / 'repository-history'
+        expected = []
+        for suffix in ('ef', 'fgh'):
+            folder = history / ('storage-consolidation-20261214-figure-01-' + suffix) / 'package'
+            folder.mkdir(parents=True)
+            for name in ('panel.svg', 'measurements.csv'):
+                path = folder / name
+                path.write_bytes(b'fixture')
+                expected.append(('archive', path))
+        control = history / 'storage-consolidation-2026-10-26'
+        control.mkdir()
+        (control / 'manifest-v3.json').write_text('{}')
+        self.assertCountEqual(source_files(self.outputs, self.archive), expected)
+
     def test_full_discovery_preserves_supporting_archive_member_identities(self):
         from scripts.reviews.ordered_library import carry_archived_support
         path='/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning-Archive/pilot.zip'

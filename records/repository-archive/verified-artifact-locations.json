@@ -19249,6 +19249,594 @@
       "archive_root": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/locked-current-20261029",
       "relative_path": "figure-02.pdf",
       "recovery_method": "Exact Figure 2 phase separators export matched by versions.json and retained locked-current-20261029 artwork"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/candidate.svg"
+      ],
+      "sha256": "b480a26eead5d7a55380dcc668ae02f072e37be16e056662f4c4003c8baa7ad9",
+      "source_sha256": "b480a26eead5d7a55380dcc668ae02f072e37be16e056662f4c4003c8baa7ad9",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v02",
+      "relative_path": "candidate.svg",
+      "recovery_method": "Exact prior source in browser source ledger or retained version. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v01/layout-review.html"
+      ],
+      "sha256": "a1148fec1b14c2a7f3c84389b9bf56bb1349d869a3ab7e2e300aa4ff8312571f",
+      "source_sha256": "a1148fec1b14c2a7f3c84389b9bf56bb1349d869a3ab7e2e300aa4ff8312571f",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-production-20261025/candidate-v02",
+      "relative_path": "layout-review.html",
+      "recovery_method": "Exact prior source in browser source ledger or retained version. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview01/review.html"
+      ],
+      "sha256": "2d78081ef020897660062fe0bf5807cf5ba1d14cab4f091700391d33b56515ea",
+      "source_sha256": "2d78081ef020897660062fe0bf5807cf5ba1d14cab4f091700391d33b56515ea",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-22-figure-02-archive-html-dedup/original-review-pages/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview01",
+      "relative_path": "review.html",
+      "recovery_method": "Exact prior source in browser source ledger or retained version. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview02/review.html"
+      ],
+      "sha256": "d19e7d8180463b54f98ca0f1e18784278f56f6c2d4da72961ab634e3b03f6aa5",
+      "source_sha256": "d19e7d8180463b54f98ca0f1e18784278f56f6c2d4da72961ab634e3b03f6aa5",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-22-figure-02-archive-html-dedup/original-review-pages/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview02",
+      "relative_path": "review.html",
+      "recovery_method": "Exact prior source in browser source ledger or retained version. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview03/review.html"
+      ],
+      "sha256": "8bea0aa66dd9f67dc0292612e2328ddbaca40ed5c8dc5b881e8da733c1fb4350",
+      "source_sha256": "8bea0aa66dd9f67dc0292612e2328ddbaca40ed5c8dc5b881e8da733c1fb4350",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-22-figure-02-archive-html-dedup/original-review-pages/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261017-preview03",
+      "relative_path": "review.html",
+      "recovery_method": "Exact prior source in browser source ledger or retained version. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261018-links/before-link-repair/html.reading.html"
+      ],
+      "sha256": "a87e776baabb6046364d19cc1f0b9801d08e60c95611a6e6fabc5d8fdb5cc640",
+      "source_sha256": "a87e776baabb6046364d19cc1f0b9801d08e60c95611a6e6fabc5d8fdb5cc640",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/storage-consolidation-2026-10-26/historical-reading-derivatives",
+      "relative_path": "prepared-a87e776baabb6046364d19cc1f0b9801d08e60c95611a6e6fabc5d8fdb5cc640",
+      "recovery_method": "Exact prior source in browser source ledger or retained version. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261023-before-completion/review.html"
+      ],
+      "sha256": "4dac30f24140af5bf88fa917871d6fdc252787364e7bce19bcc49c8df771e8b4",
+      "source_sha256": "4dac30f24140af5bf88fa917871d6fdc252787364e7bce19bcc49c8df771e8b4",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-22-figure-02-archive-html-dedup/original-review-pages/Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/analysis-guide/history/figure-02-g-analysis-guide-20261023-before-completion",
+      "relative_path": "review.html",
+      "recovery_method": "Exact prior source in browser source ledger or retained version. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "C:\\Users\\joaquim\\Documents\\ClassicalConditioning\\docs\\paper\\figures\\figure-01\\current-state.json"
+      ],
+      "sha256": "8d0e8213ed794dae329d7f277241e290af5354fff4386c76658161207adf5025",
+      "source_sha256": "8d0e8213ed794dae329d7f277241e290af5354fff4386c76658161207adf5025",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-22-browser-catalogue-reconciliation",
+      "relative_path": "figure-01-before-state.json",
+      "recovery_method": "Exact prior source in browser source ledger or retained version. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "C:\\Users\\joaquim\\Documents\\ClassicalConditioning\\docs\\paper\\figures\\figure-02\\current-state.json"
+      ],
+      "sha256": "ca6aa0e2b5a6028d10dc847bbdf9cf775fba44405a0a4582507b4d378bbe83f6",
+      "source_sha256": "ca6aa0e2b5a6028d10dc847bbdf9cf775fba44405a0a4582507b4d378bbe83f6",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-02/assembly/versions/figure-02-delay-reanalysis-9edb7b2b8bc9",
+      "relative_path": "starting-state.json",
+      "recovery_method": "Exact prior source in browser source ledger or retained version. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "C:\\Users\\joaquim\\Documents\\ClassicalConditioning\\docs\\paper\\figures\\figure-03\\current-state.json"
+      ],
+      "sha256": "e6d449cbc74efb310f0bc4a8c833edddb00a821fe9a49e857726328341a767c9",
+      "source_sha256": "e6d449cbc74efb310f0bc4a8c833edddb00a821fe9a49e857726328341a767c9",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-16-figure-03-presentation-check",
+      "relative_path": "figure-03-before-publication-current-state.json",
+      "recovery_method": "Exact prior source in browser source ledger or retained version. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-03\\assembly\\current\\figure3-main-paper-single-path-20261016\\legend.md"
+      ],
+      "sha256": "35856bf3e5618422f47e3a93c046677faf6f4068e3d53ccdfde5693b9f7251b6",
+      "source_sha256": "35856bf3e5618422f47e3a93c046677faf6f4068e3d53ccdfde5693b9f7251b6",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016",
+      "relative_path": "legend.md",
+      "recovery_method": "Exact prior source in browser source ledger or retained version. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "docs/paper/figures/figure-01/current-state.json"
+      ],
+      "sha256": "8d0e8213ed794dae329d7f277241e290af5354fff4386c76658161207adf5025",
+      "source_sha256": "8d0e8213ed794dae329d7f277241e290af5354fff4386c76658161207adf5025",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-22-browser-catalogue-reconciliation",
+      "relative_path": "figure-01-before-state.json",
+      "recovery_method": "Exact prior source in browser source ledger or retained version. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "docs/paper/figures/figure-02/current-state.json"
+      ],
+      "sha256": "ca6aa0e2b5a6028d10dc847bbdf9cf775fba44405a0a4582507b4d378bbe83f6",
+      "source_sha256": "ca6aa0e2b5a6028d10dc847bbdf9cf775fba44405a0a4582507b4d378bbe83f6",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-02/assembly/versions/figure-02-delay-reanalysis-9edb7b2b8bc9",
+      "relative_path": "starting-state.json",
+      "recovery_method": "Exact prior source in browser source ledger or retained version. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Users/joaquim/Documents/Codex/2026-09-15/clo/ClassicalConditioning/docs/paper/figures/figure-03/current-state.json"
+      ],
+      "sha256": "e6d449cbc74efb310f0bc4a8c833edddb00a821fe9a49e857726328341a767c9",
+      "source_sha256": "e6d449cbc74efb310f0bc4a8c833edddb00a821fe9a49e857726328341a767c9",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-16-figure-03-presentation-check",
+      "relative_path": "figure-03-before-publication-current-state.json",
+      "recovery_method": "Exact prior source in browser source ledger or retained version. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "J:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-03\\assembly\\current\\figure3-main-paper-single-path-20261016\\figure3.svg"
+      ],
+      "sha256": "b59762ec789801abf7ad6d925c3e938f268253122bebed8d4bc7a1ff9ebf6b25",
+      "source_sha256": "b59762ec789801abf7ad6d925c3e938f268253122bebed8d4bc7a1ff9ebf6b25",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/figures/figure-03/assembly/figure3-main-paper-single-path-20261016",
+      "relative_path": "figure3.svg",
+      "recovery_method": "Exact prior source in browser source ledger or retained version. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/README.md"
+      ],
+      "sha256": "4b8676fb29ebab21c714dbf267ee6aaa37f51d2a8f4a93b44558a37da5343937",
+      "source_sha256": "4b8676fb29ebab21c714dbf267ee6aaa37f51d2a8f4a93b44558a37da5343937",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/storage-consolidation-2026-10-26/drive-map-final",
+      "relative_path": "prepared-4b8676fb29ebab21c714dbf267ee6aaa37f51d2a8f4a93b44558a37da5343937",
+      "recovery_method": "Recorded browser inventory identity matched to exact retained bytes. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v10-editing/figure-01-v10-editing.html"
+      ],
+      "sha256": "b43bec317309026656fe425fe0d07a68673a077e37d3b95fadb37342c2a28b5d",
+      "source_sha256": "b43bec317309026656fe425fe0d07a68673a077e37d3b95fadb37342c2a28b5d",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v10-editing",
+      "relative_path": "figure-01-v10-editing.html",
+      "recovery_method": "Recorded browser inventory identity matched to exact retained bytes. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v11-editing/figure-01-v11-editing.html"
+      ],
+      "sha256": "e7ab00f8d2c75702b3120c280b547b8d77a4b13ea712367cf782b0e5d7deaeeb",
+      "source_sha256": "e7ab00f8d2c75702b3120c280b547b8d77a4b13ea712367cf782b0e5d7deaeeb",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v11-editing",
+      "relative_path": "figure-01-v11-editing.html",
+      "recovery_method": "Recorded browser inventory identity matched to exact retained bytes. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v11-editing/figure-01-v11-editing.svg"
+      ],
+      "sha256": "2eb35c0b44adc25f52c739b8e95a85a388aaf0726752081073e45e79e7510434",
+      "source_sha256": "2eb35c0b44adc25f52c739b8e95a85a388aaf0726752081073e45e79e7510434",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v11-editing",
+      "relative_path": "figure-01-v11-editing.svg",
+      "recovery_method": "Recorded browser inventory identity matched to exact retained bytes. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v12-editing/figure-01-v12-editing.html"
+      ],
+      "sha256": "2d29150688245822bcfb777438c2241fc11dcfb50eda1f554a4b52b78793e582",
+      "source_sha256": "2d29150688245822bcfb777438c2241fc11dcfb50eda1f554a4b52b78793e582",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v12-editing",
+      "relative_path": "figure-01-v12-editing.html",
+      "recovery_method": "Recorded browser inventory identity matched to exact retained bytes. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v12-editing/figure-01-v12-editing.svg"
+      ],
+      "sha256": "4bcd00719630b81e2d2eff40a05000bd9b53ce45cf01b2eaaac8bc8380bd6a78",
+      "source_sha256": "4bcd00719630b81e2d2eff40a05000bd9b53ce45cf01b2eaaac8bc8380bd6a78",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v12-editing",
+      "relative_path": "figure-01-v12-editing.svg",
+      "recovery_method": "Recorded browser inventory identity matched to exact retained bytes. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v13-editing/figure-01-v13-editing.html"
+      ],
+      "sha256": "ecca46bc4dcc36056aa10cdf8bf2d8b3ec172a3451076c7e709bc4b02098cd3a",
+      "source_sha256": "ecca46bc4dcc36056aa10cdf8bf2d8b3ec172a3451076c7e709bc4b02098cd3a",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v13-editing",
+      "relative_path": "figure-01-v13-editing.html",
+      "recovery_method": "Recorded browser inventory identity matched to exact retained bytes. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v13-editing/figure-01-v13-editing.svg"
+      ],
+      "sha256": "3218707174e77eff705de77e77d1635cd8397e3ba16107587289113f2db6fbc1",
+      "source_sha256": "3218707174e77eff705de77e77d1635cd8397e3ba16107587289113f2db6fbc1",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v13-editing",
+      "relative_path": "figure-01-v13-editing.svg",
+      "recovery_method": "Recorded browser inventory identity matched to exact retained bytes. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v14-editing/figure-01-v14-editing.html"
+      ],
+      "sha256": "2b7083d270feeee30495230b0a711135316a6c450136af174dec64a1bcc229be",
+      "source_sha256": "2b7083d270feeee30495230b0a711135316a6c450136af174dec64a1bcc229be",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v14-editing",
+      "relative_path": "figure-01-v14-editing.html",
+      "recovery_method": "Recorded browser inventory identity matched to exact retained bytes. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-v14-editing/figure-01-v14-editing.svg"
+      ],
+      "sha256": "5ccf3ae75d67c70e50e42da310c888e3a4b84cdc3bd541bf088c05e611f94683",
+      "source_sha256": "5ccf3ae75d67c70e50e42da310c888e3a4b84cdc3bd541bf088c05e611f94683",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-v14-editing",
+      "relative_path": "figure-01-v14-editing.svg",
+      "recovery_method": "Recorded browser inventory identity matched to exact retained bytes. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/figure-01-working-v10/figure-01-working-v10.html"
+      ],
+      "sha256": "d8a8f38d3f1ec09dde55dcf788982ef4d2bb84a05ae82067df068f7aa37af500",
+      "source_sha256": "d8a8f38d3f1ec09dde55dcf788982ef4d2bb84a05ae82067df068f7aa37af500",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-16-figure-01-draft-retirement/retained-dependencies/payload/figures/figure-01/assembly/versions/figure-01-working-v10",
+      "relative_path": "figure-01-working-v10.html",
+      "recovery_method": "Recorded browser inventory identity matched to exact retained bytes. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-g/studies/README.md"
+      ],
+      "sha256": "3e26e5e9b5c6bbf95dc97da67e82514c6558e0d688cd36448624ca3fc2adedc7",
+      "source_sha256": "3e26e5e9b5c6bbf95dc97da67e82514c6558e0d688cd36448624ca3fc2adedc7",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-22-browser-catalogue-reconciliation",
+      "relative_path": "3e26e5e9b5c6bbf95dc97da67e82514c6558e0d688cd36448624ca3fc2adedc7.md",
+      "recovery_method": "Recorded browser inventory identity matched to exact retained bytes. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-h/studies/README.md"
+      ],
+      "sha256": "155fa665e6590632c244f3c048190b8d313d61f2763e99041f8b283732b1988f",
+      "source_sha256": "155fa665e6590632c244f3c048190b8d313d61f2763e99041f8b283732b1988f",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-22-browser-catalogue-reconciliation",
+      "relative_path": "155fa665e6590632c244f3c048190b8d313d61f2763e99041f8b283732b1988f.md",
+      "recovery_method": "Recorded browser inventory identity matched to exact retained bytes. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-02/panel-i/studies/README.md"
+      ],
+      "sha256": "56257a2aeff2986ff246749caf0fdb7cd487d9a8a34a54f2690f63f997d19e70",
+      "source_sha256": "56257a2aeff2986ff246749caf0fdb7cd487d9a8a34a54f2690f63f997d19e70",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-22-browser-catalogue-reconciliation",
+      "relative_path": "56257a2aeff2986ff246749caf0fdb7cd487d9a8a34a54f2690f63f997d19e70.md",
+      "recovery_method": "Recorded browser inventory identity matched to exact retained bytes. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-03/assembly/studies/README.md"
+      ],
+      "sha256": "d5709f5e53bf8b42661c8541aff02308f83ebae37d843a5f2177efc6667555b9",
+      "source_sha256": "d5709f5e53bf8b42661c8541aff02308f83ebae37d843a5f2177efc6667555b9",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-22-browser-catalogue-reconciliation",
+      "relative_path": "d5709f5e53bf8b42661c8541aff02308f83ebae37d843a5f2177efc6667555b9.md",
+      "recovery_method": "Recorded browser inventory identity matched to exact retained bytes. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-04/assembly/studies/README.md"
+      ],
+      "sha256": "6c056c8d03bbaf8aaa0d4afa0759b28af00b518eed86de29c1536e83a159aa38",
+      "source_sha256": "6c056c8d03bbaf8aaa0d4afa0759b28af00b518eed86de29c1536e83a159aa38",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-22-browser-catalogue-reconciliation",
+      "relative_path": "6c056c8d03bbaf8aaa0d4afa0759b28af00b518eed86de29c1536e83a159aa38.md",
+      "recovery_method": "Recorded browser inventory identity matched to exact retained bytes. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/README.md"
+      ],
+      "sha256": "c37ee0f97370effcf7eb14737f41b8a803b7f4b47328e39febc67384559ec3ac",
+      "source_sha256": "c37ee0f97370effcf7eb14737f41b8a803b7f4b47328e39febc67384559ec3ac",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-22-browser-catalogue-reconciliation",
+      "relative_path": "c37ee0f97370effcf7eb14737f41b8a803b7f4b47328e39febc67384559ec3ac.md",
+      "recovery_method": "Recorded browser inventory identity matched to exact retained bytes. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/README.md"
+      ],
+      "sha256": "72d4496ba586f0a99a6a14d6b504becfcaab2420a5952b478aa5f29291043288",
+      "source_sha256": "72d4496ba586f0a99a6a14d6b504becfcaab2420a5952b478aa5f29291043288",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-20-figure-outputs-readiness",
+      "relative_path": "before-archive-README.md",
+      "recovery_method": "Recorded browser inventory identity matched to exact retained bytes. December 22 catalogue reconciliation."
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Review Library\\versions.json"
+      ],
+      "sha256": "8f91d72ccb59d6a2fdbc38e3039b8a772e500e9a52c67cd4eb59f2f6b14861bf",
+      "source_sha256": "8f91d72ccb59d6a2fdbc38e3039b8a772e500e9a52c67cd4eb59f2f6b14861bf",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-22-browser-catalogue-reconciliation",
+      "relative_path": "before-versions.json",
+      "recovery_method": "Exact copy before December 22 inventory reconciliation"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\START-HERE.html"
+      ],
+      "sha256": "afd578b3c408e2d4053b591c4cbd0e9d82379040b9eeac81cc73bcdfb4b097f4",
+      "source_sha256": "afd578b3c408e2d4053b591c4cbd0e9d82379040b9eeac81cc73bcdfb4b097f4",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-22-browser-catalogue-reconciliation",
+      "relative_path": "before-START-HERE.html",
+      "recovery_method": "Exact copy before December 22 inventory reconciliation"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Review Library\\catalogue-publication.json"
+      ],
+      "sha256": "a98e25e102af7b13385693aca2e44e537b9115f143484b9769687687c177faad",
+      "source_sha256": "a98e25e102af7b13385693aca2e44e537b9115f143484b9769687687c177faad",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-22-browser-catalogue-reconciliation",
+      "relative_path": "before-catalogue-publication.json",
+      "recovery_method": "Exact copy before December 22 inventory reconciliation"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Figures\\Draft Review\\figure-01\\figure-01-december-reanalysis-20261206-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\for-review\\figure-01\\figure-01-december-reanalysis-20261206-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\for-review\\figure-01\\figure-01-december-reanalysis-20261206-v01.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/for-review/figure-01/figure-01-december-reanalysis-20261206-v01.png"
+      ],
+      "sha256": "b3267e8c177597283479eb492fe73e7b73c0781859c9b5a84cf8ee4f2f159667",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-01/assembly/versions/figure-01-december-reanalysis-20261206-1533/Figure-1-preview.png",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Figures\\Draft Review\\figure-02\\figure-02-event-windows-20261207-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\for-review\\figure-02\\figure-02-event-windows-20261207-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\for-review\\figure-02\\figure-02-event-windows-20261207-v01.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/for-review/figure-02/figure-02-event-windows-20261207-v01.png"
+      ],
+      "sha256": "64797818c496583b7e0f9b0934c0835caa0ae4a1cab0be07541bd1f03fbfda3f",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-02/assembly/versions/figure-02-event-windows-20261207-v1/Figure-2.png",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Figures\\Draft Review\\figure-03\\figure-03-delay-expression-cs-us-20261207-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\for-review\\figure-03\\figure-03-delay-expression-cs-us-20261207-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\for-review\\figure-03\\figure-03-delay-expression-cs-us-20261207-v01.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/for-review/figure-03/figure-03-delay-expression-cs-us-20261207-v01.png"
+      ],
+      "sha256": "589dcda3175f86447b3b2990428418cb7d52238911218a40253f022fd2997525",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/figure3.png",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Figures\\Draft Review\\figure-04\\figure-04-condition-only-catches-20261207-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\for-review\\figure-04\\figure-04-condition-only-catches-20261207-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\for-review\\figure-04\\figure-04-condition-only-catches-20261207-v01.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/for-review/figure-04/figure-04-condition-only-catches-20261207-v01.png"
+      ],
+      "sha256": "d29edcab63937f28a7f3b0cb552cb6abe8b71d865e52cefae250fd0d8904bc30",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-04/assembly/versions/condition-only-catches-20261207-b5a572a8/response-dynamics.png",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Figures\\Draft Review\\figure-04\\figure-04-ten-trial-blocks-20261207-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\for-review\\figure-04\\figure-04-ten-trial-blocks-20261207-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\for-review\\figure-04\\figure-04-ten-trial-blocks-20261207-v01.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/for-review/figure-04/figure-04-ten-trial-blocks-20261207-v01.png"
+      ],
+      "sha256": "3bb9b01b56395bf960aa2d1bd5677f8adbb7ecbddebe7640c77b42329e2190da",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-04/assembly/versions/ten-trial-blocks-20261207-b5a572a8/block-dynamics.png",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Figures\\Draft Review\\figure-04\\figure-04-three-assay-catches-20261207-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\for-review\\figure-04\\figure-04-three-assay-catches-20261207-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\for-review\\figure-04\\figure-04-three-assay-catches-20261207-v01.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/for-review/figure-04/figure-04-three-assay-catches-20261207-v01.png"
+      ],
+      "sha256": "be65065b77a6f90a78a7a284c7a2421ee4ae26f51b63b7b6a5e998df3a3823bf",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-04/assembly/versions/three-assay-catches-20261207-b5a572a8/response-dynamics.png",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Figures\\figure-02\\figure-02-event-windows-20261207-v01.pdf",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\figures\\figure-02\\figure-02-event-windows-20261207-v01.pdf",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\figure-02-event-windows-20261207-v01.pdf",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/figures/figure-02/figure-02-event-windows-20261207-v01.pdf"
+      ],
+      "sha256": "5fd75969709a787aa0c7f3716fd7b3cc14fa20a8a221b17a0fa3a503ca3a0ccf",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-02/assembly/versions/figure-02-event-windows-20261207-v1/Figure-2.pdf",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Figures\\figure-02\\figure-02-event-windows-20261207-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\figures\\figure-02\\figure-02-event-windows-20261207-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\figure-02-event-windows-20261207-v01.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/figures/figure-02/figure-02-event-windows-20261207-v01.png"
+      ],
+      "sha256": "64797818c496583b7e0f9b0934c0835caa0ae4a1cab0be07541bd1f03fbfda3f",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-02/assembly/versions/figure-02-event-windows-20261207-v1/Figure-2.png",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Figures\\figure-02\\figure-02-event-windows-20261207-v01.svg",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\figures\\figure-02\\figure-02-event-windows-20261207-v01.svg",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-02\\figure-02-event-windows-20261207-v01.svg",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/figures/figure-02/figure-02-event-windows-20261207-v01.svg"
+      ],
+      "sha256": "da73ff2f231575fa9456d59512cb9eb17ef3176c714119114d17a48bdce115a7",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-02/assembly/versions/figure-02-event-windows-20261207-v1/Figure-2.svg",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Figures\\figure-04\\figure-04-condition-only-catches-20261207-v01.pdf",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\figures\\figure-04\\figure-04-condition-only-catches-20261207-v01.pdf",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-04\\figure-04-condition-only-catches-20261207-v01.pdf",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/figures/figure-04/figure-04-condition-only-catches-20261207-v01.pdf"
+      ],
+      "sha256": "0b7d32f9f3a122810bd4ece57d8eb1d7659b6d07939b2f3eebb21a805d3ce508",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-04/assembly/versions/condition-only-catches-20261207-b5a572a8/response-dynamics.pdf",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Figures\\figure-04\\figure-04-condition-only-catches-20261207-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\figures\\figure-04\\figure-04-condition-only-catches-20261207-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-04\\figure-04-condition-only-catches-20261207-v01.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/figures/figure-04/figure-04-condition-only-catches-20261207-v01.png"
+      ],
+      "sha256": "d29edcab63937f28a7f3b0cb552cb6abe8b71d865e52cefae250fd0d8904bc30",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-04/assembly/versions/condition-only-catches-20261207-b5a572a8/response-dynamics.png",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Figures\\figure-04\\figure-04-condition-only-catches-20261207-v01.svg",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\figures\\figure-04\\figure-04-condition-only-catches-20261207-v01.svg",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-04\\figure-04-condition-only-catches-20261207-v01.svg",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/figures/figure-04/figure-04-condition-only-catches-20261207-v01.svg"
+      ],
+      "sha256": "bd06cf51a9f71ec7771bbe14b0aa878144f281076ec62bbc483ac15e3a07dd62",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-04/assembly/versions/condition-only-catches-20261207-b5a572a8/response-dynamics.svg",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Figures\\figure-04\\figure-04-ten-trial-blocks-20261207-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\figures\\figure-04\\figure-04-ten-trial-blocks-20261207-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-04\\figure-04-ten-trial-blocks-20261207-v01.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/figures/figure-04/figure-04-ten-trial-blocks-20261207-v01.png"
+      ],
+      "sha256": "3bb9b01b56395bf960aa2d1bd5677f8adbb7ecbddebe7640c77b42329e2190da",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-04/assembly/versions/ten-trial-blocks-20261207-b5a572a8/block-dynamics.png",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Figures\\figure-04\\figure-04-three-assay-catches-20261207-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\figures\\figure-04\\figure-04-three-assay-catches-20261207-v01.png",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\figures\\figure-04\\figure-04-three-assay-catches-20261207-v01.png",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/figures/figure-04/figure-04-three-assay-catches-20261207-v01.png"
+      ],
+      "sha256": "be65065b77a6f90a78a7a284c7a2421ee4ae26f51b63b7b6a5e998df3a3823bf",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-04/assembly/versions/three-assay-catches-20261207-b5a572a8/response-dynamics.png",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Review Library\\version-assets\\051fc2584fd3b6f7e4fab0cea87dca485d48e7a0c23c188c60d4c12470eedb3e.svg",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\review-library\\version-assets\\051fc2584fd3b6f7e4fab0cea87dca485d48e7a0c23c188c60d4c12470eedb3e.svg",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\review-library\\version-assets\\051fc2584fd3b6f7e4fab0cea87dca485d48e7a0c23c188c60d4c12470eedb3e.svg",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/review-library/version-assets/051fc2584fd3b6f7e4fab0cea87dca485d48e7a0c23c188c60d4c12470eedb3e.svg"
+      ],
+      "sha256": "051fc2584fd3b6f7e4fab0cea87dca485d48e7a0c23c188c60d4c12470eedb3e",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-02/assembly/versions/figure-02-stats-separators-20261029/before.svg",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Review Library\\version-assets\\87083bfcdd02323a9228fd95c685be729ab7f4b6d3376d51e15a52ee864cc492.svg",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\review-library\\version-assets\\87083bfcdd02323a9228fd95c685be729ab7f4b6d3376d51e15a52ee864cc492.svg",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\review-library\\version-assets\\87083bfcdd02323a9228fd95c685be729ab7f4b6d3376d51e15a52ee864cc492.svg",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/review-library/version-assets/87083bfcdd02323a9228fd95c685be729ab7f4b6d3376d51e15a52ee864cc492.svg"
+      ],
+      "sha256": "87083bfcdd02323a9228fd95c685be729ab7f4b6d3376d51e15a52ee864cc492",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-04/assembly/versions/locked-current-20261029/figure-04-delay-panel-a.svg",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Review Library\\version-assets\\9523a63afb17b8af0ed8af9d18e8821f5023b4bc6bfe286741f3efe52d95b064.svg",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\review-library\\version-assets\\9523a63afb17b8af0ed8af9d18e8821f5023b4bc6bfe286741f3efe52d95b064.svg",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\review-library\\version-assets\\9523a63afb17b8af0ed8af9d18e8821f5023b4bc6bfe286741f3efe52d95b064.svg",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/review-library/version-assets/9523a63afb17b8af0ed8af9d18e8821f5023b4bc6bfe286741f3efe52d95b064.svg"
+      ],
+      "sha256": "9523a63afb17b8af0ed8af9d18e8821f5023b4bc6bfe286741f3efe52d95b064",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-02/assembly/versions/figure-02-exploratory-range-20261020/previous-selected/figure2.svg",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Review Library\\version-assets\\ad152c778c83ab6b852db982b8e370bf3713e1c1ae88e32a63e79e1a57937922.svg",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\review-library\\version-assets\\ad152c778c83ab6b852db982b8e370bf3713e1c1ae88e32a63e79e1a57937922.svg",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\review-library\\version-assets\\ad152c778c83ab6b852db982b8e370bf3713e1c1ae88e32a63e79e1a57937922.svg",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/review-library/version-assets/ad152c778c83ab6b852db982b8e370bf3713e1c1ae88e32a63e79e1a57937922.svg"
+      ],
+      "sha256": "ad152c778c83ab6b852db982b8e370bf3713e1c1ae88e32a63e79e1a57937922",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-04/assembly/versions/locked-current-20261029/figure-04-3strace-panel-a.svg",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
+    },
+    {
+      "references": [
+        "F:\\Analysis + Paper\\Paper Figures\\Workspace\\Review Library\\version-assets\\b480a26eead5d7a55380dcc668ae02f072e37be16e056662f4c4003c8baa7ad9.svg",
+        "F:\\Analysis + Paper\\ClassicalConditioning Technical\\review-library\\version-assets\\b480a26eead5d7a55380dcc668ae02f072e37be16e056662f4c4003c8baa7ad9.svg",
+        "F:\\Analysis + Paper\\ClassicalConditioning Outputs\\review-library\\version-assets\\b480a26eead5d7a55380dcc668ae02f072e37be16e056662f4c4003c8baa7ad9.svg",
+        "/Volumes/JOAQUIM/ClassicalConditioning Technical/review-library/version-assets/b480a26eead5d7a55380dcc668ae02f072e37be16e056662f4c4003c8baa7ad9.svg"
+      ],
+      "sha256": "b480a26eead5d7a55380dcc668ae02f072e37be16e056662f4c4003c8baa7ad9",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace",
+      "relative_path": "Figures/figure-02/assembly/versions/figure-02-row2-canvas-repair-20261028/candidate.svg",
+      "recovery_method": "Byte-identical retained version after approved export retirement"
     }
   ]
 }
