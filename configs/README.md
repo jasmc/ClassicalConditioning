@@ -6,7 +6,7 @@ This folder contains supported settings and immutable scoped selection pointers.
 |---|---|
 | `example-run.json` | Strict pipeline example; edit placeholder paths in a copy |
 | `protocol-timing.example.json` | Illustrative future-protocol definition for `verify-protocol --timing-config`; edit counts, phases, conditions and timing before use. Current assays use the approved built-in adapter. See [timing diagnostics](../docs/running-analysis/run-pipeline.md#stimulus-timing-plots). |
-| `allDelay-full-windows.json`, `all3sTrace-full-windows.json` | Supported Windows technical run settings; these do not approve paper cohorts |
+| `allDelay-full-windows.json`, `all3sTrace-full-windows.json` | Historical Windows settings with former J: acquisition paths. Preserve their bytes for reproduction. [Current Windows launchers](../docs/running-analysis/run-pipeline.md#windows-environments-and-inputs) require explicit paths and use run-local settings |
 | `paper-figures/figure-elements.json` | Unified current semantic roles, resolved Nature styles, journal constraints and frame policy; schema 2 |
 | `paper-figures/figure1-session-protocol.json` | Figure 1C session schematic settings; exploratory status retained |
 | `paper-figures/figure1-assembly.json`, `figure2-assembly.json` | Historical base layouts consumed by scoped builders; the embedded `current_assembly_tool` identifies an archived driver. Follow [current build tools](../docs/running-analysis/figure-build-tools.md) and scoped state; `scripts/main_paper_figures.py build` builds the ordered collection |
@@ -14,7 +14,7 @@ This folder contains supported settings and immutable scoped selection pointers.
 | [panel-comparisons.json](paper-figures/panel-comparisons.json) | Hash-bound comparison page links for draft panel navigation, read by [the panel route builder](../scripts/reviews/panel_defaults.py) |
 | `paper-figures/selections/` | Byte-preserved current/historical pointers; see the [freeze index](../records/frozen-analyses/selections.md) for scope |
 
-Preflight and protocol evidence live in [audits](../records/scientific-evidence/audits); past transfer records live in [transfers](../records/repository-history/transfers). The [historical review catalogue](../records/figure-history/shared/review-variants.json) preserves its original version labels and recipes; its old selected-method tags do not override current scoped freezes.
+Historical preflight and protocol evidence live in [audits](../records/scientific-evidence/audits); past transfer records live in [transfers](../records/repository-history/transfers). The [historical review catalogue](../records/figure-history/shared/review-variants.json) preserves its original version labels and recipes; its old selected-method tags do not override current scoped freezes.
 
 The superseded V5 candidate and full technical cohort CSV are indexed on JOAQUIM. Read them through `resolve_artifact()` using their historical paths. Eight pre-existing hash discrepancies now resolve through [verified expected-version locations](../records/repository-archive/verified-artifact-locations.json); both versions remain preserved. Missing or corrupt selected bytes fail explicitly. Permanent payloads are external; settings and scientific definitions remain local.
 

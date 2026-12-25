@@ -9,9 +9,9 @@ The cohort analysis is deliberately separate because the raw cohort is still
 receiving files.
 #>
 param(
-    [string]$ProjectDir = 'F:\Analysis + Paper\Processed Data\all3sTrace-full-v1',
-    [int]$IntakePid = 0,
-    [string]$UvPath = 'C:\Users\joaquim\.local\bin\uv.exe'
+    [Parameter(Mandatory)][string]$RawDir,
+    [Parameter(Mandatory)][string]$ProjectDir,
+    [int]$IntakePid = 0
 )
 
 $commandRepo = $PSScriptRoot
@@ -22,14 +22,19 @@ while (-not (Test-Path -LiteralPath (Join-Path $commandRepo 'pyproject.toml'))) 
 }
 $ErrorActionPreference = 'Stop'
 $repo = $commandRepo
-$env:UV_CACHE_DIR = Join-Path $repo '.uv-cache'
-$env:UV_PROJECT_ENVIRONMENT = Join-Path $repo '.venv-trace'
+. (Join-Path $PSScriptRoot '../common.ps1')
+Assert-WorkflowLocations $repo $RawDir $ProjectDir
+$cli = Join-Path $repo '.venv-trace\Scripts\classical-conditioning.exe'
 $metadata = Join-Path $ProjectDir 'Metadata'
 
 while ($IntakePid -gt 0 -and (Get-Process -Id $IntakePid -ErrorAction SilentlyContinue)) {
     Start-Sleep -Seconds 15
 }
 
+$inventory = Get-Content -LiteralPath (Join-Path $metadata 'recording_inventory.json') -Raw | ConvertFrom-Json
+if ($inventory.input_root -ne $RawDir -or -not $inventory.source_hashes_included) {
+    throw 'Expected a source-hashed inventory for the supplied acquisition directory.'
+}
 $manifests = @(Get-ChildItem -LiteralPath $metadata -File -Filter '*_source_manifest.json' | Sort-Object Name)
 $failures = @()
 foreach ($manifest in $manifests) {
@@ -45,9 +50,9 @@ foreach ($manifest in $manifests) {
         if (Test-Path -LiteralPath (Join-Path $metadata $stage.Marker) -PathType Leaf) {
             continue
         }
-        $command = @('run','--offline','--no-sync','classical-conditioning',$stage.Args[0],
+        $command = @($stage.Args[0],
             '--project-dir',$ProjectDir,'--recording-id',$id) + @($stage.Args | Select-Object -Skip 1)
-        & $UvPath @command
+        & $cli @command
         if ($LASTEXITCODE -ne 0) {
             $failures += "${id}: $($stage.Args[0]) (exit $LASTEXITCODE)"
             break

@@ -7,6 +7,74 @@ It complements the [root README](../../README.md), which contains installation
 instructions and the full configuration reference. Historical code under
 The original source under `legacy/` is outside this workflow.
 
+## Windows environments and inputs
+
+From the enrolled Analysis root, select the checkout interpreter explicitly.
+The workspace opens the repository and the editor can select a system Python.
+Choose `.venv\Scripts\python.exe` for Delay, tests, publication hooks and
+receipts. Trace stages use `.venv-trace\Scripts\python.exe` (3.12) for the
+historical Trace workflow. Keep both environments. Package version agreement
+alone cannot establish numerical equivalence across interpreters.
+For a new installation use CPython 3.13 for Delay and 3.12 for Trace. In a
+fresh PowerShell session with no UV_PROJECT_ENVIRONMENT override, provision
+only the missing environment while producers are idle.
+
+~~~powershell
+uv sync --locked --all-extras --python 3.13
+$env:UV_PROJECT_ENVIRONMENT = Join-Path $PWD '.venv-trace'
+uv sync --locked --all-extras --python 3.12
+~~~
+
+Close that session before using other uv commands. The Windows launchers
+use the installed checkout executables directly. Supply both `-RawDir` and
+`-ProjectDir` to every stage. Use the exact reviewed acquisition directory on
+the enrolled read-only HDD and an absolute project/run path under Processed
+Data. The raw check verifies folder and physical volume. Verify the experiment,
+source hashes and eligibility independently. The older J: settings in
+[configs](../../configs/README.md) and the historical Trace preflight retain
+their reproduction identities. Confirm placement before dispatch.
+
+~~~powershell
+.venv\Scripts\python.exe -B scripts/maintenance/check_work_locations.py --expect raw $RawDir --expect data $ProjectDir
+~~~
+
+The [Delay launcher](../../scripts/workflows/windows/delay.ps1) uses
+`-Stage pipeline-analysis` to create the run's Metadata inventory, configuration
+and technical cohort. Resume and complete-analysis require the matching run
+inventory and configuration. The [Trace launcher](../../scripts/workflows/windows/trace.ps1)
+uses `-Stage pipeline`. Supply a dedicated versioned project such as
+`Processed Data/all3sTrace/full-v2` under the project home. For preflight alone
+use the following with the verified absolute paths.
+
+~~~powershell
+.venv-trace\Scripts\python.exe -B scripts/workflows/trace/prepare_runs.py --raw-dir $RawDir --project-dir $ProjectDir
+~~~
+
+Each preflight owns a new UTC-stamped folder in `Metadata/preflight`. A blocked
+selection leaves its report there. Launch only from the successful invocation's
+returned `config_path`. The launcher repeats selection after execution and
+compares recording IDs with the launch selection and completion summary.
+The process-ingested stage requires the matching source-hashed inventory.
+
+### Isolated fish catalogue environment
+
+The [December 24 publisher](../../scripts/reviews/fish_catalogue_current_figures.py)
+uses a [separate hash lock](../../scripts/reviews/fish-catalogue-requirements.txt).
+In a dedicated PowerShell session choose an unused absolute directory in
+writable maintenance scratch as `$ToolDir`. Keep the existing project lock
+and environments for producers whose provenance binds their bytes.
+
+~~~powershell
+uv pip install --require-hashes --only-binary :all: --target $ToolDir -r scripts/reviews/fish-catalogue-requirements.txt
+if ($LASTEXITCODE -ne 0) { throw 'Catalogue dependency installation failed' }
+$env:PYTHONPATH = "$ToolDir;."
+.venv\Scripts\python.exe -B -c "from scripts.reviews import fish_catalogue_current_figures as catalogue; import openpyxl; print(openpyxl.__version__)"
+~~~
+
+For an authorized fixture, call `publish` with an exclusive empty destination
+and fixture inputs. The dated script entry point targets the historical
+publication directory and refuses reuse.
+
 ## Before the first run
 
 1. Create the project environment with the supported CPython 3.12 or 3.13

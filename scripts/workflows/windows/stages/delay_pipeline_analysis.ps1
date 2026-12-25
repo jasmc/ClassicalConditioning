@@ -17,7 +17,6 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$ProjectDir,
 
-    [string]$UvPath = "uv",
     [string]$AnalysisId = "allDelay-full",
     [string]$CohortId = "allDelay-full",
     [string]$LearningAnalysisId = "allDelay-full-learning-onset-tail-bend-speed",
@@ -32,6 +31,9 @@ while (-not (Test-Path -LiteralPath (Join-Path $commandRepo 'pyproject.toml'))) 
 }
 $ErrorActionPreference = "Stop"
 
+. (Join-Path $PSScriptRoot '../common.ps1')
+Assert-WorkflowLocations $commandRepo $RawDir $ProjectDir
+$cli = Join-Path $commandRepo '.venv\Scripts\classical-conditioning.exe'
 $raw = [IO.Path]::GetFullPath($RawDir)
 $project = [IO.Path]::GetFullPath($ProjectDir)
 $metadata = Join-Path $project "Metadata"
@@ -50,13 +52,12 @@ $diagnosticsFigure = Join-Path $figureDirectory "learning-diagnostics.png"
 
 function Invoke-WorkflowCommand {
     param([string[]]$Arguments)
-    & $UvPath @Arguments
+    & $cli @Arguments
     if ($LASTEXITCODE -ne 0) {
-        throw "Command failed with exit code ${LASTEXITCODE}: $UvPath $($Arguments -join ' ')"
+        throw "Command failed with exit code ${LASTEXITCODE}: $cli $($Arguments -join ' ')"
     }
 }
 
-. (Join-Path $PSScriptRoot '../common.ps1')
 function Test-FullCandidateRun {
     return (Test-CompleteCandidateRun -ManifestPath $runnerManifest -ExpectedRecordings 57)
 }
@@ -64,14 +65,15 @@ function Test-FullCandidateRun {
 New-Item -ItemType Directory -Path $metadata -Force | Out-Null
 
 if (-not (Test-Path -LiteralPath $environmentPath -PathType Leaf)) {
-    Invoke-WorkflowCommand @("run", "classical-conditioning", "environment-report", "--output", $environmentPath)
+    Invoke-WorkflowCommand @("environment-report", "--output", $environmentPath)
 }
 
 if (-not (Test-Path -LiteralPath $inventoryPath -PathType Leaf)) {
-    Invoke-WorkflowCommand @("run", "classical-conditioning", "inventory", "--input-dir", $raw, "--output", $inventoryPath, "--inspect-tracking-headers")
+    Invoke-WorkflowCommand @("inventory", "--input-dir", $raw, "--output", $inventoryPath, "--inspect-tracking-headers")
 }
 
 $inventory = Get-Content -LiteralPath $inventoryPath -Raw | ConvertFrom-Json
+if ($inventory.input_root -ne $raw) { throw "Inventory belongs to another acquisition folder" }
 if (-not $inventory.source_hashes_included) {
     throw "Inventory does not include source SHA-256 hashes: $inventoryPath"
 }
@@ -94,8 +96,9 @@ if (-not (Test-Path -LiteralPath $configPath -PathType Leaf)) {
     } | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath $configPath -Encoding utf8
 }
 
+Assert-DelayConfig $configPath $raw $project
 if (-not (Test-FullCandidateRun)) {
-    Invoke-WorkflowCommand @("run", "classical-conditioning", "run-pipeline", "--config", $configPath)
+    Invoke-WorkflowCommand @("run-pipeline", "--config", $configPath)
 }
 if (-not (Test-FullCandidateRun)) {
     throw "Candidate pipeline did not produce a verified 57-recording manifest."
@@ -124,11 +127,11 @@ if (-not (Test-Path -LiteralPath $cohortMarker -PathType Leaf)) {
         }
         $rows | Export-Csv -LiteralPath $cohortPath -NoTypeInformation -Encoding utf8
     }
-    Invoke-WorkflowCommand @("run", "classical-conditioning", "freeze-cohort", "--project-dir", $project, "--input", $cohortPath, "--cohort-id", $CohortId, "--policy-id", "all-complete-triplets")
+    Invoke-WorkflowCommand @("freeze-cohort", "--project-dir", $project, "--input", $cohortPath, "--cohort-id", $CohortId, "--policy-id", "all-complete-triplets")
 }
 
 if (-not (Test-Path -LiteralPath $outcomesMarker -PathType Leaf)) {
-    Invoke-WorkflowCommand @("run", "classical-conditioning", "build-cohort-trial-outcomes", "--project-dir", $project, "--cohort-id", $CohortId, "--metric-recipe", "tail-candidate-corrected")
+    Invoke-WorkflowCommand @("build-cohort-trial-outcomes", "--project-dir", $project, "--cohort-id", $CohortId, "--metric-recipe", "tail-candidate-corrected")
 }
 
 if (Test-Path -LiteralPath $lmeMarker -PathType Leaf) {
@@ -142,14 +145,14 @@ if (Test-Path -LiteralPath $lmeMarker -PathType Leaf) {
 }
 
 if (-not (Test-Path -LiteralPath $lmeMarker -PathType Leaf)) {
-    Invoke-WorkflowCommand @("run", "classical-conditioning", "learning-onset", "--project-dir", $project, "--cohort-id", $CohortId, "--analysis-id", $LearningAnalysisId, "--metric", $MetricId, "--outcome", "total-activity", "--test-condition", "delay", "--delta-min", "0", "--bootstrap", "499", "--permutations", "9999")
+    Invoke-WorkflowCommand @("learning-onset", "--project-dir", $project, "--cohort-id", $CohortId, "--analysis-id", $LearningAnalysisId, "--metric", $MetricId, "--outcome", "total-activity", "--test-condition", "delay", "--delta-min", "0", "--bootstrap", "499", "--permutations", "9999")
 }
 
 if (-not (Test-Path -LiteralPath $diagnosticsFigure -PathType Leaf)) {
-    Invoke-WorkflowCommand @("run", "classical-conditioning", "figure-learning-diagnostics", "--project-dir", $project, "--analysis-id", $LearningAnalysisId, "--mode", "static")
+    Invoke-WorkflowCommand @("figure-learning-diagnostics", "--project-dir", $project, "--analysis-id", $LearningAnalysisId, "--mode", "static")
 }
 if (-not (Test-Path -LiteralPath $learningFigure -PathType Leaf)) {
-    Invoke-WorkflowCommand @("run", "classical-conditioning", "figure-learning-onset", "--project-dir", $project, "--analysis-id", $LearningAnalysisId, "--mode", "static", "--allow-unaccepted")
+    Invoke-WorkflowCommand @("figure-learning-onset", "--project-dir", $project, "--analysis-id", $LearningAnalysisId, "--mode", "static", "--allow-unaccepted")
 }
 
 Write-Output "Learning-onset figure: $learningFigure"

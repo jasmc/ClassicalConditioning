@@ -3,15 +3,13 @@
 Refreshes the fixed-trace preflight and starts its candidate pipeline.
 
 .DESCRIPTION
-All derived artifacts go below DigestedDir\all3sTrace-full-v1. The preflight
+All derived artifacts go below the explicit versioned ProjectDir. The preflight
 rejects increasing-trace protocols. With AllowIncomplete, it selects every
 complete fixed-trace/control triplet and records incomplete groups separately.
 #>
 param(
-    [string]$RawDir = 'J:\Raw Data\all3sTtrace',
-    [string]$DigestedDir = 'F:\Analysis + Paper\Processed Data',
-    [string]$PythonPath = 'C:\Users\joaquim\.local\bin\python3.12.exe',
-    [string]$UvPath = 'C:\Users\joaquim\.local\bin\uv.exe',
+    [Parameter(Mandatory)][string]$RawDir,
+    [Parameter(Mandatory)][string]$ProjectDir,
     [switch]$AllowIncomplete
 )
 
@@ -24,41 +22,35 @@ while (-not (Test-Path -LiteralPath (Join-Path $commandRepo 'pyproject.toml'))) 
 $ErrorActionPreference = 'Stop'
 $repo = $commandRepo
 Set-Location -LiteralPath $repo
-$configDir = Join-Path $repo 'configs'
-$configPath = Join-Path $configDir 'all3sTrace-full-windows.json'
-$env:UV_PROJECT_ENVIRONMENT = Join-Path $repo '.venv-trace'
-
-# Trace review HTML and the downstream learner/learning-onset fits use the
-# project's optional interactive, legacy, and analysis dependencies.
-& $UvPath sync --frozen --extra analysis --extra legacy-learners --extra interactive
-if ($LASTEXITCODE -ne 0) {
-    throw "Dependency sync failed with exit code $LASTEXITCODE"
-}
-
-$preflightArgs = @('--raw-dir', $RawDir, '--digested-dir', $DigestedDir, '--config-dir', $configDir)
+$PythonPath = Join-Path $repo '.venv-trace\Scripts\python.exe'
+$cli = Join-Path $repo '.venv-trace\Scripts\classical-conditioning.exe'
+$preflightArgs = @('--raw-dir', $RawDir, '--project-dir', $ProjectDir)
 if ($AllowIncomplete) { $preflightArgs += '--allow-incomplete' }
-& $PythonPath (Join-Path $commandRepo 'scripts/workflows/trace/prepare_runs.py') @preflightArgs
-if ($LASTEXITCODE -ne 0) {
-    throw "Trace preflight failed with exit code $LASTEXITCODE"
+function Get-TraceSelection {
+    $json = & $PythonPath -B (Join-Path $commandRepo 'scripts/workflows/trace/prepare_runs.py') @preflightArgs
+    if ($LASTEXITCODE -ne 0) { throw "Trace preflight failed with exit code $LASTEXITCODE" }
+    $report = $json | Out-String | ConvertFrom-Json
+    if ($report.status -notin @('ready','ready_partial') -or -not $report.config_path) {
+        throw 'Missing fresh Trace selection'
+    }
+    return $report
 }
-$planned = @((Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json).recording_ids)
+$launch = Get-TraceSelection
+$configPath = $launch.config_path
+$planned = @($launch.selected_recording_ids)
 
-& $UvPath run --offline --no-sync classical-conditioning run-pipeline --config $configPath
+& $cli run-pipeline --config $configPath
 if ($LASTEXITCODE -ne 0) {
     throw "Trace pipeline failed with exit code $LASTEXITCODE"
 }
 
 # A second preflight catches files added during the run. A complete candidate
 # manifest must cover exactly the same fish selected at launch.
-& $PythonPath (Join-Path $commandRepo 'scripts/workflows/trace/prepare_runs.py') @preflightArgs
-if ($LASTEXITCODE -ne 0) {
-    throw 'Raw trace data changed or became incomplete during the pipeline run'
-}
-$current = @((Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json).recording_ids)
+$current = @((Get-TraceSelection).selected_recording_ids)
 if (@(Compare-Object $planned $current).Count -ne 0) {
     throw 'Trace recordings changed during the pipeline run; the output does not cover every current fish'
 }
-$project = Join-Path $DigestedDir 'all3sTrace-full-v1'
+$project = $ProjectDir
 $summaryPath = Join-Path $project 'Metadata\all3sTrace-full_pipeline_run.json'
 $summary = Get-Content -LiteralPath $summaryPath -Raw | ConvertFrom-Json
 if ($summary.status -ne 'complete' -or

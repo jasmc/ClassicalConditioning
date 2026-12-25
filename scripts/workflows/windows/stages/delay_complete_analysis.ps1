@@ -1,4 +1,6 @@
 param(
+    [Parameter(Mandatory)][string]$RawDir,
+    [Parameter(Mandatory)][string]$ProjectDir,
     [int]$PipelineProcessId = 0,
     [string]$MetricId = "legacy_distal_angular_speed"
 )
@@ -11,16 +13,17 @@ while (-not (Test-Path -LiteralPath (Join-Path $commandRepo 'pyproject.toml'))) 
 }
 $ErrorActionPreference = "Stop"
 
-$uv = "C:\Users\joaquim\.local\bin\uv.exe"
-$project = "F:\Analysis + Paper\Processed Data\allDelay-full"
+. (Join-Path $PSScriptRoot '../common.ps1')
+Assert-WorkflowLocations $commandRepo $RawDir $ProjectDir
+$cli = Join-Path $commandRepo '.venv\Scripts\classical-conditioning.exe'
+$project = $ProjectDir
 $inventoryPath = Join-Path $project "Metadata\recording_inventory.json"
-$configPath = Join-Path $commandRepo "configs\allDelay-full-windows.json"
-$cohortPath = Join-Path $commandRepo "configs\allDelay-full-cohort.csv"
+$configPath = Join-Path $project "Metadata\allDelay-full-pipeline-config.json"
+$cohortPath = Join-Path $project "Metadata\allDelay-full-cohort-review.csv"
 $cohortId = "allDelay-full"
 $analysisId = "allDelay-full-learning-onset-tail-bend-speed"
 $runnerManifest = Join-Path $project "Metadata\allDelay-full-candidate_candidate-corrected-runner_manifest.json"
 
-. (Join-Path $PSScriptRoot '../common.ps1')
 function Test-FullCandidateRun {
     return (Test-CompleteCandidateRun -ManifestPath $runnerManifest -ExpectedRecordings 57)
 }
@@ -32,9 +35,14 @@ if ($PipelineProcessId -gt 0) {
     }
 }
 
+Assert-DelayConfig $configPath $RawDir $project
+$source = Get-Content -LiteralPath $inventoryPath -Raw | ConvertFrom-Json
+if ($source.input_root -ne $RawDir -or -not $source.source_hashes_included) {
+    throw 'Expected a source-hashed inventory for the supplied acquisition directory.'
+}
 for ($attempt = 1; $attempt -le 4 -and -not (Test-FullCandidateRun); $attempt++) {
     Write-Output "Resuming candidate pipeline (attempt $attempt of 4)."
-    & $uv run classical-conditioning run-pipeline --config $configPath
+    & $cli run-pipeline --config $configPath
     if ($LASTEXITCODE -ne 0) {
         Write-Output "Pipeline attempt $attempt exited with code $LASTEXITCODE."
     }
@@ -78,17 +86,17 @@ if (-not (Test-Path -LiteralPath $cohortPath -PathType Leaf)) {
     $rows | Export-Csv -LiteralPath $cohortPath -NoTypeInformation -Encoding utf8
 }
 
-& $uv run classical-conditioning freeze-cohort --project-dir $project --input $cohortPath --cohort-id $cohortId --policy-id all-complete-triplets
+& $cli freeze-cohort --project-dir $project --input $cohortPath --cohort-id $cohortId --policy-id all-complete-triplets
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-& $uv run classical-conditioning build-cohort-trial-outcomes --project-dir $project --cohort-id $cohortId --metric-recipe tail-candidate-corrected
+& $cli build-cohort-trial-outcomes --project-dir $project --cohort-id $cohortId --metric-recipe tail-candidate-corrected
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-& $uv run classical-conditioning learning-onset --project-dir $project --cohort-id $cohortId --analysis-id $analysisId --metric $MetricId --outcome total-activity --test-condition delay --delta-min 0 --bootstrap 499 --permutations 9999
+& $cli learning-onset --project-dir $project --cohort-id $cohortId --analysis-id $analysisId --metric $MetricId --outcome total-activity --test-condition delay --delta-min 0 --bootstrap 499 --permutations 9999
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-& $uv run classical-conditioning figure-learning-diagnostics --project-dir $project --analysis-id $analysisId --mode static
+& $cli figure-learning-diagnostics --project-dir $project --analysis-id $analysisId --mode static
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-& $uv run classical-conditioning figure-learning-onset --project-dir $project --analysis-id $analysisId --mode static
+& $cli figure-learning-onset --project-dir $project --analysis-id $analysisId --mode static
 exit $LASTEXITCODE
