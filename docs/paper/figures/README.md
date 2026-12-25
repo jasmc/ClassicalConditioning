@@ -4,12 +4,12 @@ Open the [PC figure and analysis workspace](<F:/Analysis + Paper/START-HERE.html
 
 The first paper release covers Figures 1–4. Figure folders are the main workspace; they own panel composition, scientific purpose, legends and unresolved review. Shared methods are linked once.
 
-| Figure | Purpose | Accepted scope |
+| Figure | Purpose | Presentation and open work |
 |---|---|---|
-| [Figure 1](figure-01/README.md) | Protocol and individual behavioral examples | A–D, E and F/G/H 1 s medians (2026-10-13); whole assembly not frozen |
-| [Figure 2](figure-02/README.md) | Population responses and inference | A pooled 1 s medians (2026-10-14), D/E B and G LogMedian; other panels proposed |
-| [Figure 3](figure-03/README.md) | Individual learning and validation | Proposed |
-| [Figure 4](figure-04/README.md) | Conditioned-response temporal profiles | Proposed |
+| [Figure 1](figure-01/README.md) | Protocol and individual examples | [16 December robust-z-score freeze](figure-01/current-state.json). D and E follow H. |
+| [Figure 2](figure-02/README.md) | Population responses | [16 December event windows, v02](figure-02/current-state.json). Presentation frozen, observational analysis provisional. |
+| [Figure 3](figure-03/README.md) | Individual expression | [Frozen descriptive Delay display](figure-03/current-state.json). Cohort and learner method open. |
+| [Figure 4](figure-04/README.md) | Response timing | Drafts and alternatives. Cohort and individual-learning choices remain open. |
 
 - [Figure guide](shared/iteration-workflow.md): task routes, scientific mappings, Nature presentation, layout, guarded publication and freezing.
 - [Shared assembly safeguards](shared/assembly-preflight.md)
@@ -19,14 +19,7 @@ The first paper release covers Figures 1–4. Figure folders are the main worksp
 
 Current means explicitly selected for a scope, not newest filename. A frozen panel does not freeze its whole assembly. A current presentation draft does not supersede scientific selection. Historical freezes remain accepted evidence within their recorded scope.
 
-From the PC workspace above, choose a figure. **Frozen panels** opens the accepted artwork for each listed
-scope. For Figure 1 this includes the later Arial presentation for A and the
-joint F/G/H row. For Figure 2 it includes A, D, E and G. The working G analysis
-is exploratory; use the frozen G link for the accepted LogMedian result. Figures 3
-and 4 have working versions and retained alternatives. Within each scope, working
-families identify current drafts; other saved versions can be browsed by family.
-Figure 4 has separate delay, 3sTrace and full-window working families. A view
-without a recorded legend association displays that gap.
+Use the state records above for the full assemblies and matched legends. The browser also preserves earlier panel freezes, working drafts and alternatives. Check their scope before comparing them. Figure 4 has separate Delay, 3 s Trace and full-window families.
 
 The [main-paper collection](main-paper-current-state.json) selects Figures 1 and 2
 for one continuous SVG-and-legend HTML. With the [project environment](../../project-maintenance/storage.md#host-configuration-and-verification) active, run `python

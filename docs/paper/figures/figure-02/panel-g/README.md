@@ -17,7 +17,7 @@ The selected scientific record preserves the whole-fish trajectory bootstrap (5,
 
 ## Analysis study guide
 
-Start with the [Delay timing reading packet](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Scientific%20Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/delay-timing/README.md>)
+Start with the [Delay timing reading packet](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-02/panel-g/studies/delay-timing/README.md>)
 to revisit the plain-language PDF and Plans 03 and 03.1 together. The PDF explains
 the saved provisional comparison and how to read its ribbons.
 
@@ -61,3 +61,10 @@ Scientific/presentation alternatives remain separate from those guide revisions:
 
 Reading links do not change scientific or presentation selections. This is a
 navigation inventory, not a judgment that the variants are scientifically equivalent.
+
+## December Delay versus Control method alternatives
+
+Both models estimate the Control minus Delay gap in response log bout vigor at each trial, adjusting for the fish’s pre-stimulus vigor. Change since Pre subtracts the mean gap across the ten pre-training trials. Both models allow each fish its own intercept and trial slope.
+
+- **Phase-aware spline mixed model.** Fit a Gaussian linear mixed model by maximum likelihood with separate condition-by-phase curves and a fixed spline basis in training and testing. Resample whole fish within condition and refit the model. The nominal 95% simultaneous band covers the 90 gaps and 90 changes together. A trial mark indicates that its interval excludes zero.
+- **Generalized additive mixed model (GAMM).** Fit a Gaussian model with a linear Pre trend and separate eight-function cubic spline bases for each condition in training and testing. Restricted maximum likelihood selects the strength of each second-difference smoothing penalty. The exploratory fit supplies population gap and change estimates only. Trial-level inference would require uncertainty estimates.

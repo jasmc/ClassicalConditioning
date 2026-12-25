@@ -33,12 +33,11 @@ heatmap method is recorded here for comparison.
 
 ## Panel composition
 
-These roles describe the current displayed composition. Frozen F/G/H source
-identifiers retain their original order; state records the mapping H→F, F→G,
-G→H. Accepted frozen data remain unchanged. The current unfrozen H example
-uses 3sTrace fish 20230419_10, reconciled with its saved selection/data evidence
-on 25 October; it does not replace the accepted F/G/H freeze. Exact accepted
-definitions remain in the linked scope index.
+For the December freeze use the [frozen presentation and matched legend](current-state.json). D and E follow the 3 s Trace example in H.
+
+### Historical October composition
+
+The table below records the earlier E-to-G mapping. Original F/G/H identifiers map H→F, F→G and G→H in that display.
 
 | Panel | Purpose |
 |---|---|
@@ -51,7 +50,7 @@ definitions remain in the linked scope index.
 | G | Delay single-fish 1 s baseline-centered direct log-frame median heatmap |
 | H | 3sTrace single-fish 1 s baseline-centered direct log-frame median heatmap |
 
-Current F/G/H selection: [1 s direct log-frame medians, managua_r](../../../../configs/paper-figures/selections/figure1-fgh-historical-one-second-managua-freeze-20261013.json). The 2026-10-09 V12 source is superseded within F/G/H and remains preserved; no whole-figure freeze is inferred.
+October F/G/H selection: [1 s direct log-frame medians, managua_r](../../../../configs/paper-figures/selections/figure1-fgh-historical-one-second-managua-freeze-20261013.json). The 2026-10-09 V12 source is superseded within F/G/H and remains preserved; no whole-figure freeze is inferred.
 
 The [25 October reconciliation](../../../../records/figure-reviews/authority-reconciliation-20261025/README.md)
 records the recovered H selection, matching caption, source bindings and exact
