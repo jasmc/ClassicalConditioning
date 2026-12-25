@@ -50,6 +50,7 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [maintenance/audit_preprocessing.py](maintenance/audit_preprocessing.py) | Read-only preprocessing evidence; writes only a new audit directory. |
 | [maintenance/check_structure.py](maintenance/check_structure.py) | Read-only ownership, active-link, relocation and evidence checks. |
 | [maintenance/check_work_locations.py](maintenance/check_work_locations.py) | Inspect the active PC checkouts and storage roots or check planned absolute destinations without writing files. |
+| [maintenance/check_puromycin_resume.py](maintenance/check_puromycin_resume.py) | Compare the December puromycin B processing and intake identities before changing package sources or reviewing a resume. A match alone cannot authorize execution. |
 | [maintenance/stage_figure_library_cutover.py](maintenance/stage_figure_library_cutover.py) | Historical cutover. Verify the copied technical tree and stage its enrollment. |
 | [maintenance/rehearse_figure_library_cutover.py](maintenance/rehearse_figure_library_cutover.py) | Historical cutover. Rehearse activation with the staged enrollment. |
 | [maintenance/publish_figure_library_cutover.py](maintenance/publish_figure_library_cutover.py) | Historical cutover. Publish the verified library activation. |
@@ -172,6 +173,7 @@ Separate scopes cover `trace3/`, `supplement/` and `reproduction/`. For individu
 |---|---|
 | [reviews/browser_links.py](reviews/browser_links.py) | Read-only checks of published viewer links and version references. |
 | [reviews/library.py](reviews/library.py) | Check review links and publish a portable reading library from existing reviews and scientific state. |
+| [reviews/retired_inventory.py](reviews/retired_inventory.py) | Explain historical archive aliases in `python -B -m scripts.reviews.library audit-navigation`. Original publication checks and source discrepancies remain visible. |
 
 ## Workflows
 
@@ -185,6 +187,7 @@ Separate scopes cover `trace3/`, `supplement/` and `reproduction/`. For individu
 | [workflows/metrics/replay_guided_detector_review.py](workflows/metrics/replay_guided_detector_review.py) | Replay the guided detector study from its frozen inputs. Exploratory builders run in temporary storage. |
 | [workflows/metrics/compare_train_test_windows.py](workflows/metrics/compare_train_test_windows.py) | Compare Pre-Train with pooled late-Train/early-Test CS trials for every fish. |
 | [workflows/replay_mk801_historical.py](workflows/replay_mk801_historical.py) | Historical MK-801 replay against authenticated Parquets. |
+| [workflows/check_mk801_replay_inputs.py](workflows/check_mk801_replay_inputs.py) | Before historical replay, run `.venv/Scripts/python.exe -B -m scripts.workflows.check_mk801_replay_inputs` to check the helper, reader, verifiers, exporters and saved receipt identities. No observations are replayed. |
 | [workflows/trace/audit_increasing_trace_protocol.py](workflows/trace/audit_increasing_trace_protocol.py) | Classify every incTrace protocol using only Cycle and Reinforcer event times. |
 | [workflows/trace/prepare_runs.py](workflows/trace/prepare_runs.py) | Prepare an all-fish fixed-trace pipeline config from the raw folder. |
 | [workflows/trace/reproduction/cohort_and_legacy_labels.py](workflows/trace/reproduction/cohort_and_legacy_labels.py) | Freeze the complete 3sTrace cohort and package provisional WIP labels. |
