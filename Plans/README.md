@@ -20,6 +20,7 @@ This folder contains future work, this navigation page and the [implementation i
 | [10 Tail mechanisms](backlog/10_TAIL_MECHANISTIC_ANALYSES.md) | Later tail-mechanism analyses |
 | [11 Behavior/imaging integration](backlog/11_BEHAVIOR_IMAGING_INTEGRATION.md) | Optional imaging integration |
 | [19 AI-assisted scientific research](19_AI_SCIENTIFIC_WORKFLOW.md) | Exploration, evidence checks, independent critique and later manuscript integration |
+| [20 Analysis codebase cleanup](20_ANALYSIS_CODEBASE_CLEANUP.md) | Scientific safeguards, working changes, documentation, readers, environment, code organization and retention |
 
 [Figure 1 F–H analysis versions and reruns](extra/figure-01-fgh-analysis-versions.md) preserves the historical recipes and recovery references.
 

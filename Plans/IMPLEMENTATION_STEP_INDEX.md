@@ -44,6 +44,7 @@ The [pooling regressions](../tests/test_per_trial_scaled_vigor.py) cover unequal
 | 10 | [Tail mechanisms](backlog/10_TAIL_MECHANISTIC_ANALYSES.md) | Design / validation open |
 | 11 | [Behavior/imaging integration](backlog/11_BEHAVIOR_IMAGING_INTEGRATION.md) | Design / validation open |
 | 19 | [AI-assisted research](19_AI_SCIENTIFIC_WORKFLOW.md) | M1-M7 closed for AI workflow use, 22 December 2026. [Independent evaluation and limitations](../records/scientific-evidence/audits/2026-12-13-workflow.md#generic-workflow-evaluation). Generic investigation and hybrid verification are active. M8 deferred pending figure decisions. M9 remains with Plan 08. |
+| 20 | [Analysis codebase cleanup](20_ANALYSIS_CODEBASE_CLEANUP.md) | A–H in progress. [Starting files and recovery hashes](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-plan-20/before.json>). Keep existing external storage holds. |
 
 Renumbered consecutively on 2026-10-12. The map is recorded in [plan renumbering](../records/repository-archive/plan-renumbering-20261012/record.json). Old identifiers in the historical tables below refer to their original numbering.
 

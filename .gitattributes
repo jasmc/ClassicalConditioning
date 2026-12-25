@@ -26,7 +26,7 @@
 "/docs/paper/figures/figure-02/current-state.json" -text
 "/docs/paper/figures/figure-02/legend.md" -text
 "/docs/paper/figures/figure-02/panel-a/current-state.json" -text
-"/docs/paper/figures/figure-02/panel-g/README.md" -text
+"/docs/paper/figures/figure-02/panel-g/README.md" -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 "/docs/paper/figures/figure-02/panel-g/exploratory/current-state.json" -text
 "/docs/paper/figures/figure-03/current-state.json" -text
 "/docs/paper/figures/figure-03/exploratory-state.json" -text
@@ -330,7 +330,7 @@
 "/records/repository-history/2026-10-26-storage-disposition-review/root-svg-disposition.json" -text
 "/records/repository-history/2026-10-28-ssd-portability/checkout-byte-restoration.json" -text
 "/records/repository-history/2026-10-28-ssd-portability/source-reconciliation.json" -text
-"/records/repository-history/README.md" -text
+"/records/repository-history/README.md" -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 "/records/repository-history/tooling-designs/figure-build-tools.md" -text
 "/records/repository-history/transfers/MAC_SSD_20261009.md" -text
 "/records/repository-history/transfers/README.md" -text
@@ -523,3 +523,10 @@
 "/records/scientific-evidence/audits/2026-12-04-butterworth-bout-pipeline.md" -text
 "/scripts/workflows/metrics/verify_butterworth_bout_freeze.py" -text
 "/legacy/helpers/analysis_utils.py" -text
+
+# Preserve the exact source bytes bound to the December study, catalogue and replay records.
+"/scripts/paper/figure_03/delay_dynamics/*" -text
+"/tests/test_delay_dynamics.py" -text
+"/scripts/reviews/fish_catalogue_current_figures.py" -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+"/scripts/workflows/replay_mk801_historical.py" -text
+"/src/classical_conditioning/config/spaced_delay.py" -text

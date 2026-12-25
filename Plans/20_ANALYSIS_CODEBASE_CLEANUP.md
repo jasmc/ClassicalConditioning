@@ -1,0 +1,673 @@
+# Plan 20 — Comprehensive Analysis codebase cleanup and consolidation
+
+25 December 2026 · Analysis + Paper · [Implementation status](IMPLEMENTATION_STEP_INDEX.md) · [Coordinator](codex://threads/01a2ac9f-619c-71f2-abe5-8bcb02a77e6e)
+
+The audit describes an earlier snapshot of the same revision. The [pre-edit inventory](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-plan-20/before.json>) records 27 modified and 24 untracked paths at launch. Its sibling `before.zip` preserves their exact working bytes and supporting guides. Preserve concurrent edits independently. The [December 23 review](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-23-analysis-codebase-cleanup/README.md>) supplies the previous folder baseline.
+
+## 1. Objectives
+
+Make Analysis easier to understand, maintain, execute and reproduce, while preserving scientific correctness, historical evidence, manual work and recoverability.
+
+The project should finish with:
+
+- One authoritative location for each type of decision.
+- Reliable, reproducible execution from the current computer.
+- A clearly organized codebase separating supported tools, historical reproduction and experimental work.
+- Working references between Analysis, Processed Data, Paper Figures and the project guides.
+- Existing development safely incorporated into version control.
+- Unnecessary files removed only after confirming their dependencies and recovery requirements.
+- Automated checks capable of detecting the problems identified in this audit.
+
+The cleanup must preserve the distinction between scientific approval, implementation, presentation selection, historical evidence and storage location.
+
+## 2. Parallel agent organization
+
+### Dedicated chats
+
+| Chat | Responsibility | Priority | Suggested lead |
+|---|---|---|---|
+| **00 — Cleanup coordination** | Integration, dependencies, progress and final acceptance | Continuous | Astra |
+| [A — Scientific correctness](codex://threads/01a2acb9-2561-7372-a230-308f418101cd) | Protocols, drug comparisons, eligibility and scientific code | Critical | Astra |
+| [B — Git and active development](codex://threads/01a2acb9-320f-7891-805d-1817f537d27c) | Preserve and organize existing changes | Critical | Astra |
+| [C — Decisions and documentation](codex://threads/01a2acb9-415f-7e91-883a-7d310b29de93) | Canonical decisions, guides, plans and duplication | High | Astra |
+| [D — Navigation and recovery](codex://threads/01a2acb9-5600-7f82-9725-65fc7289d82f) | Missing references, study sources and historical readers | High | Astra |
+| [E — Execution environment](codex://threads/01a2acb9-6f2f-72f0-9074-f8c8e6ea94b6) | Dependencies, configuration, paths and reproducibility | High | Sol |
+| [F — Code architecture](codex://threads/01a2acb9-8310-75f3-a016-681031d584a3) | Refactoring, script organization and maintainability | High | Astra |
+| [G — Repository clutter](codex://threads/01a2acb9-9cbe-7c91-91a2-92349eb49853) | Generated files, local staging and safe removal | Medium | Sol |
+| [H — Historical consolidation](codex://threads/01a2acb9-ab44-7b63-ad90-19e4e29e07ca) | Records, archives, historical utilities and retention | Medium | Astra |
+
+The existing external storage chat retains ownership of its Batch 2, Batch 3 and subsequent storage cleanup operations.
+
+### Subagent allocation
+
+Each workstream lead should use up to three concurrent subagents within the available execution capacity. More independent tasks can be queued as agents finish.
+
+| Stream | Subagent 1 | Subagent 2 | Subagent 3 |
+|---|---|---|---|
+| A | Drug definitions and matching | Protocol and eligibility policies | Independent scientific reviewer |
+| B | Git inventory and recovery | Active producer dependencies | Commit and change-set reviewer |
+| C | Scientific decisions | Root guides and studies | Plans, instructions and consistency |
+| D | Missing manuscripts | Figure and HTML navigation | Independent recovery verification |
+| E | Python and dependencies | Windows workflows and paths | Configuration and guard tests |
+| F | Source architecture | Scripts and command lifecycle | Regression and dependency analysis |
+| G | Caches and hidden folders | Local outputs and previews | Independent deletion-safety review |
+| H | Repository history | Frozen and compatibility records | Historical recovery testing |
+
+Subagents should receive bounded assignments, explicit file ownership and an expected evidence-based return.
+
+Independent reviewers must assess the actual work without relying solely on the implementing agent's conclusions.
+
+### Coordinator responsibilities
+
+The coordinator will:
+
+1. Create the eight project chats with their specific assignments when execution begins.
+2. Maintain links to each chat, its owner, dependencies and pending decisions.
+3. Monitor progress and collect findings without requiring Joaquim to relay information between chats.
+4. Allocate shared files to a single writer.
+5. Approve technical integration after reviewing evidence.
+6. Coordinate requests for author decisions and cleanup approvals.
+7. Perform final cross-stream verification.
+8. Keep independent work progressing whenever one stream is blocked.
+
+Use the actual F: checkout throughout. Do not create additional working copies or parallel project trees.
+
+### Parallel execution rules
+
+- All eight streams may investigate immediately.
+- Multiple streams may implement simultaneously when their files and dependencies are independent.
+- Only one agent may edit a particular shared file at a time.
+- Only the integration owner may stage and commit shared changes.
+- Only one authorized publisher may update shared navigation or storage registries at a time.
+- Serialize expensive disk-intensive checks when concurrent execution would interfere with ongoing analysis.
+- Do not modify code used by an active producer until its source identities and execution state have been reviewed.
+
+## 3. Workstream A — Scientific correctness
+
+Resolve scientific implementation risks before broader refactoring.
+
+### A1. Drug condition matching
+
+At audit time the puromycin condition definitions allowed opposite-dose groups to pass the generic matched-condition check.
+
+Starting evidence:
+
+- [Experiment definitions](<../src/classical_conditioning/config/experiments.py#L194>)
+- [Spaced Delay definitions](<../src/classical_conditioning/config/spaced_delay.py>)
+- [Pipeline consumer](<../src/classical_conditioning/pipeline.py#L482>)
+
+Tasks:
+
+- Introduce explicit treatment identity, dose and concentration units.
+- Preserve existing MK-801 compatibility.
+- Require matching treatment, dose, assay and relevant experimental block.
+- Preserve legitimate untreated comparisons.
+- Check every consumer of condition matching, including heatmaps and learning onset.
+- Examine historical outputs for actual exposure to this defect.
+- Preserve the existing drug PDF and its renderer pending that assessment.
+
+### A2. Protocol verification
+
+Audit and test:
+
+- Fixed Trace puromycin.
+- Both spaced Delay blocks.
+- Training and retraining schedules.
+- Catch-trial mappings.
+- Condition aliases and recording-name interpretation.
+- Independent recording clocks and phase boundaries.
+- Missing or malformed protocol events.
+- Explicit separation of pilot and approved experimental groups.
+
+### A3. Discarding and eligibility
+
+Reconcile the approved timing policy across implementation and documentation.
+
+- Terminal pulse strictly greater than 475 ms.
+- Nominal 100 ms pulses within 75–125 ms.
+- Nominal 50 ms pulses within 25–75 ms.
+- CS duration and pairing tolerances.
+- Five-second tracking and movement requirements.
+- Missing observations, detector uncertainty and visual-review requirements.
+
+Preserve author-controlled exclusions and the approved processing-generation boundary.
+
+### Acceptance
+
+- Every valid and invalid drug pairing has a regression test.
+- Independent review confirms the implementation matches the approved scientific definitions.
+- Existing valid comparisons remain unchanged.
+- Any affected historical result is identified explicitly.
+- Scientific reruns and new eligibility decisions remain separately authorized.
+
+## 4. Workstream B — Git and active development
+
+Protect existing work before changing repository structure.
+
+The original audit baseline is commit `fd1b61579d49fd5ae5ec8a8e2bcd16ef291c8f35`, with 24 modified tracked files and 24 untracked files.
+
+### B1. Establish a recoverable baseline
+
+- Reinventory tracked, modified, untracked and ignored material.
+- Record hashes of changes and relevant source files.
+- Identify active producers and their exact source dependencies.
+- Preserve local edits and untracked source bytes through verified recovery.
+- Check line-ending differences and Git object identities.
+- Coordinate with the external-storage chat before touching archive indexes.
+
+### B2. Separate existing changes into coherent packages
+
+| Package | Contents |
+|---|---|
+| B1 | Project routing, launch instructions, hooks and receipt changes |
+| B2 | Location checker and its tests |
+| B3 | Fish catalogue publishers, scientific audit and README references |
+| B4 | Puromycin configuration and protocol verification |
+| B5 | Figure 3 Delay dynamics package and tests |
+| B6 | Figure 2 alternative studies, plans and navigation |
+| B7 | Historical MK-801 replay command |
+| B8 | Archive relocations and verified recovery indexes |
+
+Review each package against the actual working tree before committing.
+
+### B3. Preserve version-specific verification
+
+The Delay dynamics package contains two distinct verification stages.
+
+- [Original verification](<../../Processed Data/paper-behavioral-reanalysis/delay-dynamics-20261224-v01/verification/unittest.json>) recorded six tests.
+- [Corrected export verification](<../../Processed Data/paper-behavioral-reanalysis/delay-dynamics-20261224-v01/comparison-corrected/unittest.json>) recorded seven tests.
+
+Preserve both source generations and their corresponding results. Establish the corrected export as the appropriate current reading route.
+
+### Acceptance
+
+- Every pre-existing change has an identified owner and disposition.
+- Untracked scientific and maintenance code is recoverable.
+- No active producer loses its original source identity.
+- Reviewed local commits are independently recoverable.
+- No blanket staging, reset, forced checkout or automatic push.
+
+## 5. Workstream C — Decisions, guides and documentation
+
+Establish one maintained authority for each question.
+
+### C1. Canonical ownership
+
+| Information | Authoritative location |
+|---|---|
+| Scientific decisions | `docs/paper/decisions.md` |
+| Shared scientific definitions | `docs/paper/methods/` |
+| Accepted scientific selections | Scoped selection files and frozen-analysis records |
+| Current artwork | Scoped presentation state |
+| Individual fish decisions | Reviewed cohort manifests and evidence |
+| Fish catalogue | Current dated catalogue under Processed Data |
+| Implementation requirements | Owning numbered plan |
+| Implementation progress | `Plans/IMPLEMENTATION_STEP_INDEX.md` |
+| Execution instructions | `docs/running-analysis/` |
+| Repository procedures | `docs/project-maintenance/` |
+| Editable studies and worksheets | Paper Figures Workspace |
+| Original execution evidence | Versioned numerical run |
+| Historical evidence | Records and verified recovery packages |
+| Accessible project explanation | Root project guides |
+
+### C2. Resolve known contradictions
+
+1. Correct Plan 02’s current 400 ms instruction and annotate the superseded interview wording.
+2. Reconcile the root guide’s spaced Delay B hold with the December 24 authorization.
+3. Preserve the December 23 admission decision as historical evidence.
+4. Keep pilot C deferred and whole-fish eligibility unresolved where applicable.
+5. Reconcile current catalogue membership, historical membership and manuscript eligibility.
+6. Check all remaining decisions for similar supersession problems.
+
+### C3. Eliminate competing editable documents
+
+At audit time the [root discarding chapter](<../../02 Discarding and shared methods.md>) and [external worksheet](<../../Paper Figures/Workspace/Shared Studies/studies/fish-discarding-review/study.md>) reproduced the same 27 decision rows. Verify the later [guide revision](<../../Analysis changes.md>) before changing either.
+
+- Keep the external worksheet as the single editable interview document.
+- Retain stable row IDs and author wording.
+- Summarize the policy and link to the worksheet from the root chapter.
+- Preserve deferred rows and unresolved decisions.
+- Transfer approved standing choices into the decision register.
+- Keep run-specific decisions in their original manifests.
+
+### C4. Review the entire documentation hierarchy
+
+Cover:
+
+- All five root chapters and the main guide.
+- `docs/paper`, including every figure folder and Methods.
+- `docs/project-maintenance` and `docs/running-analysis`.
+- Compatibility pages under `docs/analysis` and `docs/maintenance`.
+- All numbered plans, backlog and Figure 3 learning notes.
+- Repository instructions, project skills and publication hooks.
+- Root README and command documentation.
+
+Protect `Plans/extra/` and `to_implement.md`.
+
+### Acceptance
+
+- Every maintained decision has one unambiguous owner.
+- Historical decisions remain recoverable with their original scope.
+- Current instructions do not contradict approved policy.
+- No competing editable worksheet remains.
+- Root guides remain useful and readable without becoming another decision register.
+
+## 6. Workstream D — Navigation and historical recovery
+
+Repair broken references and strengthen verification before cleanup.
+
+### D1. Recover four missing registered manuscripts
+
+| Manuscript | Existing recovery evidence |
+|---|---|
+| Figure 1 review agenda | Verified scientific archive and Git history |
+| Figure 2 review agenda | Verified scientific archive and Git history |
+| Figure 2 G independent review, October 14 | Verified scientific archive and Git history |
+| Figure 2 G implementation review, October 15 | Verified scientific archive and Git history |
+
+Use the [study-source registry](<../docs/paper/study-sources.json>) and recorded SHA-256 identities.
+
+Determine whether each source remains editable, historical or intentionally superseded. Repair its canonical route accordingly.
+
+### D2. Resolve six missing review HTML targets
+
+Investigate the following catalogue entries individually.
+
+- `g-draft`
+- `h-descriptive`
+- `h-model`
+- `i-render`
+- `i-range`
+- `i-pooling`
+
+An exact retained alternative has already been identified for `i-render`. Verify every other entry independently. Preserve distinctions between identical bytes, equivalent content and different historical versions.
+
+### D3. Repair Workspace navigation
+
+- Resolve the 11 missing physical links identified in the Workspace Markdown library.
+- Correct the Workspace README landing-page route.
+- Check root navigation, Markdown links, library entries, generated indexes and bookmarks.
+- Preserve notebook identities, annotations, manual edits and original review versions.
+- Check every affected Figure 2 alternative study against the December 24 retention decision.
+
+### D4. Resolve the 10-second Trace historical reader
+
+Investigate the missing `DE-corrections/render/render-evidence.json`.
+
+- Trace its recorded identity and disposition.
+- Locate and authenticate the exact retained bytes if available.
+- Test the saved assembly reader.
+- Preserve renderer and compatibility commands until the dependency is resolved.
+- Record an explicit recovery gap if exact evidence is unavailable.
+
+### D5. Strengthen checks
+
+The audit baseline was:
+
+| Check | Baseline |
+|---|---:|
+| Registered study sources resolving normally | 26/30 |
+| Direct review catalogue entries passing | 59/69 |
+| Workspace Markdown links with existing targets | 56/67 |
+
+Extend checks to distinguish local structural validity, external source availability, exact recovery and working browser navigation.
+
+### Acceptance
+
+- All active study and catalogue targets resolve correctly.
+- Every historical gap has an explicit supported disposition.
+- All affected links work through normal readers.
+- Dynamic viewer checks pass before, during and after route changes.
+- Scientific selections and manual artwork remain unchanged.
+
+## 7. Workstream E — Execution environment and configuration
+
+Make supported analyses reproducible from the verified project home.
+
+### E1. Python environments
+
+- Verify `.venv` and `.venv-trace` separately.
+- Inventory locked packages, optional dependencies and executable consumers.
+- Resolve the undeclared `openpyxl` requirement for the December 24 catalogue publisher.
+- Verify catalogue generation in an isolated test destination.
+- Determine which historical workflows still require Python 3.12.
+- Retain both environments until equivalence and dependency requirements are demonstrated.
+
+### E2. Windows configurations
+
+Review the supported Delay and Trace configurations and all Windows launchers.
+
+- Replace unavailable machine-specific defaults in supported workflows.
+- Preserve historical J: assumptions in dated reproduction records.
+- Resolve raw inputs through verified read-only acquisition paths.
+- Route generated run configurations and preflight evidence into versioned run locations.
+- Prevent a failed preflight from deleting a tracked configuration.
+- Preserve the existing protection against accidentally launching a stale selection.
+
+Update the [Trace preparation tests](<../tests/test_trace_preparation.py>) to exercise the revised behavior.
+
+### E3. Location and storage protection
+
+Extend the location checker to reject inappropriate destinations, including:
+
+- `.codex-remote-attachments`
+- `.venv-trace`
+- `outputs`
+- Other generated, environment and staging directories inappropriate for code.
+
+Test junctions, aliases, redirected directories and protected physical volumes.
+
+Preserve permanent read-only protection for D: and the raw-data HDD.
+
+### E4. Development configuration
+
+Review the editor settings, workspace file, dependency declarations, environment instructions, hooks and receipt tooling for consistency.
+
+### Acceptance
+
+- Supported commands use verified current paths.
+- The documented environment contains required dependencies.
+- Generated runtime artifacts do not unexpectedly alter tracked scientific configurations.
+- Positive and negative location tests pass.
+- Historical execution environments remain recoverable.
+
+## 8. Workstream F — Code architecture and maintainability
+
+Simplify the supported code without breaking scientific behavior or historical replay.
+
+### F1. Source package
+
+Audit every package and subpackage under `src/classical_conditioning`.
+
+| Area | Planned treatment |
+|---|---|
+| `analysis` | Separate large inference and orchestration modules into independently tested responsibilities. |
+| `config` | Integrate the reviewed scientific definitions from Stream A. |
+| `ingestion` | Preserve authentication, timing and protocol responsibilities. |
+| `preprocessing` | Consolidate verified duplicate numerical helpers where safe. |
+| `figures` | Separate rendering, presentation state and publication responsibilities. |
+| `operations` | Consolidate shared operational helpers. |
+| `reviews` | Keep reusable evidence and review functionality independent of command scripts. |
+
+Start with the large CLI, learning-onset, cohort response, intake and movement-state modules.
+
+Investigate the identical `_extract_arrays()` implementations in the candidate metric kernel and corrected preprocessing. Account for the population-heatmap source hash before moving either.
+
+Remove unnecessary dependencies from reusable package modules back into `scripts`, including the presentation-edit dependency on the working-copy command.
+
+### F2. Script lifecycle
+
+Classify every executable into one of the following roles.
+
+1. Maintained command.
+2. Shared implementation.
+3. Supported historical reproduction.
+4. Experimental or study-specific producer.
+5. Compatibility entry point.
+6. Completed migration or transaction utility.
+7. Retirement candidate with unresolved dependencies.
+
+Apply the classification to maintenance, workflows, reviews, all four figure folders, shared figure tools and root command facades.
+
+### F3. Figure-specific organization
+
+- **Figure 1:** preserve scoped panel commands and historical recipes.
+- **Figure 2:** identify assembly scripts, panel-specific variants, active statistical producers and historical renderer dependencies.
+- **Figure 3:** organize the 41 directly contained files into coherent responsibilities. Review wildcard imports, process-wide environment changes and source snapshots in the new Delay dynamics package.
+- **Figure 4:** classify historical J:-dependent model drafts and migrate any genuinely supported routes.
+- **Shared tools:** retain common rendering, publication, layout and verification responsibilities.
+
+### F4. Tests
+
+- Preserve independent characterization tests.
+- Organize tests around observable behavior.
+- Add missing coverage for active new producers.
+- Check relative and dynamic imports alongside static imports.
+- Preserve historical test invocations where required by execution evidence.
+- Document browser checks outside ordinary Python discovery.
+
+### Acceptance
+
+- No new import cycles or unresolved imports.
+- Supported CLI interfaces and compatibility facades continue working.
+- Scientific inputs, definitions, outputs and provenance are compared before and after each substantive refactor.
+- Changed source hashes are accounted for.
+- Refactoring proceeds in independently reversible changes.
+
+## 9. Workstream G — Repository clutter and local outputs
+
+Identify genuinely disposable material without destroying unique evidence.
+
+### G1. Local generated material
+
+Inspect individually:
+
+| Location | Initial disposition |
+|---|---|
+| `.git` | Preserve Git-managed state |
+| `.agents`, `.codex` | Preserve active workflows and hooks |
+| `.codex-remote-attachments` | Review empty staging directories |
+| `.vscode` | Retain project settings pending environment review |
+| `.venv`, `.venv-trace` | Preserve pending Stream E |
+| `.cache` | Separate scripts, preserved-input records and disposable logs |
+| `__pycache__` | Classify source-backed and source-less bytecode |
+| `Archive` | Hold 20 historical bytecode files |
+| `reviews` | Hold 24 historical bytecode files |
+| `src/*.egg-info` | Review generated installation metadata |
+| Root trace logs | Check original execution and retained equivalents |
+
+### G2. Ignored outputs
+
+The current `outputs/` inventory contains 337 non-bytecode files.
+
+Review separately:
+
+- The December 2 catalogue workbook and correction script.
+- The November MK-801 working folder.
+- Five staging Parquets consumed by `check_blocks.py`.
+- Layout previews, browser checks, reproduction helpers and partial-run records.
+- Empty staging directories and remaining scratch material.
+
+Resolve active dependencies before recommending removal.
+
+### G3. Temporary Delay preview
+
+Treat `tmp-delay-preview-c68ec860` as a protected historical package until reconciliation is complete.
+
+The baseline contains:
+
+- 32 tracked files.
+- Nine ignored artwork files.
+- Two compiled caches.
+- 22 tracked files whose historical identities differ through line endings.
+
+Tasks:
+
+1. Reconcile all files against the original processing inventory.
+2. Recover missing artwork in the 54- and 56-fish packages.
+3. Preserve the original and checked-out textual identities where relevant.
+4. Verify the embedded SVG recovery.
+5. Test the historical publication utility and landing-page dependencies.
+6. Prepare an exact retention or retirement proposal.
+
+### Acceptance
+
+Every proposed removal must identify:
+
+- Exact physical path.
+- File size and SHA-256 where applicable.
+- Unique content or verified replacement.
+- Readers and active writers.
+- Recovery mechanism.
+- Results with the original path absent.
+- Consequence of removal.
+- Author authorization.
+
+No deletion based solely on age, filename, matching size, extension or ignored Git status.
+
+## 10. Workstream H — Historical records and preservation
+
+Reduce maintenance clutter while keeping reconstruction possible.
+
+### H1. Repository records
+
+Review all six major records families, currently containing 640 tracked files in total.
+
+| Family | Treatment |
+|---|---|
+| `frozen-analyses` | Preserve accepted scientific identities and all required historical lineage |
+| `scientific-evidence` | Preserve dated scientific evidence and decision support |
+| `figure-history` | Preserve exact version-bound recipes |
+| `figure-reviews` | Preserve review evidence, limitations and author decisions |
+| `repository-archive` | Preserve recovery indexes, verified locations and transfer controls |
+| `repository-history` | Consolidate completed maintenance prose where recovery remains verified |
+
+### H2. Historical source and compatibility
+
+- Preserve `legacy/helpers`, `legacy/modules` and `legacy/scripts`.
+- Verify the original learner comparison pathway.
+- Preserve registered documentation compatibility pages.
+- Review historical command facades against actual readers.
+- Distinguish archived source snapshots from supported current implementations.
+- Review completed migration drivers separately from their immutable transaction records.
+
+### H3. Coordinate external retention
+
+Use the [December 25 storage disposition](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-batch-2-3/README.md>) as an existing constraint.
+
+The recorded disposition identifies 21 consolidated historical files and 46 independently retained files that failed compatibility checks.
+
+- Treat shared hard-linked files as immutable.
+- Preserve the 46 held files while compatibility remains unresolved.
+- Respect Batch 3 assembly, sidecar and HTML holds.
+- Do not repeat external-storage changes already owned by the other chat.
+- Preserve original manifests and failed compatibility evidence.
+
+### Acceptance
+
+- Historical records remain discoverable through their owning readers.
+- No dependency-bearing original is retired without verified recovery.
+- Completed maintenance reports are consolidated only when their evidence survives.
+- Frozen bytes, author decisions and manual work remain intact.
+
+## 11. Execution schedule
+
+The workstreams should overlap as much as their dependencies allow.
+
+| Wave | Parallel work | Required outcome |
+|---|---|---|
+| **0 — Establish control** | Coordinator and B establish baseline. A–H begin read-only investigations. | Current state, ownership and recovery established |
+| **1 — Immediate corrections** | A scientific fixes, C documentation reconciliation, D recovery investigation, E environment fixes. F–H continue inventory. | Critical risks understood and corrected where authorized |
+| **2 — Integration** | B integrates reviewed changes. D repairs navigation. E validates supported execution. F begins independent refactoring. | Stable code, decisions and reader contracts |
+| **3 — Consolidation** | F architecture improvements, G clutter review, H historical consolidation. | Verified cleanup catalogues and tested replacements |
+| **4 — Authorized cleanup** | Approved removal batches executed by designated writers. Other agents independently verify. | Recoverable cleanup with post-change evidence |
+| **5 — Final acceptance** | Cross-stream verification, independent reviewers and coordinator reconciliation. | Complete handoff with remaining explicit holds |
+
+No stream must wait for an unrelated stream to finish.
+
+### Shared-file ownership
+
+| Shared resource | Writer |
+|---|---|
+| Git index and commits | B under coordinator supervision |
+| Scientific definitions | A |
+| Scientific decision register and root guides | C after A review |
+| Study registry and review catalogue | D |
+| Python environment and supported configuration | E |
+| Shared code structure and script catalogue | F |
+| Repository-local removal batches | G after authorization |
+| Historical recovery controls | H in coordination with external storage owner |
+| Implementation index and overall progress | Coordinator |
+
+When a file spans multiple responsibilities, the designated writer integrates reviewed contributions from the other streams.
+
+## 12. Verification and release criteria
+
+### Baseline to preserve and improve
+
+The December 25 audit established the following starting evidence.
+
+| Measure | Baseline |
+|---|---:|
+| Folder paths under the December 23 inventory boundaries | 491 |
+| Tracked Git paths | 1,427 |
+| Modified tracked files | 24 |
+| Untracked files | 24 |
+| Python source files parsed | 533 |
+| Python command modules reviewed for import cycles | 250 |
+| Static command import cycles detected | 0 |
+| Protected files checked locally | 369 |
+| Presentation states checked locally | 11 |
+| Focused tests passed | 10 |
+
+Recalculate the baseline when implementation starts because other project work may continue concurrently.
+
+### Required verification
+
+Run the appropriate checks after each scoped change and the complete applicable suite before closeout.
+
+- Local repository structure.
+- External repository structure and authenticated recovery.
+- Command organization and import dependencies.
+- Full applicable Python test discovery.
+- Protocol, condition-matching and eligibility regression tests.
+- Catalogue publication and workbook reconciliation.
+- Historical replay checks.
+- Current figure-state and frozen dependency checks.
+- Dynamic browser checks for all figures and Shared Studies.
+- Root guide and Workspace navigation.
+- Exact recovery with superseded paths absent.
+- Independent review of consequential scientific changes.
+
+Record pre-existing failures separately from new regressions. Do not weaken existing guards to obtain passing results.
+
+### Recovery procedure
+
+For each consequential change:
+
+1. Record the original identity.
+2. Verify the recovery path.
+3. Make the smallest scoped change.
+4. Test through the normal consumer.
+5. Check independent evidence.
+6. Publish shared pointers last.
+7. Restore the original state if verification fails.
+
+Physical deletion requires the applicable author-approved catalogue and exact scope. Scientific adoption, disputed exclusions, freezes and release remain Joaquim's decisions.
+
+## 13. Plan storage, reporting and completion
+
+Use the [implementation index](IMPLEMENTATION_STEP_INDEX.md) for all progress reports.
+
+Keep detailed inventories, verification output and cleanup receipts under the appropriate dated maintenance records in Paper Figures/Recovery.
+
+Avoid creating competing progress documents in each chat.
+
+Each workstream must return:
+
+- Scope reviewed.
+- Findings and priorities.
+- Exact changes.
+- Tests and saved evidence.
+- Dependencies and recovery checks.
+- Unresolved contradictions.
+- Author decisions required.
+- Remaining work.
+
+The coordinator will maintain a consolidated overview and report periodically.
+
+The plan can be retired only after every promised outcome is verified or explicitly transferred to an appropriate continuing workstream. Preserve the completed plan and evidence according to the existing plan lifecycle.
+
+## 14. Assumptions and boundaries
+
+- SAP agents are interpreted as parallel subagents working under dedicated workstream leads.
+- Reviewed local commits are the default integration method. No automatic push.
+- The current F: project home remains the single working copy.
+- D: and every alias of the physical raw-data disk remain permanently read-only.
+- No manuscript changes are included.
+- No automatic scientific reruns, new exclusions or changes to accepted figures.
+- Existing external storage cleanup remains with its current owner.
+- All author-protected notes, historical holds and manual edits are preserved.
+- The audit is the starting evidence. Newly discovered problems enter the appropriate stream without requiring a new overall plan.
+
+**Success means a smaller, clearer and more reliable project whose analyses, scientific decisions and historical evidence remain independently understandable and recoverable.**
