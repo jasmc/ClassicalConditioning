@@ -191,14 +191,33 @@ _TRACE_MK801 = _mk801_experiment(
 )
 
 
+_TRACE_PUROMYCIN = replace(
+    _ALL_3S_TRACE,
+    experiment_id="tracepuromycin",
+    conditions=tuple(
+        replace(
+            condition,
+            condition_id=condition.source_name + suffix,
+            source_name=condition.source_name + suffix,
+            display_name=f"{condition.display_name} {dose} mg/L",
+        )
+        for dose, suffix in ((0, "nopuromycin"), (5, "puromycin"))
+        for condition in _ALL_3S_TRACE.conditions
+    ),
+)
+
+
 # Keep lookup construction next to the immutable definitions to avoid aliases.
 _EXPERIMENTS = {
     spec.experiment_id: spec
-    for spec in (_ALL_DELAY, _ALL_3S_TRACE, _ALL_10S_TRACE, _DELAY_MK801, _TRACE_MK801)
+    for spec in (_ALL_DELAY, _ALL_3S_TRACE, _ALL_10S_TRACE, _DELAY_MK801, _TRACE_MK801, _TRACE_PUROMYCIN)
 }
 
 
 def get_experiment_spec(experiment_name: str) -> ExperimentSpec:
+    if experiment_name in ("delaySpacedPuromycin5mg-1", "delaySpacedPuromycin5mg-2"):
+        from .spaced_delay import SPECS
+        return SPECS[experiment_name]
     # Only named, migrated specifications may be used by the active package.
     try:
         return _EXPERIMENTS[experiment_name]
@@ -229,6 +248,8 @@ def condition_aliases(experiment_name: str) -> dict[str, str]:
     """Normalize supported acquisition tokens without changing stored IDs."""
     spec = get_experiment_spec(experiment_name)
     aliases = {c.source_name.lower(): c.condition_id for c in spec.conditions}
+    if experiment_name in ("delaySpacedPuromycin5mg-1", "delaySpacedPuromycin5mg-2"):
+        aliases.update({k.replace("-", ""): v for k, v in tuple(aliases.items())})
     if experiment_name == "all3sTrace":
         aliases.update({"3strace": "trace", "tracenomk801": "trace",
                         "controlnomk801": "control"})

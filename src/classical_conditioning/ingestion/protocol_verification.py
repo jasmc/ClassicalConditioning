@@ -41,6 +41,9 @@ def evaluate_protocol(protocol: pd.DataFrame, recording_name: str, *,
         token = condition_from_recording_name(recording_name)
     except ConfigurationError:
         issue("unrecognized_filename", recording_name=recording_name)
+    if experiment_name in ("delaySpacedPuromycin5mg-1", "delaySpacedPuromycin5mg-2"):
+        from classical_conditioning.config.spaced_delay import audit
+        return audit(protocol, recording_name, token, experiment_name, acquisition_bounds_ms)
     spec = get_experiment_spec(experiment_name) if experiment_name else None
     expected_condition = None
     if spec and token:
