@@ -81,6 +81,17 @@ def record(ledger, args):
     return {'receipt_paths': [receipt[2] for receipt, stat in entries], 'chat': args.chat}
 
 
+def receipt_path(path, recorded_id):
+    """Distinguish a live chat instruction file from a former checkout alias."""
+    if path.name.casefold() == 'agents.md' and recorded_id and path.is_file():
+        stat = path.stat()
+        if (str(stat.st_dev), str(stat.st_ino)) == (recorded_id['device'], recorded_id['inode']):
+            # The launch folder and active checkout can both have instructions.
+            # The caller still verifies the actual bytes against this receipt.
+            return path
+    return resolve_artifact(path, allow_historical=False)
+
+
 def report(ledger, chat, catalogue):
     result = {'chat': chat, 'catalogue': str(catalogue), 'items': []}
     if not ledger.is_file():
@@ -124,7 +135,7 @@ def report(ledger, chat, catalogue):
                         for r in roots if path.is_relative_to(r))
                 try:
                     if on_working_pc():
-                        current = resolve_artifact(path, allow_historical=False)
+                        current = receipt_path(path, row['recorded_file_id'])
                         row['current_path'] = str(current)
                     else:
                         current = path

@@ -6,11 +6,32 @@ selections. That checkout may be named `Analysis` on another computer.
 `Manuscript` owns manuscript text, bibliography and the LaTeX
 build. Each repository has its own branches and commits.
 
+## Locate the workspace
+
+At the start of a new or resumed task, including a handoff, establish the working directory and the destination separately. The Windows project home is `F:/Analysis + Paper`. A chat may start at the parent, inside either repository, in the old Documents folder, or alongside an upload. The launch folder and sandbox write boundary do not determine project ownership. Read the active Analysis instructions explicitly and the Manuscript instructions for writing. Do this even if skills, hooks or chat history are absent.
+
+1. For code, tests, plans, records and producers, set the command working directory to the verified Analysis Git root. For writing and LaTeX builds, use the Manuscript Git root. Confirm with `git rev-parse --show-toplevel` and check for work in progress. Give each worker its explicit working directory, input version, output role and path, and the initiating chat ID for receipts.
+2. On this PC, before a new or resumed production run or a change of destination, check the [physical routes](structure.md#routing-generated-outputs) with the read-only command below. Reuse the result for unchanged paths in the same task. Computed results go to Processed Data. Paper Figures/Workspace holds figure packages, their matching legends and studies. The publisher manages versions and state. Cross-figure work has its own route.
+3. Review the intended targets against the owning producer and current records. Check the real saved path and reopen the output there before reporting it. A worker launched elsewhere must return its actual paths and manifest. For another host use the [host storage procedure](storage.md#host-configuration-and-verification) and verified checkout, without manufacturing Windows paths or another project tree.
+
+From any PowerShell launch folder on the working PC, the first call lists the physical roots. The second illustrates a planned data and study pair. Substitute the actual project, scope and run.
+
+```powershell
+$analysis = 'F:/Analysis + Paper/Analysis'
+$python = Join-Path $analysis '.venv/Scripts/python.exe'
+$check = Join-Path $analysis 'scripts/maintenance/check_work_locations.py'
+& $python -B $check
+& $python -B $check --expect data 'F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis/example-run' --expect study 'F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/example-run'
+```
+
+The check reads the enrolled volume, activation manifest, Git roots and destination families. It creates nothing and does not approve a method, overwrite, publication or cleanup. Use the printed role names with absolute paths. If a location is missing or redirected, stop only the affected write and resolve the storage gap. If the sandbox blocks the correct destination, request the specific access needed there. Do not use the former Documents checkout, an attachment, a temporary preview or a second local clone for durable work. Keep unverified staging files pending the ordinary disposition process.
+
 ## AI workflow
 
 ```mermaid
 flowchart TD
-    A["Author's request"] --> B["Primary agent identifies the scope and reads the owning instructions"]
+    A["Author's request"] --> P["Locate the active checkout and resolve output paths"]
+    P --> B["Primary agent identifies the scope and reads the owning instructions"]
     B --> C{"What work is needed?"}
     C -->|Analysis or claim| D["Check methods, decisions, saved results and run evidence"]
     C -->|Figure or legend| E["Use paper-figures with the scoped selection and artwork"]
@@ -28,6 +49,14 @@ flowchart TD
     M --> N["Record the decision for its exact scope"]
     N --> J
 ```
+
+### Maintain the fish catalog
+
+Run catalog work from `F:/Analysis + Paper/Analysis`. On this PC the catalog and its evidence tables live under `F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis/`. Open the current dated bundle from the **Fish catalog and paper cohorts** row in the [Analysis README](../../README.md).
+
+When work establishes a new fish, resolves an identity or protocol, changes a source path or exclusion, or updates a paper cohort, apply the supported change to the catalog in the same task. Record the fish key, source evidence and affected experiment, block or analysis. Keep the original experimental condition and each paper membership in their own fields. Use the corrected working stimulus log for timing, retain the original log reference, and leave unknown discard status blank. Record conflicting evidence in **Open concerns** until it can be resolved.
+
+Update the owning inventory or roster evidence and publish the revised workbook and evidence tables together in a new dated bundle. Reconcile fish keys, condition counts and paper memberships across the saved files, then advance the README and [catalog audit](../../records/scientific-evidence/audits/behavioral-fish-source-audit-2026-11-14.md) links. Keep the raw-data drives read-only throughout.
 
 ## Start with the requested work
 
@@ -47,6 +76,16 @@ flowchart TD
 | Maintain the repository | Start with the [rules map](rules.md) and the [current folder roles](structure.md#routing-generated-outputs). For Archive and rollback reviews follow [maintenance retention](structure.md#maintenance-retention). Independent audits can run in parallel. Use one writer for shared route publication and the approved filesystem batch. Keep open implementation work in its owning plan and record progress in the implementation index. |
 
 Use both active skills when an investigation includes claims. Reuse verified evidence within the task. For a scientific inference or external precedent, name the relevant review and briefly explain why it helps. Apply the review directly when in scope. Suggest an optional follow-up only if it would change a decision. The critique and literature guides remain linked procedures outside skill discovery. A cosmetic edit alone needs neither. Personal communication preferences belong in the local profile. Defer manuscript automation until the author decides the relevant figures.
+
+## Before starting or extending an analysis
+
+At the start of each analysis request, including in an existing chat, identify whether this is a first run, continuation, rerun, or new comparison. Find the owning plan, run, manifests, receipts, and current physical storage. Identify the source inputs, any existing processing versions and their consumers, and the latest applicable approved method. Say when no earlier run is found. Verify producer revisions, source identities, settings and output bindings before treating versions as compatible.
+
+Before running a producer or writing a record, resolve the exact physical output location, run or snapshot, producer, and decision-record location through the [output routing table](structure.md#routing-generated-outputs). Use the existing owner and publication layout. If a necessary decision record has no owner, define its canonical path and scope before creating it. Keep data and evidence with their original producer and reference the verified files. Reuse compatible authenticated stages. When reprocessing is needed, use the supported current workflow and verified original inputs. Verify group assignments and analysis-unit identities before reusing data across comparisons.
+
+When an artifact, result, or decision is brought forward for review, record the outcome in its owning record. If the action is authorized, carry it out and verify it. If the review remains open, record the exact scope, evidence, reason, and next check, action, or author decision, and revisit it when work in that scope resumes. Use the existing record and avoid duplicating evidence. For membership decisions, bind the roster and analysis generation and record each unit's status, reason, evidence, and decision authority.
+
+Ask the author before dependent work if continuation, method, source identity, scope, or destination remains materially unclear after checking the project evidence. Continue independent checks meanwhile. Before deleting, present the exact physical files, their verified replacements or unique evidence, and affected readers. Obtain explicit author approval for that exact scope and verify the outcome afterward. A review, a historical label, or a request to rerun an analysis does not authorize removal.
 
 ## Author handoff
 
@@ -113,11 +152,11 @@ Before adding a skill, test repeated cases against a single-agent baseline, incl
 
 ## Set up either computer
 
-1. Open a local **Analysis + Paper** project, attach the two existing Git
-   checkouts, and make Analysis primary. Verify each GitHub remote, branch and
-   commit from its own checkout. Codex discovers repository instructions and
-   skills from the primary folder, so read Paper’s instructions explicitly
-   before manuscript work.
+1. On the working PC open the local **Analysis + Paper** project rooted at
+   `F:/Analysis + Paper`. Use its existing Analysis and Manuscript checkouts.
+   On another computer locate the two verified checkouts and use Analysis as
+   primary. Verify each remote, branch and commit from its own checkout.
+   Follow [Locate the workspace](#locate-the-workspace) even when opening a subfolder.
 2. Choose local Codex memory per machine for personal preferences and orientation.
    Verify current scientific choices, artwork and execution against project records.
    A fresh chat can recover the work from those records.

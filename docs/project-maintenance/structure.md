@@ -127,6 +127,8 @@ when the snapshot itself is retired.
 
 ### Windows project paths
 
+Follow [Locate the workspace](analysis-and-paper.md#locate-the-workspace) for the read-only [PC location check](../../scripts/maintenance/check_work_locations.py). Run producers from the owning Git root. The following table governs where their results are saved.
+
 Start at `F:/Analysis + Paper/`. Choose the owning scope before the first durable write. The paths below are relative to that project home. Substitute the actual figure, joint panel, topic, acquisition and publisher-issued revision. On other hosts use the storage procedure and its verified host resolver.
 
 | Deliverable | Physical destination on this PC |
@@ -134,7 +136,7 @@ Start at `F:/Analysis + Paper/`. Choose the owning scope before the first durabl
 | Code, configs, tests and compact tracked review records | `Analysis/`, in the existing owning module or record directory |
 | Manuscript text, bibliography and figures consumed by TeX | `Manuscript/`. Follow `main.tex` to the active section, bibliography and graphics paths. |
 | Figure or panel artwork, including its matching legend | `Paper Figures/Workspace/Figures/<figure>/<scope>/versions/<revision>/`. Use the figure publisher and existing scope, such as `figure-02/panel-g`, `figure-02/panels-g-h-i` or `figure-02/assembly`. Only its publisher advances the state pointer. |
-| Study or reading packet | `Paper Figures/Workspace/Figures/<figure>/<scope>/studies/<topic>/`. Keep editable source, HTML and required assets together. The [retained Figure 2G timing packet](review-artifacts.md#panel-study-and-discussion-folders) is in Scientific Archive. Use `Paper Figures/Workspace/Shared Studies/studies/<topic>/` for a genuinely cross-scope study. |
+| Study or reading packet | `Paper Figures/Workspace/Figures/<figure>/<scope>/studies/<topic>/`. Keep editable source, HTML and required assets together. The [Figure 2G timing packet](review-artifacts.md#panel-study-and-discussion-folders) lives in the panel workspace. Use `Paper Figures/Workspace/Shared Studies/studies/<topic>/` for a genuinely cross-scope study. |
 | Cross-figure artwork or layout comparison | `Paper Figures/Workspace/Shared Studies/cross-figure-reviews/<version>/`. A panel-specific comparison stays with its panel. |
 | Explorer figure library and frozen Figures 1–2 HTML | `Paper Figures/`. Open `START-HERE.html` or navigate by figure folder. The shelf contains verified artwork and legend copies and `all-paper-figures.html`. Keep migration evidence and generated manifests in Paper Figures/Recovery/Maintenance Records. |
 | Computed numbers, per-fish runs and exported tables | `Processed Data/<existing project>/<run or snapshot>/`. Follow its producer's layout, including `cases/<acquisition>/` where used. A panel's display CSV can accompany the figure version with a binding to the numerical source. |

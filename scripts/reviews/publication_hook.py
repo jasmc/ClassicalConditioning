@@ -14,6 +14,12 @@ def handle(event):
         return {}
     if kind == 'SessionStart':
         return {'hookSpecificOutput': {'hookEventName': kind, 'additionalContext':
+                'Read AGENTS.md and docs/project-maintenance/analysis-and-paper.md at launch or resume. '
+                'On the working PC use F:/Analysis + Paper/Analysis for code and commands, '
+                'Processed Data for numerical runs, Paper Figures/Workspace for figures and studies, '
+                'and Manuscript for writing, all under F:/Analysis + Paper. '
+                'Use the host storage procedure elsewhere. Check new PC destinations with '
+                'scripts/maintenance/check_work_locations.py and pass explicit working paths to workers. '
                 'Use the output routing table in docs/project-maintenance/structure.md. '
                 'Record durable publications through the project receipt skill. '
                 'Pass the initiating session ID to background producers. '

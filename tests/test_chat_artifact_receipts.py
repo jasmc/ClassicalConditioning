@@ -8,6 +8,7 @@ import socket
 import sqlite3
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +35,23 @@ class ChatArtifactReceiptTests(unittest.TestCase):
 
     def report(self, chat):
         return receipts.report(self.ledger.resolve(), chat, self.catalogue)["items"]
+
+    def test_live_launch_instructions_keep_their_own_identity(self):
+        instructions = self.root / 'AGENTS.md'
+        instructions.write_text('launch folder', encoding='utf-8')
+        self.record('A', instructions)
+        with patch.object(receipts, 'on_working_pc', return_value=True), \
+                patch.object(receipts, 'resolve_artifact', return_value=self.artwork) as resolve:
+            row, = self.report('A')
+            self.assertEqual(row['current_identity'], 'matches receipt')
+            self.assertEqual(row['current_path'], str(instructions))
+            instructions.write_text('edited in place', encoding='utf-8')
+            self.assertEqual(self.report('A')[0]['current_identity'], 'changed')
+            resolve.assert_not_called()
+            for path, file_id in [(instructions, None), (self.artwork, row['recorded_file_id']),
+                                  (instructions, {'device': 'former', 'inode': '0'})]:
+                receipts.receipt_path(path, file_id)
+                resolve.assert_called_with(path, allow_historical=False)
 
     def test_alias_writer_is_potential_and_scoped_to_same_host(self):
         alias = self.root / "alias.svg"
