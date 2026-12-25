@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure 3 · Individual Delay dynamics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1b3440;background:#f6f7f4;font:15px/1.49 system-ui,sans-serif}
+main{max-width:1390px;margin:auto;padding:28px;display:grid;grid-template-columns:192px minmax(0,1fr);gap:30px}
+aside{position:sticky;top:24px;align-self:start;max-height:95vh;overflow:auto}
+nav a,.chapter h2,summary{font-weight:620}a{color:#006961;text-underline-offset:3px}nav a{display:block;color:#385155;text-decoration:none;padding:7px 9px;border-left:3px solid #dfe7e5}
+.active,nav a:hover{color:#006e67;border-color:#006e67;background:#e6eeeb}
+h1,h2,h3,p{margin:0 0 12px}h1,h2{font-family:Georgia,serif;letter-spacing:-.03em;line-height:1.13}
+h1{font-size:clamp(29px,4vw,47px);font-weight:500}h2{font-size:30px}h3{font-size:17px;margin-top:18px}
+p{max-width:88ch}header{padding:9px 0 15px}.eyebrow{font-size:11px;font-weight:750;color:#006e67;letter-spacing:.13em;text-transform:uppercase;margin-bottom:12px}
+.chapter{background:white;border:1px solid #dbe3e1;border-radius:12px;padding:24px;margin-bottom:22px;scroll-margin-top:16px;min-width:0}
+small,.small,label{font-size:13px;color:#425b62}small{display:block;margin:6px 0}strong{font-weight:660}
+button,select,input,textarea{font:inherit;color:#183748;max-width:100%;accent-color:#006e67}
+button,select,textarea,input[type=search]{padding:6px 9px;border:1px solid #b5c7c7;border-radius:6px;background:#fff}
+select,button,summary{cursor:pointer}button:hover,select:hover{border-color:#006e67;background:#e8f4ef}
+textarea{width:100%;display:block;min-height:80px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#trial{flex:1;min-width:160px}.value,.metric{font-variant-numeric:tabular-nums;font-size:13px;color:#38525b}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:17px 0 6px}
+.green{color:#006e67}.rust{color:#a54616}.tinted{background:#edf4f2;padding:12px 15px;border-radius:6px;margin:12px 0}
+canvas{width:100%;display:block;cursor:crosshair}details{margin:14px 0}aside details{margin-top:0}summary{color:#12645e;padding:5px 0}
+.notebook{border-top:1px solid #e4e9e9;padding-top:8px;margin-bottom:0}#warning{color:#8e3d09}
+.scroll{overflow:auto;max-height:520px;margin:10px 0 15px}table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
+td,th{padding:6px 9px;white-space:nowrap}th{position:sticky;top:0;background:#e6eeeb;color:#34535a}td:first-child,th:first-child{text-align:left}
+tbody tr:nth-child(even){background:#f5f7f7}tbody tr:hover{background:#fff4dc}#progress-fill{position:fixed;top:0;height:3px;background:#00736c;z-index:5}
+#save-status{font-size:12px}.search-hit{outline:2px solid #d79135}dialog{border:1px solid #87a7a4;max-width:min(500px,92vw);border-radius:8px}
+.blind #population,.blind #categories,.blind #population-link,.blind #category-link{display:none}
+@media(max-width:840px){main{display:block;padding:12px}aside{position:static;max-height:none}.chapter{padding:14px}.head{display:block}.row{gap:5px}h2{font-size:25px}select{max-width:100%}}
+@media print{body{background:white;color:black;font-size:10pt}main{display:block;padding:0}aside,button,.row,.notebook,#progress-fill,dialog{display:none}.chapter{margin:0;padding:8px 0;border:none;break-before:page}#individual{break-before:auto}.scroll{overflow:visible;max-height:none}td,th{white-space:normal;overflow-wrap:anywhere;padding:3px;font-size:7.5pt}th{position:static}canvas,tr,h2,h3,.head{break-inside:avoid}h2,h3,.head{break-after:avoid}canvas{max-height:160px;object-fit:contain}table{table-layout:fixed}*{print-color-adjust:exact}}
+</style></head>
+<body><div id="progress-fill"></div><main>
+<aside><details id="chapter-menu" open><summary>Study guide</summary>
+<nav><a href="#individual">01 · Individual fish</a><a href="#population" id="population-link">02 · Group patterns</a><a href="#precision">03 · Swimming time</a><a href="#validation">04 · Curve checks</a><a href="#categories" id="category-link">05 · Categories</a><a href="#methods">06 · Evidence</a></nav>
+<p><input id="guide-search" type="search" placeholder="Find a topic" aria-label="Search chapters"></p><div id="search-results"></div>
+<b>Review notebook</b><small>Private to this browser. Export a copy to share. Notes do not change the analysis.</small>
+<div class="row"><button id="export-notes">Export</button><button id="import-notes">Import</button><button id="print-guide">Print</button></div>
+<input type="file" id="import-file" hidden accept=".json"><small id="save-status"></small><small id="import-message"></small>
+<small>Exploratory · 24 Dec 2026<br>Delay · version 01</small></details></aside>
+<div style="min-width:0"><header><div class="eyebrow">Figure 03 &nbsp; / &nbsp; Delay conditioning &nbsp; / &nbsp; Exploratory</div>
+<h1>How does each fish respond?</h1>
+<p>Follow the cue response across training, then check whether it persists in Test. Read the two traces together. A fish can stop swimming entirely, leaving no swimming speed to measure.</p></header>
+<section id="individual" class="chapter"><h2>Individual trajectories</h2>
+<p class="small">Up means greater cue suppression relative to this fish’s Pre trials. Dots show observations. Dashed spans bridge missing trials within a phase. The grey dashed reference averages matched controls on other days.</p>
+<div id="loading">Opening embedded data…</div>
+<div class="row"><label>Roster <select id="cohort"><option value="primary">Figure 2 · 75</option><option value="broad">Broader · 81</option><option value="all">Inventory · 94</option></select></label>
+<select id="arm" aria-label="Condition"><option>All</option><option>Delay</option><option>Control</option></select>
+<button id="prev" aria-label="Previous fish">←</button><select id="fish" aria-label="Fish"></select><button id="next" aria-label="Next fish">→</button>
+<label><input id="blind" type="checkbox"> Hide condition</label></div>
+<div class="row"><label>Curve <select id="fit"><option value="robust">Robust local level</option><option value="raw">Observations</option><option value="blocks">Five-trial blocks</option><option value="linear">Linear slope</option><option value="step">Single step</option><option value="pchip">Median + PCHIP</option><option value="spline">Cubic spline</option><option value="walk">Gaussian local level</option><option value="jumps">Heavy-tailed changes</option><option value="precision">Bout SE / occupancy</option><option value="empirical">Disjoint error / robust</option><option value="strict">10% floor / robust</option></select></label>
+<label><input type="checkbox" id="reference" checked> Control reference</label>
+<label><input type="checkbox" id="band" checked> Working 90% band</label></div>
+<div class="tinted"><strong id="info"></strong><div id="warning"></div></div>
+<div id="charts">
+<div class="value" id="support"></div><div class="head"><b class="green">Vigor while swimming · ln</b><span id="vigorval" class="value"></span></div>
+<canvas id="vigor" aria-label="Conditional vigor over scheduled trials"></canvas>
+<div class="head"><b class="rust">Stillness · percentage points</b><span id="stillval" class="value"></span></div>
+<canvas id="still" aria-label="Cue-associated still time over scheduled trials"></canvas>
+<div class="head"><b>Time swimming · seconds</b><span id="seconds" class="value"></span></div><canvas id="swim" aria-label="Baseline and cue swimming seconds per trial"></canvas><small>Upper strip shows baseline and lower strip shows cue. Darker means more swimming on a common scale saturating at 5 s. Grey denotes excluded trials. The cue and baseline have different lengths.</small><div class="row"><b id="trialid"></b><input type="range" min="5" max="94" value="64" id="trial" aria-label="Scheduled CS number"></div>
+<small>Move over a plot, tap or use the slider. CS15 is separate. No curve crosses a phase boundary. Axes adapt to each fish. Shading approximates state uncertainty after Pre for model-based fits. It cannot establish individual learning or locate a change inside a gap.</small>
+<div class="head"><b>Within trial · seconds from cue</b><select id="layer" aria-label="Heatmap layer"><option value="robust_z">Vigor · robust z</option><option value="swim_s">Time swimming</option><option value="bouts">Bouts</option><option value="dominance">Largest bout share</option><option value="max_z_change">Sensitivity · Δz</option><option value="invalid_z_deletions">Lost z after deletion</option></select></div>
+<canvas id="heat" aria-label="One second bins, columns aligned to trial number"></canvas>
+<small id="heatlegend"></small><div class="metric" id="bin"></div>
+<h3 id="state"></h3><div id="trialsummary" class="metric"></div>
+<div class="scroll"><table><thead><tr><th>Window</th><th>Valid s</th><th>Swim s</th><th>Positive s</th><th>Bouts</th><th>Largest share</th><th>Effective bouts</th><th>Log median</th><th>SE</th><th>Max Δ</th><th>Lost</th></tr></thead><tbody id="windows"></tbody></table></div>
+<small id="sensitivity"></small>
+<details><summary>Direct period estimates and sampling sensitivity</summary><p>These use measured trials only, regardless of curve choice. The bounds are percentiles of 2,000 adjacent-pair resamples of Pre and each period. A narrow range may simply reflect sparse support. Valid fractions count replicates with three measurements on both sides.</p><div class="scroll"><table><thead><tr><th>Outcome</th><th>CS</th><th>Estimate</th><th>2.5%</th><th>97.5%</th><th>Valid fraction</th></tr></thead><tbody id="epochrows"></tbody></table></div></details>
+</div>
+<details><summary>Examples to inspect</summary><p>These are deliberately chosen examples. Use the full roster to assess how prevalent any pattern might be.</p><div class="row">
+<button data-go="20221115_01">A well-observed record</button><button data-go="20221117_05">Sparse Pre</button>
+<button data-go="20221122_09">Cue stops</button><button data-go="20221118_01">Unmatched schedule</button>
+<button data-go="20221124_09">Reference sensitivity</button><button data-go="20240703_10">2024 record</button></div></details><small>The inventory uses the broader calculations for observed fish. Hiding condition also hides the matched overlay. Schedule patterns can reveal condition, so this is a reading aid only.</small>
+@@notes-individual@@</section>
+<section class="chapter" id="population"><h2>Where the groups differ</h2>
+<p>Delay fish showed stronger relative vigor suppression in late training and early Test. By CS85–94 the observed difference was near zero. The stillness contrast was clearer during training than in Test. These comparisons describe expression in observable trials.</p>
+<div class="row"><select id="compare" aria-label="Population comparison"><option value="arms">Equal fish by arm</option><option value="delta">Matched days · Delay minus Control</option></select><b id="poplabel"></b></div>
+<small><b class="green">Delay</b> and <b class="rust">Control</b> with contributing fish counts, or the difference with 95% day-resampling limits. The curves follow the selected method. Counts can change, and fitted values can include interpolation.</small>
+<div class="head"><b>Vigor · ln</b><span id="pvigorval" class="value"></span></div><canvas id="pvigor" aria-label="Population vigor"></canvas>
+<div class="head"><b>Stillness · pp</b><span id="pstillval" class="value"></span></div><canvas id="pstill" aria-label="Population stillness"></canvas>
+<h3>Direct contrasts from observations</h3>
+<p>The following tables stay fixed. For each fish subtract its Pre response from its period response on the suppression scale. Require at least three measured trials in each. Compare arm means within matched recording day, series, dose and schedule, then average the days equally. Bounds use 3,000 day resamples.</p>
+<p class="small">Early CS16–25 · middle CS35–44 · late CS55–64 · test CS65–69 · later CS85–94. Counts are contributing fish on days with both arms. Positive values indicate more suppression in Delay.</p>
+@@table-contrasts@@
+<details><summary>Within-fish changes and complete cases</summary><p>Each change uses the same fish in both periods. Complete cases require all five periods. These restrictions may select active fish.</p>@@table-paired@@</details>
+<details><summary>Series, schedule gaps and alternative windows</summary>@@table-series@@<p>Late Pre uses CS10–14. Floor requires 10% moving in each window. Untrimmed restores the 100 ms margins. Both observed restricts stillness to trials with vigor. Transferred overlap applies other-day matched control exclusion schedules to Delay fish. Deletion limits span the remaining mean after omitting one day.</p>@@table-sensitivity@@</details>
+<details><summary>Opportunity to observe the two outcomes</summary><p>Stopped means movement only at baseline. Silent means neither window contained movement. Started means movement only during the cue. Unrelated shock overlaps remove trials from both outcomes.</p>@@table-coverage@@</details>
+@@notes-population@@</section>
+<section class="chapter" id="precision"><h2>How much swimming supports a point?</h2>
+<p>A long bout can contribute many correlated frames. Short windows often have only one contributing bout. Keep the swimming duration, bout count, largest share and the change after removing a bout together. With only one bout, between-bout uncertainty is unknown.</p>
+<h3>Cue windows by swimming time</h3><p class="small">Primary roster, trials with both vigor measurements, all phases pooled. Seconds are detector moving time. The SE and influence medians use defined values only. Effective bouts equals the squared number of positive frames divided by the sum of squared per-bout frame counts.</p>
+@@table-precision@@
+<details><summary>What error can the data predict?</summary><p>Within each window with four or more bouts, sample a subset and compare its frame median with the remaining bouts. Fit on other days’ Train windows. The loss is the 90th-quantile pinball loss for absolute disagreement. Lower is better. The reference itself is noisy. Sparse windows have no independent calibration target.</p>@@table-cal@@<p>Duration uses positive frame count. Both adds bout count. Imbalance adds dominance and effective bouts. Dispersion adds within-window variation, between-bout variation and serial dependence. No treatment labels enter these fits.</p></details>
+<details><summary>Known-median simulations</summary><p>Coverage of nominal 95% intervals in 1,000 windows per case. Whole-bout bootstrap, 500 draws per synthetic window. Serial dependence and sparse bouts can produce severe undercoverage.</p>@@table-medsim@@</details>
+@@notes-precision@@</section>
+<section class="chapter" id="validation"><h2>Can the curve reconstruct missing trials?</h2>
+<p>The robust local level is the default inspection view. Its error was close to that of several simpler fits. Varying the noise with the bout SE made little difference on comparable trials. A straight trend also fell within one standard error of the lowest average error. That screen alone cannot distinguish a gradual change from a plateau.</p>
+<p>Withhold 1, 3, 5 or 10 consecutive scheduled training trials around CS24, 34, 45 and 55. Predict observed responses inside each gap. Average absolute errors within fish and then by day. Positive values in <i>vs_robust</i> mean the candidate reduced error. Limits resample days with fixed predictions.</p>
+@@table-comparison@@
+<details><summary>All predictions each method can make</summary><p>Common support above drops cells any candidate cannot predict. Here every method keeps its own support. Predictions count held-out opportunities, including repeated positions across widths. Coverage uses a nominal 90% working observation interval. Conservative coverage can reflect broad intervals.</p>@@table-errors@@</details>
+<details><summary>Recovery under known training histories</summary><p>1,000 simulated cohorts per scenario and outcome, with primary masks and shared day drift. Simulated Delay amplitude 0.25 ln, small 0.07. Controls have no response. Estimated is the share of scheduled training positions with a curve. Rates use a diagnostic threshold of 0.17 ln among assessable simulated fish. Timing asks whether three consecutive measured estimates first clear that level within three trials of the known crossing, divided by all simulated Delay fish. It has no target under the null. Do not assign biological onset from this probe.</p>@@table-simulation@@</details>
+@@notes-validation@@</section>
+<section class="chapter" id="categories"><h2>Do categories add predictive value?</h2>
+<p>A two-component description sometimes improved prediction of early Test vigor. That benefit reversed when the Pre halves were swapped. A single correlated continuous model predicted held-out training profiles better in the primary cohort. Neither result supports a learner count.</p>
+<details open><summary>Prediction on the same fish within each arm</summary><p>Hold out a day. Use CS5–9 for training features and CS10–14 to center the Test target, then swap these halves in the reverse analysis. Fit fixed-penalty ridge models. Trajectory adds early, middle and late summaries to series, Pre and coverage. Category uses mixture assignments with an open middle. Augmented adds those assignments to trajectory. Positive improvement means lower error than trajectory.</p>@@table-forecast@@</details>
+<h3>Earlier expression rules</h3><p>The repeated-Test rank requires at least nine eligible other-day controls. Joint adds a corroborating training block. Recalculate both in each roster. Open means the rule cannot adjudicate the fish. No primary controls are assessable, so its false-positive rate is unknown.</p>
+@@table-legacy@@
+@@notes-categories@@</section>
+<section class="chapter" id="methods"><h2>Definitions and evidence</h2>
+<p>CS denotes a scheduled cue. US denotes the shock. Pre is CS5–14. CS15 precedes the first pairing opportunity. Post-pairing training spans CS16–64. Test starts at CS65. Unpaired controls provide the matched comparison. We used the provisional Figure 2 Delay roster and retained six additional records only in the broader study. Thirteen further inventory records have no analysis measurements.</p>
+<details open><summary>Read the signs and units</summary>
+<p>Vigor uses the median natural logarithm of positive swimming speed in rad/ms. Subtract the baseline median from the cue median. Subtract this contrast from the fish’s median Pre contrast. Stillness follows the same sign using the percentage of valid time moving. Raw values in the trial detail are before this reversal. Baseline spans −15 to −0.1 s, cue +0.1 s to 0.1 s before the logged endpoint. Each requires 90% valid tracking. Windows are half-open.</p>
+<p>The heatmap instead scales each one-second log median by that trial’s median and normal-consistent median absolute deviation across available baseline bins from −15 to 0 s. It includes full context. Deleting a physical bout recomputes every affected bin and the trial normalization. A lost estimate counts separately from the maximum change among finite estimates.</p></details>
+<details><summary>Model assumptions and interpretation</summary><p>All smoothers restart at every phase. Local level means a latent random walk. The robust fit reweights large residuals three times using a Student t model with four degrees of freedom. The jump variant also reweights increments. The random slope and spline fits use fixed Gaussian coefficient priors. Scales of 0.17 ln and 10 pp are working assumptions. Bands approximate a conditional state interval with additional uncertainty for the Pre median. No smooth estimates are shown without three available Pre observations.</p>
+<p>The 10% floor is a sensitivity. Bout weighting adds squared paired bootstrap SE to a fixed noise floor. Disjoint error uses an approximate conversion from marginal 90th percentiles. Occupancy uses a variance with positive within-window dependence estimated from Pre movement proportions and fixed correlation. These models cannot recover unobserved vigor during silence.</p></details>
+<p><a href="study.md">Study record</a> · <a href="evidence.json">Stage identities</a> · <a href="@@path@@/">Numerical archive</a> · <a href="@@path@@/observations/inventory.csv">Inventory</a> · <a href="@@path@@/trajectories/profiles.csv">Individual summaries</a> · <a href="@@path@@/forecast/errors.csv">Prediction errors</a> · <a href="@@path@@/audit/correlated.csv">Mixture audit</a></p>
+@@notes-methods@@</section></div></main>
+<dialog id="import-dialog"><h2>Review notes</h2><p id="import-warning"></p><p id="import-preview"></p><button id="confirm-import">Replace notes</button> <button id="cancel-import">Cancel</button></dialog>
+<script type="application/json" id="guide-config">@@config@@</script>
+<script type="application/octet-stream" id="packet">@@packet@@</script>
+<script>@@viewer@@</script><script>@@notebook@@</script></body></html>
