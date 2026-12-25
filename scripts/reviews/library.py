@@ -362,6 +362,7 @@ def audit_navigation(catalogue, repo, outputs, archive):
         ResolutionSession, check_study_sources, resolve_artifact,
     )
     from scripts.reviews.browser_links import check_links
+    from scripts.reviews.retired_inventory import audit_retired_inventory
 
     direct = dict(catalogue)
     direct.pop("version_browser", None)
@@ -385,6 +386,7 @@ def audit_navigation(catalogue, repo, outputs, archive):
     reports = {"local": local, "studies": studies, "targets": targets,
                "README.md": markdown_links(workspace / "README.md"),
                "REVIEW-LIBRARY.md": markdown_links(workspace / "REVIEW-LIBRARY.md"),
+               "retired_archive": audit_retired_inventory(workspace, archive, repo=repo),
                "viewers": check_links(workspace)}
     issues = [f"{name}: {issue}" for name, result in reports.items() for issue in result["issues"]]
     return dict(reports, issues=issues)
