@@ -10,6 +10,12 @@ file also cannot activate exclusions through this command. The unfinished policy
 paper-scale validation, and cohort review are tracked in the
 [active cohort implementation plan](../../../Plans/02_DISCARDING_AND_COHORT_IMPLEMENTATION.md).
 
+## Terminal viability review
+
+For current cohort review, apply the [5 December timing gates](../decisions.md#stimulus-timing-gates--5-december-2026) before interpreting movement. The identified terminal pulse must last **more than 475 ms** in the authenticated log, with no upper limit. A missing or uncertain duration or a pulse of 475 ms or less leaves viability unresolved.
+
+Follow [Plan 02](../../../Plans/02_DISCARDING_AND_COHORT_IMPLEMENTATION.md#boundary-and-evidence) for the five seconds from supported onset. With valid tracking throughout, detected bout activity overlapping the window passes the terminal check alone. Review detector misses visually with the author. Incomplete tracking leaves the check unresolved.
+
 ## Technical stage
 
 The command starts from the complete raw inventory and retains incomplete,

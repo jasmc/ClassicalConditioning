@@ -1,5 +1,9 @@
 # Consolidated scientific and scope decisions
 
+## Spaced Delay puromycin B processing — 24 December 2026
+
+The author released verified group B recordings for processing with the recovered two-block phases. The [run manifest](<../../../Processed Data/paper-behavioral-reanalysis/puromycin-B-20261206-v1/current-cohort-20261224-v1/manifest.json>) records the scope and binds the earlier hold as an input. Individual eligibility remains open. The 10 mg/L pilot C remains deferred, including its untreated fish. Follow the [implementation plan](../../Plans/02_DISCARDING_AND_COHORT_IMPLEMENTATION.md) for the outstanding reviews.
+
 ## Separate Delay reports and interpolate vigor across missing trials — 7 December 2026
 
 The author requested an individual smooth vigor curve with interpolation across missing trials and no fish-level eligibility decision. The vigor report owns those estimates. The author also requested an independent stillness analysis with its own results and report. This updates how the two outcomes are presented for Delay. The interpolation algorithm, trial-level measurement rules and cohort summaries are implementation choices documented in the vigor study.
@@ -64,17 +68,17 @@ An eligible fish may contribute to multiple plots under the same acquisition ID.
 ## US pulse-duration review — 4 December 2026
 
 The [5 December stimulus timing decision](#stimulus-timing-gates--5-december-2026)
-updates the pulse-duration values and pairing metric below.
+supersedes the duration thresholds and pairing metric in this dated record. For both automatic pass and visual nonresponse review, require a logged terminal pulse **strictly longer than 475 ms**. At 475 ms or below, viability remains unresolved.
 
-**Automatic terminal pass for straightforward cases.** An identified terminal pulse with logged duration strictly greater than 400 ms, with supported onset, valid tracking throughout the five-second window and detected bout activity in that window, passes the terminal check automatically. This includes a bout already in progress at onset. Retain the evidence for audit. This pass resolves only the terminal check.
+**Automatic terminal pass for straightforward cases.** An identified terminal pulse meeting the current duration rule, with supported onset, valid tracking throughout the five-second window and detected bout activity in that window, passes the terminal check automatically. This includes a bout already in progress at onset. Retain the evidence for audit. This pass resolves only the terminal check.
 
-**Terminal nonresponse.** Exclude the whole fish when the corrected log identifies a plausible terminal pulse longer than 400 ms, tracking is clean throughout the five seconds from logged onset, and visual inspection confirms no movement. The logged pulse is sufficient stimulus evidence for this decision. Record the reason as failure of the terminal viability check; both an unresponsive animal and a failure of physical stimulus delivery remain possible. A detector miss alone requires visual review. This clarification concerns the terminal check.
+**Terminal nonresponse.** Exclude the whole fish when the corrected log identifies a plausible terminal pulse meeting the current duration rule, tracking is clean throughout the five seconds from logged onset, and visual inspection confirms no movement. The logged pulse is sufficient stimulus evidence for this decision. Record the reason as failure of the terminal viability check; both an unresponsive animal and a failure of physical stimulus delivery remain possible. A detector miss alone requires visual review. This clarification concerns the terminal check.
 
-**Order of decisions.** Complete the clock reconstruction and validate event alignment before settling training US and CS durations, other training timing windows, or latency criteria (including CS-to-US and stimulus-to-movement timing). Retain the available logged measurements and existing diagnostic flags for review. At the timing review, distinguish alignment to host-received messages from independently verified physical stimulus timing. The terminal viability floor below is already decided.
+**Order of decisions.** Complete the clock reconstruction and validate event alignment before settling training US and CS durations, other training timing windows, or latency criteria (including CS-to-US and stimulus-to-movement timing). Retain the available logged measurements and existing diagnostic flags for review. At the timing review, distinguish alignment to host-received messages from independently verified physical stimulus timing. The 5 December decision supplies the current duration gates.
 
-**Terminal viability floor, author clarification.** For an identified terminal viability check, use logged `End − Beg > 400 ms`. Exactly 400 ms fails the duration criterion. 500 ms describes the programmed duration. A duration above 400 ms clears the duration check with no upper cutoff. Assess clean tracking and clear movement in the five seconds from logged onset, including movement already underway and continuing into the window. Record ongoing activity separately from a new bout. A missing, short, uncertain or unobservable check leaves viability unresolved. Apply the previously agreed visual adjudication rule to a credible full pulse with clear tracking and no movement. Revising the Train duration tolerance is deferred. The existing Train warning band continues to describe current QC.
+**Duration history.** The 4 December clarification used logged `End − Beg > 400 ms` with no upper cutoff. The lower bound changed on 5 December. The programmed duration was 500 ms. Assess clean tracking and clear movement in the five seconds from logged onset, including movement already underway and continuing into the window. Record ongoing activity separately from a new bout. A missing, short, uncertain or unobservable check leaves viability unresolved. Apply the previously agreed visual adjudication rule to a credible full pulse with clear tracking and no movement. Train tolerances were still under review on 4 December.
 
-For full standard untreated Delay, fixed 3-s Trace and fixed 10-s Trace sessions, the historical review used inclusive logged-duration ranges of **90–110 ms for Train US** and **490–510 ms for the terminal check**. The terminal band above is superseded by the strict >400 ms rule. The Train band remains provisional pending clock review. Confirm the pulse type before applying the range to a nonstandard or shortened schedule. Keep the 50-ms pulses and CS–US pairing tolerance separate. Excluding a fish for a missed response requires visual confirmation of full delivery, clean tracking and absence of a response during the five seconds after onset. Preserve unresolved cases in the review inventory.
+For full standard untreated Delay, fixed 3-s Trace and fixed 10-s Trace sessions, the historical review used inclusive logged-duration ranges of **90–110 ms for Train US** and **490–510 ms for the terminal check**. Both bands are historical. Identify the pulse type before applying the current gates to a nonstandard or shortened schedule. Keep the 50-ms pulses and CS–US pairing tolerance separate. Excluding a fish for a missed response requires visual confirmation of full delivery, clean tracking and absence of a response during the five seconds after onset. Preserve unresolved cases in the review inventory.
 
 Review gaps by the affected outcome window, without an automatic whole-fish percentage cutoff. Keep the fish pending when a gap compromises the five-second US check. Review supported trials after phase mapping for the three shortened fixed-10-s recordings. Their terminal-check eligibility stays pending. [Cohort review decisions](../../Plans/02_DISCARDING_AND_COHORT_IMPLEMENTATION.md)
 
@@ -143,9 +147,7 @@ appropriate. Learner status and model failures leave primary membership unchange
 
 The reviewed cohort manifest is the sole discard list. Primary paper outputs
 must verify the approved cohort version or stop with an error. This decision
-revises the earlier technical-only boundary for future cohorts. The pulse
-tolerance, evidence of full delivery and clean tracking, and other operational
-criteria remain open. The [Plan 02 interview record](../../Plans/02_DISCARDING_AND_COHORT_IMPLEMENTATION.md#author-interview-notes-through-row-16--2026-12-03)
+revises the earlier technical-only boundary for future cohorts. The [5 December timing gates](#stimulus-timing-gates--5-december-2026) resolve pulse tolerances. Review delivery and tracking evidence separately. The [Plan 02 interview record](../../Plans/02_DISCARDING_AND_COHORT_IMPLEMENTATION.md#author-interview-notes-through-row-16--2026-12-03)
 owns the working details. Existing cohorts, implementation and frozen results
 retain their recorded status.
 
@@ -160,11 +162,8 @@ Every proposed exclusion or failed check must be presented for the author's
 visual review, during assessment or at its conclusion; unavailable plotting
 inputs remain an explicit unresolved case.
 
-The [editable combined rule worksheet](study-sources.json)
-is recorded in the study-source registry. It collects the legacy
-stages, AI recommendations and per-step author input. The inherited 0.4 s and
-0–5 s settings, exact trace/window and final exclusion actions remain for
-review. This author direction establishes assessment/review requirements; it
+The [editable combined rule worksheet](<../../../Paper Figures/Workspace/Shared Studies/studies/fish-discarding-review/study.md>) is bound by the [study-source registry](study-sources.json). It collects the legacy
+stages, AI recommendations and per-step author input. The inherited 0.4 s annotation test is historical. Follow the [current terminal review procedure](../../Plans/02_DISCARDING_AND_COHORT_IMPLEMENTATION.md#boundary-and-evidence) for timing, movement and visual review. This author direction establishes assessment/review requirements; it
 does not approve automatic exclusions, freeze membership, claim a completed
 paper-scale check or certify that the dedicated warning/plot workflow is
 already implemented. The 3 December decision above governs future primary-cohort review.
