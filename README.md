@@ -6,6 +6,7 @@ Start with the [paper figures](docs/paper/figures/README.md) for selected panels
 
 | Need | Canonical home |
 |---|---|
+| Fish catalog and paper cohorts | [Identity and scope](#fish-and-experiment-catalogue) · [December 24 Excel catalog](<F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis/fish-experiment-memberships-20261224-v1/Historical experiment and fish inventory - paper memberships.xlsx>) · [Catalog evidence](records/scientific-evidence/audits/behavioral-fish-source-audit-2026-11-14.md) |
 | Figures and panel work | [Paper figures](docs/paper/figures/README.md) |
 | Compare discussions and approaches for Figure 2 G/H/I and Figures 3/4 | [Review library and project entry point](docs/paper/figures/review-library.md) |
 | Shared scientific definitions | [Methods](docs/paper/methods/README.md) |
@@ -15,6 +16,12 @@ Start with the [paper figures](docs/paper/figures/README.md) for selected panels
 | Folder rules, governance and project storage | [Project maintenance](docs/project-maintenance/README.md) |
 | Exact frozen versions and supporting evidence | [Records](records/README.md) |
 | Future implementation and progress | [Plans](Plans/README.md) and [implementation index](Plans/IMPLEMENTATION_STEP_INDEX.md) |
+
+## Fish and experiment catalogue
+
+The Excel link in the table selects the current bundle. In that folder, `fish-catalogue.tsv` is the searchable inventory and `membership-evidence.tsv` records selected Figure 2 assignments. Join by **Fish key**. A short ID can recur and one fish can enter multiple assays. Keep source condition, discard status and panel membership distinct. See `review-limits.tsv` for unresolved cases.
+
+The [catalogue producer](scripts/reviews/fish_catalogue_current_figures.py) binds earlier inputs in `manifest.json`. Keep them for replay. Follow the [update procedure](docs/project-maintenance/analysis-and-paper.md#maintain-the-fish-catalog) when advancing this entry.
 
 ## Set up and run
 

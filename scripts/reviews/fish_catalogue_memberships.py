@@ -14,7 +14,8 @@ from classical_conditioning.pc_working_storage import PC_VOLUME_GUID, _volume_gu
 
 HOME = Path("F:/Analysis + Paper")
 DATA = HOME / "Processed Data"
-CATALOGUE = HOME / "Maintenance/repository-history/2026-12-06-cross-drive-catalogue"
+CATALOGUE = HOME / "Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-06-cross-drive-catalogue"
+MEMBERSHIP_RUN = DATA / "paper-behavioral-reanalysis/fish-experiment-memberships-20261206-v1"
 MK = DATA / "paper-behavioral-reanalysis/mk801-delay-fixed3s-20261206-v1"
 WORKBOOK = Path("outputs/catalog-review-2026-12-02/Historical experiment and fish inventory - corrected 2026-12-02.xlsx")
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
@@ -144,7 +145,7 @@ def main():
     print(stats)
     if not args.publish:
         return
-    destination = CATALOGUE / "fish-experiment-memberships-20261206-v1"
+    destination = MEMBERSHIP_RUN
     destination.mkdir()
     catalogue = destination / "fish-catalogue.tsv"
     with catalogue.open("x", encoding="utf-8-sig", newline="") as stream:

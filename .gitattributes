@@ -527,6 +527,7 @@
 # Preserve the exact source bytes bound to the December study, catalogue and replay records.
 "/scripts/paper/figure_03/delay_dynamics/*" -text
 "/tests/test_delay_dynamics.py" -text
-"/scripts/reviews/fish_catalogue_current_figures.py" -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# The 24 December publisher includes a final blank line. Verify every byte in test_catalogue_provenance.
+"/scripts/reviews/fish_catalogue_current_figures.py" -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 "/scripts/workflows/replay_mk801_historical.py" -text
 "/src/classical_conditioning/config/spaced_delay.py" -text

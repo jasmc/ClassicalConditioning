@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 import xml.etree.ElementTree as ET
 import zipfile
 
-from fish_catalogue_memberships import CATALOGUE, DISPLAY, NS, WORKBOOK, sheet
+from fish_catalogue_memberships import MEMBERSHIP_RUN, DISPLAY, NS, WORKBOOK, sheet
 
 SHEET = "xl/worksheets/sheet2.xml"
 TABLE = "xl/tables/table2.xml"
@@ -54,7 +54,7 @@ def main():
     parser.add_argument("--node", required=True)
     parser.add_argument("--modules", required=True)
     args = parser.parse_args()
-    destination = CATALOGUE / "fish-experiment-memberships-20261206-v1"
+    destination = MEMBERSHIP_RUN
     tsv = destination / "fish-catalogue.tsv"
     manifest_path = destination / "manifest.json"
     manifest = json.loads(manifest_path.read_bytes())
