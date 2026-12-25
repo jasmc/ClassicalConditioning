@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "repository_moves": {
+    "Plans/12_STUDY_ARTIFACT_STORAGE.md": "records/repository-history/2026-12-06-plan-retirement/12_STUDY_ARTIFACT_STORAGE.md",
     "Plans/04_FIGURE_3_LEARNER_ANALYSIS.md": "docs/paper/figures/figure-03/learning-notes.md",
     "Plans/04.1_FIGURE_3_ALTERNATIVE_ANALYSES.md": "docs/paper/figures/figure-03/learning-notes.md",
     "plans/04_FIGURE_3_LEARNER_ANALYSIS.md": "docs/paper/figures/figure-03/learning-notes.md",

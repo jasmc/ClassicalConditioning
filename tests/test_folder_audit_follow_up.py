@@ -247,7 +247,11 @@ assert before==after
         self.assertTrue(all(fields[i+2]==b'unset' for i in range(0,len(fields),3)))
 
     def test_retired_plan_links_resolve_to_complete_preserved_accounts(self):
+        import hashlib
         from classical_conditioning.external_artifacts import resolve_artifact
+        retired = resolve_artifact('Plans/12_STUDY_ARTIFACT_STORAGE.md', repo=ROOT)
+        self.assertEqual(hashlib.sha256(retired.read_bytes()).hexdigest(),
+                         '7289f85d533d3e64cdf0819f6053ae3e22c5b36ed51145632abe26933bbedb95')
         for name in ['13_SCRIPT_COMMAND_ORGANIZATION.md','15_REPOSITORY_FOLDER_AUDIT_FOLLOW_UP.md']:
             original = resolve_artifact('Plans/' + name, repo=ROOT)
             self.assertTrue(original.is_file())
