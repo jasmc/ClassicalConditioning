@@ -18981,6 +18981,95 @@
       "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Review Library/version-assets",
       "relative_path": "19a27dc0c0804c2976eecd9d91027babea897af0c1d8440953312272c7257ac8.svg",
       "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/studies/fish-discarding-review/study.md",
+        "shared/studies/fish-discarding-review/study.md",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/fish-discarding-review/study.md",
+        "J:/Analysis + Paper/ClassicalConditioning Outputs/shared/studies/fish-discarding-review/study.md"
+      ],
+      "sha256": "dfc6f6e6bdc62c066993792fa0e07fb31256a4d8b5766c75c3f600682e00f2cb",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-24-fish-discarding-worksheet",
+      "relative_path": "objects/dfc6f6e6bdc62c066993792fa0e07fb31256a4d8b5766c75c3f600682e00f2cb/study.md",
+      "recovery_method": "Exact prior fish-discarding worksheet and publication controls, 24 December 2026",
+      "source_sha256": "dfc6f6e6bdc62c066993792fa0e07fb31256a4d8b5766c75c3f600682e00f2cb"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/studies/fish-discarding-review/study.html",
+        "shared/studies/fish-discarding-review/study.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/fish-discarding-review/study.html",
+        "J:/Analysis + Paper/ClassicalConditioning Outputs/shared/studies/fish-discarding-review/study.html"
+      ],
+      "sha256": "6ed4ee37d5738c122f273508227064fc4093b59ab0771e2685590ac95e5d4791",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-24-fish-discarding-worksheet",
+      "relative_path": "objects/6ed4ee37d5738c122f273508227064fc4093b59ab0771e2685590ac95e5d4791/study.html",
+      "recovery_method": "Exact prior fish-discarding worksheet and publication controls, 24 December 2026",
+      "source_sha256": "6ed4ee37d5738c122f273508227064fc4093b59ab0771e2685590ac95e5d4791"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/studies/fish-discarding-review/provenance.json",
+        "shared/studies/fish-discarding-review/provenance.json",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/fish-discarding-review/provenance.json",
+        "J:/Analysis + Paper/ClassicalConditioning Outputs/shared/studies/fish-discarding-review/provenance.json"
+      ],
+      "sha256": "bbed232598d0e0e1141869ca2f7465a2a773250ea545624a712aaaf4df17b2df",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-24-fish-discarding-worksheet",
+      "relative_path": "objects/bbed232598d0e0e1141869ca2f7465a2a773250ea545624a712aaaf4df17b2df/provenance.json",
+      "recovery_method": "Exact prior fish-discarding worksheet and publication controls, 24 December 2026",
+      "source_sha256": "bbed232598d0e0e1141869ca2f7465a2a773250ea545624a712aaaf4df17b2df"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/Analysis/docs/paper/figures/review-library.json"
+      ],
+      "sha256": "049fbea3687594a9b9d8937d510948ac38f1ca9c28ea5e9890fd8ad9d1536d49",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-24-fish-discarding-worksheet",
+      "relative_path": "objects/049fbea3687594a9b9d8937d510948ac38f1ca9c28ea5e9890fd8ad9d1536d49/review-library.json",
+      "recovery_method": "Exact prior fish-discarding worksheet and publication controls, 24 December 2026",
+      "source_sha256": "049fbea3687594a9b9d8937d510948ac38f1ca9c28ea5e9890fd8ad9d1536d49"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/Analysis/docs/paper/study-sources.json"
+      ],
+      "sha256": "fe65d1a87174243f55620712423531e9d5480331936a9aaa3e6062fff549536a",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-24-fish-discarding-worksheet",
+      "relative_path": "objects/fe65d1a87174243f55620712423531e9d5480331936a9aaa3e6062fff549536a/study-sources.json",
+      "recovery_method": "Exact prior fish-discarding worksheet and publication controls, 24 December 2026",
+      "source_sha256": "fe65d1a87174243f55620712423531e9d5480331936a9aaa3e6062fff549536a"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/Paper Figures/Workspace/Review Library/versions.json"
+      ],
+      "sha256": "95a8938d2a1d5f7615e484defb6782f950a214aa740e5e1863a0e42fd31b141c",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-24-fish-discarding-worksheet",
+      "relative_path": "objects/95a8938d2a1d5f7615e484defb6782f950a214aa740e5e1863a0e42fd31b141c/versions.json",
+      "recovery_method": "Exact prior fish-discarding worksheet and publication controls, 24 December 2026",
+      "source_sha256": "95a8938d2a1d5f7615e484defb6782f950a214aa740e5e1863a0e42fd31b141c"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/START-HERE.html"
+      ],
+      "sha256": "2ff85ab9a4ea2bcbf9e3bebc07da31329d73d9a26201677bfc6f94aa223d913d",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-24-fish-discarding-worksheet",
+      "relative_path": "objects/2ff85ab9a4ea2bcbf9e3bebc07da31329d73d9a26201677bfc6f94aa223d913d/START-HERE.html",
+      "recovery_method": "Exact prior fish-discarding worksheet and publication controls, 24 December 2026",
+      "source_sha256": "2ff85ab9a4ea2bcbf9e3bebc07da31329d73d9a26201677bfc6f94aa223d913d"
+    },
+    {
+      "references": [
+        "F:/Analysis + Paper/Paper Figures/Workspace/Review Library/catalogue-publication.json"
+      ],
+      "sha256": "e7fc4ca3769417fc60e8b6d0901ef5839b4e7c2a8e28d89b68ed563ce3149dfc",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-24-fish-discarding-worksheet",
+      "relative_path": "objects/e7fc4ca3769417fc60e8b6d0901ef5839b4e7c2a8e28d89b68ed563ce3149dfc/catalogue-publication.json",
+      "recovery_method": "Exact prior fish-discarding worksheet and publication controls, 24 December 2026",
+      "source_sha256": "e7fc4ca3769417fc60e8b6d0901ef5839b4e7c2a8e28d89b68ed563ce3149dfc"
     }
   ]
 }
