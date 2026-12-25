@@ -5,7 +5,16 @@
 This is the practical guide for the supported, exploratory candidate pipeline.
 It complements the [root README](../../README.md), which contains installation
 instructions and the full configuration reference. Historical code under
-The original source under `legacy/` is outside this workflow.
+`legacy/` is outside this workflow.
+
+**Puromycin comparison hold.** Do not use the generic condition matcher for
+puromycin heatmaps or learning onset while the [Plan 20 A correction](../../Plans/20_ANALYSIS_CODEBASE_CLEANUP.md)
+is pending. It can accept opposite doses. Direct learning-onset arguments
+bypass that check. Verify the roster, assay, block, treatment, dose and units
+independently for any proposed contrast. A recording name alone cannot
+separate pilot C from B. Keep the existing B run's source and lock intact
+until its resume requirements have been resolved. See the
+[review and integration conditions](<../../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-plan-20/A/review.md>).
 
 ## Windows environments and inputs
 

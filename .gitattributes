@@ -525,7 +525,24 @@
 "/legacy/helpers/analysis_utils.py" -text
 
 # Preserve the exact source bytes bound to the December study, catalogue and replay records.
-"/scripts/paper/figure_03/delay_dynamics/*" -text
+"/scripts/paper/figure_03/delay_dynamics/__init__.py" -text
+"/scripts/paper/figure_03/delay_dynamics/atlas.html" -text
+"/scripts/paper/figure_03/delay_dynamics/atlas.py" -text
+"/scripts/paper/figure_03/delay_dynamics/audit.py" -text
+"/scripts/paper/figure_03/delay_dynamics/calibration.py" -text
+"/scripts/paper/figure_03/delay_dynamics/common.py" -text
+"/scripts/paper/figure_03/delay_dynamics/comparison.py" -text
+"/scripts/paper/figure_03/delay_dynamics/extract.py" -text
+"/scripts/paper/figure_03/delay_dynamics/forecast.py" -text
+"/scripts/paper/figure_03/delay_dynamics/models.py" -text
+"/scripts/paper/figure_03/delay_dynamics/robustness.py" -text
+"/scripts/paper/figure_03/delay_dynamics/simulation.py" -text
+"/scripts/paper/figure_03/delay_dynamics/study.md" -text
+"/scripts/paper/figure_03/delay_dynamics/support.py" -text
+"/scripts/paper/figure_03/delay_dynamics/trajectory.py" -text
+"/scripts/paper/figure_03/delay_dynamics/verification.py" -text
+"/scripts/paper/figure_03/delay_dynamics/verify.cjs" -text
+"/scripts/paper/figure_03/delay_dynamics/viewer.js" -text
 "/tests/test_delay_dynamics.py" -text
 # The 24 December publisher includes a final blank line. Verify every byte in test_catalogue_provenance.
 "/scripts/reviews/fish_catalogue_current_figures.py" -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
