@@ -1,7 +1,6 @@
 """Maintenance contracts: no scientific datasets or browser sessions required."""
-import ast
+from graphlib import TopologicalSorter
 import hashlib
-import importlib
 import json
 import os
 from pathlib import Path
@@ -12,6 +11,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from tests.test_command_dependencies import inventory
 from classical_conditioning.analysis.review import metric_comparison_storage as storage
 from classical_conditioning.reviews.embedded_downloads import with_embedded_downloads
 
@@ -93,45 +93,13 @@ class ScopedCommands(unittest.TestCase):
         command_provenance.command_sources.cache_clear()
 
     def test_local_script_imports_resolve_after_command_moves(self):
-        for home in ['src', 'scripts', 'tests']:
-            for path in (ROOT / home).rglob('*.py'):
-                for node in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
-                    names = (['scripts.' + a.name for a in node.names] if isinstance(node, ast.ImportFrom) and node.module == 'scripts'
-                             else [node.module] if isinstance(node, ast.ImportFrom) and node.module
-                             else [a.name for a in node.names] if isinstance(node, ast.Import) else [])
-                    for name in names:
-                        if name.startswith('scripts.'):
-                            target = ROOT / name.replace('.', '/')
-                            self.assertTrue(target.with_suffix('.py').is_file() or target.is_dir(),
-                                            str(path.relative_to(ROOT)) + ': missing ' + name)
+        inventory()  # Resolves local imports across tests, src and commands.
 
     def test_three_script_import_cycles_are_gone(self):
-        paths = list((ROOT / 'scripts').rglob('*.py'))
-        modules = {p.relative_to(ROOT).as_posix()[:-3].replace('/', '.'): p for p in paths}
-        graph = {m: set() for m in modules}
-        for m, p in modules.items():
-            for n in ast.walk(ast.parse(p.read_text(encoding='utf-8'))):
-                if isinstance(n, ast.ImportFrom) and n.module:
-                    if n.module in modules:
-                        graph[m].add(n.module)
-                    for alias in n.names:
-                        candidate = n.module + '.' + alias.name
-                        if candidate in modules:
-                            graph[m].add(candidate)
-                elif isinstance(n, ast.Import):
-                    graph[m].update(a.name for a in n.names if a.name in modules)
-        visiting, done = set(), set()
-        def visit(m):
-            self.assertNotIn(m, visiting, 'Circular script import: ' + m)
-            if m in done:
-                return
-            visiting.add(m)
-            for child in graph[m]:
-                visit(child)
-            visiting.remove(m)
-            done.add(m)
-        for m in graph:
-            visit(m)
+        _, graph = inventory()
+        scripts = {path for path in graph if path.parts[0] == 'scripts'}
+        sorter = TopologicalSorter({path: graph[path] & scripts for path in scripts})
+        self.assertEqual(set(sorter.static_order()), scripts)
 
     def test_core_and_metric_help_have_no_storage_side_effects(self):
         commands = ['scripts/check_repository_structure.py', 'scripts/repository_archive.py',

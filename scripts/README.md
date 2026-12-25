@@ -10,6 +10,16 @@ The seven root paths in [Compatibility](#compatibility) preserve standing instru
 
 ## Normal routes
 
+Start at the Analysis root with `.venv/Scripts/python.exe -B`. For a tool's current or historical role and its callers see the [role index and dependency lookup](../docs/project-maintenance/script-lifecycle.md#command-roles-and-readers). Keep the scoped name when adding a caller.
+
+| Task | Start here |
+|---|---|
+| Verify the checkout and planned destinations | [Location check](maintenance/check_work_locations.py), then [repository checks](check_repository_structure.py) |
+| Find an intake, metric or platform command | [Workflows](#workflows) and [trace successors](#scoped-trace-successors-and-retained-entry-points) |
+| Inspect evidence or a saved review | [Review commands](#reviews) and [library facade](review_library.py) |
+| Change a panel or assembly | [Paper commands](#paper), [Figure 3 guide](#figure-3-command-map) and [lightweight operations](#lightweight-figure-operations) |
+| Locate an old entry point | [Compatibility](#compatibility), [scoped successors](#scoped-trace-successors-and-retained-entry-points) and [archived sources](#recovered-and-retired-sources) |
+
 - [Delay evidence checks](reviews/delay_cases.py) support `python -B -m scripts.reviews.evidence review` with `stillness`, `vigor` or `trajectory`. These read the pinned December studies without publishing or selecting them.
 
 Use `python scripts/figure_working_copy.py display-target` for a specific selected figure and `python scripts/main_paper_figures.py build` / `display-target` for the registered collection. New freezes use `python scripts/freeze_figure.py --check-only` before explicit publication. Permanent artifacts stay external.
@@ -39,6 +49,7 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [maintenance/archive.py](maintenance/archive.py) | Audit repository content and transfer payloads only after JOAQUIM verification. |
 | [maintenance/audit_preprocessing.py](maintenance/audit_preprocessing.py) | Read-only preprocessing evidence; writes only a new audit directory. |
 | [maintenance/check_structure.py](maintenance/check_structure.py) | Read-only ownership, active-link, relocation and evidence checks. |
+| [maintenance/check_work_locations.py](maintenance/check_work_locations.py) | Inspect the active PC checkouts and storage roots or check planned absolute destinations without writing files. |
 | [maintenance/stage_figure_library_cutover.py](maintenance/stage_figure_library_cutover.py) | Historical cutover. Verify the copied technical tree and stage its enrollment. |
 | [maintenance/rehearse_figure_library_cutover.py](maintenance/rehearse_figure_library_cutover.py) | Historical cutover. Rehearse activation with the staged enrollment. |
 | [maintenance/publish_figure_library_cutover.py](maintenance/publish_figure_library_cutover.py) | Historical cutover. Publish the verified library activation. |
@@ -141,6 +152,20 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [paper/shared/verify_nature_presentation.cjs](paper/shared/verify_nature_presentation.cjs) | Measure registered typography and stroke widths in the saved candidate SVGs and write a style report. Use `--apply` to update stroke widths in the candidate artwork. |
 | [paper/shared/working_copy.py](paper/shared/working_copy.py) | Prepare/reuse hash-verified editable frozen/draft SVGs, measure effective SVG properties and verify the scoped current state. |
 
+## Figure 3 command map
+
+Direct files under `paper/figure_03/` are grouped here by responsibility. Use the linked catalogue entries above and below for the full paths. Prefixes include all their variants.
+
+| Responsibility | File stems |
+|---|---|
+| Score inputs, classification and plots | `delay_score_inputs`, `classify_delay_vigor`, `build_delay_scores`, `render_delay_scores`, `delay_event_windows`, `delay_before_pairing_points` |
+| Training, testing and model comparisons | `delay_training_*`, `delay_test_comparison`, `early_test`, `learner_pilot`, `delay_pilot_comparison`, `delay_joint_replay`, `run_blup_comparison`, `build_blup_study` |
+| Measurement and evidence checks | `delay_continuous_*`, `delay_interpolated_*`, `delay_stillness*`, `delay_vigor_gap_check`, `delay_brief_bout_precision`, `delay_direct_methods` |
+| Trajectories and expression | `delay_trajectory_*`, `delay_temporal_details`, `delay_expression_*` |
+| Presentation, guides and validation | `build_main_draft`, `verify_main_draft`, `verify_reference_roles`, `build_study_guide`, `delay_study_*` |
+
+Separate scopes cover `trace3/`, `supplement/` and `reproduction/`. For individual dynamics read the [stage order](paper/figure_03/delay_dynamics/study.md) and [atlas template](paper/figure_03/delay_dynamics/atlas.html) before considering a new revision. Importing the package's common module changes process thread settings.
+
 ## Reviews
 
 | Command | Scope |
@@ -159,6 +184,7 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [workflows/metrics/verify_butterworth_bout_freeze.py](workflows/metrics/verify_butterworth_bout_freeze.py) | Replay the frozen 40 Hz bout detector and compare all reviewed excerpts against the saved evidence. |
 | [workflows/metrics/replay_guided_detector_review.py](workflows/metrics/replay_guided_detector_review.py) | Replay the guided detector study from its frozen inputs. Exploratory builders run in temporary storage. |
 | [workflows/metrics/compare_train_test_windows.py](workflows/metrics/compare_train_test_windows.py) | Compare Pre-Train with pooled late-Train/early-Test CS trials for every fish. |
+| [workflows/replay_mk801_historical.py](workflows/replay_mk801_historical.py) | Historical MK-801 replay against authenticated Parquets. |
 | [workflows/trace/audit_increasing_trace_protocol.py](workflows/trace/audit_increasing_trace_protocol.py) | Classify every incTrace protocol using only Cycle and Reinforcer event times. |
 | [workflows/trace/prepare_runs.py](workflows/trace/prepare_runs.py) | Prepare an all-fish fixed-trace pipeline config from the raw folder. |
 | [workflows/trace/reproduction/cohort_and_legacy_labels.py](workflows/trace/reproduction/cohort_and_legacy_labels.py) | Freeze the complete 3sTrace cohort and package provisional WIP labels. |
@@ -184,7 +210,7 @@ The dated audit is assessment evidence; this catalogue describes the current phy
 
 - Read-only checks include the [evidence dependency checker](reviews/evidence.py), [Figure 2 event-window audit](reviews/figure2_evidence.py), [Figure 2 cohort check](reviews/check_figure2_cohort_claim.py) and [Figure 3 exploratory early-Test replay](paper/figure_03/learner_pilot.py).
 - The [figure guide verifier](reviews/figure_shelf.py) checks guide members before including the guide in regenerated review pages.
-- The [fish membership export](reviews/fish_catalogue_memberships.py) and [workbook publisher](reviews/fish_catalogue_workbook.py) use roster evidence for catalogue membership.
+- The [fish membership export](reviews/fish_catalogue_memberships.py) and [workbook publisher](reviews/fish_catalogue_workbook.py) use roster evidence for catalogue membership. [Open the current fish catalog](<F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis/fish-experiment-memberships-20261224-v1/Historical experiment and fish inventory - paper memberships.xlsx>). The [current figure membership publisher](reviews/fish_catalogue_current_figures.py) reconciles the December 6 baseline with the selected figure rosters.
 - MK-801 workflows cover the [raw restart](workflows/run_mk801_raw_restart.py), [checkpoint resume](workflows/resume_mk801_raw_checkpoint.py), [direct rebuild from originals](workflows/run_mk801_direct_originals.py) and [queue reconciliation](workflows/reconcile_mk801_direct_originals.py).
 - [Ordered figure browser](reviews/ordered_library.py): guarded figure-page,
   catalogue, reading-snapshot and recovery publication through review_library.py.
@@ -206,6 +232,8 @@ The dated audit is assessment evidence; this catalogue describes the current phy
 - The [training control contrasts](paper/figure_03/delay_training_control_contrasts.py) recover the held-out control reference and each fish’s signed departure in log units alongside the original search ranks.
 - For Delay trajectories, see the [population description](paper/figure_03/delay_continuous_population.py), [individual control bands](paper/figure_03/delay_trajectory_bands.py), [control-day sensitivity](paper/figure_03/delay_trajectory_center_days.py), [pre-pairing screen](paper/figure_03/delay_before_pairing_points.py), [independent validation](paper/figure_03/delay_trajectory_validation.py), [method comparison](paper/figure_03/delay_trajectory_crosswalk.py) and [atlas publisher](paper/figure_03/delay_trajectory_atlas.py).
 - The Delay [movement analysis](paper/figure_03/delay_continuous_movement.py), [replay](paper/figure_03/delay_continuous_movement_audit.py) and [reader](paper/figure_03/delay_continuous_reader.py) cover vigor and immobility across cues. The [stillness analysis](paper/figure_03/delay_stillness.py) and [report](paper/figure_03/delay_stillness_reader.py) focus on tracked and moving frames.
+- Individual Delay dynamics uses [the package](paper/figure_03/delay_dynamics/__init__.py) and [stage receipts](paper/figure_03/delay_dynamics/common.py). Run the [extractor](paper/figure_03/delay_dynamics/extract.py), [bout diagnostics](paper/figure_03/delay_dynamics/support.py) and [disjoint calibration](paper/figure_03/delay_dynamics/calibration.py) before comparing [temporal models](paper/figure_03/delay_dynamics/models.py) with the [trajectory analysis](paper/figure_03/delay_dynamics/trajectory.py), [simulations](paper/figure_03/delay_dynamics/simulation.py) and [forecast tests](paper/figure_03/delay_dynamics/forecast.py).
+- The [matched comparison](paper/figure_03/delay_dynamics/comparison.py), [robustness checks](paper/figure_03/delay_dynamics/robustness.py) and [independent recalculation](paper/figure_03/delay_dynamics/audit.py) feed the [study publisher](paper/figure_03/delay_dynamics/atlas.py) and [reader](paper/figure_03/delay_dynamics/viewer.js). See the [study record](paper/figure_03/delay_dynamics/study.md) for run order. Use the [verification stage](paper/figure_03/delay_dynamics/verification.py) to exercise [browser checks](paper/figure_03/delay_dynamics/verify.cjs) and focused unit tests.
 - The [vigor curve fit](paper/figure_03/delay_interpolated_vigor.py), [gap check](paper/figure_03/delay_vigor_gap_check.py) and [individual curve reader](paper/figure_03/delay_interpolated_vigor_reader.py) cover interpolation within phases.
 - Figure 4 includes a [CS profile lineage check](paper/figure_04/exports/catch_lineage.py) and [CS block reconstruction](paper/figure_04/exports/reprocessed_blocks.py).
 - Figure 4's [reprocessed catch draft](paper/figure_04/exports/reprocessed_catches.py) uses the [December catch inputs](paper/figure_04/exports/catch_inputs.py) and [shock-overlap check](paper/figure_04/exports/catch_shock_overlap.py).

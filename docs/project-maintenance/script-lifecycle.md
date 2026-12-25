@@ -1,5 +1,55 @@
 # Script lifecycle
 
+## Command roles and readers
+
+Use the [catalogue](../../scripts/README.md) for individual links. This December 2026 classification covers the retained scripts, including browser, PowerShell and R tools. Apply the specific exceptions before the folder defaults. A role describes purpose. It grants no scientific approval, permission to replay a transaction or authority to retire files.
+
+| Scope under `scripts/` | Primary role | Exceptions and readers |
+|---|---|---|
+| Root Python files | Compatibility entry points | `finish_trace10_example.py` is historical reproduction. `render_trace10_example.py` supplies shared implementation to the scoped publisher. Keep both paths. |
+| `maintenance/` | Maintained commands | The stage, rehearse and publish figure-library cutover scripts are completed migration utilities. `storage_migration.py` is a guarded operation with separate phases. |
+| `workflows/` | Maintained commands | `reproduction/`, `replay_mk801_historical.py` and `macos/run_legacy_with_paths.py` support historical reproduction. `windows/common.ps1` and `windows/stages/` support the Windows entry points. Treat metric comparisons, pooling and detector studies in `metrics/` as study-specific, with `verify_*` as maintained checks. Preserve sealed restart identities. |
+| `reviews/` | Maintained commands | Shared implementation includes `delay_cases`, `figure2_evidence`, `figure_shelf`, `frozen_navigation`, `incremental`, `legacy_exports`, `ordered_library`, `panel_defaults` and `versions`. Historical reproduction includes `check_pc_union_links`, `pc_union_reader`, `reconstruct_pc_review`, `folder_routes` and `pc_browser_repair`. Preserve the publication hook and catalogue readers. |
+| All figure `reproduction/` directories | Supported historical reproduction | Includes helpers imported by other tools. Preserve the full chain even when a renderer's original output is historical. |
+| `paper/figure_01/` | Maintained scoped panel commands | Candidate ranking, comparison, runner-up review and panel H options are study-specific. Keep trace10 publication and the audit separate. The saved heatmap and trace loaders also serve Figure 2 recovery. |
+| `paper/figure_02/` | Study-specific producers and variants | Maintained operations include `check_provisional_freshness.py`, `assembly/build.py`, `trace10/finalize.py` and `trace10/publish_spacing.py`. `assembly/replay_event_windows.py` is reproduction. Panel G independent review and sensitivity have separate inputs from assembly. `trace3/analyze_figure2_trace3_matched.py` imports the historical log-median, phase and metric LME renderers. `trace3/build_figure2_trace3_panels.py` uses their bootstrap helper. |
+| `paper/figure_03/` | Study-specific producers, readers and checks | See the [responsibility map](../../scripts/README.md#figure-3-command-map). Shared implementation includes `delay_event_windows`, `delay_study_evidence`, `delay_study_profiles`, `render_delay_scores` and the dynamics package initializer, common code, models and viewer assets. |
+| `paper/figure_04/` | Study-specific producers and checks | `exports/catch_inputs.py`, `catch_lineage.py` and `catch_shock_overlap.py` supply shared implementation. The two model draft folders are historical reproduction on hold. |
+| `paper/shared/` | Maintained assembly, state, publication and browser commands | `trace3/` and `trace10/` are study-specific. Keep layout measurement and rendering separate from explicit application and publication. |
+
+No tool is designated a retirement candidate on import evidence alone. Unresolved readers block retirement. For a live lookup from the Analysis root substitute any repository-relative tool path below.
+
+```powershell
+.\.venv\Scripts\python.exe -B -m tests.test_command_dependencies scripts/paper/shared/working_copy.py
+.\.venv\Scripts\python.exe -B -m unittest tests.test_command_dependencies tests.test_command_organization
+```
+
+The [dependency checks](../../tests/test_command_dependencies.py) parse Python under scripts, src and tests without importing the producers. They resolve absolute and relative module imports, package children, nested imports and literal module or script loaders. The lookup also searches source filenames in both directions, including browser and platform files. Filename matches can be ambiguous. Computed names, injected paths, symbols exported by wildcards, implicit package initialization, external readers and historical bindings still require source and manifest inspection. In particular inspect the external verifier and `run_pilots` in the historical MK-801 replay and the isolated legacy learner loader.
+
+The scripts-only graph must remain acyclic. The wider graph includes deferred imports. Its explicit edge list bounds existing loops across presentation, Panel G inference, metrics/config export, intake/inventory and protected storage. Remove entries as each loop is broken. These edges identify dependencies, not observed startup failures.
+
+### Package review and extraction order
+
+Paths below are relative to `src/classical_conditioning/` unless stated. Before changing bound code, confirm the producing run has closed, preserve its original source, environment and manifest, and work in a new revision. Compare input identities, output values, missing observations, ordering and recorded provenance against the original before switching callers. No numerical equivalence is inferred from this static review.
+
+| Owner | First isolated change and evidence needed |
+|---|---|
+| `cli.py`, `intake.py`, `inventory.py` | Separate parser construction from dispatch while preserving aliases, help, defaults and exit codes. Extract raw-signature comparison from batch orchestration only after testing intake resume, source authentication and mismatch rejection in `test_intake.py`. |
+| `analysis/inference/learning_onset.py` | Keep eligibility, leave-one-fish-out calculations and table writing independently testable. Compare coverage and held-out predictions with `test_learning_onset.py` before separating the builder. Keep Panel G run/report imports scoped until the follow-up report and marginal paths are characterized. |
+| `analysis/movement_state.py`, `analysis/benchmarks/`, `analysis/review/` | Isolate smoothing sensitivity from report writing. Check detector settings, boundaries and missing frames with `test_movement_state.py`. Keep benchmarks separate from saved-statistics readers and metric workspace authentication. |
+| `config/`, `ingestion/`, `operations/` | Stream A owns experiment definitions and protocol validation. Keep timing and authentication at ingestion. Test config exports against their analysis readers before decoupling them. Keep batch paths, completion and recovery guards independent of scientific dispatch. |
+| `preprocessing/` and its benchmarks | The two `_extract_arrays` bodies in `candidate_metric_kernel.py` and `corrected_frame_preprocessing.py` match structurally. Preserve both import names and the corrected-frame adapter. Version both fingerprints in `pipeline.py` and `figures/population_heatmap.py` together to include any extracted helper alongside kernel and bout detector. Check reordered columns, missing columns, NaNs and dtype in `test_candidate_metrics.py`, `test_corrected_preprocessing.py` and `test_candidates_corrected_adapter.py`. Preserve historical metric identities. |
+| `figures/cohort_response.py`, `figures/figure_01/`, `figures/browser/` | Separate scaled profile calculation from trial, catch, block and event-aligned rendering. Compare axes, plotted values and legend bindings using `test_cohort_response_figures.py`. Keep legacy layout readers and browser command options compatible. |
+| `figures/presentation_edit.py`, `reviews/` and review assets | The edit path imports `scripts/paper/shared/working_copy.py:display_target`, which loads `build_legend_review.py` dynamically on the review path. Move scope selection and resolution into the package together. Keep the command wrapper and default state. Preserve edit scope, resolution session, scientific references, historical rejection, frozen exports and stale-read checks. Compare command source closure, then run `test_figure_presentation_edit.py`, `test_figure_efficiency.py` and `test_assembly_integrity.py`. Keep evidence graph and embedded download code independent of CLI imports. |
+
+### Bound study sources
+
+In `scripts/paper/figure_03/delay_dynamics/`, `common.py` sets OpenBLAS, MKL, OMP and NumExpr thread counts at import and resolves the root from the working directory. Use an isolated process. In a new revision configure the child before numerical imports. Replace wildcard imports from the base outward, retaining transitive exports until all readers switch. Common feeds calibration, extraction, support and models. Models feed comparison, trajectory, simulation and forecast. Comparison feeds robustness. Forecast feeds audit, then atlas and verification.
+
+`common.py:stage` copies declared sources and the lock and rechecks input hashes. `verification.py` reads previous stage sources and binds `tests/test_delay_dynamics.py` and `verify.cjs`. Its own source list names only verification beyond the common files. Include the transitive audit, forecast and models sources in a successor. Preserve the original unittest discovery command and the separate Node check against the published study HTML and digest. Ordinary Python discovery does not perform that browser exercise or the Figure 4 draft and shared layout browser checks.
+
+In Figure 4, `delay_model_draft/build_figure4_delay_model_draft.py` and `trace3_model_draft/build_figure4_3strace_model_draft.py` hard-code J: inputs and outputs. No supported replacement input identity was established here. Preserve the original builders and paired CJS checks. A successor needs verified retained atlas and data identities, explicit input and fresh output arguments, and comparison of the rendered draft and browser evidence. Drive-letter substitution alone cannot authenticate them.
+
 Keep supported tools in `scripts/`, their shared implementation in `src/` and
 tests in `tests/`. Keep exact frozen reproduction snapshots under their scoped
 frozen records. Superseded candidate code belongs on verified external storage
