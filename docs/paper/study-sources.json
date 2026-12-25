@@ -269,25 +269,27 @@
     },
     {
       "reference": "docs/paper/figures/figure-01/review.md",
-      "path": "figures/figure-01/assembly/studies/review-agenda.md",
+      "path": "repository-history/study-source-originals/source-migration-2026-10-23/payload/docs/paper/figures/figure-01/review.md",
       "sha256": "817e9d97acdaba1289efc8c77f69bf890472deb7cd2bd2a30d50c87aca3c2a65",
-      "role": "editable study source",
+      "role": "archived study source",
       "original": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/history/source-migration-2026-10-23/payload/docs/paper/figures/figure-01/review.md",
       "consumers": [
         "records/repository-history/2026-10-23-repository-output-review/repository-inventory.json",
         "records/repository-history/2026-10-17-organization-reconciliation/starting-state.json"
-      ]
+      ],
+      "root": "/Volumes/JOAQUIM/ClassicalConditioning-Archive"
     },
     {
       "reference": "docs/paper/figures/figure-02/review.md",
-      "path": "figures/figure-02/assembly/studies/review-agenda.md",
+      "path": "repository-history/study-source-originals/source-migration-2026-10-23/payload/docs/paper/figures/figure-02/review.md",
       "sha256": "19d0bbbc6327292ecf4e40c244bb5caddad330fb4a5e07a8546e1c9a29f2b7f6",
-      "role": "editable study source",
+      "role": "archived study source",
       "original": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/history/source-migration-2026-10-23/payload/docs/paper/figures/figure-02/review.md",
       "consumers": [
         "records/repository-history/2026-10-23-repository-output-review/repository-inventory.json",
         "records/repository-history/2026-10-17-organization-reconciliation/starting-state.json"
-      ]
+      ],
+      "root": "/Volumes/JOAQUIM/ClassicalConditioning-Archive"
     },
     {
       "reference": "docs/paper/figures/figure-03/review.md",
@@ -313,7 +315,7 @@
     },
     {
       "reference": "records/scientific-evidence/analyses/figure-02-g-independent/implementation-and-review-2026-10-15.md",
-      "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/comparisons/implementation-and-review-2026-10-15.md",
+      "path": "repository-history/study-source-originals/source-migration-2026-10-23/payload/records/scientific-evidence/analyses/figure-02-g-independent/implementation-and-review-2026-10-15.md",
       "sha256": "a5fc34bc112b3d89c362cafbf8134e2148065698618a22f36df18033491b3683",
       "role": "archived study source",
       "original": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/history/source-migration-2026-10-23/payload/records/scientific-evidence/analyses/figure-02-g-independent/implementation-and-review-2026-10-15.md",
@@ -332,11 +334,11 @@
         "docs/running-analysis/figure2-g-independent-review.md",
         "docs/paper/figures/figure-03/individual-fish-display.md"
       ],
-      "root": "F:/Analysis + Paper/ClassicalConditioning-Archive"
+      "root": "/Volumes/JOAQUIM/ClassicalConditioning-Archive"
     },
     {
       "reference": "records/scientific-evidence/analyses/figure-02-g-independent/review-2026-10-14.md",
-      "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/comparisons/review-2026-10-14.md",
+      "path": "repository-history/study-source-originals/source-migration-2026-10-23/payload/records/scientific-evidence/analyses/figure-02-g-independent/review-2026-10-14.md",
       "sha256": "fd1fbfee25a9baae05b1dd07d2f49423e7ef1c1927184365843a24ffb81e9eca",
       "role": "archived study source",
       "original": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/history/source-migration-2026-10-23/payload/records/scientific-evidence/analyses/figure-02-g-independent/review-2026-10-14.md",
@@ -347,7 +349,7 @@
         "records/repository-history/2026-10-17-organization-reconciliation/starting-state.json",
         "records/scientific-evidence/analyses/figure-02-g-independent/review-evidence-2026-10-14.json"
       ],
-      "root": "F:/Analysis + Paper/ClassicalConditioning-Archive"
+      "root": "/Volumes/JOAQUIM/ClassicalConditioning-Archive"
     },
     {
       "reference": "records/scientific-evidence/analyses/figure-02-g-independent/current-G-comparison-2026-10-15.md",
@@ -393,12 +395,13 @@
     {
       "reference": "shared/studies/fish-discarding-review/study.md",
       "path": "shared/studies/fish-discarding-review/study.md",
-      "sha256": "dfc6f6e6bdc62c066993792fa0e07fb31256a4d8b5766c75c3f600682e00f2cb",
+      "sha256": "1f5b3836a8b2e09b30ca99535d12a20fea1842071ddfdf6c8f35b159825380d2",
       "role": "editable fish-discarding decision worksheet",
       "consumers": [
         "docs/paper/decisions.md",
         "docs/paper/figures/review-library.json"
-      ]
+      ],
+      "root": "F:/Analysis + Paper/ClassicalConditioning Outputs"
     }
   ]
 }

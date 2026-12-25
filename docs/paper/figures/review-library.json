@@ -150,29 +150,29 @@
         {
           "id": "study-source-12",
           "title": "Review agenda",
-          "storage": "outputs",
-          "path": "figures/figure-02/assembly/studies/review-agenda.md",
+          "storage": "archive",
+          "path": "repository-history/study-source-originals/source-migration-2026-10-23/payload/docs/paper/figures/figure-02/review.md",
           "sha256": "19d0bbbc6327292ecf4e40c244bb5caddad330fb4a5e07a8546e1c9a29f2b7f6",
           "status": "Study source · discussion, not approval",
-          "description": "Canonical Markdown moved from docs/paper/figures/figure-02/review.md. Existing HTML guides retain their original paths."
+          "description": "Archived original of docs/paper/figures/figure-02/review.md. Read-only historical discussion."
         },
         {
           "id": "study-source-15",
           "title": "Implementation and review 2026 10 15",
           "storage": "archive",
-          "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/comparisons/implementation-and-review-2026-10-15.md",
+          "path": "repository-history/study-source-originals/source-migration-2026-10-23/payload/records/scientific-evidence/analyses/figure-02-g-independent/implementation-and-review-2026-10-15.md",
           "sha256": "a5fc34bc112b3d89c362cafbf8134e2148065698618a22f36df18033491b3683",
           "status": "Study source · discussion, not approval",
-          "description": "Canonical Markdown moved from records/scientific-evidence/analyses/figure-02-g-independent/implementation-and-review-2026-10-15.md. Existing HTML guides retain their original paths."
+          "description": "Archived original of records/scientific-evidence/analyses/figure-02-g-independent/implementation-and-review-2026-10-15.md. Read-only historical discussion."
         },
         {
           "id": "study-source-16",
           "title": "Review 2026 10 14",
           "storage": "archive",
-          "path": "figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/studies/comparisons/review-2026-10-14.md",
+          "path": "repository-history/study-source-originals/source-migration-2026-10-23/payload/records/scientific-evidence/analyses/figure-02-g-independent/review-2026-10-14.md",
           "sha256": "fd1fbfee25a9baae05b1dd07d2f49423e7ef1c1927184365843a24ffb81e9eca",
           "status": "Study source · discussion, not approval",
-          "description": "Canonical Markdown moved from records/scientific-evidence/analyses/figure-02-g-independent/review-2026-10-14.md. Existing HTML guides retain their original paths."
+          "description": "Archived original of records/scientific-evidence/analyses/figure-02-g-independent/review-2026-10-14.md. Read-only historical discussion."
         },
         {
           "id": "figure2-g-saved-statistical-audit",
@@ -262,7 +262,7 @@
           "id": "i-render",
           "title": "10sTrace C/F/I assembly draft",
           "storage": "outputs",
-          "path": "figures/figure-02/panels-c-f-i/versions/figure-02-10strace-20261020/final-spacing/figure2.html",
+          "path": "Shared Studies/cross-figure-reviews/authority-reconciliation-20261025/history/figure-02/review.html",
           "status": "Unfrozen scientific draft",
           "description": "Includes I and the other panels; final-spacing is a layout name, not scientific acceptance.",
           "sha256": "0ef0f279fb65952eba368d36fcc2de07b978ecd8ee712fa38c13e18ec04c60a8"
@@ -658,11 +658,11 @@
         {
           "id": "study-source-11",
           "title": "Review agenda",
-          "storage": "outputs",
-          "path": "figures/figure-01/assembly/studies/review-agenda.md",
+          "storage": "archive",
+          "path": "repository-history/study-source-originals/source-migration-2026-10-23/payload/docs/paper/figures/figure-01/review.md",
           "sha256": "817e9d97acdaba1289efc8c77f69bf890472deb7cd2bd2a30d50c87aca3c2a65",
           "status": "Study source · discussion, not approval",
-          "description": "Canonical Markdown moved from docs/paper/figures/figure-01/review.md. Existing HTML guides retain their original paths."
+          "description": "Archived original of docs/paper/figures/figure-01/review.md. Read-only historical discussion."
         },
         {
           "id": "figure2-ghi-audit-manuscript",
@@ -678,18 +678,18 @@
           "title": "Fish discarding — editable combined rule table",
           "storage": "outputs",
           "path": "shared/studies/fish-discarding-review/study.md",
-          "sha256": "dfc6f6e6bdc62c066993792fa0e07fb31256a4d8b5766c75c3f600682e00f2cb",
-          "status": "Author decision worksheet; rule review pending",
-          "description": "27 combined source-linked rows, AI recommendations and author input. Every-fish last-US checks and visual review are required; no numerical policy or exclusions approved."
+          "sha256": "1f5b3836a8b2e09b30ca99535d12a20fea1842071ddfdf6c8f35b159825380d2",
+          "status": "Author decisions through row 16 · model review deferred from row 17",
+          "description": "Fish review and analysis eligibility, with dated US timing decisions, open coverage questions and deferred model choices. Edit the author column here."
         },
         {
           "id": "fish-discarding-reading",
           "title": "Fish discarding — reading companion",
           "storage": "outputs",
           "path": "shared/studies/fish-discarding-review/study.html",
-          "sha256": "6ed4ee37d5738c122f273508227064fc4093b59ab0771e2685590ac95e5d4791",
-          "status": "Author decision worksheet; rule review pending",
-          "description": "27 combined source-linked rows, AI recommendations and author input. Every-fish last-US checks and visual review are required; no numerical policy or exclusions approved."
+          "sha256": "c3af123df69d5533bd724c066d2155b779ec1a0e2323c6402ed156af821f6808",
+          "status": "Author decisions through row 16 · model review deferred from row 17",
+          "description": "Fish review and analysis eligibility, with dated US timing decisions, open coverage questions and deferred model choices. Read the decisions beside the historical rules."
         }
       ]
     }

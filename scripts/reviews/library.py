@@ -20,7 +20,7 @@ import os
 from pathlib import Path
 import re
 import tempfile
-from urllib.parse import quote
+from urllib.parse import quote, unquote, urlsplit
 from classical_conditioning.external_artifacts import relocated_external_directory
 from scripts.reviews.figure_shelf import OUTPUTS, browser_path
 
@@ -329,9 +329,70 @@ def reconcile_request(request_path, output_root, archive_root):
         classification_sha256=request['classification_sha256'])
 
 
+def markdown_links(path):
+    """Check local inline links in the Workspace indexes, including reading anchors."""
+    issues, anchors, count = [], {}, 0
+    try:
+        content = path.read_text(encoding="utf-8")
+    except OSError as error:
+        return {"links": 0, "issues": [str(error)]}
+    for angle, bare in re.findall(r"\]\((?:<([^>]+)>|([^\s)]+))\)", content):
+        href = angle or bare
+        url = urlsplit(href)
+        if url.scheme or url.netloc:
+            continue
+        count += 1
+        target = path.parent / unquote(url.path) if url.path else path
+        if not target.is_file():
+            issues.append("Missing target: " + href)
+        elif url.fragment.startswith("reading-"):
+            if target not in anchors:
+                anchors[target] = set(re.findall(
+                    r"""\bid=["'](reading-[^"']+)["']""", target.read_text(encoding="utf-8")))
+            if url.fragment not in anchors[target]:
+                issues.append("Missing reading anchor: " + href)
+    if not count:
+        issues.append("No local links in " + str(path))
+    return {"links": count, "issues": issues}
+
+
+def audit_navigation(catalogue, repo, outputs, archive):
+    """Read-only route diagnostics, independent of the full publication inventory check."""
+    from classical_conditioning.external_artifacts import (
+        ResolutionSession, check_study_sources, resolve_artifact,
+    )
+    from scripts.reviews.browser_links import check_links
+
+    direct = dict(catalogue)
+    direct.pop("version_browser", None)
+    workspace = relocated_external_directory(outputs, repo=repo)
+    local = check(direct, repo, outputs, archive)
+    local["issues"].extend(check_study_sources(repo))
+    studies = {"checked": [], "issues": []}
+    registry = json.loads((repo / "docs/paper/study-sources.json").read_bytes())
+    with ResolutionSession():
+        for entry in registry["entries"]:
+            ref = entry["reference"]
+            try:
+                source = resolve_artifact(ref, repo=repo)
+                observed = digest(source.read_bytes())
+                if observed != entry["sha256"]:
+                    raise ValueError("Unexpected manuscript identity")
+                studies["checked"].append(dict(reference=ref, path=str(source), sha256=observed))
+            except (OSError, ValueError) as error:
+                studies["issues"].append(f"{ref}: {error}")
+        targets = check(direct, repo, outputs, archive, external=True)
+    reports = {"local": local, "studies": studies, "targets": targets,
+               "README.md": markdown_links(workspace / "README.md"),
+               "REVIEW-LIBRARY.md": markdown_links(workspace / "REVIEW-LIBRARY.md"),
+               "viewers": check_links(workspace)}
+    issues = [f"{name}: {issue}" for name, result in reports.items() for issue in result["issues"]]
+    return dict(reports, issues=issues)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["check", "build", "reconcile"])
+    parser.add_argument("command", choices=["check", "build", "reconcile", "audit-navigation"])
     parser.add_argument("--request", type=Path, help="Reviewed reconciliation request JSON")
     parser.add_argument("--catalogue", type=Path, default=CATALOGUE)
     parser.add_argument("--output-root", type=Path, default=OUTPUTS)
@@ -346,7 +407,11 @@ def main():
         parser.error('reconcile requires --request, which applies only to reconcile')
     if args.pages_only and (args.command != 'build' or args.changed or args.scope or args.request):
         parser.error('--pages-only applies to build without other update arguments')
-    if args.pages_only:
+    if args.command == "audit-navigation":
+        if args.changed or args.scope:
+            parser.error("audit-navigation checks all routes")
+        result = audit_navigation(catalogue, ROOT, args.output_root, args.archive_root)
+    elif args.pages_only:
         from scripts.reviews.incremental import republish_pages
         result=republish_pages(args.output_root, args.archive_root, ROOT)
     elif args.command == 'reconcile':

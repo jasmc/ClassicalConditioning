@@ -39,6 +39,37 @@ class ReadingLibrary(unittest.TestCase):
         self.assertEqual(library.check(self.catalogue, self.repo, self.outputs, self.archive)["issues"], [])
         self.assertTrue(library.check(self.catalogue, self.repo, self.outputs, self.archive, external=True)["issues"])
 
+    def test_workspace_links_resolve_encoded_paths_and_check_reading_bookmarks(self):
+        index = self.outputs / "REVIEW-LIBRARY.md"
+        (self.outputs.parent / "Start Here.html").write_text('<section id="reading-good"></section>')
+        index.write_text("[ok](<../Start Here.html#reading-good>)\n"
+                         "[stale](../Start%20Here.html#reading-old)\n"
+                         "[lost](missing.html)\n[web](https://example.org)")
+        self.assertEqual(library.markdown_links(index), {
+            "links": 3, "issues": ["Missing reading anchor: ../Start%20Here.html#reading-old",
+                                     "Missing target: missing.html"]})
+
+    def test_navigation_audit_distinguishes_archived_source_from_stale_reader(self):
+        folder = self.repo / "docs/paper"
+        folder.mkdir(parents=True)
+        original = self.archive / "original.md"
+        original.write_text("Exact discussion")
+        entry = dict(reference="notes.md", path=original.name, sha256=library.digest(original.read_bytes()))
+        (folder / "study-sources.json").write_text(json.dumps(
+            dict(root=str(self.archive), entries=[entry])))
+        for name in ("README.md", "REVIEW-LIBRARY.md"):
+            (self.outputs / name).write_text("[review](review.html)")
+        (self.outputs / "review.html").write_text("Other version")
+        with patch("scripts.reviews.browser_links.check_links", return_value={"issues": []}):
+            report = library.audit_navigation(self.catalogue, self.repo, self.outputs, self.archive)
+            self.assertEqual(report["local"]["issues"], [])
+            self.assertEqual(report["studies"]["checked"][0]["path"], str(original))
+            self.assertEqual(len(report["issues"]), 1)
+            self.assertIn("Reading target changed", report["issues"][0])
+            original.write_text("Wrong version")
+            report = library.audit_navigation(self.catalogue, self.repo, self.outputs, self.archive)
+            self.assertIn("SHA-256 mismatch", report["studies"]["issues"][0])
+
     def test_bad_inventory_path_is_reported_without_hiding_other_missing_sources(self):
         self.catalogue['version_browser'] = 1
         folder = self.outputs / 'review-library'
