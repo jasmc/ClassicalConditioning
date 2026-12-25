@@ -22,6 +22,21 @@ The cleanup must preserve the distinction between scientific approval, implement
 
 ## 2. Parallel agent organization
 
+### Continuing ownership after the 25 December handoff
+
+The eight links below preserve the original assignments. For current work use this table and the [implementation index](IMPLEMENTATION_STEP_INDEX.md#plan-20-follow-up). Only the coordinator writes the shared Git index and coordinates decisions with Joaquim. Retiring a chat changes no file, hold, scientific decision or publication authority.
+
+| Continuing owner | Responsibility and conditions for closure |
+|---|---|
+| Coordinator · B and C | Preserve the launch snapshot and both Delay generations. Reconcile concurrent Figure 2, Plan 07 and storage changes with their owners before staging. Keep scientific decisions, Methods, roster evidence and the single editable worksheet distinct. Recheck guide links, hook launch assumptions and catalogue scope after integration. |
+| A · scientific correctness | Reconcile the puromycin B processing and intake records with actual execution and the last usable checkpoint. Keep the source lock until resume requirements are resolved. Review the isolated dose fix against every consumer and historical result before integration. Keep pilot C, eligibility, exclusions and adoption separate. |
+| D · navigation, including G preview dependencies | Preserve the original links and hashes. Joaquim deferred the five Figure 2 HTML gaps while the [figure chat](codex://threads/01a2a2ce-e3b8-7c43-a7c3-5cf514cf3206) works. Revisit only after coordination. Check the Workspace README and Markdown routes, the two-link landing section, the 54-fish originals and the missing 10-second Trace render evidence. Respect the separate 56-fish retirement. Require verified replacements, publication controls and viewer checks before any publication. |
+| F · architecture, E environment and H compatibility | Keep both Python environments and their locked dependencies. Before claiming live equivalence, check interpreter differences, PowerShell policy, real acquisition selection and catalogue generation without fixture substitutions. Test historical learners and preprocessing parity with the required optional dependencies. Preserve readers while addressing import cycles, metric fingerprints, presentation helpers, Delay snapshots and historical Figure 4 routes. |
+| Coordinator · G and H retention | Keep local caches, empty logs, both preview trees, MK-801 staging inputs, workbooks, discrepancies, manual and historical material under their recorded holds. Reconcile overlapping decisions with the latest inventory. Recheck writers, readers, recovery and author disposition before any physical cleanup. Preserve failed checks, archive indexes and legacy sources. |
+| [Main](codex://threads/01a2a981-93f1-7721-87f6-1a20b7a876e9) · external storage | Main owns Batch 5, earlier storage holds, duplicate trials and historical reader changes. Coordinate with D on provenance of missing paths and recovery candidates. Keep linked files immutable. Obtain the final disposition and rerun external checks against stable publication controls before closing Plan 20. |
+
+Bring choices affecting scientific use, live runs, deletion, shared publication or conflicting author instructions directly to Joaquim. Keep independent checks moving while those choices are pending.
+
 ### Dedicated chats
 
 | Chat | Responsibility | Priority | Suggested lead |
@@ -569,14 +584,14 @@ No stream must wait for an unrelated stream to finish.
 
 | Shared resource | Writer |
 |---|---|
-| Git index and commits | B under coordinator supervision |
+| Git index and commits | Coordinator |
 | Scientific definitions | A |
-| Scientific decision register and root guides | C after A review |
+| Scientific decision register and root guides | Coordinator after A review and author decision where required |
 | Study registry and review catalogue | D |
-| Python environment and supported configuration | E |
+| Python environment and supported configuration | F |
 | Shared code structure and script catalogue | F |
-| Repository-local removal batches | G after authorization |
-| Historical recovery controls | H in coordination with external storage owner |
+| Repository-local removal batches | Coordinator after author authorization |
+| Historical recovery controls | Main for external storage, coordinator for repository records |
 | Implementation index and overall progress | Coordinator |
 
 When a file spans multiple responsibilities, the designated writer integrates reviewed contributions from the other streams.

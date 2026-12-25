@@ -14,6 +14,84 @@ def module(path):
     return '.'.join(path.with_suffix('').parts).removesuffix('.__init__')
 
 
+def import_nodes(node, bindings):
+    """Track direct import aliases in source order without leaking function locals."""
+    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)):
+        bindings = bindings.copy()
+    if isinstance(node, ast.arg):
+        bindings[node.arg] = ''
+    elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
+        bindings[node.id] = ''
+    elif isinstance(node, (ast.Import, ast.ImportFrom)):
+        for alias in node.names:
+            if isinstance(node, ast.Import):
+                root = alias.name.split('.')[0]
+                bindings[alias.asname or root] = alias.name if alias.asname else root
+            else:
+                bindings[alias.asname or alias.name] = (
+                    '' if node.level else f'{node.module}.{alias.name}')
+        yield node, None
+    elif isinstance(node, ast.Call):
+        func = node.func
+        attrs = []
+        while isinstance(func, ast.Attribute):
+            attrs.append(func.attr)
+            func = func.value
+        if isinstance(func, ast.Name):
+            name = '.'.join([bindings.get(func.id, func.id), *reversed(attrs)])
+            if name in ('importlib.import_module', 'importlib.util.spec_from_file_location',
+                        'builtins.__import__', 'import_module', 'spec_from_file_location', '__import__'):
+                yield node, name.split('.')[-1]
+    for child in ast.iter_child_nodes(node):
+        yield from import_nodes(child, bindings)
+
+
+def argument(call, position, keyword):
+    if len(call.args) > position:
+        return call.args[position]
+    return next((kw.value for kw in call.keywords if kw.arg == keyword), None)
+
+
+def dynamic_module(call, loader, package):
+    if loader == 'spec_from_file_location':
+        path = argument(call, 1, 'location')
+        parts = []
+        while isinstance(path, ast.BinOp) and isinstance(path.op, ast.Div):
+            if not isinstance(path.right, ast.Constant) or not isinstance(path.right.value, str):
+                return
+            parts.append(path.right.value)
+            path = path.left
+        if isinstance(path, ast.Call) and isinstance(path.func, ast.Name) and path.func.id == 'Path':
+            for part in reversed(path.args):
+                if not isinstance(part, ast.Constant) or not isinstance(part.value, str):
+                    return
+                parts.append(part.value)
+        elif isinstance(path, ast.Constant) and isinstance(path.value, str):
+            parts.append(path.value)
+        relative = '/'.join(reversed(parts)).replace('\\', '/')
+        if relative.endswith('.py') and relative.startswith(('scripts/', 'src/classical_conditioning/')):
+            return module(Path(relative.removeprefix('src/')))
+        return
+
+    name = argument(call, 0, 'name')
+    if not isinstance(name, ast.Constant) or not isinstance(name.value, str):
+        return
+    if loader == '__import__':
+        level = argument(call, 4, 'level')
+        if level is None:
+            return name.value
+        if isinstance(level, ast.Constant) and isinstance(level.value, int) and level.value >= 0:
+            return resolve_name('.' * level.value + name.value, package)
+        return
+    if not name.value.startswith('.'):
+        return name.value
+    anchor = argument(call, 1, 'package')
+    if isinstance(anchor, ast.Constant) and isinstance(anchor.value, str):
+        return resolve_name(name.value, anchor.value)
+    if isinstance(anchor, ast.Name) and anchor.id == '__package__':
+        return resolve_name(name.value, package)
+
+
 def imports(tree, package, known, namespaces=()):
     """Include nested imports and literal dynamic imports. Ignore external packages."""
     def local(name):
@@ -22,7 +100,7 @@ def imports(tree, package, known, namespaces=()):
                 raise ValueError(f'{package}: unresolved local module {name}')
             yield name
 
-    for node in ast.walk(tree):
+    for node, loader in import_nodes(tree, {}):
         if isinstance(node, ast.Import):
             for alias in node.names:
                 yield from local(alias.name)
@@ -34,20 +112,10 @@ def imports(tree, package, known, namespaces=()):
                 if child in known or base in namespaces or base == 'scripts' or (
                         base.startswith('scripts.') and not node.module):
                     yield from local(child)
-        elif isinstance(node, ast.Call) and node.args:
-            fun = getattr(node.func, 'attr', getattr(node.func, 'id', ''))
-            arg = node.args[0]
-            if fun in ('import_module', '__import__'):
-                if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
-                    anchor = package
-                    if len(node.args) > 1 and isinstance(node.args[1], ast.Constant):
-                        anchor = node.args[1].value
-                    yield from local(resolve_name(arg.value, anchor))
-            elif fun == 'spec_from_file_location' and len(node.args) > 1:
-                for part in ast.walk(node.args[1]):
-                    if isinstance(part, ast.Constant) and isinstance(part.value, str):
-                        if part.value.startswith('scripts/') and part.value.endswith('.py'):
-                            yield from local(module(Path(part.value)))
+        else:
+            target = dynamic_module(node, loader, package)
+            if target:
+                yield from local(target)
 
 
 @lru_cache(maxsize=1)
@@ -108,6 +176,51 @@ def cyclic_edges(graph):
 
 
 class DependencyChecks(unittest.TestCase):
+    def test_aliased_dynamic_loaders_resolve_literal_arguments(self):
+        tree = ast.parse("""
+import importlib as lib
+from importlib import import_module as load
+from importlib.util import spec_from_file_location as spec
+from builtins import __import__ as builtin
+lib.import_module(name='scripts.one')
+load(package='scripts.other', name='.two')
+load('..three', package=__package__)
+builtin(name='four', globals=globals(), level=1)
+spec(name='five', location=ROOT / 'scripts' / 'five.py')
+def nested():
+    import importlib.util as tools
+    tools.spec_from_file_location('six', location=Path('src/classical_conditioning/six.py'))
+""")
+        expected = ['scripts.one', 'scripts.other.two', 'scripts.three', 'scripts.here.four',
+                    'scripts.five', 'classical_conditioning.six']
+        self.assertEqual(list(imports(tree, 'scripts.here', set(expected))), expected)
+
+    def test_unrelated_and_unresolved_loader_calls_do_not_invent_edges(self):
+        tree = ast.parse("""
+from importlib import import_module as load
+load(name=runtime_name)
+load('.unknown', package=runtime_package)
+load('outside.module')
+client.import_module('scripts.unrelated')
+def shadow(load):
+    load('scripts.shadowed')
+def other():
+    from another import import_module as load
+    load('scripts.unrelated')
+load(name='scripts.real')
+""")
+        self.assertEqual(list(imports(tree, 'scripts.here', {'scripts.real'})), ['scripts.real'])
+
+    def test_aliased_loader_reports_missing_modules_and_cycles(self):
+        names = {'scripts.a', 'scripts.b'}
+        prefix = 'from importlib import import_module as load\n'
+        with self.assertRaisesRegex(ValueError, 'scripts.missing'):
+            list(imports(ast.parse(prefix + "load(name='.missing', package=__package__)"), 'scripts', names))
+        graph = {name: set(imports(ast.parse(prefix + call), 'scripts', names))
+                 for name, call in [('scripts.a', "load(name='.b', package=__package__)"),
+                                    ('scripts.b', "load(name='scripts.a')")]}
+        self.assertEqual(set(cyclic_edges(graph)), {('scripts.a', 'scripts.b'), ('scripts.b', 'scripts.a')})
+
     def test_delay_dynamics_dependencies_are_visible_without_importing_stages(self):
         folder = Path('scripts/paper/figure_03/delay_dynamics')
         _, graph = inventory()
@@ -176,9 +289,11 @@ importlib.util.spec_from_file_location('b', ROOT / 'scripts/a/b.py')
 
     def test_catalogue_includes_non_python_tools(self):
         body = (ROOT / 'scripts/README.md').read_text(encoding='utf-8')
-        for path in inventory()[0]:
-            if path.parts[0] == 'scripts':
-                self.assertIn('](' + path.relative_to('scripts').as_posix() + ')', body, str(path))
+        missing = sorted(
+            path.as_posix() for path in inventory()[0]
+            if path.parts[0] == 'scripts' and f"]({path.relative_to('scripts').as_posix()})" not in body
+        )
+        self.assertFalse(missing, 'Missing links in scripts/README.md\n' + '\n'.join(missing))
 
 
 if __name__ == '__main__':
