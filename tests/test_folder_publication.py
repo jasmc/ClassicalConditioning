@@ -21,7 +21,9 @@ class FolderPublicationTests(unittest.TestCase):
             with patch.object(routes, 'relocated_external_directory', side_effect=lambda path: path):
                 page = routes.annotate(b'<nav></nav>', home)
                 self.assertNotIn(b'Folder tree', page)
-                self.assertIn(b'Delay inventory study', page)
+                self.assertNotIn(b'Delay inventory', page)
+                self.assertNotIn(b'delay-inventory-', page)
+                self.assertIn(b'historical 54-fish preview', page)
                 self.assertEqual(routes.annotate(page, home), page)
 
     def test_startup_routes_scientific_work_to_evidence_checklist(self):

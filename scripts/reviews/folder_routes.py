@@ -24,7 +24,6 @@ D_FILES = ('block-values.csv', 'figure2-delay-D-preview.svg', 'figure2-delay-D-p
 ROUTES = (
     ('Figure 1 F–H · historical one-second freeze', FIGURES / 'figure-01/panels-f-g-h/versions/figure-01-fgh-historical-one-second-managua-freeze-2026-10-13/selected-original.svg'),
     ('Figure 2 D · historical 54-fish preview', D54 / 'figure2-delay-D-preview.svg'),
-    ('Delay inventory study and editable source', Path('ClassicalConditioning Outputs/shared/studies/delay-inventory-publication-20261206-v1/study.html')),
 )
 
 
