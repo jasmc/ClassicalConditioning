@@ -600,24 +600,6 @@
           "sha256": "9d972b1eac4d54c53b63fc008d7d0d1a43508c2e901a3ce9b2d80361044e60ea",
           "status": "Canonical editable study source; discussion is not approval",
           "description": "Markdown source beside the shared G/H/I statistical audit HTML. Existing G, H and I guides and notebook origins remain unchanged."
-        },
-        {
-          "id": "fish-discarding-worksheet",
-          "title": "Fish discarding — editable combined rule table",
-          "storage": "outputs",
-          "path": "shared/studies/fish-discarding-review/study.md",
-          "sha256": "1f5b3836a8b2e09b30ca99535d12a20fea1842071ddfdf6c8f35b159825380d2",
-          "status": "Author decisions through row 16 · model review deferred from row 17",
-          "description": "Fish review and analysis eligibility, with dated US timing decisions, open coverage questions and deferred model choices. Edit the author column here."
-        },
-        {
-          "id": "fish-discarding-reading",
-          "title": "Fish discarding — reading companion",
-          "storage": "outputs",
-          "path": "shared/studies/fish-discarding-review/study.html",
-          "sha256": "c3af123df69d5533bd724c066d2155b779ec1a0e2323c6402ed156af821f6808",
-          "status": "Author decisions through row 16 · model review deferred from row 17",
-          "description": "Fish review and analysis eligibility, with dated US timing decisions, open coverage questions and deferred model choices. Read the decisions beside the historical rules."
         }
       ]
     }

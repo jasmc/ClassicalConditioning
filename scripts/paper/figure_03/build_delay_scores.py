@@ -16,7 +16,7 @@ import numpy as np
 
 import pandas as pd
 
-from classical_conditioning.figures.preview import write_preview
+from scripts.paper.shared.frozen_style import write_preview
 from classical_conditioning.figures.baseline_robust import NORMAL_MAD, RECIPE, normalize_baseline_rows
 from scripts.paper.figure_03 import delay_score_inputs, render_delay_scores
 
@@ -342,7 +342,7 @@ def build_bundle(output, work, shard, canonical):
         (work / "figure3.svg").read_bytes(), legend_text(trials, meta["legend_definition"]), output,
         inputs=[binding(meta["manifest_path"]), meta["canonical_manifest"], meta["canonical_trial_ledger"],
                 meta["delay_shard_manifest"], meta["delay_exact_replay"]],
-        sources=sources,
+        sources=sources, style_reference="3",
         command="python -m scripts.paper.figure_03.build_delay_scores <new-external-path> --delay-shard <shard> --canonical <union-ledger>",
         parameters={"examples": examples, "selection": "descriptive candidate"})
     manifest = json.loads(manifest_path.read_bytes())

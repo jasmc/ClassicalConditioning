@@ -95,6 +95,8 @@ requirements are in the active learner plan.
 
 ## Deferred discarding questions (rows 17–22)
 
+See [worksheet rows 17–22](<../../Paper Figures/Workspace/Shared Studies/studies/fish-discarding-review/study.html#rule-17>) alongside the comparison questions below. [Plan 02](02_DISCARDING_AND_COHORT_IMPLEMENTATION.md#fish-decision-worksheet) links to the editable source.
+
 Resume these questions after reviewing LME, GAMM, response families and the
 simpler fish-level alternatives. Start each candidate with the approved
 cohort for its declared scope. Apply row 16 using the actual model inputs and

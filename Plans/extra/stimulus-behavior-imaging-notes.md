@@ -26,7 +26,7 @@ The author clarified that this table describes CS and US presentation rules. The
 - Consider the median. Try `log(raw_vigor)` before any scaling, then subtract `median(log(raw_vigor_baseline))`. Compare this proposed `log_median` under [Plan 06](../06_ANALYSIS_AND_STATISTICS.md#candidate-vigor-normalization-and-two-epoch-model).
 - Review discarding fish. Consider the viability test and response to a long US. Reconcile this with [Plan 02](../02_DISCARDING_AND_COHORT_IMPLEMENTATION.md#author-requested-consolidation-before-later-review).
 - After reviewing `3_`, try the NaN-fraction threshold in `4_` (`nan_discard`). Identify the intended revision and parameter under [Plan 01](../01_PAPER_INPUT_VALIDATION_AND_REPRODUCIBILITY.md#paper-scale-evidence).
-- How might Gemini find patterns in raw data? See [Plan 19](../19_AI_SCIENTIFIC_WORKFLOW.md#gemini-raw-data-exploration-question).
+- How might Gemini find patterns in raw data? See [Plan 19](../../records/scientific-evidence/audits/2026-12-13-workflow.md#gemini-raw-data-exploration-question).
 
 ## Imaging
 
@@ -40,15 +40,7 @@ Follow up in the [imaging backlog](../backlog/11_BEHAVIOR_IMAGING_INTEGRATION.md
 
 ## Alternative Figure 1 layout
 
-The author wants to keep this layout as an option and leave LTM / MK-801 placement open. The sketch includes a “works at the population level” annotation on the block view pending verification of the contributing data and comparison. [Plan 07](../07_FIGURE_BUILD_TOOLS.md#alternative-figure-1-layout)
-
-| Row | Left | Middle | Right |
-|---|---|---|---|
-| Setup and protocol | ✓ Setup with fish | | Protocol. Refer to the supplementary figure and say “approx. times”. |
-| Example fish | Possible tail angle for a Delay example | Vigor | Heatmaps for Delay and Control example fish |
-| Population and LTM | Normalized vigor per five-trial block for Delay and Control. Arrow from “pooled data heatmaps” below. | Possible normalized vigor per trial to show when learning is established | LTM / MK-801. “Move to another figure or leave it.” |
-
-“LTM / MK 801” also appears in the lower right.
+The [joint Figure 1 and 2 proposal in Plan 07](../07_FIGURE_BUILD_TOOLS.md#alternative-figure-1-layout) incorporates the three-row sketch. In the original, an arrow links “pooled data heatmaps” to the block view. The lower-right LTM / MK-801 note reads “Move to another figure or leave it.”
 
 ## Statistical modeling
 
@@ -71,4 +63,4 @@ Follow up in [Plan 06](../06_ANALYSIS_AND_STATISTICS.md#candidate-vigor-normaliz
 ## Admin and technology
 
 - [ ] **Priority reminder.** Review previous artifacts and identify cleanup candidates. Start with the [output retention plan](output-retention.md) and bring proposed dispositions to the author by group.
-- [ ] Clarify whether API credits are needed and available. [Plan 19](../19_AI_SCIENTIFIC_WORKFLOW.md#gemini-raw-data-exploration-question) tracks the Gemini question. The intended API service remains open.
+- [ ] Clarify whether API credits are needed and available. [Plan 19](../../records/scientific-evidence/audits/2026-12-13-workflow.md#gemini-raw-data-exploration-question) tracks the Gemini question. The intended API service remains open.

@@ -61,7 +61,24 @@ Where a selected Figure 1 fish also contributes an individually identifiable poi
 
 ### Alternative Figure 1 layout
 
-Keep the [author’s three-row sketch](extra/stimulus-behavior-imaging-notes.md#alternative-figure-1-layout) as a layout option. The first row pairs the setup with fish and a protocol schematic labeled with approximate times and a reference to the full supplementary schedule. The second row pairs a possible Delay tail-angle trace and vigor trace with individual Delay and Control heatmaps. The third row considers Delay and Control population normalized vigor per five-trial block and a per-trial view for when learning is established. Consider where the suggested pooled heatmaps fit. The author left LTM / MK-801 placement open, including the option of a separate figure.
+**Delay in Figure 1, Trace in Figure 2 · proposed 26 December 2026.** Keep both figures together here as one study option. The [current pair](../docs/paper/figures/README.md) separates individual examples from population evidence. This alternative first asks whether pairing produces suppression in a familiar Delay paradigm, then asks whether larvae can associate events across a stimulus-free gap. Keep the existing selections unchanged.
+
+**Figure 1 — Can the assay demonstrate conditioned suppression?** Use Delay and its unpaired controls throughout. Move all Trace timing and examples to Figure 2. Adapt the author’s three-row sketch as follows.
+
+| Row | What the reader sees |
+|---|---|
+| Setup and protocol | Fish and illumination, Delay and unpaired timing, session phases. Label times as approximate and refer to the full supplementary schedule. |
+| Individual behavior | A Delay fish’s tail angle and raw vigor from the same trials, alongside Delay and control heatmaps. Select a Delay example for the close-up. |
+| Population evidence | Delay and control vigor across trials and in five-trial blocks. Compare pooled heatmaps with the block view for space. The sketch’s “works at the population level” is a question to verify. Reserve the last position for an optional validation panel. |
+
+**Figure 2 — Does conditioning extend across a gap?** Show fixed 3 s and 10 s Trace only, each with its unpaired comparison. Lead with the timing diagrams and a 3 s example. Align population heatmaps, trial trajectories and block summaries across gaps. Mark cue offset and expected US time explicitly. Keep the 10 s result and uncertainty visible. Separate within-assay tests cannot establish a difference between gaps or a maximum learnable interval. Account for shared controls, reinforcement schedules and different response windows in any direct comparison.
+
+**What to compare.** Start with the two behavioral figures. Then try one additional Delay panel in Figure 1 if it strengthens the assay validation without delaying the Trace question. Keep scales and panel order comparable across figures. Use [Plan 09](09_SUPPLEMENTARY_FIGURES.md) for the full schedule, extra examples, supporting controls and sensitivity analyses. If the split makes comparison harder or the opening becomes a pharmacology story, retain the current pair.
+
+**Open choices from earlier notes.** The [HDD notes](<file:///D:/Notes%20for%20paper.docx>) and [manuscript notes](../../Manuscript/Helpers/notes.tex) allowed Trace in the Figure 1 schematic, disagreed on retaining pooled heatmaps, favored long-term memory (LTM) last in Figure 1 or separately, and suggested the NMDAR experiment in Figure 2. The [handwritten sketch](extra/stimulus-behavior-imaging-notes.md#alternative-figure-1-layout) left LTM or MK-801 in the lower right optional. The new proposal also considers puromycin. Keep these alternatives distinct:
+
+- MK-801 belongs with the corresponding Delay or Trace experiment. Consider a separate figure if both are needed.
+- Describe the retention interval explicitly. The earlier rationale was to show performance after hours of restraint. Keep spaced Delay with puromycin separate from fixed 3 s Trace with puromycin. The earlier suggestion to omit 5 mg/L remains a historical note. Check [cohort and treatment records](02_DISCARDING_AND_COHORT_IMPLEMENTATION.md) before choosing any drug or retention panel.
 
 Check the population panels against [Figure 2’s learning-onset scope](03_FIGURE_2_LEARNING_ONSET.md) before assigning panel roles. Carry the [schedule verification task](01_PAPER_INPUT_VALIDATION_AND_REPRODUCIBILITY.md#protocol-schedule-notes-for-materials-and-methods) and [supplement planning](09_SUPPLEMENTARY_FIGURES.md#figure-1-support-preparation-and-individual-behavior) into the layout review.
 
@@ -72,6 +89,10 @@ Apply existing semantic mappings, source identities, dimensions, effective fonts
 Use real renderer/visual evidence and approved references where available. Report incomplete semantic coverage and unresolved measurements explicitly. Keep scientific corrections distinguishable from presentation edits.
 
 **Acceptance:** Supported paper builds detect wrong/stale sources and unintended assembly changes, with evidence for relevant final-scale measurements and visual checks. The explicit freeze gate remains a separate author-requested operation.
+
+#### Frozen style check for AI figure work
+
+Implemented 25 December 2026 in the [figure workflow](../docs/paper/figures/shared/iteration-workflow.md#frozen-style-review) and [paper scripts](../scripts/paper/shared/frozen_style.py). Keep the approved reference, saved comparison and visual review together. Automated coverage remains partial for custom renderers, non-SVG exports, semantic marks and typography after font substitution.
 
 ### 4. Connect builds to the existing review workflow
 

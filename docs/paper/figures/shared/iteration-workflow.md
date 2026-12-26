@@ -49,6 +49,21 @@ unresolved scientific choices, conflicting author directions or proposed changes
 to standing design preferences. Existing scoped approvals remain in force.
 Plans own future work; scoped state and exact bindings own current presentation.
 
+## Frozen style review
+
+Use this route from the first render of any new or revised panel, study plot, supplement, preview or assembly, including custom renderers. Display, exact historical reproduction and legend-only edits leave artwork unchanged.
+
+1. Choose the approved frozen counterpart for the same scope and graphical roles. Check scoped state, artwork, matching legend and freeze record together. Use the December as-assembled G–I group (`2:G`) for new Figure 2 G work. Keep October G as historical evidence. If there is no suitable freeze, use the closest approved example for comparable roles or document the gap and use the shared profile. Ask the author when conflicting references change design or interpretation.
+2. Use the [shared theme and role values](#coding-entry-point-and-exact-values) inside the rendering context. Match the reference at the intended final dimensions. Preserve the study's data, cohort, ranges, comparator, tests and uncertainty. Never copy stars, intervals or confidence bands just to match a reference.
+3. For an assembly preview pass `--style-reference 2:G` to `scripts/paper/shared/assemble_svg.py --preview` or supply `style_reference="2:G"` to the [paper preview helper](../../../../scripts/paper/shared/frozen_style.py). Use `2` for the whole assembly. Other renderers should run the same read-only comparison on the saved SVG with the project interpreter from Analysis.
+
+```text
+python -m scripts.paper.shared.frozen_style candidate.svg --reference 2:G
+```
+
+4. Review the measured font family, weight, size, stroke colors and widths, tick lengths and available element identities. The check compares rounded point values at native size. A nonzero exit means review is needed. Inspect the exact saved pair at final size in the preview or side by side in the same renderer. Check font substitution, letter placement, group colors, marks, bands, keys, spacing, alignment, clipping and overlap, then inspect the linked assembly. For non-SVG formats verify the exported result visually and record what could not be measured.
+5. In the existing review keep the candidate and reference hashes, matched legend, dimensions, differences, visual observations and unchecked roles. Correct unexplained drift. The presentation command `build_legend_review.py --candidate-svg` checks the scoped freeze and requires a visual review note. Record a justified difference or missing counterpart with `--style-exception`. Wrong panel identities require correction. No measurement grants scientific approval, selects a study or freezes artwork.
+
 ## Two separate current states
 
 Scientific authority remains the scoped selections linked by

@@ -94,6 +94,8 @@ exploratory status by condition and learner stratum.
 
 ## Timing and independent evaluation
 
+See [worksheet rows 23–27](<../../Paper Figures/Workspace/Shared Studies/studies/fish-discarding-review/study.html#rule-23>) when reporting learner-stratified profiles. [Plan 02](02_DISCARDING_AND_COHORT_IMPLEMENTATION.md#fish-decision-worksheet) links to the editable source.
+
 Check each fish’s authenticated corrected log and schedule, including partial
 reinforcement and shortened recordings. Verify CS duration separately from
 the [CS offset to US onset gap](../docs/paper/decisions.md#stimulus-timing-gates--5-december-2026).

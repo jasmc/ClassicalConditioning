@@ -112,19 +112,55 @@ class FolderPublicationTests(unittest.TestCase):
             db = sqlite3.connect(ledger)
             db.execute('create table receipts(chat,path,digest,operation)')
             db.close()
-            event = dict(session_id='producer', hook_event_name='PostToolUse',
-                         tool_response=f'Committed export manifest SHA-256 {sha}')
+            line = f'Committed {root} manifest SHA-256 {sha}'
+            event = dict(session_id='producer', hook_event_name='PostToolUse', tool_response=line)
             with (patch.object(publication, 'EXPORT', root), patch.object(publication, 'STUDY', root/'absent'),
                   patch.object(publication, 'pc_destination', return_value=ledger),
                   patch.object(hook.subprocess, 'run') as recover):
-                hook.handle(dict(event, session_id='different'))
-                hook.handle(dict(event, tool_response='no committed digest'))
-                recover.assert_not_called()
+                for change in (
+                    dict(session_id='different'),
+                    dict(tool_response='no committed digest'),
+                    dict(tool_response=f'Review manifest SHA-256 {sha}'),
+                    dict(tool_response=line.replace(str(root), str(root / 'other'))),
+                    dict(tool_response=line[:-1]),
+                    dict(tool_response=line + '0'),
+                    dict(tool_response={line: 'unrelated metadata key'}),
+                ):
+                    with self.subTest(change=change):
+                        recover.reset_mock()
+                        self.assertEqual(hook.handle(dict(event, **change)), {})
+                        recover.assert_not_called()
+                recover.reset_mock()
                 self.assertIn(sha, hook.handle(dict(event, hook_event_name='Stop'))['systemMessage'])
-                hook.handle(event)
+                recover.assert_not_called()
+                hook.handle(dict(event, tool_response={'content': [{'text': f'output\r\n{line}\r\n'}]}))
+                recover.assert_called_once()
                 self.assertEqual(recover.call_args.args[0][-2:], ['--recover', sha])
                 with closing(sqlite3.connect(ledger)) as db, db:
                     db.execute('insert into receipts values(?,?,?,?)', ('producer', str(path), sha, 'created'))
                 db.close()
                 self.assertEqual(hook.handle(event), {})
                 recover.assert_called_once()
+
+    @unittest.skipUnless(hook.os.name == 'nt', 'PC publication callback')
+    def test_only_the_named_publication_recovers_when_digests_coincide(self):
+        from scripts.reviews import delay_inventory_publication as publication
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            export, study = root / 'export', root / 'shared study'
+            raw = b'{"initiating_chat":"producer"}'
+            sha = routes.digest(raw)
+            for folder in (export, study):
+                folder.mkdir()
+                (folder / 'manifest.json').write_bytes(raw)
+            with (patch.object(publication, 'EXPORT', export),
+                  patch.object(publication, 'STUDY', study),
+                  patch.object(publication, 'pc_destination',
+                               side_effect=lambda p: study if p == study else root / 'missing.sqlite'),
+                  patch.object(hook.subprocess, 'run') as recover):
+                line = f'Committed {study} manifest SHA-256 {sha}'
+                hook.handle(dict(session_id='producer', hook_event_name='PostToolUse',
+                                 tool_response=f'{line}\n{line}\n'))
+                recover.assert_called_once()
+                self.assertEqual(recover.call_args.args[0][-3:], ['study', '--recover', sha])

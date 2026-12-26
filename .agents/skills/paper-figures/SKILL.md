@@ -16,6 +16,10 @@ for the requested operation. Display uses the selected view and legend. Style ed
    scoped state, scientific selections, matching legend and source hashes. Check
    real external storage; filenames, caches and open tabs do not select work.
    Disposable saved-input previews need no paper-state bootstrap.
+   For any drawing or revision, including study previews and supplements, start with
+   [frozen style review](../../../docs/paper/figures/shared/iteration-workflow.md#frozen-style-review).
+   Resolve the matching artwork and legend before rendering. Inspect the saved
+   output alongside it at final size and record differences before delivery.
 3. Follow the guide's route and use supported tools from the repository root with
    the [host-specific project interpreter](../../../docs/project-maintenance/storage.md#host-configuration-and-verification). Query `nature-main` roles from the unified contract for new
    styling; use the scoped mapping-aware tools for data-bearing coordinate edits.

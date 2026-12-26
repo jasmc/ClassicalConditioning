@@ -19,6 +19,8 @@ from classical_conditioning.pc_working_storage import canonical_pc_reference, re
 
 SHARD = "delay-cs-us-event-window-shard-20261207-v1"
 MOVEMENT = "figure3-delay-early-test-candidate-v2"
+EARLIER_MOVEMENT = "figure3-delay-early-test-candidate-v1"
+EARLIER_MANIFEST = "4ad7dfa284ec7e2fcd6efd6a7fd4386b2058031088299c083e2df4c48353befe"
 REPEAT = "delay-test-vigor-classification-20261207-v1"
 TYPICAL = "delay-typical-trial-comparison-20261207-v1"
 JOINT = {q: f"delay-{q}-joint-20261207-v1" for q in ("median", "p90")}
@@ -54,14 +56,20 @@ def authenticate(data):
     for name, value in shard["shard_sha256"].items():
         bind(data / SHARD / name, value)
     movement_versions = []
-    for version in ("figure3-delay-early-test-candidate-v1", MOVEMENT):
-        manifest = record(data / version / "manifest.json")
+    for version in (EARLIER_MOVEMENT, MOVEMENT):
+        earlier = version == EARLIER_MOVEMENT
+        manifest = record(data / version / "manifest.json", EARLIER_MANIFEST if earlier else None)
         if manifest["pool_sha256"] != shard["manifest_sha256"]:
             raise ValueError("Movement pool mismatch")
         for item in manifest["inputs"].values():
             bind(item["path"], item["sha256"])
         for name, value in manifest["files"].items():
-            bind(data / version / name, value)
+            path = data / version / name
+            # Batch 8 retired identical numerical copies. Keep both producer
+            # identities and authenticate the retained bytes against both manifests.
+            if earlier and name in {"counts.csv", "fish.csv", "inventory.csv", "trials.parquet"} and not path.exists():
+                path = data / MOVEMENT / name
+            bind(path, value)
         movement_versions.append({n: h for n, h in manifest["files"].items() if not n.endswith(".py")})
     if movement_versions[0] != movement_versions[1]:
         raise ValueError("Movement pilot versions differ in numerical products")

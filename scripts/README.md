@@ -97,12 +97,14 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [paper/figure_04/exports/summarize_spline_comparison.py](paper/figure_04/exports/summarize_spline_comparison.py) and [preview](paper/figure_04/exports/render_spline_comparison.py) | Equal-fish CV errors, residual/basis diagnostics, independent reference reproduction, failed-fit accounting and source-bound SVG/PNG comparison. Incomplete candidates are not ranked; no model is automatically adopted. |
 | [paper/figure_02/panel_a/reproduction/build_pooled_heatmaps.py](paper/figure_02/panel_a/reproduction/build_pooled_heatmaps.py) | Build scoped Figure 2 A with the selected Figure 1 F–H pipeline and styles. |
 | [paper/figure_02/panel_b/reproduction/render_trace_signed.py](paper/figure_02/panel_b/reproduction/render_trace_signed.py) | Render the 3sTrace/control Figure 2B signed heatmap and fish coverage review. |
+| [paper/figure_02/panel_g/build_delay_gamm_band.py](paper/figure_02/panel_g/build_delay_gamm_band.py) | Render the exploratory G17 band and matched three-estimator comparison from saved draws. |
 | [paper/figure_02/panel_g/build_exploratory_presentation.py](paper/figure_02/panel_g/build_exploratory_presentation.py) | Separate, authenticated Figure 2 G presentation of saved exploratory results. |
 | [paper/figure_02/panel_g/build_study_guide.py](paper/figure_02/panel_g/build_study_guide.py) | Build an evidence-bound teaching guide; never fit models or publish figure state. |
 | [paper/figure_02/panel_g/reproduction/audit_delay_lmm.py](paper/figure_02/panel_g/reproduction/audit_delay_lmm.py) | Reproduce all saved Delay LMMs and independently check contrast algebra. |
 | [paper/figure_02/panel_g/reproduction/render_historical_logmedian.py](paper/figure_02/panel_g/reproduction/render_historical_logmedian.py) | Matched historical LogMedian outcome; unchanged corrected frames and cohort. |
 | [paper/figure_02/panel_g/reproduction/render_legacy_metric_lme.py](paper/figure_02/panel_g/reproduction/render_legacy_metric_lme.py) | Prepare a versioned Delay G mixed-effects review using the fixed legacy metric and the designated assembly folder. |
 | [paper/figure_02/panel_g/reproduction/render_phase_lmm.py](paper/figure_02/panel_g/reproduction/render_phase_lmm.py) | Observed bout-only medians and separate global/phase-aware LMM contrasts. |
+| [paper/figure_02/panel_g/run_delay_gamm_band.py](paper/figure_02/panel_g/run_delay_gamm_band.py) | Bootstrap the December Delay GAMM over whole fish with a joint gap and change band. |
 | [paper/figure_02/panel_g/run_independent_review.py](paper/figure_02/panel_g/run_independent_review.py) | Run the isolated Figure 2 G analysis without changing any selected figure. |
 | [paper/figure_02/panel_g/run_technical_sensitivity.py](paper/figure_02/panel_g/run_technical_sensitivity.py) | Run the independent, source-only technical protocol sensitivity. |
 | [paper/figure_02/panel_g/verify_study_guide.cjs](paper/figure_02/panel_g/verify_study_guide.cjs) | Exercise the Figure 2 G guide, its artworks and notebook import/export in a fresh browser context. Write test exports, screenshots and a verification report to the supplied QA directory. |
@@ -132,6 +134,7 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [paper/shared/collect_layout_evidence.cjs](paper/shared/collect_layout_evidence.cjs) | Open the prepared Figure 1 and 2 browser check pages and trigger saved-SVG measurement. Write browser reports to the candidate directory and screenshots to the supplied directory or the system temp directory. |
 | [paper/shared/collection.py](paper/shared/collection.py) | Apply explicit main-paper layout ownership to authenticated selected drafts. |
 | [paper/shared/correct_relationships.py](paper/shared/correct_relationships.py) | Correct typed panel relationships and named axis-title formatting in drafts. |
+| [paper/shared/frozen_style.py](paper/shared/frozen_style.py) | Check saved SVG styles at final size against authenticated frozen artwork and its legend. |
 | [paper/shared/freeze.py](paper/shared/freeze.py) | Standalone freeze gate, usable without importing the scientific libraries. |
 | [paper/shared/lock_versions.py](paper/shared/lock_versions.py) | Guarded byte-for-byte provisional presentation locks for explicitly selected artwork/PDFs; preserves all exploratory versions and scientific status. |
 | [paper/shared/layout.py](paper/shared/layout.py) | Apply explicit main-paper layout ownership to authenticated selected drafts. |
@@ -172,6 +175,7 @@ Separate scopes cover `trace3/`, `supplement/` and `reproduction/`. For individu
 | Command | Scope |
 |---|---|
 | [reviews/browser_links.py](reviews/browser_links.py) | Read-only checks of published viewer links and version references. |
+| [reviews/replay_historical_studies.py](reviews/replay_historical_studies.py) | Run the isolated Figure 1 fixed-bout and Step 3 replays against verified archived inputs. |
 | [reviews/library.py](reviews/library.py) | Check review links and publish a portable reading library from existing reviews and scientific state. |
 | [reviews/retired_inventory.py](reviews/retired_inventory.py) | Explain historical archive aliases in `python -B -m scripts.reviews.library audit-navigation`. Original publication checks and source discrepancies remain visible. |
 
@@ -188,6 +192,7 @@ Separate scopes cover `trace3/`, `supplement/` and `reproduction/`. For individu
 | [workflows/metrics/compare_train_test_windows.py](workflows/metrics/compare_train_test_windows.py) | Compare Pre-Train with pooled late-Train/early-Test CS trials for every fish. |
 | [workflows/replay_mk801_historical.py](workflows/replay_mk801_historical.py) | Historical MK-801 replay against authenticated Parquets. |
 | [workflows/check_mk801_replay_inputs.py](workflows/check_mk801_replay_inputs.py) | Before historical replay, run `.venv/Scripts/python.exe -B -m scripts.workflows.check_mk801_replay_inputs` to check the helper, reader, verifiers, exporters and saved receipt identities. No observations are replayed. |
+| [workflows/verify_historical_trials.py](workflows/verify_historical_trials.py) | Authenticate three sentinel and terminal trial pairs under the earlier event policy. Add `--geometry` to replay the saved grid checks. Use `with historical_project(project, rid) as stage` for historical numerical readers such as `compact_export.export`. Reconstructed tables must match both source and historical receipts. |
 | [workflows/trace/audit_increasing_trace_protocol.py](workflows/trace/audit_increasing_trace_protocol.py) | Classify every incTrace protocol using only Cycle and Reinforcer event times. |
 | [workflows/trace/prepare_runs.py](workflows/trace/prepare_runs.py) | Prepare an all-fish fixed-trace pipeline config from the raw folder. |
 | [workflows/trace/reproduction/cohort_and_legacy_labels.py](workflows/trace/reproduction/cohort_and_legacy_labels.py) | Freeze the complete 3sTrace cohort and package provisional WIP labels. |

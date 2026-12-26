@@ -99,6 +99,8 @@ After verifying a new figure or panel revision, include one cleanup recommendati
 
 ## Markdown comparison log
 
+When asked for alternatives, first group by scientific question, outcome, comparator, cohort and mask, estimator and uncertainty or test. Lead with the selected method and one representative per distinct analysis, with a matching legend and evidence. Nest cosmetic changes, axis limits, palettes and exports under their method. Distinguish a changed analysis window from a cropped display. Use the fitted model's actual name and keep historical, exploratory and accepted results distinct.
+
 When work produces a distinct analysis idea or a meaningful comparison the author may revisit, add a short entry to the owning Markdown before closing the task. This applies to a concrete proposal discussed in chat as well as an approach tested or run. A different question, outcome, window, cohort rule, estimator or interpretation can merit an entry. Routine edits, unchanged reruns, layout changes, exports and file moves stay in their existing records.
 
 Use one existing methods note or plan for the topic. For Figures 2â€“4, append under [Figure 2 version legends](../../Plans/03.2_FIGURE_2_PANEL_METHODS.md#version-legends), [Figure 3 version legends](../paper/figures/figure-03/learning-notes.md#version-legends) or [Figure 4 version legends](../paper/figures/figure-04/version-legends.md). For another scope, add a section to its existing plan or study notes at the first qualifying comparison. Use one entry per distinct comparison and link multiple outputs there when they answer the same question.
@@ -170,6 +172,8 @@ Before adding a skill, test repeated cases against a single-agent baseline, incl
 ## Fresh-chat handoff
 
 Choose the [output owner](structure.md#routing-generated-outputs) before creating a folder. The advisory [receipt checker](../../scripts/reviews/publication_hook.py) reconciles only supported publications for the initiating session. Codex requires review and trust of the installed project hook in its own client. Follow the [receipt procedure](../../.agents/skills/chat-artifact-review/SKILL.md) even when hooks are unavailable.
+
+When a trusted client next publishes through an eligible pilot, compare its startup and ordinary display events with [direct callback checks](../../tests/test_folder_publication.py). Verify that the exact manifest has one receipt in the initiating chat, including after a retry. Record unavailable client evidence as unknown. Do not publish solely for this check.
 
 When the author asks to start fresh or prepare a handoff after a long discussion, give them a short, paste-ready brief: the goal, decisions and their sources, verified work, open questions and the next action. Include any uncommitted work the next chat needs to preserve. Carry forward triggered review findings and link any relevant [Markdown comparison entries](#markdown-comparison-log). When revising a handoff, recheck destinations for the next run against the current host storage record and [output routing table](structure.md#routing-generated-outputs). Date earlier paths and verification results and identify the revision they cover. Before describing a processed output as current, match its inputs and producer to the [applicable scientific decision](../paper/decisions.md). If that evidence is missing, carry the lineage check forward as open work.
 

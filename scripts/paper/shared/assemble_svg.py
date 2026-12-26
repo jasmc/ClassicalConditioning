@@ -485,7 +485,8 @@ def _comparison(baseline, candidate, replaced, *, enforce):
 def render(layout_path: Path, output_path: Path, *, strict: bool = False,
            only_panel: str | None = None, source_overrides: dict[str, str] | None = None,
            baseline_manifest: Path | None = None, overwrite: bool = True,
-           export_formats: tuple[str, ...] = (), font_directory: Path | None = None) -> dict:
+           export_formats: tuple[str, ...] = (), font_directory: Path | None = None,
+           style_reference: str | None = None) -> dict:
     if len(export_formats) != len(set(export_formats)) or set(export_formats)-{'png','pdf'}:
         raise ValueError('Explicit exports support distinct png/pdf formats only')
     inspection = preflight(layout_path, strict=strict, only_panel=only_panel, source_overrides=source_overrides)
@@ -534,10 +535,14 @@ def render(layout_path: Path, output_path: Path, *, strict: bool = False,
         payload = embed_spec(payload, frame_spec)
         result["layout_frames"] = assess(payload)
         result["rendering_context_sha256"] = _shared_payload_hash(ET.fromstring(payload))
+    from scripts.paper.shared.frozen_style import inferred_scope, inspect_style
+    reference = style_reference or inferred_scope(layout.get("figure_id"), only_panel)
+    result["style_review"] = inspect_style(payload, reference, snapshot=snapshot)
     result.update(output=str(output), output_sha256=hashlib.sha256(payload).hexdigest(),
                   source_overrides=source_overrides or {}, preflight=inspection,
                   renderer={'path':str(Path(__file__).resolve()),'sha256':digest(Path(__file__))})
     command = [sys.executable, str(Path(__file__).resolve()), str(layout_path), '--output', str(output)]
+    if style_reference: command += ['--style-reference', style_reference]
     if strict: command += ['--strict']
     if only_panel: command += ['--panel', only_panel]
     for pid, reference in (source_overrides or {}).items(): command += ['--replace-panel-source', pid+'='+str(reference)]
@@ -617,9 +622,9 @@ def export_with_inkscape(svg: Path, formats: list[str], *, font_directory: Path 
                        check=True, env=environment)
 
 
-def preview(layout_path, output_dir, legend, *, only_panel=None, source_overrides=None):
+def preview(layout_path, output_dir, legend, *, only_panel=None, source_overrides=None, style_reference=None):
     """Compose authenticated saved sources into a fresh provisional task bundle."""
-    from classical_conditioning.figures.preview import write_preview
+    from scripts.paper.shared.frozen_style import write_preview
     report = preflight(layout_path, strict=True, only_panel=only_panel, source_overrides=source_overrides)
     if not report['can_render']:
         raise ValueError('; '.join(report['errors']))
@@ -636,8 +641,11 @@ def preview(layout_path, output_dir, legend, *, only_panel=None, source_override
     payload, _ = _compose(Path(layout_path), layout, report)
     snapshot.check()
     sources = [{'path': str(p), 'sha256': digest(p)} for p in command_sources(__file__)]
+    from scripts.paper.shared.frozen_style import inferred_scope
+    if not style_reference:
+        style_reference = inferred_scope(layout.get("figure_id"), only_panel)
     return write_preview(payload, legend, output_dir, inputs=records, sources=sources,
-                         command='assemble_svg --preview', parameters={'panel': only_panel, 'overrides': source_overrides or {}})
+                         command='assemble_svg --preview', style_reference=style_reference, parameters={'panel': only_panel, 'overrides': source_overrides or {}})
 
 
 def main() -> None:
@@ -654,6 +662,7 @@ def main() -> None:
     parser.add_argument("--overwrite", action="store_true", help="Replace a verified existing candidate pair under snapshot/lock protection")
     parser.add_argument("--export", nargs="*", choices=["png", "pdf"], default=[])
     parser.add_argument("--watch", action="store_true", help="Rebuild when the layout or a source changes")
+    parser.add_argument("--style-reference", help="Frozen scope for the saved comparison, e.g. 2:G")
     parser.add_argument("--preview", action="store_true", help="Write a provisional task bundle; --output is a fresh directory")
     parser.add_argument("--legend", type=Path, help="Matching legend required for --preview")
     args = parser.parse_args()
@@ -669,7 +678,8 @@ def main() -> None:
     if args.preview:
         if args.plan or args.watch or args.export or args.overwrite or not args.output or not args.legend:
             parser.error('--preview requires --output and --legend; cannot plan, watch, export or overwrite')
-        print(preview(args.layout,args.output,args.legend.read_text(),only_panel=args.panel,source_overrides=source_overrides))
+        print(preview(args.layout,args.output,args.legend.read_text(),only_panel=args.panel,
+                      source_overrides=source_overrides,style_reference=args.style_reference))
         return
     if args.plan:
         report = preflight(args.layout, strict=args.strict, only_panel=args.panel, source_overrides=source_overrides)
@@ -704,7 +714,8 @@ def main() -> None:
         sidecar = render(args.layout, output_path, strict=args.strict,
                          only_panel=args.panel, source_overrides=source_overrides,
                          baseline_manifest=args.baseline_manifest, overwrite=args.overwrite or (args.watch and built),
-                         export_formats=tuple(args.export),font_directory=font_directory)
+                         export_formats=tuple(args.export),font_directory=font_directory,
+                         style_reference=args.style_reference)
         built = True
         print(f"Built {output_path}: " + ", ".join(f"{p['id']}={p['status']}" for p in sidecar["panels"]), flush=True)
         if not args.watch:

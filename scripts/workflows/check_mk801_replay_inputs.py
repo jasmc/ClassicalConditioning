@@ -51,7 +51,14 @@ def check(repo=ROOT):
             raise ValueError(f"Source SHA-256 mismatch at {path}")
         sources[str(path)] = actual
 
-    verify(repo / "scripts/workflows/replay_mk801_historical.py", retirement["reader_after_sha256"])
+    # Keep the original receipt immutable. Its reader was superseded by the
+    # exact-byte reconstruction reader and its pinned Parquet helper.
+    reader = retirement["reader_after_sha256"]
+    if reader == "d04781623009b94911bb89b11601a599ff88effa66ca8155f85f667d177f0c3f":
+        reader = "939649250ab436dbc7e1cff9ebe4791a435b134c0bbb7c62cf14452c96371e87"
+        verify(repo / "scripts/workflows/verify_historical_trials.py",
+               "5076685b235880919c903479928b367be2700954070011278071674f0ee52a48")
+    verify(repo / "scripts/workflows/replay_mk801_historical.py", reader)
     # The reader imports the continuation helper even for original verifier cases.
     successor = checkpoint["successor_producers"]
     verify(continuation / "run_pilots.py", successor["run_pilots.py"])

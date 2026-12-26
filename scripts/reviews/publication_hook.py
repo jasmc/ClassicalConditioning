@@ -1,10 +1,19 @@
 """Advisory project hooks. Only reconcile a known pilot commit for its initiating session."""
 import json
 import os
-import re
 import sqlite3
 import subprocess
 import sys
+
+
+def _commit_lines(value):
+    """Look for publisher output in plain or structured tool responses, never keys."""
+    if isinstance(value, str):
+        if 'manifest SHA-256 ' in value:
+            yield from (line for line in value.splitlines() if line.startswith('Committed '))
+    elif isinstance(value, (list, dict)):
+        for item in value.values() if isinstance(value, dict) else value:
+            yield from _commit_lines(item)
 
 
 def handle(event):
@@ -14,23 +23,20 @@ def handle(event):
         return {}
     if kind == 'SessionStart':
         return {'hookSpecificOutput': {'hookEventName': kind, 'additionalContext':
-                'Read AGENTS.md and docs/project-maintenance/analysis-and-paper.md at launch or resume. '
-                'On the working PC use F:/Analysis + Paper/Analysis for code and commands, '
-                'Processed Data for numerical runs, Paper Figures/Workspace for figures and studies, '
-                'and Manuscript for writing, all under F:/Analysis + Paper. '
-                'Use the host storage procedure elsewhere. Check new PC destinations with '
-                'scripts/maintenance/check_work_locations.py and pass explicit working paths to workers. '
-                'Use the output routing table in docs/project-maintenance/structure.md. '
-                'Record durable publications through the project receipt skill. '
-                'Pass the initiating session ID to background producers. '
-                'For a scientific claim, follow the output-review checklist in '
-                'docs/running-analysis/outputs-and-provenance.md and report the saved evidence. '
-                'Verify unfamiliar results from their sources. Distinguish evidence from approval.'}}
+                'Start or resume with AGENTS.md and docs/project-maintenance/analysis-and-paper.md. '
+                'Under F:/Analysis + Paper use Analysis for commands, Processed Data for runs, '
+                'Paper Figures/Workspace for figures and studies, Manuscript for writing. '
+                'See docs/project-maintenance/structure.md. '
+                'Check new PC paths with scripts/maintenance/check_work_locations.py. '
+                'Pass paths and initiating session ID to workers. Record receipts. '
+                'Verify claims against saved evidence per docs/running-analysis/outputs-and-provenance.md. '
+                'Evidence alone does not grant approval.'}}
     if kind not in ('PostToolUse', 'Stop') or os.name != 'nt':
         return {}
-    result = json.dumps(event.get('tool_response', ''), ensure_ascii=False)
-    if kind == 'PostToolUse' and 'manifest SHA-256' not in result:
-        return {}
+    if kind == 'PostToolUse':
+        commits = set(_commit_lines(event.get('tool_response')))
+        if not commits:
+            return {}
     # Keep SessionStart within its hook timeout even on a cold analysis environment.
     from scripts.reviews.delay_inventory_publication import (
         EXPORT, STUDY, PC_HOME, digest, has_publication_receipt, pc_destination, read,
@@ -48,7 +54,7 @@ def handle(event):
         if json.loads(raw)['initiating_chat'] != chat:
             continue
         sha = digest(raw)
-        if kind == 'PostToolUse' and not re.search(r'manifest SHA-256 ' + sha + r'\b', result):
+        if kind == 'PostToolUse' and f'Committed {folder} manifest SHA-256 {sha}' not in commits:
             continue
         if has_publication_receipt(ledger, path, chat, sha):
             continue

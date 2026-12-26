@@ -547,4 +547,5 @@
 # The 24 December publisher includes a final blank line. Verify every byte in test_catalogue_provenance.
 "/scripts/reviews/fish_catalogue_current_figures.py" -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 "/scripts/workflows/replay_mk801_historical.py" -text
+"/scripts/workflows/verify_historical_trials.py" -text
 "/src/classical_conditioning/config/spaced_delay.py" -text

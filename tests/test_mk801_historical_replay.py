@@ -74,6 +74,10 @@ class VerifierSelection(unittest.TestCase):
 
 
 class RetainedInputs(unittest.TestCase):
+    def test_reconstruction_rejects_unreviewed_recordings(self):
+        with self.assertRaises(FileNotFoundError):
+            replay.replay_intermediate(Path("missing"), "20230419_05", "tracking.parquet", None)
+
     def test_pinned_reader_and_continuation_helper(self):
         # The recorded verifier hashes omit run_pilots. Check the independent
         # cutover checkpoint without importing historical code or opening data.
@@ -83,7 +87,12 @@ class RetainedInputs(unittest.TestCase):
         retirement = data / replay.INTERMEDIATE_RUN / "parquet-retirement.json"
         record = json.loads(retirement.read_bytes())
         self.assertEqual(record["status"], "completed")
-        self.assertEqual(sha(Path(replay.__file__)), record["reader_after_sha256"])
+        self.assertEqual(record["reader_after_sha256"],
+                         "d04781623009b94911bb89b11601a599ff88effa66ca8155f85f667d177f0c3f")
+        self.assertEqual(sha(Path(replay.__file__)),
+                         "939649250ab436dbc7e1cff9ebe4791a435b134c0bbb7c62cf14452c96371e87")
+        self.assertEqual(sha(Path(replay.__file__).with_name("verify_historical_trials.py")),
+                         "5076685b235880919c903479928b367be2700954070011278071674f0ee52a48")
         earlier = data / replay.EARLIER_RUN
         continuation = earlier / CONTINUATION
         checkpoint = continuation / "checkpoint.json"

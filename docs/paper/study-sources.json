@@ -400,7 +400,12 @@
       "role": "editable fish-discarding decision worksheet",
       "consumers": [
         "docs/paper/decisions.md",
-        "docs/paper/figures/review-library.json"
+        "Plans/02_DISCARDING_AND_COHORT_IMPLEMENTATION.md",
+        "Plans/03.1_FIGURE_2_ALTERNATIVE_ANALYSES.md",
+        "Plans/05_FIGURE_4_CR_PROFILES.md",
+        "Plans/05.1_FIGURE_4_BOUT_AVAILABILITY_AND_POOLING.md",
+        "Plans/06_ANALYSIS_AND_STATISTICS.md",
+        "docs/paper/figures/figure-03/learning-notes.md"
       ],
       "root": "F:/Analysis + Paper/ClassicalConditioning Outputs"
     }

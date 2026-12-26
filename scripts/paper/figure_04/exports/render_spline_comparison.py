@@ -12,7 +12,7 @@ mpl.use('Agg')
 import matplotlib.pyplot as plt
 from classical_conditioning.figures.theme import apply_theme,style_axes
 from classical_conditioning.figures.presentation_profiles import load_presentation_profile
-from classical_conditioning.figures.preview import write_preview
+from scripts.paper.shared.frozen_style import write_preview
 from classical_conditioning.figure_workspace import sha,Snapshot
 from classical_conditioning.analysis.review.figure4_profiles import GROUPS
 from scripts.paper.figure_04.exports.summarize_spline_comparison import CANDIDATES

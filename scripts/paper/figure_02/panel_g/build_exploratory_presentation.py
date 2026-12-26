@@ -294,8 +294,8 @@ This is an unfrozen exploratory version. Model bands remain provisional: shape s
     paragraphs = ''.join('<p>' + html.escape(p).replace('**', '') + '</p>' for p in legend.strip().split('\n\n'))
     page = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exploratory Figure 2 G</title><style>body{margin:20px auto;max-width:850px;padding:0 18px;background:white;color:#161616}svg{display:block;width:100%;height:auto}figcaption{font:14px/1.55 Georgia,serif}figure{margin:0}@media print{body{margin:0;padding:0;max-width:none}svg{width:183mm;height:122mm}}</style></head><body><figure>' + svg.decode() + '<figcaption>' + paragraphs + '</figcaption></figure></body></html>'
     if preview:
-        from classical_conditioning.figures.preview import write_preview
-        return write_preview(svg,legend,out,inputs=ticket['inputs'],sources=sources,
+        from scripts.paper.shared.frozen_style import write_preview
+        return write_preview(svg,legend,out,style_reference='2:G',inputs=ticket['inputs'],sources=sources,
             command='build_exploratory_presentation.py render --preview',parameters={'asterisks':asterisks})
     check_records(ticket['protected'] + ticket['inputs']); check_records(sources)
     with state_lock(out / 'render'):

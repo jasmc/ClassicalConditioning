@@ -11,6 +11,8 @@ Apply the replay procedure in [the shared workflow](../../../docs/project-mainte
 
 For each lesson, check whether the AI workflow helped cause or catch it. If a gap recurs, propose a specific addition, revision or removal in the owning workflow, skill, command or check. When implementation is requested, integrate it there and test normal use plus an independent example before broadening the rule. If existing guidance covers it, say what should be enforced or reused.
 
-Replay the [workflow benchmark](../../../records/scientific-evidence/audits/2026-12-13-workflow.md#agent-comparison) when a proposed change affects multiple routes. Keep a clean case and an unseen case. Compare misses, false alarms, author intervention, elapsed time, token use where available and explanation quality before enabling a new skill.
+For changes spanning routes, replay the [workflow benchmark](../../../records/scientific-evidence/audits/2026-12-13-workflow.md#generic-workflow-evaluation). Published cases are regression checks. Before testing, fix the baseline revision, criteria, critical errors and what would justify adoption. Include a clean control and a plausible near miss. Use fresh reviewers with equal evidence and budgets for each version, reserve unseen cases and score anonymized answers against the same key. If independent review is unavailable, label the replay exploratory.
+
+Compare misses, false alarms, explanation quality, author interventions, time and available token counts. Separate correct routing from answer quality and live client behavior. A tie supports keeping the simpler route. For automated checks, vary one input at a time and verify that the check catches a deliberately broken case while accepting its valid counterpart.
 
 Report what we learned, the replay evidence, what changed or is proposed, and any open decision. Keeping an existing practice is a valid outcome.

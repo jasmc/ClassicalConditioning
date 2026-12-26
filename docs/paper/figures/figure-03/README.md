@@ -1,5 +1,7 @@
 # Figure 3: Individual learning representation and validation
 
+**For the biological question, start with [Which fish showed conditioned suppression?](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/figure-03-synthesis-2026-12-25.md>)** The [method and evidence index](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/figure-03-synthesis-2026-12-25.md#method-and-evidence-index>) connects the four earlier discussions to the saved analyses, checks and readers. The [24 December individual trajectories](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/delay-dynamics-20261224-v01/study.html>) are a later exploratory study.
+
 **Treat all Figure 3 material as draft work and retain it.** This includes alternatives, studies, archived packages, and the 16 December descriptive presentation checkpoint and its records. Keep Figure 3 out of cleanup proposals under the current retention decision. Cohort adjudication and the learner method remain open. [Saved checkpoint SVG](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/frozen/figure-03-delay-expression-cs-us-20261216-v01/figure-03-delay-expression-cs-us-20261216-v01.svg>) · [Legend](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/frozen/figure-03-delay-expression-cs-us-20261216-v01/figure-03-delay-expression-cs-us-20261216-v01-legend.md>) · [Scoped state](current-state.json)
 
 [Open the Figure 3 draft shelf](<F:/Analysis + Paper/Paper Figures/figure-03/index.html>) for saved drafts, legends and studies. The [Markdown version legends](learning-notes.md#version-legends) describe the method behind each linked draft.
@@ -17,7 +19,7 @@ The [Delay learner-method comparison](../../../../records/figure-reviews/figure-
 The [Figure 3 learning notes](learning-notes.md) bring together the Delay criteria, February and March classifier history, validation decisions and Figure 4 handoff.
 
 The [Delay expression comparison and all-fish viewer](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/delay-comparison-20261207-v2/study.html>) reports the two exploratory fractions, held-out unpaired controls and timing simulations. The [review record](../../../../records/figure-reviews/figure-03/delay-expression-comparison-2026-12-07.md) binds the study and numerical evidence.
-The [scoped draft state](current-state.json) selects its SVG, HTML and legend.
+The [scoped state](current-state.json) selects the December descriptive presentation. The comparison reader has a separate scientific purpose.
 Reproduction and limitations are in the [main-paper draft guide](../../../running-analysis/figure3-main-paper-draft.md).
 
 The [7 December observational Delay draft](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/preview.html>)
@@ -55,6 +57,8 @@ Scientific authority: [scoped selection index](../../../../records/frozen-analys
 Categorical workflows, thresholds, fractions and learner/nonlearner groups below are conditional proposals from the registry. Gate L may select continuous scores or trajectories instead; the figure must follow that approved representation. No categories are approved by this table.
 
 ## Panel composition
+
+**October 2026 draft.** The table and example IDs below describe the historical single-path draft. Use the [16 December legend](<../../../../../Paper Figures/Workspace/Figures/figure-03/frozen/figure-03-delay-expression-cs-us-20261216-v01/figure-03-delay-expression-cs-us-20261216-v01-legend.md>) for the frozen descriptive presentation, which shows vigor in a, time moving in b and fish selected by score percentile in c–e.
 
 These roles describe the paper composition; proposed panels have no accepted freeze. Exact selected definitions remain in the linked scope index.
 

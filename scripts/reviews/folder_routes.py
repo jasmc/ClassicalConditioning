@@ -1,4 +1,4 @@
-"""Publish the two reviewed historical Delay previews and link their existing readers."""
+"""Publish the retained historical Delay D preview and its reading links."""
 import argparse
 import csv
 import hashlib
@@ -20,13 +20,11 @@ FIGURES = Path('ClassicalConditioning Outputs/figures')
 COMPARISON = HISTORY / '2026-12-06-delay-preview-comparison/file-review-with-processing.tsv'
 INVENTORY_HASH = 'dfecf0d243790c6c6cb255ead01d57341ae37397249aaa7941d187ec9dd4e3d0'
 D54 = FIGURES / 'figure-02/panel-d/versions/delay-54-c68ec860'
-ADG56 = FIGURES / 'figure-02/assembly/versions/figure-02-delay-reanalysis-9edb7b2b8bc9'
 D_FILES = ('block-values.csv', 'figure2-delay-D-preview.svg', 'figure2-delay-D-preview.png', 'legend.txt', 'source.py')
 ROUTES = (
     ('Folder tree and catalogue coverage', HISTORY / '2026-12-06-folder-review.html'),
     ('Figure 1 F–H · historical one-second freeze', FIGURES / 'figure-01/panels-f-g-h/versions/figure-01-fgh-historical-one-second-managua-freeze-2026-10-13/selected-original.svg'),
     ('Figure 2 D · historical 54-fish preview', D54 / 'figure2-delay-D-preview.svg'),
-    ('Figure 2 A/D/G · historical 56-fish preview', ADG56 / 'figure.html'),
     ('Delay inventory study and editable source', Path('ClassicalConditioning Outputs/shared/studies/delay-inventory-publication-20261206-v1/study.html')),
 )
 
@@ -107,16 +105,10 @@ def publish():
     baseline = checked(landing)
     inventory = {r['relative_path']: r for r in csv.DictReader(
         io.StringIO(checked(home / COMPARISON, INVENTORY_HASH).decode('utf-8-sig')), delimiter='\t')}
-    original = PREVIEW / ADG56.name
-    names = {p.name for p in original.iterdir() if p.is_file()}
-    expected_names = {k.split('/')[1] for k in inventory if k.startswith(original.name + '/')}
-    if names != expected_names or any(not p.is_file() for p in original.iterdir()):
-        raise ValueError('56-fish source membership changed')
     files = publish_package(D54, PREVIEW, D_FILES, inventory)
-    files.update(publish_package(ADG56, original, names, inventory))
     new = annotate(baseline, home)
     if new == baseline:
-        print('Both packages and existing landing routes verified')
+        print('D preview and existing landing routes verified')
         return
     backup = pc_destination(home / HISTORY / '2026-12-06-pc-working-storage' /
                             ('landing-before-folder-routes-' + digest(baseline) + '.html'), write=True)
@@ -136,7 +128,7 @@ def publish():
                           'controls': [{'path': str(landing), 'source': str(candidate),
                                         'role': 'state', 'expected_sha256': digest(baseline),
                                         'sha256': digest(new), 'bytes': len(new)}]})
-    print('Verified both packages and published landing navigation. Recovery:', backup)
+    print('Verified D preview and published landing navigation. Recovery:', backup)
 
 
 if __name__ == '__main__':

@@ -8,6 +8,10 @@ the approved cohort version. Model and comparison eligibility is owned by
 [Plan 06](06_ANALYSIS_AND_STATISTICS.md#deferred-discarding-questions-rows-1722)
 and the figure-specific model plans listed below.
 
+## Fish decision worksheet
+
+[Read all 27 rows](<../../Paper Figures/Workspace/Shared Studies/studies/fish-discarding-review/study.html>) or [edit the single Markdown source](<../../Paper Figures/Workspace/Shared Studies/studies/fish-discarding-review/study.md>). The interview covers rows 01–16, including open thresholds. Rows 17–27 await model review. Keep the row IDs stable and refresh the reading view and provenance together after edits. Record individual fish decisions in the reviewed cohort manifest.
+
 ## From recording to eligible fish
 
 Reconcile the raw recording, corrected event log, processing run, acquisition ID

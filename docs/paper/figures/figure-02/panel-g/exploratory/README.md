@@ -4,7 +4,7 @@ The [current selection](current-state.json) opens the [individually frozen histo
 
 ## Retired October exploratory presentation
 
-The following notes and the exploratory legend refer only to the 16 October redesign. Its SVG has been retired.
+These notes document the retired 16 October redesign. Its stars have a different meaning from the October 9 frozen trial tests.
 
 The observed median trajectory and original 5,000-resample descriptive bands
 are retained. The saved baseline-adjusted phase-aware trial contrasts and

@@ -227,7 +227,7 @@ def publish(out):
 def preview_fish(saved, output, fish_ids):
     """Render only explicitly requested fish from authenticated saved caches."""
     from classical_conditioning.figures.individual_atlas import fish_card
-    from classical_conditioning.figures.preview import write_preview
+    from scripts.paper.shared.frozen_style import write_preview
     from classical_conditioning.operations.candidate_paths import candidate_directory
     saved=Path(saved);output=candidate_directory(output)
     if output.exists():raise FileExistsError(output)
@@ -257,7 +257,7 @@ def preview_fish(saved, output, fish_ids):
                     'The main outcome is response-minus-baseline median log bout vigor. Same-data historical learner rules '
                     'remain unapproved and do not establish independent validation.')
             manifests.append(str(write_preview(svg,legend,output/f'fish-{number}',inputs=inputs,sources=sources,
-                command='build_atlas.py render --preview',parameters={'fish':fish,'inputs_dir':str(saved.resolve())})))
+                style_reference='3',command='build_atlas.py render --preview',parameters={'fish':fish,'inputs_dir':str(saved.resolve())})))
     snapshot.check()
     return manifests
 

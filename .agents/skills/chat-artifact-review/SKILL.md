@@ -31,6 +31,8 @@ After verifying and recording a new figure or panel revision, compare it with pr
 
 ## Review and ask
 
+For physical cleanup, report the gallery, Analysis, Processed Data and Paper Figures separately, including unchanged areas. Removing a menu entry changes visibility only. Distinguish deleted files, shared storage, evidence retained elsewhere and bytes actually reclaimed. Before recommending deletion, trace every retained method and freeze through its producer, source versions, input tables, environment lock, manifests, matched legend, shared consumers and rebuild commands. Rehearse the proposed mapping read-only against the retained readers. Keep unresolved dependencies. After approval test reversible absence and recheck the same readers and identities after removal. State whether verification used saved results, regeneration or a full refit.
+
 For Paper Figures, include [dynamic viewer checks](../../../docs/project-maintenance/storage.md#paper-figure-cleanup-checks) in the consumer review and repeat them after any authorized cleanup. Record unresolved targets and changes to selected versions.
 
 1. Read the [catalogue](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Maintenance%20Records/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html>), scoped figure state and [storage procedure](../../../docs/project-maintenance/storage.md). Use the host’s project-home equivalent on Mac. A dated catalogue supplies history. Verify current paths and exact identities separately. D:\ and the physical paper raw-data HDD are permanently read-only, including aliases. Exclude both from archive, quarantine and deletion proposals.

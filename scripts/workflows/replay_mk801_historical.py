@@ -55,6 +55,47 @@ def parquet_hashes(project, recording_id):
     }
 
 
+def replay_intermediate(project, recording_id, name, scratch):
+    """Recreate only the five retired exports for each completed mirror case."""
+    if recording_id not in {"20230419_02", "20230419_04"}:
+        raise FileNotFoundError(recording_id)
+    if __package__:
+        from .verify_historical_trials import reconstruct
+    else:
+        from verify_historical_trials import reconstruct
+
+    data = project.parents[3]
+    current = data / "mk801-direct-D-45-20261206-v1/cases" / recording_id / "project"
+    if project != data / INTERMEDIATE_RUN / "cases" / recording_id / "project":
+        raise ValueError(project)
+    if current.resolve() != current or project.resolve() != project:
+        raise ValueError("Unexpected intermediate replay source")
+    old, new = (parquet_hashes(root, recording_id) for root in (project, current))
+    sources = []
+    for root in (project, current):
+        manifest = read(root / "Metadata" / f"{recording_id}_source_manifest.json")
+        if manifest["recording_id"] != recording_id:
+            raise ValueError(root)
+        sources.append(manifest["sources"])
+    changes = {}
+    for key, filename in (("camera", "camera.parquet"), ("tracking", "tracking.parquet"),
+                          ("protocol", "stimulus_events.parquet")):
+        if sources[0][key]["sha256"] != sources[1][key]["sha256"]:
+            raise ValueError(f"Different acquisition for {recording_id}: {key}")
+        changes[filename] = {"source_path": sources[0][key]["path"]}
+    grid = "frame_preprocessed_grid700.parquet"
+    changes[grid] = {"source_camera_sha256": old["camera.parquet"],
+                     "source_tracking_sha256": old["tracking.parquet"]}
+    changes["frame_activity_candidates-grid700.parquet"] = {
+        "source_corrected_sha256": old[grid], "source_tracking_sha256": old["tracking.parquet"]}
+    if name not in changes:
+        raise FileNotFoundError(name)
+    source = current / "Processed data" / recording_id / name
+    reconstructed = scratch / name
+    reconstruct(source, reconstructed, changes[name], new[name], old[name])
+    return reconstructed, source
+
+
 def load_verifier(case, reference, saved):
     earlier = case.parents[1]
     continuation = earlier / "resume-after-analysis-cutover-v2"
@@ -154,9 +195,13 @@ def replay(recording_id, *, repo=REPOSITORY, scratch_root=None, run_name=EARLIER
                 value = data / replacement["retained_relative_to_reanalysis_root"]
                 if not value.resolve().is_relative_to(data.resolve()):
                     raise ValueError(f"Replacement is outside the processed project: {value}")
-            path = resolve_artifact(value, expected_sha256=sha, repo=repo)
+            if run_name == INTERMEDIATE_RUN and replacement is None and not original.exists():
+                path, source = replay_intermediate(project, recording_id, name, run)
+                resolutions[name] = {"reconstructed_from": str(source), "historical_sha256": sha}
+            else:
+                path = resolve_artifact(value, expected_sha256=sha, repo=repo)
+                resolutions[name] = str(path)
             redirects[replay_project / parquet_dir / name] = path
-            resolutions[name] = str(path)
         virtual = {
             parent for path in redirects for parent in path.parents
             if parent.is_relative_to(run)

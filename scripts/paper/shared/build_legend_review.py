@@ -637,6 +637,44 @@ from classical_conditioning.figures.review_html import svg_editing_page
 
 from classical_conditioning.figures.review_html import working_review_page
 
+def publish_presentation(state_path, baseline, *, candidate_svg=None, style_reference=None,
+                         style_exception=None, visual_review=None, **options):
+    """Extend the original ticket so the existing publication lock checks the pair."""
+    from classical_conditioning.figures.presentation_edit import publish_presentation as publish
+    from tempfile import TemporaryDirectory
+    from scripts.paper.shared.frozen_style import inferred_scope, publication_check
+    from classical_conditioning.operations.candidate_paths import candidate_directory
+
+    if not candidate_svg:
+        return publish(state_path, baseline, visual_review=visual_review, **options)
+    ticket = json.loads(Path(baseline).read_bytes())
+    snapshot = Snapshot([__file__, state_path, baseline, candidate_svg])
+    snapshot.bind_hashes(ticket["starting_hashes"])
+    state = json.loads(Path(state_path).read_bytes())
+    svg = Path(candidate_svg).read_bytes()
+    selected = state.get(state.get("default_display", "draft"), state)
+    if digest(svg) != selected.get("working_svg", {}).get("sha256"):
+        if not visual_review or not visual_review.strip():
+            raise ValueError("SVG changes require actual visual review")
+        panels = state.get("panel_ids") or state.get("panel_id")
+        scope = inferred_scope(state.get("figure_id"), panels)
+        review = publication_check(svg, style_reference or scope, snapshot, style_exception)
+        if scope and style_reference and scope != style_reference.upper():
+            if not style_exception or not style_exception.strip():
+                raise ValueError("Explain why this scope needs a different reference")
+            review["review_exception"] = style_exception.strip()
+        visual_review = {"observations": visual_review, "style_review": review}
+    snapshot.check()
+    ticket["starting_hashes"] = snapshot.hashes
+    # The original ticket is immutable. The private extension lives only during publication.
+    parent = candidate_directory(Path(baseline).resolve().parent, existing=True)
+    with TemporaryDirectory(dir=parent) as temp:
+        extended = Path(temp) / "review.json"
+        extended.write_bytes(json.dumps(ticket).encode())
+        return publish(state_path, extended, candidate_svg=candidate_svg,
+                       visual_review=visual_review, **options)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path);parser.add_argument('--baseline',type=Path,help='Starting ticket from figure_working_copy.py begin; required after state bootstrap');parser.add_argument('--preserve-figure2-from',type=Path,help='Authenticated version-bound review to preserve Figure 2 byte-for-byte');parser.add_argument('--update-current',action='store_true',help='Guarded replacement of the exact active HTML/SVG pair; no extra working version');parser.add_argument('--panel-e-legend',type=Path,help='Stage a replacement Figure 1 legend as a guarded input and publish it with the current draft');parser.add_argument('--visual-review-note',help='Record an actually completed visual review against the saved Figure 1 SVG');parser.add_argument('--layout-frames',type=Path,help='Explicit future layout frame metadata; current geometry is not rearranged');parser.add_argument('--comparison-review',action='store_true',help='Explicitly requested expanded review with original/candidate figures, notes and provenance')
     parser.add_argument('--state',type=Path,default=ROOT/'docs/paper/figures/figure-01/current-state.json')
@@ -644,16 +682,18 @@ def main():
     parser.add_argument('--candidate-legend',type=Path)
     parser.add_argument('--presentation-changes',type=Path)
     parser.add_argument('--candidate-layout-evidence',type=Path)
+    parser.add_argument('--style-reference', help='Comparable frozen scope, e.g. 2:G')
+    parser.add_argument('--style-exception', help='Explain an intentional reviewed difference or missing reference')
     args=parser.parse_args()
     if args.candidate_svg or args.candidate_legend:
         if not args.baseline or not args.update_current:
             parser.error('Presentation publication requires --baseline and --update-current')
         if args.output:parser.error('Presentation publication uses the exact selected output; omit --output')
-        from classical_conditioning.figures.presentation_edit import publish_presentation
         print(json.dumps(publish_presentation(args.state,args.baseline,candidate_svg=args.candidate_svg,
             candidate_legend=args.candidate_legend,
             changes=json.loads(args.presentation_changes.read_text()) if args.presentation_changes else [],
-            visual_review=args.visual_review_note,layout_evidence=args.candidate_layout_evidence),indent=2))
+            visual_review=args.visual_review_note,layout_evidence=args.candidate_layout_evidence,
+            style_reference=args.style_reference,style_exception=args.style_exception),indent=2))
         return
     if not args.output:parser.error('Reconstruction requires --output')
     if args.state.resolve() != (ROOT/'docs/paper/figures/figure-01/current-state.json').resolve():

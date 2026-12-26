@@ -2,6 +2,7 @@
 
 The 16 December Figure 2 presentation revision freezes linked groups A–C, D–F and G–I and the full assembly. It preserves the 7 December observational analysis and caption. The scoped state links the freeze manifests and the historical panel selections.
 
+- [G methods and original artwork](<../../../../../Paper Figures/Workspace/Figures/figure-02/panel-g/studies/december-version-review/study.html>)
 - [Review concerns](review.md)
 
 - [Assembly instructions](assembly.md)
@@ -14,7 +15,6 @@ The 16 December Figure 2 presentation revision freezes linked groups A–C, D–
 | Scope | Saved reader and matching evidence |
 |---|---|
 | D, historical 54-fish preview | [Legend](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-02/panel-d/versions/delay-54-c68ec860/legend.txt>) · [File identities](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-02/panel-d/versions/delay-54-c68ec860/storage-manifest.json>) |
-| A/D/G, 56-fish assembly | [Assembly and legend](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-02/assembly/versions/figure-02-delay-reanalysis-9edb7b2b8bc9/figure.html>) · [Snapshot and inputs](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-02/assembly/versions/figure-02-delay-reanalysis-9edb7b2b8bc9/evidence.json>) |
 | Later D statistics comparison | [Assembly review](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Scientific%20Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-delay-D-statistics-20261205-81029c7f57a8/figure.html>) · [Panel D Holm18 statistics](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Scientific%20Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/assembly/versions/figure-02-delay-D-statistics-20261205-81029c7f57a8/D-statistics-Holm18.csv>) |
 
 The [source comparison](../../../../records/repository-history/2026-12-06-delay-preview-comparison.md) explains the cohort differences. The joint D/E version B freeze has its own scientific selection.
