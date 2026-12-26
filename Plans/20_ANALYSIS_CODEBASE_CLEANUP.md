@@ -307,6 +307,16 @@ An exact retained alternative has already been identified for `i-render`. Verify
 - Preserve notebook identities, annotations, manual edits and original review versions.
 - Check every affected Figure 2 alternative study against the December 24 retention decision.
 
+### D3a. Simplify the project homepage one item at a time
+
+**Joaquim’s decision, 25 December 2026.** Keep [the project homepage](<../../START-HERE.html>) as the single entry point. Start the clutter review at `F:/Analysis + Paper/START-HERE.html`. Follow its actual links through the figure and Shared Studies viewers, generated menus, reading bookmarks and nested indexes. Compare this inventory with the underlying versions and folders to catch duplicate, stale and unlinked material.
+
+1. For each item, show Joaquim what it contains, why it exists, the exact version, its readers and whether a successor covers it. Record his decision before advancing. Start with the seven [Workspace references](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-plan-20-df/review-links.md>). The homepage is item 1. Do not repair the rest in bulk.
+2. Keep the visible scientific choices to verified frozen work and alternatives that are both maintained and actively under study. Require a current question, owner, latest update and next action for alternatives. Review ordinary drafts, old checkpoints, historical menus, shared discussions, recovery links and duplicated guides for removal from the homepage by default. Keep useful methods and provenance reachable from the relevant figure.
+3. For any current data display, require December 2026 processed data from the [approved pipeline generation](../docs/paper/decisions.md#valid-processed-data-for-current-analyses--6-december-2026). Verify input hashes and processing records. Raw recording dates, later renders and copy dates do not establish this. Flag older or unverified inputs even in frozen figures. Preserve the frozen original and ask Joaquim about conflicts before changing visibility or proposing a replacement.
+4. Separate removing a menu entry, retiring a study and deleting stored files. Check embedded artwork, manual notes, notebook identities, scientific records and downstream readers. Keep unique evidence and recovery paths. Route proposed storage changes to Main for a separate author decision.
+5. Update generators and publication controls together. Preserve required bookmarks and test the actual master page, all viewers and retained links before, during and after a reversible trial. Compare selections, source hashes and frozen dependencies. Record each outcome in the [implementation index](IMPLEMENTATION_STEP_INDEX.md#plan-20-follow-up). Keep 20A and the five deferred Figure 2 links on hold.
+
 ### D4. Resolve the 10-second Trace historical reader
 
 Investigate the missing `DE-corrections/render/render-evidence.json`.
