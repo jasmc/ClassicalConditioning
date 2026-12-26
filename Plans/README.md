@@ -44,7 +44,7 @@ Plans 3.1, 3.2 and 5.1 sit under their parent workstreams. The Figure 3 learning
 
 - [Governance](../docs/project-maintenance/governance.md) records durable rules.
 - [Decisions](../docs/paper/decisions.md) records approved scientific choices.
-- [Paper review agenda](../docs/paper/review.md) and [panel concerns](../docs/paper/figures/README.md) keep criticism separate from approval.
+- [Paper review](../docs/paper/review.md) routes open questions to the owning plans and [figure records](../docs/paper/figures/README.md).
 - [Freeze index](../records/frozen-analyses/selections.md) identifies exact scoped freezes.
 - [Archive instructions](../records/repository-archive/README.md) describe pending external payloads.
 

@@ -7,6 +7,35 @@ individual heterogeneity, and the required learner-analysis workstream
 shared bout-segmentation configuration
 **Does not require for discussion:** final paper-scale artifacts
 
+## Observations and claims
+
+For each outcome report the eligible denominator, observed trials, valid
+coverage and contributing fish. In a covered quiet bin, time moving can be
+zero while conditional intensity is undefined. Inadequate tracking leaves
+movement unknown. Display occurrence or time moving alongside conditional
+vigor and distinguish complete stops, missing tracking and interpolated values.
+
+For [Figure 2 G–I](../docs/paper/figures/figure-02/current-methods.md#december-figure-2-gi-event-window-draft)
+distinguish the plotted log difference, the baseline-adjusted model and the
+[companion arithmetic ratio](../docs/paper/decisions.md#crbaseline-timing-margin--4-december-2026).
+Preserve the [scoped selections](../records/frozen-analyses/selections.md),
+including D/E B and G. Check assumptions, uncertainty, test families and
+diagnostics for each new contrast. Comparisons of smoothers and raw estimates
+remain exploratory. Define and validate acquisition onset and subsequent
+decline separately. Neither the first band excluding zero nor a later loss of
+significance establishes a biological onset or extinction time.
+
+For individual expression follow the [Figure 3 synthesis](<../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/figure-03-synthesis-2026-12-25.md>)
+and [December reporting decision](../docs/paper/decisions.md#figure-3-delay-expression-fractions--7-december-2026).
+First assess suppression in Test 1–5 (Test 1 optional) relative to the fish’s own Pre and
+comparable controls. Then report the subset with corroborating training
+evidence. Separate training-only expression, observed interruption and gaps in
+observation. Apply the same assessment to unpaired fish and report flag rates,
+uncertainty and assessable denominators. A training-only predictor answers a
+different question. Evaluate continuous trajectories and heterogeneity before
+adopting categories. The roster, meaningful change and classification method
+remain open for author review.
+
 ## Training slopes and the proposed fish-subset check
 
 For the Train comparison, state the group-level offset and the group difference in change over trials as distinct contrasts. Specify the trial range, fish-level repetition and availability of defined observations in each condition. Identify the effect size, units and uncertainty for the chosen contrast. For session summaries, name what is averaged or taken as a median within fish and which independent units contribute to the interval.

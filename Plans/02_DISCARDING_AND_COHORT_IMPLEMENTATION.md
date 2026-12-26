@@ -8,6 +8,25 @@ the approved cohort version. Model and comparison eligibility is owned by
 [Plan 06](06_ANALYSIS_AND_STATISTICS.md#deferred-discarding-questions-rows-1722)
 and the figure-specific model plans listed below.
 
+## From recording to eligible fish
+
+Reconcile the raw recording, corrected event log, processing run, acquisition ID
+and proposed comparison before pooling. List failures, repeated recordings,
+shared controls and pending cases. Show counts at each transition separately
+for recordings and unique fish. Apply the [whole-fish decision](../docs/paper/decisions.md#whole-fish-inclusion-and-experiment-assignment--4-december-2026).
+Separate technical QC from behavior-dependent review and from missing outcomes
+within accepted fish. Keep the author’s roster decision separate from permission
+to process a recording. Reuse verified outputs for shared fish.
+
+Require the [December processing generation](../docs/paper/decisions.md#valid-processed-data-for-current-analyses--6-december-2026).
+Bind the [shared detector](../docs/paper/decisions.md#shared-routine-swim-bout-detector--4-december-2026)
+and [within-bout angular vigor](../docs/paper/methods/activity-and-bouts.md#locked-within-bout-angular-vigor)
+separately. The detector uses the selected Butterworth envelope. Within-bout
+angular speed uses the seven-sample cubic Savitzky–Golay smoother on the
+supported 700 Hz grid. Validate implementation and support on the same
+time base and bout mask. Keep older candidate comparisons as sensitivity
+work. Carry both identities into main and supplementary outputs.
+
 ## Boundary and evidence
 
 Automatically pass a straightforward terminal check when the identified pulse is [strictly longer than 475 ms](../docs/paper/decisions.md#stimulus-timing-gates--5-december-2026), onset is supported, all five seconds have valid tracking and bout activity overlaps the window. Exactly 475 ms or less leaves viability unresolved even if the fish moves. Retain the trace and result for a pass without placing that case in the author's review queue solely for the terminal check.

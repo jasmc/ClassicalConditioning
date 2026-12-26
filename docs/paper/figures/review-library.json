@@ -584,15 +584,6 @@
       "context": "Supporting discussion; accepted definitions, author decisions and scientific selections remain in repository records.",
       "entries": [
         {
-          "id": "study-source-7",
-          "title": "Paper review agenda",
-          "storage": "outputs",
-          "path": "shared/studies/paper-review-agenda.md",
-          "sha256": "4c9602f5a6e13c689caf90042fff70b1af1fd1379870489f711c56d853b9fdb1",
-          "status": "Study source · discussion, not approval",
-          "description": "Canonical Markdown moved from docs/paper/review.md. Existing HTML guides retain their original paths."
-        },
-        {
           "id": "study-source-11",
           "title": "Review agenda",
           "storage": "archive",

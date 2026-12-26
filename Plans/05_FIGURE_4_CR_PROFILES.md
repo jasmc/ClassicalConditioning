@@ -92,6 +92,26 @@ one merged learner-input check; it does not run a classifier. Only technical
 columns may inform primary review. After learner labels exist, report the
 exploratory status by condition and learner stratum.
 
+## Timing and independent evaluation
+
+Check each fish’s authenticated corrected log and schedule, including partial
+reinforcement and shortened recordings. Verify CS duration separately from
+the [CS offset to US onset gap](../docs/paper/decisions.md#stimulus-timing-gates--5-december-2026).
+For paired trials the expected gaps are −1, +3 and +10 s for Delay, fixed
+3 s Trace and fixed 10 s Trace, respectively. Check the logged onset against
+that schedule. Unpaired and catch trials have no expected pairing gap.
+Use 9, 13 and 20 s from cue onset as assay-matched landmarks where applicable.
+Flag any earlier 9 s fixed-3-s-Trace guide for review. Logged times cannot
+establish physical stimulus latency without independent calibration.
+
+Record each fish’s trials used for learning scores and for evaluation. Keep
+same-data strata descriptive. For independent claims specify the held-out,
+cross-fitted or independent design, handle absent or unmeasurable responses
+explicitly and exclude post-shock activity from anticipatory timing. The
+10 s Trace landmark at +20 s is at the observation boundary. Estimating a
+peak or onset needs its own method and uncertainty. Use the representation
+approved in Figure 3, adapting the renderer if categories are unsupported.
+
 ## Experiment-owned catch and block definitions
 
 For `allDelay`, `all3sTrace`, and `all10sTrace`, CS trials
@@ -100,7 +120,22 @@ trial and a catch trial. Catch membership and declared ten-trial blocks come
 from `ExperimentSpec`; commands and plotting modules must not maintain private
 trial lists.
 
+### December observational drafts
+
+The [pooled probe draft](<../../Paper Figures/Workspace/Figures/figure-04/assembly/versions/three-assay-catches-20261207-b5a572a8/legend.md>)
+uses four training catches plus the first Test cue. Omit shock-contaminated
+probe windows. The [ten-trial draft](<../../Paper Figures/Workspace/Figures/figure-04/assembly/versions/ten-trial-blocks-20261207-b5a572a8/legend.md>)
+keeps trials in their scheduled blocks. During training both arms stop at
+the nominal US time or an earlier actual shock. Check complete pre-cutoff
+bins and report contributors. Both drafts summarize time moving and
+conditional intensity by taking within-fish medians, then averaging the
+contributing fish equally. Keep shared controls identifiable across assays.
+
 ## CR-profile estimands
+
+The following scaled-activity and median/IQR specification is for the proposed
+integrated workflow. It differs from the December drafts above. Confirm the
+outcome and aggregation with the author before adopting it.
 
 Catch and block temporal profiles use `Scaled total activity` and the existing
 temporal-profile coverage field. Values below the configured coverage threshold

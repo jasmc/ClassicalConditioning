@@ -11,6 +11,24 @@ For the current Nature work, start with the
 author constraints, authenticated baseline, H01–H10 work packages and acceptance.
 The N/F tables below retain the detailed requirement/finding identifiers.
 
+## From example fish to population panels
+
+For each example record the acquisition, condition, phase and correspondence
+between displayed and acquisition trial numbers. Check the [author’s example
+selection](../docs/paper/decisions.md#figure-1-example-trials--4-december-2026)
+against the [selected Figure 1](../docs/paper/figures/figure-01/README.md).
+Qualitative selection illustrates behavior. It cannot determine group membership
+or population weights. Preserve earlier V12 evidence within its original scope.
+
+For [December Figure 2](<../../Paper Figures/Workspace/Figures/figure-02/frozen/figure-02-event-windows-20261216-v02/figure-02-event-windows-20261216-v02-legend.md>),
+trace A–C from each fish’s baseline-centred one-second log-vigor medians
+through the mean across contributing fish to robust row scaling. Show valid-bin
+fractions and contributing fish by condition, trial and time bin. Distinguish an
+all-valid-frame diagnostic from conditional intensity. For D–F preserve pairing,
+block coverage, clipping indicators and full-value tests. Review each
+contrast and multiplicity family with [Plan 06](06_ANALYSIS_AND_STATISTICS.md#observations-and-claims).
+A presentation freeze does not resolve cohort or inference questions.
+
 ## Implementation to reuse
 
 The assembler now provides no-write source/geometry preflight, external-artifact resolution, original/candidate provenance, reproduction commands, baseline comparisons and locked transactional publication. It checks panel payloads, clipping and shared assembly context; protects bound inputs and accepted/managed artifacts; and rolls back failed publication. These are existing building blocks, not tasks to implement again.

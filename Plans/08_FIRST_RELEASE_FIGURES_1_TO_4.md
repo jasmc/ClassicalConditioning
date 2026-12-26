@@ -29,6 +29,18 @@ Learner counts/classifications belong to Figure 3 and its owning scientific
 plan only. Do not add them to Figures 1/2. Relevant fish/cohort sample sizes,
 block-specific denominators and matched-control identities remain required.
 
+## Panel evidence handoff
+
+For each main panel and any later supplement, bind its version and stated
+claim to the selected source and recipe hashes, metric, cohort, fish and
+trial counts, missingness, aggregation, numerical checks, uncertainty,
+diagnostics, inference status and final-size visual review. Record unresolved
+criticisms with their owning panel. Verify the panel, caption and manuscript
+against the same evidence. Publish one coherent selection record for the
+approved release. Assign supplementary numbers after content approval.
+Alternative layouts remain proposals until selected. A rearrangement cannot
+promote exploratory work or add a new eligibility decision.
+
 ## Work
 
 - Reconcile the four selected assemblies with their newest scoped panel selections, definitions, counts, captions and manuscript claims.
