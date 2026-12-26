@@ -61,8 +61,15 @@ def verify(case_dir, nominal):
         keep.append([("FrameID", ">=", int((cue-epoch-16000)*.7)-1),
                      ("FrameID", "<", int((cue-epoch+nominal+1000)*.7)+1)])
     ids = ["FrameID", CAPTURE_TIME, CAPTURE_EPOCH]
-    f = pd.read_parquet(checked(data / "frame_activity_candidates-grid700.parquet", metrics["metrics_sha256"]),
-                        columns=ids+["FrameStep", "DeltaTimeMs", *METRIC_IDS], filters=keep)
+    if not __package__:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from scripts.workflows.verify_historical_trials import ACTIVITY, activity_input
+    with activity_input(case_dir / "processed", rid) as source:
+        if digest(source) != metrics["metrics_sha256"]:
+            raise ValueError(f"{rid}: activity differs from its producer")
+        bindings[str(data / ACTIVITY)] = metrics["metrics_sha256"]
+        reconstructed = source != data / ACTIVITY
+        f = pd.read_parquet(source, columns=ids+["FrameStep", "DeltaTimeMs", *METRIC_IDS], filters=keep)
     m = pd.read_parquet(checked(data / "movement_state_candidates-grid700.parquet", motion["movement_sha256"]),
                         columns=ids+list(DETECTOR_COLUMNS), filters=keep)
     manifest_path = meta / f"{rid}_source_manifest.json"
@@ -100,7 +107,8 @@ def verify(case_dir, nominal):
             comparisons.append({"cs":ordinal, "margin_ms":margin, "latency_ms":end-cue,
                                 **{k:float(v) if np.isfinite(v) else None for k,v in zip(fields, expected)}})
     print(f"Verified {rid} ({cfg['experiment']})", file=sys.stderr, flush=True)
-    return {"recording":rid, "experiment":cfg["experiment"], "bindings":bindings, "comparisons":comparisons}
+    return {"recording":rid, "experiment":cfg["experiment"], "bindings":bindings,
+            "activity_reconstructed": reconstructed, "comparisons":comparisons}
 
 
 if __name__ == "__main__":
@@ -112,6 +120,7 @@ if __name__ == "__main__":
         repo / "src/classical_conditioning" / name for name in (
             "analysis/cs_us_windows.py", "analysis/trial_outcomes.py", "preprocessing/frame_clock.py",
             "preprocessing/bout_detector.py", "config/reviewed_cs_us_pairs.json"))]
+    sources.append(repo / "scripts/workflows/verify_historical_trials.py")
     before = {str(path.relative_to(repo)): digest(path) for path in sources}
     result = [verify(args.sentinels / rid, nominal) for rid, nominal in (
         ("20221115_07", 9000), ("20230419_10", 13000), ("20250715_08", 20000))]

@@ -12,6 +12,12 @@ from scripts.workflows import verify_historical_trials as trials
 
 
 class HistoricalReaders(unittest.TestCase):
+    def test_activity_replay_rejects_unrelated_or_unreviewed_paths(self):
+        for rid in ("20221115_07", "20230419_10"):
+            with self.assertRaises(FileNotFoundError):
+                with trials.activity_input(Path("missing"), rid):
+                    self.fail("unexpected replacement")
+
     def test_sentinel_replay_requires_both_file_identities(self):
         import pyarrow as pa
 

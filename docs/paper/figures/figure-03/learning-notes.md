@@ -100,6 +100,10 @@ The pasted classifier notes propose a comparison for Gate L. Use the same review
 
 Retain continuous estimates, uncertainty and coverage for every eligible fish. Test the full scoring and threshold-selection procedure on held-out matched unpaired controls, including holding out the recording day where supported. Report the control flag rate with its uncertainty, the number of unclassifiable fish, and sensitivity to trial support and threshold. Use simulated or otherwise independently known response patterns to assess false negatives under early plateaus, noisy measurements or sparse trials. A conditional slope interval and the rate of flags in held-out controls address different questions. Leave the classification choice open for Gate L.
 
+### Prior shock and trial eligibility · 26 December 2026 · delay-us-recovery
+
+**Proposed.** [Study plan and open decisions](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/figure-03-synthesis-2026-12-25.md#how-long-can-a-prior-shock-affect-the-comparison>). Compare the Delay overlap screen with an additional interval before baseline based on measured recovery after the US. Check whether losing different numbers of trials changes the opportunity to observe sustained suppression. Recovery time and additional exclusions remain open.
+
 ### Individual Delay dynamics · 24 December 2026 · delay-dynamics-20261224-v01
 
 **25 December review.** Recomputing the earlier rule within the provisional roster left only two paired fish and no controls with a decision. Its control flag rate is undefined. The [later comparison](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/figure-03-synthesis-2026-12-25.md#what-changed-on-24-december>) distinguishes observed group changes, individual curves and held-day prediction. [Corrected rule denominators](<../../../../../Processed Data/paper-behavioral-reanalysis/delay-dynamics-20261224-v01/comparison-corrected/fractions.csv>)

@@ -57,7 +57,7 @@ def check(repo=ROOT):
     if reader == "d04781623009b94911bb89b11601a599ff88effa66ca8155f85f667d177f0c3f":
         reader = "939649250ab436dbc7e1cff9ebe4791a435b134c0bbb7c62cf14452c96371e87"
         verify(repo / "scripts/workflows/verify_historical_trials.py",
-               "5076685b235880919c903479928b367be2700954070011278071674f0ee52a48")
+               "f8b7442dbd2446d71e37a0231a6d3ea7fd6e7b8e0eb50a092015098e7320d395")
     verify(repo / "scripts/workflows/replay_mk801_historical.py", reader)
     # The reader imports the continuation helper even for original verifier cases.
     successor = checkpoint["successor_producers"]

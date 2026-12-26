@@ -214,6 +214,47 @@ def verify_geometry():
     return reports
 
 
+ACTIVITY = "frame_activity_candidates-grid700.parquet"
+ACTIVITY_CASES = ("20221115_07", "20221115_09")
+
+
+@contextmanager
+def activity_input(project, rid):
+    """Provide an authenticated historical metrics table only for retired inputs."""
+    relative = Path("Processed data") / rid / ACTIVITY
+    original = project / relative
+    if original.is_file():
+        yield original
+        return
+    root = DATA / "behavioral-reanalysis-review-20261204/sentinels"
+    if rid not in ACTIVITY_CASES or project.resolve() != root / rid / "processed":
+        raise FileNotFoundError(original)
+    live = DATA / "paper-behavioral-reanalysis/terminal-qc-20261205-v1/cases" / rid / "processed"
+    scratch = HOME / "Paper Figures/Recovery/Maintenance Records/repository-history"
+    if HOME != Path("F:/Analysis + Paper") or scratch.resolve() != scratch:
+        raise ValueError(scratch)
+    require_writable_storage(scratch)
+    def marker(base, suffix):
+        path = base / "Metadata" / f"{rid}_{suffix}.json"
+        result = json.loads(path.read_bytes())
+        if result["recording_id"] != rid or result.get("status", "complete") != "complete":
+            raise ValueError(path)
+        return result
+
+    old, new = (marker(base, "candidate-grid700_complete") for base in (project, live))
+    for key in ("recipe", "tracking_support_version"):
+        if old[key] != new[key]:
+            raise ValueError(key)
+    grid = marker(project, "grid700-preprocess_complete")
+    manifest = marker(project, "source_manifest")
+    changes = {"source_corrected_sha256": grid["frames_sha256"],
+               "source_tracking_sha256": manifest["artifacts"]["tracking"]["sha256"]}
+    with tempfile.TemporaryDirectory(dir=scratch, prefix="metrics-check-") as temp:
+        dest = Path(temp) / ACTIVITY
+        reconstruct(live / relative, dest, changes, new["metrics_sha256"], old["metrics_sha256"])
+        yield dest
+
+
 @contextmanager
 def historical_project(project, rid):
     """Provide the original numerical inputs to historical analyses and compact_export."""
@@ -232,7 +273,44 @@ def historical_project(project, rid):
                 if not target.exists():
                     target.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(path, target)
+        activity = Path("Processed data") / rid / ACTIVITY
+        if not (stage / activity).exists():
+            with activity_input(project, rid) as source:
+                shutil.copyfile(source, stage / activity)
         yield stage
+
+
+def verify_bins():
+    """Replay the original temporal and heatmap checks in isolated case folders."""
+    root = DATA / "behavioral-reanalysis-review-20261204"
+    code = (root / "verify_panel_bins.py").read_bytes()
+    if hashlib.sha256(code).hexdigest() != "2d2c0878d3db4b0e011ea95e883acabd450bda0c6a1477cb51a079f86c28f038":
+        raise ValueError("Historical bin checker changed")
+    scratch = HOME / "Paper Figures/Recovery/Maintenance Records/repository-history"
+    require_writable_storage(scratch)
+    if HOME != Path("F:/Analysis + Paper") or scratch.resolve() != scratch:
+        raise ValueError(scratch)
+    reports = {}
+    for rid in ACTIVITY_CASES:
+        case = root / "sentinels" / rid
+        folder = Path("processed/Processed data") / rid
+        with tempfile.TemporaryDirectory(dir=scratch, prefix="bin-check-") as temp:
+            check = Path(temp) / "verify_panel_bins.py"
+            check.write_bytes(code)
+            stage = Path(temp) / "sentinels" / rid
+            (stage / folder).mkdir(parents=True)
+            shutil.copyfile(case / "heatmap-inputs.parquet", stage / "heatmap-inputs.parquet")
+            for name in ("movement_state_candidates-grid700.parquet", "grid700_stimulus_alignment.parquet",
+                         "candidate_temporal_outcomes-grid700.parquet"):
+                shutil.copyfile(case / folder / name, stage / folder / name)
+            with activity_input(case / "processed", rid) as source:
+                shutil.copyfile(source, stage / folder / ACTIVITY)
+            subprocess.run([sys.executable, "-B", str(check), rid], check=True)
+            result = json.loads((stage / "bin-verification.json").read_bytes())
+            if result != json.loads((case / "bin-verification.json").read_bytes()):
+                raise ValueError(f"Different temporal or heatmap result for {rid}")
+            reports[rid] = result
+    return reports
 
 
 def verify_project(project, rid):
@@ -280,6 +358,9 @@ def verify_cases():
 
 
 if __name__ == "__main__":
-    print(json.dumps(verify_cases(), indent=2))
-    if sys.argv[1:] == ["--geometry"]:
-        verify_geometry()
+    if sys.argv[1:] == ["--bins"]:
+        verify_bins()
+    else:
+        print(json.dumps(verify_cases(), indent=2))
+        if sys.argv[1:] == ["--geometry"]:
+            verify_geometry()
