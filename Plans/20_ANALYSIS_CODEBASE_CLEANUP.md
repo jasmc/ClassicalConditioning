@@ -443,7 +443,11 @@ Keep the [archived original](<../../Paper Figures/Recovery/Scientific Archive/re
 2. Before retiring index.html or the two archived build_reader scripts, separate the catalogue dependency in build, publish, refresh, validation and the [cutover](../scripts/maintenance/publish_figure_library_cutover.py) and [rehearsal](../scripts/maintenance/rehearse_figure_library_cutover.py) checks. Preserve independent link verification, activation and rollback. Test with both readers absent and verify the live guide and all affected tools before asking for disposition. Leave historical references and recovery records intact.
 3. Keep the database, its builder, fish-processing inventories and builder, assessments and scientific evidence outside this retirement scope. [Fish membership code](../scripts/reviews/fish_catalogue_memberships.py) reads the processing inventory. No reader retirement is authorized here.
 
-**Item 15 pending.** The [embedded catalogue introduction](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-homepage-review/cross-drive-navigation/item-15.json>) opens with an Analysis + Paper link back to the same homepage and a dated description. Decide on that self-link and paragraph only. Review Shared studies and Plain-text legends individually. Preserve guide-00.json and its file checks, bookmarks, search and all figure content. [The refresh code](../scripts/reviews/figure_shelf.py) recreates the introduction from the guide.
+#### Item 15 · Catalogue introduction
+
+**C implemented.** Replaced the homepage self-link and outdated figure status paragraph in [the guide source](<../../Paper Figures/Workspace/Review Library/guide-00.json>) and [START-HERE](<../../START-HERE.html>) with instructions for Current panels and Find a topic. [The other links and six legend checks](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-homepage-review/catalogue-introduction/route.json>) are unchanged. The guide refresh reproduces the saved homepage exactly. [Baseline](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-homepage-review/catalogue-introduction/before.json>), [trial](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-homepage-review/catalogue-introduction/trial.json>) and [published](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-homepage-review/catalogue-introduction/after.json>) viewer results agreed. The root folder questions are recorded separately under G1 and H1. Nothing deleted.
+
+**Item 16 pending.** [Shared studies](<../../Paper Figures/Workspace/Shared Studies/INDEX.html>) appears in the main menu and the embedded introduction. Browse shared/reference artwork points to the same reader. [The link and version checks](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-homepage-review/catalogue-introduction/item-16.json>) identify 929 distinct version IDs, including 921 saved artwork entries and eight study illustrations. These are catalogue entries, not a file count. Decide whether to retain a single descriptive shortcut, remove the homepage shortcuts or leave them. Keep the underlying reader and files intact during navigation review.
 
 ### D4. Resolve the 10-second Trace historical reader
 
@@ -607,9 +611,11 @@ Inspect individually:
 | `.cache` | Separate scripts, preserved-input records and disposable logs |
 | `__pycache__` | Classify source-backed and source-less bytecode |
 | `Archive` | Hold 20 historical bytecode files |
-| `reviews` | Hold 24 historical bytecode files |
+| `reviews` | [24 historical bytecode files](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-homepage-review/catalogue-introduction/reviews.json>) reproduced exactly in memory. Hold pending separate author disposition. |
 | `src/*.egg-info` | Review generated installation metadata |
 | Root trace logs | Check original execution and retained equivalents |
+
+**Root reviews follow-up, 26 December.** This ignored directory contains only 24 Python 3.12 caches (365,872 bytes). It is separate from the 71 caches Joaquim chose to retain, [review tools](../scripts/reviews/) and [figure review evidence](../records/figure-reviews/README.md). All 24 recovered source hashes match the transfer inventory. In-memory compilation with the recorded filename and timestamp reproduced 19 directly and five after restoring CRLF in memory. No historical code was executed. No literal cache path was found in the checked code and test scopes. Check current writers, hidden contents and readers with the paths absent before removal. Preserve the source packages and the regeneration record. No removal authorized by the question.
 
 ### G2. Ignored outputs
 
@@ -666,7 +672,7 @@ Reduce maintenance clutter while keeping reconstruction possible.
 
 ### H1. Repository records
 
-Review all six major records families, currently containing 640 tracked files in total.
+**26 December recheck.** The [current records inventory](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-homepage-review/catalogue-introduction/records.json>) contains 641 tracked files, including the root README and the newly filed Plan 19. The [earlier H inventory](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-plan-20/H/members.csv>) had 640. All 70 frozen index entries still matched. Keep the directory. [Repository validation](../scripts/maintenance/check_structure.py) and [archive tooling](../scripts/maintenance/archive.py) read these records directly. Screen completed maintenance prose and obsolete navigation individually. Keep the six families and their evidence separate from ignored root caches.
 
 | Family | Treatment |
 |---|---|
