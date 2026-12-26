@@ -9,6 +9,21 @@ from scripts.reviews import folder_routes as routes, publication_hook as hook
 
 
 class FolderPublicationTests(unittest.TestCase):
+    def test_historical_routes_build_without_folder_tree(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            for _, relative in routes.ROUTES:
+                if routes.HISTORY in relative.parents:
+                    continue
+                target = home / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.touch()
+            with patch.object(routes, 'relocated_external_directory', side_effect=lambda path: path):
+                page = routes.annotate(b'<nav></nav>', home)
+                self.assertNotIn(b'Folder tree', page)
+                self.assertIn(b'Delay inventory study', page)
+                self.assertEqual(routes.annotate(page, home), page)
+
     def test_startup_routes_scientific_work_to_evidence_checklist(self):
         event = {'hook_event_name': 'SessionStart', 'session_id': 'reviewer'}
         context = hook.handle(event)['hookSpecificOutput']['additionalContext']

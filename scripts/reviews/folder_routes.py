@@ -22,7 +22,6 @@ INVENTORY_HASH = 'dfecf0d243790c6c6cb255ead01d57341ae37397249aaa7941d187ec9dd4e3
 D54 = FIGURES / 'figure-02/panel-d/versions/delay-54-c68ec860'
 D_FILES = ('block-values.csv', 'figure2-delay-D-preview.svg', 'figure2-delay-D-preview.png', 'legend.txt', 'source.py')
 ROUTES = (
-    ('Folder tree and catalogue coverage', HISTORY / '2026-12-06-folder-review.html'),
     ('Figure 1 F–H · historical one-second freeze', FIGURES / 'figure-01/panels-f-g-h/versions/figure-01-fgh-historical-one-second-managua-freeze-2026-10-13/selected-original.svg'),
     ('Figure 2 D · historical 54-fish preview', D54 / 'figure2-delay-D-preview.svg'),
     ('Delay inventory study and editable source', Path('ClassicalConditioning Outputs/shared/studies/delay-inventory-publication-20261206-v1/study.html')),
@@ -48,7 +47,7 @@ def annotate(raw, home):
         if not target.is_file():
             raise FileNotFoundError(target)
         links.append(f'<li><a href="{quote(target.relative_to(home).as_posix())}">{title}</a></li>')
-    section = ('<section id="folder-review"><h2>Folder tree and historical reviews</h2><ul>'
+    section = ('<section id="folder-review"><h2>Historical reviews</h2><ul>'
                + ''.join(links) + '</ul></section>').encode()
     if raw.count(section) == 1:
         return raw
