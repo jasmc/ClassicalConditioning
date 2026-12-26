@@ -13,8 +13,10 @@ _command_sys.path[:0] = [str(_COMMAND_REPOSITORY), str(_COMMAND_REPOSITORY / "sr
 
 
 import argparse
+from collections import Counter
 import hashlib
 import html
+from html.parser import HTMLParser
 import json
 import os
 from pathlib import Path
@@ -329,13 +331,27 @@ def reconcile_request(request_path, output_root, archive_root):
         classification_sha256=request['classification_sha256'])
 
 
-def markdown_links(path):
-    """Check local inline links in the Workspace indexes, including reading anchors."""
+class _ReadingAnchors(HTMLParser):
+    """Count actual bookmark IDs, ignoring comments, scripts and data attributes."""
+
+    def __init__(self):
+        super().__init__()
+        self.ids = Counter()
+
+    def handle_starttag(self, tag, attrs):
+        for key, value in attrs:
+            if key == 'id' and value and value.startswith('reading-'):
+                self.ids[value] += 1
+
+
+def markdown_links(path, *, content=None):
+    """Check saved or proposed Workspace text relative to its intended index path."""
     issues, anchors, count = [], {}, 0
-    try:
-        content = path.read_text(encoding="utf-8")
-    except OSError as error:
-        return {"links": 0, "issues": [str(error)]}
+    if content is None:
+        try:
+            content = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as error:
+            return {"links": 0, "issues": [str(error)]}
     for angle, bare in re.findall(r"\]\((?:<([^>]+)>|([^\s)]+))\)", content):
         href = angle or bare
         url = urlsplit(href)
@@ -345,12 +361,20 @@ def markdown_links(path):
         target = path.parent / unquote(url.path) if url.path else path
         if not target.is_file():
             issues.append("Missing target: " + href)
-        elif url.fragment.startswith("reading-"):
+        elif (fragment := unquote(url.fragment)).startswith("reading-"):
             if target not in anchors:
-                anchors[target] = set(re.findall(
-                    r"""\bid=["'](reading-[^"']+)["']""", target.read_text(encoding="utf-8")))
-            if url.fragment not in anchors[target]:
+                parser = _ReadingAnchors()
+                try:
+                    parser.feed(target.read_text(encoding="utf-8"))
+                    parser.close()
+                except (OSError, ValueError) as error:
+                    issues.append(f"Unreadable reading target: {href} ({error})")
+                    continue
+                anchors[target] = parser.ids
+            if not anchors[target][fragment]:
                 issues.append("Missing reading anchor: " + href)
+            elif anchors[target][fragment] > 1:
+                issues.append("Duplicate reading anchor: " + href)
     if not count:
         issues.append("No local links in " + str(path))
     return {"links": count, "issues": issues}

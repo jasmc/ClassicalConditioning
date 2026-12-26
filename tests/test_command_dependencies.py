@@ -160,22 +160,72 @@ def describe(query):
     print('Possible file dependencies', *(p for p in others if p.name in body), sep='\n  ')
 
 
+def postorder(graph, start, seen):
+    """Finish each reachable node once, without recursion on long import chains."""
+    seen.add(start)
+    stack = [(start, iter(graph[start]))]
+    while stack:
+        node, children = stack[-1]
+        for child in children:
+            if child not in seen:
+                seen.add(child)
+                stack.append((child, iter(graph[child])))
+                break
+        else:
+            stack.pop()
+            yield node
+
+
 def cyclic_edges(graph):
-    """An edge is cyclic exactly when its target can reach its source."""
-    for start in graph:
-        seen = set()
-        stack = list(graph[start])
-        while stack:
-            node = stack.pop()
-            if node in seen:
-                continue
-            seen.add(node)
-            if start in graph[node]:
-                yield node, start
-            stack.extend(graph[node])
+    """Kosaraju's two passes identify all edges inside strongly connected components."""
+    reverse = {node: [] for node in graph}
+    for source, targets in graph.items():
+        for target in targets:
+            reverse[target].append(source)
+
+    seen = set()
+    order = []
+    for node in graph:
+        if node not in seen:
+            order.extend(postorder(graph, node, seen))
+
+    seen.clear()
+    for root in reversed(order):
+        if root not in seen:
+            component = set(postorder(reverse, root, seen))
+            for source in component:
+                for target in graph[source]:
+                    if target in component:
+                        yield source, target
 
 
 class DependencyChecks(unittest.TestCase):
+    def test_only_directed_edges_inside_cycles_are_reported(self):
+        graph = {
+            'entry': {'a', 'b'}, 'a': {'b', 'c'}, 'b': {'c'}, 'c': {'a', 'd'},
+            'd': {'e'}, 'e': {'d', 'exit'}, 'exit': set(),
+            'self': {'self'}, 'isolated': set(),
+        }
+        self.assertCountEqual(cyclic_edges(graph), [
+            ('a', 'b'), ('a', 'c'), ('b', 'c'), ('c', 'a'),
+            ('d', 'e'), ('e', 'd'), ('self', 'self'),
+        ])
+
+    def test_deep_acyclic_chain_and_back_edge(self):
+        end = 5000
+        graph = {i: {i + 1} for i in range(end)}
+        graph[end] = set()
+        self.assertEqual(list(cyclic_edges(graph)), [])
+        graph[end].add(0)
+        self.assertCountEqual(cyclic_edges(graph), [(i, (i + 1) % (end + 1)) for i in graph])
+
+    def assert_mutual_imports(self, first, second):
+        sources = {'scripts.a': first, 'scripts.b': second}
+        names = set(sources) | {'scripts'}
+        graph = {name: set(imports(ast.parse(source), 'scripts', names)) - {'scripts'}
+                 for name, source in sources.items()}
+        self.assertCountEqual(cyclic_edges(graph), [('scripts.a', 'scripts.b'), ('scripts.b', 'scripts.a')])
+
     def test_aliased_dynamic_loaders_resolve_literal_arguments(self):
         tree = ast.parse("""
 import importlib as lib
@@ -216,10 +266,8 @@ load(name='scripts.real')
         prefix = 'from importlib import import_module as load\n'
         with self.assertRaisesRegex(ValueError, 'scripts.missing'):
             list(imports(ast.parse(prefix + "load(name='.missing', package=__package__)"), 'scripts', names))
-        graph = {name: set(imports(ast.parse(prefix + call), 'scripts', names))
-                 for name, call in [('scripts.a', "load(name='.b', package=__package__)"),
-                                    ('scripts.b', "load(name='scripts.a')")]}
-        self.assertEqual(set(cyclic_edges(graph)), {('scripts.a', 'scripts.b'), ('scripts.b', 'scripts.a')})
+        self.assert_mutual_imports(prefix + "load(name='.b', package=__package__)",
+                                   prefix + "load(name='scripts.a')")
 
     def test_delay_dynamics_dependencies_are_visible_without_importing_stages(self):
         folder = Path('scripts/paper/figure_03/delay_dynamics')
@@ -260,10 +308,7 @@ load(name='scripts.real')
         self.assertEqual(set(cyclic_edges(inventory()[1])) - known, set())
 
     def test_cycle_is_detected_through_relative_reader(self):
-        names = {'scripts.a', 'scripts.b', 'scripts'}
-        graph = {name: set(imports(ast.parse(source), 'scripts', names)) - {'scripts'}
-                 for name, source in [('scripts.a', 'from . import b'), ('scripts.b', 'import scripts.a')]}
-        self.assertEqual(set(cyclic_edges(graph)), {('scripts.a', 'scripts.b'), ('scripts.b', 'scripts.a')})
+        self.assert_mutual_imports('from . import b', 'import scripts.a')
 
     def test_relative_dynamic_and_missing_imports(self):
         names = {'scripts.a', 'scripts.a.b', 'scripts.a.c', 'scripts.x', 'scripts.y'}

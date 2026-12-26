@@ -29,7 +29,7 @@ The eight links below preserve the original assignments. For current work use th
 | Continuing owner | Responsibility and conditions for closure |
 |---|---|
 | Coordinator · B and C | Preserve the launch snapshot and both Delay generations. Reconcile concurrent Figure 2, Plan 07 and storage changes with their owners before staging. Keep scientific decisions, Methods, roster evidence and the single editable worksheet distinct. Recheck guide links, hook launch assumptions and catalogue scope after integration. |
-| A · scientific correctness | Reconcile the puromycin B processing and intake records with actual execution and the last usable checkpoint. Keep the source lock until resume requirements are resolved. Review the isolated dose fix against every consumer and historical result before integration. Keep pilot C, eligibility, exclusions and adoption separate. |
+| A · scientific correctness · **on hold by Joaquim** | Leave the puromycin B records, checkpoints and pinned source set unchanged. Keep the candidate separate. Do not prepare a restart, run producers or integrate the fix unless Joaquim reopens A. The earlier acceptance criteria remain for that future review. |
 | D · navigation, including G preview dependencies | Preserve the original links and hashes. Joaquim deferred the five Figure 2 HTML gaps while the [figure chat](codex://threads/01a2a2ce-e3b8-7c43-a7c3-5cf514cf3206) works. Revisit only after coordination. Check the Workspace README and Markdown routes, the two-link landing section, the 54-fish originals and the missing 10-second Trace render evidence. Respect the separate 56-fish retirement. Require verified replacements, publication controls and viewer checks before any publication. |
 | F · architecture, E environment and H compatibility | Keep both Python environments and their locked dependencies. Before claiming live equivalence, check interpreter differences, PowerShell policy, real acquisition selection and catalogue generation without fixture substitutions. Test historical learners and preprocessing parity with the required optional dependencies. Preserve readers while addressing import cycles, metric fingerprints, presentation helpers, Delay snapshots and historical Figure 4 routes. |
 | Coordinator · G and H retention | Keep local caches, empty logs, both preview trees, MK-801 staging inputs, workbooks, discrepancies, manual and historical material under their recorded holds. Reconcile overlapping decisions with the latest inventory. Recheck writers, readers, recovery and author disposition before any physical cleanup. Preserve failed checks, archive indexes and legacy sources. |
@@ -42,7 +42,7 @@ Bring choices affecting scientific use, live runs, deletion, shared publication 
 | Chat | Responsibility | Priority | Suggested lead |
 |---|---|---|---|
 | **00 — Cleanup coordination** | Integration, dependencies, progress and final acceptance | Continuous | Astra |
-| [A — Scientific correctness](codex://threads/01a2acb9-2561-7372-a230-308f418101cd) | Protocols, drug comparisons, eligibility and scientific code | Critical | Astra |
+| [A — Scientific correctness](codex://threads/01a2acb9-2561-7372-a230-308f418101cd) | Protocols, drug comparisons, eligibility and scientific code | On hold | Astra |
 | [B — Git and active development](codex://threads/01a2acb9-320f-7891-805d-1817f537d27c) | Preserve and organize existing changes | Critical | Astra |
 | [C — Decisions and documentation](codex://threads/01a2acb9-415f-7e91-883a-7d310b29de93) | Canonical decisions, guides, plans and duplication | High | Astra |
 | [D — Navigation and recovery](codex://threads/01a2acb9-5600-7f82-9725-65fc7289d82f) | Missing references, study sources and historical readers | High | Astra |
@@ -89,7 +89,7 @@ Use the actual F: checkout throughout. Do not create additional working copies o
 
 ### Parallel execution rules
 
-- All eight streams may investigate immediately.
+- Continue D and F in parallel. Keep A on hold and use the continuing ownership table for archived assignments.
 - Multiple streams may implement simultaneously when their files and dependencies are independent.
 - Only one agent may edit a particular shared file at a time.
 - Only the integration owner may stage and commit shared changes.
@@ -98,6 +98,8 @@ Use the actual F: checkout throughout. Do not create additional working copies o
 - Do not modify code used by an active producer until its source identities and execution state have been reviewed.
 
 ## 3. Workstream A — Scientific correctness
+
+**On hold at Joaquim’s request.** Preserve this scope for later. Wait for Joaquim to reopen A before resuming work.
 
 Resolve scientific implementation risks before broader refactoring.
 
@@ -585,7 +587,7 @@ No stream must wait for an unrelated stream to finish.
 | Shared resource | Writer |
 |---|---|
 | Git index and commits | Coordinator |
-| Scientific definitions | A |
+| Scientific definitions | A, on hold |
 | Scientific decision register and root guides | Coordinator after A review and author decision where required |
 | Study registry and review catalogue | D |
 | Python environment and supported configuration | F |

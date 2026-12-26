@@ -50,6 +50,11 @@ Renumbered consecutively on 2026-10-12. The map is recorded in [plan renumbering
 
 ## Plan 20 follow-up
 
+**Current scope · 25 December.** Joaquim put 20A on hold. Continue 20D and 20F only. Keep the five Figure 2 targets deferred. The earlier restart options below are historical context. No restart decision is pending.
+
+- **D · Workspace.** The [seven proposed routes](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-plan-20-df/review-links.md>) passed an [in-memory check](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-plan-20-df/workspace-preview.json>) against the published controls. The guide and historical assembly resolve to verified HTML. Five other entries would open Markdown snapshots in place of missing formatted pages. Leave the live indexes unchanged pending review and coordinated publication. The [Trace recovery check](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-plan-20-df/trace-recovery.json>) found no exact render record in local Git. Preserve the renderer, original hashes and compatibility commands.
+- **F · Architecture and compatibility.** The [cycle comparison](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-plan-20-df/edge-equivalence.json>) preserved the detected import cycles with a two-pass algorithm. Ten synthetic preprocessing and learner-adapter tests passed in both [Python 3.13](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-plan-20-df/additional-1.json>) and [Python 3.12](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-plan-20-df/legacy-trace.json>). This resolves the earlier import blocker for those fixtures. Keep both environments. Full historical replay, source-bound refactors and external publication verification remain open.
+
 ### 25 December · Chat handoff
 
 The [archive record](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-plan-20-handoff/archived.json>) confirms B, C, E, G and H in archived history. A, D and F remain open. Use the [continuing ownership table](20_ANALYSIS_CODEBASE_CLEANUP.md#continuing-ownership-after-the-25-december-handoff) for follow-up.

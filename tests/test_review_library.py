@@ -49,6 +49,34 @@ class ReadingLibrary(unittest.TestCase):
             "links": 3, "issues": ["Missing reading anchor: ../Start%20Here.html#reading-old",
                                      "Missing target: missing.html"]})
 
+    def test_preview_checks_real_unique_bookmarks_without_rewriting_the_index(self):
+        index = self.outputs / "REVIEW-LIBRARY.md"
+        index.write_bytes(b"[saved](missing.html)\r\n")
+        (self.outputs / "reader.html").write_text(
+            '<!-- id="reading-comment" --><p data-id="reading-data"></p>'
+            '<script>const text = \'id="reading-script"\';</script>'
+            '<a ID = reading-good></a><i id="reading-twice"></i><b id=reading-twice></b>')
+        proposed = "\n".join(f"[{name}](reader.html#reading-{name})"
+                             for name in ("%67ood", "comment", "data", "script", "twice"))
+        report = library.markdown_links(index, content=proposed)
+        self.assertEqual(report["links"], 5)
+        self.assertEqual(report["issues"], [
+            "Missing reading anchor: reader.html#reading-comment",
+            "Missing reading anchor: reader.html#reading-data",
+            "Missing reading anchor: reader.html#reading-script",
+            "Duplicate reading anchor: reader.html#reading-twice",
+        ])
+        self.assertEqual(index.read_bytes(), b"[saved](missing.html)\r\n")
+        self.assertEqual(library.markdown_links(index)["issues"], ["Missing target: missing.html"])
+
+    def test_bad_reader_encoding_does_not_hide_other_navigation_problems(self):
+        index = self.outputs / "README.md"
+        (self.outputs / "invalid.html").write_bytes(b"\xff")
+        result = library.markdown_links(index, content="[bad](invalid.html#reading-a) [lost](lost)")
+        self.assertTrue(result["issues"][0].startswith("Unreadable reading target:"))
+        self.assertEqual(result["issues"][1], "Missing target: lost")
+        self.assertFalse(index.exists())
+
     def test_navigation_audit_distinguishes_archived_source_from_stale_reader(self):
         folder = self.repo / "docs/paper"
         folder.mkdir(parents=True)
