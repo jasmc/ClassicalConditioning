@@ -1,8 +1,3 @@
 # Nature guidance 20261016
 
-The full study/discussion source is now [on JOAQUIM](</Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/shared/nature-guidance-20261016.md>).
-Use the [review library](../../docs/paper/figures/review-library.md) to find its HTML and related approaches.
-
-This pointer does not select scientific results, approve proposals or freeze artwork.
-Canonical source identity and exact historical recovery are recorded in
-[the source registry](../../docs/paper/study-sources.json).
+Use the [maintained figure guide](../../docs/paper/figures/shared/iteration-workflow.md#nature-source-comparison) for the source comparison and delivery checks. The [study registry](../../docs/paper/study-sources.json) identifies the original historical text.

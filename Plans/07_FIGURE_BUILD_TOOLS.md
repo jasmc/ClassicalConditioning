@@ -67,8 +67,8 @@ Author direction, 2026-10-16: Nature is the target for the next paper-figure
 presentation revision. Define the complete rule set and record everything to
 implement/fix before returning to the Figure 2 A/B/C layout decision. This
 section is the implementation checklist, not a claim that existing figures
-already follow it. The [source comparison](../records/figure-reviews/nature-guidance-20261016.md)
-records official links, source conflicts and observed gaps. Scope covers main
+already follow it. The [figure guide](../docs/paper/figures/shared/iteration-workflow.md#nature-source-comparison)
+records the source conflicts, project choices and delivery checks. Scope covers main
 Figures 1–4, captions, linked methods/source data and later Extended Data.
 The target is Nature itself; another journal needs its own checked profile.
 

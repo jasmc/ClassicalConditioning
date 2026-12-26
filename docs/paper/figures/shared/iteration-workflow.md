@@ -480,8 +480,8 @@ widths remain an explicit composition choice, not a claim of editorial approval.
 
 Specific editorial instructions override generic web guidance for that
 submission. Keep main/Extended Data and review/production requirements distinct.
-Source conflicts are recorded in the source review. No promise of automatic
-compliance follows from choosing a font or citing this page.
+See [the source comparison](#nature-source-comparison) for the reasoning behind
+these choices. Check the delivered files at final size.
 
 For substantial design work, use the workflow's
 [composition review](iteration-workflow.md#composition-review) to assess purpose,
@@ -491,6 +491,42 @@ edit checks affected properties and relationships. Preserve author-selected
 spacing/frames; present a concrete alternative for choice if a preference causes
 a demonstrated problem. Do not add numerical aesthetic thresholds that the
 profile or an approved scoped relationship does not establish.
+
+### Nature source comparison
+
+The 16 October 2026 review compared guidance for Nature research articles.
+Use these dated findings to interpret the project choices above. Recheck the
+journal and submission stage before delivery. The original comparison is
+recoverable at Git commit `c6415dd11427e6ccda51622d6b49c1a69c15b37e`,
+path `records/figure-reviews/nature-guidance-20261016.md`.
+
+- **Artwork size.** The [formatting guide](https://www.nature.com/nature/for-authors/formatting-guide)
+  quoted 90/180 mm. We used the production and final-submission widths above.
+  The 247 mm page depth includes space outside the artwork. Use the 170 mm
+  artwork limit when planning the main figure.
+- **Images and export.** The specifications cited both 300 dpi for photographs
+  and a 450 dpi export minimum. We targeted native 450 dpi at final size and
+  flagged lower-resolution originals for review. Upsampling adds no detail.
+  Assess scientific heatmap cells against the underlying matrix. The production
+  review recorded a preference for PDF, AI or EPS, acceptance of plain SVG
+  and an approximate 50 MB target. Check [common delivery problems](https://research-figure-guide.nature.com/figures/top-10-ways-to-delay-your-paper/)
+  for missing assets, flattened text, unreadable labels and format errors.
+  Keep one text family across the figures. Verify the requested Symbol glyphs
+  in the exported file, including any separately embedded mathematical font.
+- **Legends and reporting.** The review recorded fewer than 300 words per main
+  legend, submitted separately in the manuscript. Give a brief title, explain
+  panels and symbols and define uncertainty and statistics. Move detailed
+  procedures to Methods. Use the [reporting standards](https://www.nature.com/nature-portfolio/editorial-policies/reporting-standards)
+  and [Reporting Summary](https://www.nature.com/documents/nr-reporting-summary-flat.pdf)
+  to check units of replication, exact sample counts, exclusions, inference
+  and access to data and code against the saved analysis. The statistics page
+  was unavailable during that review. Do not infer a test, threshold or plot
+  requirement from a sister journal.
+
+The comparison concerned October drafts of Figures 1 and 2. Recheck canvas
+height, caption length, type, panel letters, heading colours, statistical
+annotations and effective stroke widths against the selected versions.
+A passing theme check alone cannot establish that the exported figure passes.
 
 ## Coding entry point and exact values
 
@@ -677,10 +713,7 @@ without adding visible review notes to the SVG/legend collection.
 
 ## Conditional content and policy coverage
 
-The maintained source review covers the figure guide's specifications,
-production, integrity and Extended Data sections plus Nature's formatting and
-final-submission guidance. The following rules apply only when that content is
-introduced; they are not excuses to apply a main-artwork profile to other media:
+Apply these checks only to the relevant asset and delivery stage.
 
 - Sequences use the guide's monospaced one-letter format; chemical structures
   require its dedicated structure guide/template, not guessed plot styling.
@@ -694,8 +727,8 @@ introduced; they are not excuses to apply a main-artwork profile to other media:
 - Extended Data tables need their own formatting: 7-pt type, restrained rules,
   legible footnotes and single-page composition. They are not ordinary plot axes.
 
-The [Extended Data guide](https://research-figure-guide.nature.com/figures/extended-data-formatting-guidelines/)
-and the dated source review retain conflicts and exact stage-specific details.
+Check the [Extended Data guide](https://research-figure-guide.nature.com/figures/extended-data-formatting-guidelines/)
+for stage-specific delivery details.
 No complete ED exporter/profile is implemented by the main-theme adapter.
 
 The [figure integrity page](https://research-figure-guide.nature.com/figures/image-integrity/)
