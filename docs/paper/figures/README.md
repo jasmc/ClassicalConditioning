@@ -13,7 +13,6 @@ The first paper release covers Figures 1–4. Figure folders are the main worksp
 
 - [Figure guide](shared/iteration-workflow.md): task routes, scientific mappings, Nature presentation, layout, guarded publication and freezing.
 - [Shared assembly safeguards](shared/assembly-preflight.md)
-- [Cross-figure editorial notes](shared/review.md)
 - [Exact scientific selections](../../../records/frozen-analyses/selections.md)
 - [Methods](../methods/README.md), [decisions](../decisions.md) and [paper-wide review](../review.md)
 

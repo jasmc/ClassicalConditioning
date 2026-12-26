@@ -220,9 +220,10 @@
     },
     {
       "reference": "docs/paper/figures/shared/review.md",
-      "path": "shared/studies/figure-review-agenda.md",
+      "root": "/Volumes/JOAQUIM/ClassicalConditioning-Archive",
+      "path": "repository-history/study-source-originals/source-migration-2026-10-23/payload/docs/paper/figures/shared/review.md",
       "sha256": "cdb5412dc776e3b257fb272c5651a75fbc334d8d7bee8a5cd91260cd50a7e793",
-      "role": "editable study source",
+      "role": "archived study source",
       "original": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/history/source-migration-2026-10-23/payload/docs/paper/figures/shared/review.md",
       "consumers": [
         "scripts/build_figure_legend_review.py",

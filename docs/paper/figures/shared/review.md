@@ -1,8 +1,3 @@
-# Figure review agenda
+# Historical figure review
 
-The full study or discussion has a [recorded source locator](</Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/shared/studies/figure-review-agenda.md>).
-Use the [review library](../review-library.md) to find its HTML and related approaches.
-
-This pointer does not select scientific results, approve proposals or freeze artwork.
-Canonical source identity and exact historical recovery are recorded in
-[the source registry](../../study-sources.json).
+The October [archived original](<../../../../../Paper Figures/Recovery/Scientific Archive/repository-history/study-source-originals/source-migration-2026-10-23/payload/docs/paper/figures/shared/review.md>) is read-only. This path remains available to the historical legend builder. Use the [figure guide](iteration-workflow.md) for current work.

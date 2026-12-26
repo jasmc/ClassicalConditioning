@@ -331,6 +331,12 @@ The [Figure 3 synthesis chat](codex://threads/01a2add7-4278-7222-973d-8102d509a6
 
 Source chats for continuity are [Reopen the criteria](codex://threads/01a25082-b741-7bb1-817f-59171fc863e7), [Biology first](codex://threads/01a25082-a7c2-7f11-9685-cddefde1042b), [Learner detection strategies](codex://threads/01a250f2-f94d-7801-bc49-073e6002ad56) and [Figure 3](codex://threads/01a2489d-6f85-7d33-89e0-c88107b4d8ed). Keep [later critiques and dynamics](codex://threads/01a2a2cd-b29a-7cd3-9d01-f73053a84fda) distinct. Joaquim manages archiving those chats.
 
+#### Item 4 · Figure review agenda retired
+
+26 December 2026, B approved. Removed the agenda from START-HERE, the figure catalogue, Workspace list, Shared Studies viewer and README, file index and active reading manifest. Deleted the editable and reading copies after a reversible trial. The [retirement record](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-homepage-review/agenda-retirement/retirement.json>) identifies both paths, the retained archive and the verified routes. The [final viewer check](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-homepage-review/agenda-retirement/final.json>) matched the baseline. This was editorial text. No processed data or artwork changed.
+
+Keep the [archived original](<../../Paper Figures/Recovery/Scientific Archive/repository-history/study-source-originals/source-migration-2026-10-23/payload/docs/paper/figures/shared/review.md>). The [historical legend builder](../scripts/paper/shared/build_legend_review.py#L796) still reads the repository stub. The source registry and both historical source routes resolve to the archive. Keep published historical manifests intact. Item 5 is the 16 October Nature comparison cited by [Plan 07](07_FIGURE_BUILD_TOOLS.md#5-nature-main-figure-presentation-profile).
+
 ### D4. Resolve the 10-second Trace historical reader
 
 Investigate the missing `DE-corrections/render/render-evidence.json`.

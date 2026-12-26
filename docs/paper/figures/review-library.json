@@ -593,15 +593,6 @@
           "description": "Canonical Markdown moved from docs/paper/review.md. Existing HTML guides retain their original paths."
         },
         {
-          "id": "study-source-8",
-          "title": "Figure review agenda",
-          "storage": "outputs",
-          "path": "shared/studies/figure-review-agenda.md",
-          "sha256": "cdb5412dc776e3b257fb272c5651a75fbc334d8d7bee8a5cd91260cd50a7e793",
-          "status": "Study source · discussion, not approval",
-          "description": "Canonical Markdown moved from docs/paper/figures/shared/review.md. Existing HTML guides retain their original paths."
-        },
-        {
           "id": "study-source-9",
           "title": "Nature guidance 20261016",
           "storage": "outputs",
