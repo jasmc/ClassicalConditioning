@@ -256,44 +256,8 @@
     {
       "id": "figure-2-i",
       "title": "Figure 2 I · fixed 10sTrace",
-      "context": "The selected working assembly contains the fixed-10sTrace I draft with the common 61-fish C/F/I roster. Earlier pending-panel descriptions are historical; later range/pooling experiments remain alternatives. No scientific freeze.",
+      "context": "Range and pooling experiments and panel notes. The October 20 C/F/I draft was retired from navigation on December 25.",
       "entries": [
-        {
-          "id": "i-render",
-          "title": "10sTrace C/F/I assembly draft",
-          "storage": "outputs",
-          "path": "Shared Studies/cross-figure-reviews/authority-reconciliation-20261025/history/figure-02/review.html",
-          "status": "Unfrozen scientific draft",
-          "description": "Includes I and the other panels; final-spacing is a layout name, not scientific acceptance.",
-          "sha256": "0ef0f279fb65952eba368d36fcc2de07b978ecd8ee712fa38c13e18ec04c60a8"
-        },
-        {
-          "id": "i-legend",
-          "title": "10sTrace assembly interpretation",
-          "storage": "outputs",
-          "path": "figures/figure-02/panels-c-f-i/versions/figure-02-10strace-20261020/final-spacing/legend.md",
-          "status": "Markdown legend",
-          "description": "Recorded outcome, selected-61 roster, corrections and limitations.",
-          "sha256": "cb477693c012f9264f87c2f3e5f6245da29896e21a6d15675098295855732a31"
-        },
-        {
-          "id": "i-evidence",
-          "title": "10sTrace scientific evidence and sensitivities",
-          "storage": "outputs",
-          "path": "figures/figure-02/panels-c-f-i/versions/figure-02-10strace-20261020/final-spacing/scientific-evidence.json",
-          "status": "Saved scientific evidence",
-          "description": "Bound calculations and sensitivity identities.",
-          "sha256": "b5d0a06d03af5b562659565b00a8fdcffc30020cb3f6de6eae3dcca12e367153"
-        },
-        {
-          "id": "i-diagnostics",
-          "title": "I phase-model adequacy",
-          "storage": "outputs",
-          "path": "figures/figure-02/panels-c-f-i/versions/figure-02-10strace-20261020/I-models/phase-adequacy.json",
-          "status": "Saved model evidence",
-          "description": "The companion folder retains fitted-model and random-structure diagnostics.",
-          "sha256": "d227b6629e00ce469f1127c0d578a630b7f4edc818184b5cb14acc5d79f78362"
-        },
         {
           "id": "i-range",
           "title": "Aligned-column and display-range alternative",

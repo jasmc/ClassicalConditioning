@@ -293,7 +293,7 @@ Investigate the following catalogue entries individually.
 - `g-draft`
 - `h-descriptive`
 - `h-model`
-- `i-render`
+- `i-render` resolved by removal from navigation under D3a, item 2
 - `i-range`
 - `i-pooling`
 
@@ -316,6 +316,14 @@ An exact retained alternative has already been identified for `i-render`. Verify
 3. For any current data display, require December 2026 processed data from the [approved pipeline generation](../docs/paper/decisions.md#valid-processed-data-for-current-analyses--6-december-2026). Verify input hashes and processing records. Raw recording dates, later renders and copy dates do not establish this. Flag older or unverified inputs even in frozen figures. Preserve the frozen original and ask Joaquim about conflicts before changing visibility or proposing a replacement.
 4. Separate removing a menu entry, retiring a study and deleting stored files. Check embedded artwork, manual notes, notebook identities, scientific records and downstream readers. Keep unique evidence and recovery paths. Route proposed storage changes to Main for a separate author decision.
 5. Update generators and publication controls together. Preserve required bookmarks and test the actual master page, all viewers and retained links before, during and after a reversible trial. Compare selections, source hashes and frozen dependencies. Record each outcome in the [implementation index](IMPLEMENTATION_STEP_INDEX.md#plan-20-follow-up). Keep 20A and the five deferred Figure 2 links on hold.
+
+#### Item 2 · October 10-second Trace draft
+
+**25 December, B approved.** Removed the [four entries](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-homepage-review/trace-retirement/removed.json>) from the catalogue and Workspace list, including the three cards present on START-HERE. Preserve the individual viewer selections, unrelated range and pooling alternatives and historical snapshots pending separate decisions. The [viewer check](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-homepage-review/trace-retirement/after.json>) matched the baseline.
+
+**Physical cleanup mandate for every homepage item.** Use START-HERE.html to identify actual files for deletion. Follow links, embedded content and generated copies to the packages, inputs and archives behind them. Inventory paths, hashes, duplicate identities, manual work and readers. Pre-December 2026 processed data is designated for deletion. Identify it by processing lineage even inside figure packages. Never infer age from recording dates or filenames. Protect raw data everywhere, including D: and aliases. Separate research notes and artwork from processed inputs. Main owns removal after a reviewed file list, dependency resolution, rollback checks and author confirmation.
+
+**Pending for Main and 20D.** The [file inventory](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-homepage-review/trace-retirement/files.json>) covers the October package. Prioritize fish outputs, windows, pooled bins, statistics, trajectories, model products and bootstrap draws. Trace the old `all10sTrace-full-v1` inputs to their present locations or verified prior disposition. Do not remove a whole package by date. Resolve the [six pinned records](../docs/paper/figures/figure-02/current-state.json#L1141), D/E corrections, missing evidence in D4, [assembly](../scripts/paper/figure_02/assembly/explore_figure2_columns.py#L96), [pooling](../scripts/paper/figure_02/assembly/figure2_median_pooling.py#L100) and [Figures 3/4 readers](../scripts/paper/shared/trace10/analyze_figures34_trace10.py#L42). Check shared controls, archive copies and frozen dependencies before retirement. No physical deletion in this step.
 
 ### D4. Resolve the 10-second Trace historical reader
 
