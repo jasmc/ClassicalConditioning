@@ -325,6 +325,12 @@ An exact retained alternative has already been identified for `i-render`. Verify
 
 **Pending for Main and 20D.** The [file inventory](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-homepage-review/trace-retirement/files.json>) covers the October package. Prioritize fish outputs, windows, pooled bins, statistics, trajectories, model products and bootstrap draws. Trace the old `all10sTrace-full-v1` inputs to their present locations or verified prior disposition. Do not remove a whole package by date. Resolve the [six pinned records](../docs/paper/figures/figure-02/current-state.json#L1141), D/E corrections, missing evidence in D4, [assembly](../scripts/paper/figure_02/assembly/explore_figure2_columns.py#L96), [pooling](../scripts/paper/figure_02/assembly/figure2_median_pooling.py#L100) and [Figures 3/4 readers](../scripts/paper/shared/trace10/analyze_figures34_trace10.py#L42). Check shared controls, archive copies and frozen dependencies before retirement. No physical deletion in this step.
 
+#### Item 3 · Figure 3 methods discussion on hold
+
+The [Figure 3 synthesis chat](codex://threads/01a2add7-4278-7222-973d-8102d509a62b) owns consolidation of the four original discussions and related plans into [one working account](<../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/figure-03-synthesis-2026-12-25.md>). Follow the [Figure 3 retention decision](../docs/paper/figures/figure-03/README.md). Leave the [shared methods note](<../../Paper Figures/Workspace/Shared Studies/studies/individual-learning-review.md>), snapshot, homepage and Workspace references intact. Verify coverage of unique methods, caveats and citations with that chat before revisiting navigation with Joaquim. Flag any pre-December processed inputs for Main without removing dependencies during this hold. The discussion itself is methodological text.
+
+Source chats for continuity are [Reopen the criteria](codex://threads/01a25082-b741-7bb1-817f-59171fc863e7), [Biology first](codex://threads/01a25082-a7c2-7f11-9685-cddefde1042b), [Learner detection strategies](codex://threads/01a250f2-f94d-7801-bc49-073e6002ad56) and [Figure 3](codex://threads/01a2489d-6f85-7d33-89e0-c88107b4d8ed). Keep [later critiques and dynamics](codex://threads/01a2a2cd-b29a-7cd3-9d01-f73053a84fda) distinct. Joaquim manages archiving those chats.
+
 ### D4. Resolve the 10-second Trace historical reader
 
 Investigate the missing `DE-corrections/render/render-evidence.json`.
