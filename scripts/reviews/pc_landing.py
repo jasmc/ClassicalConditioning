@@ -160,7 +160,6 @@ def build(home, source, repo=REPO, *, activation_pointer=None):
     recent = [
         ('Figure 2 frozen assembly', review_path),
         ('Figure 2 matching legend', legend_path),
-        ('Figure 3 retained Delay draft · 5 December', figures / 'figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html'),
         ('Figure 1 December example review', figures / 'figure-01/assembly/versions/figure-01-december-reanalysis-20261206-1533/Figure-1.html'),
     ]
     recent_links = []
@@ -169,6 +168,7 @@ def build(home, source, repo=REPO, *, activation_pointer=None):
             raise FileNotFoundError(path)
         bind({str(path): sha(path)})
         recent_links.append(f'<li><a href="{html.escape(url(path), quote=True)}">{html.escape(label)}</a></li>')
+    figure_links = ('<ul aria-label="Figure links">' + ''.join(recent_links) + '</ul>') if recent_links else ''
     for path, digest in bindings.items():
         if not path.is_file() or sha(path) != digest:
             raise ValueError(f'Source changed during landing build: {path}')
@@ -178,7 +178,7 @@ def build(home, source, repo=REPO, *, activation_pointer=None):
 <style>body{{max-width:90rem;margin:2rem auto;padding:0 1rem;font:1rem/1.5 system-ui;color:#183037}}a{{color:#075968}}table{{border-collapse:collapse;width:100%}}td,th{{border:1px solid #ccd8d8;padding:.5rem;text-align:left;vertical-align:top}}section{{overflow-x:auto}}details pre{{white-space:pre-wrap}}</style>
 <h1>Analysis + Paper · current work</h1><p>Windows entry point. The selections and scientific decisions remain in the project records. Copies on F: are linked only when their bytes match the authenticated retained source. {historical_storage}</p>
 <nav><a href="{html.escape(url(local_copy('ClassicalConditioning Outputs')), quote=True)}/">Paper figures in Explorer</a> · <a href="#panels">Current panels</a> · <a href="#studies">Studies</a> · <a href="{html.escape(url(data), quote=True)}">Processed data on F:</a> · <a href="{html.escape(url(pc_catalogue), quote=True)}">Dated cross-drive catalogue</a> · <a href="{html.escape(url(copied_catalogue), quote=True)}">Original dated catalogue on F:</a></nav>
-<section><h2>Recent reviews</h2><ul>{''.join(recent_links)}</ul></section><main id="panels">{panels}</main><section id="studies"><h2>Studies and comparisons</h2><ul>{''.join(studies)}</ul></section></html>'''
+{figure_links}<main id="panels">{panels}</main><section id="studies"><h2>Studies and comparisons</h2><ul>{''.join(studies)}</ul></section></html>'''
     from scripts.reviews.folder_routes import D54, annotate
     raw_page = page.encode('utf-8')
     if (relocated_external_directory(home / D54, repo=repo) / 'storage-manifest.json').is_file():
