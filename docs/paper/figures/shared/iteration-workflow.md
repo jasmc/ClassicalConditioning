@@ -473,8 +473,8 @@ essential panel alignments; its final stroke range is 0.25–1 pt.
 Choose the smallest appropriate width for content and legibility; 183 mm is
 an available double-column size, not a requirement for every figure. Never
 spread uniformly reduced panels apart just to fill that width. On 2026-10-17
-the author selected compact 136-mm compositions where feasible for the current
-Figure 1/2 revision. Record each native width in its SVG, frames and state;
+the author selected compact 136-mm compositions where feasible for the October
+Figure 1/2 drafts. Record each native width in its SVG, frames and state and
 retain physical text/tick/stroke sizes when changing the canvas. Intermediate
 widths remain an explicit composition choice, not a claim of editorial approval.
 
@@ -491,6 +491,23 @@ edit checks affected properties and relationships. Preserve author-selected
 spacing/frames; present a concrete alternative for choice if a preference causes
 a demonstrated problem. Do not add numerical aesthetic thresholds that the
 profile or an approved scoped relationship does not establish.
+
+### October migration and the black review box
+
+For Figures 1 and 2, the [final October clarification](../../../../Plans/07_FIGURE_BUILD_TOOLS.md#latest-author-scope-preserve-before-improving)
+was to mark the requested area only. Keep the Nature styling and existing
+physical sizes. The black 136 × 170 mm outline belongs in the annotated HTML
+review only. Allow clearance around the caption in the wrapper. Keep the
+native SVG, transforms, scientific content and invisible layout frames unchanged.
+Exclude the outline from the ordinary collection and submission artwork.
+The earlier permission to use eLife canvas dimensions does not request a
+rollback. Resizing, repacking or stacking needs a separate scoped decision.
+
+Use the current states for display. The October interruption and resume notes
+precede the compact drafts and the box-only clarification. Do not restart the
+migration over the saved package. When comparing standalone and embedded
+artwork, align capture origins and exclude hidden zero-area nodes from geometry
+comparisons. Verify exported fonts and accessibility separately.
 
 ### Nature source comparison
 
@@ -931,9 +948,8 @@ selection. Frozen-only or comparison requests remain separately scoped.
 
 The collection is self-contained native SVG, Figure 1/legend then Figure 2/legend,
 at each selected SVG's native publication width, with responsive uniform screen
-fitting and 9 pt serif legends. The initial 183-mm selection was superseded for
-the current Nature revision by the author's 2026-10-17 compact 136-mm preference
-where feasible. Never enlarge an intermediate-width SVG to fill 183 mm.
+fitting and 9 pt serif legends. The [October review box](#october-migration-and-the-black-review-box)
+stays outside this collection. Never enlarge an intermediate-width SVG to fill 183 mm.
 It has no visible review UI. SVG IDs and references are namespaced and each
 artwork uses a declarative shadow root. Embedded font faces have figure-specific
 names and are registered at document level because Chromium does not register

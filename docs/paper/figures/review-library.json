@@ -593,15 +593,6 @@
           "description": "Canonical Markdown moved from docs/paper/review.md. Existing HTML guides retain their original paths."
         },
         {
-          "id": "study-source-10",
-          "title": "Nature main migration 20261017",
-          "storage": "outputs",
-          "path": "shared/studies/nature-main-migration-20261017.md",
-          "sha256": "094142a0d13d1e6453a2726636560f6f257da6996738266709ebf007b6cabdc9",
-          "status": "Study source · discussion, not approval",
-          "description": "Canonical Markdown moved from records/figure-reviews/nature-main-migration-20261017.md. Existing HTML guides retain their original paths."
-        },
-        {
           "id": "study-source-11",
           "title": "Review agenda",
           "storage": "archive",

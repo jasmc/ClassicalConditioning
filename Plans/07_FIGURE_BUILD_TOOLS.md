@@ -274,10 +274,9 @@ The original review locator was
 `/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/nature-main-20261016/`.
 `size-guide.html` and its evidence are an explicitly annotated review;
 `main-paper-figures.html` is the collection destination resolved through state.
-Neither a filename nor an older `candidate.html` is authority. The chronological
-[migration record](../records/figure-reviews/nature-main-migration-20261017.md)
-contains interruption-era wording; reconcile its latest disposition against
-current state before following any old resume instruction. Do not run `prepare`,
+Follow the [figure guide](../docs/paper/figures/shared/iteration-workflow.md#october-migration-and-the-black-review-box)
+and scoped state. The earlier `candidate.html` and interruption notes are
+historical. Do not run `prepare`,
 `compact` or `pair-spacing` over the existing directory as a generic resume step.
 
 <a id="immediate-completion-order-25-october-2026"></a>
