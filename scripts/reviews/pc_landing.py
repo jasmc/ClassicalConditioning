@@ -160,7 +160,6 @@ def build(home, source, repo=REPO, *, activation_pointer=None):
     recent = [
         ('Figure 2 frozen assembly', review_path),
         ('Figure 2 matching legend', legend_path),
-        ('Figure 3 Delay event-window draft · 7 December', figures / 'figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/preview.html'),
         ('Figure 3 retained Delay draft · 5 December', figures / 'figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html'),
         ('Figure 1 December example review', figures / 'figure-01/assembly/versions/figure-01-december-reanalysis-20261206-1533/Figure-1.html'),
     ]
