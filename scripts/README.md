@@ -22,7 +22,12 @@ Start at the Analysis root with `.venv/Scripts/python.exe -B`. For a tool's curr
 
 - [Delay evidence checks](reviews/delay_cases.py) support `python -B -m scripts.reviews.evidence review` with `stillness`, `vigor` or `trajectory`. These read the pinned December studies without publishing or selecting them.
 
-Use `python scripts/figure_working_copy.py display-target` for a specific selected figure and `python scripts/main_paper_figures.py build` / `display-target` for the registered collection. New freezes use `python scripts/freeze_figure.py --check-only` before explicit publication. Permanent artifacts stay external.
+For the frozen reader and individual artwork, open the [figure guide](../docs/paper/figures/README.md).
+Use `python scripts/figure_working_copy.py display-target` for a selected figure
+and `python scripts/main_paper_figures.py display-target` to authenticate the saved
+collection. A [collection refresh](../docs/paper/figures/shared/iteration-workflow.md#main-paper-collection)
+is a publication operation. New freezes use `python scripts/freeze_figure.py --check-only`
+before explicit publication. Permanent artifacts stay external.
 
 Browser presentation tools verify SVGs by default and write evidence. `--apply` explicitly edits candidate artwork; `--center-labels` explicitly edits centering. Neither may be combined with `--verify`. Browser collectors are not scientific selection authorities.
 

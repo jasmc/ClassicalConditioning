@@ -1,32 +1,43 @@
 # Figure 1: Protocol and individual behavioral examples
 
-The 16 December freeze covers the full robust-z-score assembly and its panels. Earlier scoped freezes remain documented separately.
+## Frozen presentation · 16 December
 
-The [6 December reanalysis review](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-01/assembly/versions/figure-01-december-reanalysis-20261206-1533/Figure-1.html>) shows the selected example fish against the 15:33 acquisition snapshot. It includes the matched legend, an editable SVG, a print PDF and the day's per-fish processing comparison.
+| Scope | Artwork and matching legend | Evidence and methods |
+|---|---|---|
+| Full figure | [SVG](<../../../../../Paper Figures/figure-01/figure-01-robust-z-score-20261216-v01.svg>) · [Legend](<../../../../../Paper Figures/figure-01/figure-01-robust-z-score-20261216-v01-legend.md>) | [Presentation state](current-state.json) · [Scientific selections](../../../../records/frozen-analyses/selections.md) |
+| D/E · Tail angle and vigor | [SVG](<../../../../../Paper Figures/figure-01/frozen-panels/figure-01-panels-d-e-20261215-v02.svg>) · [Legend](<../../../../../Paper Figures/figure-01/frozen-panels/figure-01-panels-d-e-20261215-v02-legend.md>) | [Activity measures and bout detection](../../methods/activity-and-bouts.md) |
+| F/G/H · Single-fish heatmaps | [SVG](<../../../../../Paper Figures/figure-01/frozen-panels/figure-01-panels-f-g-h-20261215-v01.svg>) · [Legend](<../../../../../Paper Figures/figure-01/frozen-panels/figure-01-panels-f-g-h-20261215-v01-legend.md>) | [Robust baseline normalization](../../decisions.md#2026-10-31--robust-baseline-normalization-for-all-heatmaps) |
 
-Use `scripts/figure_working_copy.py display-target` to resolve the frozen SVG and its matching legend. The October approval and November draft are historical. Neither selects the active artwork. Start a separate draft for edits.
-
-- [Earlier review agenda](review.md)
-- [Current presentation state](current-state.json): frozen artwork, matching legend and freeze record.
-- [Assembly instructions](assembly.md)
-- [Editable legend](legend.md)
-
-Scientific authority: [scoped selection index](../../../../records/frozen-analyses/selections.md). Shared definitions: [methods](../../methods/README.md).
+**Reading E and F.** E’s colour strips match the marked trials in H (fixed 3 s Trace).
+F shows the control fish. G shows Delay. The earlier E/F index and the signal,
+half-second and heatmap-row reviews from 9 October are unavailable at their
+original links. The panel groups above use the December mapping.
 
 ## Reviewing the selected version
 
-Check panel placement, the matching legend, the evidence for each claim and
-the release record together. In the [December legend](<../../../../../Paper Figures/figure-01/figure-01-robust-z-score-20261216-v01-legend.md>),
-H marks the examples in D and E. Use the [scoped state](current-state.json)
-for those arrows and any change to the D/E analysis. The earlier agenda uses
-older panel labels. Record each concern with the panel, version, evidence,
-impact, proposed change and owning plan. Review notes confer no approval.
+Use `scripts/figure_working_copy.py display-target` to resolve the frozen pair.
+Check placement, legend, claim evidence and release record together. Record
+each concern with its panel, version, evidence, impact, proposed change and
+owning plan. Review notes confer no approval. For edits, start a separate
+draft using the [assembly instructions](assembly.md) and [methods](../../methods/README.md).
+
+The [6 December reanalysis review](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-01/assembly/versions/figure-01-december-reanalysis-20261206-1533/Figure-1.html>)
+documents the earlier acquisition snapshot and per-fish comparison. The
+[earlier agenda](review.md) uses older panel labels. Keep the [editable legend](legend.md)
+separate from the frozen legend above.
 
 ## Figure 1
 
-A shows preparation/illumination; B shows the four within-trial contingencies; C shows the session timeline; D shows the selected measured tail-angle traces. Their accepted source bytes come from the retained A–D freeze. Older approval dates alone do not make those panels obsolete.
+A shows preparation and illumination, B shows the four within-trial contingencies,
+C shows the session timeline and D shows the selected tail-angle traces.
+The [scoped selection index](../../../../records/frozen-analyses/selections.md)
+records the earlier A–D freeze.
 
-E’s scoped 2026-10-13 freeze uses unbinned raw-baseline-scaled black traces (0–5) and exact rows from frozen source panel F (Delay, displayed as G). The joint [F/G/H definition](panels-f-g-h/README.md#frozen-scientific-definition) owns their processing, eligibility, normalization and display units. E’s current scientific definition is accepted by its separate scoped freeze; D and whole-figure draft changes remain separately recorded in [state](current-state.json).
+The 13 October E freeze used unbinned raw-baseline-scaled black traces (0–5)
+and rows from the Delay heatmap (source F, displayed as G). Its scoped
+approval and the [October F/G/H definition](panels-f-g-h/README.md#frozen-scientific-definition)
+apply to that earlier version. See the [presentation state](current-state.json)
+for the December assembly.
 
 ## Historical October robust-normalized draft
 
