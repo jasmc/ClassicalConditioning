@@ -468,10 +468,9 @@ load(name='scripts.real')
             config + '__init__': {config + 'export'},
             config + 'export': metrics,
         }
-        for a, b in [('intake', 'inventory'), ('pc_working_storage', 'protected_storage')]:
-            base = 'src/classical_conditioning/'
-            allowed[base + a] = {base + b}
-            allowed[base + b] = {base + a}
+        base = 'src/classical_conditioning/'
+        allowed[base + 'pc_working_storage'] = {base + 'protected_storage'}
+        allowed[base + 'protected_storage'] = {base + 'pc_working_storage'}
         known = {(Path(p + '.py'), Path(q + '.py')) for p in allowed for q in allowed[p]}
         self.assertEqual(set(cyclic_edges(inventory()[1])) - known, set())
 

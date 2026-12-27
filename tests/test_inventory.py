@@ -6,13 +6,63 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+from classical_conditioning import intake, inventory
 from classical_conditioning.cli import main
 from classical_conditioning.exceptions import ConfigurationError
 from classical_conditioning.inventory import (
     build_recording_inventory,
     write_recording_inventory,
 )
+
+
+class SourceDiscoveryTests(unittest.TestCase):
+    root = Path(__file__).resolve().parent
+    name = "20260101_01_delay_black-1_test_6dpf"
+
+    def setUp(self):
+        # Use synthetic names without creating a raw tree or running a producer.
+        self.scan = self.enterContext(patch.object(Path, "rglob"))
+        self.enterContext(patch.object(Path, "is_file", return_value=True))
+        self.enterContext(patch.object(Path, "is_dir", return_value=True))
+        self.enterContext(patch.object(Path, "stat", return_value=Path(__file__).stat()))
+
+    def discover(self, paths):
+        self.scan.return_value = paths
+        report = build_recording_inventory(self.root, hash_files=False)
+        return report["records"], intake.discover_recordings(self.root)
+
+    def test_existing_intake_names_share_the_inventory_contract(self):
+        self.assertIs(intake.SOURCE_SUFFIXES, inventory.SOURCE_SUFFIXES)
+        self.assertIs(intake.SourceKind, inventory.SourceKind)
+        self.assertIs(intake.recording_id_from_name, inventory.recording_id_from_name)
+        self.assertEqual(intake.recording_id_from_name(self.name), "20260101_01")
+        with self.assertRaisesRegex(ValueError, "date and fish number"):
+            intake.recording_id_from_name("malformed")
+
+    def test_nested_triplet_ignores_generated_paths_and_near_matches(self):
+        paths = [self.root / "nested" / (self.name + suffix)
+                 for suffix in ("_cam.txt", "_mp tail tracking.txt", "_stim control.txt")]
+        rows, recordings = self.discover(paths + [
+            self.root / "nested" / "Metadata" / paths[0].name,
+            self.root / (self.name + "_cam.txt.bak"), paths[0]])
+        self.assertEqual([r["status"] for r in rows], ["COMPLETE"])
+        self.assertEqual(len(recordings), 1)
+        self.assertEqual(recordings[0].recording_id, rows[0]["recording_id"])
+        self.assertEqual([recordings[0].camera, recordings[0].tracking, recordings[0].protocol], paths)
+
+    def test_inventory_keeps_incomplete_groups_while_intake_skips_them(self):
+        rows, recordings = self.discover([self.root / (self.name + "_cam.txt")])
+        self.assertEqual(rows[0]["missing_components"], ["tracking", "protocol"])
+        self.assertEqual(recordings, ())
+
+    def test_inventory_reports_duplicates_while_intake_rejects_them(self):
+        self.scan.return_value = [self.root / folder / (self.name + "_cam.txt") for folder in ("a", "b")]
+        rows = build_recording_inventory(self.root, hash_files=False)["records"]
+        self.assertEqual(rows[0]["status"], "AMBIGUOUS_COMPONENT")
+        with self.assertRaisesRegex(ValueError, "Duplicate camera files"):
+            intake.discover_recordings(self.root)
 
 
 class RecordingInventoryTests(unittest.TestCase):

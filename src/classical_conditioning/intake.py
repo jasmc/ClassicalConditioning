@@ -15,7 +15,7 @@ import os
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterable, Iterator, Literal
+from typing import Any, Iterable, Iterator
 
 import matplotlib
 
@@ -44,7 +44,6 @@ from classical_conditioning.figures.theme import (
 from classical_conditioning.paths import (
     assert_project_dir_allowed,
     condition_from_recording_name,
-    is_reserved_derived_path,
 )
 from classical_conditioning.ingestion.schemas import (
     normalize_camera_columns,
@@ -53,15 +52,13 @@ from classical_conditioning.ingestion.schemas import (
     validate_tracking_columns,
 )
 
-# The three raw components that form one supported recording acquisition triplet.
-SourceKind = Literal["camera", "tracking", "protocol"]
-
-# Filename suffixes are the discovery contract shared with inventory.py.
-SOURCE_SUFFIXES: dict[SourceKind, str] = {
-    "camera": "_cam.txt",
-    "tracking": "_mp tail tracking.txt",
-    "protocol": "_stim control.txt",
-}
+# Keep the existing intake imports available to callers of the discovery API.
+from classical_conditioning.inventory import (
+    SOURCE_SUFFIXES,
+    SourceKind,
+    iter_recording_sources,
+    recording_id_from_name,
+)
 
 
 # Absolute paths and parsed identity for one complete raw source triplet.
@@ -282,34 +279,16 @@ class TableStats:
         }
 
 
-def recording_id_from_name(recording_name: str) -> str:
-    # The first date/fish-number fields are the stable acquisition identity.
-    parts = recording_name.split("_")
-    if len(parts) < 2:
-        raise ValueError(
-            f"Recording name must start with date and fish number: {recording_name}"
-        )
-    return "_".join(parts[:2])
-
-
 def _group_raw_triplets(input_dir: Path) -> dict[str, dict[SourceKind, Path]]:
-    # Recursively group recognized source files, excluding any generated subtree.
     grouped: dict[str, dict[SourceKind, Path]] = {}
-    for path in input_dir.rglob("*"):
-        if not path.is_file() or is_reserved_derived_path(path, input_dir):
-            continue
-        # Match at most one supported suffix and reject duplicate components.
-        for kind, suffix in SOURCE_SUFFIXES.items():
-            if path.name.endswith(suffix):
-                recording_name = path.name[: -len(suffix)]
-                existing = grouped.setdefault(recording_name, {})
-                if kind in existing and existing[kind] != path.resolve():
-                    raise ValueError(
-                        f"Duplicate {kind} files for {recording_name}: "
-                        f"{existing[kind]} and {path.resolve()}"
-                    )
-                existing[kind] = path.resolve()
-                break
+    for recording_name, kind, path in iter_recording_sources(input_dir):
+        existing = grouped.setdefault(recording_name, {})
+        if kind in existing and existing[kind] != path:
+            raise ValueError(
+                f"Duplicate {kind} files for {recording_name}: "
+                f"{existing[kind]} and {path}"
+            )
+        existing[kind] = path
     return grouped
 
 

@@ -10,24 +10,47 @@ import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Iterable, Iterator, Literal
 
 import pandas as pd
 
 from classical_conditioning.artifacts import sha256_file, write_json_atomic
 from classical_conditioning.exceptions import ConfigurationError, SchemaValidationError
 from classical_conditioning.ingestion.schemas import validate_tracking_columns
-# Reuse the intake naming/suffix contract so inventory and intake discover alike.
-from classical_conditioning.intake import (
-    SOURCE_SUFFIXES,
-    SourceKind,
-    recording_id_from_name,
-)
 from classical_conditioning.paths import (
     assert_output_outside_raw_or_in_paper_data,
     condition_from_recording_name,
     is_reserved_derived_path,
 )
+
+
+SourceKind = Literal["camera", "tracking", "protocol"]
+SOURCE_SUFFIXES: dict[SourceKind, str] = {
+    "camera": "_cam.txt",
+    "tracking": "_mp tail tracking.txt",
+    "protocol": "_stim control.txt",
+}
+
+
+def recording_id_from_name(recording_name: str) -> str:
+    """Use the first date and fish-number fields as the acquisition identity."""
+    parts = recording_name.split("_")
+    if len(parts) < 2:
+        raise ValueError(
+            f"Recording name must start with date and fish number: {recording_name}"
+        )
+    return "_".join(parts[:2])
+
+
+def iter_recording_sources(root: Path) -> Iterator[tuple[str, SourceKind, Path]]:
+    """Share discovery with intake while leaving duplicate handling to each caller."""
+    for path in root.rglob("*"):
+        if not path.is_file() or is_reserved_derived_path(path, root):
+            continue
+        for kind, suffix in SOURCE_SUFFIXES.items():
+            if path.name.endswith(suffix):
+                yield path.name[: -len(suffix)], kind, path.resolve()
+                break
 
 
 def _inventory_hash(records: list[dict[str, Any]]) -> str:
@@ -111,16 +134,8 @@ def build_recording_inventory(
 
     # Group matching source suffixes by recording name, ignoring generated trees.
     grouped: dict[str, dict[SourceKind, set[Path]]] = {}
-    for path in root.rglob("*"):
-        if not path.is_file() or is_reserved_derived_path(path, root):
-            continue
-        for kind, suffix in SOURCE_SUFFIXES.items():
-            if path.name.endswith(suffix):
-                recording_name = path.name[: -len(suffix)]
-                grouped.setdefault(recording_name, {}).setdefault(kind, set()).add(
-                    path.resolve()
-                )
-                break
+    for recording_name, kind, path in iter_recording_sources(root):
+        grouped.setdefault(recording_name, {}).setdefault(kind, set()).add(path)
 
     # Parse IDs once and detect multiple names that collapse to one ID.
     parsed_recording_ids: dict[str, str | None] = {}

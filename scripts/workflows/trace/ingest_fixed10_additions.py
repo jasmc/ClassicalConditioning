@@ -143,8 +143,13 @@ def main():
                 and p.name not in {args.run_id+".stdout.log",args.run_id+".stderr.log"}}
     data = audit()
     data["code_sha256"] = sha(Path(__file__))
-    data["source_code_sha256"] = {str(p):sha(p) for p in
-        (Path("src/classical_conditioning/intake.py"),Path("src/classical_conditioning/analysis/trial_outcomes.py"))}
+    data["source_code_sha256"] = {
+        str(p): sha(p) for p in (
+            Path("src/classical_conditioning/intake.py"),
+            Path("src/classical_conditioning/inventory.py"),
+            Path("src/classical_conditioning/analysis/trial_outcomes.py"),
+        )
+    }
     data["baseline"] = baseline
     save_new(prefix.with_suffix(".json"), data)
     with prefix.with_suffix(".md").open("x",encoding="utf-8") as f:
