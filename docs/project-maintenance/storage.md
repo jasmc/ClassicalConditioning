@@ -40,7 +40,15 @@ defines the contents of each processed project.
 
 The 2 December 2026 retirement decision for historical `Raw Data/incTrace` applied to the former JOAQUIM volume. Historical manifests identify those recordings. Fixed 3sTrace and fixed 10sTrace are distinct protocols.
 
-The physical role folders are under `Analysis + Paper/`. Historical volume-root references resolve through the recorded directory relocations; the environment variable below identifies the volume root, not the project folder. Direct readers that bypass the resolver need their own path update and verification.
+The former JOAQUIM SSD was formatted. On this Windows PC, use the mapping in
+[`.pc-working-storage.json`](../../../.pc-working-storage.json) and the project
+resolver for historical paths. Leave `CLASSICAL_CONDITIONING_JOAQUIM_ROOT`
+unset on this PC. Do not mount the old SSD to follow a historical reference.
+If the resolver cannot verify a retained copy, report the gap. Check any
+reader that opens the old path directly before changing its destination.
+The physical role folders are under `Analysis + Paper/`. On a different host
+that uses a verified historical volume, the override identifies the volume root
+above those folders.
 
 On this Windows PC, save figure packages under
 `Analysis + Paper/Paper Figures/Workspace/Figures/figure-NN/`. Open

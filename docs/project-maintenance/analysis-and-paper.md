@@ -157,7 +157,10 @@ Before adding a skill, test repeated cases against a single-agent baseline, incl
 1. On the working PC open the local **Analysis + Paper** project rooted at
    `F:/Analysis + Paper`. Use its existing Analysis and Manuscript checkouts.
    On another computer locate the two verified checkouts and use Analysis as
-   primary. Verify each remote, branch and commit from its own checkout.
+   primary. In each checkout, run `git status --short --branch`, `git remote -v`
+   and `git rev-parse HEAD`. Compare the branch, remote and commit on both
+   computers. Transfer any needed uncommitted changes separately and verify
+   them before resuming work on the other computer.
    Follow [Locate the workspace](#locate-the-workspace) even when opening a subfolder.
 2. Choose local Codex memory per machine for personal preferences and orientation.
    Verify current scientific choices, artwork and execution against project records.
