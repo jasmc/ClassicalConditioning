@@ -1,4 +1,4 @@
-"""Synthetic characterization before extracting shared tracking helpers."""
+"""Synthetic contracts for shared tracking helpers and route-specific validation."""
 import unittest
 
 import numpy as np
@@ -12,8 +12,13 @@ from classical_conditioning.preprocessing import (
 
 
 class TrackingContracts(unittest.TestCase):
-    # Exercise the adapter's imported names too, without requiring object identity.
     routes = (kernel, corrected, adapter)
+
+    def test_routes_share_the_fingerprinted_kernel_helpers(self):
+        for route in (corrected, adapter):
+            with self.subTest(route=route.__name__):
+                self.assertIs(route._tracking_columns, kernel._tracking_columns)
+                self.assertIs(route._extract_arrays, kernel._extract_arrays)
 
     def check_arrays(self, frame, count, expected):
         original = frame.copy(deep=True)

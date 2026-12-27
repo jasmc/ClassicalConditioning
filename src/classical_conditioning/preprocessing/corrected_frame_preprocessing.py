@@ -20,6 +20,10 @@ from classical_conditioning.artifacts import (
     sha256_file as _sha256_file,
     write_json_atomic as _write_json_atomic,
 )
+from classical_conditioning.preprocessing.candidate_metric_kernel import (
+    _extract_arrays,
+    _tracking_columns,
+)
 from classical_conditioning.preprocessing.frame_clock import (
     CAPTURE_EPOCH,
     CAPTURE_RECIPE,
@@ -105,33 +109,6 @@ def _validate_strictly_increasing_ids(
             f"{label} FrameID order is invalid across chunk boundaries."
         )
     return int(frame_ids[-1])
-
-
-def _tracking_columns(point_count: int) -> list[str]:
-    # Reconstruct the ordered frame and landmark columns expected by the tracker.
-    return ["FrameID"] + [
-        f"{prefix}{index}"
-        for prefix in ("x", "y", "angle")
-        for index in range(point_count)
-    ]
-
-
-def _extract_arrays(
-    tracking: pd.DataFrame,
-    point_count: int,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    # Convert named tracking columns into numeric arrays while retaining point
-    # ordering for the vectorized correction calculations.
-    x = tracking[[f"x{index}" for index in range(point_count)]].to_numpy(
-        dtype=np.float64
-    )
-    y = tracking[[f"y{index}" for index in range(point_count)]].to_numpy(
-        dtype=np.float64
-    )
-    angles = tracking[
-        [f"angle{index}" for index in range(point_count)]
-    ].to_numpy(dtype=np.float64)
-    return x, y, angles
 
 
 def summarize_protocol_timing(
