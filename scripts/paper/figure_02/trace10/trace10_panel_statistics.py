@@ -32,7 +32,12 @@ def blocks(windows):
         t['Eligible']=t.eligible_log_trials.ge(3);parts.append(t)
     return pd.concat(parts,ignore_index=True)
 
-def separate_tests(panel,data):
+def separate_tests(panel,data, *, reserve_underpowered=False):
+    """Keep the original strict recipe unless a study reserves untestable slots."""
+    def compare(t, c):
+        if reserve_underpowered and min(len(t), len(c)) < 10:
+            return dict(p_raw=np.nan, unavailable="Fewer than 10 fish in an arm")
+        return independent_test(t,c)
     assert not data.duplicated(['condition_id','fish_id','Selected block order']).any()
     conditioned='delay' if panel=='D' else 'trace';rows=[];changes=[]
     w=data.loc[data.Eligible].pivot(index=['condition_id','fish_id'],columns='Selected block order',values=VALUE).reindex(columns=[0,1,2])
@@ -42,7 +47,7 @@ def separate_tests(panel,data):
             x=w.xs(c)[block].dropna().to_numpy();groups[c]=x
             rows.append(dict(panel=panel,family='zero',condition=c,left=block,right=block,test='exact two-sided sign versus zero',n_pairs=len(x),**exact_sign(x)))
         t,c=groups[conditioned],groups['control']
-        rows.append(dict(panel=panel,family='between',condition=conditioned+' vs control',left=block,right=block,test='two-sided Brunner-Munzel; t calibration',n_conditioned=len(t),n_control=len(c),**independent_test(t,c)))
+        rows.append(dict(panel=panel,family='between',condition=conditioned+' vs control',left=block,right=block,test='two-sided Brunner-Munzel; t calibration',n_conditioned=len(t),n_control=len(c),**compare(t,c)))
     for lo,hi in PAIRS:
         groups={}
         for c in [conditioned,'control']:
@@ -50,10 +55,14 @@ def separate_tests(panel,data):
             rows.append(dict(panel=panel,family='within',condition=c,left=lo,right=hi,test='exact two-sided sign on paired fish changes',n_pairs=len(x),**exact_sign(x)))
             changes.extend(dict(panel=panel,condition=c,fish_id=rid,left=lo,right=hi,change=float(v)) for rid,v in zip(paired.index,x))
         t,c=groups[conditioned],groups['control']
-        rows.append(dict(panel=panel,family='change',condition=conditioned+' vs control',left=lo,right=hi,test='two-sided Brunner-Munzel on paired fish changes; t calibration',n_conditioned=len(t),n_control=len(c),median_change_conditioned=float(np.median(t)),median_change_control=float(np.median(c)),**independent_test(t,c)))
-    t=pd.DataFrame(rows);assert len(t)==18 and np.isfinite(t.p_raw).all()
-    t['p_holm18']=multipletests(t.p_raw,method='holm')[1]
+        rows.append(dict(panel=panel,family='change',condition=conditioned+' vs control',left=lo,right=hi,test='two-sided Brunner-Munzel on paired fish changes; t calibration',n_conditioned=len(t),n_control=len(c),median_change_conditioned=float(np.median(t)),median_change_control=float(np.median(c)),**compare(t,c)))
+    t=pd.DataFrame(rows)
+    held = t.unavailable.notna() if 'unavailable' in t else pd.Series(False, index=t.index)
+    assert len(t)==18 and np.isfinite(t.p_raw).equals(~held)
+    t['p_holm18']=multipletests(t.p_raw.mask(held,1.),method='holm')[1]
+    t.loc[held,'p_holm18']=np.nan
     t['stars']=t.p_holm18.map(lambda p:'****' if p<.0001 else '***' if p<.001 else '**' if p<.01 else '*' if p<.05 else 'ns')
+    t.loc[held,'stars']='unavailable'
     t['family_scope']='18 tests within '+panel;t['statistical_unit']='fish'
     return t,pd.DataFrame(changes)
 
