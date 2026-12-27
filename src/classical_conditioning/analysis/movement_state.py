@@ -1080,6 +1080,17 @@ def build_candidate_movement_state(
         row_count=len(movement),
     )
 
+def _movement_summary(
+    valid: np.ndarray, moving: np.ndarray, bout_ids: np.ndarray
+) -> dict[str, float | int | None]:
+    """Measure coverage over all frames and movement over supported frames."""
+    return {
+        "valid_fraction": float(np.mean(valid)),
+        "movement_fraction": float(np.mean(moving[valid])) if np.any(valid) else None,
+        "bout_count": int(bout_ids.max()),
+    }
+
+
 def evaluate_smoothing_sensitivity(
     frames: pd.DataFrame,
     protocol: pd.DataFrame,
@@ -1129,11 +1140,7 @@ def evaluate_smoothing_sensitivity(
             "smoothing_window_samples": smoothing_samples,
             "detector_source_column": RAW_TAIL_ANGLE if capture else DETECTOR_SOURCE_COLUMN,
             "unresolved": reasons,
-            "valid_fraction": float(np.mean(valid)),
-            "movement_fraction": (
-                float(np.mean(moving[valid])) if bool(np.any(valid)) else None
-            ),
-            "bout_count": int(bout_ids.max()),
+            **_movement_summary(valid, moving, bout_ids),
             "positive_control": _positive_control(
                 frame_ids,
                 absolute,
@@ -1145,6 +1152,28 @@ def evaluate_smoothing_sensitivity(
             ),
         }
     return results
+
+
+def _sensitivity_comparison(
+    frames: pd.DataFrame,
+    protocol: pd.DataFrame,
+    *,
+    alignment_available: bool,
+    smoothing_windows_ms: tuple[float, ...],
+) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
+    """Compare smoothing windows with the selected detector on the same frames."""
+    results = evaluate_smoothing_sensitivity(
+        frames,
+        protocol if alignment_available else protocol.iloc[:0],
+        smoothing_windows_ms=smoothing_windows_ms,
+    )
+    valid, moving, bout_ids = _selected_movement(frames)
+    selected = {
+        "id": SHARED_DETECTOR_ID,
+        "settings": selected_detector_settings(),
+        **_movement_summary(valid, moving, bout_ids),
+    }
+    return results, selected
 
 
 def build_movement_sensitivity_report(
@@ -1229,20 +1258,12 @@ def build_movement_sensitivity_report(
     from classical_conditioning.preprocessing.candidate_metrics_from_corrected_frames import verify_capture_metric_clock
 
     clock = verify_capture_metric_clock(project_dir, recording_id, candidate_summary)
-    aligned_protocol = protocol if clock["alignment"]["status"] == "available" else protocol.iloc[:0]
-    results = evaluate_smoothing_sensitivity(
+    results, selected = _sensitivity_comparison(
         frames,
-        aligned_protocol,
+        protocol,
+        alignment_available=clock["alignment"]["status"] == "available",
         smoothing_windows_ms=smoothing_windows_ms,
     )
-    valid, moving, bout_ids = _selected_movement(frames)
-    selected = {
-        "id": SHARED_DETECTOR_ID,
-        "settings": selected_detector_settings(),
-        "valid_fraction": float(np.mean(valid)),
-        "movement_fraction": float(np.mean(moving[valid])) if np.any(valid) else None,
-        "bout_count": int(bout_ids.max()),
-    }
     if sha256_file(metric_path) != marker["metrics_sha256"]:
         raise RuntimeError("Candidate metric artifact changed during sensitivity analysis.")
     protocol_stat = protocol_path.stat()

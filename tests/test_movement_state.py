@@ -7,12 +7,15 @@ import pandas as pd
 
 from classical_conditioning.analysis.movement_state import (
     MovementCalibrationConfig,
+    SHARED_DETECTOR_ID,
     _positive_control,
     _selected_movement,
+    _sensitivity_comparison,
     detect_legacy_envelope_bouts,
     evaluate_smoothing_sensitivity,
     resolve_candidate_metric_source,
     rolling_extreme_envelope,
+    selected_detector_settings,
     smooth_contiguous_median,
     supported_detector_speed,
 )
@@ -345,6 +348,56 @@ class MovementStateTests(unittest.TestCase):
             "tail_length_weighted_angular_l1",
         ):
             self.assertNotIn(metric_id, result["10ms"])
+
+    def test_sensitivity_alignment_only_controls_event_evaluation(self) -> None:
+        frames = _detector_frame(1_000)
+        frames[RAW_DISTAL_SPEED_COLUMN] = 0.0
+        frames[DETECTOR_VALID_COLUMN] = True
+        frames[ENVELOPE_COLUMN] = 0.0
+        frames.loc[0, DETECTOR_VALID_COLUMN] = False
+        frames.loc[0, ENVELOPE_COLUMN] = np.nan
+        frames[BOUT_ID_COLUMN] = 0
+        frames.loc[5:45, BOUT_ID_COLUMN] = 1
+        frames[SELECTED_SPEED_COLUMN] = np.nan
+        frames.loc[9:42, SELECTED_SPEED_COLUMN] = 0.031
+        protocol = pd.DataFrame({"Type": ["Reinforcer"], "Beg": [500], "End": [510]})
+        original = frames.copy(deep=True)
+        for aligned in (True, False):
+            with self.subTest(aligned=aligned):
+                results, selected = _sensitivity_comparison(
+                    frames, protocol, alignment_available=aligned, smoothing_windows_ms=(0.0, 10.0)
+                )
+                self.assertEqual(list(results), ["0ms", "10ms"])
+                for row in results.values():
+                    self.assertEqual(row["positive_control"]["event_count"], int(aligned))
+                    self.assertEqual(row["bout_count"], 0)
+                self.assertEqual(selected, {
+                    "id": SHARED_DETECTOR_ID,
+                    "settings": selected_detector_settings(),
+                    "valid_fraction": 999 / 1_000,
+                    "movement_fraction": 41 / 999,
+                    "bout_count": 1,
+                })
+        pd.testing.assert_frame_equal(frames, original)
+
+    def test_sensitivity_retains_missing_fraction_and_validates_selected_support(self) -> None:
+        frames = _detector_frame(100)
+        frames[DETECTOR_VALID_COLUMN] = False
+        frames[ENVELOPE_COLUMN] = np.nan
+        frames[BOUT_ID_COLUMN] = 0
+        frames[SELECTED_SPEED_COLUMN] = np.nan
+        protocol = pd.DataFrame(columns=["Type", "Beg", "End"])
+        results, selected = _sensitivity_comparison(
+            frames, protocol, alignment_available=False, smoothing_windows_ms=()
+        )
+        self.assertEqual(results, {})
+        self.assertEqual(selected["valid_fraction"], 0.0)
+        self.assertIsNone(selected["movement_fraction"])
+        frames.loc[0, BOUT_ID_COLUMN] = 1
+        with self.assertRaisesRegex(ValueError, "unsupported nodes"):
+            _sensitivity_comparison(
+                frames, protocol, alignment_available=False, smoothing_windows_ms=()
+            )
 
     def test_sensitivity_rejects_unordered_timeline(self) -> None:
         rows = 200
