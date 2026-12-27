@@ -204,9 +204,9 @@
     },
     {
       "reference": "docs/paper/review.md",
-      "path": "shared/studies/paper-review-agenda.md",
+      "path": "repository-history/study-source-originals/source-migration-2026-10-23/payload/docs/paper/review.md",
       "sha256": "4c9602f5a6e13c689caf90042fff70b1af1fd1379870489f711c56d853b9fdb1",
-      "role": "editable study source",
+      "role": "archived study source",
       "original": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/history/source-migration-2026-10-23/payload/docs/paper/review.md",
       "consumers": [
         "README.md",
@@ -216,7 +216,8 @@
         "records/repository-history/2026-10-23-repository-output-review/repository-inventory.json",
         "records/repository-history/2026-10-17-organization-reconciliation/starting-state.json",
         "records/repository-history/2026-10-17-organization-reconciliation/original-documents/records/repository-archive/relocations.json"
-      ]
+      ],
+      "root": "/Volumes/JOAQUIM/ClassicalConditioning-Archive"
     },
     {
       "reference": "docs/paper/figures/shared/review.md",
@@ -237,9 +238,9 @@
     },
     {
       "reference": "records/figure-reviews/nature-guidance-20261016.md",
-      "path": "shared/studies/nature-guidance-20261016.md",
+      "path": "repository-history/study-source-originals/source-migration-2026-10-23/payload/records/figure-reviews/nature-guidance-20261016.md",
       "sha256": "ccb5df3cbd0aa1b73d62c75afa981d57d13058e7f23eb059a2509fc06daa5864",
-      "role": "editable study source",
+      "role": "archived study source",
       "original": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/history/source-migration-2026-10-23/payload/records/figure-reviews/nature-guidance-20261016.md",
       "consumers": [
         "to_implement.md",
@@ -250,13 +251,14 @@
         "records/repository-history/2026-10-17-organization-reconciliation/original-documents/docs/paper/figures/shared/iteration-workflow.md",
         "docs/paper/figures/shared/iteration-workflow.md",
         "docs/paper/figures/shared/nature-style.md"
-      ]
+      ],
+      "root": "/Volumes/JOAQUIM/ClassicalConditioning-Archive"
     },
     {
       "reference": "records/figure-reviews/nature-main-migration-20261017.md",
-      "path": "shared/studies/nature-main-migration-20261017.md",
+      "path": "repository-history/study-source-originals/source-migration-2026-10-23/payload/records/figure-reviews/nature-main-migration-20261017.md",
       "sha256": "094142a0d13d1e6453a2726636560f6f257da6996738266709ebf007b6cabdc9",
-      "role": "editable study source",
+      "role": "archived study source",
       "original": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/history/source-migration-2026-10-23/payload/records/figure-reviews/nature-main-migration-20261017.md",
       "consumers": [
         "to_implement.md",
@@ -266,7 +268,8 @@
         "records/repository-history/2026-10-17-organization-reconciliation/starting-state.json",
         "records/repository-history/2026-10-17-organization-reconciliation/original-documents/docs/paper/figures/shared/iteration-workflow.md",
         "docs/paper/figures/shared/iteration-workflow.md"
-      ]
+      ],
+      "root": "/Volumes/JOAQUIM/ClassicalConditioning-Archive"
     },
     {
       "reference": "docs/paper/figures/figure-01/review.md",
@@ -406,6 +409,17 @@
         "Plans/05.1_FIGURE_4_BOUT_AVAILABILITY_AND_POOLING.md",
         "Plans/06_ANALYSIS_AND_STATISTICS.md",
         "docs/paper/figures/figure-03/learning-notes.md"
+      ],
+      "root": "F:/Analysis + Paper/ClassicalConditioning Outputs"
+    },
+    {
+      "reference": "shared/studies/thesis-discussion/study.md",
+      "path": "shared/studies/thesis-discussion/study.md",
+      "sha256": "52bbf5125694c069a288101dbef46015435ec72217195b8b5cd65a5235c8f82a",
+      "role": "Thesis discussion questions for the paper. Verify interpretations against current evidence.",
+      "consumers": [
+        "docs/paper/review.md",
+        "../Manuscript/docs/notes.md"
       ],
       "root": "F:/Analysis + Paper/ClassicalConditioning Outputs"
     }

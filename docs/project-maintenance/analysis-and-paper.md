@@ -62,6 +62,8 @@ Update the owning inventory or roster evidence and publish the revised workbook 
 
 ## Start with the requested work
 
+For a paper question, open the [topic guide](../paper/review.md) directly and follow the relevant source. Before saving shared work, [check for an existing topic](review-artifacts.md#saving-a-shared-study). These routes apply from either checkout, including sessions without hooks.
+
 | Request | Start here |
 |---|---|
 | Explore or compare alternatives | Apply [scientific-analysis](../../.agents/skills/scientific-analysis/SKILL.md) automatically. Run reversible comparisons within the request independently. No approval round for routine investigation. Record substantive alternatives in the [Markdown comparison log](#markdown-comparison-log). |

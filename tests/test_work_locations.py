@@ -37,6 +37,32 @@ class WorkLocations(unittest.TestCase):
                 self.assertEqual(work.check_target(self.roots, kind, path), path)
                 self.assertFalse(path.exists())
 
+    def test_shared_writes_reuse_topics_and_separate_layouts(self):
+        studies = self.roots['shared-study']
+        layouts = self.roots['cross-figure']
+        topic = studies / 'thesis-discussion'
+        topic.mkdir()
+        note = topic / 'study.md'
+        note.write_text('Existing discussion')
+        for path in (topic, note, studies / 'README.md', studies / 'timing' / 'study.md'):
+            self.assertEqual(work.check_target(self.roots, 'shared-study', path), path)
+        self.assertEqual(note.read_text(), 'Existing discussion')
+        self.assertFalse((studies / 'timing').exists())
+        self.assertEqual(work.check_target(self.roots, 'cross-figure', layouts / 'v01' / 'legend.md'),
+                         layouts / 'v01' / 'legend.md')
+
+    def test_loose_shared_files_and_nested_routing_roots_are_rejected(self):
+        root = self.roots['shared-study']
+        layouts = self.roots['cross-figure']
+        for name in ('study.md', 'cleanup.json', 'transfer.log', 'trials.csv',
+                     'studies/duplicate/study.md', 'cross-figure-reviews/v01/legend.md',
+                     'README.md/file.md'):
+            with self.subTest(path=name), self.assertRaises(ValueError):
+                work.check_target(self.roots, 'shared-study', root / name)
+        for path in (layouts / 'preview.html', layouts / 'studies' / 'demo', root / 'timing'):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                work.check_target(self.roots, 'cross-figure', path)
+
     def test_wrong_launch_folder_and_mixed_outputs_are_rejected(self):
         for kind, wrong in [
             ('code', self.home.parent / 'ClassicalConditioning/scripts/a.py'),

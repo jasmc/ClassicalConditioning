@@ -4,7 +4,7 @@
 
 Use **Analysis + Paper** with Analysis primary. Follow the [shared workflow](docs/project-maintenance/analysis-and-paper.md) and [rules map](docs/project-maintenance/rules.md). Read the route and evidence needed for the request. Standing author decisions retain their scope.
 
-For paper notes, decisions and writing, use [one record per subject](docs/project-maintenance/analysis-and-paper.md#one-record-per-subject) from either checkout. Read the verified Manuscript checkout’s `AGENTS.md` before manuscript work.
+For paper questions, follow the [topic guide](docs/paper/review.md) directly. Before saving shared work, [reuse the existing topic](docs/project-maintenance/review-artifacts.md#saving-a-shared-study). For paper notes, decisions and writing, use [one record per subject](docs/project-maintenance/analysis-and-paper.md#one-record-per-subject) from either checkout. Read the verified Manuscript checkout’s `AGENTS.md` before manuscript work.
 
 - Use one primary agent for routine work. Within a research request investigate reversible alternatives independently. Use a fresh reviewer for consequential scientific decisions and reconcile the evidence. The author decides adoption, disputed exclusions, interpretation, freezes and release.
 - Treat Windows D:\ and the physical paper raw-data HDD as permanently read-only. This includes aliases, junctions and remounts. Never create, edit, rename, move, prune or delete anything there. Read-only inspection and copying out are permitted.

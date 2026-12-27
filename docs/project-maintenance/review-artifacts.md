@@ -21,6 +21,14 @@ unselected learner methods is study material even if currently filed under
 documentation. Split mixed documents without changing accepted definitions;
 keep a short pointer to the full external discussion.
 
+## Saving a shared study
+
+- **Find the owner first.** From either checkout, use the [paper topic guide](../paper/review.md) and search existing study titles and questions, including alternate names. Follow the [routing table](structure.md#routing-generated-outputs). A quick explanation can stay in chat. Record a distinct comparison in its [existing log](analysis-and-paper.md#markdown-comparison-log).
+- **Reuse the subject.** Reread the editable source and check for other writers. Add only new points. Keep findings, interpretation, limits and open questions distinct, with precise source links. For another thesis discussion point, update `thesis-discussion/study.md` once. Preserve manual notes. Skip unchanged material.
+- **Create a topic only for a requested, lasting study spanning scopes with no existing home.** Use `Shared Studies/studies/<topic>/study.md` with a stable descriptive name. Keep required inputs, assets and revisions together. Create HTML only on request or when the reader requires it. Avoid per-chat and per-date copies. The shared root README points to the guide. Keep loose reports out of that root.
+- **Route other work separately.** Use a figure or panel’s own study folder for a local question. Use `Shared Studies/cross-figure-reviews/<version>/` for layouts spanning figures, Processed Data for numerical outputs and Maintenance Records for cleanup logs. Link to evidence in place. Keep approved decisions with their scope in the existing decision record.
+- **Check the result.** Before writing, run the [location check](analysis-and-paper.md#locate-the-workspace) with `shared-study` or `cross-figure` as appropriate. Reopen the saved file, verify links and assets, register the reviewed source hash and reading route, and record the [receipt](../../.agents/skills/chat-artifact-review/SKILL.md). Add a topic link only when missing. Review old copies with the author before retiring them.
+
 ## Panel study and discussion folders
 
 When the author wants to revisit material later, group it by topic in the existing
@@ -49,12 +57,13 @@ For new work, use a scope-based workspace under:
 
 ```text
 F:/Analysis + Paper/Paper Figures/Workspace/
-  figures/figure-02/panel-g/studies/
-  figures/figure-02/panel-h/studies/
-  figures/figure-02/panel-i/studies/
-  figures/figure-03/assembly/studies/
-  figures/figure-04/assembly/studies/
-  shared/studies/
+  Figures/figure-02/panel-g/studies/
+  Figures/figure-02/panel-h/studies/
+  Figures/figure-02/panel-i/studies/
+  Figures/figure-03/assembly/studies/
+  Figures/figure-04/assembly/studies/
+  Shared Studies/studies/<topic>/
+  Shared Studies/cross-figure-reviews/<version>/
 ```
 
 Within a topic, keep an editable explanatory source (normally `study.md`), an HTML reader only when requested or required, existing project-native evidence/provenance, required sources and

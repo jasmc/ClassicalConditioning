@@ -82,6 +82,15 @@ def check_target(roots, kind, value):
         raise ValueError(f'Invalid project output path {target}')
     if kind == 'data' and len(parts) < 2:
         raise ValueError(f'Use a project and run under {root}')
+    if kind in ('shared-study', 'cross-figure'):
+        # A new topic or layout directory may not exist yet. Keep historical
+        # source resolution separate from placement checks for new writes.
+        if len(parts) == 1 and (target.is_file() or target.suffix) and not (
+                kind == 'shared-study' and parts[0] == 'readme.md'):
+            raise ValueError(f'Use a topic or version directory under {root} for {kind}')
+        if len(parts) > 1 and (parts[0] in ('studies', 'cross-figure-reviews', 'readme.md')
+                               or (root / parts[0]).is_file()):
+            raise ValueError(f'Use the owning topic or version directly under {root}')
     if kind in ('figure', 'study'):
         container = 'versions' if kind == 'figure' else 'studies'
         if len(parts) < 4 or not parts[0].startswith('figure-') or parts[2] != container:
