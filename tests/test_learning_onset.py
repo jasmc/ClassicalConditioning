@@ -2,11 +2,14 @@ from __future__ import annotations
 
 import importlib.util
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
 
 from classical_conditioning.exceptions import ConfigurationError
+from classical_conditioning.analysis.inference import learning_onset
 from classical_conditioning.analysis.inference.learning_onset import (
     LearningOnsetConfig,
     _fit_mixed_model,
@@ -69,6 +72,113 @@ def model_fixture() -> tuple[pd.DataFrame, pd.DataFrame]:
                     }
                 )
     return pd.DataFrame(rows), pd.DataFrame(eligibility)
+
+
+class LearningOnsetTableTests(unittest.TestCase):
+    def test_failed_fits_keep_coverage_and_report_every_omission(self) -> None:
+        outcomes, _ = model_fixture()
+        # Match the bout-only intensity aliases supplied by the cohort loader.
+        outcomes["baseline_conditional_intensity"] = outcomes["baseline_total_activity"]
+        outcomes["conditional_intensity"] = outcomes["response_total_activity"]
+        outcomes["baseline_valid_sample_count"] = 1
+        outcomes["response_valid_sample_count"] = 1
+        outcomes.loc[0, "response_valid_sample_count"] = 0
+        config = LearningOnsetConfig(
+            metric_id=METRIC,
+            late_blocks=("Test 1",),
+            n_bootstrap=0,
+            n_permutations=99,
+            run_categorical_sensitivity=False,
+        )
+        failure = {"diagnostic_status": "failed", "error": "synthetic fit failure"}
+        with patch.object(learning_onset, "_fit_mixed_model", return_value=(None, failure)):
+            frames, formulas, onset = learning_onset._learning_onset_tables(
+                outcomes, config=config
+            )
+
+        paths, _, _ = learning_onset._analysis_paths(Path("project"), "synthetic")
+        self.assertEqual(frames.keys(), paths.keys())
+        self.assertEqual(
+            set(formulas), {"block", "longitudinal", "categorical_trial_sensitivity"}
+        )
+        self.assertEqual(onset["failure_reason"], "longitudinal_model_failed")
+        pd.testing.assert_frame_equal(frames["onset"], pd.DataFrame([onset]))
+        self.assertEqual(len(frames["eligibility"]), len(outcomes))
+        self.assertEqual(len(frames["model_input"]), len(outcomes) - 1)
+        coverage = frames["coverage"]
+        trial = coverage.loc[
+            (coverage["coverage_level"] == "condition_trial")
+            & (coverage["condition_id"] == "control")
+            & (coverage["trial_number"] == 5)
+        ].iloc[0]
+        self.assertEqual(trial["cohort_fish_count"], 3)
+        self.assertEqual(trial["eligible_fish_count"], 2)
+        block = coverage.loc[
+            (coverage["coverage_level"] == "fish_block")
+            & (coverage["fish_id"] == "control-0")
+            & (coverage["block_10_name"] == "Pre-train")
+        ].iloc[0]
+        self.assertEqual(block["scheduled_trial_count"], 10)
+        self.assertEqual(block["eligible_trial_count"], 9)
+        self.assertEqual(block["ineligible_trial_count"], 1)
+        influence = frames["influence"]
+        self.assertCountEqual(
+            influence["omitted_fish_key"], frames["model_input"]["fish_key"].unique()
+        )
+        self.assertTrue(influence["diagnostic_status"].eq("failed").all())
+        self.assertTrue(influence["onset_trial"].isna().all())
+
+    def test_omission_uses_experiment_and_fish_and_reapplies_the_band(self) -> None:
+        model_input = pd.DataFrame(
+            {
+                "fish_id": "1",
+                "condition_id": "delay",
+                "experiment_id": ["x", "y", "x", "y"],
+                "fish_key": ["x::1", "y::1", "x::1", "y::1"],
+            }
+        )
+        block = pd.DataFrame({"block_10_name": ["Test 1"], "learning_contrast": [1.5]})
+        trials = pd.DataFrame(
+            {
+                "trial_number": [10, 11, 12, 13],
+                "learning_contrast": [1.0, 1.25, 1.3, 1.35],
+                "estimable": True,
+            }
+        )
+        config = LearningOnsetConfig(
+            metric_id=METRIC, late_blocks=("Test 1",), delta_min=0.5
+        )
+        with (
+            patch.object(
+                learning_onset, "_fit_mixed_model",
+                return_value=(object(), {"diagnostic_status": "ok"}),
+            ) as fit,
+            patch.object(learning_onset, "block_contrasts", return_value=block),
+            patch.object(learning_onset, "trial_contrasts", return_value=(trials, None)),
+        ):
+            influence = learning_onset.leave_one_fish_out(
+                model_input,
+                block_formula="block",
+                trial_formula="trial",
+                simultaneous_critical_distance=0.5,
+                config=config,
+            )
+        self.assertEqual(influence["omitted_fish_key"].tolist(), ["x::1", "y::1"])
+        self.assertEqual(
+            [
+                (call.kwargs["formula"], call.args[0]["fish_key"].tolist())
+                for call in fit.call_args_list
+            ],
+            [
+                (formula, [key, key])
+                for key in ("y::1", "x::1")
+                for formula in ("block", "trial")
+            ],
+        )
+        self.assertTrue(influence["late_block_learning_contrast"].eq(1.5).all())
+        # Trial 10's lower bound equals the threshold; the strict run starts at 11.
+        self.assertTrue(influence["onset_localized"].all())
+        self.assertTrue(influence["onset_trial"].eq(11).all())
 
 
 class LearningOnsetCoreTests(unittest.TestCase):

@@ -1538,19 +1538,12 @@ def _descriptive_trajectory_tables(
     return fish, group
 
 
-def build_learning_onset_analysis(
-    project_dir: Path,
+def _learning_onset_tables(
+    outcomes: pd.DataFrame,
     *,
-    cohort_id: str,
-    analysis_id: str,
     config: LearningOnsetConfig,
-    overwrite: bool = False,
-) -> LearningOnsetResult:
-    """Publish the complete cohort-authenticated learning-onset analysis."""
-    _validate_identifier(analysis_id, "Analysis ID")
-    project_dir = project_dir.resolve()
-    outcomes, cohort_summary = load_cohort_trial_outcomes(project_dir, cohort_id)
-    cohort_hash = str(cohort_summary["cohort_hash"])
+) -> tuple[dict[str, pd.DataFrame], dict[str, str], dict[str, Any]]:
+    """Calculate tables, model formulas and onset metadata without publishing."""
     eligibility = build_analysis_eligibility(
         outcomes,
         metric_id=config.metric_id,
@@ -1944,13 +1937,6 @@ def build_learning_onset_analysis(
         ]
     )
 
-    paths, summary_path, marker_path = _analysis_paths(project_dir, analysis_id)
-    output_dir = project_dir / "Processed data" / "Analyses" / analysis_id
-    all_paths = (*paths.values(), summary_path, marker_path)
-    existing = [path for path in all_paths if path.exists()]
-    if existing and not overwrite:
-        raise FileExistsError(f"{RECIPE_ID} outputs already exist: {existing}")
-    output_dir.mkdir(parents=True, exist_ok=True)
     frames = {
         "model_input": model_input,
         "eligibility": eligibility,
@@ -1974,6 +1960,36 @@ def build_learning_onset_analysis(
         "bootstrap_trials": bootstrap_trials,
         "bootstrap_onsets": bootstrap_onsets,
     }
+    formulas = {
+        "block": block_formula,
+        "longitudinal": trial_formula,
+        "categorical_trial_sensitivity": categorical_formula,
+    }
+    return frames, formulas, onset
+
+
+def build_learning_onset_analysis(
+    project_dir: Path,
+    *,
+    cohort_id: str,
+    analysis_id: str,
+    config: LearningOnsetConfig,
+    overwrite: bool = False,
+) -> LearningOnsetResult:
+    """Publish the complete cohort-authenticated learning-onset analysis."""
+    _validate_identifier(analysis_id, "Analysis ID")
+    project_dir = project_dir.resolve()
+    outcomes, cohort_summary = load_cohort_trial_outcomes(project_dir, cohort_id)
+    cohort_hash = str(cohort_summary["cohort_hash"])
+    frames, formulas, onset = _learning_onset_tables(outcomes, config=config)
+
+    paths, summary_path, marker_path = _analysis_paths(project_dir, analysis_id)
+    output_dir = project_dir / "Processed data" / "Analyses" / analysis_id
+    all_paths = (*paths.values(), summary_path, marker_path)
+    existing = [path for path in all_paths if path.exists()]
+    if existing and not overwrite:
+        raise FileExistsError(f"{RECIPE_ID} outputs already exist: {existing}")
+    output_dir.mkdir(parents=True, exist_ok=True)
     # Stage every analysis table and its provenance before final publication.
     with artifact_staging(
         project_dir,
@@ -1991,7 +2007,11 @@ def build_learning_onset_analysis(
         summary = {
             "observation": observe_tables(
                 project_dir, summary_path.parent / "observations" / analysis_id,
-                tables={"eligibility": eligibility, "diagnostics": diagnostics, "model-input": model_input},
+                tables={
+                    "eligibility": frames["eligibility"],
+                    "diagnostics": frames["diagnostics"],
+                    "model-input": frames["model_input"],
+                },
                 identity={"consumer": RECIPE_ID, "cohort_hash": cohort_hash, "config": asdict(config)}),
             "vigor_sample_policy": VIGOR_SAMPLE_POLICY,
             "recipe": RECIPE_ID,
@@ -2003,11 +2023,7 @@ def build_learning_onset_analysis(
             "config": asdict(config),
             "config_sha256": _config_hash(config),
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-            "model_formulas": {
-                "block": block_formula,
-                "longitudinal": trial_formula,
-                "categorical_trial_sensitivity": categorical_formula,
-            },
+            "model_formulas": formulas,
             "onset": onset,
             "cohort_outcomes_sha256": cohort_summary["artifacts"]["outcomes"][
                 "sha256"
