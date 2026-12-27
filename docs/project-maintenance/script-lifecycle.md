@@ -31,7 +31,7 @@ Look under `Possible Python -m callers` and `Possible Python -m targets` for com
 
 Use `Possible Python script callers` and `Possible Python script targets` for direct script commands. Looking up [freeze_figure.py](../../scripts/freeze_figure.py) finds [the freeze tests](../../tests/test_figure_freeze.py). The lookup accepts a repository-relative literal or literal path segments joined to `ROOT`, `REPO` or `REPO_ROOT`, including a surrounding `str()`. It also follows a single earlier uppercase module assignment such as `BUILDER` in the [Figure 1C test](../../tests/test_figure1_panel_c.py). It skips ambiguous assignments and wildcard imports when following constants. Only inventoried scripts are listed. Inspect computed names, interpreter flags and staged copies manually.
 
-The scripts-only graph must remain acyclic. The wider graph includes deferred imports. Its only remaining exception is the two-way dependency between PC working storage and protected storage. The fresh interpreter test also checks implicit package imports.
+The scripts-only and wider Python import graphs must remain acyclic, including deferred imports. The fresh interpreter test also checks implicit package imports. Keep Windows volume identification in `protected_storage.py` so the write guard stays independent of PC path routing. Check aliases and remounts with `tests.test_pc_working_storage.StorageGuardTests` using simulated drives.
 
 ### Package review and extraction order
 
