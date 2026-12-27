@@ -95,9 +95,17 @@ well as classified fish. Aggregate Control/Learner/Nonlearner behavioral
 comparisons within/across experiments belong in Figure 4 only. Controls here
 serve calibration/reference and individual audit purposes.
 
-Use the [review library](../review-library.md#figure-3) for the discussion guide, both Markdown conversation summaries, the selected Delay draft and later assay-specific alternatives.
+Use the [review library](../review-library.md#figure-3) for the Delay draft and later assay-specific alternatives.
 
 The [corrected BLUP comparison](blup-comparison.md) is now fully run for the
 57-fish Delay/control pilot, with refitted calibration and independent stress
 checks. It remains an unselected scientific candidate; the single-path main
 draft and later assay studies are preserved.
+
+## Earlier studies and discussions
+
+The [December synthesis](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/figure-03-synthesis-2026-12-25.md>) is the starting point. The following material preserves earlier questions and exploratory comparisons.
+
+- **Individual learning.** [Shared methods discussion](<../../../../../Paper Figures/Workspace/Shared Studies/studies/individual-learning-review.md>), [16 October summary](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/conversation-summary-2026-10-16.md>) and [23 October checkpoint](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/conversation-checkpoint-2026-10-23.md>).
+- **Corrected BLUP comparison.** [Read the exploratory comparison](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/blup-comparison/study.html>) or open the [editable Markdown](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/blup-comparison/study.md>).
+- **Review and presentation.** [Independent review guide](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/analysis-guide/figure3-review-guide.html>), [guide design](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/explanation-guide-design-2026-10-17.md>), [individual fish display](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/individual-fish-display-review.md>) and [review agenda](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/review-agenda.md>).

@@ -120,7 +120,8 @@ def build(home, source, repo=REPO, *, activation_pointer=None):
     library = repo / 'docs/paper/figures/review-library.json'
     raw = library.read_bytes()
     bind({str(library): hashlib.sha256(raw).hexdigest()})
-    studies = []
+    # Keep verified study routes for the historical catalogue. The figure
+    # guides own the reading lists, independently of the landing page.
     for group in json.loads(raw)['groups']:
         for entry in group['entries']:
             if entry.get('storage') != 'outputs' or '/studies/' not in entry.get('path', ''):
@@ -131,11 +132,9 @@ def build(home, source, repo=REPO, *, activation_pointer=None):
             try:
                 path = resolve_artifact(ref, repo=repo, expected_sha256=entry['sha256'])
             except FileNotFoundError:
-                studies.append(f'<li>{html.escape(entry["title"])} — historical item unavailable from the retained project files.</li>')
                 continue
             bind({str(path): entry['sha256']})
-            studies.append(f'<li><a href="{html.escape(url(path), quote=True)}">'
-                           f'{html.escape(entry["title"])}</a> — {html.escape(entry["status"])}</li>')
+            url(path)
     catalogue = source / 'Maintenance/repository-history/2026-12-06-cross-drive-catalogue/index.html'
     copied_catalogue = local_copy('Maintenance/repository-history/2026-12-06-cross-drive-catalogue/index.html')
     catalogue_input = copied_catalogue if copied_catalogue.is_file() else catalogue
@@ -177,8 +176,8 @@ def build(home, source, repo=REPO, *, activation_pointer=None):
     page = f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analysis + Paper · current work</title>
 <style>body{{max-width:90rem;margin:2rem auto;padding:0 1rem;font:1rem/1.5 system-ui;color:#183037}}a{{color:#075968}}table{{border-collapse:collapse;width:100%}}td,th{{border:1px solid #ccd8d8;padding:.5rem;text-align:left;vertical-align:top}}section{{overflow-x:auto}}details pre{{white-space:pre-wrap}}</style>
 <h1>Analysis + Paper · current work</h1><p>Windows entry point. The selections and scientific decisions remain in the project records. Copies on F: are linked only when their bytes match the authenticated retained source. {historical_storage}</p>
-<nav><a href="{html.escape(url(local_copy('ClassicalConditioning Outputs')), quote=True)}/">Paper figures in Explorer</a> · <a href="#panels">Current panels</a> · <a href="#studies">Studies</a> · <a href="{html.escape(url(data), quote=True)}">Processed data</a></nav>
-{figure_links}<main id="panels">{panels}</main><section id="studies"><h2>Studies and comparisons</h2><ul>{''.join(studies)}</ul></section></html>'''
+<nav><a href="{html.escape(url(local_copy('ClassicalConditioning Outputs')), quote=True)}/">Paper figures in Explorer</a> · <a href="#panels">Current panels</a> · <a href="{html.escape(url(data), quote=True)}">Processed data</a></nav>
+{figure_links}<main id="panels">{panels}</main></html>'''
     # Keep copy verification and route registration for the separate historical reader.
     for reader_path in (pc_catalogue, copied_catalogue):
         url(reader_path)

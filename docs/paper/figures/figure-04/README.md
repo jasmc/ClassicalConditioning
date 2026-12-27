@@ -42,4 +42,12 @@ These roles describe the paper composition; proposed panels have no accepted fre
 | B | 3sTrace learner and nonlearner signed CR profiles across nine blocks and pooled catches, with control classifier groups |
 | C | 10sTrace learner and nonlearner signed CR profiles across nine blocks and pooled catches, with control classifier groups |
 
-Use the [review library](../review-library.md#figure-4) for the preserved discussion in HTML/Markdown, condition-only profiles, score-group alternatives and the later Delay/3sTrace model pilots. These saved drafts do not close the approval gates above.
+Use the [review library](../review-library.md#figure-4) for condition-only profiles, score-group alternatives and the later Delay/3sTrace model pilots. These saved drafts do not close the approval gates above.
+
+## Earlier planning and review
+
+The [23 October discussion](<../../../../../Paper Figures/Workspace/Figures/figure-04/assembly/studies/planning/study.md>) records a preference for showing blocks before pooled catches and a proposal for a learner-specific Figure 2G comparison. The [original HTML](<../../../../../Paper Figures/Workspace/Figures/figure-04/assembly/studies/planning/study.html>) also contains five embedded source snapshots. See the [preservation record](../../../../records/figure-reviews/figure-04/chat-planning-20261023.json) for their identities.
+
+Use the nine questions in section 11 of the discussion as historical context. Check composition, trial eligibility, pooling and timing against [Plan 05](../../../../Plans/05_FIGURE_4_CR_PROFILES.md). Grouping depends on the [Figure 3 decision](../figure-03/README.md). Check outcomes, baseline, bins, uncertainty and the claims they support against [Plan 05.1](../../../../Plans/05.1_FIGURE_4_BOUT_AVAILABILITY_AND_POOLING.md).
+
+The [archived agenda](<../../../../../Paper Figures/Workspace/Figures/figure-04/assembly/studies/review-agenda.md>) lists review tasks. Use [current review concerns](review.md) and the [implementation index](../../../../Plans/IMPLEMENTATION_STEP_INDEX.md) for progress.

@@ -8,6 +8,42 @@ from scripts.maintenance import publish_figure_library_cutover as cutover
 from scripts.maintenance.stage_figure_library_cutover import save, sha, tree
 
 
+class LandingPageTest(unittest.TestCase):
+    def test_studies_keep_catalogue_routes_without_a_homepage_section(self):
+        landing = cutover.pc_landing
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary).resolve()
+            source = home / "source"
+            figures = home / "ClassicalConditioning Outputs/figures"
+            review = figures / "figure-01/assembly/versions/figure-01-december-reanalysis-20261206-1533/Figure-1.html"
+            catalogue = home / "Maintenance/repository-history/2026-12-06-cross-drive-catalogue/index.html"
+            study = Path("figures/figure-03/assembly/studies/example.md")
+            original = source / "ClassicalConditioning Outputs" / study
+            copy = home / "ClassicalConditioning Outputs" / study
+            for path in (review, catalogue, original, copy):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"fixture")
+            (home / "Digested Data").mkdir()
+            docs = home / "docs/paper/figures"
+            (docs / "figure-02").mkdir(parents=True)
+            entry = dict(storage="outputs", path=study.as_posix(), sha256=sha(original),
+                         title="Earlier comparison", status="Discussion")
+            save(docs / "review-library.json", {"groups": [{"entries": [entry]}]})
+            selected = dict(path=str(review), sha256=sha(review))
+            save(docs / "figure-02/current-state.json",
+                 {"frozen_display": {"working_svg": selected, "legend": selected}})
+            with (patch.object(landing, "activation", return_value=None),
+                  patch.object(landing, "PANELS", ()),
+                  patch.object(landing, "relocated_external_directory", side_effect=lambda p, **kw: p),
+                  patch.object(landing, "resolve_artifact", side_effect=lambda p, **kw: Path(p))):
+                page, routes, _, _ = landing.build(home, source, repo=home)
+            self.assertEqual(routes[original.as_posix()], copy.as_posix())
+            self.assertIn(b'href="#panels"', page)
+            self.assertNotIn(b'href="#studies"', page)
+            self.assertNotIn(b'id="studies"', page)
+            self.assertNotIn(b"Earlier comparison", page)
+
+
 class FigureLibraryCutoverTest(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
