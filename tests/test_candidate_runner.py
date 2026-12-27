@@ -4,16 +4,64 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
+from classical_conditioning.analysis import candidate_runner, candidate_verification, metric_comparison
 from classical_conditioning.analysis.candidate_runner import (
     CORRECTED_RUNNER_RECIPE_ID,
     _verify_movement,
     run_candidate_development_pipeline,
 )
+from classical_conditioning.analysis.movement_state import resolve_candidate_metric_source
 from classical_conditioning.artifacts import sha256_file
 from classical_conditioning.cli import build_parser
+from classical_conditioning.config.trial_map import trial_map_sha256
 from classical_conditioning.exceptions import ArtifactIntegrityError
+
+
+class CandidateVerificationTests(unittest.TestCase):
+    def test_runner_keeps_shared_verifiers_and_recipe(self):
+        self.assertIs(candidate_runner._verify_temporal, candidate_verification._verify_temporal)
+        self.assertIs(
+            candidate_runner._verify_single_artifact, candidate_verification._verify_single_artifact
+        )
+        self.assertEqual(candidate_runner.METRIC_RECIPE_ID, "tail-candidate-grid700")
+
+    def test_comparison_requires_upstream_verification_for_grid_only(self):
+        project = Path("synthetic")
+        for recipe in ("tail-candidate-grid700", "tail-candidate-corrected", "tail-candidate-development"):
+            source = resolve_candidate_metric_source(metric_recipe=recipe)
+            identity = {"recording_id": "fish", "recipe": source.temporal_recipe}
+            summary = {
+                **identity,
+                "artifact": {"sha256": "profiles"},
+                "experiment": "allDelay",
+                "trial_map_sha256": trial_map_sha256("allDelay"),
+            }
+            marker = {
+                **identity, "status": "complete",
+                "profiles_sha256": "profiles", "summary_sha256": "summary",
+            }
+            with (
+                self.subTest(recipe=recipe),
+                patch.object(Path, "is_file", return_value=True),
+                patch.object(Path, "read_text", side_effect=[json.dumps(summary), json.dumps(marker)]),
+                patch.object(Path, "stat", return_value=SimpleNamespace(st_size=1, st_mtime_ns=2)),
+                patch.object(metric_comparison, "sha256_file", side_effect=["profiles", "summary"]),
+                patch.object(
+                    candidate_verification, "_verify_temporal",
+                    side_effect=ArtifactIntegrityError("Stale capture alignment"),
+                ) as verify,
+            ):
+                if recipe == "tail-candidate-grid700":
+                    with self.assertRaisesRegex(ArtifactIntegrityError, "Stale capture alignment"):
+                        metric_comparison._verify_temporal_profiles(project, "fish", source)
+                    verify.assert_called_once_with(project, "fish", "allDelay", source)
+                else:
+                    result = metric_comparison._verify_temporal_profiles(project, "fish", source)
+                    self.assertEqual(result.digest, "profiles")
+                    verify.assert_not_called()
 
 
 class CandidateRunnerTests(unittest.TestCase):
