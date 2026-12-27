@@ -8,7 +8,11 @@ import unittest
 from classical_conditioning.figure_workspace import Snapshot, StaleFigureState, sha, publish_state
 from classical_conditioning.figures.evidence_portability import revalidate_layout
 from scripts.paper.shared.reconcile_saved_draft import preflight, verify_review
-from test_evidence_portability import fixture
+
+if __package__:
+    from .test_evidence_portability import fixture
+else:  # unittest discover -s tests imports this module by its bare name.
+    from test_evidence_portability import fixture
 
 
 class SavedDraftReconciliationTests(unittest.TestCase):
