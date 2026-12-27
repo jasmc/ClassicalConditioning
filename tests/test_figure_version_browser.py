@@ -148,6 +148,53 @@ class FigureVersions(unittest.TestCase):
         relocate.assert_any_call('/Volumes/JOAQUIM/ClassicalConditioning Outputs/old.svg')
         self.assertIn(b'../../old.svg',page)
 
+    def test_inventory_readers_are_scoped_to_their_own_page_and_bound(self):
+        from scripts.reviews.versions import inventory_target
+        from classical_conditioning.figure_workspace import Snapshot, StaleFigureState
+        workbook = self.repo / 'retained workbook.xlsx'
+        workbook.write_bytes(b'catalogue')
+        expected = sha(workbook.read_bytes())
+        original = self.outputs / 'figures/figure-01/old.xlsx'
+        row = dict(path=str(original), relative_path='figures/figure-01/old.xlsx',
+                   role='supporting file', sha256=expected,
+                   reader_repair=dict(path=workbook.name, sha256=expected))
+        snapshot = Snapshot([])
+        self.assertEqual(inventory_target(row, repo=self.repo, bind=snapshot.bind_hashes), workbook)
+        snapshot.check()
+        workbook.write_bytes(b'different')
+        with self.assertRaises(StaleFigureState):
+            snapshot.check()
+        with self.assertRaises(ValueError):
+            inventory_target(row, repo=self.repo)
+
+        model = self.discover()
+        row['reader_repair'] = dict(path=str(workbook), sha256=sha(workbook.read_bytes()))
+        unrelated = dict(row, path=str(self.outputs/'figures/figure-02/old.xlsx'),
+                         reader_repair=dict(path=str(self.repo/'missing.xlsx'), sha256=expected))
+        model['inventory'].extend([row, unrelated])
+        bindings = {}
+        page = figure_page(1, model, self.outputs, bind=bindings.update)
+        self.assertIn(b'retained%20workbook.xlsx', page)
+        self.assertEqual(bindings[str(workbook.resolve())], row['reader_repair']['sha256'])
+        self.assertEqual(row['path'], str(original))
+        with self.assertRaises((FileNotFoundError, ValueError)):
+            figure_page(2, model, self.outputs)
+
+    def test_reader_repair_changes_source_link_without_changing_preview(self):
+        (self.scope/'v1.svg').write_bytes(SVG)
+        catalogue = self.discover()
+        source = catalogue['versions'][0]['source']
+        row = next(r for r in catalogue['inventory'] if r.get('path') == source['path'])
+        reading = self.scope/'reading.html'
+        reading.write_bytes(b'<html>Reading copy</html>')
+        row['reader_repair'] = dict(path=str(reading), sha256=sha(reading.read_bytes()))
+        page = figure_page(1, catalogue, self.outputs).decode()
+        model = json.loads(page.split('id="version-catalogue">',1)[1].split('</script>',1)[0])
+        entry = model['versions'][0]
+        self.assertTrue(entry['url'].endswith('/v1.svg'))
+        self.assertTrue(entry['source_url'].endswith('/reading.html'))
+        self.assertEqual(entry['source'], source)
+
     def test_missing_historical_source_never_links_to_replacement(self):
         (self.scope/'v1.svg').write_bytes(SVG)
         (self.scope/'legend.md').write_text('Saved legend')

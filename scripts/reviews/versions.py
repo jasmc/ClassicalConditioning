@@ -667,6 +667,20 @@ def scope_label(value):
     return 'Shared work and references'
 
 
+def inventory_target(row, *, repo=None, bind=None):
+    """Resolve the declared reading copy without changing the historical identity."""
+    if row.get('archive_path'):
+        return Path(row['archive_path'])
+    repair = row.get('reader_repair')
+    if not repair:
+        return Path(row['path'])
+    target = resolve_artifact(repair['path'], repo=repo or REPOSITORY,
+                              expected_sha256=repair['sha256'], allow_historical=False)
+    if bind is not None:
+        bind({str(target.resolve()): repair['sha256']})
+    return target
+
+
 def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=(), repo=None, bind=None):
     page_path=outputs/f'figures/figure-{number:02}/INDEX.html' if number else outputs/browser_path(outputs,'shared/INDEX.html')
     def url(path):
@@ -687,12 +701,9 @@ def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=(),
     # A moved source is usable for that view only at its recorded artwork hash.
     recovered_previews = {(v['source']['path'], v['source']['sha256']): v['source']['recovered_path']
                           for v in catalogue['versions'] if v['source'].get('recovered_path')}
-    reading_paths = {}
-    for row in catalogue['inventory']:
-        repair = row.get('reader_repair')
-        if repair:
-            reading_paths[str(Path(row['path']))] = resolve_artifact(
-                repair['path'], expected_sha256=repair['sha256'], allow_historical=False)
+    # Resolve only the sources and inventory links used by this page. A reading
+    # copy can differ from the original preview, which keeps its own binding.
+    repairs = {str(Path(r['path'])): r for r in catalogue['inventory'] if r.get('reader_repair')}
     entries=[]
     for entry in catalogue['versions']:
         if (number and number not in entry['figures']) or (not number and entry['figures']):continue
@@ -710,7 +721,11 @@ def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=(),
             preview = Path(source_path)
         elif not preview.anchor:
             preview = outputs/browser_path(outputs,'review-library')/preview
-        e.update(url=url(preview), source_url=None if source.get('unavailable_reason') else url(reading_paths.get(str(Path(source_path)), Path(source_path))),
+        source_url = None
+        if not source.get('unavailable_reason'):
+            row = repairs.get(str(Path(source_path)))
+            source_url = url(inventory_target(row, repo=repo, bind=bind) if row else Path(source_path))
+        e.update(url=url(preview), source_url=source_url,
                  scope_label=scope_label(e['scope']), legend_url=url(Path(legend_path)) if legend_path else None)
         entries.append(e)
     scope_set={e['scope'] for e in entries}
@@ -729,8 +744,7 @@ def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=(),
         if row.get('archive_member'):
             archive_groups.setdefault(row['archive_path'],[]).append(row)
             continue
-        target=Path(row.get('archive_path',row['path']))
-        target = reading_paths.get(str(target), target)
+        target = inventory_target(row, repo=repo, bind=bind)
         # Generated navigation belongs to the active tree and can be rebuilt.
         if (row.get('storage') == 'outputs' and row.get('role') == 'generated navigation'
                 and not row.get('archive_path')):

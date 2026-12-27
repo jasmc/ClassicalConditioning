@@ -264,7 +264,10 @@ For any move, retirement, deduplication or link repair affecting Paper Figures, 
 
 ```sh
 python -B -m scripts.reviews.browser_links
+python -B -m scripts.reviews.browser_links --static
 ```
+
+The second command also checks the direct links in each viewer, including “All retained files”. It counts each local target once per page and distinguishes folder links ending in a slash from files. Remote links, bookmark fragments and JavaScript behavior need separate review. Compare the issue lists as well as the counts before and after each change. A working version picker can coexist with broken direct links.
 
 Check all four figure viewers and Shared Studies, including unselected versions. The command authenticates viewer pages against the publication and resolves the embedded artwork or iframe URL, original source and legend relative to each page. An explicitly unavailable original may have no source URL. A missing required target, unreadable catalogue or incomplete check blocks sign-off. For an existing gap, record the baseline, repair it or document the approved retirement, and verify again before completing cleanup.
 
