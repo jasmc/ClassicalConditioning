@@ -58,11 +58,13 @@ def _warn_deprecated_exploratory_inference(command: str) -> None:
     )
 
 
-def build_parser() -> argparse.ArgumentParser:
-    # Declare every supported command and its input contract without executing work.
-    parser = argparse.ArgumentParser(prog="classical-conditioning")
-    subparsers = parser.add_subparsers(dest="command", required=True)
+def _add_intake_row_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--chunk-rows", type=int, default=250_000)
+    parser.add_argument("--preview-rows", type=int, default=25)
 
+
+def _add_intake_commands(subparsers) -> None:
+    """Register acquisition intake, retry and inventory in their public help order."""
     intake = subparsers.add_parser(
         "intake",
         help="Convert one immutable acquisition triplet to lossless Parquet.",
@@ -74,8 +76,7 @@ def build_parser() -> argparse.ArgumentParser:
         required=True,
         help="Local Paper data directory containing Processed data and Quality checks.",
     )
-    intake.add_argument("--chunk-rows", type=int, default=250_000)
-    intake.add_argument("--preview-rows", type=int, default=25)
+    _add_intake_row_options(intake)
     intake.add_argument(
         "--recording-id",
         help="Select one recording when the input directory contains several triplets.",
@@ -99,8 +100,7 @@ def build_parser() -> argparse.ArgumentParser:
         dest="keep_conditions",
         help="Filename condition token to keep; repeat to keep several (e.g. control).",
     )
-    intake_batch.add_argument("--chunk-rows", type=int, default=250_000)
-    intake_batch.add_argument("--preview-rows", type=int, default=25)
+    _add_intake_row_options(intake_batch)
     intake_batch.add_argument("--overwrite", action="store_true")
 
     retry_intake = subparsers.add_parser(
@@ -137,6 +137,8 @@ def build_parser() -> argparse.ArgumentParser:
         help="Read tracking headers only to summarize point-count stability.",
     )
 
+
+def _add_preparation_commands(subparsers) -> None:
     preprocess = subparsers.add_parser(
         "preprocess",
         help="Prepare 700 Hz frames on reconstructed capture time from intake Parquet.",
@@ -180,6 +182,8 @@ def build_parser() -> argparse.ArgumentParser:
     activity.add_argument("--batch-size", type=int, default=250_000)
     activity.add_argument("--overwrite", action="store_true")
 
+
+def _add_profile_commands(subparsers) -> None:
     profiles = subparsers.add_parser(
         "temporal-profiles",
         help="Align candidate metrics to protocol events and build time bins.",
@@ -282,6 +286,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     figure_metric_comparison.add_argument("--overwrite", action="store_true")
 
+
+def _add_cohort_figure_commands(subparsers) -> None:
     figure_selected_block_ratio = subparsers.add_parser(
         "figure-cohort-selected-block-ratio",
         help=(
@@ -385,6 +391,8 @@ def build_parser() -> argparse.ArgumentParser:
         )
         profile_parser.add_argument("--overwrite", action="store_true")
 
+
+def _add_movement_and_metric_commands(subparsers) -> None:
     movement = subparsers.add_parser(
         "movement-state",
         help="Calibrate exploratory movement state and bouts for candidate metrics.",
@@ -474,6 +482,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     trial_outcomes.add_argument("--overwrite", action="store_true")
 
+
+def _add_cohort_commands(subparsers) -> None:
     freeze_cohort = subparsers.add_parser(
         "freeze-cohort",
         help="Validate and freeze an explicitly reviewed cohort manifest.",
@@ -548,6 +558,8 @@ def build_parser() -> argparse.ArgumentParser:
     eligibility.add_argument("--min-response-samples", type=int, default=1)
     eligibility.add_argument("--overwrite", action="store_true")
 
+
+def _add_learning_commands(subparsers) -> None:
     learning_onset = subparsers.add_parser(
         "learning-onset",
         help="Fit condition-aware block and longitudinal learning models.",
@@ -721,6 +733,8 @@ def build_parser() -> argparse.ArgumentParser:
         help="Replace the complete existing artifact set for this analysis ID.",
     )
 
+
+def _add_learning_figure_commands(subparsers) -> None:
     figure_learning_onset = subparsers.add_parser(
         "figure-learning-onset",
         help="Render trajectories, trial contrasts, and planned block contrasts.",
@@ -753,6 +767,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     figure_learning_diagnostics.add_argument("--overwrite", action="store_true")
 
+
+def _add_batch_commands(subparsers) -> None:
     plan_batch = subparsers.add_parser(
         "plan-batch",
         help="Write a deterministic per-recording stage work manifest for coverage/resume.",
@@ -816,6 +832,8 @@ def build_parser() -> argparse.ArgumentParser:
         help="Suppress stage banners, step flags, and progress bars.",
     )
 
+
+def _add_candidate_inference_commands(subparsers) -> None:
     mixed_effects = subparsers.add_parser(
         "candidate-mixed-effects",
         help="DEPRECATED exploratory mixed-effects comparison; use learning-onset.",
@@ -892,6 +910,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     model_input.add_argument("--overwrite", action="store_true")
 
+
+def _add_operation_commands(subparsers) -> None:
     resolve_config = subparsers.add_parser(
         "resolve-config",
         help="Write resolved recipe JSON, trial map, and source-trace report.",
@@ -966,6 +986,8 @@ def build_parser() -> argparse.ArgumentParser:
         help="Suppress stage banners, step flags, and progress bars.",
     )
 
+
+def _add_discarding_and_legacy_commands(subparsers) -> None:
     discarding = subparsers.add_parser(
         "assess-discarding",
         help="Audit technical readiness and exploratory legacy behavior without excluding fish.",
@@ -1013,6 +1035,8 @@ def build_parser() -> argparse.ArgumentParser:
     control_flags.add_argument("--comparison-dir", type=Path, required=True)
     control_flags.add_argument("--format", choices=("png", "pdf"), default="png")
 
+
+def _add_paper_figure_commands(subparsers) -> None:
     paper_panels = subparsers.add_parser(
         "render-paper-panels",
         help="Render supported manuscript panel families and record review provenance.",
@@ -1078,6 +1102,24 @@ def build_parser() -> argparse.ArgumentParser:
     freeze_figure.add_argument("--output", type=Path)
     freeze_figure.add_argument("--check-only", action="store_true")
 
+
+def build_parser() -> argparse.ArgumentParser:
+    # Declare every supported command and its input contract without executing work.
+    parser = argparse.ArgumentParser(prog="classical-conditioning")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    _add_intake_commands(subparsers)
+    _add_preparation_commands(subparsers)
+    _add_profile_commands(subparsers)
+    _add_cohort_figure_commands(subparsers)
+    _add_movement_and_metric_commands(subparsers)
+    _add_cohort_commands(subparsers)
+    _add_learning_commands(subparsers)
+    _add_learning_figure_commands(subparsers)
+    _add_batch_commands(subparsers)
+    _add_candidate_inference_commands(subparsers)
+    _add_operation_commands(subparsers)
+    _add_discarding_and_legacy_commands(subparsers)
+    _add_paper_figure_commands(subparsers)
     return parser
 
 
