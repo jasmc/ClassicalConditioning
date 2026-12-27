@@ -90,6 +90,34 @@ class FolderPublicationTests(unittest.TestCase):
                 self.assertFalse(publication.has_publication_receipt(ledger, old, 'other', 'digest'))
                 self.assertFalse(publication.has_publication_receipt(ledger, old, 'producer', 'changed'))
 
+    def test_receipt_lookup_resolves_both_sides_without_reusing_another_manifest(self):
+        from scripts.reviews import delay_inventory_publication as publication
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            ledger = root / 'receipts.sqlite'
+            study = root / 'old-study' / 'manifest.json'
+            export = root / 'old-export' / 'manifest.json'
+            current = root / 'new-study' / 'manifest.json'
+            counts = root / 'new-export' / 'manifest.json'
+            with closing(sqlite3.connect(ledger)) as db, db:
+                db.execute('create table receipts(chat,path,digest,operation)')
+                db.executemany('insert into receipts values(?,?,?,?)', [
+                    ('producer', str(study), 'a', 'created'),
+                    ('producer', str(export), 'b', 'created'),
+                    ('producer', str(current), 'c', 'created'),
+                    ('producer', str(study), 'd', 'modified'),
+                ])
+            with (patch.object(publication, 'STUDY', study.parent),
+                  patch.object(publication, 'pc_destination', side_effect={study: current}.get),
+                  patch.object(publication, 'canonical_pc_reference',
+                               side_effect=lambda p: counts if p == export else p)):
+                for path, digest in ((current, 'a'), (counts, 'b'), (study, 'c')):
+                    self.assertTrue(publication.has_publication_receipt(ledger, path, 'producer', digest))
+                for path, digest in ((current, 'b'), (current, 'd'), (counts, 'a')):
+                    self.assertFalse(publication.has_publication_receipt(ledger, path, 'producer', digest))
+                self.assertFalse(publication.has_publication_receipt(ledger, current, 'other', 'a'))
+
     def test_existing_edit_and_changed_input_are_preserved(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp).resolve()

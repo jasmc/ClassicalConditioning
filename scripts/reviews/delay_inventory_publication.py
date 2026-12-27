@@ -101,18 +101,28 @@ def verify_inputs(inputs):
             raise ValueError(f'Input identity mismatch: {path}')
 
 
+def _receipt_location(path):
+    # The study moved with the figure workspace. Export aliases are handled by
+    # canonical_pc_reference, but the original study needs the enrolled map.
+    path = Path(path)
+    if path == STUDY / 'manifest.json':
+        path = pc_destination(path) or path
+    return canonical_pc_reference(path)
+
+
 def has_publication_receipt(ledger, path, chat, sha):
     if not ledger.is_file():
         return False
-    physical = canonical_pc_reference(path)
+    physical = _receipt_location(path)
     with closing(sqlite3.connect(ledger.as_uri() + '?mode=ro', uri=True, timeout=1)) as db:
         if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='receipts'").fetchone():
             return False
-        return db.execute(
-            'SELECT 1 FROM receipts WHERE chat=? AND digest=? AND operation=? '
-            'AND path COLLATE NOCASE IN (?, ?)',
-            (chat, sha, 'created', str(path), str(physical)),
-        ).fetchone() is not None
+        # Compare both sides after relocation. Never accept the digest alone.
+        rows = db.execute(
+            'SELECT path FROM receipts WHERE chat=? AND digest=? AND operation=?',
+            (chat, sha, 'created'),
+        )
+        return any(_receipt_location(recorded) == physical for (recorded,) in rows)
 
 
 def reconcile(folder, expected):
