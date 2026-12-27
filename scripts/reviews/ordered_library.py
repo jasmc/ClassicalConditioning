@@ -424,14 +424,16 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
             os.replace(stage,snapshot)
         navigation=' Â· '.join('<a href="#'+g['id']+'">'+g['title']+'</a>' for g in groups)
         if consolidated:
-            shared=('<section><h2>Shared inventory and recovery</h2><p><a href="'+
-                    quote(browser_path(outputs,'shared/INDEX.html'))+
-                    '">Browse shared/reference artwork</a> · <a href="'+relative+
+            shared=('<section><h2>Shared inventory and recovery</h2><p><a href="'+relative+
                     '/versions.json">File inventory, version coverage and exceptions</a></p><p>'+
                     str(len(data['versions']))+' source-bound artwork views; '+
                     str(len(data['issues']))+' recorded coverage exceptions.</p></section>')
         else:
-            shared='<section><h2>Shared inventory and recovery</h2><p><a href="'+quote(browser_path(outputs,'shared/INDEX.html'))+'">Browse shared/reference artwork</a> Â· <a href="'+relative+'/ALL-REVIEWS.html">All retained files, source illustrations and recovery material</a> Â· <a href="'+relative+'/versions.json">Version coverage and exceptions</a></p><p>'+str(len(data['versions']))+' source-bound artwork views; '+str(len(data['issues']))+' recorded coverage exceptions. Viewing does not select science.</p></section>'
+            shared=('<section><h2>Shared inventory and recovery</h2><p><a href="'+relative+
+                    '/ALL-REVIEWS.html">All retained files, source illustrations and recovery material</a> · <a href="'+
+                    relative+'/versions.json">Version coverage and exceptions</a></p><p>'+
+                    str(len(data['versions']))+' source-bound artwork views; '+
+                    str(len(data['issues']))+' recorded coverage exceptions. Viewing does not select science.</p></section>')
         home=page('Classical Conditioning â€” figures and versions','<h1>Classical Conditioning<br>Figures and versions</h1><p>'+html.escape(catalogue['purpose'])+'</p><nav>'+navigation+'</nav><label>Find a topic <input id="search" type="search"></label>'+''.join(cards)+shared+'<script>document.querySelector("input").oninput=e=>document.querySelectorAll("[data-search]").forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(e.target.value.toLowerCase()))</script>')
         from scripts.reviews.figure_shelf import guide
         home=guide(outputs, 0, home_panel_links(home), panel_inputs.bind_hashes)
