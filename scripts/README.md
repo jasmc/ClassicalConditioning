@@ -123,6 +123,8 @@ The metric workflow uses an external shared workspace and a hash-bound producer 
 | [paper/figure_02/panels_d_g/reproduction/render_legacy_statistics.py](paper/figure_02/panels_d_g/reproduction/render_legacy_statistics.py) | Figure 2D legacy-style stars and Figure 2G authenticated LME review. |
 | [paper/figure_02/panels_e_h/reproduction/render_trace_legacy.py](paper/figure_02/panels_e_h/reproduction/render_trace_legacy.py) | Render exploratory Figure 2E/H using the archived normalized-vigor layout. |
 | [paper/figure_02/reproduction/recover_saved_panels.py](paper/figure_02/reproduction/recover_saved_panels.py) | Recover Figure 2 review panels from authenticated, existing processed data. |
+| [paper/figure_02/assembly/review_main_windows.py](paper/figure_02/assembly/review_main_windows.py) | Refresh the Figure 2 block row from the shared event ledger in a separate review package. |
+| [paper/figure_04/exports/review_profiles.py](paper/figure_04/exports/review_profiles.py) | Check Figure 4 profiles and optionally save a full-alignment comparison. |
 | [paper/figure_03/build_blup_study.py](paper/figure_03/build_blup_study.py) | Build a Markdown and HTML study from completed, authenticated BLUP results. |
 | [paper/figure_03/build_main_draft.py](paper/figure_03/build_main_draft.py) | Build and guard the Figure 3 main-paper draft; no classifier fit or freeze. |
 | [paper/figure_03/build_study_guide.py](paper/figure_03/build_study_guide.py) | Build a source-bound, offline educational guide; never select analysis/figure state. |
@@ -181,6 +183,7 @@ Separate scopes cover `trace3/`, `supplement/` and `reproduction/`. For individu
 | Command | Scope |
 |---|---|
 | [reviews/browser_links.py](reviews/browser_links.py) | Read-only checks of published viewer links and version references. |
+| [reviews/main_event_panels.py](reviews/main_event_panels.py) | Check saved Figure 2 and Figure 3 panels against the event ledger, source bins and resamples. |
 | [reviews/replay_historical_studies.py](reviews/replay_historical_studies.py) | Run the isolated Figure 1 fixed-bout and Step 3 replays against verified archived inputs. |
 | [reviews/library.py](reviews/library.py) | Check review links and publish a portable reading library from existing reviews and scientific state. |
 | [reviews/retired_inventory.py](reviews/retired_inventory.py) | Explain historical archive aliases in `python -B -m scripts.reviews.library audit-navigation`. Original publication checks and source discrepancies remain visible. |
