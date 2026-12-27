@@ -1,15 +1,92 @@
+import ctypes
 import hashlib
 import json
 import os
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from classical_conditioning import pc_working_storage as pc
+from classical_conditioning import protected_storage as guard
 from classical_conditioning.external_artifacts import (
     ResolutionSession, relocated_external_directory, resolve_artifact,
 )
+
+
+class StorageGuardTests(unittest.TestCase):
+    """Simulate Windows paths and volume queries without opening a drive."""
+
+    def setUp(self):
+        self.windows = SimpleNamespace(name='nt', stat=Mock())
+        self.path = Mock()
+        for attr, value in (('os', self.windows), ('sys', SimpleNamespace(platform='win32')),
+                            ('Path', self.path)):
+            stub = patch.object(guard, attr, value)
+            stub.start()
+            self.addCleanup(stub.stop)
+
+    def test_junction_to_raw_name_stops_before_device_queries(self):
+        for target in ('d:/mounted/data', guard.RAW_VOLUME + 'data'):
+            self.path.return_value.resolve.return_value = target
+            with self.subTest(target=target), self.assertRaisesRegex(ValueError, 'read-only'):
+                guard.require_writable_storage('F:/junction/data')
+        self.windows.stat.assert_not_called()
+
+    def test_uncreated_path_on_remounted_raw_volume_is_protected(self):
+        child = self.path.return_value.resolve.return_value
+        child.exists.return_value = False
+        child.parent.drive = 'Q:'
+        child.parent.exists.return_value = True
+        child.parent.stat.return_value.st_dev = 23
+        self.windows.stat.side_effect = [FileNotFoundError(), Mock(st_dev=23)]
+        with self.assertRaisesRegex(ValueError, 'read-only'):
+            guard.require_writable_storage('Q:/mount/new')
+        child.parent.stat.assert_called_once_with()
+        self.windows.stat.assert_called_with(guard.RAW_VOLUME)
+
+    def test_known_raw_mount_is_rejected_even_when_other_names_are_offline(self):
+        actual = self.path.return_value.resolve.return_value
+        actual.drive = 'F:'
+        actual.exists.return_value = True
+        self.windows.stat.side_effect = FileNotFoundError()
+        with (
+            patch.object(ctypes, 'WinDLL', create=True),
+            patch.object(guard, '_volume_guid', return_value=pc.RAW_VOLUME_GUID),
+            self.assertRaisesRegex(ValueError, 'read-only'),
+        ):
+            guard.require_writable_storage('F:/mount/new')
+        self.windows.stat.assert_not_called()
+
+    def test_internal_mount_requires_both_volume_and_dos_identity(self):
+        actual = self.path.return_value.resolve.return_value
+        actual.drive = 'F:'
+        actual.exists.return_value = True
+        actual.stat.return_value.st_dev = 23
+        self.windows.stat.return_value.st_dev = 23
+        for volume, dos_device, trusted in (
+            (pc.PC_VOLUME_GUID, 'raw', True),
+            (pc.PC_VOLUME_GUID, 'remapped', False),
+            (pc.RAW_VOLUME_GUID, 'raw', False),
+        ):
+            def device(name, dest, size):
+                dest.value = dos_device if name == 'D:' else 'raw'
+                return 1
+
+            kernel = Mock(QueryDosDeviceW=device)
+            kernel.GetVolumePathNameW.return_value = True
+            with (
+                self.subTest(volume=volume, device=dos_device),
+                patch.object(ctypes, 'WinDLL', return_value=kernel, create=True),
+                patch.object(guard, '_volume_guid', return_value=volume),
+            ):
+                if trusted:
+                    self.assertIsNone(guard.require_writable_storage('F:/output'))
+                    self.windows.stat.assert_not_called()
+                else:
+                    with self.assertRaisesRegex(ValueError, 'read-only'):
+                        guard.require_writable_storage('F:/output')
 
 
 class PCWorkingStorageTests(unittest.TestCase):

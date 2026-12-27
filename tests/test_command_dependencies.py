@@ -487,13 +487,8 @@ for name in ('classical_conditioning.config.export',
                 reachable = set(postorder(graph, folder / f'panel_g_{module}.py', set()))
                 self.assertFalse(reports & reachable)
 
-    def test_existing_lazy_cycles_do_not_expand(self):
-        # Only the two storage directions remain, including deferred imports.
-        package = Path('src/classical_conditioning')
-        working = package / 'pc_working_storage.py'
-        protected = package / 'protected_storage.py'
-        known = {(working, protected), (protected, working)}
-        self.assertEqual(set(cyclic_edges(inventory()[1])) - known, set())
+    def test_import_graph_is_acyclic_including_deferred_imports(self):
+        self.assertEqual(list(cyclic_edges(inventory()[1])), [])
 
     def test_cycle_is_detected_through_relative_reader(self):
         self.assert_mutual_imports('from . import b', 'import scripts.a')

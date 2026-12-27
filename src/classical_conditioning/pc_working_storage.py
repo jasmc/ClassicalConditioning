@@ -7,12 +7,13 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import socket
 
-from classical_conditioning.protected_storage import require_writable_storage
+from classical_conditioning.protected_storage import (
+    PC_VOLUME_GUID, RAW_VOLUME_GUID, _volume_guid, require_writable_storage,
+)
 
 
 PC_HOME = Path('F:/Analysis + Paper')
 SOURCE_VOLUME_GUID = '5d44422c-0000-0000-0000-100000000000'
-PC_VOLUME_GUID = '625ef089-50dc-4795-a4f4-f81bab67b26e'
 ACTIVATION = '.pc-working-storage.json'
 OUTPUTS = 'ClassicalConditioning Outputs'
 TECHNICAL = 'ClassicalConditioning Technical'
@@ -40,22 +41,11 @@ MIGRATED_TECHNICAL_ROOTS = {
 PREVIOUS_ROOT_NAMES = {**FIGURE_ROOT_NAMES, **DATA_ROOT_NAMES, 'Maintenance': 'Maintenance'}
 CHECKOUT_ROOT_NAMES = {'ClassicalConditioning': 'Analysis', 'ClassicalConditioningPaper': 'Manuscript'}
 RAW = 'Raw Data'
-RAW_VOLUME_GUID = '4b9fd86d-a280-4fe3-a728-923bad054295'
 LOGICAL_HOME = '/Volumes/JOAQUIM/Analysis + Paper/'
 
 
 def on_working_pc():
     return os.name == 'nt' and socket.gethostname().casefold() == 'orger-joaquim'
-
-
-def _volume_guid(root):
-    import ctypes
-
-    volume = ctypes.create_unicode_buffer(261)
-    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
-    if not kernel.GetVolumeNameForVolumeMountPointW(ctypes.c_wchar_p(str(root)), volume, len(volume)):
-        raise ctypes.WinError(ctypes.get_last_error())
-    return volume.value.partition('{')[2].partition('}')[0].casefold()
 
 
 def _digest(value):

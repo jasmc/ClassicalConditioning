@@ -4,7 +4,19 @@ from pathlib import Path, PureWindowsPath
 import sys
 
 
-RAW_VOLUME = r'\\?\Volume{4b9fd86d-a280-4fe3-a728-923bad054295}' + '\\'
+PC_VOLUME_GUID = '625ef089-50dc-4795-a4f4-f81bab67b26e'
+RAW_VOLUME_GUID = '4b9fd86d-a280-4fe3-a728-923bad054295'
+RAW_VOLUME = '\\\\?\\Volume{' + RAW_VOLUME_GUID + '}\\'
+
+
+def _volume_guid(root):
+    import ctypes
+
+    volume = ctypes.create_unicode_buffer(261)
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    if not kernel.GetVolumeNameForVolumeMountPointW(ctypes.c_wchar_p(str(root)), volume, len(volume)):
+        raise ctypes.WinError(ctypes.get_last_error())
+    return volume.value.partition('{')[2].partition('}')[0].casefold()
 
 
 def require_writable_storage(path):
@@ -38,13 +50,16 @@ def require_writable_storage(path):
     # inspecting the protected disk itself is outside the task scope.
     if os.name == 'nt' and actual.drive.casefold() == 'f:':
         import ctypes
-        from classical_conditioning.pc_working_storage import PC_VOLUME_GUID, _volume_guid
 
         mount = ctypes.create_unicode_buffer(32768)
         kernel = ctypes.WinDLL('kernel32', use_last_error=True)
         if not kernel.GetVolumePathNameW(str(actual), mount, len(mount)):
             raise ctypes.WinError(ctypes.get_last_error())
-        if _volume_guid(mount.value) == PC_VOLUME_GUID:
+        volume = _volume_guid(mount.value)
+        # A known raw mount stays protected even if its other names are offline.
+        if volume == RAW_VOLUME_GUID:
+            reject()
+        if volume == PC_VOLUME_GUID:
             raw_device = ctypes.create_unicode_buffer(32768)
             d_device = ctypes.create_unicode_buffer(32768)
             raw_name = RAW_VOLUME[4:].rstrip('\\')
