@@ -232,6 +232,23 @@ def inventory():
     return _inventory()[:2]
 
 
+DELAY_DYNAMICS = Path('scripts/paper/figure_03/delay_dynamics')
+
+
+def delay_dependencies(path):
+    """Inspect local stage imports and direct Python snapshots without running common.py."""
+    files, graph = inventory()
+    tree = ast.parse(files[path].read_text(encoding='utf-8-sig'))
+    stars = {'.' * node.level + (node.module or '') for node in ast.walk(tree)
+             if isinstance(node, ast.ImportFrom) and any(a.name == '*' for a in node.names)}
+    modules = {p.stem for p in postorder(graph, path, set()) if p.parent == DELAY_DYNAMICS}
+    # common.stage always adds __init__ and common before the explicit source list.
+    snapshots = [{'__init__', 'common', *ast.literal_eval(node.args[1])}
+                 for node in ast.walk(tree) if isinstance(node, ast.Call)
+                 and isinstance(node.func, ast.Name) and node.func.id == 'stage']
+    return stars, modules, snapshots
+
+
 def describe(query):
     files, graph, commands, scripts = _inventory()
     target = Path(query)
@@ -244,6 +261,11 @@ def describe(query):
     print('Possible Python -m callers', *sorted(p for p in commands if target in commands[p]), sep='\n  ')
     print('Possible Python script targets', *sorted(scripts.get(target, ())), sep='\n  ')
     print('Possible Python script callers', *sorted(p for p in scripts if target in scripts[p]), sep='\n  ')
+    if target.parent == DELAY_DYNAMICS and target.suffix == '.py':
+        stars, modules, snapshots = delay_dependencies(target)
+        print('Wildcard imports', *sorted(stars), sep='\n  ')
+        for snapshot in snapshots:
+            print('Local modules outside direct stage snapshot', *sorted(modules - snapshot), sep='\n  ')
     # Include syntax outside Python and path-built commands as leads only.
     body = files[target].read_text(encoding='utf-8-sig')
     others = sorted(files.keys() - {target})
@@ -444,11 +466,34 @@ load(name='scripts.real')
                                    prefix + "load(name='scripts.a')")
 
     def test_delay_dynamics_dependencies_are_visible_without_importing_stages(self):
-        folder = Path('scripts/paper/figure_03/delay_dynamics')
+        folder = DELAY_DYNAMICS
         _, graph = inventory()
         for reader, source in [('verification', 'audit'), ('audit', 'forecast'),
                                ('forecast', 'models'), ('models', 'common')]:
             self.assertIn(folder / (source + '.py'), graph[folder / (reader + '.py')])
+
+    def test_delay_dynamics_wildcards_and_stage_sources(self):
+        # Existing studies bind these exact modules. Allow wildcard removal only.
+        readers = {
+            '.common': {'calibration', 'extract', 'models', 'support'},
+            '.models': {'comparison', 'forecast', 'simulation', 'trajectory'},
+            '.comparison': {'robustness'}, '.forecast': {'audit'},
+            '.audit': {'atlas', 'verification'},
+        }
+        _, graph = inventory()
+        for path in sorted(p for p in graph if p.parent == DELAY_DYNAMICS):
+            with self.subTest(module=path.stem):
+                stars, modules, snapshots = delay_dependencies(path)
+                for source in stars:
+                    self.assertIn(path.stem, readers.get(source, set()))
+                if path.stem not in {'__init__', 'common', 'models'}:
+                    self.assertTrue(snapshots)
+                for snapshot in snapshots:
+                    if path.stem == 'verification':
+                        # The verifier checks audit/manifest.json and its source copies.
+                        _, _, (audit,) = delay_dependencies(DELAY_DYNAMICS / 'audit.py')
+                        snapshot = snapshot | audit
+                    self.assertEqual(modules - snapshot, set())
 
     def test_analysis_readers_have_no_import_path_to_export_or_runner(self):
         _, graph = inventory()
