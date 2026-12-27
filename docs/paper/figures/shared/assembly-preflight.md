@@ -10,7 +10,7 @@ The existing declarative SVG assembler remains the renderer. Frozen source files
 
 ## No-write preflight
 
-From the repository:
+The example below reproduces a blocked preflight for an older layout. On 27 December the A–D sources resolved and the E–H sources were unavailable. Use the [Figure 1 guide](../figure-01/README.md) for the frozen display. Leave the missing files absent.
 
 ```sh
 .venv/bin/python scripts/paper/shared/assemble_svg.py configs/paper-figures/figure1-assembly.json --plan --strict

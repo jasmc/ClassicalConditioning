@@ -12,7 +12,7 @@ The panel map can be changed in the JSON without changing the composer.
 
 ## Rebuild
 
-These repository-root commands document the original build sequence. Before rebuilding, resolve the selected sources and choose a new scoped output under the [current figure workspace](../../../project-maintenance/structure.md#routing-generated-outputs). The older assembly recipe still records its original storage locator.
+These commands document the original build sequence. The [27 December preflight](../../../../Plans/20_ANALYSIS_CODEBASE_CLEANUP.md#d5-strengthen-checks) found the A–D inputs but could not resolve the four E–H sources. Treat both examples using `figure1-assembly.json` as historical. Do not rebuild missing files from this recipe. Use the [Figure 1 guide](README.md) for the frozen selection.
 
 ```powershell
 & '.venv-trace\Scripts\python.exe' scripts/paper/figure_01/panel_a/build.py
