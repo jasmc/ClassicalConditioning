@@ -13,6 +13,7 @@ import pyarrow.parquet as pq
 
 from classical_conditioning.figures.cohort_response import (
     DEFAULT_SELECTED_BLOCKS,
+    _cohort_trajectory,
     configured_catch_group,
     configured_cs_block_groups,
     summarize_event_aligned_ratios,
@@ -94,6 +95,63 @@ def scaled_profiles_fixture() -> pd.DataFrame:
                     }
                 )
     return pd.DataFrame(rows)
+
+
+class CohortTrajectoryTests(unittest.TestCase):
+    def test_trial_sort_keeps_quartiles_and_fish_counts_aligned(self) -> None:
+        group = pd.DataFrame({
+            "condition_id": ["control", "delay", "control"],
+            "trial_number": [12, 9, 10],
+            "Cohort median response / baseline": ["3", "7", "1"],
+            "Cohort Q25 response / baseline": ["2", "6", "0.5"],
+            "Cohort Q75 response / baseline": ["4", "8", "1.5"],
+            "Fish count": [1, 8, 3],
+        })
+        original = group.copy()
+        curve = _cohort_trajectory(
+            group, "control", x_column="trial_number", outcome="response / baseline"
+        )
+        self.assertEqual(curve.x.tolist(), [10.0, 12.0])
+        self.assertEqual(curve.median.tolist(), [1.0, 3.0])
+        self.assertEqual(curve.q25.tolist(), [0.5, 2.0])
+        self.assertEqual(curve.q75.tolist(), [1.5, 4.0])
+        self.assertEqual(curve.fish_counts.tolist(), [3, 1])
+        self.assertEqual(curve.label, "Control (n=1–3)")
+        pd.testing.assert_frame_equal(group, original)
+
+    def test_event_ratios_follow_time_across_onset(self) -> None:
+        _, group = summarize_event_aligned_ratios(
+            temporal_profiles_fixture(),
+            metric_id=METRIC,
+            condition_by_recording={"fish-control": "control", "fish-delay": "delay"},
+        )
+        curve = _cohort_trajectory(
+            group.iloc[::-1], "delay",
+            x_column="Time bin center (s)", outcome="response / baseline",
+        )
+        self.assertEqual(curve.x.tolist(), [-10.0, -5.0, 1.0])
+        self.assertEqual(curve.median.tolist(), [1.0, 1.0, 4.0])
+        self.assertEqual(curve.label, "Delay (n=1)")
+
+    def test_scaled_activity_preserves_equal_fish_weight_with_unequal_trials(self) -> None:
+        conditions = {"control-1": "control", "control-2": "control", "delay-1": "delay"}
+        _, group = summarize_scaled_activity_trial_groups(
+            scaled_profiles_fixture(),
+            metric_id=METRIC,
+            trial_groups=configured_catch_group("allDelay"),
+            condition_by_recording=conditions,
+            fish_by_recording={key: key for key in conditions},
+        )
+        curve = _cohort_trajectory(
+            group, "control",
+            x_column="Time bin center (s)", outcome="scaled total activity",
+        )
+        self.assertEqual(curve.x.tolist(), [-1.0, 1.0])
+        self.assertEqual(curve.median.tolist(), [0.5, 0.5])
+        for low, high in zip(curve.q25, curve.q75, strict=True):
+            self.assertAlmostEqual(low, 0.35)
+            self.assertAlmostEqual(high, 0.65)
+        self.assertEqual(curve.label, "Control (n=2)")
 
 
 class CohortResponseFigureSummaryTests(unittest.TestCase):

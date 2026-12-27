@@ -777,6 +777,102 @@ def _condition_label_with_count(condition: str, summary: pd.DataFrame) -> str:
     return f"{display} (n={low})" if low == high else f"{display} (n={low}–{high})"
 
 
+@dataclass(frozen=True)
+class _CohortTrajectory:
+    x: np.ndarray
+    median: np.ndarray
+    q25: np.ndarray
+    q75: np.ndarray
+    label: str
+    fish_counts: pd.Series
+
+
+def _cohort_trajectory(
+    group: pd.DataFrame,
+    condition: str,
+    *,
+    x_column: str,
+    outcome: str,
+) -> _CohortTrajectory:
+    """Align the median, quartiles and support on one condition's sorted axis."""
+    summary = group.loc[group["condition_id"].astype(str) == condition].sort_values(
+        x_column
+    )
+    return _CohortTrajectory(
+        x=summary[x_column].to_numpy(dtype=float),
+        median=summary[f"Cohort median {outcome}"].to_numpy(dtype=float),
+        q25=summary[f"Cohort Q25 {outcome}"].to_numpy(dtype=float),
+        q75=summary[f"Cohort Q75 {outcome}"].to_numpy(dtype=float),
+        label=_condition_label_with_count(condition, summary),
+        fish_counts=summary["Fish count"],
+    )
+
+
+def _draw_ratio_series(
+    axis: Any,
+    fish: pd.DataFrame,
+    group: pd.DataFrame,
+    colors: dict[str, tuple[float, float, float]],
+    *,
+    x_column: str,
+    trace_alpha: float,
+    trace_width: float,
+) -> dict[str, dict[str, str]]:
+    """Overlay fish trajectories and equal-fish summaries in source condition order."""
+    mappings: dict[str, dict[str, str]] = {}
+    for condition in dict.fromkeys(fish["condition_id"].astype(str)):
+        color = colors.get(condition, "0.2")
+        condition_fish = fish.loc[fish["condition_id"].astype(str) == condition]
+        for fish_id, frame in condition_fish.groupby("fish_id", observed=True):
+            # Event traces retain their input order, including repeated bins.
+            if x_column == "trial_number":
+                frame = frame.sort_values(x_column)
+            trace = axis.plot(
+                frame[x_column],
+                frame["Fish median response / baseline"],
+                color=color,
+                alpha=trace_alpha,
+                linewidth=trace_width,
+                zorder=2,
+            )[0]
+            trace_id = f"fish-trajectory__{condition}__{fish_id}"
+            trace.set_gid(trace_id)
+            mappings[trace_id] = {
+                "condition": condition,
+                "fish_id": str(fish_id),
+                "value_field": "Fish median response / baseline",
+            }
+        curve = _cohort_trajectory(
+            group, condition, x_column=x_column, outcome="response / baseline"
+        )
+        ribbon = axis.fill_between(
+            curve.x, curve.q25, curve.q75, color=color, alpha=0.18, zorder=3
+        )
+        ribbon_id = f"cohort-iqr__{condition}"
+        ribbon.set_gid(ribbon_id)
+        mappings[ribbon_id] = {
+            "condition": condition,
+            "value_field": "Cohort response / baseline IQR",
+            "aggregation": "equal_fish_median",
+        }
+        line = axis.plot(
+            curve.x,
+            curve.median,
+            color=color,
+            linewidth=1.2,
+            zorder=4,
+            label=curve.label,
+        )[0]
+        line_id = f"cohort-median__{condition}"
+        line.set_gid(line_id)
+        mappings[line_id] = {
+            "condition": condition,
+            "value_field": "Cohort median response / baseline",
+            "aggregation": "equal_fish_median",
+        }
+    return mappings
+
+
 def _plot_trial_ratios(
     fish: pd.DataFrame,
     group: pd.DataFrame,
@@ -789,57 +885,10 @@ def _plot_trial_ratios(
     width, _ = mm_to_in(DOUBLE_COLUMN_MM, 90.0)
     figure, axis = plt.subplots(figsize=(width, 90.0 / 25.4), layout="constrained")
     axis.axhline(1.0, color="0.6", linewidth=0.6, zorder=1)
-    mappings: dict[str, dict[str, str]] = {}
-    for condition in dict.fromkeys(fish["condition_id"].astype(str)):
-        color = colors.get(condition, "0.2")
-        condition_fish = fish.loc[fish["condition_id"].astype(str) == condition]
-        for fish_id, frame in condition_fish.groupby("fish_id", observed=True):
-            frame = frame.sort_values("trial_number")
-            trace = axis.plot(
-                frame["trial_number"],
-                frame["Fish median response / baseline"],
-                color=color,
-                alpha=0.12,
-                linewidth=0.45,
-                zorder=2,
-            )[0]
-            trace_id = f"fish-trajectory__{condition}__{fish_id}"
-            trace.set_gid(trace_id)
-            mappings[trace_id] = {
-                "condition": condition,
-                "fish_id": str(fish_id),
-                "value_field": "Fish median response / baseline",
-            }
-        summary = group.loc[group["condition_id"].astype(str) == condition].sort_values(
-            "trial_number"
-        )
-        x = summary["trial_number"].to_numpy(dtype=float)
-        median = summary["Cohort median response / baseline"].to_numpy(dtype=float)
-        q25 = summary["Cohort Q25 response / baseline"].to_numpy(dtype=float)
-        q75 = summary["Cohort Q75 response / baseline"].to_numpy(dtype=float)
-        ribbon = axis.fill_between(x, q25, q75, color=color, alpha=0.18, zorder=3)
-        ribbon_id = f"cohort-iqr__{condition}"
-        ribbon.set_gid(ribbon_id)
-        mappings[ribbon_id] = {
-            "condition": condition,
-            "value_field": "Cohort response / baseline IQR",
-            "aggregation": "equal_fish_median",
-        }
-        line = axis.plot(
-            x,
-            median,
-            color=color,
-            linewidth=1.2,
-            zorder=4,
-            label=_condition_label_with_count(condition, summary),
-        )[0]
-        line_id = f"cohort-median__{condition}"
-        line.set_gid(line_id)
-        mappings[line_id] = {
-            "condition": condition,
-            "value_field": "Cohort median response / baseline",
-            "aggregation": "equal_fish_median",
-        }
+    mappings = _draw_ratio_series(
+        axis, fish, group, colors,
+        x_column="trial_number", trace_alpha=0.12, trace_width=0.45,
+    )
     style_axes(
         axis,
         theme=DEFAULT_THEME,
@@ -869,56 +918,10 @@ def _plot_event_aligned(
     figure, axis = plt.subplots(figsize=(width, 90.0 / 25.4), layout="constrained")
     axis.axhline(1.0, color="0.6", linewidth=0.6, zorder=1)
     axis.axvline(0.0, color=DEFAULT_THEME.cs_color, linewidth=0.6, zorder=1)
-    mappings: dict[str, dict[str, str]] = {}
-    for condition in dict.fromkeys(fish["condition_id"].astype(str)):
-        color = colors.get(condition, "0.2")
-        condition_fish = fish.loc[fish["condition_id"].astype(str) == condition]
-        for fish_id, frame in condition_fish.groupby("fish_id", observed=True):
-            trace = axis.plot(
-                frame["Time bin center (s)"],
-                frame["Fish median response / baseline"],
-                color=color,
-                alpha=0.16,
-                linewidth=0.55,
-                zorder=2,
-            )[0]
-            trace_id = f"fish-trajectory__{condition}__{fish_id}"
-            trace.set_gid(trace_id)
-            mappings[trace_id] = {
-                "condition": condition,
-                "fish_id": str(fish_id),
-                "value_field": "Fish median response / baseline",
-            }
-        summary = group.loc[group["condition_id"].astype(str) == condition].sort_values(
-            "Time bin center (s)"
-        )
-        x = summary["Time bin center (s)"].to_numpy(dtype=float)
-        median = summary["Cohort median response / baseline"].to_numpy(dtype=float)
-        q25 = summary["Cohort Q25 response / baseline"].to_numpy(dtype=float)
-        q75 = summary["Cohort Q75 response / baseline"].to_numpy(dtype=float)
-        ribbon = axis.fill_between(x, q25, q75, color=color, alpha=0.18, zorder=3)
-        ribbon_id = f"cohort-iqr__{condition}"
-        ribbon.set_gid(ribbon_id)
-        mappings[ribbon_id] = {
-            "condition": condition,
-            "value_field": "Cohort response / baseline IQR",
-            "aggregation": "equal_fish_median",
-        }
-        line = axis.plot(
-            x,
-            median,
-            color=color,
-            linewidth=1.2,
-            zorder=4,
-            label=_condition_label_with_count(condition, summary),
-        )[0]
-        line_id = f"cohort-median__{condition}"
-        line.set_gid(line_id)
-        mappings[line_id] = {
-            "condition": condition,
-            "value_field": "Cohort median response / baseline",
-            "aggregation": "equal_fish_median",
-        }
+    mappings = _draw_ratio_series(
+        axis, fish, group, colors,
+        x_column="Time bin center (s)", trace_alpha=0.16, trace_width=0.55,
+    )
     style_axes(
         axis,
         theme=DEFAULT_THEME,
@@ -980,17 +983,14 @@ def _plot_scaled_activity_groups(
         panel_summary = group.loc[group["Profile group"] == group_name]
         panel_fish = fish.loc[fish["Profile group"] == group_name]
         for condition in dict.fromkeys(panel_summary["condition_id"].astype(str)):
-            summary = panel_summary.loc[
-                panel_summary["condition_id"].astype(str) == condition
-            ].sort_values("Time bin center (s)")
+            curve = _cohort_trajectory(
+                panel_summary, condition,
+                x_column="Time bin center (s)", outcome="scaled total activity",
+            )
             color = colors.get(condition, "0.2")
-            x = summary["Time bin center (s)"].to_numpy(dtype=float)
-            median = summary[
-                "Cohort median scaled total activity"
-            ].to_numpy(dtype=float)
-            q25 = summary["Cohort Q25 scaled total activity"].to_numpy(dtype=float)
-            q75 = summary["Cohort Q75 scaled total activity"].to_numpy(dtype=float)
-            ribbon = axis.fill_between(x, q25, q75, color=color, alpha=0.18, zorder=2)
+            ribbon = axis.fill_between(
+                curve.x, curve.q25, curve.q75, color=color, alpha=0.18, zorder=2
+            )
             ribbon_id = f"{panel_id}__cohort-iqr__{condition}"
             ribbon.set_gid(ribbon_id)
             mappings[ribbon_id] = {
@@ -999,12 +999,12 @@ def _plot_scaled_activity_groups(
                 "value_field": "fish_IQR_scaled_total_activity",
             }
             line = axis.plot(
-                x,
-                median,
+                curve.x,
+                curve.median,
                 color=color,
                 linewidth=1.2,
                 zorder=3,
-                label=_condition_label_with_count(condition, summary),
+                label=curve.label,
             )[0]
             line_id = f"{panel_id}__cohort-median__{condition}"
             line.set_gid(line_id)
@@ -1021,8 +1021,8 @@ def _plot_scaled_activity_groups(
             mappings[f"{panel_id}__coverage__{condition}"] = {
                 "condition": condition,
                 "profile_group": group_name,
-                "fish_count_min": str(int(summary["Fish count"].min())),
-                "fish_count_max": str(int(summary["Fish count"].max())),
+                "fish_count_min": str(int(curve.fish_counts.min())),
+                "fish_count_max": str(int(curve.fish_counts.max())),
                 "contributing_trials_median": (
                     f"{float(contributing.median()):g}" if not contributing.empty else "0"
                 ),
