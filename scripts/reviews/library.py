@@ -49,6 +49,88 @@ def contained(root, relative):
     return result
 
 
+def _checked_target(entry, path, outputs):
+    """Authenticate one reading target, honoring the published navigation hash."""
+    if not path.is_file():
+        raise ValueError(f"Missing reading target: {path}")
+    observed = digest(path.read_bytes())
+    expected = entry.get("sha256")
+    if entry.get("kind") == "generated_navigation":
+        publication = outputs / browser_path(outputs, "review-library/catalogue-publication.json")
+        saved = json.loads(publication.read_bytes()) if publication.is_file() else {}
+        expected = next((row["sha256"] for row in saved.get("generated_pages", [])
+                         if Path(row["path"]) == path.relative_to(outputs)), expected)
+        if observed != expected:
+            raise ValueError(f"Generated reading target has unrecorded edits: {path}")
+    elif expected and observed != expected:
+        raise ValueError(f"Reading target changed: {path}")
+    return {"id": entry["id"], "path": str(path), "sha256": observed}
+
+
+def _source_identities(rows, repo, issues):
+    """Resolve both sides of the inventory comparison using the same storage rules."""
+    from classical_conditioning.external_artifacts import normalized_reference
+    result = set()
+    for storage, path in rows:
+        try:
+            value = normalized_reference(path, repo)
+            if value.startswith("/Volumes/JOAQUIM") or Path(value).is_absolute():
+                value = str(relocated_external_directory(value, repo=repo))
+            result.add((storage, value.replace("\\", "/")))
+        except (OSError, ValueError) as error:
+            issues.append(f"Browser source resolution failed: {path} ({error})")
+    return result
+
+
+def _inventory_issues(inventory, repo, outputs, archive):
+    from classical_conditioning.external_artifacts import ResolutionSession, resolve_artifact
+    from scripts.reviews.versions import GENERATED, source_files
+
+    issues = []
+    with ResolutionSession():
+        for row in inventory:
+            if not row.get("classification") or row.get("archive_member"):
+                continue
+            try:
+                target = resolve_artifact(row["path"], repo=repo, expected_sha256=row["sha256"],
+                                          allow_historical=False)
+                if target.stat().st_size != row["bytes"]:
+                    raise ValueError("Classified size differs")
+            except (KeyError, OSError, ValueError) as error:
+                issues.append(f"Classified supporting file changed: {row.get('path', '<missing path>')} ({error})")
+
+    with ResolutionSession():
+        entries = ((r["storage"], r["path"]) for r in inventory
+                   if r.get("storage") and r.get("path") and not r.get("archive_member")
+                   and Path(r["path"]).name not in GENERATED)
+        recorded = _source_identities(entries, repo, issues)
+        files = ((storage, str(path)) for storage, path in source_files(outputs.resolve(), archive.resolve())
+                 if path.name not in GENERATED)
+        observed = _source_identities(files, repo, issues)
+    for _, path in sorted(observed - recorded):
+        issues.append("Uninventoried browser source; rebuild required: " + path)
+    for storage, path in sorted(recorded - observed):
+        if Path(path).is_absolute() and Path(path).is_file():
+            issues.append(f"Inventoried browser source outside current {storage} inventory: {path}")
+        else:
+            issues.append("Inventoried browser source missing: " + path)
+    return issues
+
+
+def _browser_issues(repo, outputs, archive, *, live_library, sources, historical_gaps):
+    from classical_conditioning.external_artifacts import ResolutionSession
+    from scripts.reviews.browser_links import check_links
+    from scripts.reviews.ordered_library import verify_package
+
+    issues = list(check_links(outputs, require_publication=live_library)["issues"])
+    with ResolutionSession():
+        issues.extend(verify_package(outputs, sources=sources, historical_gaps=historical_gaps))
+    model = outputs / browser_path(outputs, "review-library/versions.json")
+    if sources and model.is_file():
+        issues.extend(_inventory_issues(json.loads(model.read_bytes())["inventory"], repo, outputs, archive))
+    return issues
+
+
 def check(catalogue, repo=ROOT, outputs=OUTPUTS, archive=ARCHIVE, *, external=False, check_browser_sources=True):
     live_library = outputs == OUTPUTS
     if external:
@@ -87,69 +169,12 @@ def check(catalogue, repo=ROOT, outputs=OUTPUTS, archive=ARCHIVE, *, external=Fa
                     if expected != entry["sha256"]:
                         issues.append(f"{entry['id']}: conflicting reading hash with {owner}: {entry['path']}")
                 if storage == "repo" or external:
-                    if not path.is_file():
-                        raise ValueError("Missing reading target: " + str(path))
-                    observed = digest(path.read_bytes())
-                    if entry.get('kind') == 'generated_navigation':
-                        publication = outputs/browser_path(outputs,'review-library/catalogue-publication.json')
-                        saved = json.loads(publication.read_bytes()) if publication.is_file() else {}
-                        expected = next((r['sha256'] for r in saved.get('generated_pages', [])
-                                         if Path(r['path']) == path.relative_to(outputs)), entry.get('sha256'))
-                        if observed != expected:
-                            raise ValueError('Generated reading target has unrecorded edits: ' + str(path))
-                    elif entry.get("sha256") and observed != entry["sha256"]:
-                        raise ValueError("Reading target changed: " + str(path))
-                    checked.append({"id": entry["id"], "path": str(path), "sha256": observed})
+                    checked.append(_checked_target(entry, path, outputs))
             except (KeyError, ValueError, OSError) as error:
                 issues.append(entry["id"] + ": " + str(error))
     if external and catalogue.get('version_browser') == 1:
-        from scripts.reviews.ordered_library import verify_package
-        from scripts.reviews.browser_links import check_links
-        issues.extend(check_links(outputs, require_publication=live_library)['issues'])
-        from classical_conditioning.external_artifacts import ResolutionSession
-        with ResolutionSession():
-            issues.extend(verify_package(outputs, sources=check_browser_sources, historical_gaps=historical_gaps))
-        model_path = outputs/browser_path(outputs,'review-library/versions.json')
-        if check_browser_sources and model_path.is_file():
-            from scripts.reviews.versions import source_files, GENERATED
-            from classical_conditioning.external_artifacts import normalized_reference, resolve_artifact
-            model = json.loads(model_path.read_bytes())
-            with ResolutionSession():
-                for row in model['inventory']:
-                    if row.get('classification') and not row.get('archive_member'):
-                        try:
-                            target = resolve_artifact(row['path'], repo=repo, expected_sha256=row['sha256'],
-                                                      allow_historical=False)
-                            if target.stat().st_size != row['bytes']:
-                                raise ValueError('Classified size differs')
-                        except (KeyError, OSError, ValueError) as error:
-                            issues.append('Classified supporting file changed: ' + row['path'] + ' (' + str(error) + ')')
-            def identity(storage, path):
-                value = normalized_reference(path, repo)
-                if value.startswith('/Volumes/JOAQUIM') or Path(value).is_absolute():
-                    value = str(relocated_external_directory(value, repo=repo))
-                return storage, value.replace('\\', '/')
-            def identities(rows):
-                result = set()
-                for storage, path in rows:
-                    try:
-                        result.add(identity(storage, path))
-                    except (OSError, ValueError) as error:
-                        issues.append(f'Browser source resolution failed: {path} ({error})')
-                return result
-            with ResolutionSession():
-                recorded = identities((r['storage'], r['path']) for r in model['inventory']
-                                      if r.get('storage') and r.get('path') and not r.get('archive_member')
-                                      and Path(r['path']).name not in GENERATED)
-                observed = identities((storage, str(path)) for storage, path in source_files(outputs.resolve(), archive.resolve())
-                                      if path.name not in GENERATED)
-            for _, path in sorted(observed - recorded):
-                issues.append('Uninventoried browser source; rebuild required: ' + path)
-            for storage, path in sorted(recorded - observed):
-                if Path(path).is_absolute() and Path(path).is_file():
-                    issues.append(f'Inventoried browser source outside current {storage} inventory: {path}')
-                else:
-                    issues.append('Inventoried browser source missing: ' + path)
+        issues.extend(_browser_issues(repo, outputs, archive, live_library=live_library,
+                                      sources=check_browser_sources, historical_gaps=historical_gaps))
     return {"issues": issues, "groups": len(groups), "entries": len(ids),
             "checked": checked, "external": external, "historical_gaps": historical_gaps}
 

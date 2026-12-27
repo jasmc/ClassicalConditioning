@@ -40,6 +40,58 @@ class SharedStudyBindings(unittest.TestCase):
             result = library.check(self.catalogue, archive=ROOT, outputs=ROOT, external=True)
         self.assertEqual([msg.split(':')[0] for msg in result['issues']], list('ghi'))
 
+    def test_conflict_does_not_mask_observed_hash_mismatch(self):
+        self.entries[0]['sha256'] = library.digest(b'saved')
+        self.catalogue['groups'] = self.catalogue['groups'][:2]
+        with patch.object(Path, 'is_file', return_value=True), patch.object(Path, 'read_bytes', return_value=b'saved'):
+            result = library.check(self.catalogue, archive=ROOT, outputs=ROOT, external=True)
+        self.assertEqual([row['id'] for row in result['checked']], ['g'])
+        self.assertEqual(result['issues'], ['h: conflicting reading hash with g: study.md',
+                                            f'h: Reading target changed: {ROOT / "study.md"}'])
+
+    def test_generated_target_uses_only_its_own_published_digest(self):
+        entry = self.entries[0]
+        entry['kind'] = 'generated_navigation'
+        self.catalogue['groups'] = self.catalogue['groups'][:1]
+        for path in ('study.md', 'other.md'):
+            saved = dict(generated_pages=[dict(path=path, sha256=library.digest(b'current'))])
+            with self.subTest(path=path), patch.object(Path, 'is_file', return_value=True), \
+                    patch.object(Path, 'read_bytes', side_effect=[b'current', library.packed(saved)]):
+                result = library.check(self.catalogue, archive=ROOT, outputs=ROOT, external=True)
+                self.assertEqual(len(result['checked']), int(path == 'study.md'))
+                self.assertEqual(len(result['issues']), int(path != 'study.md'))
+
+    def test_browser_reports_links_then_package_then_inventory(self):
+        def verify(outputs, *, sources, historical_gaps):
+            historical_gaps.append('declared')
+            return ['package']
+
+        model = dict(inventory=[dict(storage='repo', path='absent.md')])
+        with patch('scripts.reviews.browser_links.check_links', return_value=dict(issues=['viewer'])), \
+                patch('scripts.reviews.ordered_library.verify_package', side_effect=verify), \
+                patch('scripts.reviews.versions.source_files', return_value=[]), \
+                patch('classical_conditioning.external_artifacts.normalized_reference', return_value='absent.md'), \
+                patch.object(Path, 'is_file', return_value=True), \
+                patch.object(Path, 'read_bytes', return_value=library.packed(model)) as read:
+            for sources in (False, True):
+                result = library.check(dict(groups=[], version_browser=1), archive=ROOT, outputs=ROOT,
+                                       external=True, check_browser_sources=sources)
+                expected = ['viewer', 'package']
+                if sources:
+                    expected.append('Inventoried browser source missing: absent.md')
+                self.assertEqual(result['issues'], expected)
+                self.assertEqual(result['historical_gaps'], ['declared'])
+            read.assert_called_once_with()
+
+    def test_missing_classified_path_does_not_hide_inventory_errors(self):
+        from scripts.reviews.library import _inventory_issues
+        rows = [dict(classification='supporting'), dict(storage='repo', path='absent.md')]
+        with patch('scripts.reviews.versions.source_files', return_value=[]), \
+                patch('classical_conditioning.external_artifacts.normalized_reference', return_value='absent.md'):
+            issues = _inventory_issues(rows, ROOT, ROOT, ROOT)
+        self.assertIn('<missing path>', issues[0])
+        self.assertEqual(issues[1:], ['Inventoried browser source missing: absent.md'])
+
 
 class ReadingLibrary(unittest.TestCase):
     def setUp(self):
