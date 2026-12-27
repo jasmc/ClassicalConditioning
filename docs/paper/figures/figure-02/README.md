@@ -31,9 +31,20 @@ The [panels d e definition](panels-d-e/README.md#frozen-scientific-definition) o
 
 The [panel g definition](panel-g/README.md#frozen-scientific-definition) owns the exact accepted outcome, inference and limitations.
 
-## Figure 2 G–I presentation checkpoint
+## Figure 2 G–I presentation
 
-The [scoped G–I state](panels-g-h-i/current-state.json) selects the phase-relative presentation checkpoint with its matching legend, supplement and recovery manifest. The formal freeze remains pending.
+The [G–I state](panels-g-h-i/current-state.json) selects the 16 December
+presentation and matching legend. The [assembly record](current-state.json)
+still describes the 7 December observational analysis as provisional.
+The [October standalone G selection](panel-g/README.md#frozen-scientific-definition)
+retains its own response windows and limitations.
+
+When comparing the [December methods](current-methods.md), distinguish the
+Control minus Delay gap at a trial from the change in that gap since Pre.
+The latter subtracts the mean gap across the pre-training trials. Neither
+identifies when an individual learned. A supported interval of trials cannot
+serve as a confidence interval for onset. Keep exploratory [model comparisons](panel-g/README.md#december-delay-versus-control-method-alternatives)
+separate from the [statistical audit](statistical-audit.md) and its recorded scope.
 
 ## Full Figure 2 presentation
 
@@ -43,7 +54,7 @@ describe its event-window correction. The 6 December fixed-window checkpoint
 and earlier 298-fish comparison are retained. The scoped selection index tracks
 scientific acceptance.
 
-## Current robust-normalized draft
+## Historical October robust-normalized draft
 
 The 31 October working assembly applies the [standing robust normalization decision](../../decisions.md#2026-10-31--robust-baseline-normalization-for-all-heatmaps)
 to A–C after equal-fish pooling, with shared dimensionless colour limits ±2.
@@ -52,10 +63,9 @@ the new A heatmap is an unfrozen scientific derivative, not a replacement freeze
 
 ## Panel composition
 
-These roles describe the current unfrozen working composition. Accepted scoped
-freezes remain in the linked index. The 25 October reconciliation adopts the
-exact previously published PC draft and its matching caption/source evidence;
-it does not approve or replace a scientific freeze.
+The table describes the October draft. Its roster, panel assignments and
+inference choices apply to that version. Use the [December assembly](current-state.json)
+for the selected presentation.
 
 | Panel | Purpose |
 |---|---|
@@ -70,16 +80,14 @@ it does not approve or replace a scientific freeze.
 | I | 10sTrace observed log-vigor differences and matched exploratory model families; unfrozen |
 
 
-Current display: [Figure 2 state](current-state.json). [A scientific definition and scoped state](panel-a/README.md). The top row contains A/B/C with two heatmaps each and one shared colourbar at the far right. The accepted original A remains frozen; its current robust-normalized derivative is unfrozen. B/C contain the saved expanded 3sTrace and fixed-10sTrace
-draft results. D/E/F use separate Holm18 families and minimum-three-trial
-eligibility in this draft. H/I are log differences, distinct from older ratio
-iterations. Their numerical, roster, visual and exact-layout evidence is bound
-in state; final scientific and production acceptance remains separate.
+In the October draft, D/E/F used separate Holm18 families and required at
+least three trials. H/I used log differences. Avoid combining them with the
+earlier ratios. See the [A definition and scoped state](panel-a/README.md).
 
 ## Review discussions and alternatives
 
-The [review library](../review-library.md) links G discussions and independent alternatives, plus the later [H](panel-h/README.md) and [I](panel-i/README.md) saved drafts. The panel composition above reflects the reconciled working state. Separate
-range/pooling experiments remain alternatives; directory names such as final
-do not make them scientific freezes. See the [reconciliation record](../../../../records/figure-reviews/authority-reconciliation-20261025/README.md).
-
-The earlier [C/F/I handoff](panels-c-f-i/README.md) and separate range/pooling experiments remain historical draft records; the reconciled state above is the active presentation.
+The [review library](../review-library.md) links discussions and independent
+comparisons. The [H](panel-h/README.md) and [I](panel-i/README.md) records,
+the [C/F/I handoff](panels-c-f-i/README.md), and the range and pooling
+alternatives document earlier choices. The [October reconciliation](../../../../records/figure-reviews/authority-reconciliation-20261025/README.md)
+records the draft and caption reviewed then.

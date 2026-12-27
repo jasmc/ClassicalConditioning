@@ -6,13 +6,21 @@ The [6 December reanalysis review](<file:///F:/Analysis%20%2B%20Paper/Paper%20Fi
 
 Use `scripts/figure_working_copy.py display-target` to resolve the frozen SVG and its matching legend. The October approval and November draft are historical. Neither selects the active artwork. Start a separate draft for edits.
 
-- [Review concerns](review.md)
-
+- [Earlier review agenda](review.md)
 - [Current presentation state](current-state.json): frozen artwork, matching legend and freeze record.
 - [Assembly instructions](assembly.md)
 - [Editable legend](legend.md)
 
 Scientific authority: [scoped selection index](../../../../records/frozen-analyses/selections.md). Shared definitions: [methods](../../methods/README.md).
+
+## Reviewing the selected version
+
+Check panel placement, the matching legend, the evidence for each claim and
+the release record together. In the [December legend](<../../../../../Paper Figures/figure-01/figure-01-robust-z-score-20261216-v01-legend.md>),
+H marks the examples in D and E. Use the [scoped state](current-state.json)
+for those arrows and any change to the D/E analysis. The earlier agenda uses
+older panel labels. Record each concern with the panel, version, evidence,
+impact, proposed change and owning plan. Review notes confer no approval.
 
 ## Figure 1
 
