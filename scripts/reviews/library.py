@@ -411,7 +411,7 @@ def audit_navigation(catalogue, repo, outputs, archive):
                "README.md": markdown_links(workspace / "README.md"),
                "REVIEW-LIBRARY.md": markdown_links(workspace / "REVIEW-LIBRARY.md"),
                "retired_archive": audit_retired_inventory(workspace, archive, repo=repo),
-               "viewers": check_links(workspace)}
+               "viewers": check_links(workspace, static=True)}
     issues = [f"{name}: {issue}" for name, result in reports.items() for issue in result["issues"]]
     return dict(reports, issues=issues)
 

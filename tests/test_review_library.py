@@ -88,15 +88,18 @@ class ReadingLibrary(unittest.TestCase):
         for name in ("README.md", "REVIEW-LIBRARY.md"):
             (self.outputs / name).write_text("[review](review.html)")
         (self.outputs / "review.html").write_text("Other version")
-        with patch("scripts.reviews.browser_links.check_links", return_value={"issues": []}):
+        with patch("scripts.reviews.browser_links.check_links", return_value={"issues": []}) as viewer_check:
             report = library.audit_navigation(self.catalogue, self.repo, self.outputs, self.archive)
+            viewer_check.assert_called_once_with(self.outputs, static=True)
             self.assertEqual(report["local"]["issues"], [])
             self.assertEqual(report["studies"]["checked"][0]["path"], str(original))
             self.assertEqual(len(report["issues"]), 1)
             self.assertIn("Reading target changed", report["issues"][0])
             original.write_text("Wrong version")
+            viewer_check.return_value = {"issues": ["Missing static target"]}
             report = library.audit_navigation(self.catalogue, self.repo, self.outputs, self.archive)
             self.assertIn("SHA-256 mismatch", report["studies"]["issues"][0])
+            self.assertIn("viewers: Missing static target", report["issues"])
 
     def test_bad_inventory_path_is_reported_without_hiding_other_missing_sources(self):
         self.catalogue['version_browser'] = 1

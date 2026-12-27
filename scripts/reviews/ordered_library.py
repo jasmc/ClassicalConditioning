@@ -81,6 +81,16 @@ def retained_reconciliation_source(row, locator, current_rows, repo):
 
 def reconciled_history(outputs, publication, *, historical_gaps=None, repo=None):
     """Authenticate explicit historical dispositions and the replacement live bytes."""
+    return _reconciliation_exclusions(outputs, publication, historical_gaps=historical_gaps,
+                                      repo=repo, missing_recoveries=None)
+
+
+def _reconciliation_exclusions(outputs, publication, *, historical_gaps, repo, missing_recoveries):
+    """Identify old identities that must not be checked against today's live bytes.
+
+    Only package diagnostics can collect missing recoveries and continue. A
+    missing copy still fails verification and is never an approved historical gap.
+    """
     if 'reconciliation' not in publication:
         return set()
     from classical_conditioning.external_artifacts import REPOSITORY
@@ -146,7 +156,12 @@ def reconciled_history(outputs, publication, *, historical_gaps=None, repo=None)
         if bool(recovery) == bool(row.get('unavailable_reason')):
             raise ValueError('Historical transition needs an exact recovery or a recorded gap')
         if recovery:
-            resolve_artifact(recovery, expected_sha256=row['sha256'])
+            try:
+                resolve_artifact(recovery, expected_sha256=row['sha256'])
+            except FileNotFoundError as exc:
+                if missing_recoveries is None:
+                    raise
+                missing_recoveries.append('Browser reconciliation verification failed: ' + str(exc))
         elif row['kind'] == 'legend':
             raise ValueError('Recovered legend required for this transition')
         elif identity not in history:
@@ -221,14 +236,17 @@ def verify_package(outputs, *, sources=True, historical_gaps=None):
             guard=publication['source_guards'];p=outputs/guard['path']
             if not p.is_file() or digest(p)!=guard['sha256']:issues.append('Source identity ledger changed');return issues
             try:
-                history = reconciled_history(outputs, publication, historical_gaps=historical_gaps)
+                excluded = _reconciliation_exclusions(
+                    outputs, publication, historical_gaps=historical_gaps, repo=None,
+                    missing_recoveries=issues,
+                )
             except (ValueError, KeyError, OSError) as exc:
                 return issues + ['Browser reconciliation verification failed: ' + str(exc)]
             refs={(r['path'], r['sha256']):r for r in json.loads(p.read_bytes())
-                  if (r['path'], r['sha256']) not in history}
+                  if (r['path'], r['sha256']) not in excluded}
             for version in data['versions']:
                 for ref in [version['source'],version.get('legend',{}),version.get('state') or {},*version.get('source_bindings',[])]:
-                    if ref.get('path') and ref.get('sha256') and (ref['path'], ref['sha256']) not in history:
+                    if ref.get('path') and ref.get('sha256') and (ref['path'], ref['sha256']) not in excluded:
                         refs.setdefault((ref['path'], ref['sha256']), ref)
             for item in refs.values():
                 try:

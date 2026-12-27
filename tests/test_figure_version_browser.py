@@ -316,6 +316,66 @@ class FigureVersions(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'both source generations'):
             reconciled_history(self.outputs, publication)
 
+    def _reconciliation_fixture(self):
+        library_dir = self.outputs / 'review-library'
+        library_dir.mkdir()
+
+        def record(name, value):
+            raw = packed(value)
+            (self.outputs / name).write_bytes(raw)
+            return sha(raw)
+
+        live = self.scope / 'mutable.html'
+        live.write_bytes(b'current')
+        current = dict(path=str(live), sha256=sha(b'current'), bytes=7)
+        old = dict(path=str(live), sha256=sha(b'prior'))
+        gap = dict(path=str(live), sha256=sha(b'older'), unavailable_reason='Recorded gap')
+        recovery = self.archive / 'original.html'
+        independent = self.scope / 'independent.svg'
+        independent.write_bytes(b'changed')
+        binding = dict(path=str(independent), sha256=sha(SVG))
+        receipt = dict(
+            prior_ledger_path='prior.json', prior_ledger_sha256=record('prior.json', [old, gap]),
+            prior_model_path='model.json', prior_model_sha256=record('model.json', {'versions': []}),
+            current_sources=[current],
+            transitions=[dict(old, kind='source', recovered_path=str(recovery)),
+                         dict(gap, kind='source')],
+        )
+        versions = [dict(id='retained', source=old, state=gap, source_bindings=[binding])]
+        publication = dict(
+            reconciliation=dict(path='receipt.json', sha256=record('receipt.json', receipt)),
+            versions=dict(path='versions.json', sha256=record('versions.json', {'versions': versions})),
+            source_guards=dict(path='guards.json', sha256=record('guards.json', [old, current])),
+        )
+        record('review-library/catalogue-publication.json', publication)
+        return publication, recovery, independent, gap
+
+    def test_missing_recovery_preserves_failure_gaps_and_independent_source_checks(self):
+        from scripts.reviews.ordered_library import reconciled_history
+        publication, recovery, independent, gap = self._reconciliation_fixture()
+        with self.assertRaises(FileNotFoundError) as failure:
+            reconciled_history(self.outputs, publication)
+        self.assertIn(str(recovery), str(failure.exception))
+        gaps = []
+        issues = verify_package(self.outputs, historical_gaps=gaps)
+        self.assertEqual(len(issues), 2)
+        self.assertEqual(issues[0], 'Browser reconciliation verification failed: ' + str(failure.exception))
+        self.assertIn('Browser source advanced: ' + str(independent), issues[1])
+        self.assertEqual(gaps, [gap])
+
+    def test_changed_recovery_stops_before_independent_source_reads(self):
+        from scripts.reviews import ordered_library
+        _, recovery, independent, _ = self._reconciliation_fixture()
+        recovery.write_bytes(b'wrong')
+        gaps = []
+        with patch.object(ordered_library, 'resolve_artifact', wraps=ordered_library.resolve_artifact) as resolve:
+            issues = verify_package(self.outputs, historical_gaps=gaps)
+        self.assertEqual(len(issues), 1)
+        self.assertIn('Browser reconciliation verification failed:', issues[0])
+        self.assertIn(str(recovery), issues[0])
+        self.assertNotIn(independent, [Path(call.args[0]) for call in resolve.call_args_list])
+        self.assertEqual(gaps, [])
+
     def test_reconciled_history_checks_exact_embedded_svg(self):
         from scripts.reviews.ordered_library import reconciled_history
         svg = self.scope / 'retired.svg'
