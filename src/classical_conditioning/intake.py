@@ -35,12 +35,6 @@ from classical_conditioning.artifacts import (
     write_json_atomic as _write_json,
 )
 from classical_conditioning.exceptions import ConfigurationError, SchemaValidationError
-from classical_conditioning.figures.theme import (
-    DOUBLE_COLUMN_MM,
-    apply_theme,
-    mm_to_in,
-    style_axes,
-)
 from classical_conditioning.paths import (
     assert_project_dir_allowed,
     condition_from_recording_name,
@@ -684,10 +678,14 @@ def _read_protocol(
     return summary, protocol
 
 
+# Import the theme inside the plots. Loading the figures package at intake
+# startup would also load the candidate runner through the example traces.
 def _plot_camera(
     camera: pd.DataFrame,
     output_path: Path,
 ) -> None:
+    from classical_conditioning.figures.theme import DOUBLE_COLUMN_MM, apply_theme, mm_to_in, style_axes
+
     # Derive interval/rate/residual diagnostics from the downsampled camera sample.
     elapsed = camera["ElapsedTime"].to_numpy(dtype=float)
     frames = camera["FrameID"].to_numpy(dtype=np.int64)
@@ -739,6 +737,8 @@ def _plot_tracking(
     tracking: pd.DataFrame,
     output_path: Path,
 ) -> None:
+    from classical_conditioning.figures.theme import DOUBLE_COLUMN_MM, apply_theme, mm_to_in, style_axes
+
     # Show only angle fields; absence is tolerated because schema/QC records it elsewhere.
     angle_columns = [column for column in tracking if column.startswith("angle")]
     if not angle_columns:
@@ -784,6 +784,8 @@ def _plot_protocol(
     acquisition_end: int,
     output_path: Path,
 ) -> None:
+    from classical_conditioning.figures.theme import DOUBLE_COLUMN_MM, apply_theme, mm_to_in, style_axes
+
     # Display event starts relative to camera acquisition bounds by event type.
     theme = apply_theme()
     fig, axis = plt.subplots(

@@ -3,6 +3,7 @@ import ast
 from functools import lru_cache
 from importlib.util import resolve_name
 from pathlib import Path
+import subprocess
 import sys
 import unittest
 
@@ -449,24 +450,42 @@ load(name='scripts.real')
                                ('forecast', 'models'), ('models', 'common')]:
             self.assertIn(folder / (source + '.py'), graph[folder / (reader + '.py')])
 
+    def test_analysis_readers_have_no_import_path_to_export_or_runner(self):
+        _, graph = inventory()
+        package = Path('src/classical_conditioning')
+        analysis = package / 'analysis'
+        for module in ('trial_outcomes', 'temporal_profiles', 'metric_comparison',
+                       'candidate_verification'):
+            with self.subTest(module=module):
+                reachable = set(postorder(graph, analysis / (module + '.py'), set()))
+                self.assertNotIn(package / 'config/export.py', reachable)
+                self.assertNotIn(analysis / 'candidate_runner.py', reachable)
+
+    def test_analysis_startup_keeps_export_and_runner_lazy(self):
+        # A fresh interpreter also executes package initializers and their
+        # re-exports. These implicit imports are outside the static graph.
+        probe = """
+import sys
+sys.path.insert(0, 'src')
+from classical_conditioning.analysis import (
+    trial_outcomes, temporal_profiles, metric_comparison, candidate_verification,
+)
+for name in ('classical_conditioning.config.export',
+             'classical_conditioning.analysis.candidate_runner'):
+    if name in sys.modules:
+        raise AssertionError(name)
+"""
+        subprocess.run([sys.executable, '-B', '-c', probe], cwd=ROOT, check=True)
+
     def test_existing_lazy_cycles_do_not_expand(self):
         # Exact directed edges, including deferred imports. Shrink on extraction.
-        analysis = 'src/classical_conditioning/analysis/'
-        inference = analysis + 'inference/panel_g_'
-        config = 'src/classical_conditioning/config/'
-        metrics = {analysis + n for n in ('trial_outcomes', 'temporal_profiles', 'metric_comparison')}
+        inference = 'src/classical_conditioning/analysis/inference/panel_g_'
         allowed = {
             inference + 'followup_report': {inference + 'marginal', inference + 'run'},
             inference + 'hyperparameters': {inference + 'review_extensions'},
             inference + 'marginal': {inference + 'review_extensions'},
             inference + 'review_extensions': {inference + 'followup_report'},
             inference + 'run': {inference + 'hyperparameters', inference + 'marginal'},
-            analysis + 'candidate_runner': metrics,
-            analysis + 'metric_comparison': (metrics - {analysis + 'metric_comparison'}) | {analysis + 'candidate_runner'},
-            analysis + 'temporal_profiles': {config + '__init__'},
-            analysis + 'trial_outcomes': {config + '__init__'},
-            config + '__init__': {config + 'export'},
-            config + 'export': metrics,
         }
         base = 'src/classical_conditioning/'
         allowed[base + 'pc_working_storage'] = {base + 'protected_storage'}
