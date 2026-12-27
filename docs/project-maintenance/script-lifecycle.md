@@ -21,10 +21,13 @@ No tool is designated a retirement candidate on import evidence alone. Unresolve
 
 ```powershell
 .\.venv\Scripts\python.exe -B -m tests.test_command_dependencies scripts/paper/shared/working_copy.py
+.\.venv\Scripts\python.exe -B -m tests.test_command_dependencies src/classical_conditioning/analysis/legacy_learner_worker.py
 .\.venv\Scripts\python.exe -B -m unittest tests.test_command_dependencies tests.test_command_organization
 ```
 
 The [dependency checks](../../tests/test_command_dependencies.py) parse Python under scripts, src and tests without importing the producers. They resolve absolute and relative module imports, package children, nested imports and literal module or script loaders. The lookup also searches source filenames in both directions, including browser and platform files. Filename matches can be ambiguous. Computed names, injected paths, symbols exported by wildcards, implicit package initialization, external readers and historical bindings still require source and manifest inspection. In particular inspect the external verifier and `run_pilots` in the historical MK-801 replay and the isolated legacy learner loader.
+
+Look under `Possible Python -m callers` and `Possible Python -m targets` for commands that cross process boundaries. For example, the [individual atlas](../../src/classical_conditioning/analysis/review/individual_atlas.py) and [legacy learner comparison](../../src/classical_conditioning/analysis/legacy_learners.py) both build commands for the [isolated worker](../../src/classical_conditioning/analysis/legacy_learner_worker.py). The lookup recognizes lists and tuples starting with `sys.executable`, `-m` and a literal module name in the inventory. It cannot establish that a command ran. Check computed arguments, interpreter flags and shell scripts separately.
 
 The scripts-only graph must remain acyclic. The wider graph includes deferred imports. Its explicit edge list bounds existing loops across presentation, Panel G inference, metrics/config export, intake/inventory and protected storage. Remove entries as each loop is broken. These edges identify dependencies, not observed startup failures.
 

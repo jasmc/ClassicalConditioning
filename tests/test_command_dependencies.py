@@ -118,8 +118,21 @@ def imports(tree, package, known, namespaces=()):
                 yield from local(target)
 
 
+def module_commands(tree):
+    """Literal Python argv leads, including commands assembled before run()."""
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.List, ast.Tuple)) or len(node.elts) < 3:
+            continue
+        interpreter, switch, target = node.elts[:3]
+        if (isinstance(interpreter, ast.Attribute) and interpreter.attr == 'executable'
+                and isinstance(interpreter.value, ast.Name) and interpreter.value.id == 'sys'
+                and isinstance(switch, ast.Constant) and switch.value == '-m'
+                and isinstance(target, ast.Constant) and isinstance(target.value, str)):
+            yield target.value
+
+
 @lru_cache(maxsize=1)
-def inventory():
+def command_inventory():
     files = {}
     for folder in ('scripts', 'src/classical_conditioning', 'tests'):
         for path in (ROOT / folder).rglob('*'):
@@ -133,7 +146,7 @@ def inventory():
             name = name.rpartition('.')[0]
             known.add(name)
     namespaces = known - names.keys()
-    graph = {}
+    graph, commands = {}, {}
     for name, path in names.items():
         package = name if path.name == '__init__.py' else name.rpartition('.')[0]
         tree = ast.parse(files[path].read_text(encoding='utf-8-sig'), filename=str(path))
@@ -141,17 +154,25 @@ def inventory():
         if path.name == '__init__.py':
             edges.discard(name)
         graph[path] = {names[e] for e in edges if e in names}
-    return files, graph
+        commands[path] = {names[e] for e in module_commands(tree) if e in names}
+    return files, graph, commands
+
+
+def inventory():
+    """Keep process boundaries out of the import graph."""
+    return command_inventory()[:2]
 
 
 def describe(query):
-    files, graph = inventory()
+    files, graph, commands = command_inventory()
     target = Path(query)
     if target not in files:
         raise SystemExit(f'Unknown repository path {query}')
     readers = {p for p in graph if target in graph[p]}
     print('Local Python dependencies', *sorted(graph.get(target, ())), sep='\n  ')
     print('Python readers', *sorted(readers), sep='\n  ')
+    print('Possible Python -m targets', *sorted(commands.get(target, ())), sep='\n  ')
+    print('Possible Python -m callers', *sorted(p for p in commands if target in commands[p]), sep='\n  ')
     # Include syntax outside Python and path-built commands as leads only.
     body = files[target].read_text(encoding='utf-8-sig')
     others = sorted(files.keys() - {target})
@@ -200,6 +221,29 @@ def cyclic_edges(graph):
 
 
 class DependencyChecks(unittest.TestCase):
+    def test_literal_module_commands_are_distinct_from_imports(self):
+        tree = ast.parse("""
+cmd = [sys.executable, '-m', 'scripts.worker', arg]
+run((sys.executable, '-m', 'scripts.second'))
+run([sys.executable, '-c', 'scripts.invalid'])
+run([sys.executable, '-m', computed])
+run([other.executable, '-m', 'scripts.other'])
+""")
+        self.assertCountEqual(module_commands(tree), ['scripts.worker', 'scripts.second'])
+        self.assertEqual(list(imports(tree, 'scripts', set())), [])
+
+    def test_legacy_worker_is_visible_across_process_boundaries(self):
+        _, graph, commands = command_inventory()
+        folder = Path('src/classical_conditioning/analysis')
+        worker = folder / 'legacy_learner_worker.py'
+        atlas = folder / 'review/individual_atlas.py'
+        comparison = folder / 'legacy_learners.py'
+        self.assertIn(worker, commands[atlas])
+        self.assertNotIn(worker, graph[atlas])
+        # The comparison also imports the worker's SCRIPTS table.
+        self.assertIn(worker, commands[comparison])
+        self.assertIn(worker, graph[comparison])
+
     def test_only_directed_edges_inside_cycles_are_reported(self):
         graph = {
             'entry': {'a', 'b'}, 'a': {'b', 'c'}, 'b': {'c'}, 'c': {'a', 'd'},
