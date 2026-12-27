@@ -29,6 +29,8 @@ The [dependency checks](../../tests/test_command_dependencies.py) parse Python u
 
 Look under `Possible Python -m callers` and `Possible Python -m targets` for commands that cross process boundaries. For example, the [individual atlas](../../src/classical_conditioning/analysis/review/individual_atlas.py) and [legacy learner comparison](../../src/classical_conditioning/analysis/legacy_learners.py) both build commands for the [isolated worker](../../src/classical_conditioning/analysis/legacy_learner_worker.py). The lookup recognizes lists and tuples starting with `sys.executable`, `-m` and a literal module name in the inventory. It cannot establish that a command ran. Check computed arguments, interpreter flags and shell scripts separately.
 
+Use `Possible Python script callers` and `Possible Python script targets` for direct script commands. For example, looking up [freeze_figure.py](../../scripts/freeze_figure.py) finds [the freeze tests](../../tests/test_figure_freeze.py). The lookup accepts a repository-relative literal or literal path segments joined to `ROOT`, `REPO` or `REPO_ROOT`, including a surrounding `str()`. It lists inventoried scripts only. A matching variable name alone cannot establish the runtime directory. Inspect variables, traversal, flags and staged copies manually.
+
 The scripts-only graph must remain acyclic. The wider graph includes deferred imports. Its explicit edge list bounds existing loops across presentation, Panel G inference, metrics/config export, intake/inventory and protected storage. Remove entries as each loop is broken. These edges identify dependencies, not observed startup failures.
 
 ### Package review and extraction order

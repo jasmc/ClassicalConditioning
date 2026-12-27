@@ -118,21 +118,46 @@ def imports(tree, package, known, namespaces=()):
                 yield from local(target)
 
 
-def module_commands(tree):
-    """Literal Python argv leads, including commands assembled before run()."""
+def _python_commands(tree):
+    """Yield module names or script paths from argv, including lists built before run()."""
     for node in ast.walk(tree):
-        if not isinstance(node, (ast.List, ast.Tuple)) or len(node.elts) < 3:
+        if not isinstance(node, (ast.List, ast.Tuple)) or len(node.elts) < 2:
             continue
-        interpreter, switch, target = node.elts[:3]
-        if (isinstance(interpreter, ast.Attribute) and interpreter.attr == 'executable'
-                and isinstance(interpreter.value, ast.Name) and interpreter.value.id == 'sys'
-                and isinstance(switch, ast.Constant) and switch.value == '-m'
-                and isinstance(target, ast.Constant) and isinstance(target.value, str)):
-            yield target.value
+        interpreter, target = node.elts[:2]
+        if not (isinstance(interpreter, ast.Attribute) and interpreter.attr == 'executable'
+                and isinstance(interpreter.value, ast.Name) and interpreter.value.id == 'sys'):
+            continue
+        if isinstance(target, ast.Constant) and target.value == '-m':
+            if (len(node.elts) >= 3 and isinstance(node.elts[2], ast.Constant)
+                    and isinstance(node.elts[2].value, str)):
+                yield node.elts[2].value
+            continue
+        if (isinstance(target, ast.Call) and isinstance(target.func, ast.Name)
+                and target.func.id == 'str' and len(target.args) == 1 and not target.keywords):
+            target = target.args[0]
+        parts = []
+        while isinstance(target, ast.BinOp) and isinstance(target.op, ast.Div):
+            parts.append(target.right)
+            target = target.left
+        if not parts:
+            parts.append(target)
+        elif not isinstance(target, ast.Name) or target.id not in {'ROOT', 'REPO', 'REPO_ROOT'}:
+            continue
+        if not all(isinstance(part, ast.Constant) and isinstance(part.value, str) for part in parts):
+            continue
+        path = Path(*(part.value.replace('\\', '/') for part in reversed(parts)))
+        if (path.suffix == '.py' and path.parts[0] in {'scripts', 'src', 'tests'}
+                and '..' not in path.parts and ':' not in str(path)):
+            yield path
+
+
+def module_commands(tree):
+    """Literal module names in Python -m command lines."""
+    yield from (target for target in _python_commands(tree) if isinstance(target, str))
 
 
 @lru_cache(maxsize=1)
-def command_inventory():
+def _inventory():
     files = {}
     for folder in ('scripts', 'src/classical_conditioning', 'tests'):
         for path in (ROOT / folder).rglob('*'):
@@ -146,7 +171,7 @@ def command_inventory():
             name = name.rpartition('.')[0]
             known.add(name)
     namespaces = known - names.keys()
-    graph, commands = {}, {}
+    graph, commands, scripts = {}, {}, {}
     for name, path in names.items():
         package = name if path.name == '__init__.py' else name.rpartition('.')[0]
         tree = ast.parse(files[path].read_text(encoding='utf-8-sig'), filename=str(path))
@@ -154,17 +179,24 @@ def command_inventory():
         if path.name == '__init__.py':
             edges.discard(name)
         graph[path] = {names[e] for e in edges if e in names}
-        commands[path] = {names[e] for e in module_commands(tree) if e in names}
-    return files, graph, commands
+        targets = set(_python_commands(tree))
+        commands[path] = {names[e] for e in targets if e in names}
+        scripts[path] = {p for p in targets if p in files}
+    return files, graph, commands, scripts
+
+
+def command_inventory():
+    files, graph, modules, scripts = _inventory()
+    return files, graph, {p: modules[p] | scripts[p] for p in modules}
 
 
 def inventory():
     """Keep process boundaries out of the import graph."""
-    return command_inventory()[:2]
+    return _inventory()[:2]
 
 
 def describe(query):
-    files, graph, commands = command_inventory()
+    files, graph, commands, scripts = _inventory()
     target = Path(query)
     if target not in files:
         raise SystemExit(f'Unknown repository path {query}')
@@ -173,6 +205,8 @@ def describe(query):
     print('Python readers', *sorted(readers), sep='\n  ')
     print('Possible Python -m targets', *sorted(commands.get(target, ())), sep='\n  ')
     print('Possible Python -m callers', *sorted(p for p in commands if target in commands[p]), sep='\n  ')
+    print('Possible Python script targets', *sorted(scripts.get(target, ())), sep='\n  ')
+    print('Possible Python script callers', *sorted(p for p in scripts if target in scripts[p]), sep='\n  ')
     # Include syntax outside Python and path-built commands as leads only.
     body = files[target].read_text(encoding='utf-8-sig')
     others = sorted(files.keys() - {target})
@@ -231,6 +265,35 @@ run([other.executable, '-m', 'scripts.other'])
 """)
         self.assertCountEqual(module_commands(tree), ['scripts.worker', 'scripts.second'])
         self.assertEqual(list(imports(tree, 'scripts', set())), [])
+
+    def test_literal_script_commands_require_an_unambiguous_path(self):
+        tree = ast.parse(r"""
+args = [sys.executable, str(ROOT / 'scripts/first.py'), '--check']
+run((sys.executable, REPO_ROOT / 'scripts' / 'nested/second.py'))
+run([sys.executable, r'scripts\third.py'])
+run([sys.executable, '-m', 'scripts.module'])
+run([sys.executable, '-c', 'scripts/code.py'])
+run([sys.executable, str(ROOT / 'scripts' / name)])
+run([sys.executable, str(archive / 'scripts/other.py')])
+run([sys.executable, 'scripts/../outside.py'])
+run([other.executable, 'scripts/foreign.py'])
+""")
+        self.assertCountEqual(_python_commands(tree), [
+            Path('scripts/first.py'), Path('scripts/nested/second.py'), Path('scripts/third.py'),
+            'scripts.module',
+        ])
+        self.assertEqual(list(module_commands(tree)), ['scripts.module'])
+        self.assertEqual(list(imports(tree, 'scripts', set())), [])
+
+    def test_script_launchers_are_visible_without_import_edges(self):
+        _, graph, commands = command_inventory()
+        for caller, script in [
+            ('test_figure_freeze.py', 'scripts/freeze_figure.py'),
+            ('test_figure1_panel_b.py', 'scripts/paper/figure_01/panel_b/build_protocol.py'),
+        ]:
+            path = Path('tests') / caller
+            self.assertIn(Path(script), commands[path])
+            self.assertNotIn(Path(script), graph[path])
 
     def test_legacy_worker_is_visible_across_process_boundaries(self):
         _, graph, commands = command_inventory()
