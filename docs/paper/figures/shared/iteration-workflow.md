@@ -93,8 +93,8 @@ scientific definitions or create several competing “latest” manifests.
 Reuse a verified figure whenever it already answers the request. For a new
 plot with no format requirement, render a single PNG (`FigureMode.STATIC`).
 When the task requires editable paper artwork, go straight to SVG
-(`formats=("svg",)` in publication mode). Use HTML when interaction or a
-managed review requires it, and PDF when requested or required for delivery.
+(`formats=("svg",)` in publication mode). Use PDF when requested or required
+for delivery. Follow [author handoff](../../../project-maintenance/analysis-and-paper.md#author-handoff) for display formats.
 Keep the legend and provenance. Skip intermediate previews and extra exports.
 
 Follow the scoped state's `default_display` and `default_display_format`.

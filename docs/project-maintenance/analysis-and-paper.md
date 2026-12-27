@@ -28,6 +28,8 @@ The check reads the enrolled volume, activation manifest, Git roots and destinat
 
 ## AI workflow
 
+Check [author handoff](#author-handoff) before creating files on any route. For example, “show me both figures” calls for an inline comparison. Create or display HTML only on explicit request.
+
 ```mermaid
 flowchart TD
     A["Author's request"] --> P["Locate the active checkout and resolve output paths"]
@@ -93,7 +95,7 @@ Start with the answer or change and its scope. For a saved output, give the vers
 
 Use the [output routing table](structure.md#routing-generated-outputs) and [file naming rules](structure.md#output-filenames-and-versions). A question or quick check normally needs only a concise answer and an evidence pointer. Use the existing note for a comparison. Publish files when the author requests them or the owning procedure requires them. Avoid extra report copies and parallel formats without a reader.
 
-Use the [project home](<../../../START-HERE.html>) for figure navigation. Prefer a direct link to the artwork and its matching legend. Add a separate HTML page only for a requested deliverable, a distinct interactive function or a required verification record.
+Show figures inline and link directly to the artwork and legend. Use existing Markdown for notes and CSV for tables. Create or display HTML only when Joaquim explicitly requests it.
 
 After verifying a new figure or panel revision, include one cleanup recommendation from the [previous draft review](../../.agents/skills/chat-artifact-review/SKILL.md#review-earlier-drafts). If an earlier draft must stay, name the dependency. If the author already decided, report the outcome.
 
