@@ -476,7 +476,15 @@ class FigureVersions(unittest.TestCase):
         (review / 'guide-00.json').write_text(json.dumps({
             'figure': 0, 'html': 'obsolete guide', 'files': {'legend.md': sha(legend.read_bytes())},
         }))
-        old = b'<body><!-- workspace-guide-start --><!-- workspace-guide-end --><a id="reading-old"></a></body>'
+        # Guide cards and old checkpoint bookmarks belong to the author page.
+        # Both full publication and pages-only refresh must preserve them.
+        cards = (b'<article id="figure-3"><a href="Analysis/docs/paper/figures/figure-03/README.md">'
+                 b'Figure 3 guide</a></article><article id="figure-4">'
+                 b'<a href="Analysis/docs/paper/figures/figure-04/README.md">Figure 4 guide</a></article>')
+        bookmarks = (b'<a id="reading-old"></a><a class="reading-bookmark" id="current-panel-a" '
+                     b'href="viewer.html#figure-03-frozen-december">December checkpoint</a>')
+        old = (b'<body>' + cards + b'<!-- workspace-guide-start --><!-- workspace-guide-end -->'
+               + bookmarks + b'</body>')
         master.write_bytes(old)
         topics = [(2, '#reading-old', 'G & H', 'Review', word) for word in ('early', 'late')]
         nav = compact_navigation(outputs, [1, 2, 3, 4], topics, {2: ['figure-2-g']})
@@ -489,7 +497,10 @@ class FigureVersions(unittest.TestCase):
         self.assertIn(b'getElementById("workspace-guide-search")', page)
         self.assertEqual(page.count(b'INDEX.html#current-panels'), 4)
         self.assertNotIn(b'obsolete guide', page)
-        self.assertNotIn(b'<article', page)
+        self.assertEqual(page.split(b'<!-- workspace-guide-start -->')[0], b'<body>' + cards)
+        self.assertEqual(page.split(b'<!-- workspace-guide-end -->')[1], bookmarks + b'</body>')
+        self.assertEqual(page.count(b'<article'), 2)
+        self.assertNotIn(b'<table', page)
         guards = {}
         self.assertEqual(refresh_landing(outputs, page, guards.update), page)
         self.assertEqual(guards[str(legend.resolve())], sha(legend.read_bytes()))
