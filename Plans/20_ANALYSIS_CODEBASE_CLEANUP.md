@@ -30,13 +30,14 @@ The cleanup must preserve the distinction between scientific approval, implement
 
 **Retirement investigation closed for the three proposed Figure 2 folders. Keep all 25 files.** The [original inventory](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-three-packages/historical-retirement.json>) tested dependencies of the frozen selection. The [panel and link checks](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-version-protection/protected-versions.json>) show why the alternatives matter. The October 31 HTML contains the exact starting SVG for both December 5 comparisons. The D statistics HTML contains a changed G and the exact source SVG used by the December 6 Trace comparison. The other December 5 folder retains a distinct G input, renderer and legend. Its render remains unverified. Keep both sets of [verified numerical inputs and transfer records](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-version-protection/recovery.json>). The 6,797-entry transfer manifest can be recovered byte for byte from the proposal and script. The separate verification receipt remains unverified. The [December 25 decision](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-25-figure-02-g-retirement/decision.json>) was separate. Its 188 retained files still matched at this check and the 68 previously retired paths were absent. Do not extend that authorization.
 
-**Remaining work in order**
+**What remains · 27 December**
 
-1. **20D** · [Figure 1 navigation is implemented](#d3-repair-workspace-navigation). Use the [frozen reader](<../../Paper Figures/all-paper-figures.html>) or the individual guides. Keep seven older E/F links visible as unavailable. The [576-path review](#d5-strengthen-checks) is closed. Keep 26 unresolved registrations, the five deferred Figure 2 links, eight earlier readers, Figure 3 methods bookmark, separate Trace gap and two catalogue changes recorded. Reopen historical work only for a specific retirement candidate or a current blocked reader.
+1. **20D · Current navigation implemented.** Use the [review guide](../docs/paper/figures/review-library.md) for studies and the [frozen reader](<../../Paper Figures/all-paper-figures.html>) for Figures 1 and 2. [13 missing destinations](#d3-repair-workspace-navigation) remain visible. Seven older E/F links are inside existing HTML, five Figure 2 targets are deferred and one Figure 3 wrapper needs owner coordination. Use the verified Markdown in the meantime. Do not rebuild the stale collection or reopen the 576-path review.
 2. **Retention with Main** · Keep the archived review chain connecting G/H questions and Figure 3. The [December 6 folder browser](#item-9--historical-folder-tree) is a separate potential retirement. The [current reader check](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-version-protection/recovery.json>) found no literal name or digest in the inspected pages and manifests. Its only verified search interface and old rollback links would be lost. Leave it off the homepage, preserve the catalogue and observations, check rollback with Main and ask Joaquim before deletion. Review remaining unprotected document copies, registry differences, Delay pilot and recovery controls under their item numbers. See [item 22](#item-22--maintenance-records) for corrected storage findings.
-3. **20F and closeout** · [Shared discovery](#f1-source-package) and [catalogue checks](#f4-tests) are implemented. Keep numerical fingerprints pinned. Coordinate further pipeline changes with the [independent pipeline audit](codex://threads/01a2b7ae-cc48-7781-8d41-e8aec4b58f29). Full external verification remains open. Keep 20A on hold, records simplification parked and earlier cache and personal artwork decisions intact. No HTML, restoration or deletion. Ask Joaquim before deleting anything.
+3. **20F · Implementation continues.** Shared discovery, [retry handling](#f1-source-package) and [catalogue checks](#f4-tests) are implemented. The remaining code work covers separation of calculation and reporting in analysis and plotting modules, remaining import cycles and [figure-specific responsibilities](#f3-figure-specific-organization). Keep source-bound numerical helpers pinned. Coordinate pipeline changes with the [independent pipeline audit](codex://threads/01a2b7ae-cc48-7781-8d41-e8aec4b58f29).
+4. **Closeout.** [Final verification](#required-verification) still requires the applicable full test suite, external storage and recovery checks, and owner reconciliation of shared work. Carry the [26 unresolved registrations and earlier reader gaps](#d5-strengthen-checks), missing Trace evidence and two catalogue changes as exceptions. Do not expand the historical investigation without a concrete cleanup candidate or current blocked reader. Keep 20A on hold, records simplification parked and earlier cache and personal artwork decisions intact.
 
-**Joaquim’s scope clarification · 27 December.** Do not recreate any deleted file, create HTML, or retain historical analyses or old data figures for their own sake. This supersedes older recovery proposals in this plan. Keep all surviving Figure 2 G/H/I and Figure 3 versions and their dependencies. Protect current and frozen work and raw data. Preserve the December-only processed-data rule. Investigate obsolete references without rebuilding the targets. Consult Joaquim before any important deletion. [Main](codex://threads/01a2a981-93f1-7721-87f6-1a20b7a876e9) owns storage cleanup.
+**Joaquim’s scope clarification · 27 December.** Do not recreate any deleted file, create HTML, or retain historical analyses or old data figures for their own sake. This supersedes older recovery proposals in this plan. Keep all surviving Figure 2 G/H/I and Figure 3 versions and their dependencies. Protect current and frozen work and raw data. Preserve the December-only processed-data rule. Do not republish, rebuild missing targets or change protected versions. Ask Joaquim before deleting anything. [Main](codex://threads/01a2a981-93f1-7721-87f6-1a20b7a876e9) owns storage cleanup.
 
 **27 December · What is safe to open.** The [dynamic check](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-reader-recovery/after.json>) still passes all 1,721 picker entries. The [direct check](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-reader-recovery/static-after.json>) still flags seven Figure 1 pages. The [frozen Panel E history](<../../Paper Figures/Workspace/Figures/figure-01/panel-e/versions/frozen-panel-e-heatmap-rows-20261009/PanelE_frozen_and_version_history.html>) contains the first SVG from each of the three held reviews. [All three drawing hashes](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-reader-recovery/figure-01.json>) matched after reinstating CRLF in memory. Those previews cannot replace the original HTML. The [protection check](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-reader-recovery/protected-recheck.json>) matched the previous 187 files and tested the Figure 3 Markdown link in memory only. No publication, change of selection, scientific run or deletion.
 
@@ -62,7 +63,7 @@ The eight links below preserve the original assignments. For current work use th
 |---|---|
 | Coordinator · B and C | Preserve the launch snapshot and both Delay generations. Reconcile concurrent Figure 2, Plan 07 and storage changes with their owners before staging. Keep scientific decisions, Methods, roster evidence and the single editable worksheet distinct. Recheck guide links, hook launch assumptions and catalogue scope after integration. |
 | A · scientific correctness · **on hold by Joaquim** | Leave the puromycin B records, checkpoints and pinned source set unchanged. Keep the candidate separate. Do not prepare a restart, run producers or integrate the fix unless Joaquim reopens A. The earlier acceptance criteria remain for that future review. |
-| D · navigation, including G preview dependencies | Preserve the original links and hashes. Joaquim deferred the five Figure 2 HTML gaps while the [figure chat](codex://threads/01a2a2ce-e3b8-7c43-a7c3-5cf514cf3206) works. Revisit only after coordination. Check the Workspace README and Markdown routes, the two-link landing section, the 54-fish originals and the missing 10-second Trace render evidence. Respect the separate 56-fish retirement. Require verified replacements, publication controls and viewer checks before any publication. |
+| D · navigation, including G preview dependencies | The Workspace checks and [Trace disposition](#d4-resolve-the-10-second-trace-historical-reader) are recorded. Keep the five Figure 2 gaps deferred with the [figure chat](codex://threads/01a2a2ce-e3b8-7c43-a7c3-5cf514cf3206). Preserve the 54-fish originals and respect the separate 56-fish retirement. Require verified replacements, publication controls and viewer checks before any future publication. |
 | F · architecture, E environment and H compatibility | Keep both Python environments and their locked dependencies. Before claiming live equivalence, check interpreter differences, PowerShell policy, real acquisition selection and catalogue generation without fixture substitutions. Test historical learners and preprocessing parity with the required optional dependencies. Preserve readers while addressing import cycles, metric fingerprints, presentation helpers, Delay snapshots and historical Figure 4 routes. |
 | Coordinator · G and H retention | Keep local caches, empty logs, both preview trees, MK-801 staging inputs, workbooks, discrepancies, manual and historical material under their recorded holds. Reconcile overlapping decisions with the latest inventory. Recheck writers, readers, recovery and author disposition before any physical cleanup. Preserve failed checks, archive indexes and legacy sources. |
 | [Main](codex://threads/01a2a981-93f1-7721-87f6-1a20b7a876e9) · external storage | Main recorded [Batch 22](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-batch-22/README.md>). Carry forward prior holds and dependencies here. Coordinate historical reader and storage changes with their owners. Keep linked files immutable. Obtain the final disposition and rerun external checks against stable publication controls before closing Plan 20. |
@@ -318,7 +319,7 @@ Repair broken references and strengthen verification before cleanup.
 
 ### D2. Resolve six missing review HTML targets
 
-Investigate the following catalogue entries individually.
+The six original entries have dispositions. One was removed from navigation and five remain deferred.
 
 - `g-draft`
 - `h-descriptive`
@@ -329,9 +330,13 @@ Investigate the following catalogue entries individually.
 
 **Five deferred by Joaquim.** Keep these five entries open and preserve every alternative. Separately, a [trial on eight earlier reading copies](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-reader-recovery/figure-02.json>) matched 21 of 42 target paths by identity, covering 98 of 174 link occurrences. The remaining 21 paths require 20 distinct hashes. No page had all its targets. Keep the original readers, including the G/H/I pairs. No trial routes were published.
 
-An exact retained alternative has already been identified for `i-render`. Verify every other entry independently. Preserve distinctions between identical bytes, equivalent content and different historical versions.
+The retained alternative for `i-render` remains separate. Never substitute equivalent content for an authenticated original.
 
 ### D3. Repair Workspace navigation
+
+**27 December · Reader access and warning counts.** The [review guide](../docs/paper/figures/review-library.md#check-the-catalogue-without-publishing) now puts the studies before maintenance commands and links the [individual learning methods](<../../Paper Figures/Workspace/Shared Studies/studies/individual-learning-review.md>) directly. The [guide check](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-navigation-and-retries/guide-check.json>) verified all 29 destinations and preserved the existing links and bookmarks. The source matches both registries and the saved Markdown. The published index and every figure version remain unchanged.
+
+The [navigation summary](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-navigation-and-retries/navigation-summary.json>) reports 18 warnings. [Comparing paths](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-navigation-and-retries/route-check.json>) identifies 13 distinct missing destinations. Five Figure 2 targets appear in both the catalogue and Workspace index. The index also references the absent Figure 3 wrapper. The remaining seven are Figure 1 E/F viewer links. The [full before](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-navigation-and-retries/navigation-before.json>) and [after](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-navigation-and-retries/navigation-after.json>) reports match exactly. Both modes retain the failing status. The [viewer check](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-navigation-and-retries/checks.json>) passed all 1,721 picker entries and [187 protected files](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-navigation-and-retries/protected.json>) retained their hashes.
 
 **27 December · Current figure access implemented.** The [figure guide](../docs/paper/figures/README.md) opens the existing frozen Figures 1 and 2 reader. The [Figure 1 guide](../docs/paper/figures/figure-01/README.md) links the December assembly, D/E and F/G/H directly. [All six artwork and legend hashes](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-navigation-and-checks/routes.json>) matched the selected state. The earlier E/F labels belong to a different arrangement. Keep the October selections accessible in their own scope.
 
@@ -597,8 +602,8 @@ Main was notified of both numerical groups and the raw-data exclusion. Apply the
 
 **Homepage decisions complete.** Remaining work follows the existing owners.
 
-- **20D** · D1 and the Workspace route audit are complete. Keep the five Figure 2 references deferred. Coordinate the remaining wrapper and Figure 3 viewer labels with its owner. Follow D4 and D5 for the Trace render record and external verification. Record unavailable evidence without rebuilding retired data.
-- **20F** · Start with [presentation selection and review imports](../docs/project-maintenance/script-lifecycle.md#package-review-and-extraction-order). Test compatibility before changing source-bound pipelines, duplicated extraction code or historical builders. Keep both environments.
+- **20D** · D1 and the Workspace route audit are complete. Keep the five Figure 2 references deferred and coordinate the remaining wrapper and Figure 3 viewer labels with its owner. D4 is parked pending exact evidence.
+- **20F** · The presentation and review import changes are implemented. Use the [current code queue](#f1-source-package) and retain both environments.
 - **Retention and closeout** · The earlier item-level investigations stay recorded. Consolidate only verified redundancies, present scoped dispositions before removal and run the cross-stream checks under Required verification. Keep 20A on hold, records simplification parked and existing cache, raw-data and figure protections intact.
 
 ### D4. Resolve the 10-second Trace historical reader
@@ -657,12 +662,12 @@ The [full check](<../../Paper Figures/Recovery/Maintenance Records/repository-hi
 
 **What changed.** All 259 paths and hashes were registered under `ClassicalConditioning Technical` in the verified six-preview manifest. The later working manifest and Batch 4 retained only three. The frozen-landing manifest was changed in place after its original receipt. Its folder date cannot date each removal. The [older Outputs aliases](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-retirement-audit/timeline.json>) use a different namespace. A self-reference there cannot establish a deletion. We cannot assign every file to a particular deletion batch. Earlier disposal of other copies relied on 111 of these Workspace paths. None of those findings calls for reconstruction.
 
-| Follow-up, in priority order | Paths | Action |
+| Earlier classification · 122 and 51 follow-up completed above | Paths | Disposition |
 |---|---:|---|
 | Figure 2 G/H/I families and mixed assemblies | 83 | Protect all surviving versions, shared inputs and remaining routes. The two former selection associations concern the exploratory G and CS-guides drawings. The earlier four-SVG batch changed those selections. The current frozen G and whole-figure SVGs matched their registered hashes. |
-| Other paths with matching hashes in code or records | 51 | Inspect dependency use before changing a reference. Examples include the [panel A review](../docs/paper/figures/figure-02/panel-a/current-state.json) and the [D/E frozen source manifest](../records/frozen-analyses/figure-02/panels-d-e/2026-10-09-version-b/manifests/authenticated-source-manifest.json). |
+| Other paths with matching hashes in code or records | 51 | Dependencies classified. Preserve the [panel A review binding](../docs/paper/figures/figure-02/panel-a/current-state.json) and the [D/E frozen source manifest](../records/frozen-analyses/figure-02/panels-d-e/2026-10-09-version-b/manifests/authenticated-source-manifest.json). |
 | Three earlier Figure 1 E/F gaps | 3 | The archived execution named these before the later draft removals. Leave them absent. They account for three of the seven direct link warnings. |
-| Remaining obsolete registrations | 122 | Review only for stale catalogue entries. The scoped digest search can miss readers. Do not waive verification or delete more files on this basis. |
+| Earlier obsolete registration candidates | 122 | Classified above. Keep 26 unresolved. No waiver or removal follows from a digest search. |
 
 These are mutually exclusive actions. The source ledger still expects all 259 paths and the inventory still contains 255 exact entries. None matched a current version ID from the old review, exact source binding or artwork hash. The [viewer checks](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-retirement-audit/checks.json>) passed all 1,721 dynamic entries. Seven direct links still fail. The [187 protected files](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-retirement-audit/protected.json>) and publication controls matched. No HTML, publication, new archive, analysis, data or figure changes. No full external rerun.
 
@@ -753,6 +758,8 @@ Simplify the supported code without breaking scientific behavior or historical r
 
 ### F1. Source package
 
+**27 December · Intake retry logic separated.** [Intake](../src/classical_conditioning/intake.py) now decides what to do with a recording before the batch updates its ledger. An unchanged failure stays skipped unless retry or overwrite is requested. Retry permits verified reuse. Overwrite forces processing for complete triplets. The [comparison](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-navigation-and-retries/retry-equivalence.json>) matched the original implementation across 192 synthetic combinations, including the ledger except timestamps and calls to the mocked verifier, digest reader and producer. No real intake ran. The source hash changed. Keep existing execution records bound to their original code.
+
 **27 December · One recording discovery routine.** [Inventory](../src/classical_conditioning/inventory.py) owns filename parsing, component suffixes and the recursive scan. [Intake](../src/classical_conditioning/intake.py) keeps its import names and rejects duplicate components. Inventory still reports incomplete and ambiguous groups. The [dependency comparison](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-navigation-and-checks/dependencies.json>) found 21 cyclic edges, down from 23, with no added cyclic edges. Both directions of the old exception are out of the [regression allowance](../tests/test_command_dependencies.py). Future [fixed-10-second Trace run records](../scripts/workflows/trace/ingest_fixed10_additions.py) include the inventory source hash alongside intake and trial outcomes. Existing receipts and numerical outputs stay unchanged.
 
 Audit every package and subpackage under `src/classical_conditioning`.
@@ -767,9 +774,9 @@ Audit every package and subpackage under `src/classical_conditioning`.
 | `operations` | Consolidate shared operational helpers. |
 | `reviews` | Keep reusable evidence and review functionality independent of command scripts. |
 
-Start with the large CLI, learning-onset, cohort response, intake and movement-state modules.
+The CLI and intake changes above are in place. Next, isolate calculation from reporting in learning onset, movement state and cohort response. Preserve the numerical definitions and compare outputs before adopting each refactor.
 
-Investigate the identical `_extract_arrays()` implementations in the candidate metric kernel and corrected preprocessing. Account for the population-heatmap source hash before moving either.
+The duplicate `_extract_arrays()` implementations stay pinned. [Pipeline](../src/classical_conditioning/pipeline.py#L147) and [population heatmap](../src/classical_conditioning/figures/population_heatmap.py#L159) both fingerprint the kernel. A shared implementation requires coordinated fingerprint versioning and compatibility checks.
 
 The [presentation dependency](#three-parallel-packages--27-december) was removed. Keep the package boundary and cycle regression checks in [the import tests](../tests/test_command_dependencies.py).
 
@@ -777,7 +784,7 @@ The [presentation dependency](#three-parallel-packages--27-december) was removed
 
 ### F2. Script lifecycle
 
-Classify every executable into one of the following roles.
+The [script lifecycle guide](../docs/project-maintenance/script-lifecycle.md#command-roles-and-readers) records the current classification. Apply the following roles when adding commands or resolving exceptions.
 
 1. Maintained command.
 2. Shared implementation.
@@ -798,6 +805,8 @@ Apply the classification to maintenance, workflows, reviews, all four figure fol
 - **Shared tools:** retain common rendering, publication, layout and verification responsibilities.
 
 ### F4. Tests
+
+**27 December · Navigation and retry coverage.** The [Analysis](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-navigation-and-retries/combined.json>) and [Trace](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-navigation-and-retries/trace-combined.json>) environments each passed 50 focused tests, including summary output, exit status, source mismatches and retry handling. The additional [Analysis](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-navigation-and-retries/contracts.json>) and [Trace](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-navigation-and-retries/trace-contracts.json>) checks each passed 52 tests covering learning onset, movement state, tracking and cohort summaries. The heatmap writing test was excluded. These checks do not replace full discovery or production replay.
 
 **27 December · Catalogue validation split.** [Reading targets, publication checks and inventory checks](../scripts/reviews/library.py) now have separate functions. A classified row without a path reports an issue and later checks still run. The [before](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-navigation-and-checks/direct-before.json>) and [after](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-navigation-and-checks/direct-after.json>) results matched for all 59 direct study IDs, including the same five unavailable Figure 2 targets. The [Analysis](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-navigation-and-checks/combined.json>) and [Trace](<../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-plan-20-navigation-and-checks/trace-combined.json>) environments each passed 41 focused tests. Synthetic discovery tests exercised complete, incomplete, duplicate, generated and malformed names. No raw-data scan, production intake, figure rebuild or full external replay ran.
 
@@ -952,7 +961,7 @@ The recorded disposition identifies 21 consolidated historical files and 46 inde
 
 ## 11. Execution schedule
 
-The workstreams should overlap as much as their dependencies allow.
+The table records the original schedule. Baseline and handoff work is complete. D and F continue in parallel. Do not restart archived streams or 20A. The current queue at the top governs implementation and holds.
 
 | Wave | Parallel work | Required outcome |
 |---|---|---|
@@ -1000,7 +1009,7 @@ The December 25 audit established the following starting evidence.
 | Presentation states checked locally | 11 |
 | Focused tests passed | 10 |
 
-Recalculate the baseline when implementation starts because other project work may continue concurrently.
+Implementation has started. Keep the original baseline above for comparison and capture current paths, identities and concurrent edits before each batch.
 
 ### Required verification
 
