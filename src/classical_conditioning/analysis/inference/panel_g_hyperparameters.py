@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 from .panel_g_individual import fit_individual,individual_curve
-from .panel_g_review_extensions import credible_envelope
+from .panel_g_simulation import credible_envelope
 from .panel_g_missingness import scheduled_individual_timing
 from .panel_g_review import save_json
 

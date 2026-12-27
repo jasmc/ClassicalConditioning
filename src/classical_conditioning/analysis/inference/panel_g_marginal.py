@@ -71,7 +71,7 @@ def run_marginal_candidates(out,config):
 
 def marginal_calibration_worker(payload):
     scenario,seed,nboot=payload
-    from .panel_g_review_extensions import simulate
+    from .panel_g_simulation import simulate
     with threadpool_limits(limits=1):
         data,truth=simulate(seed,scenario)
         v,lo,hi,status,_=marginal_band(data,seed+820,nboot)
@@ -88,7 +88,7 @@ def marginal_calibration_worker(payload):
 
 
 def run_marginal_calibration(out,config,workers=3,repetitions=100):
-    from .panel_g_review_extensions import SCENARIOS
+    from .panel_g_simulation import SCENARIOS
     jobs=[(s,config.seed+50000+SCENARIOS.index(s)*1000+r,499) for s in SCENARIOS for r in range(repetitions)]
     rows=[]
     with ProcessPoolExecutor(max_workers=workers) as pool:

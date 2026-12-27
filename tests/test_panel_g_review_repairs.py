@@ -14,6 +14,63 @@ from classical_conditioning.analysis.inference.panel_g_marginal import fish_matr
 from classical_conditioning.analysis.inference.panel_g_review import fit,design_for,estimate,resample,bootstrap_worker,fit_with_retry
 
 
+class PanelGCalibrationTests(unittest.TestCase):
+    def test_review_and_calibration_share_the_original_api(self):
+        from classical_conditioning.analysis.inference import (
+            panel_g_hyperparameters, panel_g_review_extensions, panel_g_simulation,
+        )
+
+        self.assertIs(simulate, panel_g_simulation.simulate)
+        self.assertIs(panel_g_review_extensions.SCENARIOS, panel_g_simulation.SCENARIOS)
+        self.assertIs(panel_g_review_extensions.credible_envelope, panel_g_simulation.credible_envelope)
+        self.assertIs(panel_g_hyperparameters.credible_envelope, panel_g_simulation.credible_envelope)
+
+    def test_marginal_calibration_distinguishes_persistent_and_two_trial_effects(self):
+        from classical_conditioning.analysis.inference.panel_g_marginal import marginal_calibration_worker
+
+        for scenario, crossing, status in (
+            ("abrupt", 30, "bounded"),
+            ("transient", np.inf, "not_localized"),
+        ):
+            with self.subTest(scenario=scenario):
+                result = marginal_calibration_worker((scenario, 42, 39))
+                self.assertEqual(result["band_status"], "exploratory")
+                self.assertEqual(result["requested"], 39)
+                self.assertEqual(result["true_crossing"], crossing)
+                self.assertEqual(result["first_supported_trial"], crossing)
+                self.assertEqual(result["status"], status)
+                self.assertFalse(result["false_supported_run"])
+
+    def test_constant_fish_changes_withhold_the_band_but_keep_coverage(self):
+        data = pd.MultiIndex.from_product(
+            [["control", "delay"], [1, 2], range(5, 95)],
+            names=["condition_id", "fish_id", "trial_number"],
+        ).to_frame(index=False)
+        data["z"] = 1.0
+        estimate, lower, upper, status, counts = marginal_band(data, seed=42, nboot=19)
+        self.assertEqual(status, {"status": "band_failed", "successful": 0})
+        np.testing.assert_array_equal(estimate, np.zeros(93))
+        np.testing.assert_array_equal(counts, np.full((2, 93), 2))
+        self.assertTrue(np.isnan(lower).all() and np.isnan(upper).all())
+
+    def test_hyperparameter_envelope_uses_simultaneous_standardized_maxima(self):
+        from classical_conditioning.analysis.inference.panel_g_hyperparameters import credible_envelope
+
+        mean = np.array([0.1, 0.3, -0.5])
+        sd = np.array([1.0, 2.0, 3.0])
+        # With independent coordinates, standardization removes the three scales.
+        draws = np.random.default_rng(42).normal(size=(97, 3))
+        expected = np.quantile(np.abs(draws).max(axis=1), 0.95)
+        lower, upper, critical = credible_envelope(
+            mean, np.diag(sd**2), np.random.default_rng(42), draws=97
+        )
+        self.assertAlmostEqual(critical, expected)
+        np.testing.assert_allclose(lower, mean - expected * sd)
+        np.testing.assert_allclose(upper, mean + expected * sd)
+        with self.assertRaisesRegex(ValueError, "Invalid individual covariance"):
+            credible_envelope(mean, np.diag([1.0, 4.0, -0.01]), np.random.default_rng(42))
+
+
 class RepairTests(unittest.TestCase):
     def test_calibration_counts_accepted_fits_with_unlocalized_timing(self):
         with tempfile.TemporaryDirectory() as name:

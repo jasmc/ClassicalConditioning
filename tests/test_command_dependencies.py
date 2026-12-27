@@ -477,20 +477,22 @@ for name in ('classical_conditioning.config.export',
 """
         subprocess.run([sys.executable, '-B', '-c', probe], cwd=ROOT, check=True)
 
+    def test_panel_g_calibration_is_independent_of_reporting(self):
+        _, graph = inventory()
+        folder = Path('src/classical_conditioning/analysis/inference')
+        reports = {folder / f'panel_g_{name}.py' for name in
+                   ('review_extensions', 'followup_report', 'run')}
+        for module in ('marginal', 'hyperparameters', 'simulation'):
+            with self.subTest(module=module):
+                reachable = set(postorder(graph, folder / f'panel_g_{module}.py', set()))
+                self.assertFalse(reports & reachable)
+
     def test_existing_lazy_cycles_do_not_expand(self):
-        # Exact directed edges, including deferred imports. Shrink on extraction.
-        inference = 'src/classical_conditioning/analysis/inference/panel_g_'
-        allowed = {
-            inference + 'followup_report': {inference + 'marginal', inference + 'run'},
-            inference + 'hyperparameters': {inference + 'review_extensions'},
-            inference + 'marginal': {inference + 'review_extensions'},
-            inference + 'review_extensions': {inference + 'followup_report'},
-            inference + 'run': {inference + 'hyperparameters', inference + 'marginal'},
-        }
-        base = 'src/classical_conditioning/'
-        allowed[base + 'pc_working_storage'] = {base + 'protected_storage'}
-        allowed[base + 'protected_storage'] = {base + 'pc_working_storage'}
-        known = {(Path(p + '.py'), Path(q + '.py')) for p in allowed for q in allowed[p]}
+        # Only the two storage directions remain, including deferred imports.
+        package = Path('src/classical_conditioning')
+        working = package / 'pc_working_storage.py'
+        protected = package / 'protected_storage.py'
+        known = {(working, protected), (protected, working)}
         self.assertEqual(set(cyclic_edges(inventory()[1])) - known, set())
 
     def test_cycle_is_detected_through_relative_reader(self):
