@@ -9,10 +9,12 @@ from unittest.mock import patch
 import pandas as pd
 import pyarrow.parquet as pq
 
+from classical_conditioning import artifacts, intake
 from classical_conditioning.artifacts import (
     publish_transaction,
 )
 from classical_conditioning.inventory import build_recording_inventory
+from classical_conditioning.progress import PipelineProgress
 from classical_conditioning.intake import (
     discover_recording,
     inspect_table_structure,
@@ -22,6 +24,108 @@ from classical_conditioning.intake import (
 
 
 RECORDING = "20260101_01_delay_black-1_test_6dpf"
+
+
+class IntakeResumeTests(unittest.TestCase):
+    """Run the batch decision path against an in-memory ledger and mock sources."""
+
+    rid = "20260101_01"
+    root = Path("synthetic")
+
+    def setUp(self):
+        self.hashes = {k: c * 64 for k, c in zip(intake.SOURCE_SUFFIXES, "abc", strict=True)}
+        self.record = {
+            "recording_name": RECORDING, "recording_id": self.rid, "status": "COMPLETE",
+            "components": {k: [{"relative_path": k, "sha256": h}] for k, h in self.hashes.items()},
+        }
+        self.manifest = {"sources": {
+            k: {"path": str(self.root / k), "sha256": h} for k, h in self.hashes.items()
+        }}
+        self.ledger = {"recordings": {}}
+        self.enterContext(patch.object(intake, "discover_recordings", return_value=[
+            intake.RecordingSources(RECORDING, self.rid, *(self.root / k for k in self.hashes))
+        ]))
+        self.process = self.enterContext(patch.object(intake, "intake_recording"))
+        self.write = self.enterContext(patch.object(intake, "_write_json"))
+        self.verify = self.enterContext(patch.object(
+            artifacts, "load_and_verify_source_manifest", return_value=(RECORDING, {}, {})
+        ))
+        self.live = self.enterContext(patch.object(
+            intake, "_sha256_file", side_effect=lambda path: self.hashes[path.name]
+        ))
+        self.enterContext(patch.object(Path, "resolve", autospec=True, side_effect=lambda p: p))
+        self.exists = self.enterContext(patch.object(Path, "is_file", autospec=True, return_value=True))
+        self.enterContext(patch.object(
+            Path, "read_text", autospec=True,
+            side_effect=lambda p, **kw: json.dumps(
+                self.ledger if p.name == "intake_status.json" else self.manifest
+            ),
+        ))
+
+    def batch(self, **options):
+        inventory = dict(input_root=str(self.root), source_hashes_included=True, records=[self.record])
+        result = intake_recordings(
+            self.root, Path("project"), inventory=inventory,
+            progress=PipelineProgress(enabled=False), **options,
+        )
+        self.ledger = self.write.call_args.args[1]
+        return result
+
+    def test_verified_sources_and_quality_files_allow_reuse(self):
+        self.assertEqual(self.batch().skipped, (self.rid,))
+        self.assertEqual(self.live.call_count, 3)
+        self.process.assert_not_called()
+        self.exists.side_effect = lambda p: p.name != "protocol_timeline.png"
+        self.assertEqual(self.batch().completed, (self.rid,))
+
+    def test_manifest_failure_and_mismatched_paths_block_reuse(self):
+        self.verify.side_effect = ValueError("unverified outputs")
+        self.assertEqual(self.batch().completed, (self.rid,))
+        self.verify.side_effect = None
+        self.manifest["sources"]["camera"]["path"] = "elsewhere"
+        self.assertEqual(self.batch().completed, (self.rid,))
+        self.live.assert_not_called()
+
+    def test_live_hash_mismatch_cannot_replace_inventory_hash(self):
+        self.live.side_effect = None
+        self.live.return_value = "0" * 64
+        self.process.side_effect = ValueError("source changed")
+        self.assertEqual(self.batch().failed, ((self.rid, "source changed"),))
+        self.assertEqual(self.process.call_args.kwargs["expected_source_sha256"], self.hashes)
+        self.assertEqual(self.ledger["recordings"][self.rid]["status"], "failed")
+
+    def test_explicit_retry_processes_again_when_reuse_is_unavailable(self):
+        self.verify.side_effect = FileNotFoundError("missing output")
+        self.process.side_effect = ValueError("unavailable")
+        self.batch()
+        self.process.side_effect = None
+        self.assertEqual(self.batch(retry_failed=True).completed, (self.rid,))
+        self.assertEqual(self.ledger["recordings"][self.rid]["status"], "ready")
+
+    def test_unchanged_failure_skips_until_retry_and_overwrite_forces_processing(self):
+        self.process.side_effect = ValueError("unavailable")
+        self.batch(overwrite=True)
+        self.process.side_effect = None
+        held = self.batch()
+        self.assertEqual(held.failed_skipped, (self.rid,))
+        self.assertEqual(held.failed, ((self.rid, "unavailable"),))
+        self.verify.assert_not_called()
+        self.assertEqual(self.batch(retry_failed=True).skipped, (self.rid,))
+        self.assertEqual(self.batch(overwrite=True).completed, (self.rid,))
+        self.verify.assert_called_once()
+
+    def test_changed_signature_allows_retry_and_incomplete_takes_priority(self):
+        self.process.side_effect = ValueError("unavailable")
+        self.batch(overwrite=True)
+        self.process.side_effect = None
+        self.record["components"]["protocol"][0]["sha256"] = "d" * 64
+        self.assertEqual(self.batch().completed, (self.rid,))
+        self.record.update(status="INCOMPLETE", missing_components=["protocol"])
+        self.record["components"]["protocol"] = []
+        result = self.batch(overwrite=True, retry_failed=True)
+        self.assertEqual(result.incomplete[0][0], self.rid)
+        self.assertEqual(self.process.call_count, 2)
+        self.assertEqual(self.ledger["recordings"][self.rid]["status"], "incomplete")
 
 
 class IntakeTests(unittest.TestCase):

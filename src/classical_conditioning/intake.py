@@ -15,7 +15,7 @@ import os
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterable, Iterator
+from typing import Any, Iterable, Iterator, Literal
 
 import matplotlib
 
@@ -1248,6 +1248,37 @@ def _verified_intake_matches_raw(
         return False
 
 
+def _intake_disposition(
+    project_dir: Path,
+    record: dict[str, Any],
+    earlier: dict[str, Any],
+    signature: str,
+    *,
+    retry_failed: bool,
+    overwrite: bool,
+) -> tuple[Literal["incomplete", "failed", "ready", "process"], str | None]:
+    """Choose whether to process, reuse, or retain an incomplete or failed result."""
+    if record["status"] != "COMPLETE":
+        return "incomplete", (
+            f"{record['status']}: missing={record.get('missing_components', [])}; "
+            f"duplicate={record.get('duplicate_components', [])}; "
+            f"collisions={record.get('recording_id_collisions', [])}"
+        )
+    if (
+        earlier.get("status") == "failed"
+        and earlier.get("raw_signature") == signature
+        and not retry_failed
+        and not overwrite
+    ):
+        return "failed", str(earlier.get("reason", "previous intake failure"))
+    # A retry may still reuse authenticated outputs. Only overwrite forces processing.
+    if not overwrite and _verified_intake_matches_raw(
+        project_dir, str(record["recording_id"]), record
+    ):
+        return "ready", None
+    return "process", None
+
+
 def intake_recordings(
     input_dir: Path,
     project_dir: Path,
@@ -1316,31 +1347,20 @@ def intake_recordings(
     ):
         recording_id = str(record["recording_id"])
         signature = _raw_signature(record)
-        earlier = previous_records.get(recording_id, {})
-        reason: str | None = None
-        state: str
-        if record["status"] != "COMPLETE":
-            reason = (
-                f"{record['status']}: missing={record.get('missing_components', [])}; "
-                f"duplicate={record.get('duplicate_components', [])}; "
-                f"collisions={record.get('recording_id_collisions', [])}"
-            )
+        state, reason = _intake_disposition(
+            project_dir, record, previous_records.get(recording_id, {}), signature,
+            retry_failed=retry_failed, overwrite=overwrite,
+        )
+        if state == "incomplete":
+            assert reason is not None
             incomplete.append((recording_id, reason))
-            state = "incomplete"
-        elif (
-            earlier.get("status") == "failed"
-            and earlier.get("raw_signature") == signature
-            and not retry_failed
-            and not overwrite
-        ):
-            reason = str(earlier.get("reason", "previous intake failure"))
+        elif state == "failed":
+            assert reason is not None
             failed.append((recording_id, reason))
             failed_skipped.append(recording_id)
-            state = "failed"
-        elif not overwrite and _verified_intake_matches_raw(project_dir, recording_id, record):
+        elif state == "ready":
             skipped.append(recording_id)
-            state = "ready"
-        else:
+        elif state == "process":
             state = "ready"
             try:
                 if recording_id not in sources_by_id:
