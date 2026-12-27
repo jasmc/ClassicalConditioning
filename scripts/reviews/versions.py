@@ -220,6 +220,24 @@ def panel_views(raw):
     return found
 
 
+def version_references(version):
+    """Yield original bindings in precedence order, including path-only archive vetoes."""
+    bindings = version.get('source_bindings', [])
+    if not isinstance(bindings, list):
+        raise ValueError('Expected source_bindings list')
+    for role in ('source', 'legend', 'state'):
+        ref = version.get(role)
+        if ref is None and role != 'source':
+            continue
+        if not isinstance(ref, dict):
+            raise ValueError(f'Invalid version {role}')
+        yield ref
+    for ref in bindings:
+        if not isinstance(ref, dict):
+            raise ValueError('Invalid source binding')
+        yield ref
+
+
 class Catalogue:
     def __init__(self,outputs,archive,repo,stage, *, load_history=True):
         self.outputs=relocated_external_directory(outputs);self.archive=relocated_external_directory(archive);self.repo=Path(repo);self.stage=Path(stage)

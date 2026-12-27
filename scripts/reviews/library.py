@@ -416,10 +416,23 @@ def audit_navigation(catalogue, repo, outputs, archive):
     return dict(reports, issues=issues)
 
 
+def audit_sources(outputs):
+    """Compare published version bindings and ledger entries without republishing."""
+    from classical_conditioning.external_artifacts import ResolutionSession
+    from scripts.reviews.ordered_library import verify_package
+    groups, gaps = {}, []
+    with ResolutionSession():
+        issues = verify_package(outputs, historical_gaps=gaps, source_summary=groups)
+    if not groups and not issues:
+        issues.append('No version catalogue available for source comparison')
+    return dict(sources=groups, issue_count=len(issues), historical_gaps=gaps, issues=issues)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["check", "build", "reconcile", "audit-navigation"])
+    parser.add_argument("command", choices=["check", "build", "reconcile", "audit-navigation", "audit-sources"])
     parser.add_argument("--request", type=Path, help="Reviewed reconciliation request JSON")
+    parser.add_argument("--summary", action="store_true", help="show audit-sources counts only, keeping failure status")
     parser.add_argument("--catalogue", type=Path, default=CATALOGUE)
     parser.add_argument("--output-root", type=Path, default=OUTPUTS)
     parser.add_argument("--archive-root", type=Path, default=ARCHIVE)
@@ -428,12 +441,19 @@ def main():
     parser.add_argument("--changed",type=Path,action="append",default=[])
     parser.add_argument("--scope",action="append",default=[])
     args = parser.parse_args()
-    catalogue = json.loads(args.catalogue.read_text(encoding='utf-8'))
+    if args.command != 'audit-sources':
+        if args.summary:
+            parser.error("--summary applies only to audit-sources")
+        catalogue = json.loads(args.catalogue.read_text(encoding='utf-8'))
     if (args.command == 'reconcile') != bool(args.request):
         parser.error('reconcile requires --request, which applies only to reconcile')
     if args.pages_only and (args.command != 'build' or args.changed or args.scope or args.request):
         parser.error('--pages-only applies to build without other update arguments')
-    if args.command == "audit-navigation":
+    if args.command == "audit-sources":
+        if args.changed or args.scope or args.external or args.catalogue != CATALOGUE or args.archive_root != ARCHIVE:
+            parser.error("audit-sources reads the full published package and accepts only --output-root")
+        result = audit_sources(args.output_root)
+    elif args.command == "audit-navigation":
         if args.changed or args.scope:
             parser.error("audit-navigation checks all routes")
         result = audit_navigation(catalogue, ROOT, args.output_root, args.archive_root)
@@ -452,7 +472,14 @@ def main():
         result = build(catalogue, args.output_root, args.archive_root)
     else:
         result = check(catalogue, ROOT, args.output_root, args.archive_root, external=args.external)
-    print(json.dumps(result, indent=2))
+    if args.summary:
+        groups = result['sources']
+        print(json.dumps(dict(sources=groups, issue_count=result['issue_count'],
+                              other_issues=result['issue_count'] - sum(g['failed'] for g in groups.values()),
+                              historical_gap_count=len(result['historical_gaps']),
+                              details='Omit --summary for all diagnostics and declared gaps.'), indent=2))
+    else:
+        print(json.dumps(result, indent=2))
     if result.get("issues"):
         raise SystemExit(1)
 

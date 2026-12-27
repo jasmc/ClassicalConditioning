@@ -7,7 +7,7 @@ from pathlib import Path
 from scripts.reviews.figure_shelf import browser_path
 import re
 from scripts.reviews.incremental import archive_supporting_rows
-from scripts.reviews.versions import figure_page
+from scripts.reviews.versions import figure_page, version_references
 from scripts.reviews.ordered_library import verify_package
 from classical_conditioning.figure_workspace import Snapshot, sha, publish_state, state_lock
 from classical_conditioning.external_artifacts import relocated_external_directory, normalized_reference
@@ -59,7 +59,7 @@ def publish(output_root, archive_root, repo, manifest_path, expected_publication
     if sha(ledger_raw)!=prior['source_guards']['sha256']:raise ValueError('Browser ledger changed')
     original_keys={normalized_reference(e['path']).casefold() for e in manifest['entries']}
     for version in model['versions']:
-        for ref in [version['source'],version.get('legend') or {},version.get('state') or {},*version.get('source_bindings',[])]:
+        for ref in version_references(version):
             if ref.get('path') and normalized_reference(ref['path']).casefold() in original_keys:
                 raise ValueError('Supporting file is bound to an artwork view')
     for row in json.loads(ledger_raw):

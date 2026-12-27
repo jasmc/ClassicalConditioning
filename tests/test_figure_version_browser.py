@@ -16,6 +16,70 @@ from scripts.reviews.ordered_library import ordered_groups, verify_package, veri
 SVG=b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 10"><path d="M0 0L20 10"/></svg>'
 PNG=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=')
 
+class SourceAudit(unittest.TestCase):
+    def test_reference_order_and_path_only_archive_protection(self):
+        from scripts.reviews.versions import version_references
+        from scripts.reviews.ordered_library import _version_sources
+        source = dict(path='a', sha256='old', recovered_path='copy')
+        legend = dict(path='legend')
+        binding = dict(path='a', sha256='new')
+        version = dict(source=source, legend=legend, state=None, source_bindings=[binding])
+        self.assertEqual(list(version_references(version)), [source, legend, binding])
+        self.assertEqual(dict(_version_sources([version])), {('a', 'old'): source, ('a', 'new'): binding})
+        version.update(legend=None, state=legend)
+        self.assertEqual(list(version_references(version)), [source, legend, binding])
+
+    def test_invalid_bindings_fail_closed(self):
+        from scripts.reviews.versions import version_references
+        for invalid in [{}, dict(source=None), dict(source={}, source_bindings={}),
+                        dict(source={}, source_bindings=[None]), dict(source={}, legend=False)]:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                list(version_references(invalid))
+
+    def test_identity_is_path_and_hash_with_ledger_precedence(self):
+        from scripts.reviews.ordered_library import _source_index
+        first = dict(path='a', sha256='same', bytes=3)
+        other = dict(path='b', sha256='same')
+        older = dict(path='a', sha256='old')
+        state = dict(path='state', sha256='new')
+        versions = [dict(source=dict(first, bytes=2), legend=older, state=state)] * 2
+        summary = {}
+        refs, groups = _source_index([first, other], versions, {('a', 'old')}, summary)
+        self.assertEqual(refs, _source_index([first, other], versions, {('a', 'old')}, None)[0])
+        self.assertEqual(list(refs.values()), [first, other, state])
+        self.assertEqual(groups[('a', 'same')], 'both')
+        self.assertEqual(groups[('b', 'same')], 'ledger_only')
+        self.assertEqual(summary['version_only'], dict(registered=2, reconciled=1, checked=0, failed=0))
+
+    def test_audit_never_treats_absent_publication_as_success(self):
+        with patch.object(Path, 'is_file', return_value=False):
+            self.assertIn('publication missing', library.audit_sources(Path.cwd())['issues'][0])
+        with patch('scripts.reviews.ordered_library.verify_package', return_value=[]):
+            self.assertEqual(library.audit_sources(Path.cwd())['issue_count'], 1)
+
+    def test_command_keeps_errors_and_failing_exit(self):
+        result = dict(issues=['missing original', 'missing recovery'], historical_gaps=[{'path': 'old'}])
+        with patch('sys.argv', ['review_library.py', 'audit-sources']), \
+                patch.object(library, 'audit_sources', return_value=result), \
+                patch('sys.stdout', new_callable=io.StringIO) as stdout, self.assertRaises(SystemExit) as exit_:
+            library.main()
+        self.assertEqual(exit_.exception.code, 1)
+        self.assertEqual(json.loads(stdout.getvalue()), result)
+
+    def test_summary_separates_package_errors_and_gaps_without_changing_exit(self):
+        result = dict(sources={'both': {'failed': 1}}, issue_count=2, issues=['source', 'recovery'],
+                      historical_gaps=[{'path': 'old'}])
+        with patch('sys.argv', ['review_library.py', 'audit-sources', '--summary']), \
+                patch.object(library, 'audit_sources', return_value=result), \
+                patch('sys.stdout', new_callable=io.StringIO) as stdout, self.assertRaises(SystemExit) as exit_:
+            library.main()
+        self.assertEqual(exit_.exception.code, 1)
+        summary = json.loads(stdout.getvalue())
+        self.assertEqual(summary['issue_count'], 2)
+        self.assertEqual(summary['other_issues'], 1)
+        self.assertEqual(summary['historical_gap_count'], 1)
+
+
 class FigureVersions(unittest.TestCase):
     def test_retained_figure_packages_in_consolidation_history_are_inventoried(self):
         from scripts.reviews.versions import source_files

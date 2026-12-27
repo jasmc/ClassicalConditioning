@@ -1,5 +1,18 @@
 # Review library
 
+## Start with the figure
+
+[Figure 1](figure-01/README.md) · [Figure 2](figure-02/README.md) ·
+[Figure 3 drafts and studies](figure-03/README.md) · [Figure 4 drafts](figure-04/README.md)
+
+Use the guide and its scoped state for the current choice. The
+[Figure 2 G–I group](figure-02/panels-g-h-i/current-state.json) has a separate
+selection from [standalone G](figure-02/panel-g/exploratory/current-state.json).
+Keep all G/H/I and Figure 3 versions available. A saved viewer selection
+alone cannot establish which draft is current.
+
+## Find saved versions and studies
+
 Open [Figure viewers](<../../../../START-HERE.html#workspace-catalogue>) and
 choose a figure to go directly to its panels. Search by figure, study, topic
 or method to find saved material. Clear the query to hide the results.
@@ -31,7 +44,27 @@ Historical originals and notebook identities remain protected. Browsing does not
 select science or artwork. The version inventory records hashes, source bindings,
 reading derivatives, documented gaps and unresolved coverage.
 
-Use the [project interpreter](../../project-maintenance/analysis-and-paper.md#set-up-either-computer) to run `scripts/review_library.py check --external` against the current project layout. Record unresolved historical sources as unavailable.
+## Check the catalogue without publishing
+
+From Analysis, use the [project interpreter](../../project-maintenance/analysis-and-paper.md#set-up-either-computer)
+to run `scripts/review_library.py audit-sources --summary`. Omit `--summary`
+for every diagnostic and declared gap. Both modes fail if the check finds issues.
+The comparison uses exact path and SHA-256 pairs from the published package.
+
+| Group | Where the source is registered |
+|---|---|
+| `version_only` | Saved artwork, legend, state or additional source binding |
+| `both` | A saved version and the protection ledger |
+| `ledger_only` | The protection ledger alone. Check other readers and alternate paths before considering retirement. |
+
+Reconciled identities are handled separately from live checks. Failed recoveries
+still count as issues. A group describes registration, without deciding whether
+a file is current or safe to remove. For the wider review, run
+`scripts/review_library.py check --external` against the current project layout.
+Record unresolved historical sources as unavailable.
+
+## Publication procedure
+
 After changing only the viewer layout or navigation, use
 `scripts/review_library.py build --pages-only` to refresh it from the
 authenticated version catalogue. This preserves the compact topic index and

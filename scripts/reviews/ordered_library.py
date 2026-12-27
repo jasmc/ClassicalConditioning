@@ -12,6 +12,7 @@ import tempfile
 from urllib.parse import quote
 
 from scripts.reviews.versions import Catalogue, figure_page, natural, packed, sha, scope_key, source_files, GENERATED
+from scripts.reviews.versions import version_references
 from scripts.reviews.panel_defaults import home_panel_links
 from classical_conditioning.figure_workspace import Snapshot
 from scripts.maintenance.storage_migration import publish_controls, digest
@@ -85,6 +86,32 @@ def reconciled_history(outputs, publication, *, historical_gaps=None, repo=None)
                                       repo=repo, missing_recoveries=None)
 
 
+def _version_sources(versions):
+    for version in versions:
+        for ref in version_references(version):
+            if ref.get('path') and ref.get('sha256'):
+                yield (ref['path'], ref['sha256']), ref
+
+
+def _source_index(ledger, versions, excluded, summary):
+    """Check each exact identity once. Preserve ledger metadata and verification order."""
+    refs = {(r['path'], r['sha256']): r for r in ledger}
+    ledger_keys = set(refs)
+    version_keys = set()
+    for key, ref in _version_sources(versions):
+        version_keys.add(key)
+        refs.setdefault(key, ref)
+    groups = {}
+    if summary is not None:
+        for name, keys in [('version_only', version_keys - ledger_keys),
+                           ('both', version_keys & ledger_keys),
+                           ('ledger_only', ledger_keys - version_keys)]:
+            summary[name] = dict(registered=len(keys), reconciled=len(keys & excluded),
+                                 checked=0, failed=0)
+            groups.update(dict.fromkeys(keys, name))
+    return {k: v for k, v in refs.items() if k not in excluded}, groups
+
+
 def _reconciliation_exclusions(outputs, publication, *, historical_gaps, repo, missing_recoveries):
     """Identify old identities that must not be checked against today's live bytes.
 
@@ -109,10 +136,7 @@ def _reconciliation_exclusions(outputs, publication, *, historical_gaps, repo, m
     rows = read_bound(receipt['prior_ledger_path'], receipt['prior_ledger_sha256'])
     previous = read_bound(receipt['prior_model_path'], receipt['prior_model_sha256'])
     identities = {(r['path'], r['sha256']) for r in rows}
-    for entry in previous['versions']:
-        for old in [entry['source'], entry.get('legend'), entry.get('state'), *entry.get('source_bindings', [])]:
-            if old and old.get('path') and old.get('sha256'):
-                identities.add((old['path'], old['sha256']))
+    identities.update(key for key, _ in _version_sources(previous['versions']))
     def historical_identity(reference):
         normalized = normalized_reference(reference, repo)
         pc_prefix = '/Volumes/JOAQUIM/Analysis + Paper/ClassicalConditioning Outputs/'
@@ -172,10 +196,11 @@ def _reconciliation_exclusions(outputs, publication, *, historical_gaps, repo, m
     return history
 
 
-def verify_package(outputs, *, sources=True, historical_gaps=None):
+def verify_package(outputs, *, sources=True, historical_gaps=None, source_summary=None):
     """Authenticate the generated browser and its exact declared source identities."""
     outputs=relocated_external_directory(outputs);control=outputs/browser_path(outputs,'review-library/catalogue-publication.json')
-    if not control.is_file():return []
+    if not control.is_file():
+        return [] if source_summary is None else ['Browser publication missing: ' + str(control)]
     publication=json.loads(control.read_text(encoding='utf-8'));issues=[]
     if publication.get('snapshot_manifest'):
         # The previous full manifest remains historical evidence. The active
@@ -242,18 +267,17 @@ def verify_package(outputs, *, sources=True, historical_gaps=None):
                 )
             except (ValueError, KeyError, OSError) as exc:
                 return issues + ['Browser reconciliation verification failed: ' + str(exc)]
-            refs={(r['path'], r['sha256']):r for r in json.loads(p.read_bytes())
-                  if (r['path'], r['sha256']) not in excluded}
-            for version in data['versions']:
-                for ref in [version['source'],version.get('legend',{}),version.get('state') or {},*version.get('source_bindings',[])]:
-                    if ref.get('path') and ref.get('sha256') and (ref['path'], ref['sha256']) not in excluded:
-                        refs.setdefault((ref['path'], ref['sha256']), ref)
-            for item in refs.values():
+            refs, groups = _source_index(json.loads(p.read_bytes()), data['versions'], excluded, source_summary)
+            for key, item in refs.items():
+                if source_summary is not None:
+                    source_summary[groups[key]]['checked'] += 1
                 try:
                     p=resolve_artifact(item['path'],expected_sha256=item['sha256'])
                     if 'bytes' in item and p.stat().st_size!=item['bytes']:
                         raise ValueError('Source size mismatch')
                 except (ValueError, FileNotFoundError) as error:
+                    if source_summary is not None:
+                        source_summary[groups[key]]['failed'] += 1
                     issues.append('Browser source advanced: '+item['path']+'; '+str(error))
     return issues
 
