@@ -72,7 +72,7 @@ Update the owning inventory or roster evidence and publish the revised workbook 
 | Show or change a figure | Use [paper-figures](../../.agents/skills/paper-figures/SKILL.md) and the [figure task routes](../paper/figures/shared/iteration-workflow.md#task-routes). Resolve scientific approval from the exact scoped selection and current artwork from the scoped presentation state. |
 | Save material to study, review or discuss later | Use the [panel's study and discussion folder](review-artifacts.md#panel-study-and-discussion-folders). Group related reading by topic, with a short index that links to the evidence and any active implementation plan. |
 | Save a substantial study or analysis comparison | Use [analysis-review-guide](../../.agents/skills/analysis-review-guide/SKILL.md) and the [study policy](review-artifacts.md). A quick explanation can stay in chat. |
-| Write or review manuscript text | Read the Paper checkout’s root `AGENTS.md`. Follow `main.tex` to the active section and bibliography. Use the evidence trail below for scientific statements. |
+| Write or review manuscript text, notes or decisions | Read the Manuscript checkout’s `AGENTS.md`. Find the [record for the subject](#one-record-per-subject) and follow the [claim and editing procedure](#carry-a-result-into-the-manuscript). |
 | Maintain the repository | Start with the [rules map](rules.md) and the [current folder roles](structure.md#routing-generated-outputs). For Archive and rollback reviews follow [maintenance retention](structure.md#maintenance-retention). Independent audits can run in parallel. Use one writer for shared route publication and the approved filesystem batch. Keep open implementation work in its owning plan and record progress in the implementation index. |
 
 Use both active skills when an investigation includes claims. Reuse verified evidence within the task. For a scientific inference or external precedent, name the relevant review and briefly explain why it helps. Apply the review directly when in scope. Suggest an optional follow-up only if it would change a decision. The critique and literature guides remain linked procedures outside skill discovery. A cosmetic edit alone needs neither. Personal communication preferences belong in the local profile. Defer manuscript automation until the author decides the relevant figures.
@@ -133,14 +133,12 @@ A suggestion does not start a separate review or authorize persistent changes. K
 
 When the author repeats a correction or a check misses a real problem, replay the failure and a known-good case. When authorized, change the owning instructions only if they miss the failure or reject the good case, then rerun both. For a broader rule, define success from the evidence and test an independent example that was not used to design the change. Report what we learned, what changed and what remains open.
 
-The four dormant
-drafts under Paper’s `Helpers/Agent_Prompts/` cover figure and claim tracing
-(`Figure_and_Claim_Auditor.md`), paper consistency (`Paper_Consistency_Rules.md`),
-scientific accuracy (`Scientific_Accuracy_Reviewer.md`), and scientific language
-(`Scientific_Language_Reviewer.md`). Before considering activation, reconcile
-their assumptions against current scoped evidence. Personal preferences live in
-the local Codex profile. The notebook file at the former personal skill path
-preserves historical study bindings.
+The four former reviewer prompts live in Manuscript Git history at
+`8ceb4d2:Helpers/Agent_Prompts/`. They assumed earlier panel roles. Use the
+[review evidence](../../records/scientific-evidence/audits/2026-12-13-workflow.md#manuscript-ai-review-checks)
+when considering changes to this procedure. Keep automatic drafting disabled.
+Personal preferences live in the local Codex profile. The notebook file at
+the former personal skill path preserves historical study bindings.
 
 ## Independent review at scientific milestones
 
@@ -166,10 +164,8 @@ Before adding a skill, test repeated cases against a single-agent baseline, incl
    Verify current scientific choices, artwork and execution against project records.
    A fresh chat can recover the work from those records.
 3. For analysis, use the [locked Python setup](storage.md#host-configuration-and-verification).
-   For the manuscript, use the computer’s LaTeX toolchain to build `main.tex`
-   from the Paper root with its bibliography. When `latexmk` is available,
-   `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex` is a draft
-   build check. Follow Paper’s release checks when building for release.
+   For LaTeX, follow the Manuscript checkout’s `AGENTS.md` for the active
+   inputs, build destination and release checks.
 4. On the working PC, open the [figure and analysis workspace](<F:/Analysis + Paper/START-HERE.html>). Use the [storage procedure](storage.md#host-configuration-and-verification) to verify each required input against its retained copy. Report unavailable historical material at its recorded path.
 
 ## Fresh-chat handoff
@@ -197,14 +193,30 @@ host is unavailable.
 
 Keep the old ChatGPT project as a reference. If its instructions, sources or
 active discussions contain material the paper still needs, carry forward only
-what is missing. Put approved decisions in the decisions record, open work in
-its owning plan, and substantial discussion checkpoints with their artifacts in the verified project home. Flag unresolved proposals for author judgment.
+what is missing. Route it by [subject](#one-record-per-subject) and keep substantial discussion checkpoints with their artifacts in the verified project home. Flag unresolved proposals for author judgment.
+
+## One record per subject
+
+Start from the question, whichever checkout the chat opened in. Read the relevant existing record before writing. A review or an idea can stay in chat. When a lasting update is in scope, update its owner once and link from the other repository only where the decision affects its work.
+
+| Subject | Where to read and maintain it |
+|---|---|
+| Scientific definitions, evidence and decisions | Start at the [Analysis paper index](../paper/README.md). Check [Methods](../paper/methods/README.md), [scoped decisions](../paper/decisions.md) and the [selected figure or panel](../paper/figures/README.md). Only record an approved decision for the scope the author chose. |
+| Open scientific question or analysis idea | Use the existing [figure record](../paper/figures/README.md), [cross-figure review](../paper/review.md) or [owning plan](../../Plans/README.md). Follow the [comparison log](#markdown-comparison-log) for substantive alternatives. |
+| Wording, narrative, references or editorial decisions | Follow the active inputs in [main.tex](../../../Manuscript/main.tex) and the [approved document list](../../../Manuscript/AGENTS.md#approved-documents). Keep proposed wording distinct from an author decision. The outline can explain intent but cannot establish a scientific result. |
+| Earlier notes and suggestions | Follow relevant source links in [Plans](../../Plans/README.md) and [Manuscript notes](../../../Manuscript/docs/notes.md#earlier-material). Leave HDD originals read-only. Cite a path and heading or passage when a note matters. Flag conflicts or unavailable sources. Historical suggestions carry no approval. |
+
+For example, if a Results paragraph raises a new statistical question, take the question to the relevant Analysis record. Once resolved, reference the exact selection or Analysis revision when updating the manuscript. Conversely, an author’s preferred wording agreed during analysis belongs in the manuscript’s editorial record. Keep the measure’s definition in Methods.
+
+Existing paths and manual drafts remain valid inputs for review. New conventions do not authorize a migration, cleanup or change to a selection. If the sibling checkout is unavailable, state what could not be checked and continue independent work without creating substitute records.
 
 ## Carry a result into the manuscript
 
 For a request such as “review the Figure 2 Results paragraph”, start with the active TeX input and identify the claim and panel. In Analysis, follow the [figure index](../paper/figures/README.md) to the selection for that exact scope. Check the comparator, units, cohort and estimate against the [Methods](../paper/methods/README.md) and saved result. Carry the matching legend and approval status with any artwork. Distinguish an exploratory estimate from a selected result in the prose.
 
-For a review, return the TeX location, evidence and finding. For a requested edit, change the relevant text in Paper, preserving manual edits. If evidence is missing or the repositories disagree, identify the precise gap. A manuscript request alone does not select a new analysis, freeze a figure or publish to Overleaf.
+For a review, return the TeX location, evidence and finding in chat. If the panel is stale or evidence is missing, identify the exact mismatch and leave the disputed claim unresolved. Do not silently substitute the newest draft. For a wording-only request, preserve the claim, caveats, units and citations. Flag any change of meaning for evidence review.
+
+For requested drafting, use one writer. Identify the section’s purpose, verify the relevant evidence and cited passages, edit just the requested text, then check the diff and affected references. Follow [independent review](#independent-review-at-scientific-milestones) for consequential claims. A writing request alone does not select a new analysis, freeze a figure or publish to Overleaf.
 
 ## What we adopted from Claude Science
 
