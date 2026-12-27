@@ -14,6 +14,69 @@ These drafts compare experimental assignment groups. The probe versions omit win
 | Three-assay cue probes · 7 Dec | Adds fixed 10sTrace, retaining its assay-specific controls and marking the expected US at the right boundary. Shared Trace control identities remain shared across assays. [Legend](<../../../../../Paper Figures/Workspace/Figures/figure-04/assembly/versions/three-assay-catches-20261207-b5a572a8/legend.md>) · [Producer manifest](<../../../../../Paper Figures/Workspace/Figures/figure-04/assembly/versions/three-assay-catches-20261207-b5a572a8/manifest.json>) |
 | Nine ten-trial blocks · 7 Dec | Group scheduled trials into nine ten-trial blocks, including catches in their scheduled blocks. During training, censor at the nominal assay US time, or earlier at a logged shock. Pool trials within fish first and retain contributor counts. [Legend](<../../../../../Paper Figures/Workspace/Figures/figure-04/assembly/versions/ten-trial-blocks-20261207-b5a572a8/legend.md>) · [Producer manifest](<../../../../../Paper Figures/Workspace/Figures/figure-04/assembly/versions/ten-trial-blocks-20261207-b5a572a8/manifest.json>) |
 
+### 27 December 2026 · Full-alignment sensitivity · main-pipeline-20261227-v01
+
+**Run for review.** [Five probes](<../../../../../Paper Figures/Workspace/Figures/figure-04/assembly/studies/main-pipeline-20261227-v01/response-dynamics.png>) · [Nine blocks](<../../../../../Paper Figures/Workspace/Figures/figure-04/assembly/studies/main-pipeline-20261227-v01/block-dynamics.png>) · [Matching legend](<../../../../../Paper Figures/Workspace/Figures/figure-04/assembly/studies/main-pipeline-20261227-v01/legend.md>) · [Figure manifest](<../../../../../Paper Figures/Workspace/Figures/figure-04/assembly/studies/main-pipeline-20261227-v01/manifest.json>) · [Numerical run and input hashes](<../../../../../Processed Data/paper-behavioral-reanalysis/figure4-main-pipeline-20261227-v01/manifest.json>) · [Membership audit](<../../../../../Processed Data/paper-behavioral-reanalysis/figure4-main-pipeline-20261227-v01/membership-audit.csv>)
+
+The [review producer](../../../../scripts/paper/figure_04/exports/review_profiles.py)
+checks the three December packages above against snapshot `b5a572a8`, their
+original manifests, current policy assessment, logs and recording receipts.
+The original descriptive roster has 273 acquisitions. It contains 271 ordinary
+runs with available alignment, including 18 retained 4 December cases with
+verified 5 December checks. The two remaining cases have partial alignment.
+The [mapped Delay receipt](<../../../../../Processed Data/paper-behavioral-reanalysis/nonstandard-observation-20261205-v1/cases/20221118_01/qc-receipt.json>)
+covers 20221118_01. The [routine runner](<../../../../../Processed Data/paper-behavioral-reanalysis/clock-partial-validation-20261205-20221122-03-v1/processed/Metadata/clock-partial-validation-20221122-03_candidate-grid700-runner_manifest.json>)
+for 20221122_03 holds cohort comparison and publication. Its movement and
+metric hashes match the [diagnostic projection](<../../../../../Processed Data/paper-behavioral-reanalysis/clock-review-20261205-20221122-03-v1/diagnostic-summary.json>).
+An independent check of the routine grid at the logged CS onsets reproduced
+all 3,760 valid, moving and positive counts and log medians, including missing
+values. This establishes agreement for these observations only.
+
+The sensitivity applies one recording-wide rule to all three assays. It sets
+aside both partial alignments without adjudicating either fish. Control and
+conditioned counts become 37 and 42 in Delay (previously 37 and 44), 82 and
+86 in fixed 3 s Trace, and 26 and 24 in fixed 10 s Trace. All 26 fixed 10 s
+controls recur in fixed 3 s. The 33 historical Excluded-folder flags have
+folder scope only. Partial reinforcement remains outside this comparison.
+This roster differs from Figure 2 by design. Whole-fish decisions remain open.
+
+| Scope | Numerical and graphical checks |
+|---|---|
+| Original two-assay probes | Reproduced 320 plotted rows. Checked all 12 SVG line paths against axis ticks and values. The third row is the percentage with defined intensity. The two-assay artwork uses its own earlier palette. |
+| A–C probes | Reproduced 480 original rows. Logged shocks remove 30, 77 and 28 control probes by assay, respectively, including repeated use of shared controls. No conditioned probe was removed. The largest absolute change in conditioned Delay mean intensity was 0.01352 log units at +7.5 s, from −0.17554 to −0.16202 (36 of 42 contributors). See [probes.csv](<../../../../../Processed Data/paper-behavioral-reanalysis/figure4-main-pipeline-20261227-v01/probes.csv>). |
+| A–C blocks | Reproduced all 4,320 original rows, including missing bins, contributor counts and logged US cutoffs. The largest absolute change in conditioned Delay mean intensity was 0.02258 log units in Pre at +15.5 s, from −0.02160 to +0.00098 (38 of 42). See [blocks.csv](<../../../../../Processed Data/paper-behavioral-reanalysis/figure4-main-pipeline-20261227-v01/blocks.csv>). |
+
+For both three-assay views the Trace rows reproduce the earlier estimates and
+bands. The new intervals also agree with an independent check using bootstrap
+multiplicities as fish weights in each draw. These pointwise intervals describe
+available observations. Overlap removes probes selectively in controls and
+intensity requires movement. Neither peak nor onset is established.
+
+Visual review covered both complete candidates and their predecessors. Replaying
+the saved values reproduced the original and revised PNGs pixel for pixel.
+All 9 probe axes and 81 block axes matched their lines, coverage, interval
+bounds and nominal guides. The [Figure 2 G–I reference](<../../../../../Paper Figures/Workspace/Figures/figure-02/frozen/figure-02-panels-g-h-i-event-windows-20261216-v01/freeze.json>)
+supplies the closest frozen colour roles. The shared profile retains one-second
+bins and stimulus guides for Figure 4. The 15-inch block sheet needs enlargement
+for reading. No clipping was apparent. Raster checks cannot certify embedded
+fonts or final print scale. Retain all three earlier packages as input evidence.
+
+**Older models remain historical.** For both six-panel pilots, scoped SVG and
+legend hashes matched. The trial medians reproduce fish movement and intensity.
+Saved fits and resamples reproduce the three pairwise contrasts and their
+pre-US maxima and times. The example fish occur in the individual prediction
+tables. Accepted refits were 399/399 for [Delay](<../../../../../Paper Figures/Workspace/Figures/figure-04/assembly/versions/figure4-delay-model-draft-20261022/analysis-summary.json>)
+and 397/399 for [fixed 3 s Trace](<../../../../../Paper Figures/Workspace/Figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/analysis-summary.json>).
+The November [full-window state](export-current-state.json) binds separate
+October refits with 399/399 and 398/399 accepted, respectively. Their observed
+means and counts agree with the saved fish bins. Visual inspection confirmed
+distinct group keys and expected US timing. These checks cover saved products,
+without a new fit or verification of every historical vector mark.
+The older half-second bout summaries and retrospective learner flags do not
+establish current lineage. A learner-stratified A–C requires a reviewed cohort,
+an approved Figure 3 representation and compatible half-second inputs. The
+condition-only candidates leave that decision open.
+
 ## Model pilots and saved presentation locks
 
 | Version | What was tried |

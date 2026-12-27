@@ -60,6 +60,12 @@ Worked fish examples, trial-level models and alternative behavioral measurements
 
 ## Version legends
 
+**27 December 2026 · Main Delay draft · verified for descriptive review.** [19 December artwork proof](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/main-pipeline-20261227-v01/figure-03-delay-expression-cs-us-20261219-v01.png>) · [Review legend](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/main-pipeline-20261227-v01/legend.md>) · [Evidence](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/main-pipeline-20261227-v01/manifest.json>)
+
+The [saved-product check](../../../../scripts/reviews/main_event_panels.py) reproduces the scores, scatter positions, epoch medians and example heatmaps in the 16 and 19 December presentations from the December event ledger and authenticated bins. Use exact trial medians or round-trip CSV parsing. The median example has two equally close candidates. ID order selects 20221116_09 over 20240625_03. The 19 December guide ticks leave the values unchanged. There is no separate fit or learner classification in these panels.
+
+The observational draft includes 20221118_01 and 20221122_03, with partial alignment outside the displayed cues. The latter's routine runner holds population use. As a sensitivity check only, setting both aside as in the [Figure 4 review](../figure-04/version-legends.md) leaves 40 defined Delay vigor scores and 42 movement scores. The median vigor score remains 0.13723 log units and the median movement score shifts from 1.960 to 1.738 percentage points. The outer quartile examples would change to 20240702_01 and 20221124_04. The saved draft roster and examples have not been changed. Retain all drafts pending individual review, cohort adjudication and Gate L.
+
 Use this section for Figure 3’s distinct analysis ideas and comparisons. Follow the [Markdown comparison log](../../../../docs/project-maintenance/analysis-and-paper.md#markdown-comparison-log) when adding dated entries.
 
 | Saved draft | Method and source |
