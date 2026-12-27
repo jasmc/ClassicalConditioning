@@ -4,6 +4,8 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+from classical_conditioning import figure_display
+from classical_conditioning.command_provenance import command_sources
 from classical_conditioning.external_artifacts import ResolutionSession, _read_json
 from classical_conditioning.figure_workspace import StaleFigureState, sha
 from classical_conditioning.figures.preview import write_preview, read_registry
@@ -11,6 +13,46 @@ from scripts.paper.shared.working_copy import display_target, begin
 
 
 class EfficiencyTests(unittest.TestCase):
+    def test_display_resolution_is_bound_to_the_command_and_editor(self):
+        from classical_conditioning.figures import presentation_edit
+        from scripts.paper.shared import working_copy
+
+        self.assertIs(display_target, figure_display.display_target)
+        self.assertEqual(working_copy.STATE, Path(__file__).resolve().parents[1]
+                         / 'docs/paper/figures/figure-01/current-state.json')
+        resolver = Path(figure_display.__file__).resolve()
+        self.assertIn(resolver, command_sources(working_copy.__file__))
+        editor_sources = command_sources(presentation_edit.__file__)
+        self.assertIn(resolver, editor_sources)
+        self.assertNotIn(Path(working_copy.__file__).resolve(), editor_sources)
+
+    def test_edit_resolves_science_but_requires_live_art_and_rechecks_state(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            state = root / 'state.json'
+            def reference(name):
+                return {'path': str(root / name), 'sha256': sha(name.encode())}
+
+            draft = {name: reference(name) for name in ('review', 'working_svg', 'legend')}
+            selection = reference('scientific-selection')
+            raw = json.dumps({'draft': draft, 'scientific_selection': {'records': [selection]}})
+            state.write_text(raw)
+            seen = []
+
+            def resolve(path, *, expected_sha256, repo, allow_historical=True):
+                name = Path(path).name
+                self.assertEqual(expected_sha256, reference(name)['sha256'])
+                seen.append((name, allow_historical))
+                if name == 'legend':
+                    state.write_text(raw + ' ')
+                return Path(path)
+
+            with patch.object(figure_display, 'resolve_artifact', side_effect=resolve):
+                with self.assertRaisesRegex(StaleFigureState, 'Current state advanced'):
+                    display_target(state, for_edit=True)
+            self.assertEqual(seen, [('scientific-selection', True), ('review', False),
+                                    ('working_svg', False), ('legend', False)])
+
     def test_scoped_freeze_uses_only_bound_artwork(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
@@ -27,7 +69,7 @@ class EfficiencyTests(unittest.TestCase):
                     'default_display_format': 'svg', 'frozen_display': scope,
                     'presentation_lock': {'status': 'locked', 'review': {'path': 'old review'}}}))
             select(ref)
-            with patch('scripts.paper.shared.working_copy.resolve_artifact', side_effect=lambda path, **_: Path(path)):
+            with patch.object(figure_display, 'resolve_artifact', side_effect=lambda path, **_: Path(path)):
                 view = display_target(state)
                 self.assertEqual(view['svg'], ref)
                 self.assertNotIn('legend', view)
@@ -56,7 +98,7 @@ class EfficiencyTests(unittest.TestCase):
                 p=Path(path)
                 self.assertEqual(sha(p.read_bytes()),expected_sha256)
                 return p
-            with patch('scripts.paper.shared.working_copy.resolve_artifact',side_effect=resolve):
+            with patch.object(figure_display, 'resolve_artifact', side_effect=resolve):
                 target=display_target(state);self.assertEqual(target['svg'],scope['working_svg'])
                 ticket=begin(root/'ticket.json',state)
                 self.assertNotIn('missing',ticket['starting_hashes'])
@@ -72,7 +114,7 @@ class EfficiencyTests(unittest.TestCase):
             state = root / 'state.json'
             state.write_text(json.dumps({'draft': {}, 'default_display': 'frozen_display',
                                          'default_display_format': 'svg-and-legend', 'frozen_display': scope}))
-            with patch('scripts.paper.shared.working_copy.resolve_artifact', side_effect=lambda path, **_: Path(path)):
+            with patch.object(figure_display, 'resolve_artifact', side_effect=lambda path, **_: Path(path)):
                 target = display_target(state)
                 self.assertEqual(target['svg'], scope['working_svg'])
                 self.assertEqual(target['legend'], scope['legend'])
@@ -103,7 +145,7 @@ class EfficiencyTests(unittest.TestCase):
                 self.assertEqual(sha(target.read_bytes()), expected_sha256)
                 return target
 
-            with patch('scripts.paper.shared.working_copy.resolve_artifact', side_effect=resolve):
+            with patch.object(figure_display, 'resolve_artifact', side_effect=resolve):
                 state.write_text(json.dumps(payload))
                 displayed = display_target(state)
                 self.assertEqual(displayed['svg'], locked['Figure-2.svg'])
@@ -157,7 +199,7 @@ class EfficiencyTests(unittest.TestCase):
             ticket=root/'ticket.json';ticket.write_text(json.dumps({'state_path':str(state),'starting_hashes':{str(p.resolve()):sha(p.read_bytes()) for p in paths}}))
             candidate=root/'new.md';candidate.write_text('New explanatory legend')
             target={'html':scope['review'],'svg':scope['working_svg'],'legend':scope['legend']}
-            with patch('scripts.paper.shared.working_copy.display_target',return_value=target):
+            with patch.object(figure_display, 'display_target', return_value=target):
                 result=publish_presentation(state,ticket,candidate_legend=candidate)
             self.assertFalse(result['scientific_reconstruction'])
             self.assertEqual(Path(scope['working_svg']['path']).read_bytes(),b'<svg xmlns="http://www.w3.org/2000/svg"/>')

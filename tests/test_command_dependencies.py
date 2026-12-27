@@ -281,13 +281,8 @@ load(name='scripts.real')
         analysis = 'src/classical_conditioning/analysis/'
         inference = analysis + 'inference/panel_g_'
         config = 'src/classical_conditioning/config/'
-        shared = 'scripts/paper/shared/'
-        edit = 'src/classical_conditioning/figures/presentation_edit'
         metrics = {analysis + n for n in ('trial_outcomes', 'temporal_profiles', 'metric_comparison')}
         allowed = {
-            shared + 'working_copy': {shared + 'build_legend_review'},
-            shared + 'build_legend_review': {edit},
-            edit: {shared + 'working_copy'},
             inference + 'followup_report': {inference + 'marginal', inference + 'run'},
             inference + 'hyperparameters': {inference + 'review_extensions'},
             inference + 'marginal': {inference + 'review_extensions'},
@@ -329,8 +324,7 @@ importlib.util.spec_from_file_location('b', ROOT / 'scripts/a/b.py')
         _, graph = inventory()
         reverse = {(p.as_posix(), q.as_posix()) for p, edges in graph.items()
                    for q in edges if p.parts[0] == 'src' and q.parts[0] == 'scripts'}
-        self.assertLessEqual(reverse, {('src/classical_conditioning/figures/presentation_edit.py',
-                                        'scripts/paper/shared/working_copy.py')})
+        self.assertEqual(reverse, set())
 
     def test_catalogue_includes_non_python_tools(self):
         body = (ROOT / 'scripts/README.md').read_text(encoding='utf-8')

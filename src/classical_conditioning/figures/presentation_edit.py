@@ -39,7 +39,7 @@ def verify_declared_changes(before, after, changes):
 
 def publish_presentation(state_path, baseline, *, candidate_svg=None, candidate_legend=None,
                          changes=(), visual_review=None, layout_evidence=None):
-    from scripts.paper.shared.working_copy import display_target
+    from classical_conditioning.figure_display import display_target
     from classical_conditioning.figures.layout_frames import assess
     path=Path(state_path).resolve();raw=path.read_bytes();state=json.loads(raw)
     ticket=json.loads(Path(baseline).read_bytes())
