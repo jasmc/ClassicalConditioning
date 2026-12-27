@@ -4,7 +4,7 @@ Use **Analysis + Paper** in the Codex desktop app on either computer.
 `ClassicalConditioning` owns analyses, scientific decisions and scoped figure
 selections. That checkout may be named `Analysis` on another computer.
 `Manuscript` owns manuscript text, bibliography and the LaTeX
-build. Each repository has its own branches and commits.
+build. Use `main` as the only branch in both repositories. Work and commit directly on `main`. Keep each repository’s commits separate. Create another branch only if the author explicitly requests it.
 
 ## Locate the workspace
 
@@ -179,12 +179,12 @@ When the author asks to start fresh or prepare a handoff after a long discussion
 ## Resume on the other computer
 
 For unfinished work, review the intended changes in each affected repository.
-When pushing work in progress, use task branches. Record the branch and pushed
+When a push is authorized, push `main` to `origin/main`. Record the pushed
 commit for each affected repo, the next concrete action, and any required
 JOAQUIM artifact or unresolved decision in the owning plan or review record.
 Where a manuscript change depends on an Analysis change, record the supporting
 Analysis commit or exact scientific selection. On the receiving computer, check
-for local edits before updating branches and resume from that record.
+for local edits and divergence before updating `main`. Resume from that record.
 
 To continue the same chat, use [Codex remote control](https://learn.chatgpt.com/docs/remote-connections#pick-up-work-from-another-device)
 when available and the original computer is online. The original host supplies
