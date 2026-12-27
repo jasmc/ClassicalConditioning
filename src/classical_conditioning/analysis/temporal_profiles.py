@@ -39,7 +39,7 @@ from classical_conditioning.analysis.movement_state import (
     SHARED_DETECTOR_ID,
     resolve_candidate_metric_source,
 )
-from classical_conditioning.config import get_trial_block_lookup
+from classical_conditioning.config.experiments import get_trial_block_lookup
 from classical_conditioning.config.trial_map import trial_map_sha256
 from classical_conditioning.preprocessing.candidate_metric_kernel import CANDIDATE_COLUMNS
 from classical_conditioning.preprocessing.bout_detector import RAW_DISTAL_SPEED_COLUMN, SELECTED_SPEED_COLUMN

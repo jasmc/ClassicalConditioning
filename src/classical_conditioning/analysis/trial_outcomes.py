@@ -47,8 +47,7 @@ from classical_conditioning.artifacts import (
     verify_completed_parquet_set,
     write_json_atomic,
 )
-from classical_conditioning.config import get_experiment_spec
-from classical_conditioning.config.experiments import resolve_condition
+from classical_conditioning.config.experiments import get_experiment_spec, resolve_condition
 from classical_conditioning.config.trial_map import trial_map_sha256, require_current_trial_map
 from classical_conditioning.exceptions import (
     ArtifactIntegrityError,
