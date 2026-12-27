@@ -17,6 +17,7 @@ Start at the Analysis root with `.venv/Scripts/python.exe -B`. For a tool's curr
 | Verify the checkout and planned destinations | [Location check](maintenance/check_work_locations.py), then [repository checks](check_repository_structure.py) |
 | Find an intake, metric or platform command | [Workflows](#workflows) and [trace successors](#scoped-trace-successors-and-retained-entry-points) |
 | Inspect evidence or a saved review | [Review commands](#reviews) and [library facade](review_library.py) |
+| Check the catalogue without publishing | [Navigation and source checks](../docs/paper/figures/review-library.md#check-the-catalogue-without-publishing) |
 | Change a panel or assembly | [Paper commands](#paper), [Figure 3 guide](#figure-3-command-map) and [lightweight operations](#lightweight-figure-operations) |
 | Locate an old entry point | [Compatibility](#compatibility), [scoped successors](#scoped-trace-successors-and-retained-entry-points) and [archived sources](#recovered-and-retired-sources) |
 

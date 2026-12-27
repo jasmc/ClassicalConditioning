@@ -449,6 +449,25 @@ def audit_navigation(catalogue, repo, outputs, archive):
     return dict(reports, issues=issues)
 
 
+def _navigation_summary(result):
+    """Keep the original units and order without repeating paths or diagnostics."""
+    sections = {}
+    for name, report in result.items():
+        if name == "issues":
+            continue
+        counts = {key: report[key] for key in ("entries", "links", "pages", "versions")
+                  if key in report}
+        if "checked" in report:
+            counts["verified"] = len(report["checked"])
+        if name == "viewers":
+            counts["references"] = dict(report["references"])
+        if name == "retired_archive":
+            counts.update(status=report["status"], **report["summary"])
+        sections[name] = dict(counts, issue_count=len(report["issues"]))
+    return dict(issue_count=len(result["issues"]), sections=sections,
+                details="Omit --summary for all navigation diagnostics.")
+
+
 def audit_sources(outputs):
     """Compare published version bindings and ledger entries without republishing."""
     from classical_conditioning.external_artifacts import ResolutionSession
@@ -465,7 +484,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["check", "build", "reconcile", "audit-navigation", "audit-sources"])
     parser.add_argument("--request", type=Path, help="Reviewed reconciliation request JSON")
-    parser.add_argument("--summary", action="store_true", help="show audit-sources counts only, keeping failure status")
+    parser.add_argument("--summary", action="store_true",
+                        help="show audit-navigation or audit-sources counts only, keeping failure status")
     parser.add_argument("--catalogue", type=Path, default=CATALOGUE)
     parser.add_argument("--output-root", type=Path, default=OUTPUTS)
     parser.add_argument("--archive-root", type=Path, default=ARCHIVE)
@@ -474,9 +494,9 @@ def main():
     parser.add_argument("--changed",type=Path,action="append",default=[])
     parser.add_argument("--scope",action="append",default=[])
     args = parser.parse_args()
+    if args.summary and args.command not in ("audit-navigation", "audit-sources"):
+        parser.error("--summary applies only to audit-navigation and audit-sources")
     if args.command != 'audit-sources':
-        if args.summary:
-            parser.error("--summary applies only to audit-sources")
         catalogue = json.loads(args.catalogue.read_text(encoding='utf-8'))
     if (args.command == 'reconcile') != bool(args.request):
         parser.error('reconcile requires --request, which applies only to reconcile')
@@ -505,7 +525,9 @@ def main():
         result = build(catalogue, args.output_root, args.archive_root)
     else:
         result = check(catalogue, ROOT, args.output_root, args.archive_root, external=args.external)
-    if args.summary:
+    if args.summary and args.command == "audit-navigation":
+        print(json.dumps(_navigation_summary(result), indent=2))
+    elif args.summary:
         groups = result['sources']
         print(json.dumps(dict(sources=groups, issue_count=result['issue_count'],
                               other_issues=result['issue_count'] - sum(g['failed'] for g in groups.values()),

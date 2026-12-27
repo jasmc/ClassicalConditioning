@@ -44,12 +44,46 @@ Historical originals and notebook identities remain protected. Browsing does not
 select science or artwork. The version inventory records hashes, source bindings,
 reading derivatives, documented gaps and unresolved coverage.
 
+## Figure 2 panel alternatives
+
+[G–I artwork, legend and shared study](figure-02/README.md#figure-2-gi-presentation) · [Group state](figure-02/panels-g-h-i/current-state.json)
+
+<a id="figure-2-g"></a>
+[G guide and alternatives](figure-02/panel-g/README.md) · [Viewer](<../../../../START-HERE.html#workspace-guide-figure-2-g>)
+
+<a id="figure-2-h"></a>
+[H sources and alternatives](figure-02/panel-h/README.md) · [Viewer](<../../../../START-HERE.html#workspace-guide-figure-2-h>)
+
+<a id="figure-2-i"></a>
+[I sources and alternatives](figure-02/panel-i/README.md) · [Viewer](<../../../../START-HERE.html#workspace-guide-figure-2-i>)
+
+## Other figure studies
+
+<a id="figure-3"></a>
+[Individual learning methods](<../../../../Paper Figures/Workspace/Shared Studies/studies/individual-learning-review.md>) · [Figure 3 guide and active drafts](figure-03/README.md)
+
+Open the [Delay learner-candidate comparison and all-fish viewer](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/delay-comparison-20261207-v2/study.html>) for the early-Test and training-corroborated fractions.
+
+Figure 3: [7 December Delay event-window draft](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/preview.html>),
+[5 December Delay draft](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html>)
+and [retained explanations and discussions](<../../../../START-HERE.html#workspace-guide-figure-3>).
+
+<a id="figure-4"></a>
+Figure 4: [discussion and approaches](<../../../../START-HERE.html#workspace-guide-figure-4>).
+
 ## Check the catalogue without publishing
 
-From Analysis, use the [project interpreter](../../project-maintenance/analysis-and-paper.md#set-up-either-computer)
-to run `scripts/review_library.py audit-sources --summary`. Omit `--summary`
-for every diagnostic and declared gap. Both modes fail if the check finds issues.
-The comparison uses exact path and SHA-256 pairs from the published package.
+From Analysis, use the [project interpreter](../../project-maintenance/analysis-and-paper.md#set-up-either-computer).
+
+| Question | Read-only command |
+|---|---|
+| Can readers reach the studies, indexes and viewer files? | `python -B scripts/review_library.py audit-navigation --summary` |
+| Which version sources and ledger entries still verify? | `python -B scripts/review_library.py audit-sources --summary` |
+
+Omit `--summary` for every diagnostic. Both formats return a failing exit
+status when issues remain. Navigation counts each section separately.
+A missing study can appear in both the catalogue and the Markdown index.
+The source check compares exact path and SHA-256 pairs from the published package.
 
 | Group | Where the source is registered |
 |---|---|
@@ -102,28 +136,3 @@ Portability verification checks the existing retained package; it does not reque
 navigation refresh or artwork regeneration.
 
 Storage and revision ownership follow [the artifact policy](../../project-maintenance/review-artifacts.md).
-
-## Figure 2 panel alternatives
-
-[G–I artwork, legend and shared study](figure-02/README.md#figure-2-gi-presentation) · [Group state](figure-02/panels-g-h-i/current-state.json)
-
-<a id="figure-2-g"></a>
-[G guide and alternatives](figure-02/panel-g/README.md) · [Viewer](<../../../../START-HERE.html#workspace-guide-figure-2-g>)
-
-<a id="figure-2-h"></a>
-[H sources and alternatives](figure-02/panel-h/README.md) · [Viewer](<../../../../START-HERE.html#workspace-guide-figure-2-h>)
-
-<a id="figure-2-i"></a>
-[I sources and alternatives](figure-02/panel-i/README.md) · [Viewer](<../../../../START-HERE.html#workspace-guide-figure-2-i>)
-
-## Other figure studies
-
-<a id="figure-3"></a>
-Open the [Delay learner-candidate comparison and all-fish viewer](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/delay-comparison-20261207-v2/study.html>) for the early-Test and training-corroborated fractions.
-
-Figure 3: [7 December Delay event-window draft](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/versions/figure3-delay-expression-cs-us-20261207-v1/preview.html>),
-[5 December Delay draft](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/versions/figure3-delay-expression-20261205/preview.html>)
-and [retained explanations and discussions](<../../../../START-HERE.html#workspace-guide-figure-3>).
-
-<a id="figure-4"></a>
-Figure 4: [discussion and approaches](<../../../../START-HERE.html#workspace-guide-figure-4>).

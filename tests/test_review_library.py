@@ -1,4 +1,5 @@
 import importlib.util
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -91,6 +92,63 @@ class SharedStudyBindings(unittest.TestCase):
             issues = _inventory_issues(rows, ROOT, ROOT, ROOT)
         self.assertIn('<missing path>', issues[0])
         self.assertEqual(issues[1:], ['Inventoried browser source missing: absent.md'])
+
+
+class NavigationSummary(unittest.TestCase):
+    def run_audit(self, report, *options):
+        from scripts.reviews import library as implementation
+        args = ["review_library.py", "audit-navigation", *options]
+        with patch("sys.argv", args), patch("sys.stdout", new_callable=io.StringIO) as stdout, \
+                patch.object(Path, "read_text", return_value="{}"), \
+                patch.object(implementation, "audit_navigation", return_value=report) as audit:
+            if report["issues"]:
+                with self.assertRaises(SystemExit) as failure:
+                    implementation.main()
+                self.assertEqual(failure.exception.code, 1)
+            else:
+                implementation.main()
+            audit.assert_called_once()
+            return json.loads(stdout.getvalue())
+
+    def test_summary_preserves_counts_order_and_failure_without_paths(self):
+        report = {
+            "local": dict(entries=3, checked=[{"path": "private"}], issues=[]),
+            "studies": dict(checked=[], issues=["private study"]),
+            "targets": dict(entries=3, checked=[{}, {}], issues=["private route"]),
+            "README.md": dict(links=3, issues=[]),
+            "REVIEW-LIBRARY.md": dict(links=1, issues=[]),
+            "retired_archive": dict(status="partial", summary=dict(unresolved_aliases=2), issues=[]),
+            "viewers": dict(pages=2, versions=4, references=dict(href=8), issues=["private viewer"]),
+            "issues": ["private study", "private route", "private viewer"],
+        }
+        short = self.run_audit(report, "--summary")
+        self.assertNotIn("private", json.dumps(short))
+        sections = short["sections"]
+        self.assertEqual(list(sections), list(report)[:-1])
+        self.assertEqual(short["issue_count"], 3)
+        self.assertEqual(sections["local"], dict(entries=3, verified=1, issue_count=0))
+        self.assertEqual(sections["studies"], dict(verified=0, issue_count=1))
+        self.assertEqual(sections["targets"], dict(entries=3, verified=2, issue_count=1))
+        self.assertEqual(sections["README.md"]["links"], 3)
+        self.assertEqual(sections["retired_archive"], dict(status="partial", unresolved_aliases=2, issue_count=0))
+        self.assertEqual(sections["viewers"], dict(pages=2, versions=4, references=dict(href=8), issue_count=1))
+        self.assertEqual(self.run_audit(report), report)
+
+    def test_empty_sections_and_inapplicable_archive_keep_success(self):
+        report = dict(studies=dict(checked=[], issues=[]),
+                      retired_archive=dict(status="not-applicable", summary={}, issues=[]), issues=[])
+        short = self.run_audit(report, "--summary")
+        self.assertEqual(short["issue_count"], 0)
+        self.assertEqual(short["sections"]["studies"]["verified"], 0)
+        self.assertEqual(short["sections"]["retired_archive"]["status"], "not-applicable")
+
+    def test_non_audit_commands_reject_summary_before_reading_catalogue(self):
+        for command in ("check", "build", "reconcile"):
+            with self.subTest(command=command), patch("sys.argv", ["review_library.py", command, "--summary"]), \
+                    patch("sys.stderr", new_callable=io.StringIO), \
+                    patch.object(Path, "read_text", side_effect=AssertionError), self.assertRaises(SystemExit) as failure:
+                library.main()
+            self.assertEqual(failure.exception.code, 2)
 
 
 class ReadingLibrary(unittest.TestCase):
