@@ -1,5 +1,6 @@
 """Include the verified PC figure guide when regenerating review pages."""
 import hashlib
+import html
 import json
 import re
 import os
@@ -8,6 +9,71 @@ from urllib.parse import quote, urljoin, urlsplit, urlunsplit
 from urllib.request import url2pathname
 
 OUTPUTS = Path("/Volumes/JOAQUIM/ClassicalConditioning Outputs")
+COMPACT = b'<!--compact-figure-navigation-->'
+
+
+def compact_navigation(outputs, numbers, topics, aliases, bind=None):
+    """Render the ordered master without copying the standalone recovery desk."""
+    guide_model(outputs, 0, bind)
+    viewers = []
+    for n in numbers:
+        path = quote(browser_path(outputs, f'figures/figure-{n:02}/INDEX.html'))
+        names = [f'figure-{n:02}-folders', *aliases.get(n, ())]
+        anchors = ''.join(f'<span id="{html.escape(name)}"></span>'
+                          for name in dict.fromkeys(names) if name != f'figure-{n}')
+        viewers.append(f'<div id="figure-{n}">{anchors}'
+                       f'<a href="{path}#current-panels">Figure {n}</a></div>')
+
+    # Keep alternative descriptions searchable even when two cards share a link.
+    results = {}
+    for number, href, title, status, description in topics:
+        scope = f'Figure {number}' if number else 'Shared'
+        label = f'{scope} · {title}'
+        terms = results.setdefault((href, label), {})
+        terms.update(dict.fromkeys((status, description)))
+    items = ''.join(
+        f'<li data-terms="{html.escape(" ".join(terms))}">'
+        f'<a href="{html.escape(href)}">{html.escape(label)}</a></li>'
+        for (href, label), terms in results.items()
+    )
+    return ("""<main><!--compact-figure-navigation--><!--figure-guide-->
+<style>
+#workspace-catalogue{margin:1.75rem 0;border-block:1px solid #cad8d5;padding:1.25rem 0}
+#workspace-catalogue nav{border:0;padding:0;gap:.65rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr))}
+#workspace-catalogue nav a{display:block;text-align:center;padding:.5rem;border:1px solid #a9c5c1;border-radius:.5rem;background:white;font-weight:600}
+#workspace-catalogue label{font-weight:600;display:block;margin-top:1rem}
+#workspace-catalogue input{box-sizing:border-box;width:100%;margin-top:.35rem;padding:.55rem .75rem;border-radius:.4rem;border:1px solid #8da7a3;font:inherit}
+#workspace-catalogue ul{padding-left:1.25rem}
+#workspace-catalogue h2{margin:0 0 .85rem}
+</style>
+<h2 id="desk">Figure viewers</h2>
+<nav id="current-panel-nav" aria-label="Figure viewers">""" + ''.join(viewers) + """</nav>
+<!--figure-guide-->
+<label id="shared-studies" for="workspace-guide-search">Find a study or panel</label>
+<input id="search" type="search" placeholder="Search by topic, figure or method" autocomplete="off">
+<div id="match-count" role="status"></div>
+<ul id="topic-results" hidden>""" + items + """</ul>
+<script>
+(() => {
+  const field = document.getElementById("search");
+  const list = document.getElementById("topic-results");
+  const count = document.getElementById("match-count");
+  function filterTopics() {
+    const query = field.value.trim().toLowerCase();
+    const words = query.match(/figure\\s+[1-4]\\b|\\S+/g) || [];
+    let matches = 0;
+    for (const row of list.children) {
+      const text = (row.textContent + ' ' + row.dataset.terms).toLowerCase();
+      row.hidden = !query || !words.every(word => text.includes(word.replace(/\\s+/g, ' ')));
+      if (!row.hidden) matches++;
+    }
+    list.hidden = !matches;
+    count.textContent = !query ? '' : matches ? matches + (matches === 1 ? ' result' : ' results') : 'No matches. Try another topic.';
+  }
+  field.addEventListener('input', filterTopics);
+  filterTopics();
+})();
+</script></main>""").encode('utf-8')
 
 
 def merge_workspace_guide(master, workspace, master_path, workspace_path):
@@ -86,6 +152,8 @@ def publish_landing(outputs, generated, previous):
         return generated
     if previous is None:
         raise ValueError('The master landing page disappeared during publication')
+    if COMPACT in previous and COMPACT not in generated:
+        raise ValueError('Use the ordered publisher for the compact figure navigation')
     return merge_workspace_guide(previous, generated, target, outputs / 'START-HERE.html')
 
 
@@ -97,6 +165,13 @@ def refresh_landing(outputs, raw, bind):
         from scripts.reviews.panel_defaults import home_panel_links
         return guide(outputs, 0, home_panel_links(raw), bind)
     marker = b'<!--figure-guide-->'
+    if COMPACT in raw:
+        if raw.count(COMPACT) != 1 or raw.count(marker) != 2:
+            raise ValueError('Invalid compact figure navigation markers')
+        # Pages-only refreshes do not change the reading catalogue. Authenticate
+        # its legend inputs without injecting the superseded instructions.
+        guide_model(outputs, 0, bind)
+        return raw
     fragment = guide(outputs, 0, b'<main></main>', bind)
     if marker not in fragment:
         return raw
@@ -108,11 +183,11 @@ def refresh_landing(outputs, raw, bind):
     return before + marker + snippet + marker + after
 
 
-def guide(outputs, number, raw, bind=None):
+def guide_model(outputs, number, bind=None):
     root = Path(outputs)
     path = root/browser_path(root,'review-library') / f'guide-{number:02}.json'
     if not path.exists():
-        return raw
+        return None
     data = path.read_bytes()
     model = json.loads(data)
     if model['figure'] != number:
@@ -128,6 +203,13 @@ def guide(outputs, number, raw, bind=None):
         guards[str(target)] = actual
     if bind:
         bind(guards)
+    return model
+
+
+def guide(outputs, number, raw, bind=None):
+    model = guide_model(outputs, number, bind)
+    if model is None:
+        return raw
     page = insert(raw, model['html'])
     if model.get('retired_packages'):
         page = retire_versions(page, model['retired_packages'])

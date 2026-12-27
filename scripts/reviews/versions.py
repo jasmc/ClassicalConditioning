@@ -757,7 +757,7 @@ def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=(),
     panel_html = panel_defaults(number, repo, url, bind) if repo is not None else ''
     browse_open = '' if panel_html else ' open'
     content=f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{page_title} · versions and panels</title><style>{BROWSER_CSS}</style>
-<main><nav><a href="{url(landing_path(outputs))}">All figures</a> · {nav}</nav><h1>{page_title}</h1>
+<main><nav><a href="{url(Path(os.path.normpath(landing_path(outputs))))}">All figures</a> · {nav}</nav><h1>{page_title}</h1>
 {panel_html}<details id="saved-versions"{browse_open}><summary>Browse saved versions and frozen artwork</summary>
 {frozen_navigation(number,catalogue['versions'],REPOSITORY,url)}
 <div class="controls"><div id="scopes" class="buttons" role="group" aria-label="Figure scope"></div><div id="families" class="buttons" role="group" aria-label="Version family"></div>

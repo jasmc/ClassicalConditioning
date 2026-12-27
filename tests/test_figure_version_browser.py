@@ -447,7 +447,14 @@ class FigureVersions(unittest.TestCase):
         page = master.read_bytes()
         self.assertIn(b'Project introduction', page)
         self.assertNotIn(b'Shared%20Studies/INDEX.html', page)
-        self.assertIn(b'versions.json', page)
+        self.assertNotIn(b'versions.json', page)
+        self.assertIn(b'<!--compact-figure-navigation-->', page)
+        self.assertIn(b'workspace-guide-topic-results" hidden', page)
+        self.assertIn(b'figure-01/INDEX.html#current-panels', page)
+        viewer = self.outputs / 'figures/figure-01/INDEX.html'
+        self.assertIn(b'href="../../../../START-HERE.html"', viewer.read_bytes())
+        self.assertNotIn(b'Shared inventory and recovery', page)
+        self.assertTrue((review / 'versions.json').is_file())
         self.assertTrue((self.outputs/'Shared Studies/INDEX.html').is_file())
         self.assertIn(b'reading/notes.md', page)
         self.assertEqual(publication['html_sha256'], sha(page))
@@ -457,6 +464,40 @@ class FigureVersions(unittest.TestCase):
         self.assertFalse((snapshot / 'ALL-REVIEWS.html').exists())
         self.assertFalse(list(snapshot.rglob('*.md.html')))
         self.assertEqual(verify_package(self.outputs, sources=False), [])
+
+    def test_compact_master_preserves_aliases_and_validates_guide_on_refresh(self):
+        from scripts.reviews.figure_shelf import compact_navigation, publish_landing, refresh_landing
+        master = self.outputs.parent / 'START-HERE.html'
+        outputs = master.parent / 'Paper Figures' / 'Workspace'
+        review = outputs / 'Review Library'
+        review.mkdir(parents=True)
+        legend = outputs / 'legend.md'
+        legend.write_text('reviewed')
+        (review / 'guide-00.json').write_text(json.dumps({
+            'figure': 0, 'html': 'obsolete guide', 'files': {'legend.md': sha(legend.read_bytes())},
+        }))
+        old = b'<body><!-- workspace-guide-start --><!-- workspace-guide-end --><a id="reading-old"></a></body>'
+        master.write_bytes(old)
+        topics = [(2, '#reading-old', 'G & H', 'Review', word) for word in ('early', 'late')]
+        nav = compact_navigation(outputs, [1, 2, 3, 4], topics, {2: ['figure-2-g']})
+        page = publish_landing(outputs, nav, old)
+        self.assertEqual(publish_landing(outputs, nav, page), page)
+        self.assertEqual(page.count(b'href="#reading-old"'), 1)
+        self.assertIn(b'G &amp; H', page)
+        self.assertIn(b'Review early late', page)
+        self.assertIn(b'id="workspace-guide-figure-2-g"', page)
+        self.assertIn(b'getElementById("workspace-guide-search")', page)
+        self.assertEqual(page.count(b'INDEX.html#current-panels'), 4)
+        self.assertNotIn(b'obsolete guide', page)
+        self.assertNotIn(b'<article', page)
+        guards = {}
+        self.assertEqual(refresh_landing(outputs, page, guards.update), page)
+        self.assertEqual(guards[str(legend.resolve())], sha(legend.read_bytes()))
+        with self.assertRaisesRegex(ValueError, 'ordered publisher'):
+            publish_landing(outputs, b'<body>legacy</body>', page)
+        legend.write_text('changed')
+        with self.assertRaisesRegex(ValueError, 'Changed file'):
+            refresh_landing(outputs, page, None)
 
     def test_manual_navigation_and_payload_edits_are_preserved(self):
         (self.scope/'a.html').write_text('<img src="data:image/png;base64,'+base64.b64encode(PNG).decode()+'">')

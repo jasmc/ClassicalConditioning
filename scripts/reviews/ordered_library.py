@@ -312,7 +312,7 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
     if report['issues']:raise ValueError('\n'.join(report['issues']))
     review=outputs/browser_path(outputs,'review-library');review.mkdir(exist_ok=True)
     control=review/'catalogue-publication.json';prior=json.loads(control.read_bytes()) if control.is_file() else {}
-    from scripts.reviews.figure_shelf import landing_path, publish_landing
+    from scripts.reviews.figure_shelf import compact_navigation, guide, landing_path, publish_landing
     landing=landing_path(outputs)
     consolidated=landing!=outputs/'START-HERE.html'
     for path,key in [(landing,'html_sha256'),(outputs/'REVIEW-LIBRARY.md','markdown_sha256')]:
@@ -342,6 +342,7 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
         roots={'repo':repo,'outputs':outputs,'archive':archive}
         snapshot_files={};reading={};cards=[];markdown=['# Figure and review library','',catalogue['purpose'],'']
         source_identities=[]
+        topics, aliases = [], defaultdict(list)
         # A generated navigation destination is an output, not its own source input.
         for group in groups:
             sections=[];markdown.extend(['## '+group['title'],''])
@@ -363,6 +364,8 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
                         href=browser_path(outputs,'review-library/@SNAPSHOT@/')+key
                     else:href=Path(os.path.relpath(target,outputs)).as_posix()
                 escaped=quote(href,safe='/._-@');title=html.escape(entry['title']);description=html.escape(entry['description'])
+                if consolidated:
+                    topics.append((group.get('figure'), escaped, entry['title'], entry['status'], entry['description']))
                 sections.append(f'<article data-search><span class="status">{html.escape(entry["status"])}</span><h3><a href="{escaped}">{title}</a></h3><p>{description}</p></article>')
                 markdown.append(f'- [{entry["title"]}]({escaped}) â€” {entry["status"]}')
             reading[group.get('figure')]=''.join(sections)
@@ -372,8 +375,10 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
                 import re
                 m=re.match(r'figure-0*(\d+)',old['id'])
                 if group.get('figure') is not None and m and int(m[1])==group['figure'] and old['id']!=group['id']:
+                    aliases[group['figure']].append(old['id'])
                     alias+='<span id="'+html.escape(old['id'])+'"></span>'
-            cards.append('<section id="'+group['id']+'">'+alias+'<h2>'+group['title']+'</h2>'+''.join(sections)+'</section>')
+            if not consolidated:
+                cards.append('<section id="'+group['id']+'">'+alias+'<h2>'+group['title']+'</h2>'+''.join(sections)+'</section>')
         numbers=[g['figure'] for g in groups if g.get('figure') is not None]
         # Pages have no snapshot link cycle: reading URLs use a stable generated
         # reading index, while immutable manifests bind every published output.
@@ -422,21 +427,18 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
             stage=temp/'snapshot';stage.mkdir()
             for name,raw in snapshot_files.items():p=stage/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
             os.replace(stage,snapshot)
-        navigation=' Â· '.join('<a href="#'+g['id']+'">'+g['title']+'</a>' for g in groups)
         if consolidated:
-            shared=('<section><h2>Shared inventory and recovery</h2><p><a href="'+relative+
-                    '/versions.json">File inventory, version coverage and exceptions</a></p><p>'+
-                    str(len(data['versions']))+' source-bound artwork views; '+
-                    str(len(data['issues']))+' recorded coverage exceptions.</p></section>')
+            home = compact_navigation(outputs, numbers, topics, aliases, panel_inputs.bind_hashes)
+            home = replace(home)
         else:
+            navigation=' · '.join('<a href="#'+g['id']+'">'+g['title']+'</a>' for g in groups)
             shared=('<section><h2>Shared inventory and recovery</h2><p><a href="'+relative+
                     '/ALL-REVIEWS.html">All retained files, source illustrations and recovery material</a> · <a href="'+
                     relative+'/versions.json">Version coverage and exceptions</a></p><p>'+
                     str(len(data['versions']))+' source-bound artwork views; '+
                     str(len(data['issues']))+' recorded coverage exceptions. Viewing does not select science.</p></section>')
-        home=page('Classical Conditioning â€” figures and versions','<h1>Classical Conditioning<br>Figures and versions</h1><p>'+html.escape(catalogue['purpose'])+'</p><nav>'+navigation+'</nav><label>Find a topic <input id="search" type="search"></label>'+''.join(cards)+shared+'<script>document.querySelector("input").oninput=e=>document.querySelectorAll("[data-search]").forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(e.target.value.toLowerCase()))</script>')
-        from scripts.reviews.figure_shelf import guide
-        home=guide(outputs, 0, home_panel_links(home), panel_inputs.bind_hashes)
+            home=page('Classical Conditioning — figures and versions','<h1>Classical Conditioning<br>Figures and versions</h1><p>'+html.escape(catalogue['purpose'])+'</p><nav>'+navigation+'</nav><label>Find a topic <input id="search" type="search"></label>'+''.join(cards)+shared+'<script>document.querySelector("input").oninput=e=>document.querySelectorAll("[data-search]").forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(e.target.value.toLowerCase()))</script>')
+            home=guide(outputs, 0, home_panel_links(home), panel_inputs.bind_hashes)
         generated=dict(viewer_pages);generated[review/'versions.json']=model
         generated[outputs/'REVIEW-LIBRARY.md']=('\n'.join(markdown)+'\n').encode()
         home=publish_landing(outputs,home,before_pages[landing])

@@ -9,6 +9,21 @@ from scripts.maintenance.stage_figure_library_cutover import save, sha, tree
 
 
 class LandingPageTest(unittest.TestCase):
+    def test_refresh_cannot_overwrite_integrated_homepage(self):
+        landing = cutover.pc_landing
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            page = home / 'START-HERE.html'
+            original = b'<!-- workspace-guide-start -->'
+            page.write_bytes(original)
+            args = ['landing', '--refresh', '--home', str(home), '--source', str(home)]
+            with patch('sys.argv', args), patch.object(landing, 'build') as build:
+                with self.assertRaises(SystemExit) as error:
+                    landing.main()
+                self.assertEqual(error.exception.code, 2)
+                build.assert_not_called()
+            self.assertEqual(page.read_bytes(), original)
+
     def test_studies_keep_catalogue_routes_without_a_homepage_section(self):
         landing = cutover.pc_landing
         with tempfile.TemporaryDirectory() as temporary:

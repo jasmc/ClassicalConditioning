@@ -1,8 +1,10 @@
 # Review library
 
-Open [the review library](<../../../../START-HERE.html#workspace-catalogue>)
-or its [Markdown index](<../../../../Paper Figures/Workspace/REVIEW-LIBRARY.md>).
-The **Current panels** links on the landing page open Figures 1–4. Each panel row
+Open [Figure viewers](<../../../../START-HERE.html#workspace-catalogue>) and
+choose a figure to go directly to its panels. Search by figure, study, topic
+or method to find saved material. Clear the query to hide the results.
+The [Markdown index](<../../../../Paper Figures/Workspace/REVIEW-LIBRARY.md>)
+also lists study sources. Each panel row in a figure viewer
 links the selected artwork and its matching legend, the accepted scientific
 record for that scope, and any mapped active comparison. A full assembly link
 means the panel is shown in that assembly. The table identifies proposed panels
@@ -10,7 +12,9 @@ with missing artwork and scopes awaiting scientific selection. Link directly to
 a row with an anchor such as `Figures/figure-02/INDEX.html#current-panel-g`.
 Open **Browse saved versions and frozen artwork** for earlier versions, saved
 families and their original identifiers. The legacy 59-fish Figure 4 family
-expands on demand. Shared discussions and file accounting follow the figures.
+expands on demand. Use the [version inventory](<../../../../Paper Figures/Workspace/Review Library/versions.json>)
+for source and coverage records. The [plain-text legends](<../../../../Paper Figures/Workspace/Figures/Draft Review/>)
+are retained separately. The inventory includes historical material.
 
 Use **Frozen panels** for an accepted panel, and the working families for
 the selected drafts. Use the retained-version filter to revisit saved alternatives.
@@ -30,7 +34,10 @@ reading derivatives, documented gaps and unresolved coverage.
 Use the [project interpreter](../../project-maintenance/analysis-and-paper.md#set-up-either-computer) to run `scripts/review_library.py check --external` against the current project layout. Record unresolved historical sources as unavailable.
 After changing only the viewer layout or navigation, use
 `scripts/review_library.py build --pages-only` to refresh it from the
-authenticated version catalogue.
+authenticated version catalogue. This preserves the compact topic index and
+checks the landing guide and its legend bindings. Use the ordered build for
+changes to the studies listed in search. The older PC landing generator
+cannot replace a homepage managed by this publisher.
 `build` discovers retained artwork and embedded HTML/archive views, authenticates
 scoped state, and publishes the figure pages, inventory and reading snapshot under
 publication guards. It preserves existing source guides and artwork. Generated

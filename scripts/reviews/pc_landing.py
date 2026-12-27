@@ -219,12 +219,17 @@ def main():
     if args.publish and args.refresh:
         parser.error('Choose either --publish or --refresh')
     if args.refresh:
+        destination = args.home / 'START-HERE.html'
+        original = destination.read_bytes()
+        if b'<!-- workspace-guide-start -->' in original:
+            parser.error('Use the review library publisher to refresh the integrated homepage')
         page, routes, source_catalogue, freshness_guard = build(args.home, args.source)
         reader = pc_catalogue(source_catalogue, routes)
-        destination = args.home / 'START-HERE.html'
         target_catalogue = relocated_external_directory(args.home / 'Maintenance/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html')
         pairs = [(target_catalogue, reader), (destination, page)]
         originals = [(target, target.read_bytes(), new) for target, new in pairs]
+        if originals[-1][1] != original:
+            raise ValueError('Homepage changed during refresh')
         base = relocated_external_directory(args.home / 'Maintenance/repository-history/2026-12-06-pc-working-storage')
         backup = Path(tempfile.mkdtemp(prefix='reader-refresh-originals-', dir=base))
         receipt = []
