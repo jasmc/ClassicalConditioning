@@ -92,11 +92,10 @@ def receipt_path(path, recorded_id):
     return resolve_artifact(path, allow_historical=False)
 
 
-def report(ledger, chat, catalogue):
-    result = {'chat': chat, 'catalogue': str(catalogue), 'items': []}
-    if not ledger.is_file():
-        return result
-    with closing(sqlite3.connect(ledger.as_uri() + '?mode=ro', uri=True)) as db:
+def receipt_rows(ledger, chat, *, immutable=False):
+    """Fetch attribution and shared writers without resolving any artifact paths."""
+    uri = ledger.as_uri() + '?mode=ro' + ('&immutable=1' if immutable else '')
+    with closing(sqlite3.connect(uri, uri=True)) as db:
         db.row_factory = sqlite3.Row
         has_file_ids = db.execute(
             "SELECT 1 FROM sqlite_master WHERE type='table' AND name='receipt_file_ids'").fetchone()
@@ -120,6 +119,14 @@ def report(ledger, chat, catalogue):
             row['other_writing_chats'] = [r[0] for r in db.execute(
                 "SELECT DISTINCT chat FROM receipts WHERE host=? AND path=? AND chat<>? AND operation<>'observed'",
                 (row['host'], row['path'], chat))]
+    return rows
+
+
+def report(ledger, chat, catalogue):
+    result = {'chat': chat, 'catalogue': str(catalogue), 'items': []}
+    if not ledger.is_file():
+        return result
+    rows = receipt_rows(ledger, chat)
     catalog_db = sqlite3.connect(catalogue.as_uri() + '?mode=ro', uri=True) if catalogue.is_file() else None
     try:
         roots = [r[0] for r in catalog_db.execute('SELECT DISTINCT root FROM directories')] if catalog_db else []
@@ -156,7 +163,10 @@ def main():
     commands = parser.add_subparsers(dest='command', required=True)
     capture = commands.add_parser('record')
     show = commands.add_parser('report')
-    for command in (capture, show):
+    review = commands.add_parser('closeout', help='Read-only pre-archive review without external resolution')
+    review.add_argument('--json', action='store_true', help='Include individual paths and evidence')
+    review.add_argument('--hash-mib', type=int, default=64, help='Maximum MiB to hash per file')
+    for command in (capture, show, review):
         command.add_argument('--chat', default=os.environ.get('CODEX_THREAD_ID'))
     capture.add_argument('--operation', choices=('created', 'modified', 'observed'), required=True)
     capture.add_argument('--evidence', required=True)
@@ -166,6 +176,13 @@ def main():
     args = parser.parse_args()
     if not args.chat or not args.chat.strip():
         parser.error('Supply --chat when CODEX_THREAD_ID is unavailable')
+    if args.command == 'closeout':
+        if args.hash_mib < 1:
+            parser.error('--hash-mib must be positive')
+        # Bypass historical resolution and writer checks even when the ledger is absent.
+        from closeout import run
+        run(REPO, args, receipt_rows)
+        return
     maintenance = relocated_external_directory(LOGICAL_HOME + 'Maintenance', for_write=on_working_pc())
     if not maintenance.is_dir():
         parser.error('The project Maintenance directory is unavailable')

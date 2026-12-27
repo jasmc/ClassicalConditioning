@@ -1,11 +1,36 @@
 ---
 name: chat-artifact-review
-description: Record outputs generated in an Analysis + Paper chat and review which drafts, data products and scratch files to keep, archive or propose for deletion. Use at project artifact generation, chat handoff, or an author-requested cleanup review.
+description: Record Analysis + Paper outputs and review a specific chat before archiving. Use for handoffs, "what did this chat create?", misplaced code, data, figures or clutter, and cleanup recommendations.
 ---
 
 # Chat artifact review
 
 Use the project interpreter from the Analysis root. The helper is `.agents/skills/chat-artifact-review/scripts/receipts.py`. It records compact receipts in one SQLite ledger under the active project home (F: on the author's PC), at `Analysis + Paper/Paper Figures/Recovery/Maintenance Records/chat-artifact-review/`. On an unavailable mount, list the unrecorded outputs in the chat or handoff. Never fabricate a replacement mount.
+
+## Review a chat before archiving
+
+Start read-only from Analysis. Use the current chat or add `--chat ID` for another chat. The compact view is a first pass. Use the same command with `--json` to inspect exact members, evidence, Git state, unresolved paths and digest groups.
+
+```text
+.venv/Scripts/python.exe -B -X utf8 .agents/skills/chat-artifact-review/scripts/receipts.py closeout
+```
+
+On the author's PC this checks the enrolled F: home without the historical resolver. It reads the idle ledger, checks direct writes, expands receipt manifests and discovers matching `chat` fields in `Paper Figures/Recovery/Maintenance Records/repository-history/*/manifest.json`. Local receipts are self-reported. Check them against successful actions. Their presence does not repair the ledger. The helper also lists unassigned siblings in those folders and current Analysis Git changes. A member can be a retained input. A path match does not establish who made the current edit.
+
+The default per-file hash limit is 64 MiB. Increase `--hash-mib` only for permitted, relevant files. Report skipped checks. Do not follow excluded paths. If the author forbids access to a disk, skip any resolver, catalogue scan, location check, receipt writer or test that could probe it, even for metadata. Use permitted local evidence and mark gaps.
+
+Reconcile successful chat writes, child jobs, commits, ignored outputs in known destinations and off-repository work with the report. Check earlier receipts and later removal records before calling an absent file lost. Check retries against the actual successful command and retained inputs. Do not reconstruct retired analyses to satisfy obsolete readers when the author accepted loss of replay. Use the experiment and pipeline names in the current plan. Keep unrelated work separate.
+
+Give a short handoff with these headings, grouping large inventories by purpose and linking exact evidence. Say which areas were unchecked.
+
+1. **Completed work** — outcomes and evidence, separating attempted work from successful writes.
+2. **Permanent deliverables** — what to keep, where it belongs and who uses it.
+3. **Code** — committed, staged, modified, untracked and ignored work. Separate other writers and uncertain attribution.
+4. **Data and figures** — runs, panels, studies, galleries and shared inputs. Protect raw data everywhere, latest runs, frozen and current figures.
+5. **Misplaced artifacts** — compare with [output routing](../../../docs/project-maintenance/structure.md#routing-generated-outputs). Give the intended destination and affected links before proposing a move.
+6. **Possible clutter** — distinguish caches, helper retries, duplicate bytes and deliberate copies. Give a keep, hold, move or proposed deletion recommendation, evidence, size, dependencies and loss. Hash matches alone give no authority.
+7. **Outstanding work** — conflicts, missing evidence, pending jobs and decisions with an owner or next check.
+8. **Chat readiness** — ready, ready after cleanup, or blocked. Explain the reason. The helper cannot certify completeness. An optional cleanup can remain open if its handoff is durable. Readiness never authorizes chat archiving or file changes.
 
 ## Record as work happens
 
@@ -16,7 +41,9 @@ python .agents/skills/chat-artifact-review/scripts/receipts.py record --operatio
 python .agents/skills/chat-artifact-review/scripts/receipts.py report
 ```
 
-The current chat ID defaults from `CODEX_THREAD_ID`. Supply `--chat ID` after the subcommand when reviewing a named earlier chat. Use `--operation modified` for pre-existing files and `--before-sha256` for a known starting identity. Use `observed` for possible associations. Capture direct outputs at creation, then reconcile at handoff with the chat's successful writes, producer manifests (including their members), child jobs, Git states and external destinations. Record completed background publications under their initiating run when evidence supports attribution. A write receipt records authorship evidence and observed bytes. It grants no cleanup authority.
+The current chat ID defaults from `CODEX_THREAD_ID`. Use `--operation modified` for pre-existing files and `--before-sha256` for a known starting identity. Use `observed` for possible associations. Record completed background publications under their initiating run when evidence supports attribution. A write receipt records authorship evidence and observed bytes. It grants no cleanup authority.
+
+Keep temporary plotting caches and retries outside durable bundles from the start. Never silently omit existing members. When a ledger write is unsafe and the approved maintenance destination is available, use one local `manifest.json` in the task's repository-history folder. Include `chat`, time, operation, group, evidence, reason for deferral and `files` mapping absolute project paths to SHA-256. Verify on readback. Do not overwrite an existing receipt. The helper also accepts plain digest maps and lists of path and SHA-256 pairs under `members`, `files` or `outputs`. Use manifest-relative names or project-root paths. Check custom producer formats separately.
 
 In the report, `analysis_head` (legacy field `head`) identifies the checkout running the helper. Record the producing repository and revision in the evidence when they differ. `other_writing_chats` lists recorded writers at the same host and path. `possible_alias_writers` finds other recorded paths with the same host, device and file ID. A reused file ID can also match. Older receipts lack file IDs, and another host can name the same storage differently. Check manifests, shared paths and hard links before acting on a writer list.
 
@@ -36,8 +63,8 @@ For physical cleanup, report the gallery, Analysis, Processed Data and Paper Fig
 For Paper Figures, include [dynamic viewer checks](../../../docs/project-maintenance/storage.md#paper-figure-cleanup-checks) in the consumer review and repeat them after any authorized cleanup. Record unresolved targets and changes to selected versions.
 
 1. Read the [catalogue](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Maintenance%20Records/repository-history/2026-12-06-cross-drive-catalogue/pc-index.html>), scoped figure state and [storage procedure](../../../docs/project-maintenance/storage.md). Use the host’s project-home equivalent on Mac. A dated catalogue supplies history. Verify current paths and exact identities separately. D:\ and the physical paper raw-data HDD are permanently read-only, including aliases. Exclude both from archive, quarantine and deletion proposals.
-2. Run `report` for the specified chat. Compare each current digest, registered writers and catalogue membership. Check processing lineage against the [December decision](../../../docs/paper/decisions.md#valid-processed-data-for-current-analyses--6-december-2026). Expand manifests and original recovery plans, including code that reconstructs paths. Check references and holds, and identify unique manual edits, pending runs and independent recoverability. Older chats may have no receipts. Their tool results and publication manifests can still establish attribution. Dates, an untracked path, shared edits and filenames alone are insufficient. An empty ledger report means no recorded items. Report a clean chat only after checking the chat's actions.
+2. Supplement `closeout` with `report` when external resolution is permitted. Compare each current digest, registered writers and catalogue membership. Check processing lineage against the [December decision](../../../docs/paper/decisions.md#valid-processed-data-for-current-analyses--6-december-2026). Expand manifests and original recovery plans, including code that reconstructs paths. Check references and holds, and identify unique manual edits, pending runs and independent recoverability. Older chats may have no receipts. Their tool results and publication manifests can still establish attribution. Dates, an untracked path, shared edits and filenames alone are insufficient. An empty ledger report means no recorded items. Report a clean chat only after checking the chat's actions.
 3. Group by deliverable or major decision. Include item count, representative paths, logical bytes, verified recovery/consumer evidence, what is unresolved, proposed action and the consequence of keeping, archiving or deleting. Keep artwork, source data, code, environment, matched legend and sidecars linked. Show exact members before deletion. For unique or expensive products, verify independent recovery or replay. Leave live, held, changed or unattributed items pending.
 4. Ask interactively for one decision per major group. In plain language, say what the group contains, why it exists, what space or confusion the change removes, and anything the author would lose. Offer keep/defer choices. If the tradeoff is unclear, hold the files and explain the practical consequence before considering another question. Record the author's exact scope. A request to review, queue or check is review-only. Before any separately authorized disposition, recheck hashes, current consumers, jobs and holds, then follow the existing storage procedure. This skill has no mutation command for reviewed files.
 
-At chat closeout, inspect task-created clutter and give a concrete keep, archive, move or delete recommendation for outputs attributable to that chat. Start with one group and explain what would be lost. Do not create archives or review copies by default. Obtain author permission before destructive changes; protect scientific evidence, matched legends, frozen material and Figure 3 and 4 drafts. Ask only for an outstanding decision. If every output is required, say which dependencies justify keeping them. Keep repository-wide cleanup candidates in their own review. For fish-derived outputs, group by verified processing run and panel version, including mixed or unknown lineage.
+Do not create archives or review copies by default. Protect scientific evidence, matched legends, frozen material and Figure 3 and 4 drafts. Keep repository-wide cleanup candidates in their own review. For fish-derived outputs, group by verified processing run and panel version, including mixed or unknown lineage.
