@@ -118,8 +118,37 @@ def imports(tree, package, known, namespaces=()):
                 yield from local(target)
 
 
+def _script_constants(tree):
+    """Keep only simple module assignments with no competing binding in any scope."""
+    if not isinstance(tree, ast.Module):
+        return {}
+    candidates = {
+        stmt.targets[0].id: stmt
+        for stmt in tree.body
+        if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1
+        and isinstance(stmt.targets[0], ast.Name) and stmt.targets[0].id.isupper()
+    }
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and not isinstance(node.ctx, ast.Load):
+            if node.id in candidates and node is not candidates[node.id].targets[0]:
+                candidates.pop(node.id)
+        elif isinstance(node, ast.arg):
+            candidates.pop(node.arg, None)
+        elif isinstance(node, ast.alias):
+            if node.name == '*':
+                return {}
+            candidates.pop(node.asname or node.name.split('.')[0], None)
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef,
+                               ast.ExceptHandler, ast.MatchAs, ast.MatchStar)):
+            candidates.pop(node.name, None)
+        elif isinstance(node, ast.MatchMapping):
+            candidates.pop(node.rest, None)
+    return candidates
+
+
 def _python_commands(tree):
     """Yield module names or script paths from argv, including lists built before run()."""
+    constants = None
     for node in ast.walk(tree):
         if not isinstance(node, (ast.List, ast.Tuple)) or len(node.elts) < 2:
             continue
@@ -135,6 +164,13 @@ def _python_commands(tree):
         if (isinstance(target, ast.Call) and isinstance(target.func, ast.Name)
                 and target.func.id == 'str' and len(target.args) == 1 and not target.keywords):
             target = target.args[0]
+        if isinstance(target, ast.Name) and target.id.isupper():
+            if constants is None:
+                constants = _script_constants(tree)
+            assignment = constants.get(target.id)
+            if assignment is None or assignment.lineno >= target.lineno:
+                continue
+            target = assignment.value
         parts = []
         while isinstance(target, ast.BinOp) and isinstance(target.op, ast.Div):
             parts.append(target.right)
@@ -285,11 +321,41 @@ run([other.executable, 'scripts/foreign.py'])
         self.assertEqual(list(module_commands(tree)), ['scripts.module'])
         self.assertEqual(list(imports(tree, 'scripts', set())), [])
 
+    def test_module_script_constant_is_a_process_lead_only(self):
+        tree = ast.parse("""
+BUILDER = REPO_ROOT / 'scripts' / 'nested/build.py'
+def render():
+    subprocess.run([sys.executable, str(BUILDER), '--output', target])
+""")
+        self.assertEqual(list(_python_commands(tree)), [Path('scripts/nested/build.py')])
+        self.assertEqual(list(module_commands(tree)), [])
+        self.assertEqual(list(imports(tree, 'scripts', set())), [])
+
+    def test_ambiguous_and_computed_launchers_are_not_resolved(self):
+        declaration = "BUILDER = ROOT / 'scripts/build.py'\n"
+        launch = "run([sys.executable, str(BUILDER)])\n"
+        for source in (
+            launch + declaration,
+            declaration + "BUILDER = choose()\n" + launch,
+            declaration + "def render(BUILDER):\n    " + launch,
+            declaration + "from external import other as BUILDER\n" + launch,
+            declaration + "from external import *\n" + launch,
+            declaration + "for BUILDER in tools:\n    " + launch,
+            declaration + "match options:\n    case {'script': BUILDER}:\n        " + launch,
+            declaration + "del BUILDER\n" + launch,
+            "BUILDER = ROOT / 'scripts' / runtime_name\n" + launch,
+            "BUILDER = temp / 'scripts/build.py'\n" + launch,
+            "BUILDER = ROOT / 'scripts/../outside.py'\n" + launch,
+        ):
+            with self.subTest(source=source):
+                self.assertEqual(list(_python_commands(ast.parse(source))), [])
+
     def test_script_launchers_are_visible_without_import_edges(self):
         _, graph, commands = command_inventory()
         for caller, script in [
             ('test_figure_freeze.py', 'scripts/freeze_figure.py'),
             ('test_figure1_panel_b.py', 'scripts/paper/figure_01/panel_b/build_protocol.py'),
+            ('test_figure1_panel_c.py', 'scripts/paper/figure_01/panel_c/build_session.py'),
         ]:
             path = Path('tests') / caller
             self.assertIn(Path(script), commands[path])
