@@ -6,7 +6,7 @@
 [Figure 3 drafts and studies](figure-03/README.md) · [Figure 4 drafts](figure-04/README.md)
 
 Use the guide and its scoped state for the current choice. The
-[Figure 2 G–I group](figure-02/panels-g-h-i/current-state.json) has a separate
+[Figure 2 G–I group](figure-02/README.md#figure-2-gi-presentation) has a separate
 selection from [standalone G](figure-02/panel-g/exploratory/current-state.json).
 Keep all G/H/I and Figure 3 versions available. A saved viewer selection
 alone cannot establish which draft is current.
@@ -103,14 +103,20 @@ navigation refresh or artwork regeneration.
 
 Storage and revision ownership follow [the artifact policy](../../project-maintenance/review-artifacts.md).
 
+## Figure 2 panel alternatives
+
+[G–I artwork, legend and shared study](figure-02/README.md#figure-2-gi-presentation) · [Group state](figure-02/panels-g-h-i/current-state.json)
+
 <a id="figure-2-g"></a>
-Figure 2 G: [guide and alternatives](<../../../../START-HERE.html#workspace-guide-figure-2-g>).
+[G guide and alternatives](figure-02/panel-g/README.md) · [Viewer](<../../../../START-HERE.html#workspace-guide-figure-2-g>)
 
 <a id="figure-2-h"></a>
-Figure 2 H: [sources and alternatives](<../../../../START-HERE.html#workspace-guide-figure-2-h>).
+[H sources and alternatives](figure-02/panel-h/README.md) · [Viewer](<../../../../START-HERE.html#workspace-guide-figure-2-h>)
 
 <a id="figure-2-i"></a>
-Figure 2 I: [sources and alternatives](<../../../../START-HERE.html#workspace-guide-figure-2-i>).
+[I sources and alternatives](figure-02/panel-i/README.md) · [Viewer](<../../../../START-HERE.html#workspace-guide-figure-2-i>)
+
+## Other figure studies
 
 <a id="figure-3"></a>
 Open the [Delay learner-candidate comparison and all-fish viewer](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/delay-comparison-20261207-v2/study.html>) for the early-Test and training-corroborated fractions.

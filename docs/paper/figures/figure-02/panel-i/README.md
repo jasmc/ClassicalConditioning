@@ -1,9 +1,9 @@
 # Figure 2 I: review approaches
 
-Use the [review library](../../review-library.md#figure-2-i) for direct HTML,
-Markdown and diagnostic links. I remains unfrozen. The current working
-assembly contains the fixed-10sTrace scientific draft, reconciled with its exact
-PC state/caption/evidence on 25 October; the earlier assembly called it pending.
+Use the [16 December G–I artwork, legend and shared study](../README.md#figure-2-gi-presentation)
+for the frozen group presentation. The I analysis remains a draft.
+The [review library](../../review-library.md#figure-2-i) also links saved alternatives.
+The 25 October reconciliation covered the fixed-10sTrace draft.
 
 The [selected working-draft methods](../current-methods.md) record its current
 outcome, common roster, model families and source-bound statistical audit.
@@ -12,7 +12,7 @@ outcome, common roster, model families and source-bound statistical audit.
 |---|---|
 | 20 October C/F/I assembly | I's observed log-difference trajectory, model annotations, contributing-fish and all-inventory sensitivity evidence |
 | Aligned columns and narrower display range | Separate exploratory whole-figure presentation |
-| Median-pooling experiment | A distinct pooling/display alternative; do not substitute it silently for the selected G or Figure 3 outcome |
+| Median-pooling experiment | The original review is unavailable. The [historical publisher](../../../../project-maintenance/script-lifecycle.md#figure-2-review-dependencies) can change assembly state. Keep this alternative separate from the G and Figure 3 outcomes. |
 
 The folder name `final-spacing` identifies a saved layout iteration, not a
 scientific freeze. Fixed 10sTrace is distinct from increasing trace. The later

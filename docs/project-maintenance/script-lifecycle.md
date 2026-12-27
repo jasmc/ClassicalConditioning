@@ -153,6 +153,18 @@ normal entry points and the immutable element-specification link. The catalogue
 checker walks the full command tree. Guarded command snapshots include their
 local implementation dependency closure so extracted helpers remain hash-bound.
 
+## Figure 2 review dependencies
+
+Use the [G–I guide](../paper/figures/figure-02/README.md#figure-2-gi-presentation) for the frozen presentation.
+
+| Historical command | Current limit |
+|---|---|
+| [Median pooling](../../scripts/paper/figure_02/assembly/figure2_median_pooling.py) | The `i-pooling` review is unavailable. The script targets the former J drive and its publish operation writes the Figure 2 state. Do not run it to replace a missing reader. |
+| [G study guide](../../scripts/paper/figure_02/panel_g/build_study_guide.py) | The selected independent report lacks five required SVGs. Preserve the remaining guide sources and all G versions. |
+| [Figure 3 atlas preparation](../../scripts/paper/figure_03/supplement/build_atlas.py) | The [input verifier](../../src/classical_conditioning/analysis/review/individual_atlas.py) reads the same G report. Its `recording-inventory.json` is missing at that stage. This limits replay and leaves existing Figure 3 results and versions untouched. |
+
+The [Plan 20 dependency review](../../Plans/20_ANALYSIS_CODEBASE_CLEANUP.md#d5-strengthen-checks) records the exact inputs checked.
+
 ## New commands and safe successors
 
 Place new commands under their maintained operation/figure/panel scope. Keep

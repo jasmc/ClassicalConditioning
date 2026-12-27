@@ -63,6 +63,7 @@ def check(catalogue, repo=ROOT, outputs=OUTPUTS, archive=ARCHIVE, *, external=Fa
     issues, checked, ids = [], [], set()
     historical_gaps = []
     groups = set()
+    bindings = {}
     for group in catalogue["groups"]:
         if group["id"] in groups:
             issues.append("Duplicate group: " + group["id"])
@@ -78,20 +79,27 @@ def check(catalogue, repo=ROOT, outputs=OUTPUTS, archive=ARCHIVE, *, external=Fa
                     path = relocated_external_directory(path, repo=repo)
                 if storage != "repo" and not re.fullmatch(r"[0-9a-f]{64}", entry.get("sha256", "")):
                     raise ValueError("External review needs its exact observed hash")
+                # Multiple panel IDs may share one study. Check every declared
+                # identity even when the external drive is offline.
+                if entry.get("sha256") and entry.get("kind") != "generated_navigation":
+                    expected, owner = bindings.setdefault(
+                        (storage, entry["path"]), (entry["sha256"], entry["id"]))
+                    if expected != entry["sha256"]:
+                        issues.append(f"{entry['id']}: conflicting reading hash with {owner}: {entry['path']}")
                 if storage == "repo" or external:
                     if not path.is_file():
                         raise ValueError("Missing reading target: " + str(path))
-                    raw = path.read_bytes()
+                    observed = digest(path.read_bytes())
                     if entry.get('kind') == 'generated_navigation':
                         publication = outputs/browser_path(outputs,'review-library/catalogue-publication.json')
                         saved = json.loads(publication.read_bytes()) if publication.is_file() else {}
                         expected = next((r['sha256'] for r in saved.get('generated_pages', [])
                                          if Path(r['path']) == path.relative_to(outputs)), entry.get('sha256'))
-                        if digest(raw) != expected:
+                        if observed != expected:
                             raise ValueError('Generated reading target has unrecorded edits: ' + str(path))
-                    elif entry.get("sha256") and digest(raw) != entry["sha256"]:
+                    elif entry.get("sha256") and observed != entry["sha256"]:
                         raise ValueError("Reading target changed: " + str(path))
-                    checked.append({"id": entry["id"], "path": str(path), "sha256": digest(raw)})
+                    checked.append({"id": entry["id"], "path": str(path), "sha256": observed})
             except (KeyError, ValueError, OSError) as error:
                 issues.append(entry["id"] + ": " + str(error))
     if external and catalogue.get('version_browser') == 1:

@@ -13,6 +13,34 @@ library = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(library)
 
 
+class SharedStudyBindings(unittest.TestCase):
+    def setUp(self):
+        self.entries = [dict(id=panel, storage='archive', path='study.md', sha256='a' * 64)
+                        for panel in 'ghi']
+        self.catalogue = dict(groups=[dict(id=e['id'], entries=[e]) for e in self.entries])
+
+    def test_three_panel_roles_can_share_one_study(self):
+        result = library.check(self.catalogue, archive=ROOT)
+        self.assertEqual(result['issues'], [])
+        self.assertEqual(result['entries'], 3)
+
+    def test_conflict_detected_even_offline(self):
+        self.entries[-1]['sha256'] = 'b' * 64
+        result = library.check(self.catalogue, archive=ROOT)
+        self.assertEqual(result['issues'], ['i: conflicting reading hash with g: study.md'])
+
+    def test_storage_and_generated_page_identities_are_separate(self):
+        self.entries[1].update(storage='outputs', sha256='c' * 64)
+        self.entries[2].update(kind='generated_navigation', sha256='d' * 64)
+        result = library.check(self.catalogue, archive=ROOT, outputs=ROOT)
+        self.assertEqual(result['issues'], [])
+
+    def test_each_role_still_reports_a_missing_file(self):
+        with patch.object(Path, 'is_file', return_value=False):
+            result = library.check(self.catalogue, archive=ROOT, outputs=ROOT, external=True)
+        self.assertEqual([msg.split(':')[0] for msg in result['issues']], list('ghi'))
+
+
 class ReadingLibrary(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

@@ -3,6 +3,7 @@
 The 16 December Figure 2 presentation revision freezes linked groups A–C, D–F and G–I and the full assembly. It preserves the 7 December observational analysis and caption. The scoped state links the freeze manifests and the historical panel selections.
 
 - [G methods and original artwork](<../../../../../Paper Figures/Workspace/Figures/figure-02/panel-g/studies/december-version-review/study.html>)
+- [G–I artwork, legend and shared study](#figure-2-gi-presentation)
 - [Review concerns](review.md)
 
 - [Assembly instructions](assembly.md)
@@ -32,6 +33,15 @@ The [panels d e definition](panels-d-e/README.md#frozen-scientific-definition) o
 The [panel g definition](panel-g/README.md#frozen-scientific-definition) owns the exact accepted outcome, inference and limitations.
 
 ## Figure 2 G–I presentation
+
+[Frozen artwork](<../../../../../Paper Figures/Workspace/Figures/figure-02/frozen/figure-02-panels-g-h-i-event-windows-20261216-v01/figure-02-panels-g-h-i-event-windows-20261216-v01.svg>) ·
+[Matching legend](<../../../../../Paper Figures/Workspace/Figures/figure-02/frozen/figure-02-panels-g-h-i-event-windows-20261216-v01/figure-02-panels-g-h-i-event-windows-20261216-v01-legend.md>) ·
+[Shared statistical study](statistical-audit.md)
+
+For alternatives, open [G](panel-g/README.md), [H](panel-h/README.md) or
+[I](panel-i/README.md). All three panels refer to the same statistical study.
+See the [replay limits](../../../project-maintenance/script-lifecycle.md#figure-2-review-dependencies)
+before using the old G guide builder or median-pooling publisher.
 
 The [G–I state](panels-g-h-i/current-state.json) selects the 16 December
 presentation and matching legend. The [assembly record](current-state.json)
