@@ -52,6 +52,8 @@ The [v09 caption and placement](../../../../../Manuscript/variants/delay-trace/s
 
 ### Figure 1 supplements in both drafts
 
+**S4 cohort review · 29 December.** [Updated CS and US views with legend](<../../../../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/figure-01-us-companion-20261229-v02/README.md>) · [Roster and bin replay](../../../../records/scientific-evidence/audits/2026-12-05-figure-1-us-companion.md). The corrected schedule retains the displayed examples. The schedule package below owns the earlier proof. Whole-fish review and release are pending.
+
 Follow the [provisional numbering](../../../../../Manuscript/docs/outline.md#supplementary-figures-in-the-shared-proof) and [captions](../../../../../Manuscript/sections/11-supplementary-figures.tex#L16). Each listed panel has **partial** coverage at all six levels above. The study manifests describe methods, checks and earlier render inspections. Verify each component against its selected PDF, including fonts, shared scales, adjacent labels and exact source hashes. A study-wide inspection leaves individual panel acceptance open.
 
 | Display | Source and saved review | Remaining check |

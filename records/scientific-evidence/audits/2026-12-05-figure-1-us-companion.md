@@ -1,5 +1,17 @@
 # Figure 1 US-aligned example heatmaps, 5 December 2026
 
+## 29 December 2026 · Recheck against the corrected cohort
+
+**Run, descriptive companion v02.** [Study, both views and legend](<../../../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/figure-01-us-companion-20261229-v02/README.md>) · [Reconstruction record](<../../../../Processed Data/paper-behavioral-reanalysis/figure-01-us-companion-20261229-v02/manifest.json>) · [All-row verification](<../../../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/figure-01-us-companion-20261229-v02/verification.json>).
+
+The [builder](../../../scripts/paper/figure_01/panels_f_g_h/refresh_us_companion.py) required the same three full acquisition keys in the main panels and the US supplement in [catalogue v05](<../../../../Processed Data/paper-behavioral-reanalysis/fish-experiment-memberships-20261229-v05/panel-fish.tsv>). The [corrected reader](../../../scripts/paper/figure_02/population.py) admitted the same protocol digests and assignments, with 0, 46 and 46 paired training cues for Control, Delay and Trace respectively. The zero-dose Trace example has the complete schedule. The Figure 1 selection specifies the examples. The corrected Figure 2 roster checks their schedule and source identities. The recording ledger flags all three for whole-fish adjudication and blocks release.
+
+The 5 December compact products bind the protocol, raw-source digests, event alignment, stage completion records and recorded 700 Hz runs. The [27 December replay](<../../../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/schedule-and-swimming-20261227-v01/replay.json>) records different frame-activity hashes and matching movement-state hashes. Rebuilding the bins from the compact positive speeds reproduced the archived counts, missing values, log medians and z-scores within an absolute tolerance of 10⁻¹⁰. The independent [integer-clock check](../../../scripts/paper/figure_01/panels_f_g_h/verify_us_companion.py) reconstructed the measurements for all displayed events. The check sampled the frozen rasters in their original H/F/G source order to recover display F/G/H and checked all E strips. The current [fish review](<../../../../Processed Data/paper-behavioral-reanalysis/fish-experiment-memberships-20261229-v05/fish-review.tsv>) leaves the complete processing chain unverified.
+
+An independent reader checked full fish keys, reinforcement, zero-dose status, historical discard scope and the v05 supplement source. The earlier all-trial exports cover only the two November recordings. The US comparison uses authenticated compact products for all three. No membership decision was required to reproduce this descriptive study. The author owns final eligibility and placement.
+
+## 5 December 2026 · Original comparison
+
 The companion uses the three recordings and exact input generation from the
 [4 December Figure 1 review](<F:/Digested Data/behavioral-reanalysis-review-20261204/figure-01-example-20261204/index.html>).
 The authenticated draft receipt binds the SVG, CS matrices and input ledger.
