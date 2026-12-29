@@ -21,7 +21,7 @@ $analysis = 'F:/Analysis + Paper/Analysis'
 $python = Join-Path $analysis '.venv/Scripts/python.exe'
 $check = Join-Path $analysis 'scripts/maintenance/check_work_locations.py'
 & $python -B $check
-& $python -B $check --expect data 'F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis/example-run' --expect study 'F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/example-run'
+& $python -B $check --expect data 'F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis/example-run' --expect shared-study 'F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/studies/example-run'
 ```
 
 The check reads the enrolled volume, activation manifest, Git roots and destination families. It creates nothing and does not approve a method, overwrite, publication or cleanup. Use the printed role names with absolute paths. If a location is missing or redirected, stop only the affected write and resolve the storage gap. If the sandbox blocks the correct destination, request the specific access needed there. Do not use the former Documents checkout, an attachment, a temporary preview or a second local clone for durable work. Keep unverified staging files pending the ordinary disposition process.
@@ -91,7 +91,27 @@ When an artifact, result, or decision is brought forward for review, record the 
 
 Ask the author before dependent work if continuation, method, source identity, scope, or destination remains materially unclear after checking the project evidence. Continue independent checks meanwhile. Before deleting, present the exact physical files, their verified replacements or unique evidence, and affected readers. Obtain explicit author approval for that exact scope and verify the outcome afterward. A review, a historical label, or a request to rerun an analysis does not authorize removal.
 
+## Choose the folder and name
+
+Before writing, find the most specific [folder role](folder-roles.md), check its reader and naming convention, then follow the [output routing table](structure.md#routing-generated-outputs). Keep one authoritative copy. When a role changes, update the map, the owning index and the affected checks together. Review new and ignored paths against the map at handoff. An unassigned path needs a decision before it becomes a destination.
+
+## Maintain the reading guide
+
+The seven Markdown files immediately under Analysis + Paper explain how to follow a result. Keep the [owning record](#one-record-per-subject) authoritative. When work changes what a reader would do or conclude, update the affected pages **in the same task**, even for work saved outside Git. Follow dependencies across chapters. A read-only request stays read-only. Report the exact outstanding edit instead.
+
+Use the [chapter maintenance table](<../../../Analysis and Figures.md#chapter-maintenance>) to identify every affected page. Reconcile the [review queue](<../../../Analysis and Figures.md#review-queue>) and add or update one dated entry in [Analysis changes.md](<../../../Analysis changes.md>) for each substantive change. Keep detailed decisions, thresholds, named examples and specific readers in their owning records. Shared AI instructions should describe how to find and apply them across scopes.
+
+**At handoff, before committing and before recommending chat archive.** Compare successful actions, the proposed diff and external receipts to the table. Check methods and decisions, the implementation, saved run identities, rosters, missing observations, units, panel and assembly versions, and matched legends where relevant. Follow the [evidence checklist](../running-analysis/outputs-and-provenance.md#output-review-checklist). Correct stale numbers and links. Mark superseded alternatives as historical, distinguish exploratory work from adoption and move settled questions out of the active queue while preserving their decision links. Record progress in the owning plan. If nothing changes for readers, leave the guide alone.
+
+**Monthly and before each major publication milestone.** On the first relevant project task each calendar month, and again before a release, freeze or submission, review all seven pages against their owners. Include chapters untouched by this task, check links and reconcile the review queue. In the dated change entry record scope, evidence, limitations and the next unresolved checks. Only after completing that review include a line `**Full guide review · YYYY-MM-DD**` with the actual date. The initial baseline records when monthly tracking began. Ordinary edits and automated checks do not reset it. If work is read-only or evidence is unavailable, report the gap and leave the review due.
+
+**Check the saved pages.** From Analysis run `.venv/Scripts/python.exe -B -X utf8 .agents/skills/analysis-commit-review/scripts/preflight.py --guide-only`. Add `--milestone` for the pre-publication review, even in a month already checked. The same check appears in commit preflight and chat closeout. It checks files, local inline links, headings, line references and review dates. Check skipped links separately when allowed. Never probe a forbidden drive or alias. A successful link check cannot confirm scientific currency or task ownership.
+
+Reopen edits from their physical home, [record the receipt](../../.agents/skills/chat-artifact-review/SKILL.md#record-as-work-happens) and report changed pages or why none needed changes. Give the owner and next step for any gaps. Correct material task-related omissions before declaring the handoff complete. Preserve unrelated work and keep root pages outside the Analysis Git index.
+
 ## Author handoff
+
+Apply the [reading guide check](#maintain-the-reading-guide) to the work being handed off.
 
 Start with the answer or change and its scope. For a saved output, give the version and a direct link to the file the author should open first. Pair artwork with its matching legend. Report what was verified, the strongest limitation and any decision the author still needs to make. Keep proposed work, verified execution, interpretation and approval distinct. Put detailed inventories and logs behind links. Omit empty sections and routine command transcripts.
 
@@ -107,7 +127,7 @@ When asked for alternatives, first group by scientific question, outcome, compar
 
 When work produces a distinct analysis idea or a meaningful comparison the author may revisit, add a short entry to the owning Markdown before closing the task. This applies to a concrete proposal discussed in chat as well as an approach tested or run. A different question, outcome, window, cohort rule, estimator or interpretation can merit an entry. Routine edits, unchanged reruns, layout changes, exports and file moves stay in their existing records.
 
-Use one existing methods note or plan for the topic. For Figures 2â€“4, append under [Figure 2 version legends](../../Plans/03.2_FIGURE_2_PANEL_METHODS.md#version-legends), [Figure 3 version legends](../paper/figures/figure-03/learning-notes.md#version-legends) or [Figure 4 version legends](../paper/figures/figure-04/version-legends.md). For another scope, add a section to its existing plan or study notes at the first qualifying comparison. Use one entry per distinct comparison and link multiple outputs there when they answer the same question.
+Use the [figure index](../paper/figures/README.md#analysis-and-comparison-records) to locate the comparison log for the requested scope. If it has no log, add a section to the existing methods note, plan or study notes at the first qualifying comparison. Use one entry per distinct comparison and link multiple outputs there when they answer the same question.
 
 Use a date and short title, plus the saved version ID if one exists. Record the question and comparator, what changed and why, the finding or open question, and the main limitation. Link the matching method, legend, run record or other saved evidence. Mark ideas as **proposed**, analyses with verified execution as **run**, and missing or unsupported evidence as **unverified**. When the same idea advances, add its dated evidence to the same entry. Preserve earlier findings and disagreements. Author decisions and exact release legends retain their existing homes.
 
@@ -219,7 +239,7 @@ Existing paths and manual drafts remain valid inputs for review. New conventions
 
 ## Carry a result into the manuscript
 
-For a request such as “review the Figure 2 Results paragraph”, start with the active TeX input and identify the claim and panel. In Analysis, follow the [figure index](../paper/figures/README.md) to the selection for that exact scope. Check the comparator, units, cohort and estimate against the [Methods](../paper/methods/README.md) and saved result. Carry the matching legend and approval status with any artwork. Distinguish an exploratory estimate from a selected result in the prose.
+When reviewing a Results paragraph, start with the active TeX input and identify the claim and panel. In Analysis, follow the [figure index](../paper/figures/README.md) to the selection for that exact scope. Check the comparator, units, cohort and estimate against the [Methods](../paper/methods/README.md) and saved result. Carry the matching legend and approval status with any artwork. Distinguish an exploratory estimate from a selected result in the prose.
 
 For a review, return the TeX location, evidence and finding in chat. If the panel is stale or evidence is missing, identify the exact mismatch and leave the disputed claim unresolved. Do not silently substitute the newest draft. For a wording-only request, preserve the claim, caveats, units and citations. Flag any change of meaning for evidence review.
 
@@ -234,7 +254,7 @@ Before delivering a new or changed scientific claim, trace the stated value, pan
 | Capability | Local implementation and limits |
 |---|---|
 | Check a reported claim against what ran | Use the [output-review checklist](../running-analysis/outputs-and-provenance.md#output-review-checklist) and trace the claim to its source. Verify the computation independently when feasible. Startup reminders are optional. |
-| Obtain independent scientific review | Codex can open a fresh review with the question and project location. The [Figure 2 record](../../records/figure-reviews/figure-02/2026-12-06-afternoon-cohort-check.md) documents a real trial. The primary agent selects consequential questions for review, integrates discrepancies and leaves author decisions pending. |
+| Obtain independent scientific review | Codex can open a fresh review with the question and project location. Consult the [review records](../../records/figure-reviews/README.md) for prior checks. The primary agent selects consequential questions for review, integrates discrepancies and leaves author decisions pending. |
 | Trace a versioned artifact | Scoped selections, matched artwork and legends, manifests, hashes and the figure browser support exact-version lookup. Report producer, inputs, execution and environment to the extent recorded. Historical coverage varies. [Project provenance](../running-analysis/outputs-and-provenance.md) · [Claude Science artifacts](https://claude.com/docs/claude-science/artifacts) |
 | Check a literature citation | For a named citation, match the bibliography entry to the DOI or PMID, inspect the primary paper and identify the passage or result supporting the wording. Flag inaccessible evidence or a mismatch. Apply this during research whenever a recommendation relies on literature. A dedicated literature connector remains an optional trial on a real question. [Claude Science connectors](https://claude.com/docs/claude-science/connectors-and-skills) |
 

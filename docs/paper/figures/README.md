@@ -17,6 +17,16 @@ for individual panels, matching legends and open scientific questions.
 - [Exact scientific selections](../../../records/frozen-analyses/selections.md)
 - [Methods](../methods/README.md), [decisions](../decisions.md) and [paper-wide review](../review.md)
 
+## Analysis and comparison records
+
+Check the [decision register](../decisions.md) and the relevant figure guide before selecting observations or using a saved display. Apply each contributing figure’s rules to alternatives, supplements and cross-figure studies as well.
+
+- **Figure 2.** Follow the [scope decision](../decisions.md#figure-2--fixed-3-s-trace-conditioning-28-december-2026) and [analysis inputs](figure-02/README.md#analysis-inputs). Use the [population reader](../../../scripts/paper/figure_02/population.py) for the corrected roster, trials, tables, multiplicity families and artwork. Use `inputs()`, `table()`, `alternative()` and `artwork()`. Require `require_trials` for supplied trials and `require_artwork` for either layout and its matching legend. Historical displays, shared ledgers and copied panels cannot establish eligibility. [Comparison log](../../../Plans/03.2_FIGURE_2_PANEL_METHODS.md#version-legends).
+- **Figure 3 Delay.** Apply the [eligibility and comparison procedure](figure-03/learner-pipeline.md#1-before-scoring-any-response) through the [population reader](../../../scripts/paper/figure_03/population.py) before selecting targets, pooling controls or fitting. Retained walks are exploratory. Historical producers and display labels cannot establish primary membership. [Comparison log](figure-03/learning-notes.md#version-legends).
+- **Figure 4.** Follow the [figure guide](figure-04/README.md) and [comparison log](figure-04/version-legends.md).
+
+Keep Figure 3 and 4 drafts protected. Check the [cleanup plan](../../../Plans/20_ANALYSIS_CODEBASE_CLEANUP.md) and applicable author holds before proposing any disposition. [Prior independent review](../../../records/figure-reviews/figure-02/2026-12-06-afternoon-cohort-check.md).
+
 ## Which version to use
 
 Follow the state for the requested panel or assembly. A presentation freeze

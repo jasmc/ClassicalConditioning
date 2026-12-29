@@ -165,6 +165,7 @@ def main():
     show = commands.add_parser('report')
     review = commands.add_parser('closeout', help='Read-only pre-archive review without external resolution')
     review.add_argument('--json', action='store_true', help='Include individual paths and evidence')
+    review.add_argument('--milestone', action='store_true', help='Request a full pre-publication guide review')
     review.add_argument('--hash-mib', type=int, default=64, help='Maximum MiB to hash per file')
     for command in (capture, show, review):
         command.add_argument('--chat', default=os.environ.get('CODEX_THREAD_ID'))

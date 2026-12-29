@@ -5,6 +5,7 @@ their owners; this page is navigation, not a second scientific decision register
 
 | Concern | Owner |
 |---|---|
+| Every folder, new paths, names and holds | [Folder roles and naming](folder-roles.md) |
 | Assistant instructions and preservation protections | [AGENTS.md](../../AGENTS.md) |
 | Repository-specific figure skill | [paper-figures](../../.agents/skills/paper-figures/SKILL.md) |
 | File placement and exceptions | [Structure](structure.md) and [executable policy](structure-policy.json) |

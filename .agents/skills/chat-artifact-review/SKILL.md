@@ -9,6 +9,8 @@ Use the project interpreter from the Analysis root. The helper is `.agents/skill
 
 ## Review a chat before archiving
 
+Check each delivered path against [folder roles and naming](../../../docs/project-maintenance/folder-roles.md), including ignored and external work. Report unassigned destinations, naming conflicts and the responsible reader. A finding alone never authorizes relocation or deletion.
+
 Start read-only from Analysis. Use the current chat or add `--chat ID` for another chat. The compact view is a first pass. Use the same command with `--json` to inspect exact members, evidence, Git state, unresolved paths and digest groups.
 
 ```text
@@ -32,12 +34,14 @@ Give a short handoff with these headings, grouping large inventories by purpose 
 7. **Outstanding work** — conflicts, missing evidence, pending jobs and decisions with an owner or next check.
 8. **Chat readiness** — ready, ready after cleanup, or blocked. Explain the reason. The helper cannot certify completeness. An optional cleanup can remain open if its handoff is durable. Readiness never authorizes chat archiving or file changes.
 
+Before declaring a chat ready, follow [Maintain the reading guide](../../../docs/project-maintenance/analysis-and-paper.md#maintain-the-reading-guide). Compare the chat’s actual changes, including external files, with the affected chapters, review queue and dated change entry. Check `guide_review` in the JSON report and use `--milestone` before publication. Report updated pages or why none were affected, any overdue review and the owner of each gap. A material undocumented change blocks readiness until corrected or explicitly handed off with its evidence and next step. A read-only review cannot edit the guide or authorize archiving.
+
 ## Record as work happens
 
-Check the ledger for an automatic receipt before recording the same publication manually. The Delay expression summary records its new manifest for the initiating chat. On receipt failure verify the committed digest and record the existing manifest without rerunning the producer. After creating or modifying any unrecorded durable deliverable, record its exact output path and evidence from this chat. For a many-file publication, record its manifest with member hashes and identify the bundle. Retain the producer, inputs, environment lock, command/run identity and any presentation or science decision in the owning manifest. Distinguish a saved-view rebuild from a model refit. Use a short description and exact pointers. Keep transcripts, credentials and unrelated user paths out of the ledger.
+Before recording a publication manually, check whether the producer already registered its manifest under the initiating chat. On receipt failure verify the committed digest and record the existing manifest without rerunning the producer. After creating or modifying any unrecorded durable deliverable, record its exact output path and evidence from this chat. For a many-file publication, record its manifest with member hashes and identify the bundle. Retain the producer, inputs, environment lock, command/run identity and any presentation or science decision in the owning manifest. Distinguish a saved-view rebuild from a model refit. Use a short description and exact pointers. Keep transcripts, credentials and unrelated user paths out of the ledger.
 
 ```text
-python .agents/skills/chat-artifact-review/scripts/receipts.py record --operation created --evidence "producer and run or action that wrote this file" --group "Figure 2 preview" path/to/output
+python .agents/skills/chat-artifact-review/scripts/receipts.py record --operation created --evidence "producer and run or action that wrote this file" --group "Panel preview" path/to/output
 python .agents/skills/chat-artifact-review/scripts/receipts.py report
 ```
 
@@ -67,4 +71,4 @@ For Paper Figures, include [dynamic viewer checks](../../../docs/project-mainten
 3. Group by deliverable or major decision. Include item count, representative paths, logical bytes, verified recovery/consumer evidence, what is unresolved, proposed action and the consequence of keeping, archiving or deleting. Keep artwork, source data, code, environment, matched legend and sidecars linked. Show exact members before deletion. For unique or expensive products, verify independent recovery or replay. Leave live, held, changed or unattributed items pending.
 4. Ask interactively for one decision per major group. In plain language, say what the group contains, why it exists, what space or confusion the change removes, and anything the author would lose. Offer keep/defer choices. If the tradeoff is unclear, hold the files and explain the practical consequence before considering another question. Record the author's exact scope. A request to review, queue or check is review-only. Before any separately authorized disposition, recheck hashes, current consumers, jobs and holds, then follow the existing storage procedure. This skill has no mutation command for reviewed files.
 
-Do not create archives or review copies by default. Protect scientific evidence, matched legends, frozen material and Figure 3 and 4 drafts. Keep repository-wide cleanup candidates in their own review. For fish-derived outputs, group by verified processing run and panel version, including mixed or unknown lineage.
+Do not create archives or review copies by default. Protect scientific evidence, matched legends, frozen material and drafts under [retention holds](../../../docs/paper/figures/README.md#analysis-and-comparison-records). Keep repository-wide cleanup candidates in their own review. For fish-derived outputs, group by verified processing run and panel version, including mixed or unknown lineage.

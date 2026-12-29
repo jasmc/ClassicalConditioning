@@ -125,6 +125,8 @@ when the snapshot itself is retired.
 
 ## Routing generated outputs
 
+Start with the [folder map](folder-roles.md) for directory ownership, inherited roles and naming. The table below specifies the physical destinations and publication procedures.
+
 ### Windows project paths
 
 Follow [Locate the workspace](analysis-and-paper.md#locate-the-workspace) for the read-only [PC location check](../../scripts/maintenance/check_work_locations.py). Run producers from the owning Git root. The following table governs where their results are saved.

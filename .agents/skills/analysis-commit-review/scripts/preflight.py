@@ -1,4 +1,5 @@
 """Read-only review of the Analysis checkout and the local analysis handoff."""
+import argparse
 import json
 from pathlib import Path
 import re
@@ -6,11 +7,16 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / ".agents/skills/chat-artifact-review/scripts"))
+from closeout import inspect_path, verify_checkout
+from guide_review import PAGES, check_guide
+from folder_review import check_folders
+
 OUTPUTS = {".xlsx", ".parquet", ".npy", ".npz", ".pkl", ".h5", ".hdf5",
            ".mat", ".tif", ".tiff", ".svg", ".pdf", ".png", ".html", ".zip",
            ".sqlite", ".log", ".tmp", ".bak", ".pyc", ".csv", ".tsv", ".ipynb"}
-GUIDES = {"Analysis and Figures.md", "Analysis changes.md", "AGENTS.md",
-          "START-HERE.html", ".pc-working-storage.json"}
+GUIDES = {*PAGES, "AGENTS.md", "START-HERE.html", ".pc-working-storage.json"}
 
 
 def git(*args):
@@ -34,8 +40,17 @@ def flag(path):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--guide-only", action="store_true", help="Only check the seven reading guide files")
+    parser.add_argument("--milestone", action="store_true", help="Request a full pre-publication review")
+    options = parser.parse_args()
+    verify_checkout(ROOT)
     if Path.cwd().resolve() != ROOT or Path(git("rev-parse", "--show-toplevel").strip()).resolve() != ROOT:
         raise SystemExit("Run from the Analysis checkout")
+    guide = check_guide(ROOT.parent, inspect_path, milestone=options.milestone)
+    if options.guide_only:
+        print(json.dumps({"guide_review": guide}, indent=2))
+        return int(bool(guide["issues"]))
     status = git("status", "--porcelain=v1", "--no-renames", "-z", "--untracked-files=all")
     changes = []
     for line in status.rstrip("\0").split("\0"):
@@ -44,20 +59,32 @@ def main():
         name = line[3:]
         reasons = flag(name)
         path = ROOT / name
-        if path.is_file() and not path.is_symlink() and path.stat().st_size >= 5_000_000:
-            reasons.append("review large file")
+        try:
+            if inspect_path(ROOT.parent, path).st_size >= 5_000_000:
+                reasons.append("review large file")
+        except FileNotFoundError:
+            pass  # Git also lists removed paths.
+        except (ValueError, OSError):
+            reasons.append("unverified path")
         changes.append(dict(status=line[:2], path=name, review=reasons))
     ignored = git("ls-files", "-o", "-i", "--exclude-standard", "--directory", "-z")
     ignored_roots = sorted({s.split("/")[0] for s in ignored.split("\0") if s})
     home = ROOT.parent
     extra = sorted(q.name for q in home.iterdir()
-                   if q.name not in GUIDES | {"Analysis", "Paper Figures", "Processed Data", "Manuscript"}
-                   and not re.fullmatch(r"0[1-5] .+\.md", q.name))
+                   if q.name not in GUIDES | {"Analysis", "Paper Figures", "Processed Data", "Manuscript"})
+    inspect_path(home, ROOT / "README.md")
     entry = [s for s in (ROOT / "README.md").read_text(encoding="utf-8").splitlines()
              if s.startswith("| Fish catalog and paper cohorts |")]
     links = re.findall(r"<([^>]+\.xlsx)>", "\n".join(entry))
-    catalogue = len(entry) == len(links) == 1 and Path(links[0]).is_file()
-    history = home / "Analysis changes.md"
+    catalogue = False
+    if len(entry) == len(links) == 1:
+        try:
+            target = ROOT / links[0]
+            inspect_path(home, target)
+            catalogue = target.is_file()
+        except (ValueError, OSError):
+            pass
+    history = PAGES[-1] in guide["pages"]
     checks = {}
     for kind, args in [("working", []), ("staged", ["--cached"])]:
         try:
@@ -69,9 +96,11 @@ def main():
     result = dict(branch=git("status", "--short", "--branch", "-uno").splitlines()[0],
                   head=git("rev-parse", "HEAD").strip(), changes=changes, ignored_roots=ignored_roots,
                   review_project_root=extra, single_catalogue_link_present=catalogue,
-                  history_present=history.is_file(), whitespace=checks)
+                  history_present=history, guide_review=guide, whitespace=checks,
+                  folder_review=check_folders(home, changes, inspect_path))
     print(json.dumps(result, indent=2))
-    return int(not catalogue or not history.is_file() or any(v != "passed" for v in checks.values()))
+    return int(not catalogue or not history or bool(guide["issues"])
+               or any(v != "passed" for v in checks.values()))
 
 
 if __name__ == "__main__":

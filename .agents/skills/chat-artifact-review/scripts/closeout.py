@@ -303,14 +303,24 @@ def summarize(report):
                 else "author review pending")
 
 
-def run(repo, args, reader):
+def verify_checkout(repo):
     home = repo.parent
     if Path.cwd() != repo or repo.name != "Analysis":
         raise SystemExit("Run from the Analysis checkout.")
     if os.name == "nt" and (home != Path("F:/Analysis + Paper") or _volume_guid(home.anchor) != PC_VOLUME_GUID):
         raise SystemExit("Expected the enrolled F: project volume.")
     inspect_path(home, repo)
+
+
+def run(repo, args, reader):
+    from guide_review import check_guide
+
+    verify_checkout(repo)
+    home = repo.parent
     report = review(home, args.chat, reader, args.hash_mib * 1024 ** 2)
+    guide = check_guide(home, inspect_path, milestone=args.milestone)
+    report["guide_review"] = guide
+    report["gaps"].extend("Reading guide — " + issue for issue in guide["issues"])
     summary = summarize(report)
     if args.json:
         print(json.dumps(dict(report, summary=summary), ensure_ascii=True))
@@ -336,5 +346,9 @@ def run(repo, args, reader):
     print("7. Verification", dict(summary["verification"]), "· shared paths", summary["shared"])
     show("Unverified", [x["path"] for x in report["items"] if x["status"] == "unverified"])
     show("Gap", report["gaps"])
+    print("Reading guide", len(guide["pages"]), "pages ·", guide["verified_links"], "links ·",
+          len(guide["skipped_external"]), "external links skipped")
+    show("Full guide review required", guide["full_review_due"])
+    print(guide["manual_check"])
     print("8. Readiness", summary["readiness"])
     print("Check --json, successful chat actions and consumers before any disposition.")
