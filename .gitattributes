@@ -554,3 +554,5 @@
 "/scripts/paper/figure_02/assembly/preview_full_reinforcement.cjs" -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 "/scripts/paper/figure_03/test_vigor_methods.py" -text
 "/tests/test_figure3_test_vigor_methods.py" -text
+"/scripts/paper/figure_01/panels_f_g_h/refresh_us_companion.py" -text
+"/scripts/paper/figure_01/panels_f_g_h/verify_us_companion.py" -text

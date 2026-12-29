@@ -1,9 +1,11 @@
 """Verify the revision against archived art and replay the integer 700 Hz event clock."""
 import argparse
 import base64
+import hashlib
 import io
 import json
 import re
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -60,17 +62,44 @@ def replay(fish, events, bins, products):
         np.testing.assert_allclose(z, row.robust_z, rtol=0, atol=1e-10)
 
 
+# v02 predates catalogue v06. Authenticate its producer in Git and pin the
+# compatible selector separately. Every other source still uses its run digest.
+V02 = "figure-01-us-companion-20261229-v02"
+V02_MANIFEST = "7baaeea75c13292fd650c952fd30239a6f6703fb7da46561816e4ccf30dea102"
+V02_COMMIT = "1ea0a9f10e5e0c4d9a4c43bc794ad82e9a03f428"
+COMPATIBLE_BUILDER = "a32a00a9553ced8fea11f7b8ca69d4e3400166ae568f27fe554628345b430f0d"
+
+
+def check_sources(version, data, sources):
+    receipt = data / "manifest.json"
+    if version == V02:
+        build.original.check(receipt, V02_MANIFEST, sources)
+    run = json.loads(receipt.read_bytes())
+    builder = Path(build.__file__).absolute()
+    for key, digest in run["sources"].items():
+        path = Path(key)
+        if version == V02 and path == builder:
+            artifact = f"{V02_COMMIT}:{builder.relative_to(build.ROOT).as_posix()}"
+            saved = subprocess.check_output(["git", "cat-file", "blob", artifact], cwd=build.ROOT)
+            build.require(hashlib.sha256(saved).hexdigest() == digest, "Changed historical builder")
+            build.original.check(builder, COMPATIBLE_BUILDER, sources)
+        else:
+            build.original.check(path, digest, sources)
+    for name, digest in run["files"].items():
+        build.original.check(data / name, digest, sources)
+    return run
+
+
 def verify(version):
     data = build.DATA / version
     study = build.SUPPLEMENTS / version
-    run = json.loads((data / "manifest.json").read_bytes())
     proof = json.loads((study / "style.json").read_bytes())
     sources = {}
-    for key, digest in run["sources"].items():
-        build.original.check(Path(key), digest, sources)
-    for name, digest in run["files"].items():
-        build.original.check(data / name, digest, sources)
-    selected = build.select_fish({})
+    run = check_sources(version, data, sources)
+    selected = build.select_fish(sources)
+    for example, recorded in zip(selected, run["examples"], strict=True):
+        build.require(all(recorded[key] == value for key, value in example.items()),
+                      f"Roster or release status changed for {example['fish']}")
     examples = pd.read_csv(data / "examples.csv")
     np.testing.assert_array_equal(examples.key, [item["key"] for item in selected])
     bins = pd.read_csv(data / "us-bins.csv", float_precision="round_trip")

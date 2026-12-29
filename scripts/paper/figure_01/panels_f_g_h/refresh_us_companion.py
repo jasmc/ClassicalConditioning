@@ -22,7 +22,15 @@ HOME = ROOT.parent
 DATA = HOME / "Processed Data/paper-behavioral-reanalysis"
 FIGURE = HOME / "Paper Figures/Workspace/Figures/figure-01"
 SUPPLEMENTS = FIGURE / "assembly/studies/supplements"
-CATALOG = DATA / "fish-experiment-memberships-20261229-v05"
+ORIGINAL_CATALOG = DATA / "fish-experiment-memberships-20261229-v05"
+CATALOGUES = {
+    "fish-experiment-memberships-20261229-v06": "c0df8537d8a7f51b447d74e37207ce29c98aeb9745d994974fc27cb82888df64",
+    "fish-experiment-memberships-20261229-v07": "487fc1642a09c7a2d7f5c15dbd3f0665cadf2e838ac672e424d5252f670062d7",
+}
+ORIGINAL_SHA = "77019bde3a903b5fc5804868638feb40ef7b86d512c244f4a839bcbcd966b8ee"
+# Include the example list and adjudication holds as well as the four selection inputs.
+FISH_TABLES = ("panel-fish.tsv", "membership-evidence.tsv", "processing.tsv",
+               "fish-catalogue.tsv", "examples.tsv", "fish-review.tsv")
 EXAMPLES = FIGURE / "assembly/studies/main-pipeline-20261227-v01"
 REPLAY = SUPPLEMENTS / "schedule-and-swimming-20261227-v01"
 PREVIOUS = SUPPLEMENTS / "schedule-and-trials-20261227-v05"
@@ -39,17 +47,37 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
+def current_catalogue(guide):
+    """Read the active panel index, ignoring links to previous releases elsewhere."""
+    entries = [line for line in guide.splitlines() if line.startswith("**Fish catalogue,")]
+    names = re.findall(r"/([^/<>]+)/panel-fish[.]tsv>", entries[0]) if len(entries) == 1 else []
+    require(len(names) == 1 and names[0] in CATALOGUES,
+            "Review the current fish inventory before rebuilding")
+    return DATA / names[0]
+
+
+def checked_catalogue(sources):
+    """Verify the original and current manifests and compare the actual fish tables."""
+    catalogue = current_catalogue((ROOT / "README.md").read_text(encoding="utf-8-sig"))
+    previous = json.loads(original.check(
+        ORIGINAL_CATALOG / "manifest.json", ORIGINAL_SHA, sources).read_bytes())
+    current = json.loads(original.check(
+        catalogue / "manifest.json", CATALOGUES[catalogue.name], sources).read_bytes())
+    paths = {}
+    for name in FISH_TABLES:
+        expected = previous["outputs"][name]
+        require(current["outputs"][name] == expected, f"Changed fish evidence: {name}")
+        original.check(ORIGINAL_CATALOG / name, expected, sources)
+        paths[name] = original.check(catalogue / name, expected, sources)
+    return paths
+
+
 def select_fish(sources):
     """Use the Figure 1 selection and require exact keys on the schedule-corrected roster."""
-    record = json.loads(original.check(
-        CATALOG / "manifest.json", "77019bde3a903b5fc5804868638feb40ef7b86d512c244f4a839bcbcd966b8ee",
-        sources).read_bytes())
-    require(CATALOG.name in (ROOT / "README.md").read_text(encoding="utf-8"),
-            "Review the current fish inventory before rebuilding")
+    paths = checked_catalogue(sources)
 
     def read(name):
-        path = original.check(CATALOG / name, record["outputs"][name], sources)
-        return pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False)
+        return pd.read_csv(paths[name], sep="\t", dtype=str, keep_default_na=False)
 
     panels = read("panel-fish.tsv")
     primary = panels.loc[panels.Figure.eq("1") & panels.Layout.eq("Main")].set_index(
