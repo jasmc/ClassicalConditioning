@@ -66,13 +66,13 @@ The supplied files are named:
 On 26 October 2026, the five redundant top-level SVG copies in the old layout were removed after
 direct byte comparison with these retained named sources. Old root/J: references
 resolve through the recovery index and relocation map; the PNG previews remain.
-The [disposition](../../../../records/repository-history/2026-10-26-storage-disposition-review/root-svg-disposition.json)
+The [disposition](<../../../../../Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/root-svg-disposition.json>)
 records exact paths and hashes. No selected artwork was changed.
 
 The author clarified that these five pairs are distinct historical alternatives
 for Figure 1's opening panels. Their PNGs now live beside the retained SVGs in
 `schemes/`, with the same figure/panel/descriptive base names and `.png` instead
-of `.svg`. The [naming record](../../../../records/repository-history/2026-10-26-storage-disposition-review/historical-figure1-png-renaming.json)
+of `.svg`. The [naming record](<../../../../../Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/historical-figure1-png-renaming.json>)
 preserves original identities and old root/J: aliases. Every variant's artwork
 bytes remain unchanged; current selected artwork still resolves from scoped state.
 

@@ -14,6 +14,7 @@ _command_sys.path[:0] = [str(_COMMAND_REPOSITORY), str(_COMMAND_REPOSITORY / "sr
 import argparse
 import importlib.util
 import json
+import os
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import sys
@@ -23,6 +24,7 @@ ROOT = _COMMAND_REPOSITORY
 sys.path.insert(0, str(ROOT / 'src'))
 from classical_conditioning.external_artifacts import resolve_artifact, sha256, check_study_sources, relocated_external_directory, normalized_reference, joaquim_root
 from classical_conditioning.pc_working_storage import pc_destination
+from classical_conditioning.evidence_routes import routes, verify
 
 LINK = re.compile(r'(?<!!)\[[^\]]+\]\((<[^>]+>|[^)]+)\)')
 
@@ -57,8 +59,15 @@ def recorded_path(value: str, repo: Path, aliases=(), *, base: Path | None = Non
             if '..' in Path(relative).parts:
                 raise ValueError('Recorded repository path escapes its checkout alias')
             return (repo / relative).resolve()
+    # This recorded alias has a fixed meaning. Translate it lexically on every host.
+    if text.upper().startswith('J:/'):
+        return Path('/Volumes/JOAQUIM') / text[3:]
+    if PureWindowsPath(text).drive and PureWindowsPath(text).drive.casefold() != repo.drive.casefold():
+        return Path(text)
     path = Path(normalized_reference(text, repo))
     if (PurePosixPath(text).is_absolute() or PureWindowsPath(text).is_absolute()) and not path.is_absolute():
+        return path
+    if path.is_absolute() and not path.is_relative_to(repo):
         return path
     return (path if path.is_absolute() else (base or repo) / path).resolve()
 
@@ -76,13 +85,51 @@ def markdown_anchors(path: Path) -> set[str]:
     return anchors
 
 
-def check(repo: Path = ROOT, *, external: bool = False) -> dict:
+def check_study_index(repo):
+    """Validate identities lexically. Resolving study roots would mount external storage."""
+    index = repo / 'docs/paper/study-sources.json'
+    if not index.is_file():
+        return []
+    data = json.loads(index.read_bytes())
+    issues, seen = [], set()
+    for root in {data['root'], *(e['root'] for e in data['entries'] if 'root' in e)}:
+        if (not (PurePosixPath(root).is_absolute() or PureWindowsPath(root).is_absolute())
+                or '..' in PureWindowsPath(root).parts or Path(root).is_relative_to(repo)):
+            issues.append('Study source root must be absolute and external: ' + root)
+    for entry in data['entries']:
+        ref = entry['reference']
+        if ref in seen:
+            issues.append('Duplicate study reference: ' + ref)
+        seen.add(ref)
+        for field in ('reference', 'path'):
+            value = entry[field]
+            if not value or ':' in value or PureWindowsPath(value).anchor or '..' in PureWindowsPath(value).parts:
+                issues.append('Invalid study ' + field + ': ' + value)
+        if not re.fullmatch(r'[0-9a-f]{64}', entry['sha256']):
+            issues.append('Invalid study source SHA-256: ' + ref)
+    return issues
+
+
+def check(repo: Path = ROOT, *, external: bool = False, project_evidence: bool = False) -> dict:
     repo = repo.resolve()
     issues: list[str] = []
     unavailable: list[str] = []
     historical_gaps = []
-    issues.extend(check_study_sources(repo, external=external))
+    issues.extend(check_study_sources(repo, external=True) if external else check_study_index(repo))
     policy = json.loads((repo / 'docs/project-maintenance/structure-policy.json').read_text(encoding='utf-8'))
+    moved = routes(repo)
+    if policy.get('requires_evidence_routes') and not moved:
+        issues.append('Missing evidence routes')
+    authenticated = {}
+    deferred = set()
+    for key, entry in moved.items():
+        if project_evidence or external:
+            try:
+                authenticated[key] = verify(repo, entry)
+            except (OSError, ValueError) as error:
+                issues.append(f'Unavailable or changed evidence: {key} ({error})')
+        else:
+            deferred.add(entry[0])
     aliases = policy.get('recorded_repository_roots', [])
     reading_catalogue = repo / 'docs/paper/figures/review-library.json'
     if reading_catalogue.is_file():
@@ -115,6 +162,11 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
             issues.append('Superseded layout remains: ' + key)
     archive = repo / 'records/repository-archive'
     moves = json.loads((archive / 'relocations.json').read_text(encoding='utf-8'))['repository_moves']
+    if policy.get('requires_evidence_routes'):
+        for key, (name, _) in moved.items():
+            target = moves.get(key, '').replace('\\', '/')
+            if not target.endswith('/' + name) or (project_evidence and Path(target) != repo.parent / name):
+                issues.append('Evidence route disagrees with reader: ' + key)
     for original in moves:
         key = original
         seen = set()
@@ -125,15 +177,22 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
             seen.add(key)
             key = moves[key]
         else:
-            if not (PurePosixPath(key).is_absolute() or PureWindowsPath(key).is_absolute()) and not (repo / key).is_file():
+            if key not in moved and not (PurePosixPath(key).is_absolute() or PureWindowsPath(key).is_absolute()) and not (repo / key).is_file():
                 issues.append('Missing relocation destination: ' + original + ' -> ' + key)
     index = json.loads((repo / 'records/frozen-analyses/index.json').read_text(encoding='utf-8'))
     main_manifest = repo / policy['migration_manifest']
     manifests = [main_manifest, *[p for p in sorted((repo / 'records/repository-history').glob('*/migration.json')) if p != main_manifest]]
     # Frozen-index requirements cannot be relaxed by mutable-index policy.
     protected = [(entry, False) for entry in index['files']]
+    relocated_originals = {}
     for manifest in manifests:
-        protected.extend((entry, True) for entry in json.loads(manifest.read_text(encoding='utf-8')).get('protected_files', []))
+        transaction = json.loads(manifest.read_text(encoding='utf-8'))
+        protected.extend((entry, True) for entry in transaction.get('protected_files', []))
+        for row in transaction.get('dispositions', []):
+            original = row.get('preserved_original')
+            if original in moved:
+                for alias in (row['original_path'], row['canonical_path']):
+                    relocated_originals[alias.replace('\\', '/'), row['sha256']] = original
     protected_documents = {entry['path'] for entry, _ in protected}
     originals = {(entry['path'], entry['sha256']): entry['preserved_original']
                  for entry in policy.get('mutable_index_originals', [])}
@@ -146,6 +205,10 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
         checked.add(identity)
         path = repo / key
         original = originals.get((key, entry['sha256'])) if migration_original else None
+        if key in moved and not original:
+            if moved[key][1] != entry['sha256']:
+                issues.append('Preserved bytes changed: ' + key)
+            continue
         if original:
             # Only named live recovery indexes can have evolving bytes. Their
             # migration originals remain checked independently and exactly.
@@ -168,6 +231,8 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
         documents.extend((repo / folder).rglob('*.md'))
     documents.extend((repo / '.agents/skills').rglob('*.md'))
     for key in policy.get('active_navigation', []):
+        if key in moved:
+            continue
         if not (repo / key).is_file():
             issues.append('Missing active navigation: ' + key)
         documents.append(repo / key)
@@ -179,7 +244,7 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
         else:
             body = catalogue_path.read_text(encoding='utf-8')
             for path in (repo / 'scripts').rglob('*'):
-                if path.is_file() and path.suffix in {'.py', '.js', '.cjs', '.ps1'}:
+                if path.is_file() and path.suffix.lower() in {'.py', '.js', '.cjs', '.mjs', '.r', '.html', '.ps1'}:
                     relative = path.relative_to(repo / 'scripts').as_posix()
                     if f']({relative})' not in body:
                         issues.append('Uncatalogued script: ' + relative)
@@ -202,10 +267,20 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
                 issues.append(f'Invalid active link: {key} -> {target} ({error})')
                 continue
             if PureWindowsPath(target).drive:
+                # Normalization can enumerate physical Windows drives. Decide on
+                # ordinary off-volume links before that call, including file URLs.
+                if not external and PureWindowsPath(target).drive.casefold() != repo.drive.casefold():
+                    deferred.add(target)
+                    continue
                 logical = normalized_reference(target, repo)
+                if not external and PureWindowsPath(logical).drive:
+                    deferred.add(target)
+                    continue
                 if logical.startswith('/Volumes/JOAQUIM/'):
                     target = logical
             if target.startswith('/Volumes/'):
+                if not external:
+                    deferred.add(target)
                 if external:
                     try:
                         if key not in protected_documents:
@@ -232,7 +307,29 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
                         prefix = 'Historical external link changed: ' if key in protected_documents else ''
                         issues.append(prefix + key + ': ' + str(error))
                 continue
+            # Classify relative links lexically, before resolving a sibling drive or mount.
+            if not external and target and not PureWindowsPath(target).drive:
+                candidate = Path(os.path.abspath(path.parent / target))
+                if not candidate.is_relative_to(repo):
+                    if not project_evidence or not candidate.is_relative_to(repo.parent):
+                        deferred.add(target)
+                        continue
+                    try:
+                        for part in reversed((candidate, *candidate.parents)):
+                            if part == repo.parent or not part.is_relative_to(repo.parent):
+                                continue
+                            if part.is_symlink() or part.is_junction():
+                                raise ValueError(f'Redirected project link: {part}')
+                    except (OSError, ValueError) as exc:
+                        issues.append(str(exc))
+                        continue
             destination = recorded_path(target, repo, aliases, base=path.parent) if target else path
+            if destination.is_relative_to(repo):
+                logical = destination.relative_to(repo).as_posix()
+                if logical in moved:
+                    if logical not in authenticated:
+                        continue
+                    destination = authenticated[logical]
             if not destination.exists():
                 issues.append('Broken active link: ' + key + ' -> ' + target)
             elif fragment and destination.suffix == '.md':
@@ -304,6 +401,11 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
         for item in entries:
             path = resolved(item['path'])
             if path.is_relative_to(repo):
+                logical = path.relative_to(repo).as_posix()
+                if logical in moved:
+                    if moved[logical][1] != item['sha256']:
+                        issues.append('Bound figure record changed: ' + str(path))
+                    continue
                 if not path.is_file() or sha256(path) != item['sha256']:
                     # Historical evidence may retain a mutable logical path.
                     # Only exact recorded recovery is permitted;
@@ -311,6 +413,13 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
                     try:
                         if not any(item is entry for entry in historical_entries):
                             raise ValueError('Active draft requires direct bytes')
+                        original = relocated_originals.get((logical, item['sha256']))
+                        if original:
+                            if moved[original][1] != item['sha256']:
+                                raise ValueError('Incorrect historical binding')
+                            # The route loop authenticates these bytes in project mode.
+                            # Checkout-only validation must not open project storage.
+                            continue
                         resolve_artifact(path, expected_sha256=item['sha256'], repo=repo)
                     except (ValueError, FileNotFoundError):
                         issues.append('Bound figure record changed: ' + str(path))
@@ -359,6 +468,7 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
                 except ValueError as error:
                     issues.append(str(error))
     return {'issues': sorted(set(issues)), 'unavailable_external_evidence': sorted(set(unavailable)),
+            'verified_project_files': len(authenticated), 'unchecked_external_links': sorted(deferred),
             'historical_browser_gaps': historical_gaps,
             'protected_files_checked': len(checked), 'current_states_checked': len(state_paths),
             'verified_transactions': verified_transactions,
@@ -368,8 +478,10 @@ def check(repo: Path = ROOT, *, external: bool = False) -> dict:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--external', action='store_true')
+    parser.add_argument('--project-evidence', action='store_true',
+                        help='Verify routed files and sibling links without resolving other drives.')
     args = parser.parse_args()
-    result = check(external=args.external)
+    result = check(external=args.external, project_evidence=args.project_evidence)
     print(json.dumps(result, indent=2))
     return int(bool(result['issues'] or (args.external and result['unavailable_external_evidence'])))
 

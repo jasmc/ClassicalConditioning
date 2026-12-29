@@ -27,5 +27,5 @@ physical glyph-edge spacing and all paper-freeze requirements are not certified.
 
 The historical renderer was `scripts/paper/figure_02/panel_g/build_exploratory_presentation.py`. Its publication procedure depended on the retired working copy and is no longer an active route.
 
-[Creation and verification evidence](../../../../../../records/figure-reviews/figure-02/g-exploratory-20261016.json).
-[Asterisk-version evidence](../../../../../../records/figure-reviews/figure-02/g-exploratory-asterisks-20261016.json).
+[Creation and verification evidence](<../../../../../../../Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/g-exploratory-20261016.json>).
+[Asterisk-version evidence](<../../../../../../../Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/g-exploratory-asterisks-20261016.json>).

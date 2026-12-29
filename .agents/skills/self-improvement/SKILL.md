@@ -13,6 +13,8 @@ For each lesson, check whether the AI workflow helped cause or catch it. If a ga
 
 For changes spanning routes, replay the [workflow benchmark](../../../records/scientific-evidence/audits/2026-12-13-workflow.md#generic-workflow-evaluation). Published cases are regression checks. Before testing, fix the baseline revision, criteria, critical errors and what would justify adoption. Include a clean control and a plausible near miss. Use fresh reviewers with equal evidence and budgets for each version, reserve unseen cases and score anonymized answers against the same key. If independent review is unavailable, label the replay exploratory.
 
+For historical benchmarks, link each tested passage to its repository, full commit ID, original path and lines. Check the linked text against the test case with `git show`, including after renames. Keep links to current guidance separate. If the tested text was uncommitted, identify the preserved snapshot or record the gap.
+
 Compare misses, false alarms, explanation quality, author interventions, time and available token counts. Separate correct routing from answer quality and live client behavior. A tie supports keeping the simpler route. For automated checks, vary one input at a time and verify that the check catches a deliberately broken case while accepting its valid counterpart.
 
 Report what we learned, the replay evidence, what changed or is proposed, and any open decision. Keeping an existing practice is a valid outcome.

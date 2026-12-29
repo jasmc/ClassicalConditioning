@@ -1,0 +1,765 @@
+{
+  "files": {
+    "records/figure-reviews/authority-reconciliation-20261025/collection-checkout-recovery-20261028.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/authority-reconciliation-20261025/collection-checkout-recovery-20261028.json",
+      "ebd9ba0bd9c6912f6fa61464de7ddea98b5f7450bac875fb251a2b0f715a1bd9"
+    ],
+    "records/figure-reviews/authority-reconciliation-20261025/collection-storage-recovery-20261028.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/authority-reconciliation-20261025/collection-storage-recovery-20261028.json",
+      "830efe02c4f3417da61dd419b665550fc91bf1681d73dd8d4236f8c50cb4d47a"
+    ],
+    "records/figure-reviews/authority-reconciliation-20261025/collection-storage-recovery-final-20261028.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/authority-reconciliation-20261025/collection-storage-recovery-final-20261028.json",
+      "7b98128b91407ce953c0a0061912ba675046d0e6b80a38a67f3d3b7bc5e6474d"
+    ],
+    "records/figure-reviews/authority-reconciliation-20261025/completion.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/authority-reconciliation-20261025/completion.json",
+      "187d10129f6839b9be7fc2c3bbdc125a9fd002bcfb63015a02c4be5ee2233493"
+    ],
+    "records/figure-reviews/authority-reconciliation-20261025/diagnosis.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/authority-reconciliation-20261025/diagnosis.json",
+      "a5f196860a3902f89c17e8b73a70a80b2f79d7731f58c94121e28726cce5125e"
+    ],
+    "records/figure-reviews/authority-reconciliation-20261025/ssd-portability-reconciliation-20261028.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/authority-reconciliation-20261025/ssd-portability-reconciliation-20261028.json",
+      "57ebb7f78b9b07e26b760453cf347d947d86234264fbdae7bf531e43d97e2a2a"
+    ],
+    "records/figure-reviews/authority-reconciliation-20261025/verification.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/authority-reconciliation-20261025/verification.json",
+      "ef6fd95150394af602077acb87d219940fb52b3a7b96e22c7dcc0e75b7df19ed"
+    ],
+    "records/figure-reviews/figure-01/CE-layout-spacing-2026-10-15.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/CE-layout-spacing-2026-10-15.json",
+      "09d7d7583613a3b745f85b798c83ed902276ae62ca9eb12651ea153edb32b3a9"
+    ],
+    "records/figure-reviews/figure-01/EH-colourbar-FGH-spacing-2026-10-15.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/EH-colourbar-FGH-spacing-2026-10-15.json",
+      "69457d4b4c5a8563c32ce99ec7dc5745c1385fdc6397ece728015b4bbb2edf6a"
+    ],
+    "records/figure-reviews/figure-01/best-learners-version08-2026-10-13.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/best-learners-version08-2026-10-13.json",
+      "539c6d2a7774cd29f3d7277640953a6b7f914a17cbdd0bd8f077478ec18d1ff7"
+    ],
+    "records/figure-reviews/figure-01/effective-presentation-audit.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/effective-presentation-audit.json",
+      "33e473aa5d815074b6bc48d388e71f92bcb33aad4d0eb6f8dfba6f381379fea4"
+    ],
+    "records/figure-reviews/figure-01/fgh-all-versions-comparison-2026-10-13.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/fgh-all-versions-comparison-2026-10-13.json",
+      "fe03f58c74229666421fba48f5fc98530c40864e2e771ea7ff1ce2f6533fbb8d"
+    ],
+    "records/figure-reviews/figure-01/fgh-axis-font-alignment-2026-10-13.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/fgh-axis-font-alignment-2026-10-13.json",
+      "5fb5e102e4ff15375a5bd421d39d7e35fe50e9573adcf6e3c1b503899b17864c"
+    ],
+    "records/figure-reviews/figure-01/fgh-magma-comparison-2026-10-13.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/fgh-magma-comparison-2026-10-13.json",
+      "5107a97c5e367f4cdb9a0b46308e7e0a0c04337ac1ceff0ff1b3fee9a8ed81ec"
+    ],
+    "records/figure-reviews/figure-01/fgh-one-second-freeze-integration-2026-10-13.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/fgh-one-second-freeze-integration-2026-10-13.json",
+      "d4c7d3802cbcb5411be65d89745c3b14a8b3a964a2f94f42a8c9505538db6351"
+    ],
+    "records/figure-reviews/figure-01/fgh-v12-cyan-muted-fullspread-2026-10-13.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/fgh-v12-cyan-muted-fullspread-2026-10-13.json",
+      "a4df9738ced59e32c0adf5667c9e30287e1d011646b5310d1da4463a92cfaaf4"
+    ],
+    "records/figure-reviews/figure-01/fgh-version-numbering-2026-10-13.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/fgh-version-numbering-2026-10-13.json",
+      "016411239e637ac3191b877448773db1eaeab1cd971c09ed63cf5670951cd231"
+    ],
+    "records/figure-reviews/figure-01/fgh-version04-zero-baseline-2026-10-13.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/fgh-version04-zero-baseline-2026-10-13.json",
+      "41394dd9aebffe78c58b019e0f3855c97d59b5a05f3a99477eedb6ae6203633f"
+    ],
+    "records/figure-reviews/figure-01/figure-01-v11-editing-effective-presentation.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/figure-01-v11-editing-effective-presentation.json",
+      "7979673e65c531d2f4d29eaa45f987e22ed5ca8500e382814442cb1c1830e77e"
+    ],
+    "records/figure-reviews/figure-01/figure-01-v12-editing-effective-presentation.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/figure-01-v12-editing-effective-presentation.json",
+      "0f88945c6841084ae890dcb672fa88f1fc1beb64dfb6a4481c275b28ec7697da"
+    ],
+    "records/figure-reviews/figure-01/figure-01-v13-editing-effective-presentation.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/figure-01-v13-editing-effective-presentation.json",
+      "89287e77c138e378b588d1a1623d1fb3cb701bd054181ad9c9e0f12cd6abef9a"
+    ],
+    "records/figure-reviews/figure-01/figure-01-v14-editing-effective-presentation.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/figure-01-v14-editing-effective-presentation.json",
+      "a22f38e37ae8c98f9de0484e7d1d1683f621d44b391568de0d4c45f4f843f358"
+    ],
+    "records/figure-reviews/figure-01/figure-01-v15-editing-effective-presentation.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/figure-01-v15-editing-effective-presentation.json",
+      "f9abfa06630fbafd7c812086cac14f2ad64bf7d1d1bfcbc795e51d1ee8310f5e"
+    ],
+    "records/figure-reviews/figure-01/figures-01-02-legend-layout-review-2026-10-12-effective-axis-v3-effective-presentation.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/figures-01-02-legend-layout-review-2026-10-12-effective-axis-v3-effective-presentation.json",
+      "2d91e8bd1be716d611c8b10af92f7469f34a6d2ad6f5a0839c2207edbb21d514"
+    ],
+    "records/figure-reviews/figure-01/figures-01-02-legend-layout-review-2026-10-12-effective-axis-v4-effective-presentation.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/figures-01-02-legend-layout-review-2026-10-12-effective-axis-v4-effective-presentation.json",
+      "2d91e8bd1be716d611c8b10af92f7469f34a6d2ad6f5a0839c2207edbb21d514"
+    ],
+    "records/figure-reviews/figure-01/figures-01-02-legend-layout-review-2026-10-12-effective-axis-v5-effective-presentation.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/figures-01-02-legend-layout-review-2026-10-12-effective-axis-v5-effective-presentation.json",
+      "2d91e8bd1be716d611c8b10af92f7469f34a6d2ad6f5a0839c2207edbb21d514"
+    ],
+    "records/figure-reviews/figure-01/figures-01-02-review-2026-10-12-aligned-de-v8-effective-presentation.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/figures-01-02-review-2026-10-12-aligned-de-v8-effective-presentation.json",
+      "00c8bf9e9b276c406035b59231c7af1c9cd412364c2e9b3b4106ac66a711fe2e"
+    ],
+    "records/figure-reviews/figure-01/figures-01-02-review-2026-10-13-coloured-B-delay-arrows-v10-effective-presentation.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/figures-01-02-review-2026-10-13-coloured-B-delay-arrows-v10-effective-presentation.json",
+      "52fddb71a773e40101b40264a8a7fe1a6971198db1757c6f12e7a87d2e469951"
+    ],
+    "records/figure-reviews/figure-01/freeze-v15-check-2026-10-13.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/freeze-v15-check-2026-10-13.json",
+      "9ec7ed892952ee5668c7db3130ff91f3d4f3d78c800cc05e6d0fb98ccdd4723a"
+    ],
+    "records/figure-reviews/figure-01/historical-fgh-freeze-integration-2026-10-13.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/historical-fgh-freeze-integration-2026-10-13.json",
+      "af299aa352efe7d5d33442fd585b98c8555d5683645261e268cfad61441b7c6c"
+    ],
+    "records/figure-reviews/figure-01/historical-fish-one-second-managua-2026-10-13.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/historical-fish-one-second-managua-2026-10-13.json",
+      "a000ac74ea5bfffffd5006058e0cd6af0e7fac849fd5958499c7f840cf1dfd26"
+    ],
+    "records/figure-reviews/figure-01/one-second-blue-orange-transition-2026-10-13.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/one-second-blue-orange-transition-2026-10-13.json",
+      "e635fa7c026ed8ac787c3c897760727a79a96b6089c916d1cdcd29dd8efc8ca9"
+    ],
+    "records/figure-reviews/figure-01/one-second-managua-r-2026-10-13.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/one-second-managua-r-2026-10-13.json",
+      "7c23405631839418928ca0ad115851f48bf11e12c807b29b6b7bbadcc5e3f0f3"
+    ],
+    "records/figure-reviews/figure-01/one-second-medians-cyan-palettes-2026-10-13.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/one-second-medians-cyan-palettes-2026-10-13.json",
+      "6963423d85a5b086fa5dc076e97ff63815cad70d35f3d3a78ffb1d0e2dd7a0f1"
+    ],
+    "records/figure-reviews/figure-01/one-second-swapped-proposed-2026-10-13.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/one-second-swapped-proposed-2026-10-13.json",
+      "947cb789a42f47ffa4bc80364530d0d36951f6276c82d140271ed884a6b31a5a"
+    ],
+    "records/figure-reviews/figure-01/panel-e-freeze-disposition-inventory-20261013.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/panel-e-freeze-disposition-inventory-20261013.json",
+      "b47cfa6b300878468b19a2e0bf94f6ede55f745cc25d3c19a2747cbbbd899a9d"
+    ],
+    "records/figure-reviews/figure-01/panel-f-bin-variants-2026-10-14.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/panel-f-bin-variants-2026-10-14.json",
+      "cd30d4d5c300e9222a045e524a5befb14f67c9202b93e60d3e525a0cf4410f14"
+    ],
+    "records/figure-reviews/figure-01/panel-f-left-arrows-2026-10-15.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/panel-f-left-arrows-2026-10-15.json",
+      "4317aab7d5a4778d85be5d784e7241c41c3b43be1766932cd4d4c7e3c8791b66"
+    ],
+    "records/figure-reviews/figure-01/trace10-comparison-colour-range-20261023.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/trace10-comparison-colour-range-20261023.json",
+      "09cf3c7c3641b9b1d9d37b54c513ae20a76df9ab5abae39590364bc55316e95d"
+    ],
+    "records/figure-reviews/figure-01/trace10-learner-handoff-20261020.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/trace10-learner-handoff-20261020.json",
+      "cec506c0abe92e60e694fbb2efaea7fb81282987e48b33053f82432cbd67b9d1"
+    ],
+    "records/figure-reviews/figure-01/trace10-learner-handoff-20261020.md": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/trace10-learner-handoff-20261020.md",
+      "be1fe18b1a9cae22cc82e4e2f216f5c734a62154a42a49002c94eb38913bafca"
+    ],
+    "records/figure-reviews/figure-01/version04-trace-palettes-2026-10-13.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/version04-trace-palettes-2026-10-13.json",
+      "eba96ec746e6c0b0d5dde4576ab85751b457b9ca29558c95976d41cfad9f22a4"
+    ],
+    "records/figure-reviews/figure-01/workflow-implementation-2026-10-12.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/workflow-implementation-2026-10-12.json",
+      "89508e43cbdcab132dcd6da76893f615e7f21f0e816d79e49e21bc45ecc015df"
+    ],
+    "records/figure-reviews/figure-01/working-html-display-2026-10-13-v10.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/working-html-display-2026-10-13-v10.json",
+      "71f1fe1438d63953977d41fc88c45e16e8aebbff3a1ebf88ea6ae39a08a95a75"
+    ],
+    "records/figure-reviews/figure-01/working-version-selection-2026-10-13-v10.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/working-version-selection-2026-10-13-v10.json",
+      "519d14da18f87d270adeb41acd651d73cfec604d9832ef10e7cf2f92ede3436d"
+    ],
+    "records/figure-reviews/figure-01/working-version-selection-2026-10-13-v13.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/working-version-selection-2026-10-13-v13.json",
+      "0025fe94f55e76d93841552eb14016ebfd51f0559c0dd5be522aae5c5a474d1d"
+    ],
+    "records/figure-reviews/figure-01/working-version-selection-2026-10-13-v15.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/working-version-selection-2026-10-13-v15.json",
+      "8dafeda138b06720a944260f5b5c44946108c66fd905ea4d7cf7924ca4335050"
+    ],
+    "records/figure-reviews/figure-01/working-version-selection-2026-10-13-v16.json": [
+      "Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/working-version-selection-2026-10-13-v16.json",
+      "ffa943f39adbbb645dec010eecad1f57c9a69df2404fcee3353a01236108475c"
+    ],
+    "records/figure-reviews/figure-02/block-notes-to-legend-20261015.json": [
+      "Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/block-notes-to-legend-20261015.json",
+      "27867b755a93b97624e20bc51420db6b8a229e4489de128481b918f53838f179"
+    ],
+    "records/figure-reviews/figure-02/canvas-overdraw-20261025.json": [
+      "Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/canvas-overdraw-20261025.json",
+      "47aa89cffa28adc0e25d2b1a185b83a9df1c93943c254bcef91a537133730af3"
+    ],
+    "records/figure-reviews/figure-02/canvas-visibility-publication-20261028.json": [
+      "Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/canvas-visibility-publication-20261028.json",
+      "8126d173e6804c264a821ff84b6b83e03de6db4b1ab31fb4a1c1f0ecdba9651c"
+    ],
+    "records/figure-reviews/figure-02/column-alignment-20261019.json": [
+      "Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/column-alignment-20261019.json",
+      "624a71725c88e808596adeb7a04f316a13c3d3cbd0f95a169f780bfe0615c77d"
+    ],
+    "records/figure-reviews/figure-02/compact-rows-20261015.json": [
+      "Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/compact-rows-20261015.json",
+      "e6e1f07b5a214f6bde2bc75b54e5703a2be149dbdec6ee0ed418d0727c7ac4b4"
+    ],
+    "records/figure-reviews/figure-02/figure2-axis-refinement-20261019.json": [
+      "Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/figure2-axis-refinement-20261019.json",
+      "ab586dcaea2fd84c45cd6a877e1997ed5d89c15a3f7bf57698078218b6feda6f"
+    ],
+    "records/figure-reviews/figure-02/g-exploratory-20261016.json": [
+      "Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/g-exploratory-20261016.json",
+      "a1a088c0c51dce6d22535183ae41289d77c15caad7f467d5ce5489a9e62a9999"
+    ],
+    "records/figure-reviews/figure-02/g-exploratory-asterisks-20261016.json": [
+      "Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/g-exploratory-asterisks-20261016.json",
+      "4baba3e690f227fd2e2d8e8b182635740cc7cd436ae5a562181757ff9bd0d28c"
+    ],
+    "records/figure-reviews/figure-02/g-native-style-20261015.json": [
+      "Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/g-native-style-20261015.json",
+      "b9c577baca40d353027b66f3040c8b971f07386ed1a2cc66ec85c215fdd8a8b0"
+    ],
+    "records/figure-reviews/figure-02/heatmap-ab-analysis-review-20261019.md": [
+      "Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/heatmap-ab-analysis-review-20261019.md",
+      "7691c0e41c43a060f62272fe9df6286ea1e5765f43a91340c518384b19ab0cb0"
+    ],
+    "records/figure-reviews/figure-02/placeholder-consistency-20261015.json": [
+      "Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/placeholder-consistency-20261015.json",
+      "c6598b1146e2c376d6603e8744802cdca3dac42037825251d58d948f571351bf"
+    ],
+    "records/figure-reviews/figure-02/six-heatmap-row-evidence.json": [
+      "Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/six-heatmap-row-evidence.json",
+      "0b981c5d6a530f565c166246d054730ae5ccf391362caa2deeb6976c491ed4b8"
+    ],
+    "records/figure-reviews/figure-02/trace3-matched-delay-20261019.json": [
+      "Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/trace3-matched-delay-20261019.json",
+      "88b42e4f69fef916d0f1b702551a421af0ad377581a26a637044e8ac53a87e49"
+    ],
+    "records/figure-reviews/figure-03/blup-comparison-20261025.json": [
+      "Paper Figures/Workspace/Figures/figure-03/assembly/studies/figure-reviews/blup-comparison-20261025.json",
+      "e11cfc87fb05c3d265d846879cd867de45ad69fde51c5ccd8e0b3b231815c6f1"
+    ],
+    "records/figure-reviews/figure-03/exploratory-atlas-2026-10-15.json": [
+      "Paper Figures/Workspace/Figures/figure-03/assembly/studies/figure-reviews/exploratory-atlas-2026-10-15.json",
+      "d132efb9675378c6361d031aeedc29064a936c5be51e3fb1daea05a17e8ba095"
+    ],
+    "records/figure-reviews/figure-03/figure2-reference-scale-G-outcome-2026-10-15.json": [
+      "Paper Figures/Workspace/Figures/figure-03/assembly/studies/figure-reviews/figure2-reference-scale-G-outcome-2026-10-15.json",
+      "d9202f9369572ded392fb2e86b4382dab22fddcbea0190480ffd4f9a34b7afc6"
+    ],
+    "records/figure-reviews/figure-03/main-paper-single-path-2026-10-16.json": [
+      "Paper Figures/Workspace/Figures/figure-03/assembly/studies/figure-reviews/main-paper-single-path-2026-10-16.json",
+      "878eafa69629226f4cd0ddb4d6e870844cee98d5a249993eec70f93183f0bd8b"
+    ],
+    "records/figure-reviews/figure-04/3strace-model-draft-verification-20261022.json": [
+      "Paper Figures/Workspace/Figures/figure-04/assembly/studies/figure-reviews/3strace-model-draft-verification-20261022.json",
+      "a21f19708ef18347109b9bc7b3be9b671fbf4be91560263ce3bbefca2d3e51d7"
+    ],
+    "records/figure-reviews/figure-04/chat-planning-20261023.json": [
+      "Paper Figures/Workspace/Figures/figure-04/assembly/studies/figure-reviews/chat-planning-20261023.json",
+      "cf0e790d8bf979e2051485b8cfbeef0a75fcbdb4d61f376f1d4483734e2aede4"
+    ],
+    "records/figure-reviews/panel-style-consistency-audit.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/panel-style-consistency-audit.json",
+      "0e1a9c0bcc23004185eab74d6177dee58f96781946e5c6efd28645fd132a89c3"
+    ],
+    "records/figure-reviews/shared/axis-geometry-legends-20261015.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/shared/axis-geometry-legends-20261015.json",
+      "0b22f6e04fe726e9b49747b371017410188d4e15301a150b0852ef6869c4f56e"
+    ],
+    "records/figure-reviews/shared/axis-identification-registration-20261015.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/shared/axis-identification-registration-20261015.json",
+      "6a60353a25eaba03e9c634bbfbfcdd4fe6a3390ab02af154df027cb43b59095d"
+    ],
+    "records/figure-reviews/shared/control-first-ordering-20261015.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/shared/control-first-ordering-20261015.json",
+      "1d7800d1a73aa6662223bc45e8c20f3fe6f4dc970b6c216dbb55437a992569d8"
+    ],
+    "records/figure-reviews/shared/figure-guide-consolidation-20261031.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/shared/figure-guide-consolidation-20261031.json",
+      "d827c21489dc7e603330c8413698cacc09795421581684cc3c4336b894f6a85a"
+    ],
+    "records/figure-reviews/shared/layout-frame-implementation.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/shared/layout-frame-implementation.json",
+      "fb0a681a581bf88f00dba709fd71c167a50d736d53b09cc86a8d3b9d427e72be"
+    ],
+    "records/figure-reviews/shared/main-paper-collection-20261015.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/shared/main-paper-collection-20261015.json",
+      "d3bc4efa28e318b6c25640365c12554606304432d886f5b00e5aad0ae81ad7b8"
+    ],
+    "records/figure-reviews/shared/offline-all-panel-artwork-2026-10-15.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/shared/offline-all-panel-artwork-2026-10-15.json",
+      "e32f8fb0df8634f865d7794339751b1dc662dd01d5c7e64a2ef8acbc974139c6"
+    ],
+    "records/figure-reviews/shared/offline-frozen-artwork-2026-10-15.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/shared/offline-frozen-artwork-2026-10-15.json",
+      "025ca48b59053204f216e604f339e247cb87683db3df5d69304ca84df48950cf"
+    ],
+    "records/figure-reviews/shared/panel-relationships-axis-titles-20261015.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/shared/panel-relationships-axis-titles-20261015.json",
+      "4987468b3391a7d4dce46fdccf031ff6238fe60ec9800b39b47183fad3b24e98"
+    ],
+    "records/figure-reviews/shared/plotting-theme-integration-20261016.md": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/shared/plotting-theme-integration-20261016.md",
+      "462826d73f127cf8af9a2e025b140e8e132c0031005c6b772f9f674ba06c22f4"
+    ],
+    "records/figure-reviews/shared/workflow-optimization-20261030.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/shared/workflow-optimization-20261030.json",
+      "532efe89fb1cbdef98e03a8e3ac3c4b7763e2fd7ee3be056705f33d0da118d44"
+    ],
+    "records/figure-reviews/workflow-efficiency-20261029.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/workflow-efficiency-20261029.json",
+      "3f2c95daf22138dc386b66d13b1912fb317fcdb07b651db2f842f494d10e24d6"
+    ],
+    "records/repository-archive/2026-10-17-retired-styling/protected-inputs.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/2026-10-17-retired-styling/protected-inputs.json",
+      "9cb90f73d47073d29627675cbac28d1c789b06e363662974e6deb896a67a7eae"
+    ],
+    "records/repository-archive/2026-10-17-retired-styling/validation.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/2026-10-17-retired-styling/validation.json",
+      "281eeb47002943d9fcba5575ef1578438c3c41627005f665751e913e18316479"
+    ],
+    "records/repository-archive/figure-guide-consolidation-20261031/source-snapshots.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/figure-guide-consolidation-20261031/source-snapshots.json",
+      "293d40f3993205108c4f2984950beeaf7ed8703c9f43aa845b4ee7bda6d9ca00"
+    ],
+    "records/repository-archive/handoff-git-history-20261026/completed-transfer.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/handoff-git-history-20261026/completed-transfer.json",
+      "3c3139d98793d205052db5abdfb58b2a9398a60f31b1d552242f5174afd080d0"
+    ],
+    "records/repository-archive/intake-quarantine-20261024/completed-transfer.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/intake-quarantine-20261024/completed-transfer.json",
+      "c57a667b425938e66cd0c224d62a364e9dabd13a7093e839c9b1d8d380f99b20"
+    ],
+    "records/repository-archive/learner-plan-consolidation-20261011/verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/learner-plan-consolidation-20261011/verification.json",
+      "cc2421d46dcba920bb5af3f32b152faacc1d2c53887c90849479936a3eb83472"
+    ],
+    "records/repository-archive/plan-policy-review-20261011/record.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/plan-policy-review-20261011/record.json",
+      "5e95ffa18d5fb334604f79b6af09619f536913dbf2c27ad646e185473d28f21a"
+    ],
+    "records/repository-archive/plan-policy-review-20261011/verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/plan-policy-review-20261011/verification.json",
+      "dd1f08e700ed03bbd9df6af7a46cb162eb7fb9392694dd7b1f98b0e60c7ec49c"
+    ],
+    "records/repository-archive/plan-renumbering-20261012/verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/plan-renumbering-20261012/verification.json",
+      "7cc4721fedb419facf8bc7b8c8c42653a8e424ade57e755824751a31bfe5f383"
+    ],
+    "records/repository-archive/repository-organization-20261029/receipt.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/repository-organization-20261029/receipt.json",
+      "df57f0d32d8ff96ca7af6e1b6a69cffe8b1b3c9aa55095ca24592b97c08e664e"
+    ],
+    "records/repository-archive/script-extracted-drivers-20261024/completed-transfer.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/script-extracted-drivers-20261024/completed-transfer.json",
+      "885f15e3d65cb88b5a0210e061c6cfabf40a8fb95397f7598f0e2b424c7c4a6a"
+    ],
+    "records/repository-archive/script-organization-20261024/authority-before.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/script-organization-20261024/authority-before.json",
+      "a6ace691c5a1688a4adbf3629f854f69f9bcf4e8c1872fbaaa5de1065cc706ac"
+    ],
+    "records/repository-archive/script-organization-20261024/command-relocations.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/script-organization-20261024/command-relocations.json",
+      "e0023e566420fff90f3d7b7c568d63d7941aa74fe455ec98ac58986a7c412b02"
+    ],
+    "records/repository-archive/script-organization-20261024/completed-transfer.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/script-organization-20261024/completed-transfer.json",
+      "b6dd27c08a91170265026c808b28d1448cc52dc393cb788d710d583ca963cf71"
+    ],
+    "records/repository-archive/script-organization-20261024/original-sources.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/script-organization-20261024/original-sources.json",
+      "b9b1e9ec488211d580f1d5bc731f47bcccb509e596e6f272b6e1facaab42c59e"
+    ],
+    "records/repository-archive/script-organization-20261024/preservation-verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/script-organization-20261024/preservation-verification.json",
+      "5529b49f0ff8a82530c03479448c46d8fad3628be6d892fb3c99ea5f7f84043c"
+    ],
+    "records/repository-archive/script-organization-20261024/verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/script-organization-20261024/verification.json",
+      "99917be7db9459aaecc4ebd2bd331bc13220c29cf7f58cea23acc2de5034b03a"
+    ],
+    "records/repository-archive/singlefish-heatmap-code-20261013/completed-transfer.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/singlefish-heatmap-code-20261013/completed-transfer.json",
+      "9db1245ad7bb7c4439cd65e3f7a803a28a95240bb19a2a3b81792506833fd86a"
+    ],
+    "records/repository-archive/singlefish-heatmap-code-20261013/copy-verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/singlefish-heatmap-code-20261013/copy-verification.json",
+      "af8eea153212db8715ab2dbcc539e780094b937343fe78075b4e0784d6af6bf7"
+    ],
+    "records/repository-archive/singlefish-heatmaps-20261013/completed-transfer.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/singlefish-heatmaps-20261013/completed-transfer.json",
+      "b7a6fc280c93424393a12b31a5aae977dd852dee59cd2c41627ebcbb10816dba"
+    ],
+    "records/repository-archive/singlefish-heatmaps-20261013/copy-verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/singlefish-heatmaps-20261013/copy-verification.json",
+      "3f5c24c5a472600ecfbea127516994a9399f0cff0ec20474a14b05fdc43c419d"
+    ],
+    "records/repository-archive/singlefish-heatmaps-20261013/post-archive-verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/singlefish-heatmaps-20261013/post-archive-verification.json",
+      "694b50ec848412bfa7595e4e549bc70d9c2d7a3ca3e26a20f7aef3b84cf3e9cc"
+    ],
+    "records/repository-archive/study-sources-20261023/completed-transfer.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/study-sources-20261023/completed-transfer.json",
+      "89faaf135429e0736bbf54f2c89e72a5d559b3d3d2e88ebf5a91ace993556ebb"
+    ],
+    "records/repository-archive/study-sources-20261023/verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/study-sources-20261023/verification.json",
+      "3d9f6e69516977d913d7721b367abdee2d9d89b4337fb3fb57e7c75e422ac252"
+    ],
+    "records/repository-history/2026-10-13-paper-structure-review/ssd-review-inventory.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-13-paper-structure-review/ssd-review-inventory.json",
+      "898230a46bee27c981f8fd058835ef15b9738d611745e0e0115f314e77e1016d"
+    ],
+    "records/repository-history/2026-10-13-paper-structure-review/verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-13-paper-structure-review/verification.json",
+      "5792670993070676dc8e2d0d3f6fb8e089305e61dcefba9d0b293f1ea3e7dd7d"
+    ],
+    "records/repository-history/2026-10-13-paper-structure/original-navigation/figure-reviews/legend-text-relocation.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-13-paper-structure/original-navigation/figure-reviews/legend-text-relocation.json",
+      "1c9bff1b3cad0b3842385307f62032af07cd04b42dcc1aa8fa370b2ac849162d"
+    ],
+    "records/repository-history/2026-10-13-paper-structure/starting-git-status.txt": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-13-paper-structure/starting-git-status.txt",
+      "7efc55e969fddcd3399b5186193c1e1f74e43470515dde45b92a9540fec84afe"
+    ],
+    "records/repository-history/2026-10-13-paper-structure/starting-inventory.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-13-paper-structure/starting-inventory.json",
+      "689bb8767e43790ef9985868ead6463532090eea398884bd097493db519fea22"
+    ],
+    "records/repository-history/2026-10-13-paper-structure/starting-state.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-13-paper-structure/starting-state.json",
+      "679a836aad6820dff27c70a0a1ddb2803b22bb8bc434e69e702913812fcbba81"
+    ],
+    "records/repository-history/2026-10-13-paper-structure/verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-13-paper-structure/verification.json",
+      "ce67de83ebb7968589d2a16802e159808f04f3562245b79e12d771c50509e058"
+    ],
+    "records/repository-history/2026-10-17-organization-reconciliation/original-documents/configs/paper-figures/behavior-paper.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-17-organization-reconciliation/original-documents/configs/paper-figures/behavior-paper.json",
+      "b412e309fd2da004251d58994a676fec8d2d80c25ec7788d0595099b0a52d26b"
+    ],
+    "records/repository-history/2026-10-17-organization-reconciliation/original-documents/docs/project-maintenance/structure-policy.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-17-organization-reconciliation/original-documents/docs/project-maintenance/structure-policy.json",
+      "9bdc762cd1b6978dd2df5a47b49a4200d4a6663cc729be1bccab7bcd0bf5c785"
+    ],
+    "records/repository-history/2026-10-17-organization-reconciliation/recovered-originals/figure-02-legend-at-A-freeze.md": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-17-organization-reconciliation/recovered-originals/figure-02-legend-at-A-freeze.md",
+      "c5c38c0483e9cc0b2845932af15d1fcc84f19d2e53f705a5aac3c367de76c616"
+    ],
+    "records/repository-history/2026-10-17-organization-reconciliation/verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-17-organization-reconciliation/verification.json",
+      "9418e9df7b55139e3a1d30a3749c975972c44b3d86785c63a51196cc23f18408"
+    ],
+    "records/repository-history/2026-10-18-pc-handoff/readiness-audit.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-18-pc-handoff/readiness-audit.json",
+      "072064578e7f00c29e9b3ac398410226ecad086987b140c1b0bd465aacb50c0f"
+    ],
+    "records/repository-history/2026-10-18-pc-output-cleanup/ClassicalConditioning-Outputs-archived-prune.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-18-pc-output-cleanup/ClassicalConditioning-Outputs-archived-prune.json",
+      "844997b262dfce9d4e8027c58f001afbca7ce75891c5d6e7ef7459da5e22bfa8"
+    ],
+    "records/repository-history/2026-10-18-pc-output-cleanup/Results_refactored-archived-prune.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-18-pc-output-cleanup/Results_refactored-archived-prune.json",
+      "093b3878e464b09168d0c6db2475c148ab9f98964ffc30d717222c51f103fcc6"
+    ],
+    "records/repository-history/2026-10-18-pc-output-cleanup/cleanup.py": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-18-pc-output-cleanup/cleanup.py",
+      "3b80b11aef41c4fd0ed6cb8efc3947e679897953f3b71966646c459eff7d3fe1"
+    ],
+    "records/repository-history/2026-10-18-pc-output-cleanup/completed.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-18-pc-output-cleanup/completed.json",
+      "e32e9147bd8e8a1636e886db1e330e868588ace5f2ffbc44fcc5500a0b41a8e2"
+    ],
+    "records/repository-history/2026-10-18-pc-output-cleanup/figure2-mirror-verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-18-pc-output-cleanup/figure2-mirror-verification.json",
+      "ced99f787e75ad2fbf4dab4036e5c51945ebedb431e4a0959b4ad571a1c4da00"
+    ],
+    "records/repository-history/2026-10-18-pc-output-cleanup/figure2-pc-originals-transfer-inventory.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-18-pc-output-cleanup/figure2-pc-originals-transfer-inventory.json",
+      "e8bad6418a420e2ed0dad4e49d30d2a6d16f5563f11db1d2cca5c97d06757bd3"
+    ],
+    "records/repository-history/2026-10-18-pc-output-cleanup/old-delay-run-records-and-previews-transfer-inventory.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-18-pc-output-cleanup/old-delay-run-records-and-previews-transfer-inventory.json",
+      "7b6f90aadad1b6737fbd5c6a4f7f91feb0fbcdbf38c1638aa363cd026a8f0669"
+    ],
+    "records/repository-history/2026-10-18-pc-output-cleanup/prepared.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-18-pc-output-cleanup/prepared.json",
+      "7fdec7604b7f448903b7b6d1f1057d6cbae78a2d1ebbc42658149ad0fef989de"
+    ],
+    "records/repository-history/2026-10-18-pc-output-cleanup/retained-source-verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-18-pc-output-cleanup/retained-source-verification.json",
+      "a0cd61f98e009230f68e2c2e1acccc00b7748a9dd243481055c28bff64ca3daf"
+    ],
+    "records/repository-history/2026-10-18-pc-output-cleanup/source-verification-progress.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-18-pc-output-cleanup/source-verification-progress.json",
+      "1fe95291823eebd976a8124092ae997d816f0291d96ea127366c96c80a3a7b44"
+    ],
+    "records/repository-history/2026-10-18-pc-output-cleanup/starting-inventory.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-18-pc-output-cleanup/starting-inventory.json",
+      "ce7dd4d04d642380b6a62e158cdfa2ee4fe0cdcb80ff73de738b1f98baeff167"
+    ],
+    "records/repository-history/2026-10-23-repository-output-review/external-structure-verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-repository-output-review/external-structure-verification.json",
+      "5d6f0fed828e9ebdcdbd877315b75975fd4937534bad14977d4080d5fccf0539"
+    ],
+    "records/repository-history/2026-10-23-repository-output-review/historical-link-assessment.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-repository-output-review/historical-link-assessment.json",
+      "18a9d8db88836a7fb8d8725763b9c12b3dbc93810067e737066117592da8311f"
+    ],
+    "records/repository-history/2026-10-23-repository-output-review/navigation-changes.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-repository-output-review/navigation-changes.json",
+      "e06d7f8c0ee42aa979e1f7e2d9b87e7dd7fc6d8a5aeb4ca5f957f4e251d30d90"
+    ],
+    "records/repository-history/2026-10-23-repository-output-review/original-navigation/ssd-output-README.md": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-repository-output-review/original-navigation/ssd-output-README.md",
+      "f5b29aa9e20ccdda81878fd96ad9b20730ca898e98b4d70c70ab7964abc775b3"
+    ],
+    "records/repository-history/2026-10-23-repository-output-review/ownership-assessment.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-repository-output-review/ownership-assessment.json",
+      "fac44c5f7a9abb44ec79a8264f4e76b40b77163c414c31f6942ddeb66452e2b6"
+    ],
+    "records/repository-history/2026-10-23-repository-output-review/source-bindings.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-repository-output-review/source-bindings.json",
+      "ce0a279c90d9fb4916ddd98f2e8028fde78a8aebc7ebca2f17af7871edd83e56"
+    ],
+    "records/repository-history/2026-10-23-repository-output-review/ssd-inventory-summary.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-repository-output-review/ssd-inventory-summary.json",
+      "eb2ebc93a1a5ba43914228690f9278757708c6b36a32bd54969f0ed0feef8f52"
+    ],
+    "records/repository-history/2026-10-23-repository-output-review/ssd-publication.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-repository-output-review/ssd-publication.json",
+      "29f2781affd1125f12a358666f894397712e4a2c67502f17680a6e0ecc33b38c"
+    ],
+    "records/repository-history/2026-10-23-repository-output-review/verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-repository-output-review/verification.json",
+      "234e4dab580970b9cbf5709176285e7fae04515a90e62762fc615bfbf7e41c7b"
+    ],
+    "records/repository-history/2026-10-23-script-lifecycle/assessment.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-script-lifecycle/assessment.json",
+      "7ffad89ac2ad345b8100f01250a3b632da47870a72dac31a79349eb26d80f19e"
+    ],
+    "records/repository-history/2026-10-23-script-lifecycle/disposition-proposals.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-script-lifecycle/disposition-proposals.json",
+      "d0ca79f3caa6c1fd57e53f0e86ffe0623ece03873e2c347ba7128af5543b7557"
+    ],
+    "records/repository-history/2026-10-23-script-lifecycle/external-working-copy-mismatches.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-script-lifecycle/external-working-copy-mismatches.json",
+      "59c8d0c133cb0c62832517cf10967e3682c01dd1b0928b81b2d9f15d39d1a52c"
+    ],
+    "records/repository-history/2026-10-23-script-lifecycle/proposed-archive.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-script-lifecycle/proposed-archive.json",
+      "711db6a9e89ce0e20b8b8b6c53430e46620b749f6610382523801240e699e20f"
+    ],
+    "records/repository-history/2026-10-23-script-lifecycle/starting-state.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-script-lifecycle/starting-state.json",
+      "c6f8af70f127005ca2781fea836ee9bcc3d5d6ec7e8c19108c2126af63ed342a"
+    ],
+    "records/repository-history/2026-10-23-script-lifecycle/verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-script-lifecycle/verification.json",
+      "fbf6cfe2051792fc91b0b8a56134df7e142adc8a641972191ad74fe730a549e5"
+    ],
+    "records/repository-history/2026-10-23-study-artifact-policy.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-study-artifact-policy.json",
+      "194283ba834408cae829b7055d2a4a85a6e3b4fc0983a5e49a7cc560e16d4a35"
+    ],
+    "records/repository-history/2026-10-24-joaquim-storage-audit/audit.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-24-joaquim-storage-audit/audit.json",
+      "29282c147595cae5065ffc60af63f095a3272303baeda5b6763b3f3a93736397"
+    ],
+    "records/repository-history/2026-10-24-scripts-audit/audit.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-24-scripts-audit/audit.json",
+      "8518e3de16912d8e03707b25c6270c43602442ea40c742868d7bd67d3ab20495"
+    ],
+    "records/repository-history/2026-10-24-storage-organization/implementation.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-24-storage-organization/implementation.json",
+      "bf894edfd10bae34f1d9406da889438c3bd1b1d306f7ccf257875c52cf8c534f"
+    ],
+    "records/repository-history/2026-10-25-ci-removal/record.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-25-ci-removal/record.json",
+      "8512ca09e7d4dbe77aea18048ca1f8661b80e5a5df4bd32590180da1bfb26daa"
+    ],
+    "records/repository-history/2026-10-26-storage-disposition-review/figure2-g-guide-bundle-review.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/figure2-g-guide-bundle-review.json",
+      "0a1b1e0fc5eea9f0c3ec2835a7cb4af38175164c13abba15c1e629f02745f491"
+    ],
+    "records/repository-history/2026-10-26-storage-disposition-review/font-cache-assessment.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/font-cache-assessment.json",
+      "106c09014924fc4f98f88b723a5eb3c1c2b752e498979f676ba2b6c1ab148c56"
+    ],
+    "records/repository-history/2026-10-26-storage-disposition-review/font-cache-disposition.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/font-cache-disposition.json",
+      "ec92b196c52561627bde23973c1e7bb1c5bfee1b80d47f3c96a7bfbf0c2de10b"
+    ],
+    "records/repository-history/2026-10-26-storage-disposition-review/handoff-source-review.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/handoff-source-review.json",
+      "e004922f88f54987c2433a972629dbee5ad44076b53867d2484943eb96add7b4"
+    ],
+    "records/repository-history/2026-10-26-storage-disposition-review/historical-figure1-png-renaming.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/historical-figure1-png-renaming.json",
+      "24c1996190d77ba4b28e9e69caed996b0b5dd5155da821f3d37d4d61e6c1f300"
+    ],
+    "records/repository-history/2026-10-26-storage-disposition-review/historical-png-renaming-originals/relocations.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/historical-png-renaming-originals/relocations.json",
+      "97e62e79afa7d7fa1678dfe9e7a6d240aedd30f6ecad6ed6422bedd4b9cc1ca1"
+    ],
+    "records/repository-history/2026-10-26-storage-disposition-review/historical-png-renaming-originals/verified-artifact-locations.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/historical-png-renaming-originals/verified-artifact-locations.json",
+      "0c68c76b305cd600d607fc70b8caba9e999a08ef461e693d5829ba187281d366"
+    ],
+    "records/repository-history/2026-10-26-storage-disposition-review/intake-quarantine-assessment.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/intake-quarantine-assessment.json",
+      "331d9b937ceb005c4b11ea92b127bf495bbcc75d7655ed53dc9ba4316da9ee01"
+    ],
+    "records/repository-history/2026-10-26-storage-disposition-review/quarantine-disposition-originals/structure-policy.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/quarantine-disposition-originals/structure-policy.json",
+      "b538216bf532f8a16d87e49c41345fbfb6394f88f794b89cedf9a4a0a0dda89c"
+    ],
+    "records/repository-history/2026-10-26-storage-disposition-review/quarantine-disposition-originals/verified-artifact-locations.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/quarantine-disposition-originals/verified-artifact-locations.json",
+      "19cccf36acee024008441d3003803ce9d23e8cf68291464bddb199e6a9ebc19d"
+    ],
+    "records/repository-history/2026-10-26-storage-disposition-review/raw-duplicate-disposition.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/raw-duplicate-disposition.json",
+      "4dde8555aad9fb87f7cc2ab2c0574d2e862ae10876b82cdb4732b242b25c9d15"
+    ],
+    "records/repository-history/2026-10-26-storage-disposition-review/review-library-snapshot-disposition.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/review-library-snapshot-disposition.json",
+      "1dc65701c8b6bc2ca7f225e0121f31eca59a50b8aabbe32e3c3764f39493c1a4"
+    ],
+    "records/repository-history/2026-10-26-storage-disposition-review/root-svg-disposition-originals/relocations.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/root-svg-disposition-originals/relocations.json",
+      "a1900bc24371ed3eca927b83e8c0568740aaf05450b8807269144fb474cf2c11"
+    ],
+    "records/repository-history/2026-10-26-storage-disposition-review/root-svg-disposition-originals/verified-artifact-locations.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/root-svg-disposition-originals/verified-artifact-locations.json",
+      "35cc6e274950d911f9bdfddc05833fc07098c83f579ad7506d4b8008c0680e76"
+    ],
+    "records/repository-history/2026-10-26-storage-disposition-review/root-svg-disposition.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/root-svg-disposition.json",
+      "942c6bedd010adf090cbeddaf22c910e86211723d5b8fea78320f28074c213e0"
+    ],
+    "records/repository-history/2026-10-27-instruction-audit/verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-27-instruction-audit/verification.json",
+      "b4daa1a7767bf9164bbe789bc3b04a0b932d5701d7a10a5d99fb5b2de7851df0"
+    ],
+    "records/repository-history/2026-10-27-ordered-figure-library/publication.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-27-ordered-figure-library/publication.json",
+      "8ea15065a702da9c92e62bfaf0c1e978fb031064439bebe13131b92906096cbe"
+    ],
+    "records/repository-history/2026-10-27-storage-consolidation/completion.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-27-storage-consolidation/completion.json",
+      "5b1d5ef35f11fcb90d969636fb620329d352eac8006ccfc42dc7ea81b68c84d6"
+    ],
+    "records/repository-history/2026-10-27-storage-consolidation/followup-completion.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-27-storage-consolidation/followup-completion.json",
+      "3e87ef4279229e360e9bf666429990f5ec8024528ae9c51b41f8720b8a254f17"
+    ],
+    "records/repository-history/2026-10-28-eight-folder-audit/evidence.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-28-eight-folder-audit/evidence.json",
+      "22048a4776ff7ddf81427b2e110bc89568d7f5b70f856ff2a0f6f15ac28e210b"
+    ],
+    "records/repository-history/2026-10-28-offline-cache-retirement/completion.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-28-offline-cache-retirement/completion.json",
+      "e88924e3e6d1c2e8981971a5aff01bf925f73f5338d009296b09576d10ab16c2"
+    ],
+    "records/repository-history/2026-10-28-ssd-portability/checkout-byte-restoration.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-28-ssd-portability/checkout-byte-restoration.json",
+      "99acc31550e24bd5dacf266f3f20914665d6b8163d073bee77ebea4c5146f2f3"
+    ],
+    "records/repository-history/2026-10-28-ssd-portability/mac-live-checkout.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-28-ssd-portability/mac-live-checkout.json",
+      "19bc5e24d515777a19643617d70d6ae0271d7017fb8f52a0782f29dc5d787630"
+    ],
+    "records/repository-history/2026-10-28-ssd-portability/mac-mounted-ssd-verification.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-28-ssd-portability/mac-mounted-ssd-verification.json",
+      "d0a3d2539920fa18f235483271ce76e210ca80099fb7b04d5c341893019bfbc0"
+    ],
+    "records/repository-history/2026-10-28-ssd-portability/protected-originals/3strace-model-draft-start-20261022.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-28-ssd-portability/protected-originals/3strace-model-draft-start-20261022.json",
+      "bcf6a460604bc36e2d86343f8d577b15684f10dbd031aa4025d545bfd50b43f8"
+    ],
+    "records/repository-history/2026-10-28-ssd-portability/source-reconciliation.json": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-28-ssd-portability/source-reconciliation.json",
+      "e8870666718ea4a8f990366618f7e0dec2aae8a966bbc45aede5fcb4eae7f7d9"
+    ],
+    "records/repository-history/delay-additions-2026-10-18.md": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/delay-additions-2026-10-18.md",
+      "1f9f6c4c65494ba2358dcf0ced930e7f00cfe4fe0c98cc6853de48726e71af61"
+    ],
+    "records/repository-history/trace10-additions-2026-10-18-processing.md": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/trace10-additions-2026-10-18-processing.md",
+      "89317dc96d23648e63e4d709175ccbd57786c1a1718e58cae0c29ff06602c39b"
+    ],
+    "records/repository-history/trace10-additions-2026-10-18.md": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/trace10-additions-2026-10-18.md",
+      "1b0220beb5e3a3a87f369502f062bd5e0a7516b0415d81ad2297f4b8554cd9b8"
+    ],
+    "records/repository-history/trace10-additions-2026-10-19-recovery.md": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/trace10-additions-2026-10-19-recovery.md",
+      "5390096eea027bce7ef6f19bb1455f7b090411f5853bea3be2575f710aa7f891"
+    ],
+    "records/repository-history/trace3-additions-2026-10-18.md": [
+      "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/trace3-additions-2026-10-18.md",
+      "d4d70085a1af7d730e657853f341a11a41186c45c6a6b4fbf00ff11f802945cb"
+    ],
+    "records/scientific-evidence/analyses/figure-02-g-independent/fast-lmm-equivalence-2026-10-14.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/analyses/figure-02-g-independent/fast-lmm-equivalence-2026-10-14.json",
+      "923ecaa4d6fcf750f5964752c4a4a2e9e1b735a1a736cfdbe9486c847dc7245c"
+    ],
+    "records/scientific-evidence/analyses/figure-02-ghi-statistical-audit.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/analyses/figure-02-ghi-statistical-audit.json",
+      "608a273defbf3d956c5adc6bf7304a80586bc4323db66ee054e26cd53f8eb4a7"
+    ],
+    "records/scientific-evidence/audits/2026-10-18-trace10-work-review.md": [
+      "Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/audits/2026-10-18-trace10-work-review.md",
+      "bd9e5cf89aa35b4c5283d0c238c6f9e870af0aa2458854b6b062c11e36a82a2c"
+    ],
+    "records/scientific-evidence/audits/2026-12-03-behavioral-code/bout-to-group.md": [
+      "Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/audits/2026-12-03-behavioral-code/bout-to-group.md",
+      "4d830f590c2a267e0bbed07397d532f33e32fde61ad79f0614c6c8eeab7047ee"
+    ],
+    "records/scientific-evidence/audits/2026-12-03-behavioral-code/completed-plan-01.1.md": [
+      "Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/audits/2026-12-03-behavioral-code/completed-plan-01.1.md",
+      "7ff0d66974053b14fb6052ad884fc20598174d6c38f929d6bffba1ddeedb99b6"
+    ],
+    "records/scientific-evidence/audits/2026-12-03-behavioral-code/fish-to-figures.md": [
+      "Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/audits/2026-12-03-behavioral-code/fish-to-figures.md",
+      "b6c8a52fc8eec95a64d01192dd72f3d500698ea19a123b2f835e516204812622"
+    ],
+    "records/scientific-evidence/audits/2026-12-03-behavioral-code/recording-to-bout.md": [
+      "Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/audits/2026-12-03-behavioral-code/recording-to-bout.md",
+      "b2706e75aca9a21905fbbc14275e893ba43c80db8938ea2d0f4a5ecfcf21c26f"
+    ],
+    "records/scientific-evidence/audits/2026-12-03-behavioral-code/working-tree.sha256": [
+      "Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/audits/2026-12-03-behavioral-code/working-tree.sha256",
+      "09742d4002b52c42d5f6a1e3448fc7e3e678b4138c28ed9a7aa014726fe15014"
+    ],
+    "records/scientific-evidence/audits/2026-12-06-figure2-provisional-freshness.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/audits/2026-12-06-figure2-provisional-freshness.json",
+      "eeeee208110c63c35ef8e8fc372f80c9f8b71f7447cf1fdba2271b88268d1f38"
+    ],
+    "records/scientific-evidence/audits/2026-12-06-j-raw-metadata-comparison.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/audits/2026-12-06-j-raw-metadata-comparison.json",
+      "364cd76802c3cd2bc6f0fea4a9f4a277dcdf6580c6b28e6f4d02ececd359ab01"
+    ],
+    "records/scientific-evidence/audits/2026-12-07-cs-us-window-regression.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/audits/2026-12-07-cs-us-window-regression.json",
+      "30ff722815021a37ae0c3aa39aa24b9a3d12af082aca58303dee6b4659de5ad0"
+    ],
+    "records/scientific-evidence/audits/figure-build-integrity-2026-10-12.json": [
+      "Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/audits/figure-build-integrity-2026-10-12.json",
+      "17ee4853d2fac9299856266171a3ca1049d66c0ffc40583cd4deb31b2a515b11"
+    ]
+  },
+  "schema": 1
+}

@@ -39,10 +39,12 @@ def packed(data):
     return (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode()
 
 
-def contained(root, relative):
+def contained(root, relative, *, offline=False):
     path = Path(relative)
-    if path.is_absolute() or ".." in path.parts or "\\" in relative or ":" in relative:
+    if path.anchor or ".." in path.parts or "\\" in relative or ":" in relative:
         raise ValueError("Catalogue paths must be relative without traversal: " + relative)
+    if offline:
+        return root / path
     result = (root / path).resolve()
     if not result.is_relative_to(root.resolve()):
         raise ValueError("Catalogue path escapes its root: " + relative)
@@ -156,7 +158,7 @@ def check(catalogue, repo=ROOT, outputs=OUTPUTS, archive=ARCHIVE, *, external=Fa
             ids.add(entry["id"])
             storage = entry["storage"]
             try:
-                path = contained(roots[storage], entry["path"])
+                path = contained(roots[storage], entry["path"], offline=not external and storage != "repo")
                 if external and storage == "outputs":
                     path = relocated_external_directory(path, repo=repo)
                 if storage != "repo" and not re.fullmatch(r"[0-9a-f]{64}", entry.get("sha256", "")):

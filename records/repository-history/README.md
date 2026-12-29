@@ -12,7 +12,7 @@ Use [project documentation](../../docs/README.md) for current guidance. Historic
 - [Retired maintenance reports and recovery paths](#retired-maintenance-prose) cover structure implementation, organization reconciliation, script lifecycle, local CI, output review and storage disposition.
 - [Transfer record navigation](transfers/INDEX.md): current transfer procedure and preserved dated handoffs.
 
-- [23 October study-artifact policy and personal skill adaptation](2026-10-23-study-artifact-policy.json): SSD-owned study Markdown/HTML, exact personal-skill backups and the planned dependency-aware migration.
+- [23 October study-artifact policy and personal skill adaptation](<../../../Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-study-artifact-policy.json>): SSD-owned study Markdown/HTML, exact personal-skill backups and the planned dependency-aware migration.
 
 - [28 October SSD portability reconciliation](2026-10-28-ssd-portability/README.md): authenticated Mac/PC source preservation, restored consolidation safeguards, portable storage and byte protection, verification and remaining native-platform coverage.
 

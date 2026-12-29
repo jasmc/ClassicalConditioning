@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure 3 · Comparing individual Delay responses</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#132f3d;--green:#00694f;--blue:#245ea1;--muted:#465d6d;--line:#d6e1e3;--bg:#f2f6f7;--pale:#e3f3ec}
+body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1480px;margin:auto;padding:17px 26px 28px}h1,h2,p{margin:0}h1{font-size:clamp(22px,2.1vw,31px);letter-spacing:-.7px}h2{font-size:19px;line-height:1.28}p,.muted{color:var(--muted)}
+header,.line,.tabs,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.spread{justify-content:space-between}
+header{margin-bottom:13px}.eyebrow{font-size:11px;font-weight:bold;letter-spacing:1.7px;text-transform:uppercase;color:var(--green)}
+button,select{font:inherit;color:var(--ink);background:white;cursor:pointer;border:1px solid #c8d6da;border-radius:6px;padding:6px 11px}button:hover,select:hover{background:#e8f4ee}button.active{background:var(--ink);color:white;border-color:var(--ink)}button:focus-visible,select:focus-visible{outline:3px solid #e7ab3d}button:disabled{opacity:.42;cursor:default}
+.tabs{gap:4px}nav button{font-weight:bold;padding:8px 14px}
+.box{background:white;border-radius:10px;border:1px solid var(--line);padding:15px 19px;margin:10px 0}
+#bar{padding:9px 14px;gap:9px}#bar label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px}
+#bar select{font-weight:bold}#pos{font-size:12px}#fish{min-width:102px}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:right}th{font-weight:bold;color:var(--muted);white-space:nowrap}th,td{padding:6px 10px;border-bottom:1px solid #e2e9eb}
+th:first-child,td:first-child{text-align:left}tbody tr:last-child>*{border-bottom:0}
+.scroll{overflow:auto}.tiny{font-size:12px}.border{border-left:1px solid #d5e0e2}.chip{display:inline-block;font-size:12.5px;text-align:center;padding:3px 8px;line-height:1.3;border-radius:5px;font-weight:bold}
+.Strong{background:#d6f1e4;color:#005138}.Potential{background:#fff0d3;color:#844c00}.Below{background:#edf1f3;color:#394b56}.Unknown{background:#f0e9f7;color:#714486}
+#counts thead tr:first-child th{text-align:center}.tint{background:#edf5fa}.matrix{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:12px}
+.list tr{cursor:pointer}.list tr:hover{background:#eff7f3}.list th,.list td{padding:3px 4px;white-space:nowrap;text-align:center}
+.list td:first-child,.list th:first-child{text-align:left}.list button{border:0;background:none;color:#154e78;font-weight:bold;padding:2px 6px;text-decoration:underline;text-underline-offset:2px}
+.list .chip{font-size:12px;padding:2px 6px;min-width:78px}.list tr.focus{background:#dfeff3}.list .diff{color:#a6610a;font-weight:bold}
+#atlas{padding:14px 18px}.legend{gap:6px 16px;font-size:12px;color:var(--muted);margin:7px 0 4px}
+.key{display:inline-block;vertical-align:middle;width:19px;height:9px;border-radius:2px;margin-right:4px}
+#chart{display:block;width:100%;height:auto;min-width:790px;touch-action:pan-y}svg text{font-family:Arial,sans-serif;fill:var(--ink)}
+#tooltip{position:fixed;z-index:5;pointer-events:none;background:#102e3df5;border-radius:7px;padding:10px 14px;color:#fff;max-width:320px;font-size:13px;line-height:1.55;box-shadow:0 6px 16px #132f3d30}
+details{border-top:1px solid var(--line);padding:10px 0 2px;margin-top:9px}summary{cursor:pointer;font-weight:bold}summary:hover{color:var(--green)}
+details p,details li{margin-top:7px;max-width:112ch}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Arial,sans-serif;color:var(--muted)}[hidden]{display:none!important}
+#readout{font-size:13px;margin:6px 0 0}.hint{border-left:3px solid #447c96;padding-left:9px}
+footer{color:var(--muted);font-size:12px;margin:10px 1px}
+#printTitle{display:none}
+@media(max-width:980px){main{padding:12px}.matrix{grid-template-columns:1fr}.box{padding:12px}#atlas{padding:10px}h1{font-size:22px}}
+@media print{body{background:white}main{padding:0}nav,#bar,#tooltip,#windowBtns,button.pick,#detailsToggle{display:none!important}.box{border:0;padding:0!important}.scroll{overflow:visible}#chart{min-width:0}#printTitle{display:block}.matrix{grid-template-columns:1fr 1fr;gap:8px}#atlas,.matrix{break-inside:avoid}button{border:none}.list .chip{min-width:0;font-size:9px}*{print-color-adjust:exact} @page{size:landscape;margin:8mm}}
+</style></head>
+<body><main id="main">
+<header><div><div class="eyebrow">Figure 3 &nbsp; / &nbsp; Delay conditioning &nbsp; · &nbsp; exploratory</div>
+<h1>Which fish showed cue-related slowing?</h1></div>
+<nav class="tabs" aria-label="View"><button data-view="table">All classifications</button><button data-view="one">Compare curves</button><button data-view="all">Overlay fish</button></nav></header>
+<div id="bar" class="line box">
+<label>Evidence <select id="target"><option value="Overall">Overall</option><option value="Test">Test alone</option><option value="Training">Late Training</option><option value="Together">Joint periods</option><option value="Rapid">Training + Test 1</option></select></label>
+<label>Check <select id="scenario"><option value="Main">Predictive model</option><option value="Day out">Day held out</option><option value="Ranks">Empirical ranks</option></select></label>
+<label>Show <select id="filter"><option value="all">All fish</option><option value="diff">Disagreements</option><option value="positive">Any candidate</option><option value="D">Delay</option><option value="U">Controls</option></select></label>
+<span id="picker" class="tabs"><button id="prev" aria-label="Previous fish">←</button><select id="fish" aria-label="Fish"></select><button id="next" aria-label="Next fish">→</button><span id="pos" class="muted"></span></span>
+<label id="which">Method <select id="method"></select></label>
+<button id="export" style="margin-left:auto">Export table</button>
+</div>
+<div id="printTitle"></div>
+<section id="table" class="box">
+<div class="line spread"><h2 id="tableTitle">All classifications</h2><p class="tiny">All eligible histories count in the totals. Select a fish for its four curves.</p></div>
+<div class="scroll"><table id="counts"></table></div>
+<p class="hint" id="readout"></p>
+<div id="matrix" class="matrix"></div>
+</section>
+<section class="box" id="atlas" hidden>
+<div class="line spread"><div><h2 id="fishTitle"></h2><p id="subtitle" class="tiny"></p></div>
+<div id="windowBtns" class="tabs"><button data-window="detail">Decision windows</button><button data-window="full">All trials</button></div></div>
+<div id="key" class="legend"></div>
+<div class="scroll"><svg id="chart" role="img" aria-label="Vigor responses by method, phase and fish"></svg></div>
+<div id="caption" class="muted tiny"></div>
+<details id="numbers"><summary>Why these labels? See period estimates and evidence</summary><div id="scores" class="scroll"></div></details>
+</section>
+<div class="box" id="notes">
+<p><b>Vigor during swimming.</b> Negative values indicate slower swimming during the cue than the preceding baseline. A stop leaves vigor undefined. Below rule means no convincing expression by this screen. These exploratory categories describe expression and do not establish learning.</p>
+<details><summary>How to read the comparison</summary>
+<p>Choose a fish ID, then compare the four rows using the same observations. Switch between decision windows and the whole experiment. Hover over a cue for its measured value, estimate and control count. Use the arrow keys to step through fish. The overlay separates groups and opens the selected fish when you click its line.</p>
+<p>The period mean and median are horizontal summaries at observed positions. They span the decision windows and five-cue blocks elsewhere. The Training + Test 1 check always uses the observed first response. The walk uses adjacent observations inside a segment. The moving median uses up to five scheduled positions. Gaps remain unobserved. The vertical bars are 95% whole-bout resampling intervals, and the pale green band is a pointwise 95% model interval for the walk only. Neither interval tests the episode.</p>
+<p>The dark blue line and blue band describe the middle half of available control values, with at least three controls per position. They exclude the focal control and, in the day check, its entire recording day. They give visual context. The score uses period predictions for one comparable fish, adjusted for Pre and series. Strong and Potential are provisional tiers. Below means no convincing expression by the rule. Unclassified includes missing support and isolated evidence from only one phase in the overall judgment.</p>
+<p>Test uses only Pre and Tests 1–5. Corroboration is the subset of Test candidates with late Training support. Joint paths can change the overall call without changing Test. A matching Test 1 can be persuasive after strong late Training. That pattern alone cannot establish extinction.</p>
+<p>Both historical discard lists were applied before fitting. This may favor active fish. The cohort has not been approved. The same fish were used during method development. Only eight controls could be assessed in both periods in the main comparison. A rank of 0.05 is unattainable with this few controls. The rank check cannot assign Strong. A zero control count does not establish specificity, particularly if many controls are unclassified.</p>
+</details>
+<details><summary>Exact thresholds, checks and sources</summary><pre id="rule"></pre></details>
+</div>
+<footer>Figure 3 · 29 December 2026 &nbsp; / &nbsp; Provisional cohort · D = Delay · U = unpaired control · Local numbers match the retained random-walk review.</footer>
+</main><div id="tooltip" hidden></div>
+<script id="data" type="application/json">@@PAYLOAD@@</script>
+<script>
+'use strict';
+const src=JSON.parse(document.getElementById('data').textContent), $=i=>document.getElementById(i);
+const {fish,methods}=src, ids=Object.keys(fish), controls=ids.filter(k=>k[0]=='U'), tiers=['Strong','Potential','Below','Unknown'];
+let focus='D01', view='table', win='detail';
+const nice={Mean:'Period mean',Walk:'Random walk',Median:'Period median',Rolling:'Rolling median'}, words={Strong:'Strong',Potential:'Potential',Below:'Below rule',Unknown:'Unclassified'};
+const colors={Strong:'#006d4f',Potential:'#ad6200',Below:'#536e80',Unknown:'#85548b'};
+const field=()=>$('target').value, scenario=()=>$('scenario').value;
+const result=(id,m)=>fish[id].d[scenario()][m], label=(id,m)=>result(id,m)[field()];
+const chip=k=>'<span class="chip '+k+'">'+words[k]+'</span>', option=(k,s)=>'<option value="'+k+'">'+s+'</option>';
+const diff=i=>new Set(methods.map(m=>label(i,m))).size>1, positive=k=>tiers.indexOf(k)<2;
+function shown(){const f=$('filter').value;return ids.filter(i=>f==='all'||i[0]===f||f==='diff'&&diff(i)||f==='positive'&&methods.some(m=>positive(label(i,m))))}
+const val=k=>$(k).selectedOptions[0].textContent;
+$('method').innerHTML=methods.map(m=>option(m,nice[m])).join('');$('method').value='Walk';
+$('rule').textContent=src.rule+'\n'+src.id+'\nSource  '+src.parent+'\nRun SHA-256  '+src.sha;
+const pct=x=>Math.expm1(x)*100, fmt=x=>x==null?'—':(x>0?'+':'')+pct(x).toFixed(1)+'%';
+const how=(i,m)=>result(i,m).route;
+function table(rows){
+ $('tableTitle').textContent=val('target')+' · '+val('scenario');
+ const head='<th class="border">Strong</th><th>Potential</th><th>Below rule</th><th>Unclassified</th>';
+ $('counts').innerHTML='<thead><tr><th></th><th colspan="4" class="border">Delay · 19 fish</th><th colspan="4" class="border tint">Unpaired controls · 15 fish</th></tr><tr><th>Method</th>'+head+head+'</tr></thead><tbody>'+methods.map(m=>'<tr><th>'+nice[m]+'</th>'+['D','U'].map(arm=>tiers.map((k,j)=>'<td class="'+(j===0?'border ':'')+(arm==='U'?'tint':'')+'">'+ids.filter(i=>i[0]===arm&&label(i,m)===k).length+'</td>').join('')).join('')+'</tr>').join('')+'</tbody>';
+ $('readout').textContent='Test candidates with late Training support, in row order · '+['D','U'].map(k=>(k==='D'?'Delay ':'Controls ')+methods.map(m=>ids.filter(i=>i[0]===k&&result(i,m).corroborated).length).join(' / ')).join('   ·   ')+'.  Diamond = methods disagree. Unclassified includes unresolved one-phase cases.';
+ $('matrix').innerHTML=['D','U'].map(k=>'<div class="scroll"><table class="list"><thead><tr><th>'+(k==='D'?'Delay':'Control')+'</th>'+methods.map(m=>'<th>'+nice[m]+'</th>').join('')+'</tr></thead><tbody>'+rows.filter(i=>i[0]===k).map(i=>'<tr data-fish="'+i+'" class="'+(i===focus?'focus':'')+'"><td><button>'+i+'</button>'+(diff(i)?'<span class="diff">◆</span>':'')+'</td>'+methods.map(m=>'<td>'+chip(label(i,m))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>').join('');
+ $('matrix').querySelectorAll('[data-fish]').forEach(x=>x.onclick=()=>openFish(x.dataset.fish));
+}
+
+const svg=$('chart'), ns='http://www.w3.org/2000/svg';
+function put(tag,attr,value,parent=svg){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attr))n.setAttribute(k,v);if(value!=null)n.textContent=value;parent.append(n);return n}
+function txt(x,y,s,size=13,bold=false,anchor='start',color='#132f3d'){
+ return put('text',{x,y,'text-anchor':anchor,style:'font-size:'+size+'px;font-weight:'+(bold?700:400)+';fill:'+color},s)}
+const line=(x,y,r,s,stroke,w=1)=>put('line',{x1:x,y1:y,x2:r,y2:s,stroke,'stroke-width':w});
+const colors2=['#132f3d','#00694f','#825027','#774381'];
+function quant(a,q){const k=q*(a.length-1),lo=Math.floor(k);return a[lo]+(a[Math.ceil(k)]-a[lo])*(k-lo)}
+function values(id,m){return fish[id].v[m]}
+function pool(id,m){
+ const elig=controls.filter(x=>x!==id&&(scenario()!=='Day out'||fish[id].day!==fish[x].day));
+ return values(id,m).map((_,j)=>{const a=elig.map(x=>values(x,m)[j]).filter(x=>x!=null).sort((a,b)=>a-b);
+ return a.length>=3?[quant(a,.25),quant(a,.5),quant(a,.75),a.length]:[null,null,null,a.length]})
+}
+function tip(e,s){const t=$('tooltip');t.innerHTML=s;t.hidden=false;
+ t.style.left=Math.max(2,Math.min(innerWidth-t.offsetWidth-6,e.clientX+13))+'px';
+ t.style.top=Math.max(2,Math.min(innerHeight-t.offsetHeight-10,e.clientY+12))+'px'}
+function hide(){ $('tooltip').hidden=true }
+function panel(x,w,top,h,start,end,offset,title,m,idx,rows){
+ const f=fish[focus], over=view==='all', ref=pool(focus,m);
+ const X=j=>x+(j-start+.5)*w/(end-start+1);
+ const Y=v=>top+h*(55-Math.max(-65,Math.min(55,pct(v))))/120;
+ const slots=Array.from({length:end-start+1},(_,n)=>n+start);
+ const u=slots.map(j=>j-5);
+ put('rect',{x,y:top,width:w,height:h,fill:'#f7fafb'});
+ if(idx===0)txt(x+w/2,top-12,title,14,true,'middle');
+ for(const k of [-50,-25,0,25,50]){
+  const y=Y(Math.log1p(k/100));line(x,y,x+w,y,k===0?'#97a9ad':'#dee6e8',k===0?1.1:.7);
+  if(start===5||start===10)txt(x-6,y+4,k+'%',11,false,'end','#546a78')
+ }
+ const ix=slots.filter(j=>j===start||j===end||((end-start<=10||(j-offset)%(end-start>25?10:5)===0)&&j>start+1&&j<end-1));
+ if(end-start<=9)ix.splice(0,ix.length,...slots);
+ ix.forEach(j=>txt(X(j),top+h+15,j-offset,11,false,'middle','#465d6d'));
+ function path(arr,color,thick,opacity=1,lower=null,parent=svg){
+  let group=[];
+  function flush(){
+   if(!group.length)return;
+   let d='M'+group.map(j=>X(j+5)+','+Y(arr[j])).join('L');
+   if(lower)d+='L'+[...group].reverse().map(j=>X(j+5)+','+Y(lower[j])).join('L')+'Z';
+   if(group.length>1)put('path',{d,opacity,stroke:lower?'none':color,fill:lower?color:'none','stroke-width':thick,'stroke-linecap':'round','stroke-linejoin':'round'},null,parent);
+   else if(!lower)put('circle',{cx:X(group[0]+5),cy:Y(arr[group[0]]),r:thick,fill:color,opacity},null,parent);
+   else line(X(group[0]+5),Y(lower[group[0]]),X(group[0]+5),Y(arr[group[0]]),color,2);
+   group=[];
+  }
+  for(const j of u){if([15,65,70].includes(j+5)||((m==='Mean'||m==='Median')&&j%5===0&&j+5!==60))flush();
+   if(arr[j]==null)flush();else group.push(j)}
+  flush();
+ }
+ path(ref.map(x=>x[2]),'#cedff0',1,.84,ref.map(x=>x[0]));path(ref.map(x=>x[1]),'#245ea1',1.65);
+ if(over){
+  for(const id of rows.filter(i=>i[0]===focus[0]&&i!==focus)){
+   const layer=put('g',{cursor:'pointer','data-id':id});path(values(id,m),colors[label(id,m)],1.9,.56,null,layer);
+   layer.onpointermove=e=>tip(e,id+' · '+words[label(id,m)]+'<br>Click to compare the four methods');
+   layer.onpointerleave=hide;layer.onclick=()=>openFish(id)
+  }
+ }
+ if(m==='Walk'&&!over)path(f.upper,'#a4d8c6',1,.58,f.lower);
+ const curve=values(focus,m);
+ const mark=(x,v,col)=>{
+  if(v!=null&&(pct(v)>55||pct(v)<-65)){const p=Y(v),d=pct(v)>55?1:-1;put('path',{d:'M'+x+','+p+'l-3,'+4*d+'h6Z',fill:col})}
+ };
+ for(const j of u){
+  const px=X(j+5), col=f.low_motion[j]?'#b45c00':'#526273';
+  if(f.raw[j]==null){line(px,top+h-5,px,top+h,'#8b5c73',2);continue}
+  if(f.reason[j]!=='used'){const py=Y(f.raw[j]);line(px-3,py-3,px+3,py+3,'#9b909a',1.5);line(px-3,py+3,px+3,py-3,'#9b909a',1.5);continue}
+  if(!over&&f.low[j]!=null&&f.high[j]!=null){
+   line(px,Y(f.low[j]),px,Y(f.high[j]),'#94a3ab',1.1);
+   for(const v of [f.low[j],f.high[j]]){line(px-2,Y(v),px+2,Y(v),'#94a3ab');mark(px,v,'#738493')}
+  }
+ }
+ path(curve,'#00694f',over?3:2.4);
+ for(const j of u){
+  const px=X(j+5);
+  if(curve[j]!=null){put('circle',{cx:px,cy:Y(curve[j]),r:win==='detail'?2.8:1.55,fill:'#00694f'});mark(px,curve[j],'#00694f')}
+  if(f.reason[j]==='used'){
+   put('circle',{cx:px,cy:Y(f.raw[j]),r:win==='detail'?3.4:2.3,fill:f.low_motion[j]?'#b45c00':'#132f3d',stroke:'white','stroke-width':.85});
+   mark(px,f.raw[j],'#132f3d')
+  }
+  if(!over){
+   const b=put('rect',{x:px-w/u.length/2,y:top,width:w/u.length,height:h,fill:'transparent'});
+   b.onpointermove=e=>tip(e,'<b>'+focus+' · CS '+(j+5)+' · '+nice[m]+'</b><br>Observed '+fmt(f.raw[j])+' · '+f.reason[j]+(f.low_motion[j]?' · low movement':'')+
+    '<br>Estimate '+fmt(curve[j])+'<br>Control median '+fmt(ref[j][1])+' · n = '+ref[j][3]+(f.low[j]!=null?'<br>Bout interval '+fmt(f.low[j])+' to '+fmt(f.high[j]):''));
+   b.onpointerleave=hide;
+  }
+ }
+}
+function scoreTable(){
+ const f=fish[focus],records=f.e[scenario()==='Day out'?'Day out':'Main'];
+ $('scores').innerHTML='<p class="tiny">Period values are percent contrasts against the immediate baseline. The tail and rank are exploratory, including a two-path penalty on joint checks. These numbers do not estimate the probability of learning.</p><table><thead><tr><th>Method / evidence</th><th>Pre</th><th>Period</th><th>Prediction</th><th>Peers</th><th>Tail</th><th>Rank</th><th>Rule</th><th>Outcome</th></tr></thead><tbody>'+methods.map(m=>['Test','Training','Together','Rapid'].map(k=>{
+  const z=records[m][k],d=result(focus,m),status=d[k];
+  let reason=z.reason;
+  if(scenario()==='Ranks'&&z.rank!=null)reason=k==='Rapid'&&d.Training!=='Strong'?'Requires strong late Training':!z.repeated?'Insufficient persistence':!z.below_both?'Not below both':positive(status)?'Supported':'Rank or own drop below criterion';
+  return '<tr><td>'+nice[m]+' · '+k+'</td><td>'+fmt(z.pre)+'</td><td>'+fmt(z.level)+'</td><td>'+fmt(z.prediction)+'</td><td>'+z.peers+'</td><td>'+(z.tail?.toFixed(3)??'—')+'</td><td>'+(z.rank?.toFixed(3)??'—')+'</td><td>'+reason+'</td><td>'+chip(status)+'</td></tr>'}).join('')).join('')+'</tbody></table>';
+}
+function plot(rows){
+ const over=view==='all',f=fish[focus], ms=over?[$('method').value]:methods;
+ $('fishTitle').textContent=focus+' · '+(focus[0]==='D'?'Delay':'Unpaired control')+' · '+f.year+'   /   '+val('target');
+ $('subtitle').textContent=val('scenario')+'   ·   observations used in late Pre '+f.n[0]+'/5, late Training '+f.n[1]+'/10, early Test '+f.n[2]+'/5';
+ $('key').innerHTML=[['#00694f','Selected estimate'],['#132f3d','Measured cue'],['#b45c00','<10% swimming'],['#cedff0','Control median & middle 50%'],['#a4d8c6','Walk 95% band'],['#94a3ab','Bout 95% interval']].slice(0,over?4:6).map(([c,s])=>'<span><i class="key" style="background:'+c+'"></i>'+s+'</span>').join('');
+ const H=over?310:112, step=H+30, height=step*ms.length+36;
+ svg.replaceChildren();svg.setAttribute('viewBox','0 0 1280 '+height);
+ const panels=win==='full'?[[256,188,5,14,0,'Pre · CS'],[462,470,15,64,14,'Training'],[951,113,65,69,64,'Test 1–5'],[1084,185,70,94,64,'Later Test']]:
+ [[256,249,10,14,0,'Late Pre · CS'],[531,456,55,64,14,'Late Training'],[1013,255,65,69,64,'Early Test']];
+ ms.forEach((m,index)=>{
+  const y=33+index*step, resultHere=result(focus,m), tier=label(focus,m);
+  txt(2,y+12,nice[m],16,true);
+  txt(2,y+34,words[tier],15,true,'start',colors[tier]);
+  txt(2,y+55,'Test   '+words[resultHere.Test],12.5);
+  txt(2,y+73,'Training   '+words[resultHere.Training],12.5);
+  const routes=how(focus,m).split(' / ');
+  txt(2,y+96,field()==='Overall'?(routes.length>1?routes.length+' supporting paths':routes[0]):'Overall   '+words[resultHere.Overall],12,false,'start','#465d6d');
+  for(const [x,w,s,e,o,name] of panels)panel(x,w,y,H,s,e,o,name,m,index,rows);
+  if(index<ms.length-1)line(0,y+H+23,1270,y+H+23,'#d7e1e4')
+ });
+ if(over){
+  const arm=rows.filter(i=>i[0]===focus[0]);
+  $('key').innerHTML+=tiers.map(k=>'<span class="chip '+k+'">'+words[k]+'</span>').join(' ');
+  $('caption').innerHTML='<b>Overlay · '+arm.length+' in this arm.</b> Background curves use their own labels. The reference belongs to '+focus+'. Click a fish for its four rows. <br><br>'+arm.map(i=>'<button class="chip '+label(i,ms[0])+'" data-show="'+i+'">'+i+'</button>').join(' ');
+  $('caption').querySelectorAll('button').forEach(b=>b.onclick=()=>openFish(b.dataset.show))
+ }else $('caption').textContent='Vertical scale · change in vigor during the cue (%). Gray crosses = measurable but excluded. Bottom ticks = unavailable. Triangles mark values beyond the scale. Blue is descriptive, not the decision boundary.';
+ scoreTable();
+}
+
+function openFish(k){focus=k;view='one';draw()}
+function draw(){
+ hide();const list=shown();
+ if(!list.includes(focus)&&list.length)focus=list[0];
+ if(!list.length)view='table';
+ $('fish').innerHTML=list.map(i=>option(i,i+(i[0]==='D'?' · Delay':' · Control'))).join('');$('fish').value=focus;
+ $('pos').textContent=(list.indexOf(focus)+1)+' / '+list.length;
+ $('table').hidden=view!=='table';$('atlas').hidden=view==='table';$('picker').hidden=view==='table';$('which').hidden=view!=='all';
+ $('printTitle').textContent=val('target')+' · '+val('scenario')+' · '+val('filter');
+ document.querySelectorAll('[data-view]').forEach(x=>{x.classList.toggle('active',x.dataset.view===view);x.disabled=!list.length&&x.dataset.view!=='table'});
+ document.querySelectorAll('[data-window]').forEach(x=>x.classList.toggle('active',x.dataset.window===win));
+ if(view==='table'){table(list);if(!list.length)$('matrix').innerHTML='<p>No fish match this filter.</p>'}
+ else plot(list)
+}
+function move(n){const l=shown();if(view!=='table'&&l.length){focus=l[(l.indexOf(focus)+n+l.length)%l.length];draw()}}
+document.querySelectorAll('[data-view]').forEach(x=>x.onclick=()=>{view=x.dataset.view;draw()});
+document.querySelectorAll('[data-window]').forEach(x=>x.onclick=()=>{win=x.dataset.window;draw()});
+for(const k of ['filter','scenario','target','method'])$(k).onchange=draw;
+$('fish').onchange=e=>{focus=e.target.value;draw()};
+$('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+$('export').onclick=()=>{
+ const data=['Fish,Arm,Method,Check,Test,Late Training,Training corroborates Test,Joint periods,Training and Test 1,Overall,Route'];
+ for(const i of shown())for(const m of methods){const d=result(i,m);
+ data.push([i,i[0]==='D'?'Delay':'Control',nice[m],scenario(),words[d.Test],words[d.Training],d.corroborated,words[d.Together],words[d.Rapid],words[d.Overall],d.route].join(','))}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data.join('\n')],{type:'text/csv'}));a.download=src.id+'-'+scenario()+'-'+$('filter').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+draw();
+</script></body></html>

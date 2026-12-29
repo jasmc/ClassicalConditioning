@@ -32,7 +32,7 @@ This teaching/notebook artifact does not update scientific or presentation selec
 Author direction, 26 October 2026: both the older explanatory-guide revisions
 and the different scientific/model versions of G await manual review. Preserve
 both scopes, their source bundles and existing notebook access paths. The
-[bundle inventory](../../../../../records/repository-history/2026-10-26-storage-disposition-review/figure2-g-guide-bundle-review.json)
+[bundle inventory](<../../../../../../Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/figure2-g-guide-bundle-review.json>)
 distinguishes repeated assets from unique text/code and records the unchanged
 artifact identities. No G payload was moved, merged or deleted by this review.
 

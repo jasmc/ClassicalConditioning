@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import socket
 import sqlite3
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -52,6 +53,37 @@ class ChatArtifactReceiptTests(unittest.TestCase):
                                   (instructions, {'device': 'former', 'inode': '0'})]:
                 receipts.receipt_path(path, file_id)
                 resolve.assert_called_with(path, allow_historical=False)
+
+    def test_review_notes_preserve_authorship_and_reject_stale_or_wrong_scope(self):
+        repo = self.root.resolve() / "Analysis"
+        repo.mkdir()
+        item = repo / "record.md"
+        item.write_bytes(b"first")
+        self.record("A", item)
+        original, = receipts.receipt_rows(self.ledger.resolve(), "A")
+        first = original["digest"]
+        second = hashlib.sha256(b"second").hexdigest()
+
+        def explain(state, chat="A", prior=first):
+            return receipts.reconcile(self.ledger.resolve(), chat, item, prior, state, "verified in Git")
+
+        with patch.object(receipts, "REPO", repo), patch.object(sys, "path", [str(HELPER.parent), *sys.path]):
+            with self.assertRaises(ValueError):
+                explain("retired")
+            item.write_bytes(b"second")
+            with self.assertRaises(ValueError):
+                explain(second, chat="B")
+            with self.assertRaises(ValueError):
+                explain(second, prior="a" * 64)
+            explain(second)
+            explain(second)
+            item.unlink()
+            explain("retired")
+            item.write_bytes(b"second")
+            explain(second)
+        updated, = receipts.receipt_rows(self.ledger.resolve(), "A")
+        self.assertEqual([r["reviewed_state"] for r in updated.pop("reviews")], [second, "retired", second])
+        self.assertEqual(updated, original)
 
     def test_alias_writer_is_potential_and_scoped_to_same_host(self):
         alias = self.root / "alias.svg"

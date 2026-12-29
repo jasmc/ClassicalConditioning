@@ -91,6 +91,43 @@ class TestCloseout(unittest.TestCase):
         self.assertTrue(broken["gaps"])
         self.assertNotIn(target, self.reads)
 
+    def test_selector_is_an_input_and_proofs_are_receipt_scoped(self):
+        selector = HOME / "Manuscript/variants/delay-trace/manifest.json"
+        digest = self.fixture(selector, {"overleaf": "main", "replace": ["sections/10-legends.tex"]})
+        primary = HOME / "Manuscript/build/main.pdf"
+        alternate = HOME / "Manuscript/build/delay-trace.pdf"
+        self.files[primary] = self.files[alternate] = (H, None)
+        report = self.scan([row(selector, digest), row(primary)])
+        self.assertEqual(self.reads, [selector, primary])
+        self.assertEqual(report["items"][0]["role"], "manuscript selector")
+        self.assertEqual(report["items"][1]["draft"], "main")
+        self.assertFalse(report["bundles"] or report["gaps"])
+        report = self.scan([row(selector), row(primary), row(alternate)])
+        self.assertEqual(report["items"][0]["status"], "changed or conflicting evidence")
+        self.assertEqual([x.get("draft") for x in report["items"][1:]], ["main", "delay-trace"])
+        other = self.folder / "another/manifest.json"
+        digest = self.fixture(other, {"overleaf": "main", "replace": []})
+        self.assertTrue(self.scan([row(other, digest)])["gaps"])
+
+    def test_disposition_only_explains_the_reviewed_state_and_write(self):
+        target = ROOT / "prior.md"
+        retired = dict(row(target), reviews=[dict(reviewed_state="retired")])
+        self.assertEqual(self.scan([retired])["items"][0]["status"], "retired")
+        new = "b" * 64
+        self.files[target] = (new, None)
+        self.assertEqual(self.scan([retired])["items"][0]["status"], "changed since review")
+        reviewed = dict(row(target), reviews=[dict(reviewed_state=new)])
+        report = self.scan([reviewed])
+        self.assertEqual(report["items"][0]["status"], "superseded")
+        self.assertEqual(review.summarize(report)["readiness"], "author review pending")
+        later = row(target, time="2")
+        self.assertEqual(self.scan([reviewed, later])["items"][0]["status"], "changed or conflicting evidence")
+        self.files[target] = (None, None)
+        self.assertEqual(self.scan([reviewed])["items"][0]["status"], "above hash limit")
+        self.files[target] = (new, None)
+        self.fixture(self.manifest, {"chat": "A", "files": {str(target): H}})
+        self.assertEqual(review.summarize(self.scan([reviewed]))["readiness"], "incomplete evidence")
+
     def test_bad_member_does_not_partially_attribute_bundle(self):
         digest = self.fixture(self.manifest, {"files": {"a": H, "../escape": H}})
         report = self.scan([row(self.manifest, digest)])

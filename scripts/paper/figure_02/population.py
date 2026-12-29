@@ -193,7 +193,7 @@ def alternative():
     return fish, tests
 
 
-def artwork(layout="main", extension="svg"):
+def _source_artwork(layout="main", extension="svg"):
     """Read authenticated Figure 2 bytes without accepting a legacy directory or fallback."""
     suffix = {"main": "", "alternative": "-alternative", "contrasts": "-contrasts"}
     if layout not in suffix or extension not in {"svg", "png", "legend.md"}:
@@ -209,6 +209,26 @@ def artwork(layout="main", extension="svg"):
     if name not in manifest["files"]:
         raise ValueError("This layout has no approved file in that format")
     return _payload(ART / name, manifest["files"][name])
+
+
+DISPLAY = HOME / "Paper Figures/Workspace/Shared Studies/cross-figure-reviews/delay-trace-20261229-v13"
+DISPLAY_SHA = "0062f789887af59c34ed9436e5f0a2b4d2c5ec816490f4cfe41f462db9b32d59"
+
+
+def artwork(layout="main", extension="svg"):
+    """Read the current presentation after checking its source and numerical bindings."""
+    template = _source_artwork(layout, extension)
+    if layout == "contrasts":
+        return template
+    display = json.loads(_payload(DISPLAY / "manifest.json", DISPLAY_SHA))
+    if (display["version"] != DISPLAY.name or display["analysis"] != VERSION
+            or display["limits"] != [-0.30, 0.30]
+            or display["inputs"][str(ART / "manifest.json")] != ART_SHA
+            or display["inputs"][str(RUN / "manifest.json")] != MANIFEST_SHA):
+        raise ValueError("Figure 2 display has different input bindings or axis limits")
+    stem = {"main": "Figure-2", "alternative": "Figure-2-alternative"}[layout]
+    name = stem + ("-" if extension == "legend.md" else ".") + extension
+    return _payload(DISPLAY / name, display["files"][name])
 
 
 def require_artwork(data, layout="main", extension="svg"):

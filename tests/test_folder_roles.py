@@ -26,9 +26,11 @@ class FolderRoles(unittest.TestCase):
 
     def test_new_and_existing_scopes(self):
         for name in ("scripts/paper/figure_99/assembly/build_panel.py",
-                     "docs/project-maintenance/topic-name.md", "records/scientific-evidence/audits/report.md"):
+                     "docs/project-maintenance/topic-name.md", "tests/test_topic.py"):
             self.assertIsNone(review.new_path_issue(self.roles, name))
-        for name in ("outputs/old/run.txt", "src/other/main.py", "docs/analysis/test.md",
+        for name in ("outputs/old/run.txt", "records/scientific-evidence/audits/report.md",
+                     "records/repository-history/new.md", "records/frozen-analyses/example/new.json",
+                     "src/other/main.py", "docs/analysis/test.md",
                      "scripts/run.py", "docs/paper/Bad name.md", "src/classical_conditioning/BadName.py"):
             self.assertTrue(review.new_path_issue(self.roles, name))
 

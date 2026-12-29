@@ -306,7 +306,7 @@ row-order invariance, fish weighting, multiplicity, and failure propagation.
 
 ## Saved GHI statistics: scientific follow-up
 
-The [source-bound G/H/I audit](../records/scientific-evidence/analyses/figure-02-ghi-statistical-audit.json)
+The [source-bound G/H/I audit](<../../Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/analyses/figure-02-ghi-statistical-audit.json>)
 already reconciles saved arithmetic, coefficients, bootstrap payloads and named
 SVG statistical annotations. Its residual excess kurtosis is approximately
 8.0/9.3/14.0 for G/H/I. These findings prioritize adequacy and calibration review;

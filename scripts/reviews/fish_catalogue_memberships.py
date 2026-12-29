@@ -17,7 +17,8 @@ DATA = HOME / "Processed Data"
 CATALOGUE = HOME / "Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-06-cross-drive-catalogue"
 MEMBERSHIP_RUN = DATA / "paper-behavioral-reanalysis/fish-experiment-memberships-20261206-v1"
 MK = DATA / "paper-behavioral-reanalysis/mk801-delay-fixed3s-20261206-v1"
-WORKBOOK = Path("outputs/catalog-review-2026-12-02/Historical experiment and fish inventory - corrected 2026-12-02.xlsx")
+INPUTS = DATA / "paper-behavioral-reanalysis/catalogue-inputs-20261202-v01"
+WORKBOOK = INPUTS / "Historical experiment and fish inventory - corrected 2026-12-02.xlsx"
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 DISPLAY = "Paper experiments using this fish"
 
@@ -37,9 +38,45 @@ def sheet(book, number):
     return [{label: row.get(col, "") for col, label in headers.items()} for row in body if row]
 
 
+def verify_saved(verified, inventory):
+    """Check the issued catalogue against its bound inputs without replaying retired studies."""
+    manifest = json.loads(verified(MEMBERSHIP_RUN / "manifest.json",
+        "75a8f7881c7732a4ce0049b9412583fcaaaa6df54aa2c399042d3505aebff26e"))
+    verified(INPUTS / "inventory-source.xlsx",
+             "9d22c71d46e5728ed1ba55c99ed91123da68645323990827c15ac2605e1fac26")
+
+    def table(name):
+        body = verified(MEMBERSHIP_RUN / name, manifest["outputs"][name])
+        return csv.DictReader(io.StringIO(body.decode("utf-8-sig")), delimiter="\t")
+
+    keys = {row["Fish key"]: row["Fish ID"] for row in inventory}
+    roster = list(table("fish-catalogue.tsv"))
+    if (len(keys) != len(inventory) or len(keys) != manifest["summary"]["inventory_rows"]
+            or [(r["Fish key"], r["Fish ID"], r["Experiment"]) for r in inventory] !=
+               [(r["Fish key"], r["Fish ID"], r["Source experiment"]) for r in roster]):
+        raise ValueError("Saved catalogue identities or source experiments changed")
+    seen = set()
+    unresolved = 0
+    for row in table("membership-evidence.tsv"):
+        key = row["Fish key"]
+        if not key:
+            unresolved += 1
+        elif keys.get(key) != row["Fish ID"]:
+            raise ValueError("Saved membership identity changed")
+        else:
+            seen.add(key)
+    if (len(seen) != manifest["summary"]["rows_with_membership"]
+            or unresolved != manifest["summary"]["unresolved_links"]):
+        raise ValueError("Saved membership coverage changed")
+    print("Verified saved membership baseline and workbook inputs. No historical replay.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--publish", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--publish", action="store_true")
+    modes.add_argument("--verify-saved", action="store_true",
+                       help="Validate the saved baseline without reading retired study inputs.")
     args = parser.parse_args()
     if _volume_guid(Path("F:/")) != PC_VOLUME_GUID:
         raise ValueError("The catalogue volume is not the enrolled project disk")
@@ -47,10 +84,15 @@ def main():
 
     def verified(path, expected=None):
         path = Path(path).absolute()
+        if ".." in path.parts:
+            raise ValueError(f"Unverified path: {path}")
+        old_figures = HOME / "ClassicalConditioning Outputs/figures"
+        if path.is_relative_to(old_figures):
+            path = HOME / "Paper Figures/Workspace/Figures" / path.relative_to(old_figures)
         former = Path("F:/Digested Data")
         if path.is_relative_to(former):
             path = DATA / path.relative_to(former)
-        if path.drive != "F:" or any(
+        if not path.is_relative_to(HOME) or any(
             p.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
             for p in (*reversed(path.parents), path)
         ):
@@ -65,6 +107,8 @@ def main():
     original = verified(WORKBOOK, "d171f844e68bb7c4cfa76598cecd1806236ddce1ed31193bd5720f2d29d40c3b")
     with zipfile.ZipFile(io.BytesIO(original)) as book:
         inventory, historical = sheet(book, 2), sheet(book, 3)
+    if args.verify_saved:
+        return verify_saved(verified, inventory)
     keys = {row["Fish key"]: row for row in inventory}
     assert len(keys) == len(inventory) == 2194
     by_id = defaultdict(list)

@@ -107,7 +107,7 @@ current navigation use the [script lifecycle](../../../docs/project-maintenance/
 [build-tools guide](../../../docs/running-analysis/figure-build-tools.md),
 [study policy](../../../docs/project-maintenance/review-artifacts.md),
 [source registry](../../../docs/paper/study-sources.json),
-[original migration evidence](../../repository-archive/study-sources-20261023/verification.json)
+[original migration evidence](<../../../../Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/study-sources-20261023/verification.json>)
 and [validation routes](../../../tests/README.md). The compact old-path pointers
 and this companion navigation avoid rewriting the immutable historical text.
 

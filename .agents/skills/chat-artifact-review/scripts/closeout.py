@@ -14,6 +14,8 @@ from classical_conditioning.protected_storage import PC_VOLUME_GUID, _volume_gui
 
 MAINTENANCE = Path("Paper Figures/Recovery/Maintenance Records")
 HISTORY = MAINTENANCE / "repository-history"
+SELECTOR = Path("Manuscript/variants/delay-trace/manifest.json")
+PROOFS = {Path(f"Manuscript/build/{draft}.pdf"): draft for draft in ("main", "delay-trace")}
 DIGEST = re.compile(r"[0-9a-f]{64}", re.I)
 TABLES = {".parquet", ".npy", ".npz", ".pkl", ".h5", ".hdf5"}
 ART = {".png", ".svg", ".pdf", ".tif", ".tiff", ".html"}
@@ -149,9 +151,17 @@ def review(home, chat, reader, limit, changes=git_changes):
     done = set()
 
     def include(path, relation, digest, evidence):
-        item = files.setdefault(path, {"path": str(path.relative_to(home)), "evidence": [],
-                                       "flags": flags(path.relative_to(home))})
+        relative = path.relative_to(home)
+        item = files.setdefault(path, {"path": str(relative), "evidence": [], "flags": flags(relative)})
         item["evidence"].append({"relation": relation, "sha256": digest, "source": evidence})
+        # A draft selector is an input. Verify its digest like any other source.
+        # Its replacement names are never authority to read or attribute files.
+        if relative == SELECTOR:
+            item["role"] = "manuscript selector"
+            return item
+        if relative in PROOFS:
+            item["role"] = "local proof"
+            item["draft"] = PROOFS[relative]
         # A scientific input manifest listed inside a receipt is evidence, not a second
         # receipt. Only expand nested bundles with the standard receipt file name.
         if path.name.lower() == "manifest.json" or (relation != "manifest member"
@@ -180,6 +190,8 @@ def review(home, chat, reader, limit, changes=git_changes):
         item = include(path, row["operation"], row["digest"].lower(), row["artifact_group"])
         item["evidence"][-1].update(recorded=row["recorded_utc"], head=row.get("analysis_head"),
                                     action=row.get("evidence"))
+        if row.get("reviews"):
+            item["evidence"][-1]["reviews"] = row["reviews"]
         item["latest_write"] = row["digest"].lower()
         if row["other_writing_chats"] or row["possible_alias_writers"]:
             if "other writer or possible alias" not in item["flags"]:
@@ -246,6 +258,11 @@ def review(home, chat, reader, limit, changes=git_changes):
 
     hashes = defaultdict(list)
     for path, item in files.items():
+        # A disposition only explains a direct write. Never clear a bundle
+        # conflict, an inaccessible file or a subsequent unreviewed change.
+        direct = all(e["relation"] in ("created", "modified") for e in item["evidence"])
+        reviews = item["evidence"][-1].get("reviews") if direct else None
+        reviewed = reviews[-1]["reviewed_state"] if reviews else None
         try:
             info, digest, _ = read_file(home, path, limit)
             item.update(bytes=info.st_size, links=info.st_nlink, current_sha256=digest)
@@ -257,6 +274,10 @@ def review(home, chat, reader, limit, changes=git_changes):
                 item["flags"].append("shared storage")
             if not digest:
                 item["status"] = "above hash limit"
+            elif reviewed == digest:
+                item["status"] = "superseded"
+            elif reviewed:
+                item["status"] = "changed since review"
             elif expected == {digest}:
                 item["status"] = "matches"
             elif digest in expected:
@@ -265,6 +286,15 @@ def review(home, chat, reader, limit, changes=git_changes):
                 item["status"] = "changed or conflicting evidence"
             if digest and info.st_size:
                 hashes[digest].append(item)
+        except FileNotFoundError as error:
+            item.update(status="unverified", error=str(error))
+            if reviewed == "retired":
+                try:
+                    inspect_path(home, home / path.relative_to(home).parts[0])
+                except (OSError, ValueError):
+                    continue
+                item.update(status="retired")
+                del item["error"]
         except (ValueError, OSError) as error:
             item.update(status="unverified", error=str(error))
 
@@ -299,7 +329,7 @@ def summarize(report):
                            and any(f.startswith("check ") for f in x["flags"])],
                 shared=sum(any(f.startswith(("other writer", "shared")) for f in x["flags"]) for x in items),
                 repeated_groups=len(report["repeated_content"]),
-                readiness="incomplete evidence" if report["gaps"] or statuses["matches"] != len(items)
+                readiness="incomplete evidence" if report["gaps"] or set(statuses) - {"matches", "retired", "superseded"}
                 else "author review pending")
 
 
@@ -338,6 +368,9 @@ def run(repo, args, reader):
     print("3. Analysis Git changes", len(report["git"]), "· ownership unconfirmed")
     show("Git", [g["status"] + " " + g["path"] for g in report["git"]])
     print("4. Data, figures and other areas", dict(summary["areas"]))
+    for item in report["items"]:
+        if item.get("role") == "local proof":
+            print("Local proof", item["draft"], "·", item["status"], "·", item["path"])
     print("5. Placement checks", len(summary["placement"]), "· unassigned neighbors", len(report["neighbors"]))
     show("Placement", summary["placement"])
     show("Unassigned", report["neighbors"])

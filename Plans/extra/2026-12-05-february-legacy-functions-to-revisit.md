@@ -12,7 +12,7 @@ The [selected-event trace command](../../docs/running-analysis/rendering.md#insp
 
 ### 2. Can we reproduce the fifth learner classifier?
 
-In `6_LearnersQuantification_LogMedian.py`, `extract_change_feature` modeled each fish’s change across epochs using median log vigor during the response minus median log vigor during baseline. The supported comparison runs four other archived variants. Start by authenticating the original stage-5 pooled table and its producer. If recovered, compare eligible fish, model-used trials and returned labels on identical inputs. Until then, agreement with original labels is unknown. [Figure 3 learning notes](../../docs/paper/figures/figure-03/learning-notes.md#historical-replay) · [Learner evidence](../../records/scientific-evidence/audits/2026-12-05-legacy-grouping-learners.md)
+In `6_LearnersQuantification_LogMedian.py`, `extract_change_feature` uses the response median of log vigor minus the baseline median of log vigor. The standard adapter covers four other archived variants. A [separate historical comparison](LEGACY_QC_AND_ANALYSIS_RESTORATION.md#learner-evidence-p3) tested the fifth on a recovered Delay table. WIP reproduced the archived CSV on a different input. The original Stage 5 invocation remains unverified. Comparing these replays cannot isolate the effect of the classifier alone. [Figure 3 learning notes](../../docs/paper/figures/figure-03/learning-notes.md#historical-replay) · [Earlier learner audit](../../records/scientific-evidence/audits/2026-12-05-legacy-grouping-learners.md)
 
 ### 3. Would a before/after tail-position map answer a mechanistic question?
 

@@ -24,7 +24,7 @@ and matching editable SVG were published under
 `ClassicalConditioning Outputs/figures/figure-02/assembly/versions/figure-02-production-20261025/`.
 The historical package binds the pre-edit ticket, exact original history, implementation
 snapshot, candidate manifest and native-render review. The
-[compact record](../../records/figure-reviews/figure-02/canvas-overdraw-20261025.json)
+[compact record](<../../../Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/canvas-overdraw-20261025.json>)
 binds them. The candidate is unselected; selected Figure 2 and the collection
 remain unchanged. There is no new freeze or production-PDF certification.
 

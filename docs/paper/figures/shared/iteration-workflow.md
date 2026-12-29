@@ -990,7 +990,7 @@ individual figure state or recomputes science.
 
 This is a historical recipe, not a standing instruction to migrate current work.
 The exact pre-consolidation guide is preserved through the
-[consolidation receipt](../../../../records/figure-reviews/shared/figure-guide-consolidation-20261031.json).
+[consolidation receipt](<../../../../../Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/shared/figure-guide-consolidation-20261031.json>).
 Use the [tool catalogue](../../../../scripts/README.md) for supported command usage;
 resolve selected state and capture pre-edit tickets before any scoped migration.
 

@@ -7,7 +7,7 @@ The [native-object backup](</Volumes/JOAQUIM/ClassicalConditioning-Archive/repos
 preserves all 5,172 readable objects from that repository independently.
 
 The [transfer inventory](transfer-inventory.json) authenticates eight payload
-files; [completion](completed-transfer.json) records preservation only. Native
+files; [completion](<../../../../Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/handoff-git-history-20261026/completed-transfer.json>) records preservation only. Native
 Git pack verification, a separate bare-repository reconstruction, full object
 ID/type/size comparison and `git fsck --full` passed. The source packets and
 required G exports remain unchanged, and no code was merged into active work.
@@ -15,7 +15,7 @@ The pack stores Git object identities; its serialization differs from the old
 `.git` directory, which remains intact in the handoff.
 
 The archive's `evidence/` companions are authenticated by the
-[source-review record](../../repository-history/2026-10-26-storage-disposition-review/handoff-source-review.json).
+[source-review record](<../../../../Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/handoff-source-review.json>).
 They include the full file/object comparisons, PC integrity check, unshared
 commit inventory and an exact ZIP of 82 Git control/miscellaneous files. This
 preserves the existing Mac index, refs, configuration, logs and temporary-object

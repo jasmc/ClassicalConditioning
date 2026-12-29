@@ -48,7 +48,7 @@ Recover the author’s “correct SV in all single fish” example if possible. 
 
 ### Paper-scale evidence
 
-For the [author’s behavioral processing notes](extra/stimulus-behavior-imaging-notes.md#behavioral-processing), review the pre-stimulus quantile scaling in [legacy Script 3](../legacy/scripts/3_FishGrouping.py). Then locate the exact `4_` revision and intended `nan_discard` switch before testing a NaN-fraction threshold. Identify the window, denominator, cutoff, equality rule and whether the result invalidates a trial metric or enters a separate fish-level review. Report coverage changes on the matched inputs. Route fish eligibility to [Plan 02](02_DISCARDING_AND_COHORT_IMPLEMENTATION.md) and the raw-vigor `log_median` candidate to [Plan 06](06_ANALYSIS_AND_STATISTICS.md#candidate-vigor-normalization-and-two-epoch-model).
+For the [author’s behavioral processing notes](extra/stimulus-behavior-imaging-notes.md#behavioral-processing), review the pre-stimulus quantile scaling in [legacy Script 3](../legacy/scripts/3_FishGrouping.py). The [Script 5 missing-window check](extra/LEGACY_QC_AND_ANALYSIS_RESTORATION.md#historical-comparisons) is one candidate for `nan_discard`. Before testing a threshold, locate the intended `4_` revision and compare its window, denominator, cutoff, equality rule and trial- versus fish-level effect with Script 5. Report coverage changes on the matched inputs. Route fish eligibility to [Plan 02](02_DISCARDING_AND_COHORT_IMPLEMENTATION.md) and the raw-vigor `log_median` candidate to [Plan 06](06_ANALYSIS_AND_STATISTICS.md#candidate-vigor-normalization-and-two-epoch-model).
 
 Review the robust z-score in existing heatmap recipes against the [standing median/MAD direction](../docs/paper/decisions.md#2026-10-31--robust-baseline-normalization-for-all-heatmaps). Check baseline reference, aggregation order, zero MAD, missing samples and color scaling against the saved per-panel recipe. Record any difference before evaluating a new display.
 
@@ -334,7 +334,7 @@ own eligibility/approval requirements.
 
 ## Saved-analysis provenance follow-up
 
-Use the [G/H/I audit's exact source manifest and gaps](../records/scientific-evidence/analyses/figure-02-ghi-statistical-audit.json)
+Use the [G/H/I audit's exact source manifest and gaps](<../../Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/analyses/figure-02-ghi-statistical-audit.json>)
 to close original-run reproducibility gaps alongside paper input validation:
 
 - Recover the exact H/I driver and phase-helper revisions still missing from

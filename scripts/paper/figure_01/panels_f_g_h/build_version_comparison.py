@@ -23,6 +23,7 @@ import xml.etree.ElementTree as ET
 ROOT = _COMMAND_REPOSITORY
 sys.path.insert(0, str(ROOT / 'src'))
 from classical_conditioning.command_provenance import command_sources
+from classical_conditioning.evidence_routes import evidence_path
 from classical_conditioning.figure_workspace import Snapshot, file_hash, sha, state_lock, tag
 
 ARCHIVE = Path('/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload')
@@ -37,6 +38,10 @@ from classical_conditioning.figures.svg_scope import scoped_working_svg
 
 
 from classical_conditioning.figures.svg_scope import prefix_svg
+
+
+def review_input(name):
+    return evidence_path(ROOT, 'records/figure-reviews/figure-01/' + name)
 
 
 def build(ticket_path, output, evidence):
@@ -79,7 +84,7 @@ def build(ticket_path, output, evidence):
     def add(key, title, family, difference, visual, reference, notes='', legend=''):
         cards.append(dict(id=key, title=title, family=family, difference=difference,
                           visual=visual, reference=reference, notes=notes, legend=legend))
-    magma_evidence_path = ROOT / 'records/figure-reviews/figure-01/fgh-magma-comparison-2026-10-13.json'
+    magma_evidence_path = review_input('fgh-magma-comparison-2026-10-13.json')
     magma_evidence = json.loads(load(magma_evidence_path))
     magma_page = load(magma_evidence['review']['path'], magma_evidence['review']['sha256']).decode()
     magma_svg = re.search(r'<svg\b.*?</svg>', magma_page, re.S)[0].encode()
@@ -143,7 +148,7 @@ def build(ticket_path, output, evidence):
             dict(path=str(ARCHIVE / 'reviews' / relative), sha256=sha(raw)), 'Historical saved SVG, unchanged scientific contents.')
     # The later Figure 1 numbers are assembly/presentation drafts, not new
     # scientific recipes. Their F–H rows are compared independently of A–E.
-    v10_record = json.loads(load(ROOT / 'records/figure-reviews/figure-01/working-version-selection-2026-10-13-v10.json'))
+    v10_record = json.loads(load(review_input('working-version-selection-2026-10-13-v10.json')))
     draft_scope_hashes = {}
     for version in range(10, 16):
         if version == 10:
@@ -151,7 +156,7 @@ def build(ticket_path, output, evidence):
             expected = v10_record['kept']['sha256']
         else:
             path = REVIEWS / f'figure-01-v{version}-editing.svg'
-            audit_path = ROOT / f'records/figure-reviews/figure-01/figure-01-v{version}-editing-effective-presentation.json'
+            audit_path = review_input(f'figure-01-v{version}-editing-effective-presentation.json')
             expected = json.loads(load(audit_path))['svg_sha256']
         raw = load(path, expected)
         svg, scope_hash = scoped_working_svg(raw)

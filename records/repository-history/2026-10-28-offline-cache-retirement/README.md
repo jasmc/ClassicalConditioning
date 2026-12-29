@@ -18,7 +18,7 @@ directly to their preserved SSD paths. All other state fields are unchanged.
 The transaction workspace is
 `/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-history/storage-consolidation-offline-cache-20261028/`.
 It owns the 49-source manifest, inventory, pre-edit controls, guards and copy,
-publication and pruning receipts. The [completion record](completion.json) binds
+publication and pruning receipts. The [completion record](<../../../../Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-28-offline-cache-retirement/completion.json>) binds
 the verified result and browser publication. Recover original paths with the
 supported artifact resolver and their recorded SHA-256.
 

@@ -1,5 +1,6 @@
 {
   "schema_version": 1,
+  "requires_evidence_routes": true,
   "active_doc_prefixes": [
     "docs/paper/",
     "docs/running-analysis/",

@@ -60,7 +60,7 @@ Preserve historical path literals in hash-bound records.
 
 For the PC index, use [read_storage_manifest](../../src/classical_conditioning/pc_working_storage.py#L195) with the path and pointer from `.pc-working-storage.json`. Bind both files when a base digest is present. Older readers that parse the pointed JSON directly need updating. For a small retirement or catalogue correction, use `storage_update` with the original full index and the complete intended state. Publish a fresh cumulative update beside that index, pin both digests, reopen and compare the expanded index before retiring anything. Keep one level of updates. A change to roots, new paths or historical destinations requires a separate full publication.
 
-The October storage report was retired. Use the [recorded dispositions](../../records/repository-history/2026-10-26-storage-disposition-review). Open the [24 October drive audit](<../../../Paper Figures/Recovery/Scientific Archive/repository-history/shared-studies-operations-202610/repository/ssd-audit-2026-10-24/SSD-AUDIT.html>) directly. The [transfer catalogue](<../../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-shared-studies-cleanup/operations.csv>) records its identity.
+The October storage report was retired. Use the [recorded dispositions](<../../../Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-26-storage-disposition-review/>). Open the [24 October drive audit](<../../../Paper Figures/Recovery/Scientific Archive/repository-history/shared-studies-operations-202610/repository/ssd-audit-2026-10-24/SSD-AUDIT.html>) directly. The [transfer catalogue](<../../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-27-shared-studies-cleanup/operations.csv>) records its identity.
 
 Each populated assembly, individual panel or inseparable joint-panel scope owns
 `current/`, `versions/` and `studies/` as needed. Shared studies and cross-figure
@@ -217,7 +217,7 @@ Mac packet. The later consolidation migrates those exact exports and reconciles
 source history before retiring packaging. The audit itself moved or pruned no
 folders and is historical evidence rather than current folder authority.
 
-The subsequent [implementation record](../../records/repository-history/2026-10-24-storage-organization/implementation.json)
+The subsequent [implementation record](<../../../Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-24-storage-organization/implementation.json>)
 records the drive-root `README.md` and `START-HERE.html` map and the verified
 quarantine of the interrupted intake staging. That transfer preserved eight
 original files, including AppleDouble metadata, under the archive quarantine; the

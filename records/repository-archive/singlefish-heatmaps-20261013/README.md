@@ -8,4 +8,4 @@ Author authorization: archive previous single-fish heatmap versions.
 - Current historical-fish freeze (Trace 20230307_12), working Figure 1, current panel view and shared supported code remain active.
 - Exact SHA-256 recovery aliases are registered; immutable old records and manifests were not rewritten. The preceding accepted freeze now lives under its scoped history folder.
 
-[Transfer inventory](transfer-inventory.json) · [Verified pruning record](completed-transfer.json)
+[Transfer inventory](transfer-inventory.json) · [Verified pruning record](<../../../../Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/singlefish-heatmaps-20261013/completed-transfer.json>)

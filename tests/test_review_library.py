@@ -21,7 +21,8 @@ class SharedStudyBindings(unittest.TestCase):
         self.catalogue = dict(groups=[dict(id=e['id'], entries=[e]) for e in self.entries])
 
     def test_three_panel_roles_can_share_one_study(self):
-        result = library.check(self.catalogue, archive=ROOT)
+        with patch.object(Path, 'resolve', side_effect=AssertionError('offline storage probe')):
+            result = library.check(self.catalogue, archive=ROOT)
         self.assertEqual(result['issues'], [])
         self.assertEqual(result['entries'], 3)
 

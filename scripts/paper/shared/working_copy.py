@@ -206,7 +206,7 @@ def prepare(output_dir,revision,refresh=False):
     # declarations are promoted to a passed check.
     audit=dict(frozen=frozen_measures,draft=draft_measures,draft_axis_findings=draft_axis_findings(draft_measures),
                note='Use coordinate matrices/physical measurements for review. Glyph-edge padding, clipping and scientific role completeness require explicit review. Nonuniform strokes are ranges unless a straight-line normal can be measured.')
-    audit_path=REVIEW_ROOT/f'figure-01/effective-presentation-audit-{revision}.json'
+    audit_path=output_dir/f'effective-presentation-audit-{revision}.json'
     snapshot.hashes[str(audit_path.resolve())]=file_hash(audit_path)
     # Publish report as part of the locked state operation without overwriting an
     # earlier report silently. This initial preparation creates it exactly once.

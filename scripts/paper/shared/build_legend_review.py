@@ -853,7 +853,7 @@ def main():
         svg_path=target.with_suffix('.svg')
         measurements=measured_presentation(draft_svg)
         measurements['axis_findings']=draft_axis_findings(measurements)
-        measurement_path=ROOT/'records/figure-reviews/figure-01'/f'{target.stem}-effective-presentation.json'
+        measurement_path=target.with_name(f'{target.stem}-effective-presentation.json')
         requests=[
             dict(id='fig1-annotation-20261013-b-legend-right',author_direction='Ensure consistency and align the CS/US-onset key to the right of its figure panel.',scope=['B'],elements=['edit-B-heading'],property='legend alignment',expected='right edge aligned within panel B; event marks and axes unchanged',implementation='grid_timing heading translation',status='partial'),
             dict(id='fig1-annotation-20261013-c-catch-label',author_direction='Align horizontally with the top of the CS-only marker.',scope=['C'],elements=['edit-C-node-36','edit-C-node-37'],property='marker-to-label vertical alignment',expected='catch-trial text glyph top aligns to the open-square marker top',implementation='align_stimulus_rows',status='partial'),

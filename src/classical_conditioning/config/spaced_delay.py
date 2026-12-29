@@ -5,14 +5,24 @@ single-session outcome runner cannot supply repeated-session US pairs.
 """
 from __future__ import annotations
 
-import re
+from .experiments import condition_aliases
 from .domain import Alignment, ConditionRole, ConditionSpec, ExperimentSpec, Paradigm, Phase, TimeWindow, TrialSpec
 from .protocols import VERIFICATION_POLICY
 from classical_conditioning.exceptions import ConfigurationError
 
 
+# The assignment follows the fish across blocks, even when exposure ended after training.
+_DOSE_TOKENS = ((0, "nopuromycin"), (5, "puromycin"))
+ASSIGNED_DOSE_MG_L = {
+    f"{arm}spaced{suffix}-{block}": dose
+    for arm in ("control", "delay")
+    for block in (1, 2)
+    for dose, suffix in _DOSE_TOKENS
+}
+
+
 def experiment_id(block):
-    if block not in (1, 2):
+    if type(block) is not int or block not in (1, 2):
         raise ConfigurationError("Spaced Delay requires a physical block number")
     return f"delaySpacedPuromycin5mg-{block}"
 
@@ -42,7 +52,7 @@ def spec_for(block):
     specs = []
     for arm, role, color in (("delay", ConditionRole.CONDITIONED, (236, 0, 140)),
                              ("control", ConditionRole.CONTROL, (0, 174, 239))):
-        for mg_l, suffix in ((0, "nopuromycin"), (5, "puromycin")):
+        for mg_l, suffix in _DOSE_TOKENS:
             name = f"{arm}spaced{suffix}-{block}"
             specs.append(ConditionSpec(name, f"{arm.title()} {mg_l} mg/L", name, role, color,
                                        us_latency_s=(9.,)*len(pairs(block, arm == "delay"))))
@@ -63,18 +73,33 @@ SPECS = {experiment_id(n):spec_for(n) for n in (1,2)}
 
 def audit(protocol, name, token, experiment, bounds):
     """Check each actual block separately; do not infer assignment from timing."""
+    import pandas as pd
+
     cfg = SPECS[experiment]
     block = int(experiment[-1])
-    cond = next((c for c in cfg.conditions if c.source_name.replace("-", "") ==
-                 (token or "").lower().replace("-", "")),None)
+    condition_id = condition_aliases(experiment).get((token or "").strip().lower())
+    cond = next((c for c in cfg.conditions if c.condition_id == condition_id), None)
     events = protocol.copy().reset_index(drop=True)
     events["source_row"] = range(1,len(events)+1)
-    events = events.sort_values("SourceOrder" if "SourceOrder" in events else "Beg",kind="stable")
-    cues = list(events[events.Type.eq("Cycle")].itertuples())
-    us = list(events[events.Type.eq("Reinforcer")].itertuples())
+    if not {"Type", "Beg", "End"}.issubset(events.columns):
+        raise ValueError("Protocol requires Type, Beg, End columns")
     warnings = []
     def flag(code, **details):
         warnings.append(dict(code=code, **details))
+
+    for column in ("Beg", "End"):
+        values = pd.to_numeric(events[column], errors="coerce")
+        valid = values.mod(1).eq(0).fillna(False)
+        if not valid.all():
+            flag("invalid_timestamps", column=column,
+                 rows=events.loc[~valid, "source_row"].tolist())
+        events[column] = values.where(valid)
+    events = events.dropna(subset=["Beg", "End"])
+    events = events.sort_values("SourceOrder" if "SourceOrder" in events else "Beg",kind="stable")
+    cues = list(events[events.Type.eq("Cycle")].itertuples())
+    us = list(events[events.Type.eq("Reinforcer")].itertuples())
+    if not token:
+        flag("unrecognized_filename", recording_name=name)
     if not cond:
         flag("filename_experiment_mismatch")
     if len(cues)+len(us)!=len(events) or any(row.End<=row.Beg for row in cues+us):
@@ -93,6 +118,12 @@ def audit(protocol, name, token, experiment, bounds):
         if abs(cue.End-cue.Beg-10000)>policy.timing_tolerance_ms:
             flag("cs_duration",cs=i)
     expected=pairs(block, bool(cond and cond.role is ConditionRole.CONDITIONED))
+    if block == 1 and cond and cond.role is ConditionRole.CONTROL:
+        training = pairs(1, True)
+        if all(cs <= len(cues) and pulse <= len(us)
+               and abs(us[pulse-1].Beg-cues[cs-1].End+1000) <= policy.timing_tolerance_ms
+               for cs, pulse in training.items()):
+            flag("control_has_fixed_pairing")
     for j,u in enumerate(us,1):
         duration=int(u.End-u.Beg)
         if block==2 and j==44:

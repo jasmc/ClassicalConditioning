@@ -1,113 +1,79 @@
 # Restore valuable legacy QC and analysis plots
 
-**Status — Deferred.** This proposal is saved for later consideration. It does not schedule an implementation or authorize a data run.
+**Deferred · scope reviewed 29 December 2026.** The first priority is to let a reviewer follow a warning from the cohort to a fish and an exact stimulus, inspect tracking and bouts, and see which summaries used the trial.
 
-## Summary
+Future implementation covers **code, documentation and synthetic tests only**. Leave routine processing, real recordings, saved reports, cohort decisions and paper figures unchanged. The linked report is a future on-demand capability.
 
-Restore useful inspection and analysis capabilities from the February–March codebase across all six numbered scripts, starting with preprocessing and individual-fish quality control (QC).
+## What to reuse, restore or keep separate
 
-**Future implementation covers code, documentation and tests only.** Do not generate real-data reports, process experimental recordings, rerun statistical analyses or modify existing scientific outputs.
+This plan covers the six numbered workflows and their supporting helpers. It does not promise identical outputs for every historical switch. The [source inventory](../../records/repository-history/2026-12-05-legacy-source-inventory.md) covers the February–March revisions, including utilities and removed branches. Use `b0dfcb3` for early grouping, `2f63ef4` for the February LogMedian scripts and `bf46bf7` for the March example plots. The [December 5 audit](../../records/scientific-evidence/audits/2026-12-05-february-march-capabilities.md) predates the selected-US command and the saved classifier comparison. An optional branch or default setting alone cannot establish that a historical analysis ran.
 
-Use February revision `2f63ef4`, the earlier `b0dfcb3` grouping implementation and March revision `bf46bf7` as historical references alongside the [capability audit](../../records/scientific-evidence/audits/2026-12-05-february-march-capabilities.md) and [February notes](2026-12-05-february-legacy-functions-to-revisit.md). Check the current tools before extending them. The [scientific decisions](../../docs/paper/decisions.md) govern new analysis.
+| Script | Reuse | Remaining work |
+|---|---|---|
+| 1 · Preprocessing and QC | [Intake](../../src/classical_conditioning/intake.py), [timing plots](../../src/classical_conditioning/figures/protocol_timing.py), [observation evidence](../../docs/paper/methods/recording-quality-and-cohorts.md) | Whole-session angle, per-block onset distributions, cross-fish QC and a path from each warning to its evidence. |
+| 2 · Example fish | [Selected CS/US traces](../../docs/running-analysis/rendering.md#inspect-a-us-pulse-by-acquisition-number), [Figure 1 trial examples](../09_SUPPLEMENTARY_FIGURES.md) | Generalize to arbitrary verified recordings, all-trial stacks, close-ups and raw/scaled comparisons. Spatial reconstruction belongs to [Plan 10](../backlog/10_TAIL_MECHANISTIC_ANALYSES.md#work-package--beforeafter-tail-position-maps). |
+| 3 · Grouping | Current catalog, assessment and trial maps | Restore contact sheets with individual reasons. Reconcile fish, trials and units across single-fish and pooled paths. |
+| 4 · Population plots | [Pooled catch and block profiles](../../src/classical_conditioning/figures/cohort_response.py) | Show each catch beside the pooled view. Distinguish fish coverage, sample density and the historical pooling order. |
+| 5 · Normalized responses | Current trial outcomes and [selection observations](../../src/classical_conditioning/analysis/selection_observation.py) | Expose baseline, response, missing windows and which observations entered each plot or statistical comparison. |
+| 6 · Learners | [Four-variant adapter](../../src/classical_conditioning/analysis/legacy_learner_worker.py), [individual atlas](../../src/classical_conditioning/figures/individual_atlas.py) and saved historical replays | Connect the fifth variant and reconcile all seven diagnostic outputs against the same fish and trial identities. |
 
-## 1. Restore preprocessing and individual-fish QC
+## One review entry point (P0)
 
-| Capability | Implementation |
+Propose `classical-conditioning review-behavior --project-dir <project> --analysis-id <run>`. Read the run ledger, authenticated observation snapshot, trial maps and completion markers. Use the corrected working stimulus log and retain the original reference. Never discover inputs by newest filename.
+
+| Option | Behavior |
 |---|---|
-| Full-session behavior overview | Plot distal tail angle in degrees against elapsed hours, with tracking support, stimulus timing and visible recording gaps. Preserve brief movements during downsampling using minimum and maximum values. |
-| Camera and tracking QC | Consolidate existing frame-loss, clock, tracking-validity and synchronization diagnostics. Add distributions across recordings and links to individual anomalies. |
-| Protocol inspection | Combine existing stimulus timelines, event counts, duration checks, interstimulus intervals, pairing errors and recorded-versus-expected schedules. |
-| All-trial inspection | Generate aligned CS and US trace stacks showing angle, within-bout vigor, stimulus intervals and missing tracking. Support selection by acquisition event number. |
-| Individual heatmaps | Restore comparable CS- and US-aligned views with shared scales, phase boundaries, trial identities and coverage indicators. |
-| Exclusion review | Present flagged, pending, reviewed and unavailable fish in comparable heatmap grids, with reasons and links to supporting evidence. |
+| `--recording-id` | Repeat to add detailed views for selected recordings. Keep the full inventory visible. |
+| `--alignment` | Accept `CS`, `US` or `both`. Default to `both`. |
+| `--cohort-id` | Enable downstream comparisons only against the verified reviewed cohort. Apply the relevant figure-specific reader as well. |
+| `--legacy-diagnostics` | Opt into the two historical quantities below when their inputs are available. |
 
-Reuse the existing capture clock, movement state, protocol verification and [selected-event traces](../../docs/running-analysis/rendering.md#inspect-a-us-pulse-by-acquisition-number). Extend them where necessary without duplicating scientific computations.
+Build a local **cohort → fish → trial** index on demand. Prepare summaries and available heatmaps for everyone, detailed pages for flagged and requested cases, and allow additional fish later without repeating preprocessing. Distinguish “detail not built” from missing or unverifiable data. Compact tables cannot supply frame-level traces.
 
-Apply the approved median/MAD normalization to new vigor heatmaps. For US alignment, reuse the existing Figure 1 companion's assay-specific baseline definitions where applicable. Leave unsupported baseline mappings explicitly unavailable.
+Allow a selected page to be exported with its source identity. Use relative links inside the bundle. Resolve moved evidence through the registered location and expected digest. Withhold unverified links, show the reason and preserve the original snapshot. Test a moved Delay trace and a same-name file with different bytes.
 
-## 2. Restore grouping and downstream analysis plots
+## Preprocessing and individual review (P1)
 
-### Scripts 3–4 — Grouping and scaled vigor
+- **Across recordings.** Show expected, discovered, processed, failed, flagged and unevaluable cases by experiment, source condition, day and batch. Plot frame intervals, frame loss, clock residuals, tracking support and gap lengths. Show the denominator and missing observations for each distribution. Count a shared acquisition once overall and list its separate assay memberships. Flag mixed condition labels without rewriting inputs.
+- **Whole session.** Plot unfiltered cumulative distal angle in degrees against elapsed hours on supported capture time. Preserve short movements with min/max envelopes. Break traces at gaps and show a tracking-support strip, bouts, CS/US events and phase boundaries. Keep quiet supported periods visible. For close inspection, extend [detector review](../../src/classical_conditioning/analysis/review/trace_review.py) with aligned angle, angular speed and detector envelope toggles. The earlier [cropped-experiment helper](https://github.com/jasmc/ClassicalConditioning/blob/b0dfcb345fc185343802f6072ff7b3740498345b/my_functions.py#L1219-L1354) is a design reference. Its use in a historical run is unverified.
+- **Protocol.** Connect the logged timeline, observed versus expected counts, durations, intervals, pairing errors and processed onset/offset raster. Restore **one overlaid CS/US onset histogram per fish and block** with common bins, counts, alignment and usable-trial totals. Preserve the historical density view as a labeled display option. Script 1 preferred CS anchors and fell back to US when CS rows were absent. Label the actual anchor and separate unsupported events. [February source, lines 1287–1455](https://github.com/jasmc/ClassicalConditioning/blob/2f63ef48361d6e80d1b8e1393894d7e5a3dedf55/1_Preprocessing_IndividualFishPlotting_ProtocolPlotting_Discarding.py#L1287-L1455)
+- **Individual trials.** Stack CS and US trials in acquisition order. Keep display numbers separate from event IDs, including priming, catch, Train, Re-Train and terminal events. Link each row to a configurable close-up with bout shading, actual stimulus edges, unsupported spans and aligned angle, within-bout vigor and baseline-relative traces. Show units, centering and the baseline interval. Preserve missing baselines. Label the historical zoom's whole-window mean separately from the current pre-event median.
+- **Heatmaps and exclusions.** Build contact sheets by experiment, source condition and review status with shared scales. Show raw traces alongside normalized CS and US heatmaps, with phase boundaries and coverage. Keep the review flag, recording availability, historical discard reason and author disposition separate. For terminal and training warnings show pulse timing, the five-second movement window and gaps together. Keep failed, pending and excluded cases reachable. Follow [Plan 02](../02_DISCARDING_AND_COHORT_IMPLEMENTATION.md) for adjudication.
 
-- Single-fish heatmap contact sheets grouped by experiment, condition and review status.
-- Population heatmaps accompanied by contributing-fish counts and coverage.
-- Individual catch-trial profiles alongside pooled catch trials.
-- Block-by-block and phase-by-phase comparisons.
-- Visible distinctions between valid inactivity, absent bouts, missing tracking and undefined normalization.
+Apply the [approved median/MAD recipe](../../docs/paper/decisions.md#2026-10-31--robust-baseline-normalization-for-all-heatmaps) to new vigor heatmaps. For population rows, center within fish, pool with equal fish weight, then robustly scale. Missing or zero spread leaves the row undefined. The [Figure 1 US companion](../../scripts/paper/figure_01/panels_f_g_h/build_us_companion.py) is a scoped example. Specify supported pulse roles, baseline, overlap and scale for each assay before extending it. The [March signed-bout display](https://github.com/jasmc/ClassicalConditioning/blob/bf46bf7b02baaf6d8138d9772f255881f86c3c78/2_ExampleFishPlotting.py#L1520-L1552) centers positive log vigor on the earlier part of the cropped window and then takes bout medians. Keep the [signed US heatmap question](../07_FIGURE_BUILD_TOOLS.md#selected-us-inspection-after-first-release-input-qc) open for historical comparison.
 
-### Script 5 — Response and baseline analysis
+## Grouping, responses and historical differences (P2)
 
-- Per-fish baseline and response trajectories with their corresponding normalized outcomes.
-- Condition-level trajectories with individual fish, medians and interquartile ranges.
-- Block and phase boxplots, paired individual changes and trial-level contribution counts.
-- Separate displays of arithmetic vigor ratios, log-median differences and swimming time.
+Show individual and pooled catch profiles, block and phase lines, boxplots, paired changes and trial trajectories. Display fish values, condition medians, interquartile ranges and contributor counts. Keep baseline and response visible alongside the arithmetic ratio, difference of log medians and swimming time. Use the [current event windows](../../docs/paper/decisions.md#crbaseline-timing-margin--4-december-2026) and distinguish quiet valid tracking, no eligible bout, missing measurement and undefined normalization.
 
-Reuse existing cohort-response renderers and verified trial outcomes. Preserve current assay-specific timing margins and reviewed-cohort requirements.
+### Two opt-in historical diagnostics
 
-### Script 6 — Learner diagnostics
-
-Extend the existing learner comparison and individual atlas tools to support the following views and exports.
-
-- Observed individual and group trajectories.
-- Acquisition-versus-recovery feature scatterplots.
-- Sorted fish-level mixed-model estimates with uncertainty.
-- Modelled trajectory overlays.
-- Individual classification cards and combined heatmap grids.
-- Exportable classification evidence and trial attrition tables.
-
-Keep the fifth LogMedian classifier as a separately authenticated historical replay, following the [Figure 3 learning notes](../../docs/paper/figures/figure-03/learning-notes.md#historical-replay). Do not infer missing original inputs or promote exploratory labels into the paper cohort.
-
-## 3. Preserve two historical computations
-
-Add an explicit `--legacy-diagnostics` option for the following calculations when the necessary inputs are available.
-
-| Diagnostic | Historical behavior |
+| Quantity | Reproduction and test |
 |---|---|
-| Anticipatory US vigor ratio | Reproduce Script 1's mean bout vigor leading up to US onset divided by the preceding baseline mean, preserving its original inclusive window boundaries. |
-| Samples-per-fish heatmap | Reproduce Script 4's summed nonmissing scaled-vigor sample counts within each bin divided by the condition's fish count. Values may exceed one. |
+| Pre-US vigor ratio · Script 1, lines 1057–1094 | For baseline length B and response limits \[a, b\], divide mean bout vigor in \[a−b, 0\] by that in \[−B−b, −b\], in seconds relative to US onset. Both endpoints are inclusive. Show both means and support. Flag zero or missing denominators. Keep post-US responsiveness separate. |
+| Samples per fish · Script 4, lines 591–653 | Sum nonmissing scaled-vigor observations within each trial/bin and divide by distinct fish in the scoped condition before binning. Values can exceed one. Show the distinct contributing-fish count and denominator separately. |
 
-Label both quantities explicitly and keep them separate from current response metrics and unique-fish coverage. Record the input metric, denominator, timing conventions and historical revision. See `2f63ef4`, Script 1 lines 1057–1094 and Script 4 lines 591–653.
+### Historical comparisons
 
-Keep legacy automatic exclusions, destructive file movement and obsolete processing defaults disabled.
+These checks belong to the owning plans. Keep the review command descriptive. No historical filter, fit or significance test runs by default.
 
-## 4. Provide one reusable review interface
+- **Scaling and pooling.** Follow one fish and trial through Script 1's bout means and clipped P10/P90 display, Script 2's signed log-bout medians, early Script 3's quantile scaling and rolling mean, and LogMedian Script 3's rolling median, downsampling, logarithm of positive samples and baseline subtraction. Record the first differing sample. Check how changing the crop from ±40 s to ±20 s changes the available baseline. For [Script 4](https://github.com/jasmc/ClassicalConditioning/blob/2f63ef48361d6e80d1b8e1393894d7e5a3dedf55/4_ScaledVigorPlotting_LogMedian.py#L635-L653) compare the mean of exact-time pooled medians with one bin value per fish using unequal contributions. Preserve values before clipping and identify the resampling unit for historical confidence bands. [Plan 01](../01_PAPER_INPUT_VALIDATION_AND_REPRODUCIBILITY.md#reconcile-individual-and-pooled-plots) · [Plan 06](../06_ANALYSIS_AND_STATISTICS.md#exit-gate)
+- **Missing-window filter.** [February Script 5](https://github.com/jasmc/ClassicalConditioning/blob/2f63ef48361d6e80d1b8e1393894d7e5a3dedf55/5_NormalizedVigorPlotting_LogMedian.py#L750-L815) defines `APPLY_MAX_NAN_FRAC_PER_WINDOW` (off by default, lines 187–190). After cropping and masking, count missing vigor rows over all rows in each inclusive baseline and response window. A missing window on a retained trial counts as fully missing. If enabled, **more than 90%** missing in either window invalidates that trial's baseline, response and difference. Equality passes. Missing vigor can reflect the bout mask. Keep tracking loss separate. This is a candidate for the author's `nan_discard` note. The intended Script 4 revision remains unresolved.
+- **Selection and statistics.** Trace the old discard lists, negative-time US row masking, shared time-zero sample, missing-row drops, six valid rows in any block and complete-block restrictions separately. Identify the fish and trials behind each line, boxplot and paired comparison. Inventory Mann–Whitney, paired Wilcoxon, global mixed-model interactions, block means/slopes and trial tests, including their Holm or FDR families where applied. Link authenticated results only. Keep legacy significance annotations out of current plots. [Selection rules](../02_DISCARDING_AND_COHORT_IMPLEMENTATION.md) · [Statistics](../06_ANALYSIS_AND_STATISTICS.md)
 
-Add a standalone `classical-conditioning review-behavior` command with the following options.
+## Learner evidence (P3)
 
-| Option | Purpose |
-|---|---|
-| `--project-dir`, `--analysis-id` | Select an existing processing run and its authenticated evidence. |
-| `--recording-id` | Request detailed inspection for particular recordings. Repeatable. |
-| `--alignment` | Select `CS`, `US` or `both`. Default to `both`. |
-| `--cohort-id` | Enable downstream comparisons using an existing reviewed cohort. |
-| `--legacy-diagnostics` | Enable the two historical calculations. |
+**A historical scoring replay exists.** In the [saved Delay comparison](<../../../Processed Data/paper-behavioral-reanalysis/delay-methods-comparison-20261207-v1/history/README.md>), WIP on the older arithmetic-ratio pool reproduced the archived CSV byte for byte. February LogMedian on the recovered median pool agreed on 42 of 44 exported labels, with all 44 fish–condition pairs matched. The February 14 replay renamed the median response column to meet the preparation function's schema while preserving its values. Both the input and the classifier changed. This comparison cannot isolate a classifier effect or establish the original Stage 5 invocation. [Input record](<../../../Processed Data/paper-behavioral-reanalysis/delay-methods-comparison-20261207-v1/history/input-record.json>) · [WIP verification](<../../../Processed Data/paper-behavioral-reanalysis/delay-methods-comparison-20261207-v1/history/verification.json>) · [LogMedian execution](<../../../Processed Data/paper-behavioral-reanalysis/delay-methods-comparison-20261207-v1/history/original-fits/0-logmedian/status.json>) · [Matched rows](<../../../Processed Data/paper-behavioral-reanalysis/delay-methods-comparison-20261207-v1/history/original-fits/0-logmedian/all-fish-comparison.csv>)
 
-When eventually invoked, the command will produce a linked local HTML review organized as **cohort → fish → trial**.
+Expose the saved replay separately from the standard four-variant adapter. Bind each source, input, configuration and column translation. Reconcile candidate, prepared, finite, model-used, fallback, unclassified and exported cases by fish and original trial. Verify the [seven Script 6 outputs](2026-12-05-february-legacy-functions-to-revisit.md#script-6--learner-diagnostics) against the same keys. Include observed trajectories, acquisition–recovery scatter, sorted fish effects with uncertainty, fitted overlays, individual panels and grids, separate raw and scaled grids, and a per-fish CSV with scores and feature evidence. Reuse historical grids only as labeled evidence. Keep current learner decisions with the [Figure 3 workflow](../../docs/paper/figures/figure-03/learner-pipeline.md#1-before-scoring-any-response).
 
-- Prepare lightweight summaries and available heatmaps for every inventoried recording.
-- Prepare detailed traces for flagged and explicitly requested recordings.
-- Support subsequent requests for additional fish without repeating preprocessing.
-- Resolve relocated evidence through verified identities and hashes. Preserve immutable historical reports.
-- Retain unavailable, failed and ambiguous cases with clear explanations.
-- Keep routine processing unchanged and make review generation entirely on demand.
+## Acceptance and boundaries
 
-Use the current observation snapshots, processing completion markers and applicable fish catalog identities. Separate technical findings, historical rule projections and author decisions throughout.
+- [ ] **P0.** Test absent, ambiguous and shared recordings, changed source hashes and links after relocation. Opening a warning must reach the correct fish and event or state precisely what is unavailable.
+- [ ] **P1.** Test quiet versus invalid tracking, gaps across a pulse, short sessions, CS-only and US-only inputs, missing baselines and zero MAD. Reconcile block histograms against the underlying event rows. Check US 18/19 and 63/64 against the standard map and use actual maps for other schedules.
+- [ ] **P2.** Hand-check the two opt-in quantities, unequal fish contributions, endpoint inclusion, missing and zero denominators, and below/equal/above the historical NaN threshold. Verify that no diagnostic changes membership or the current outcomes.
+- [ ] **P3.** Test missing features, failed fits, unavailable grid inputs and variant-specific attrition. A missing result stays unclassified. Keep the source labels and current assessments separate.
 
-## 5. Implementation order and acceptance
+For new paper comparisons use the [Figure 2 population reader](../../scripts/paper/figure_02/population.py) and [Figure 3 Delay reader](../../scripts/paper/figure_03/population.py) within their respective scopes. Partially reinforced fixed 3 s Trace stays visible in QC and excluded from Figure 2. Never move raw files, rewrite old pickles, infer inclusion from an absent discard reason or restore outcome-based automatic exclusions.
 
-| Priority | Work package |
-|---|---|
-| P0 | Shared evidence readers, source verification, recording identity and review command. |
-| P1 | Full-session overview, preprocessing QC summaries and all-trial CS/US inspection. |
-| P1 | Individual heatmap grids, exclusion review and navigation. |
-| P2 | Population coverage, catch comparisons, block and phase plots. |
-| P2 | Optional historical diagnostics. |
-| P3 | Learner visualization extensions and classification evidence. |
-
-Use synthetic fixtures to verify correct event numbering, tracking gaps, quiet recordings, missing baselines, zero MAD, unequal sample contributions, repeated assay memberships, incomplete protocols and changed source hashes.
-
-Test historical calculations against independently calculated fixture expectations. Verify that existing commands and scientific results remain unchanged when the new tooling is disabled.
-
-When implementation resumes, document the new capabilities in the existing [validation](../01_PAPER_INPUT_VALIDATION_AND_REPRODUCIBILITY.md), [cohort](../02_DISCARDING_AND_COHORT_IMPLEMENTATION.md), [figure tooling](../07_FIGURE_BUILD_TOOLS.md) and [analysis](../06_ANALYSIS_AND_STATISTICS.md) plans. Keep the before/after tail-position reconstruction in [Plan 10](../backlog/10_TAIL_MECHANISTIC_ANALYSES.md) as a separate mechanistic investigation.
-
-**Completion means the implementation is tested and ready for future use.** No real-data report or scientific analysis is generated during this work.
+Before closing the future code task, verify that existing commands retain their behavior. Document the supported views and unresolved historical matches in the owning plans. Real-data reviews, statistical fits, cohort decisions and figure publication remain separate work.

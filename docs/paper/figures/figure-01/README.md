@@ -1,5 +1,7 @@
 # Figure 1: Protocol and individual behavioral examples
 
+**Primary proof · 29 December** · [Signed E in the full figure](<../../../../../Paper Figures/Workspace/Shared Studies/cross-figure-reviews/main-proof-20261229-v01/figure-01.svg>) · [Legend](<../../../../../Paper Figures/Workspace/Shared Studies/cross-figure-reviews/main-proof-20261229-v01/figure-01-legend.md>) · [Review](<../../../../../Paper Figures/Workspace/Shared Studies/cross-figure-reviews/main-proof-20261229-v01/main-figure-review.md#figure-1>). The five marked trials and strip colors are unchanged. The −1 to 6 axis shows the complete signed traces. S11 retains 0 to 5.
+
 ## Frozen presentation · 16 December
 
 | Scope | Artwork and matching legend | Evidence and methods |
@@ -15,7 +17,7 @@ original links. The panel groups above use the December mapping. The [viewer](<.
 
 ## Panel review by draft
 
-The [primary caption](../../../../../Manuscript/sections/10-figure-legends.tex#L8) uses the **16 December v01** assembly at 136 mm. The [freeze](<../../../../../Paper Figures/Workspace/Figures/figure-01/frozen/figure-01-robust-z-score-20261216-v01/freeze.json#L1517>) binds the [saved review](<../../../../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-15-figure-01-panel-freeze/figure-01-protocol-axis-spacing-review-20261216-scientific-structure-visual-review.json>) to the [selected version and legend](current-state.json#L33). The letters below follow the display, including the F–H reorder in the [letter map](<../../../../../Paper Figures/Workspace/Figures/figure-01/frozen/figure-01-robust-z-score-20261216-v01/freeze.json#L1305>).
+The [primary caption](../../../../../Manuscript/sections/10-figure-legends.tex#L8) now accompanies the signed working proof at 136 mm. The review below concerns the original **16 December v01** assembly. The [freeze](<../../../../../Paper Figures/Workspace/Figures/figure-01/frozen/figure-01-robust-z-score-20261216-v01/freeze.json#L1517>) binds the [saved review](<../../../../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-15-figure-01-panel-freeze/figure-01-protocol-axis-spacing-review-20261216-scientific-structure-visual-review.json>) to the [selected version and legend](current-state.json#L33). The letters below follow the display, including the F–H reorder in the [letter map](<../../../../../Paper Figures/Workspace/Figures/figure-01/frozen/figure-01-robust-z-score-20261216-v01/freeze.json#L1305>).
 
 **Partial** means the linked record covers part of a [review level](../../../../.agents/skills/paper-figures/SKILL.md#comprehensive-figure-and-panel-reviews). **Open** means the version-specific check remains unverified. These are text records of prior work. The original freeze stands. Before another freeze, close every applicable gap, including the shared guides, keys and caption at the target size.
 
@@ -133,6 +135,6 @@ a new scientific freeze.
 
 For the [19 October standalone example](10strace-example/current-state.json), pass each draft path and its SHA-256 to `resolve_artifact`. The [exact locations](../../../../records/repository-archive/verified-artifact-locations.json) recover the review and SVG. The legend and calculation remain with the draft. This example and the later candidate review below have different recording IDs.
 
-The separate [candidate review](trace10-learner-selection/current-state.json) provisionally recommends 20230309_07 as an illustration; it does not replace selected artwork or freeze a panel. See the [handoff](../../../../records/figure-reviews/figure-01/trace10-learner-handoff-20261020.md).
+The separate [candidate review](trace10-learner-selection/current-state.json) provisionally recommends 20230309_07 as an illustration; it does not replace selected artwork or freeze a panel. See the [handoff](<../../../../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/trace10-learner-handoff-20261020.md>).
 
 For the 20 October comparison, open the [selection report](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-d-h/versions/figure-01-trace10-learner-selection-20261020/selection-report.md>) and [verified score table](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-d-h/versions/figure-01-trace10-learner-selection-20261020/full-score-coverage-exclusion-table-verified.csv>) directly. Both match the [completion record](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-d-h/versions/figure-01-trace10-learner-selection-20261020/completion-final.json>). The three relative links in the recovered pre-formatting HTML fail at its archived location. The score table is available here. The comparison and preferred-fish HTML pages remain unavailable at the recorded versions.

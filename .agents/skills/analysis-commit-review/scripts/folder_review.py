@@ -58,7 +58,7 @@ def new_path_issue(roles, name):
     return None
 
 
-def check_folders(home, changes, inspect_path):
+def check_folders(home, changes, inspect_path, *, include_manuscript=False):
     source = home / "Analysis/docs/project-maintenance/folder-roles.md"
     issues = []
     checked = []
@@ -70,6 +70,8 @@ def check_folders(home, changes, inspect_path):
     for path, role in roles.items():
         if role != "Index":
             continue
+        if not include_manuscript and PurePosixPath(path).is_relative_to("Manuscript"):
+            continue
         parent = home / path
         try:
             # The map check already inspected home. inspect_path takes descendants only.
@@ -77,6 +79,8 @@ def check_folders(home, changes, inspect_path):
                 inspect_path(home, parent)
             with os.scandir(parent) as entries:
                 for entry in entries:
+                    if path == "." and not include_manuscript and entry.name.casefold() == "manuscript":
+                        continue
                     info = entry.stat(follow_symlinks=False)
                     child = (PurePosixPath(path) / entry.name).as_posix()
                     if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 1024:

@@ -7,9 +7,18 @@ It complements the [root README](../../README.md), which contains installation
 instructions and the full configuration reference. Historical code under
 `legacy/` is outside this workflow.
 
-**Puromycin comparison hold.** Do not use the generic condition matcher for
+**Experiment E only · 29 December 2026.** [Plan 02](../../Plans/02_DISCARDING_AND_COHORT_IMPLEMENTATION.md#experiment-e--29-december-2026)
+links the roster, manifest and execution ledger. The two spaced Delay specifications
+check assigned dose within block. Workbook exposure timing remains essential.
+From Analysis use `.venv/Scripts/python.exe -B -m scripts.workflows.delay.experiment_e --check`
+for read-only preflight. The authorized command uses `--start` instead.
+Check the latest ledger PID against the host process and read the logs first.
+The worker locks this generation, checks pinned inputs and stops for review on failure.
+Leave the December 24 version unchanged. The new run stops at eligibility review.
+
+**Remaining puromycin comparison hold.** Do not use the generic condition matcher for
 puromycin heatmaps or learning onset while the [Plan 20 A correction](../../Plans/20_ANALYSIS_CODEBASE_CLEANUP.md)
-is pending. It can accept opposite doses. Direct learning-onset arguments
+is pending outside E. Other assays can accept opposite doses. Direct learning-onset arguments
 bypass that check. Verify the roster, assay, block, treatment, dose and units
 independently for any proposed contrast. A recording name alone cannot
 separate pilot C from B. Keep the existing B run's source and lock intact

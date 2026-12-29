@@ -1,6 +1,6 @@
 # Folder structure and ownership
 
-Author-requested reorganization, 2026-10-13. Everyday paper work is figure-led; evidence is separate from current guidance.
+Use the [current placement rules](folder-roles.md#keep-the-repository-focused-on-current-work) for new work. The `records/` rows describe existing readers and compatibility obligations only.
 
 | Location | Owns | Does not own |
 |---|---|---|
@@ -33,7 +33,7 @@ byte-sensitive records are not moved or weakened automatically.
 
 Scientific status (accepted/proposed/superseded), presentation status (frozen display/active draft) and storage role (local record/external archive) are independent. Age and filenames do not establish authority. `current-state.json` is the sole scoped presentation pointer. Other JSON evidence is version-bound. Existing indexes may be mutable; frozen records and published transfer checkpoints are not.
 
-Superseded accepted freezes stay under their figure/panel scope's `history/`, retaining dated version and role folders. Current scientific selections stay under `configs/paper-figures/selections/`; superseded pointers use `history/`, supporting correction lineage uses `lineage/`. This author-requested migration does not authorize future automatic disposal after a freeze.
+Existing `history/` and `lineage/` paths preserve earlier freezes, selection pointers and corrections. Keep active scientific selections in `configs/paper-figures/selections/`. Bind new freeze evidence to the owning version outside Git. If a publisher requires an old repository path, migrate and verify that dependency first.
 
 The original element specification and two linked source reviews retain their byte-sensitive paths under `docs/analysis/figures/`. The [maintained element explanation](../paper/figures/shared/iteration-workflow.md#scientific-element-identities) owns the later supported extension; exact historical hashes resolve preserved originals. Six brief compatibility pages preserve historical links; they are registered exceptions, not an active parallel hierarchy.
 
@@ -123,6 +123,14 @@ results of testing with the former path unavailable. Treat a whole-layout rollba
 snapshot as its own recovery decision. Keep its transfer and verification records
 when the snapshot itself is retired.
 
+## Check the checkout and its evidence
+
+Run `python scripts/check_repository_structure.py` from Analysis with the project interpreter. This checks local files, named commands, links, identities and the [evidence routes](../../configs/evidence-routes.json) without requiring project storage. The report lists deferred links. A checkout pass cannot confirm an external file or a scientific result.
+
+On the enrolled project disk, add `--project-evidence` to check the routed files and sibling links. An absent, redirected or changed file blocks its use. For a moved record, keep its logical identity and digest, give it one project-relative destination and update the [existing resolver](../../src/classical_conditioning/external_artifacts.py) mapping in the same change. Test the actual consumer with the old path unavailable. Preserve immutable historical references. Never change a hash to clear a mismatch.
+
+Run `python scripts/reviews/fish_catalogue_memberships.py --verify-saved` to check the historical membership baseline against the relocated workbook inputs. This does not rebuild the export or change the [current catalogue](../../README.md#fish-and-experiment-catalogue).
+
 ## Routing generated outputs
 
 Start with the [folder map](folder-roles.md) for directory ownership, inherited roles and naming. The table below specifies the physical destinations and publication procedures.
@@ -135,7 +143,7 @@ Start at `F:/Analysis + Paper/`. Choose the owning scope before the first durabl
 
 | Deliverable | Physical destination on this PC |
 |---|---|
-| Code, configs, tests and compact tracked review records | `Analysis/`, in the existing owning module or record directory |
+| Code, configs, tests and current guidance | `Analysis/`, in the existing owning module or documentation directory. Keep generated files and historical snapshots outside the repository. |
 | Manuscript text, bibliography and figures consumed by TeX | `Manuscript/`. Follow `main.tex` to the active section, bibliography and graphics paths. |
 | Figure or panel artwork, including its matching legend | `Paper Figures/Workspace/Figures/<figure>/<scope>/versions/<revision>/`. Use the figure publisher and existing scope, such as `figure-02/panel-g`, `figure-02/panels-g-h-i` or `figure-02/assembly`. Only its publisher advances the state pointer. |
 | Study or reading packet | `Paper Figures/Workspace/Figures/<figure>/<scope>/studies/<topic>/`. Keep editable source, HTML and required assets together. The [Figure 2G timing packet](review-artifacts.md#panel-study-and-discussion-folders) lives in the panel workspace. Use `Paper Figures/Workspace/Shared Studies/studies/<topic>/` for a genuinely cross-scope study. |
@@ -157,7 +165,7 @@ Before creating a folder, identify the reader or writer, the files that must tra
 | Reading packet for later study, review or discussion | Use the [panel study and discussion route](review-artifacts.md#panel-study-and-discussion-folders) under the owning scope's `studies/<topic>/`. | Verify the reading index, evidence links and any relocated plan links. |
 | Numerical export, model fit, table, spreadsheet or chart | Publish at the owning processed project and run/snapshot, with units, schema, selection, parameters and input/member hashes. Keep panel-specific display exports in the figure version with a binding to the numerical source. Preserve existing producer filenames. | Save numbers used in a claim, manual spreadsheet corrections, expensive fits and exact evidence. Demonstrate deterministic export from the identified fit separately from refitting the model. |
 | Per-fish processing, cohort and pool | Use existing run family, case/acquisition ID, publication and manifest layout on F:. Keep assignment, QC, missingness/failures, clock evidence, environment, case and pool membership, and snapshot pointer with their producers. | Preserve accepted, disputed, expensive and partial/resumable cases. Reuse only after input, producer and output identity checks. One fish can have multiple assay memberships. Current claims require the [December lineage decision](../paper/decisions.md#valid-processed-data-for-current-analyses--6-december-2026). Label unverified ancestry unknown and older pipelines historical. |
-| Provenance, review and decisions | Producer manifest belongs with its payload. Compact figure reviews go in `records/figure-reviews/<figure>/`, scientific audits in `records/scientific-evidence/audits/`, decisions in their existing scoped record. Put verbose maintenance evidence in `Paper Figures/Recovery/Maintenance Records/repository-history/<date>-<event>/`. | Preserve original evidence, dissent, author holds and the exact versions reviewed. A library index locates artifacts. Only the relevant decision or selection record grants approval. |
+| Provenance, review and decisions | Keep manifests, measurements and run audits with the run in Processed Data. Bind figure reviews to the owning Workspace package or study. Record adopted decisions in the existing scoped register with evidence links. Put maintenance evidence in `Paper Figures/Recovery/Maintenance Records/repository-history/<date>-<event>/`. | Preserve original evidence, dissent, author holds and the exact versions reviewed. Only the relevant decision or selection record grants approval. |
 | Preview, screenshot, image, video or slide for discussion | A transient display can stay in chat. If requested for reuse, used for sign-off, or manually edited, save the original/ editable source and rendered view in the relevant figure version, study or review package before delivery. Use descriptive role and scope, e.g. `<panel>-final-scale.png`. | Preserve evidence of what the author saw. Regenerate convenience views only after comparing against the retained source and checking old links. |
 | Logs and diagnostics | Keep producer logs in the run. Preserve command, exit status, environment, actionable errors, retry identity and any unique evidence of a failed or accepted run. Keep one dated maintenance receipt for a completed migration. | Routine successful debug chatter can be scratch. Retain diagnostics explaining exclusion, repair, resume, numerical differences or decisions until those dependencies are reviewed. |
 | Chat receipt and handoff | Record each durable output or hashed bundle manifest in the existing F: ledger. For handoff give goal, verified paths/IDs, decisions, open issues, uncommitted work and next action in chat. Persist only ongoing work in its owning plan/index, or a substantial checkpoint alongside its study. | Keep the small receipt and evidence pointers. Reconcile background work to its initiating chat/run. Never make transcripts, credentials or per-chat folders a dependency. |

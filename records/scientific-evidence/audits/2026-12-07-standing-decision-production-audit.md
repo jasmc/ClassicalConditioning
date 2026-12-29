@@ -28,7 +28,7 @@ An independent numerical fixture tested the normalization with out-of-window bas
 
 ## Routine and batch entry paths
 
-The [three-assay replay](2026-12-07-cs-us-window-regression.json) checked the
+The [three-assay replay](<../../../../Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/audits/2026-12-07-cs-us-window-regression.json>) checked the
 recording-level computation on authenticated Delay, 3 s Trace and shortened
 10 s Trace grids. Direct comparisons with the logged clock reproduced both
 estimands and finite counts at both margins on CS 10, 15 and 25 for each fish.

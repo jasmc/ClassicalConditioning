@@ -130,7 +130,7 @@ use opposite condition orders. Neither identifies learning onset or extinction.
 
 ## Audit and remaining limits
 
-The [source-bound audit record](../../../../records/scientific-evidence/analyses/figure-02-ghi-statistical-audit.json)
+The [source-bound audit record](<../../../../../Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/analyses/figure-02-ghi-statistical-audit.json>)
 links the exact evidence and paired Markdown and HTML report. It reconciles saved
 outcomes, contributing counts, coefficients, correction families, phase contrasts,
 bootstrap payloads and named SVG statistical annotations without refitting models.
@@ -141,7 +141,7 @@ All three phase fits retain heavy residual tails. Numerical agreement is not
 model calibration, biological validation, paper-wide cohort approval or production
 verification. XML annotation checks establish label content and marker counts;
 they do not establish painted visibility or exact marker placement. The
-[canvas-overdraw correction](../../../../records/figure-reviews/figure-02/canvas-visibility-publication-20261028.json)
+[canvas-overdraw correction](<../../../../../Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/canvas-visibility-publication-20261028.json>)
 was selected on 28 October after fresh browser frame measurements and visual
 review. It changes only the two E/F white background fills; remaining production
 renderer checks are separate work.

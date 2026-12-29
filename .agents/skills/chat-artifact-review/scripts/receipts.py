@@ -36,6 +36,14 @@ CREATE TABLE IF NOT EXISTS receipt_file_ids (
 )
 """
 
+# Append-only review notes never become writes or change the original receipt.
+REVIEWS = """
+CREATE TABLE IF NOT EXISTS receipt_reviews (
+    id INTEGER PRIMARY KEY, receipt_id INTEGER, original_digest TEXT, original_utc TEXT,
+    reviewed_state TEXT, evidence TEXT, reviewed_utc TEXT
+)
+"""
+
 
 def identity(path):
     before = path.stat()
@@ -81,6 +89,43 @@ def record(ledger, args):
     return {'receipt_paths': [receipt[2] for receipt, stat in entries], 'chat': args.chat}
 
 
+def reconcile(ledger, chat, path, original, state, evidence):
+    """Bind a reviewed retirement or successor to the latest direct local write."""
+    from closeout import DIGEST, inspect_path, local_path, read_file
+
+    home = REPO.parent
+    path = local_path(home, path, home)
+    repo = path.relative_to(home).parts[0]
+    if repo not in ("Analysis", "Manuscript") or not evidence.strip() or not DIGEST.fullmatch(original):
+        raise ValueError("Expected a repository path, original receipt digest and review evidence")
+    if state == original or (state != "retired" and not DIGEST.fullmatch(state)):
+        raise ValueError("Expected a distinct successor digest or retired")
+    inspect_path(home, home / repo)
+    try:
+        _, current, _ = read_file(home, path, 64 * 1024 ** 2)
+    except FileNotFoundError:
+        current = "retired"
+    if current != state:
+        raise ValueError(f"Reviewed state no longer matches: {path}")
+    require_writable_storage(ledger)
+    with closing(sqlite3.connect(ledger.as_uri() + '?mode=rw', uri=True, timeout=15)) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        latest = db.execute(
+            """SELECT rowid, digest, recorded_utc FROM receipts WHERE chat=? AND host=? AND path=?
+               AND operation IN ('created','modified') ORDER BY recorded_utc DESC, rowid DESC LIMIT 1""",
+            (chat, socket.gethostname(), str(path))).fetchone()
+        if not latest or latest[1] != original:
+            raise ValueError(f"Latest local receipt changed or missing: {path}")
+        db.execute(REVIEWS)
+        last = db.execute(
+            """SELECT reviewed_state FROM receipt_reviews WHERE receipt_id=? AND original_digest=?
+               AND original_utc=? ORDER BY id DESC LIMIT 1""", latest).fetchone()
+        if last != (state,):
+            db.execute("INSERT INTO receipt_reviews VALUES(NULL,?,?,?,?,?,?)",
+                       (*latest, state, evidence, datetime.now(timezone.utc).isoformat()))
+    return {"path": str(path), "reviewed_state": state}
+
+
 def receipt_path(path, recorded_id):
     """Distinguish a live chat instruction file from a former checkout alias."""
     if path.name.casefold() == 'agents.md' and recorded_id and path.is_file():
@@ -99,11 +144,18 @@ def receipt_rows(ledger, chat, *, immutable=False):
         db.row_factory = sqlite3.Row
         has_file_ids = db.execute(
             "SELECT 1 FROM sqlite_master WHERE type='table' AND name='receipt_file_ids'").fetchone()
+        has_reviews = db.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='receipt_reviews'").fetchone()
         rows = [dict(r) for r in db.execute(
             'SELECT rowid, * FROM receipts WHERE chat=? ORDER BY artifact_group, path, recorded_utc', (chat,))]
         for row in rows:
             row['analysis_head'] = row['head']
             rowid = row.pop('rowid')
+            if has_reviews:
+                row["reviews"] = [dict(r) for r in db.execute(
+                    """SELECT reviewed_state, evidence, reviewed_utc FROM receipt_reviews
+                       WHERE receipt_id=? AND original_digest=? AND original_utc=? ORDER BY id""",
+                    (rowid, row["digest"], row["recorded_utc"]))]
             file_id = db.execute('SELECT * FROM receipt_file_ids WHERE receipt_id=?',
                                  (rowid,)).fetchone() if has_file_ids else None
             row['recorded_file_id'] = ({k: file_id[k] for k in ('device', 'inode', 'links')}
@@ -162,12 +214,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
     capture = commands.add_parser('record')
+    note = commands.add_parser('reconcile', help='Append evidence for one historical repository receipt')
+    note.add_argument('--original-sha256', required=True)
+    note.add_argument('--state', required=True, help='Verified successor SHA-256 or retired for an absent file')
+    note.add_argument('--evidence', required=True)
+    note.add_argument('path', type=Path, help='Absolute or project-home relative path')
     show = commands.add_parser('report')
     review = commands.add_parser('closeout', help='Read-only pre-archive review without external resolution')
     review.add_argument('--json', action='store_true', help='Include individual paths and evidence')
     review.add_argument('--milestone', action='store_true', help='Request a full pre-publication guide review')
     review.add_argument('--hash-mib', type=int, default=64, help='Maximum MiB to hash per file')
-    for command in (capture, show, review):
+    for command in (capture, show, review, note):
         command.add_argument('--chat', default=os.environ.get('CODEX_THREAD_ID'))
     capture.add_argument('--operation', choices=('created', 'modified', 'observed'), required=True)
     capture.add_argument('--evidence', required=True)
@@ -197,6 +254,8 @@ def main():
         if not args.group.strip() or not args.evidence.strip():
             parser.error('A group and specific producer evidence are required')
         result = record(ledger, args)
+    elif args.command == 'reconcile':
+        result = reconcile(ledger, args.chat, args.path, args.original_sha256, args.state, args.evidence)
     else:
         result = report(ledger, args.chat, catalogue)
     print(json.dumps(result, indent=2, ensure_ascii=True))

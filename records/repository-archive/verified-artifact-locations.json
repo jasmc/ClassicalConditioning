@@ -2,6 +2,11 @@
   "schema_version": 1,
   "policy": "Exact expected-hash lookup; immutable pointers and alternate versions preserved",
   "entries": [
+    {"references": ["docs/analysis/figures/reviews/legend-text-relocation.json", "records/figure-reviews/legend-text-relocation.json"], "sha256": "1c9bff1b3cad0b3842385307f62032af07cd04b42dcc1aa8fa370b2ac849162d", "archive_root": "F:/Analysis + Paper", "relative_path": "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-13-paper-structure/original-navigation/figure-reviews/legend-text-relocation.json"},
+    {"references": ["configs/paper-figures/behavior-paper.json"], "sha256": "b412e309fd2da004251d58994a676fec8d2d80c25ec7788d0595099b0a52d26b", "archive_root": "F:/Analysis + Paper", "relative_path": "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-17-organization-reconciliation/original-documents/configs/paper-figures/behavior-paper.json"},
+    {"references": ["docs/project-maintenance/structure-policy.json"], "sha256": "9bdc762cd1b6978dd2df5a47b49a4200d4a6663cc729be1bccab7bcd0bf5c785", "archive_root": "F:/Analysis + Paper", "relative_path": "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-17-organization-reconciliation/original-documents/docs/project-maintenance/structure-policy.json"},
+    {"references": ["docs/paper/figures/figure-02/legend.md"], "sha256": "c5c38c0483e9cc0b2845932af15d1fcc84f19d2e53f705a5aac3c367de76c616", "archive_root": "F:/Analysis + Paper", "relative_path": "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-17-organization-reconciliation/recovered-originals/figure-02-legend-at-A-freeze.md"},
+    {"references": ["records/figure-reviews/figure-04/3strace-model-draft-start-20261022.json"], "sha256": "bcf6a460604bc36e2d86343f8d577b15684f10dbd031aa4025d545bfd50b43f8", "archive_root": "F:/Analysis + Paper", "relative_path": "Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-28-ssd-portability/protected-originals/3strace-model-draft-start-20261022.json"},
     {
       "references": [
         "Plans/04_FIGURE_3_LEARNER_ANALYSIS.md",

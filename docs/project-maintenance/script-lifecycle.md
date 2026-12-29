@@ -69,7 +69,7 @@ after disposition; retention in `scripts/` does not authorize new scientific use
 The [tool catalogue](../../scripts/README.md) links every retained script. The
 [17 October inventory](../../records/repository-history/2026-10-17-organization-reconciliation/script-inventory.json)
 is the initial dated inventory. The
-[23 October assessment](../../records/repository-history/2026-10-23-script-lifecycle/assessment.json)
+[23 October assessment](<../../../Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-script-lifecycle/assessment.json>)
 completes its 14 pending classifications and records decisions for the five
 historical candidates plus the later download-repair helper. Both are dated
 evidence, not progress boards. The initial status names below describe the
@@ -85,7 +85,7 @@ evidence, not progress boards. The initial status names below describe the
 `align_figure1_fgh_fonts.py`, `layout_figure2_compact_rows.py`,
 `move_figure2_block_notes.py`, `readjust_figure2_g.py` and
 `style_figure2_placeholders.py` were classified as historical presentation recipes. The
-[disposition recommendations](../../records/repository-history/2026-10-23-script-lifecycle/disposition-proposals.json)
+[disposition recommendations](<../../../Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-script-lifecycle/disposition-proposals.json>)
 initially recommended keeping exact local sources because they explain retained
 version-bound evidence and compatibility behavior. The later authorized
 implementation preserved those exact bytes on verified external storage and
@@ -113,7 +113,7 @@ recipes. The assessment records each file's reason, hash, source dependencies
 and reference candidates. No scientific recipe was executed for classification.
 
 One completed transaction driver, `archive_figure1_singlefish_versions.py`, has
-a concrete [archival proposal](../../records/repository-history/2026-10-23-script-lifecycle/proposed-archive.json).
+a concrete [archival proposal](<../../../Paper Figures/Recovery/Maintenance Records/repository-history/maintenance-evidence/2026-10-23-script-lifecycle/proposed-archive.json>).
 It is specific to the completed 13 October transfer, has no discovered Python
 importers or non-inventory record references, and reusable transfer operations
 remain in `repository_archive.py`. That proposal alone supplied no authorization. The subsequent author instruction
@@ -172,6 +172,8 @@ Use the [G–I guide](../paper/figures/figure-02/README.md#figure-2-gi-presentat
 The [Plan 20 dependency review](../../Plans/20_ANALYSIS_CODEBASE_CLEANUP.md#d5-strengthen-checks) records the exact inputs checked.
 
 ## New commands and safe successors
+
+Check whether an existing command or shared function can serve the request. Keep reusable entry points, their source templates and tests together with their readers in Git. For a single version or one-off comparison, keep the exact recipe with the external run or study. Consult [folder roles](folder-roles.md#keep-the-repository-focused-on-current-work) before moving existing code. A missing import is only a lead. Check filename-based helpers, launchers, manifests, tests and documented human use. Keep the catalogue and reader links current in the same change.
 
 Place new commands under their maintained operation/figure/panel scope. Keep
 root facades only for explicit compatibility contracts. Document the command's

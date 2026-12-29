@@ -1,7 +1,7 @@
 # Saved figure draft reconciliation — 25 October 2026
 
 The author requested completion after the repository/storage audit and CI
-removal. The [read-only diagnosis](diagnosis.json) identified four stale working
+removal. The [read-only diagnosis](<../../../../Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/authority-reconciliation-20261025/diagnosis.json>) identified four stale working
 bindings. Supported guarded reconciliation now authenticates the previously
 published scientific drafts and matching captions; SVG/HTML bytes remain exact.
 Scientific selection records and frozen originals remain unchanged.
@@ -37,7 +37,7 @@ are explicit; accepted D/E/G freezes are unchanged.
 - The supported ordered collection was refreshed last. Earlier copies remain
   in the verified external history; no historical disposition/pruning occurred.
 
-[Completion evidence](completion.json) and [verification](verification.json) record
+[Completion evidence](<../../../../Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/authority-reconciliation-20261025/completion.json>) and [verification](<../../../../Paper Figures/Workspace/Shared Studies/studies/shared-figure-evidence/figure-reviews/authority-reconciliation-20261025/verification.json>) record
 589 passing tests from an exported Git snapshot, successful external
 authentication, exact paths, publication
 manifests, preservation results and verification. Permanent media/numerical
@@ -57,7 +57,7 @@ unit tests, a style pass or the instruction to finish maintenance. The selected
 Figure 3 draft and all Figure 4 alternatives remain preserved. Owning scientific
 work stays in Plans 01–06; final production and release gates stay in Plans 07/08.
 
-The subsequent [BLUP completion record](../figure-03/blup-comparison-20261025.json)
+The subsequent [BLUP completion record](<../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/figure-reviews/blup-comparison-20261025.json>)
 closes the requested Delay/control numerical comparison (999 calibration and
 1,996 independent validation refits). The SSD study contains every fish and all
 four saved legacy decisions. It does not select the final learner method.

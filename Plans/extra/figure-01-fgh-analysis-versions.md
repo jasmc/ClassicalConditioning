@@ -1,6 +1,6 @@
 # Figure 1 F–H analysis versions
 
-Use this reference when deciding which historical analyses to rerun. The version numbers, descriptions and shared-analysis relationships come from the October comparison record. The original source bindings remain in the [numbered comparison record](../../records/figure-reviews/figure-01/fgh-version-numbering-2026-10-13.json).
+Use this reference when deciding which historical analyses to rerun. The version numbers, descriptions and shared-analysis relationships come from the October comparison record. The original source bindings remain in the [numbered comparison record](<../../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/fgh-version-numbering-2026-10-13.json>).
 
 ## December reference
 
@@ -40,7 +40,7 @@ The [accepted October F–H selection](../../configs/paper-figures/selections/fi
 
 ## Rerun from the saved evidence
 
-1. Pick a numbered version and look up its source ID, exact file hash, entry and legend in the numbered comparison record. The [supplementary comparison record](../../records/figure-reviews/figure-01/fgh-all-versions-comparison-2026-10-13.json) preserves additional source and display context.
+1. Pick a numbered version and look up its source ID, exact file hash, entry and legend in the numbered comparison record. The [supplementary comparison record](<../../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/fgh-all-versions-comparison-2026-10-13.json>) preserves additional source and display context.
 2. Use the [recovery manifest](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Recovery/Maintenance%20Records/repository-history/2026-12-14-figure-01-fgh-retirement/plan.json>) to recover the original recipe, renderer, sidecars and inputs at their recorded hashes. The manifest also identifies the separate packages below. Keep the software environment and recording IDs fixed for a historical reproduction.
 3. For a fresh analysis from current data, bind the current processed output, trial windows, eligibility and missingness before running the historical method. Record any differences in processing or selected fish. Compare the saved analysis definitions before interpreting the result.
 

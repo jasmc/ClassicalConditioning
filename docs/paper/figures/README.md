@@ -19,6 +19,8 @@ for individual panels, matching legends and open scientific questions.
 
 ## Analysis and comparison records
 
+**Main manuscript · 29 December 2026** · [Panel review and evidence](<../../../../Paper Figures/Workspace/Shared Studies/cross-figure-reviews/main-proof-20261229-v01/main-figure-review.md>) · [Figure 1 legend](<../../../../Paper Figures/Workspace/Shared Studies/cross-figure-reviews/main-proof-20261229-v01/figure-01-legend.md>) · [Figure 2 and S12 legend](<../../../../Paper Figures/Workspace/Shared Studies/cross-figure-reviews/main-proof-20261229-v01/figure-02-legend.md>). Use this record for the working proof. The frozen shelf and historical comparison draft have different display and population bindings.
+
 Check the [decision register](../decisions.md) and the relevant figure guide before selecting observations or using a saved display. Apply each contributing figure’s rules to alternatives, supplements and cross-figure studies as well.
 
 - **Figure 2.** Follow the [scope decision](../decisions.md#figure-2--fixed-3-s-trace-conditioning-28-december-2026) and [analysis inputs](figure-02/README.md#analysis-inputs). Use the [population reader](../../../scripts/paper/figure_02/population.py) for the corrected roster, trials, tables, multiplicity families and artwork. Use `inputs()`, `table()`, `alternative()` and `artwork()`. Require `require_trials` for supplied trials and `require_artwork` for either layout and its matching legend. Historical displays, shared ledgers and copied panels cannot establish eligibility. [Comparison log](../../../Plans/03.2_FIGURE_2_PANEL_METHODS.md#version-legends).

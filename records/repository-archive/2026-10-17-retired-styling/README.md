@@ -56,6 +56,6 @@ hash in the inventory; no live-path relocation is needed because sources remain.
 ## Verification
 
 Archive transfer and independent verification each authenticated all seven
-payloads. [Protected inputs](protected-inputs.json) records starting hashes for
+payloads. [Protected inputs](<../../../../Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/2026-10-17-retired-styling/protected-inputs.json>) records starting hashes for
 runtime theme, both style contracts/specification and selected Figure 1/2 and
 collection state, checked unchanged after this documentation-only retirement.

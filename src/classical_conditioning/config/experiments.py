@@ -236,6 +236,10 @@ def matched_condition_pair(experiment_name: str, condition_ids: set[str]) -> tup
     by_role = {c.role: c for c in conditions}
     if len(by_role) != 2 or conditions[0].dose_um != conditions[1].dose_um:
         return None
+    if experiment_name in ("delaySpacedPuromycin5mg-1", "delaySpacedPuromycin5mg-2"):
+        from .spaced_delay import ASSIGNED_DOSE_MG_L
+        if len({ASSIGNED_DOSE_MG_L[c.condition_id] for c in conditions}) != 1:
+            return None
     return by_role[ConditionRole.CONTROL].condition_id, by_role[ConditionRole.CONDITIONED].condition_id
 
 

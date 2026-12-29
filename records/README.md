@@ -1,6 +1,6 @@
 # Preserved records
 
-Documentation explains current work; records preserve the evidence and exact versions behind it.
+This index locates existing dependencies. Keep the original paths intact until their readers have migrated. For new evidence, follow the [placement and relocation rules](../docs/project-maintenance/folder-roles.md#keep-the-repository-focused-on-current-work).
 
 - [Frozen analyses](frozen-analyses/README.md): immutable accepted definitions, manifests, settings and exact code; [scope index](frozen-analyses/selections.md).
 - [Scientific evidence](scientific-evidence/README.md): audits, decisions, legacy descriptions and design records.
@@ -13,8 +13,8 @@ Use the [output routing table](../docs/project-maintenance/structure.md#routing-
 
 ## Placement and lifecycle
 
-File records by evidentiary role: accepted frozen versions, scientific support,
-figure history/review, archive control or completed repository maintenance.
+Existing records are grouped by evidentiary role. This is a dependency index.
+Save new reviews and audits with the work they support outside Git.
 Identify scope and date, distinguish a maintained navigation index from the
 evidence it indexes, and link current guidance rather than copying its status.
 Exact source/document snapshots are retained evidence, not instructions to

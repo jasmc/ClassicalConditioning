@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Delay conditioning · Individual fish</title>
+<style>
+:root{--ink:@@NAVY@@;--muted:@@MUTED@@;--fish:@@FISH@@;--walk:@@GREEN@@;--peer:@@PEER@@;--pale:@@BG@@;--amber:@@AMBER@@;--pick:#9d3051;--edge:#d8e1e4}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f4f7f8;font:14px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1730px;margin:auto;padding:18px 26px}
+header,nav,.flex,.bar,.pair{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}
+header{margin-bottom:16px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,2.1vw,32px);letter-spacing:-.7px;line-height:1.2}
+h2{font-size:16px}
+.kicker{font-size:11px;font-weight:bold;letter-spacing:1.45px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+button,input,textarea,select{font:inherit;color:inherit;accent-color:var(--fish)}
+button,select{border:1px solid #cbd9dc;background:white;min-height:32px;border-radius:6px;padding:5px 11px;cursor:pointer;font-weight:600}
+button:hover,select:hover{border-color:var(--fish);background:#eff8f5}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #4f97bd;outline-offset:2px}
+.primary,.primary:hover{color:white;background:var(--fish);border-color:var(--fish)}
+button.pick{color:var(--pick);border-color:#d6a5b3}
+button.pick.on{color:white;background:var(--pick);border-color:var(--pick)}
+button.flat{border:0;background:transparent;font-size:13px;font-weight:500;color:var(--muted);padding:5px}
+button.flat:hover{text-decoration:underline}
+.muted,small{font-size:12px;color:var(--muted)}
+main>div.layout{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:16px;align-items:start}
+section,aside{background:white;border:1px solid var(--edge);border-radius:11px}
+section{min-width:0;padding:16px 18px}
+aside{padding:16px}
+.tabs{display:inline-flex;gap:2px;padding:3px;background:#edf2f4;border-radius:8px}
+.tabs button{background:transparent;border:1px solid transparent;color:#435968;min-height:29px;font-size:13px;padding:4px 11px;white-space:nowrap}
+.tabs button[aria-pressed=true]{color:white;background:var(--ink)}
+.bar{gap:7px}
+.legend{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-top:12px;font-size:12px}
+[hidden]{display:none!important}
+.legend span,.toggles label{display:inline-flex;align-items:center;gap:6px}
+.key{display:inline-block;width:20px;height:0;border-top:2px solid currentColor}
+.key.band{height:12px;background:linear-gradient(transparent 43%,var(--peer) 43% 58%,transparent 58%),#d3e6fb;border:0}
+.toggles{gap:14px;color:var(--muted);font-size:13px}
+.toggles label,summary{cursor:pointer}
+input{margin:0}
+#pool{font-weight:500;font-size:13px;max-width:100%}
+#plot{position:relative;margin:8px 0 0}
+svg{display:block;width:100%;overflow:visible;font-family:Arial,sans-serif;touch-action:pan-y}
+svg text{user-select:none;fill:var(--muted);font-size:11px}
+svg text.panel{font-weight:bold;font-size:12.5px;fill:var(--ink)}
+svg .trace{cursor:pointer}
+#tip{position:absolute;background:#122e3e;color:white;font-size:12px;padding:10px 12px;border-radius:8px;pointer-events:none;z-index:10;min-width:170px;max-width:260px;line-height:1.65;box-shadow:0 3px 12px #112f4220}
+#tip b{color:#fff;font-size:13px}
+#tip .secondary{color:#c0dcf0}
+#tip em{color:#ffcb98;font-style:normal}
+[data-view="one"]{touch-action:manipulation}
+#scope{border-top:1px solid var(--edge);padding-top:10px;color:var(--muted);font-size:12px}
+#caption{font-size:13px;font-weight:600;margin:6px 0}
+#focusKey{color:var(--fish)}
+#pickKey{color:var(--pick)}
+#controlKey{color:var(--peer)}
+#guide{font-size:12px;line-height:1.55;color:var(--muted);margin-top:11px}
+summary{font-size:13px;color:var(--ink);font-weight:bold}
+#guide p{margin:6px 0 2px}
+#fishList{display:grid;grid-template-columns:1fr 1fr;gap:5px 7px;margin:12px 0}
+.entry{display:flex;border:1px solid var(--edge);border-radius:6px;overflow:hidden}
+.entry button{border:0;min-height:29px;border-radius:0;padding:3px;font-size:13px}
+.entry .fish{flex:1;display:flex;align-items:center;gap:7px;padding-left:9px}
+.entry.active,.entry:hover{border-color:var(--fish)}
+.entry.active button{background:#e5f4ed;color:var(--fish)}
+.entry button.mark{width:32px;font-size:17px;font-weight:400;border-left:1px solid var(--edge);line-height:1.1;color:#577080}
+.entry button.mark[aria-pressed=true]{background:#faeaf0;color:var(--pick)}
+.entry button:focus-visible{outline-offset:-3px}
+.indicator{display:inline-block;width:7px;height:7px;border-radius:50%;background:#c8d6dd}
+.indicator[data-rate=obvious]{background:var(--pick)}
+.indicator[data-rate=possible]{background:var(--amber)}
+.indicator[data-rate=unclear]{background:white;border:1.5px solid #6c8494}
+.indicator[data-rate=absent]{background:#50687c;border-radius:1px}
+.entry.active .indicator[data-rate=new]{background:var(--fish)}
+#rosterHeader{margin:0 0 9px}
+#choose{border-top:1px solid var(--edge);padding-top:12px}
+#choose .bar{margin-bottom:9px}
+#choose select,textarea{width:100%;display:block}
+textarea{margin-top:8px;border:1px solid #cbd9dc;resize:vertical;min-height:54px;padding:8px;border-radius:6px;font-size:13px}
+#choose select{font-size:13px}
+#reason{margin-top:6px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);margin:10px 0;gap:6px}
+#stats div{padding:7px 10px;background:var(--pale);border-radius:5px}
+#stats span,#stats small{display:block;color:var(--muted);font-size:11.5px}
+#stats b{font-size:17px;font-weight:600}
+#stats[hidden],#choose[hidden],[hidden]{display:none}
+#picks{font-size:12px;color:var(--pick);overflow-wrap:anywhere;line-height:1.6}
+#storage{margin-top:8px;font-size:12px;color:var(--muted)}
+#copytext{height:72px}
+footer{padding:10px 0;color:var(--muted);font-size:12px}
+#notice{font-size:12px;color:var(--fish)}
+@media(max-width:1100px){
+ main{padding:12px}main>div.layout{grid-template-columns:minmax(0,1fr) 236px;gap:10px}
+ section,aside{padding:12px}.tabs button{padding:4px 8px}.entry .fish{padding-left:6px}#fishList{gap:4px}
+}
+@media(max-width:1000px){
+ main>div.layout{display:block}aside{margin-top:12px}#fishList{grid-template-columns:repeat(auto-fit,minmax(91px,1fr))}
+ #stats{grid-template-columns:repeat(2,1fr)}h1{font-size:22px}
+}
+@media(max-width:820px){
+ main{padding:6px}.legend{gap:6px 12px}.tabs button{font-size:12px;padding:4px 7px}
+ #plot{overflow-x:auto;overflow-y:hidden}svg{min-width:720px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><p class="kicker">Figure 3 &nbsp; / &nbsp; Delay conditioning</p><h1>Individual responses to the cue</h1></div>
+ <div class="flex"><button id="copy">Copy picks</button><button id="open">Import review</button><input id="upload" type="file" accept=".json,application/json" hidden><button class="primary" id="export">Export review ↓</button></div>
+</header>
+<div class="layout">
+<section>
+ <div class="bar">
+  <nav class="tabs" aria-label="Visible histories" id="views">
+   <button data-view="all">All Delay</button><button data-view="one">One fish</button><button data-view="picks">My picks</button>
+  </nav>
+  <div class="flex toggles">
+   <label><input id="dots" type="checkbox" checked>Observations</label>
+   <label><input id="bands" type="checkbox">95% fit interval</label>
+   <label><input id="peers" type="checkbox">Control lines</label>
+   <select title="Change only the unpaired background" aria-label="Control pool" id="pool"><option value="0">Both years pooled</option><option>2022</option><option>2024</option></select>
+  </div>
+ </div>
+ <div class="legend">
+  <span id="focusKey"><i class="key"></i> <b id="activeName"></b></span>
+  <span id="othersKey" style="color:#638881"><i class="key"></i>Other Delay fish</span>
+  <span id="pickKey"><i class="key"></i>Obvious picks</span>
+  <span id="controlKey"><i class="key band"></i>Controls · median and middle 50%</span>
+  <span id="controlN"></span>
+ </div>
+ <div id="plot"><svg id="chart" role="img" aria-label="Individual random walks and unpaired control distribution"></svg><div id="tip" hidden></div></div>
+ <div id="caption"></div>
+ <div id="stats"></div>
+ <div id="scope"></div>
+ <details id="guide"><summary>How to read the curves and gaps</summary>
+  <p>Zero means equal swimming vigor during the cue and just before it. A negative value means slower swimming during the cue. Percentages use the ratio of the two log-scale medians after converting back to speed. This measures vigor while swimming. A pause can leave vigor undefined.</p>
+  <p>Each fish has four independent fits. The random walk smooths within each block, including across gaps. Test 1 uses information from Tests 1–5. Hover over the first point to check the observation itself. Lines break at unsupported trials. The optional green band gives a pointwise 95% model interval for the focused fish.</p>
+  <p>Dark dots show the fish’s measurements. Orange means under 10% moving in either window. Gray crosses mark measured values left out of the fit. Ticks at the bottom mark unavailable measurements. Triangles indicate observations outside the displayed range. The lower panels repeat the same trials on a wider scale.</p>
+  <p>Each retained unpaired fish contributes one fitted value per supported cue. The blue band spans the 25th to 75th percentiles across those fish. At least three are required. The pool can change between cues. Hover for counts. The year filter changes only the control pool. Any unpaired fish displayed in the foreground is left out of the reference. This background pools across recording days without matching on late Pre.</p>
+  <p>Compare the fish’s whole Pre history with late Training and the first Test cues. A late dip on its own gives weak evidence of early expression. The blue band shows variation among controls. It supplies no statistical cutoff for learning.</p>
+ </details>
+</section>
+<aside>
+ <div class="bar" id="rosterHeader"><h2>Fish</h2><span id="progress" class="muted"></span></div>
+ <div class="tabs" id="arms" role="group" aria-label="Fish list"><button data-arm="D">Delay</button><button data-arm="U">Unpaired</button></div>
+ <div id="fishList"></div>
+ <div id="choose" hidden>
+  <div class="bar"><button id="prev" aria-label="Previous fish">←</button><b id="fishTitle"></b><button id="next" aria-label="Next fish">→</button></div>
+  <label for="rating" class="muted">Your judgment</label>
+  <select id="rating">
+    <option value="new">Unreviewed</option><option value="obvious">★ Obvious learner</option>
+    <option value="possible">Potential learner</option><option value="absent">No convincing evidence</option>
+    <option value="unclear">Unclassified</option>
+  </select>
+  <textarea id="reason" rows="2" aria-label="Your reason" placeholder="What led you to this call?"></textarea>
+ </div>
+ <p id="picks"></p>
+ <div id="storage"></div><div id="notice" role="status"></div>
+ <textarea id="copytext" hidden readonly aria-label="Copy these fish"></textarea>
+</aside>
+</div>
+<footer>Exploratory roster · Fish flagged on either historical list were removed before fitting. Whole-fish review is pending. Your picks stay separate from the paper cohort.</footer>
+</main>
+<script type="application/json" id="source">@@PAYLOAD@@</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('source').textContent);
+const {fish}=data;
+const el=id=>document.getElementById(id);
+const ids=Object.keys(fish);
+const controls=ids.filter(id=>id.startsWith('U'));
+const delay=ids.filter(id=>id.startsWith('D'));
+const labels={new:'Unreviewed',obvious:'Obvious learner',possible:'Potential learner',absent:'No convincing evidence',unclear:'Unclassified'};
+const reasons={'previous US':'Recent shock','overlap':'Shock overlap','no SE':'No usable error estimate','no movement':'No movement in one or both windows','tracking':'Low tracking'};
+const storeKey='review.'+data.version+'.'+data.token;
+const state={focus:null,arm:'D',view:'all',decisions:{}};
+const chart=el('chart');
+const palette={focus:'@@FISH@@',peer:'@@PEER@@',amber:'@@AMBER@@',muted:'@@MUTED@@',light:'#6b938b',pick:'#9d3051'};
+const present=x=>Number.isFinite(x);
+const pct=x=>Math.expm1(x)*100;
+function fmt(x){
+ if(!present(x))return '—';
+ return (x>0?'+':'')+x.toFixed(1)+'%';
+}
+const rate=id=>state.decisions[id]?.rating||'new';
+const chosen=()=>ids.filter(id=>rate(id)==='obvious');
+const currentArm=()=>state.arm==='D'?delay:controls;
+const fields=['walk','raw','lower','upper','low_motion','reason'];
+for (const id of ids){
+ if(!fields.every(key=>fish[id][key].length===90))throw Error('Incomplete file: '+id);
+}
+function quantile(values,p){
+ const pos=p*(values.length-1),lo=Math.floor(pos),hi=Math.ceil(pos);
+ return values[lo]+(pos-lo)*(values[hi]-values[lo]);
+}
+function reference(year,omit=[]){
+ const members=controls.filter(id=>!omit.includes(id)&&(!year||fish[id].year===year));
+ const byTrial=Array.from({length:90},(_,i)=>{
+  const values=members.map(id=>fish[id].walk[i]).filter(present).sort((a,b)=>a-b);
+  const q=[.25,.5,.75].map(k=>values.length>=3?pct(quantile(values,k)):null);
+  return {n:values.length,lo:q[0],mid:q[1],hi:q[2]};
+ });
+ return {members,byTrial};
+}
+for(const [year,checks] of Object.entries(data.check)){
+ reference(+year).byTrial.forEach((v,i)=>{
+  if(v.n!==checks.n[i])throw Error('Pool coverage mismatch');
+  ['lo','mid','hi'].forEach((key,j)=>{
+   const q=checks.quartiles[i][j];
+   if(q===null?v[key]!==null:(!present(v[key])||Math.abs(v[key]-pct(q))>1e-5))throw Error('Pool contrast mismatch');
+  });
+ });
+}
+function snapshot(){
+ return {source:data.token,version:data.version,picks:chosen(),reviews:state.decisions};
+}
+function loadReview(obj){
+ if(obj.source!==data.token||obj.version!==data.version||!obj.reviews||typeof obj.reviews!=='object')throw Error('Different study version');
+ const next={};
+ for(const [id,d] of Object.entries(obj.reviews)){
+  if(!ids.includes(id)||!Object.hasOwn(labels,d.rating)||typeof d.note!=='string')throw Error('Invalid review');
+  next[id]={rating:d.rating,note:d.note};
+ }
+ return next;
+}
+function save(){
+ el('notice').textContent='';
+ el('copytext').hidden=true;
+ try{
+  localStorage.setItem(storeKey,JSON.stringify(snapshot()));
+  el('storage').textContent='Saved in this browser. Export to keep your ratings and reasons.';
+ }catch{
+  el('storage').textContent='Session only. Export before closing.';
+ }
+}
+function restore(){
+ try{
+  const saved=localStorage.getItem(storeKey);
+  if(saved)state.decisions=loadReview(JSON.parse(saved));
+  el('storage').textContent='Saved in this browser. Export to keep your ratings and reasons.';
+ }catch{
+  el('storage').textContent='Session only. Export before closing.';
+ }
+}
+function viewIDs(){
+ if(state.view==='one')return [state.focus];
+ if(state.view==='picks')return chosen();
+ return delay;
+}
+let panels=[],pool,shown=[];
+const ns='http://www.w3.org/2000/svg';
+function svg(tag,attrs={},parent=chart,value){
+ const node=document.createElementNS(ns,tag);
+ for(const [key,val] of Object.entries(attrs))node.setAttribute(key,val);
+ if(value!==undefined)node.textContent=value;
+ parent.appendChild(node);
+ return node;
+}
+function line(x1,y1,x2,y2,stroke,w=1,parent=chart){
+ return svg('line',{x1,y1,x2,y2,stroke,'stroke-width':w},parent);
+}
+function dot(x,y,r,fill,parent,extra={}){
+ return svg('circle',{cx:x,cy:y,r,fill,...extra},parent);
+}
+function words(x,y,s,anchor='start',css=''){
+ return svg('text',{x,y,'text-anchor':anchor,class:css},chart,s);
+}
+function paths(panel,get,attrs,parent,band=false){
+ let points=[],bottom=[];
+ function flush(){
+  if(!points.length)return;
+  if(points.length===1){
+   const [x,y]=points[0];
+   if(band)svg('rect',{x:x-2,y,width:4,height:Math.max(.5,bottom[0][1]-y),...attrs},parent);
+   else dot(x,y,Math.max(1.35,+attrs['stroke-width']*.7),attrs.stroke,parent,{'stroke-width':0});
+  }else{
+   const coords=points.concat(bottom.reverse());
+   svg('path',{d:'M'+coords.map(a=>a.map(v=>v.toFixed(2)).join(',')).join('L')+(band?'Z':''),...attrs},parent);
+  }
+  points=[];bottom=[];
+ }
+ for(let i=panel.a;i<=panel.b;i++){
+  const item=get(i);
+  if(!present(item[0])||(band&&!present(item[1]))){flush();continue;}
+  points.push([panel.x(i),panel.y(item[0])]);
+  if(band)bottom.push([panel.x(i),panel.y(item[1])]);
+ }
+ flush();
+}
+function trace(panel,id,color,weight,opacity,layer){
+ const g=svg('g',{'data-id':id,class:'trace',opacity},layer);
+ paths(panel,i=>[present(fish[id].walk[i])?pct(fish[id].walk[i]):null],
+       {fill:'none',stroke:color,'stroke-width':weight,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+ return g;
+}
+function marks(p,id){
+ const f=fish[id],g=svg('g',{'data-observations':id});
+ for(let i=p.a;i<=p.b;i++){
+  const raw=f.raw[i],x=p.x(i);
+  if(!present(raw)){
+   line(x,p.bottom-4,x,p.bottom,'#935371',1.4,g);
+   continue;
+  }
+  const clipped=pct(raw)>p.max||pct(raw)<p.min;
+  const y=p.y(Math.max(p.min,Math.min(p.max,pct(raw))));
+  const c=!present(f.walk[i])?'#657788':f.low_motion[i]?palette.amber:palette.focus;
+  if(clipped){
+   const edge=pct(raw)>p.max?6:-6;
+   svg('path',{d:'M'+x+','+y+'l-3.5,'+edge+'h7Z',fill:c},g);
+  }else if(!present(f.walk[i])){
+   line(x-2.6,y-2.6,x+2.6,y+2.6,c,1.3,g);
+   line(x-2.6,y+2.6,x+2.6,y-2.6,c,1.3,g);
+  }else dot(x,y,p.zoom?3.9:3,c,g,{stroke:'white','stroke-width':1});
+ }
+}
+function drawPanel(a,b,base,name,ticks,left,top,width,height,first,zoom){
+ const bottom=top+height;
+ const min=-60,max=65;
+ const x=i=>left+width*(i-a+.5)/(b-a+1);
+ const y=value=>top+height*(max-value)/(max-min);
+ const p={a,b,base,name,left,top,width,height,bottom,min,max,x,y,zoom};
+ panels.push(p);
+ const title=words(left,top-10,name,'start','panel');
+ if(zoom)title.setAttribute('fill',palette.muted);
+ svg('rect',{x:left,y:top,width,height,fill:a===60||zoom?'#f1f6f7':'#f9fbfc'});
+ if(a===10||a===65){
+  const firstSlot=b-9;
+  svg('rect',{x:x(firstSlot)-width/(b-a+1)/2,y:top,width:10*width/(b-a+1),height,fill:'#e8f0f3'});
+ }
+ for(const v of (zoom?[-50,0,50]:[-50,-25,0,25,50])){
+  line(left,y(v),left+width,y(v),v===0?'#98acb7':'#e0e8ec',v===0?1.1:.7);
+  if(first)words(left-7,y(v)+3.6,(v>0?'+':'')+v+'%','end');
+ }
+ for(const tick of ticks){
+  const pos=x(tick+base);
+  words(pos,bottom+15,tick,'middle');
+ }
+ const peerLayer=svg('g',{'data-control':true});
+ paths(p,i=>[pool.byTrial[i].hi,pool.byTrial[i].lo],{fill:'#b7d6f4','fill-opacity':.88},peerLayer,true);
+ if(el('peers').checked){
+  for(const id of pool.members)trace(p,id,'#6697c0',1,.55,peerLayer);
+ }
+ paths(p,i=>[pool.byTrial[i].mid],{stroke:palette.peer,'stroke-width':2.35,fill:'none'},peerLayer);
+ if(state.focus&&el('bands').checked){
+  const f=fish[state.focus];
+  paths(p,i=>[present(f.upper[i])?pct(f.upper[i]):null,present(f.lower[i])?pct(f.lower[i]):null],
+        {fill:'#37b984','fill-opacity':.2},chart,true);
+ }
+ const layer=svg('g',{'data-walks':true});
+ const picked=chosen();
+ for(const id of shown.filter(id=>id!==state.focus&&!picked.includes(id))){
+  trace(p,id,palette.light,1.35,state.focus ? .42 : .70,layer);
+ }
+ for(const id of shown.filter(id=>id!==state.focus&&picked.includes(id)))trace(p,id,palette.pick,2.1,.94,layer);
+ if(state.focus){
+  trace(p,state.focus,palette.focus,2.8,1,layer);
+  if(el('dots').checked)marks(p,state.focus);
+ }
+}
+function cue(i){
+ return i<10?'Pre · CS '+(5+i):i<60?'Training '+(i-9):'Test '+(i-59);
+}
+function getTarget(evt){
+ const point=new DOMPoint(evt.clientX,evt.clientY).matrixTransform(chart.getScreenCTM().inverse());
+ const p=panels.find(g=>point.x>=g.left&&point.x<=g.left+g.width&&point.y>=g.top&&point.y<=g.bottom);
+ if(!p)return null;
+ const i=p.a+Math.min(p.b-p.a,Math.floor((point.x-p.left)/p.width*(p.b-p.a+1)));
+ let closest=null,best=13;
+ const options=state.focus?[state.focus,...shown.filter(f=>f!==state.focus)]:shown;
+ for(const id of options){
+  const value=fish[id].walk[i];
+  if(!present(value))continue;
+  const dist=Math.abs(p.y(pct(value))-point.y);
+  if(dist<best){closest=id;best=dist}
+ }
+ return {p,i,closest,point};
+}
+function hide(){
+ el('tip').hidden=true;
+ el('hover')?.remove();
+ chart.style.cursor='default';
+}
+function hover(evt){
+ const target=getTarget(evt);
+ hide();
+ if(!target)return;
+ const {p,i,closest}=target;
+ const who=closest||state.focus;
+ chart.style.cursor=closest?'pointer':'default';
+ const z=pool.byTrial[i];
+ const layer=svg('g',{id:'hover','pointer-events':'none'});
+ for(const g of panels.filter(g=>i>=g.a&&i<=g.b)){
+  line(g.x(i),g.top,g.x(i),g.bottom,'#7c909c',.85,layer).setAttribute('stroke-dasharray','3 3');
+  if(closest&&closest!==state.focus){
+   const tr=trace(g,closest,palette.focus,2.4,1,layer);
+   tr.setAttribute('pointer-events','none');
+  }
+  if(who&&present(fish[who].walk[i])){
+   dot(g.x(i),g.y(pct(fish[who].walk[i])),4,'white',layer,{stroke:palette.focus,'stroke-width':2.3});
+  }
+ }
+ const tip=el('tip');
+ let html='<b>'+cue(i)+'</b>';
+ if(who){
+  const f=fish[who];
+  const val=k=>present(f[k][i])?fmt(pct(f[k][i])):'—';
+  html+='<br>'+who+' · Fit '+val('walk')+' · Observed '+val('raw');
+  if(present(f.walk[i]))html+='<br>95% interval '+val('lower')+' to '+val('upper');
+  if(f.reason[i]!=='used')html+='<br><em>'+ (reasons[f.reason[i]]||f.reason[i])+'</em>';
+  else if(f.low_motion[i])html+='<br><em>Under 10% moving</em>';
+ }
+ html+='<br><span class="secondary">Controls · '+z.n+' fish · '+fmt(z.mid)+'</span>';
+ if(z.n>=3)html+='<br><span class="secondary">Middle half '+fmt(z.lo)+' to '+fmt(z.hi)+'</span>';
+ if(closest)html+='<br>Click to focus '+closest;
+ tip.innerHTML=html;
+ tip.hidden=false;
+ const box=el('plot').getBoundingClientRect();
+ const x=evt.clientX-box.left+el('plot').scrollLeft,y=evt.clientY-box.top;
+ tip.style.left=(x+tip.offsetWidth+15>box.width+el('plot').scrollLeft?Math.max(0,x-tip.offsetWidth-12):x+12)+'px';
+ tip.style.top=Math.max(0,Math.min(y+10,box.height-tip.offsetHeight))+'px';
+}
+chart.addEventListener('pointermove',hover);
+chart.addEventListener('pointerleave',hide);
+chart.addEventListener('click',evt=>{
+ const target=getTarget(evt);
+ if(target?.closest)focusFish(target.closest);
+});
+function draw(){
+ hide();
+ const width=Math.max(720,Math.round(chart.getBoundingClientRect().width));
+ const tall=Math.max(205,Math.min(300,width*.232)),small=Math.max(130,Math.min(178,width*.145));
+ const left=48,space=width-left-11,top=31,second=top+tall+87;
+ const height=second+small+24;
+ chart.setAttribute('viewBox','0 0 '+width+' '+height);
+ chart.setAttribute('height',height);
+ chart.replaceChildren();
+ panels=[];
+ shown=viewIDs().filter(Boolean);
+ const omitted=shown.filter(id=>id.startsWith('U'));
+ pool=reference(+el('pool').value,omitted);
+ const ids=pool.members,counts=pool.byTrial.map(v=>v.n);
+ const min=Math.min(...counts),max=Math.max(...counts);
+ const possible=omitted.length?' · foreground controls excluded':'';
+ el('controlN').textContent=ids.length+' unpaired'+possible+' · '+min+'–'+max+' per cue'+(min<3?' · gaps below 3':'');
+ el('activeName').textContent=state.focus?state.focus+' · focused':'Individual Delay fits';
+ el('focusKey').hidden=!state.focus&&state.view==='picks';
+ el('othersKey').hidden=!state.focus||state.view!=='all'||!shown.some(id=>id!==state.focus&&rate(id)!=='obvious');
+ el('pickKey').hidden=!shown.some(id=>id!==state.focus&&rate(id)==='obvious');
+ for(const opt of ['dots','bands'])el(opt).disabled=!state.focus;
+ words(left,12,'Change in swimming vigor during the cue relative to baseline','start');
+ words(width-10,12,'0% = same vigor','end');
+ const sections=[
+   [0,9,-5,'Pre · CS',[5,10,14],.151],
+   [10,59,9,'Training',[1,10,20,30,40,50],.429],
+   [60,64,59,'Test 1–5',[1,3,5],.115],
+   [65,89,59,'Test 6–30',[6,10,15,20,25,30],.305]
+ ];
+ const detail=[
+   [5,9,-5,'Late Pre',[10,11,12,13,14],.215],
+   [50,59,9,'Training 41–50',[41,43,45,47,50],.30],
+   [60,64,59,'Test 1–5',[1,2,3,4,5],.195],
+   [80,89,59,'Test 21–30',[21,23,25,27,30],.29]
+ ];
+ function row(sections,y,h,zoom){
+  let x=left;
+  for(const [a,b,base,title,ticks,fraction] of sections){
+   const w=fraction*(space-36);
+   drawPanel(a,b,base,title,ticks,x,y,w,h,x===left,zoom);
+   x+=w+12;
+  }
+ }
+ row(sections,top+14,tall,false);
+ words(left,second-36,'Closer look   /   same scale, expanded trials','start','panel');
+ if(state.focus&&el('dots').checked){
+  words(width-10,second-36,'● Observed    ·    Orange <10% moving    × Unused    | Missing','end');
+ }
+ row(detail,second,small,true);
+ el('caption').textContent=state.focus?
+  state.focus+'   ·   '+fish[state.focus].year+'   ·   '+fish[state.focus].used+'/90 trials used':
+  (shown.length?shown.length+' individual fits':'No obvious picks yet. Use a star beside a fish to add it.');
+ el('scope').textContent='Click a line or an ID to inspect a fish. Star it to add it to your picks. The blue pool can change between trials. Gaps mark unsupported measurements.';
+ if(state.view==='picks'&&!shown.length)el('scope').textContent='Switch to All Delay to continue reviewing or star an ID in the list.';
+ const stats=el('stats');
+ stats.hidden=!state.focus;
+ stats.replaceChildren();
+ if(state.focus){
+  const f=fish[state.focus];
+  for(const [a,b,title] of [[5,9,'Late Pre'],[55,59,'Last five Training'],[60,64,'Test 1–5'],[80,89,'Test 21–30']]){
+   const slots=f.walk.slice(a,b+1).filter(present);
+   const v=slots.length?pct(slots.reduce((sum,x)=>sum+x,0)/slots.length):null;
+   const box=document.createElement('div');
+   const note=a===60?' · Test 1 observed '+fmt(present(f.raw[60])?pct(f.raw[60]):null):'';
+   box.innerHTML='<span>'+title+'</span><b>'+fmt(v)+'</b><small>'+slots.length+'/'+(b-a+1)+' fitted'+note+'</small>';
+   stats.appendChild(box);
+  }
+  el('scope').textContent='Period values average fitted log changes. Negative means slower during the cue. Use ← and → to change fish, Esc for all Delay.';
+ }
+}
+function roster(){
+ const arm=currentArm(),list=el('fishList');
+ const old=document.activeElement?.id;
+ list.replaceChildren();
+ for(const id of arm){
+  const wrap=document.createElement('div');
+  wrap.className='entry'+(id===state.focus?' active':'');
+  const focus=document.createElement('button');
+  focus.id='fish-'+id;
+  focus.className='fish';
+  focus.title=id+' · '+fish[id].year+' · '+fish[id].used+'/90 · '+labels[rate(id)];
+  focus.setAttribute('aria-pressed',String(state.focus===id));
+  focus.innerHTML='<i class="indicator" data-rate="'+rate(id)+'"></i>'+id;
+  focus.onclick=()=>{
+   if(state.focus===id){
+    state.focus=null;
+    if(state.view==='one'){state.view='all';state.arm='D';}
+    update();
+   }else focusFish(id);
+  };
+  const button=document.createElement('button');
+  const starred=rate(id)==='obvious';
+  button.id='mark-'+id;
+  button.textContent=starred?'★':'☆';
+  button.className='mark';
+  button.setAttribute('aria-pressed',String(starred));
+  button.title=starred?'Remove '+id+' from obvious picks':'Mark '+id+' as an obvious learner';
+  button.setAttribute('aria-label',button.title);
+  button.onclick=()=>{
+   if(state.focus!==id)focusFish(id);
+   changeRating(starred?'new':'obvious');
+  };
+  wrap.append(focus,button);
+  list.appendChild(wrap);
+ }
+ if(old&&list.contains(el(old)))el(old).focus({preventScroll:true});
+ const num=arm.filter(id=>rate(id)!=='new').length;
+ el('progress').textContent=num+' / '+arm.length+' reviewed';
+ const selected=chosen();
+ const text=['D','U'].map(k=>selected.filter(id=>id[0]===k).join(', ')).filter(Boolean);
+ el('picks').textContent=text.length?'★ '+text.join('  ·  '):'☆  Star a fish to pick it as an obvious learner.';
+ el('copy').disabled=!selected.length;
+ el('choose').hidden=!state.focus;
+ if(state.focus){
+  el('fishTitle').textContent=state.focus+'  ·  '+fish[state.focus].year;
+  el('rating').value=rate(state.focus);
+  el('reason').value=state.decisions[state.focus]?.note||'';
+ }
+}
+function update(){
+ for(const b of document.querySelectorAll('[data-arm]')){
+  b.setAttribute('aria-pressed',String(b.dataset.arm===state.arm));
+  b.textContent=(b.dataset.arm==='D'?'Delay ':'Unpaired ')+ids.filter(k=>k[0]===b.dataset.arm).length;
+ }
+ for(const b of document.querySelectorAll('[data-view]')){
+  b.setAttribute('aria-pressed',String(b.dataset.view===state.view));
+  if(b.dataset.view==='picks')b.textContent='My picks ('+chosen().length+')';
+ }
+ roster();
+ draw();
+}
+function focusFish(id){
+ if(!fish[id])return;
+ state.arm=id[0];
+ state.focus=id;
+ if(state.view==='picks'&&!chosen().includes(id))state.view='one';
+ if(state.view==='all'&&state.arm==='U')state.view='one';
+ update();
+}
+function changeRating(rating){
+ const id=state.focus;
+ if(!id)return;
+ state.decisions[id]={rating,note:el('reason').value};
+ if(state.view==='picks'&&rating!=='obvious')state.focus=chosen()[0]||null;
+ save();
+ update();
+}
+for(const btn of el('views').querySelectorAll('button')){
+ btn.onclick=()=>{
+  state.view=btn.dataset.view;
+  if(state.view==='all'){
+   state.arm='D';
+   state.focus=null;
+  }else if(state.view==='one'){
+   state.focus=state.focus||currentArm()[0];
+  }else state.focus=null;
+  update();
+ };
+}
+for(const btn of el('arms').querySelectorAll('button')){
+ btn.onclick=()=>{
+  state.arm=btn.dataset.arm;
+  state.view=state.arm==='D'?'all':'one';
+  state.focus=state.arm==='D'?null:controls[0];
+  update();
+ };
+}
+function step(n){
+ const arm=state.view==='picks'?chosen():currentArm();
+ if(!arm.length)return;
+ const index=state.focus ? arm.indexOf(state.focus) : (n>0?-1:0);
+ focusFish(arm[(index+n+arm.length)%arm.length]);
+}
+el('prev').onclick=()=>step(-1);
+el('next').onclick=()=>step(1);
+el('rating').onchange=evt=>changeRating(evt.target.value);
+el('reason').oninput=evt=>{
+ state.decisions[state.focus]={rating:rate(state.focus),note:evt.target.value};
+ save();
+};
+for(const id of ['pool','peers','bands','dots'])el(id).onchange=draw;
+document.addEventListener('keydown',evt=>{
+ if(evt.altKey||evt.metaKey||evt.ctrlKey||['TEXTAREA','SELECT','INPUT'].includes(evt.target.tagName))return;
+ if(evt.key==='ArrowRight'||evt.key==='ArrowLeft'){
+  evt.preventDefault();step(evt.key==='ArrowRight'?1:-1);
+ }
+ if(evt.key==='Escape'){state.focus=null;state.view='all';state.arm='D';update()}
+});
+el('export').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}));
+ link.download='delay-review-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+el('upload').onchange=async evt=>{
+ const file=evt.target.files[0];
+ if(!file)return;
+ try{
+  const loaded=loadReview(JSON.parse(await file.text()));
+  if(Object.keys(state.decisions).length&&!confirm('Replace your current marks and notes with this review?'))return;
+  state.decisions=loaded;
+  state.focus=null;state.arm='D';state.view='all';
+  save();update();
+  el('notice').textContent='Review imported.';
+ }catch{el('notice').textContent='Could not read this review. Select a JSON file exported from this study.'}
+ finally{evt.target.value=''}
+};
+el('open').onclick=()=>el('upload').click();
+el('copy').onclick=async()=>{
+ const picks=chosen(), d=picks.filter(id=>id[0]==='D'),u=picks.filter(id=>id[0]==='U');
+ const text=['Delay: '+(d.join(', ')||'none'), 'Unpaired: '+(u.join(', ')||'none'),
+  ...picks.filter(id=>state.decisions[id].note).map(id=>id+' · '+state.decisions[id].note)].join('\n');
+ try{await navigator.clipboard.writeText(text);el('notice').textContent='Picks copied.'}
+ catch{el('copytext').hidden=false;el('copytext').value=text;el('copytext').select();el('notice').textContent='Press Ctrl+C to copy.'}
+};
+restore();
+update();
+new ResizeObserver(()=>draw()).observe(el('plot'));
+</script>
+</body>
+</html>

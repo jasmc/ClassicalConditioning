@@ -1,6 +1,7 @@
 """Read-only review of the Analysis checkout and the local analysis handoff."""
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -39,9 +40,37 @@ def flag(path):
     return reasons
 
 
+def manuscript_audit():
+    """Explicit, offline check of the sibling index using its own draft resolver."""
+    root = ROOT.parent / "Manuscript"
+    # Git hooks can export the Analysis index and working directory to children.
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env["GIT_OPTIONAL_LOCKS"] = "0"
+
+    def run(*command):
+        return subprocess.run(command, cwd=root, env=env, capture_output=True,
+                              encoding="utf-8", errors="replace", timeout=90, check=True).stdout.strip()
+
+    try:
+        for name in ("scripts/check.py", "scripts/inputs.py"):
+            inspect_path(ROOT.parent, root / name)
+        git_cmd = ("git", "-c", "core.fsmonitor=false")
+        if Path(run(*git_cmd, "rev-parse", "--show-toplevel")) != root:
+            raise ValueError("Expected the sibling Manuscript Git checkout")
+        unstaged = run(*git_cmd, "diff", "--name-only", "--no-ext-diff").splitlines()
+        output = run(sys.executable, "-B", "scripts/check.py", "--audit")
+        return dict(passed=True, scope="Manuscript index", unstaged=unstaged, notices=output.splitlines())
+    except subprocess.CalledProcessError as exc:
+        return dict(passed=False, error=(exc.stderr or exc.stdout or str(exc)).strip())
+    except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
+        return dict(passed=False, error=str(exc))
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--guide-only", action="store_true", help="Only check the seven reading guide files")
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--guide-only", action="store_true", help="Only check the seven reading guide files")
+    mode.add_argument("--manuscript", action="store_true", help="Also audit the sibling Manuscript index offline")
     parser.add_argument("--milestone", action="store_true", help="Request a full pre-publication review")
     options = parser.parse_args()
     verify_checkout(ROOT)
@@ -97,9 +126,12 @@ def main():
                   head=git("rev-parse", "HEAD").strip(), changes=changes, ignored_roots=ignored_roots,
                   review_project_root=extra, single_catalogue_link_present=catalogue,
                   history_present=history, guide_review=guide, whitespace=checks,
-                  folder_review=check_folders(home, changes, inspect_path))
+                  folder_review=check_folders(home, changes, inspect_path, include_manuscript=options.manuscript))
+    if options.manuscript:
+        result["manuscript"] = manuscript_audit()
     print(json.dumps(result, indent=2))
     return int(not catalogue or not history or bool(guide["issues"])
+               or (options.manuscript and not result["manuscript"]["passed"])
                or any(v != "passed" for v in checks.values()))
 
 

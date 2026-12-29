@@ -32,8 +32,8 @@ Do not implicitly add Figures 3/4 to the selected main-paper collection.
 
 ## Evidence to reuse
 
-- The [28 October publication record](../records/figure-reviews/figure-02/canvas-visibility-publication-20261028.json) documents the completed Figure 2 canvas repair and collection refresh.
-- [G/H/I saved-statistics audit](../records/scientific-evidence/analyses/figure-02-ghi-statistical-audit.json):
+- The [28 October publication record](<../../Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/canvas-visibility-publication-20261028.json>) documents the completed Figure 2 canvas repair and collection refresh.
+- [G/H/I saved-statistics audit](<../../Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/analyses/figure-02-ghi-statistical-audit.json>):
   numerical reconciliation and exact recovery aliases already exist. Its open
   source/runtime and scientific limitations are the follow-up scope.
 - [Completed BLUP comparison](../docs/running-analysis/figure3-blup-comparison.md):

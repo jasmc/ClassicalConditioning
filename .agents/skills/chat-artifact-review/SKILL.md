@@ -23,6 +23,8 @@ The default per-file hash limit is 64 MiB. Increase `--hash-mib` only for permit
 
 Reconcile successful chat writes, child jobs, commits, ignored outputs in known destinations and off-repository work with the report. Check earlier receipts and later removal records before calling an absent file lost. Check retries against the actual successful command and retained inputs. Do not reconstruct retired analyses to satisfy obsolete readers when the author accepted loss of replay. Use the experiment and pipeline names in the current plan. Keep unrelated work separate.
 
+For chats with Manuscript outputs, follow the sibling's `AGENTS.md` for ownership. The draft selector `Manuscript/variants/delay-trace/manifest.json` is a configuration file. Closeout checks its recorded hash without following replacements. It identifies receipts for `Manuscript/build/main.pdf` and `Manuscript/build/delay-trace.pdf` separately. Compare the proofs actually produced with the command, source revision and hashes. Record only verified outputs of this chat. A matching PDF alone cannot establish that the current text built successfully. Leave unrelated drafts alone. Closeout never builds or publishes a draft.
+
 Give a short handoff with these headings, grouping large inventories by purpose and linking exact evidence. Say which areas were unchecked.
 
 1. **Completed work** — outcomes and evidence, separating attempted work from successful writes.
@@ -46,6 +48,12 @@ python .agents/skills/chat-artifact-review/scripts/receipts.py report
 ```
 
 The current chat ID defaults from `CODEX_THREAD_ID`. Use `--operation modified` for pre-existing files and `--before-sha256` for a known starting identity. Use `observed` for possible associations. Record completed background publications under their initiating run when evidence supports attribution. A write receipt records authorship evidence and observed bytes. It grants no cleanup authority.
+
+### Reconcile historical repository receipts
+
+Only when reconciliation is requested, inspect `closeout --json` first. For an omitted write by this chat, verify the exact bytes against its producer and use `record`. For a path later changed by others, verify the earlier version in Git or the original receipt, the subsequent change and the current hash. For an absent path, verify the approved retirement or rename and retained evidence. Leave uncertain cases open.
+
+Use `receipts.py reconcile --original-sha256 HASH --state STATE --evidence "revision and disposition" PATH` for one direct receipt in Analysis or Manuscript. Supply the latest local receipt hash, an absolute or project-home relative path, and the verified successor SHA-256 or `retired` for a confirmed absence. This appends a review note to the ledger. It preserves the original writer, never changes files and never grants deletion authority. Closeout checks the observed state again. Changed bytes, inaccessible paths and conflicts with a bundle still require review.
 
 Keep temporary plotting caches and retries outside durable bundles from the start. Never silently omit existing members. When a ledger write is unsafe and the approved maintenance destination is available, use one local `manifest.json` in the task's repository-history folder. Include `chat`, time, operation, group, evidence, reason for deferral and `files` mapping absolute project paths to SHA-256. Verify on readback. Do not overwrite an existing receipt. The helper also accepts plain digest maps and lists of path and SHA-256 pairs under `members`, `files` or `outputs`. Use manifest-relative names or project-root paths. Check custom producer formats separately.
 

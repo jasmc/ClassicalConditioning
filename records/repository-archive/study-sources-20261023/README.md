@@ -7,7 +7,7 @@ records current editable sources. [Dispositions](dispositions.json) list source
 roles, consumers and immutable historical exceptions.
 
 The native [transfer inventory](transfer-inventory.json) and
-[prune receipt](completed-transfer.json) preserve exact originals at the recorded
+[prune receipt](<../../../../Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/study-sources-20261023/completed-transfer.json>) preserve exact originals at the recorded
 SSD history destination. Local pointer pages were written only after strict
 copy/hash verification and pruning. Hash-specific recovery aliases refer to
 those originals; they do not select a newer scientific input.
@@ -18,7 +18,7 @@ inventory stays on the SSD. Six topic indexes group Figure 2 G/H/I, Figure 3,
 Figure 4 and shared material. Figure 1's agenda is retained in that shared
 catalogue; no paper artwork was changed.
 
-[Verification](verification.json): 62 relevant tests passed; 18 canonical and
+[Verification](<../../../../Paper Figures/Recovery/Maintenance Records/repository-history/transfer-evidence/study-sources-20261023/verification.json>): 62 relevant tests passed; 18 canonical and
 original source pairs verified; all 567 previously inventoried review/source
 files retain their bytes. Thirty-two generated HTML pages and 763 links were
 checked statically. All 365 local preserved requirements and seven scoped states

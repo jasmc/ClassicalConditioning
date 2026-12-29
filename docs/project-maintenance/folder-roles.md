@@ -9,13 +9,19 @@ Use paths relative to `Analysis + Paper`. Find the most specific matching row. E
 
 Use lower-case hyphenated topic names in new prose and study paths, lower-case underscores in Python imports and a stable, meaningful noun or action. Dates identify events, not scientific status. Preserve existing reader contracts, fixed names, acquisition IDs and publisher-issued revisions. Avoid personal names, chat numbers, `copy`, `final2` and ad hoc scratch folders. Never silently rename existing work to fit a convention.
 
+## Keep the repository focused on current work
+
+Do not create repository history folders, output folders or new entries in `records/` or `outputs/`. Use Git for code history. Keep current methods, decisions, configurations, tests, reusable commands and links in Analysis. Store a run's evidence and failed checks with the run, study material and version reviews with the owning workspace package, and maintenance receipts in Recovery. Use the [routing table](structure.md#routing-generated-outputs) for exact locations. A historical path in a reader or a record describes an existing dependency, never a new destination.
+
+When something is misplaced, identify its intended reader and one canonical home. Check dynamic lookups, manifests, hashes, links, tests, pending edits and retention constraints before relocation. Use the owning writer, verify the destination and update readers together. Check with the old path unavailable before requesting separate removal of the source. When a writer still requires an old location, report that dependency before running it. Do not copy obsolete work elsewhere just to keep it.
+
 ## Project home
 
 | Path | Rule | Contents, names and responsibility |
 |---|---|---|
 | `.` | Index | Only the seven [reading guide](analysis-and-paper.md#maintain-the-reading-guide) pages, project instructions, storage binding and generated launch page belong directly here. Keep their exact names and links. |
 | `.codex-attachments` | Local | Client-managed incoming files. Confirm the canonical source before use. |
-| `Analysis` | Index | Git root for implementation and compact evidence. Root files are repository instructions, README, existing task pointers, packaging, lockfile, workspace and Git settings. Flag logs for review. |
+| `Analysis` | Index | Git root for implementation and current guidance. Root files are repository instructions, README, existing task pointers, packaging, lockfile, workspace and Git settings. Flag logs for review. |
 | `Manuscript` | Index | Separate Git owner. Follow its [instructions](../../../Manuscript/AGENTS.md) for active TeX, bibliography, build and draft names. |
 | `Processed Data` | Index | Numerical projects. Use the approved producer and the [routing table](structure.md#routing-generated-outputs). Never place raw originals here. |
 | `Paper Figures` | Index | Published shelf and its generated navigation. Only the publisher updates selected copies and legends. |
@@ -54,15 +60,15 @@ Use lower-case hyphenated topic names in new prose and study paths, lower-case u
 | `Analysis/docs/project-maintenance` | Tree | Current workflow, ownership, policy and storage instructions. Keep machine policy beside its documented procedure. |
 | `Analysis/docs/running-analysis` | Tree | Supported commands, parameters and troubleshooting. Keep proposed skills under `candidates/<skill-name>/SKILL.md`. |
 | `Analysis/docs/analysis`, `Analysis/docs/maintenance` | Hold | Compatibility and historical paths listed by [structure policy](structure-policy.json). |
-| `Analysis/records` | Index | [Evidence index](../../records/README.md) and compact, version-bound support. Record scope, date, producer or author, revision, inputs, outcome, limits and a durable evidence link. Preserve failed checks. |
-| `Analysis/records/figure-history`, `Analysis/records/figure-reviews` | Tree | Prior recipes in history and version-specific assessments in reviews. Use the scoped figure or panel, revision and descriptive event name. |
-| `Analysis/records/frozen-analyses` | Tree | Accepted snapshots by scope, date and role. Keep exact code, settings, reviews, manifests and superseded `history` together. Never edit a freeze in place. |
-| `Analysis/records/repository-archive`, `Analysis/records/repository-history` | Tree | Transfer inventories and recovery mappings in archive, completed maintenance evidence in history. Keep transaction IDs or `YYYY-MM-DD-event`. Large payloads stay external. |
-| `Analysis/records/scientific-evidence` | Index | Dated supporting material using `YYYY-MM-DD-topic.md` or the established scope and manifest names. |
-| `Analysis/records/scientific-evidence/analyses`, `Analysis/records/scientific-evidence/audits` | Tree | Analysis support and independent audit results respectively. Link to exact numerical versions. |
-| `Analysis/records/scientific-evidence/decisions`, `Analysis/records/scientific-evidence/designs` | Tree | Decision evidence and conditional designs respectively. Link adopted policy back to the current register. |
+| `Analysis/records` | Hold | [Evidence index](../../records/README.md) for existing dependencies only. Keep bound files intact until their consumers pass relocation checks. |
+| `Analysis/records/figure-history`, `Analysis/records/figure-reviews` | Hold | Prior recipes in history and version-specific assessments in reviews. Use the scoped figure or panel, revision and descriptive event name. |
+| `Analysis/records/frozen-analyses` | Hold | Accepted snapshots by scope, date and role. Keep exact code, settings, reviews, manifests and superseded `history` together. Never edit a freeze in place. |
+| `Analysis/records/repository-archive`, `Analysis/records/repository-history` | Hold | Transfer inventories and recovery mappings in archive, completed maintenance evidence in history. Keep transaction IDs or `YYYY-MM-DD-event`. Large payloads stay external. |
+| `Analysis/records/scientific-evidence` | Hold | Dated supporting material using `YYYY-MM-DD-topic.md` or the established scope and manifest names. |
+| `Analysis/records/scientific-evidence/analyses`, `Analysis/records/scientific-evidence/audits` | Hold | Analysis support and independent audit results respectively. Link to exact numerical versions. |
+| `Analysis/records/scientific-evidence/decisions`, `Analysis/records/scientific-evidence/designs` | Hold | Decision evidence and conditional designs respectively. Link adopted policy back to the current register. |
 | `Analysis/records/scientific-evidence/legacy` | Hold | Historical descriptions for interpretation. |
-| `Analysis/outputs` | Hold | Ignored historical work only. `catalog-review-2026-12-02` has a [catalogue reader](../../scripts/reviews/fish_catalogue_memberships.py). `mk801-2026-11-14-work` mixes helpers, previews and tables. Preserve both pending dependency review. New tables go to Processed Data, new studies to Workspace. |
+| `Analysis/outputs` | Hold | Only `mk801-2026-11-14-work/roster.json` remains a fixed input to the pilot, cohort and block readers. Preserve that path and hash until successor versions use a verified project input. Never recreate the work area. The [catalogue exporter](../../scripts/reviews/fish_catalogue_memberships.py) now uses [verified workbook inputs](<../../../Processed Data/paper-behavioral-reanalysis/catalogue-inputs-20261202-v01/manifest.json>). |
 
 ## Supporting repository folders
 

@@ -149,7 +149,7 @@ reconciliation. No freeze gate is invoked.
 
 The exact saved SVG passed the 600-dpi assessment with no issues. The SVG and
 its 241-word legend were inspected in Edge and opened in the built-in browser.
-The [version-bound final audit](../../records/figure-reviews/figure-04/3strace-model-draft-verification-20261022.json)
+The [version-bound final audit](<../../../Paper Figures/Workspace/Figures/figure-04/assembly/studies/figure-reviews/3strace-model-draft-verification-20261022.json>)
 verifies the published state, exact HTML/SVG/legend pairing, independent catch
 aggregation and 24 prior protected records, including Delay. It records zero
 3sTrace-scope maintenance issues separately from the repository checker's

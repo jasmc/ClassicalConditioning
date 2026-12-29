@@ -33,7 +33,7 @@ A presentation freeze does not resolve cohort or inference questions.
 
 The assembler now provides no-write source/geometry preflight, external-artifact resolution, original/candidate provenance, reproduction commands, baseline comparisons and locked transactional publication. It checks panel payloads, clipping and shared assembly context; protects bound inputs and accepted/managed artifacts; and rolls back failed publication. These are existing building blocks, not tasks to implement again.
 
-Use the [preflight and replacement guide](../docs/paper/figures/shared/assembly-preflight.md). The [implementation audit](../records/scientific-evidence/audits/figure-build-integrity-2026-10-12.json) records 424 passing tests and 70 unchanged frozen records for that implementation. Those checks used synthetic assembly inputs; they do not establish complete paper routing, scientific identity or final visual quality for Figures 1–4.
+Use the [preflight and replacement guide](../docs/paper/figures/shared/assembly-preflight.md). The [implementation audit](<../../Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/audits/figure-build-integrity-2026-10-12.json>) records 424 passing tests and 70 unchanged frozen records for that implementation. Those checks used synthetic assembly inputs; they do not establish complete paper routing, scientific identity or final visual quality for Figures 1–4.
 
 Reuse [paper-panel orchestration](../src/classical_conditioning/figures/paper_panels.py), [authenticated current collection](../scripts/paper/shared/collection.py), semantic/theme validators and the existing guarded review/current-state workflow. Do not add a second selection registry, review generator or state writer.
 
@@ -374,9 +374,9 @@ repository Actions disabled; all relevant checks are local.
 
 #### Immediate verification and delivery follow-up
 
-Steps 1–2 below were completed on 28 October 2026. The [28 October publication record](../records/figure-reviews/figure-02/canvas-visibility-publication-20261028.json) documents their verification and publication. Continue with step 3.
+Steps 1–2 below were completed on 28 October 2026. The [28 October publication record](<../../Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/canvas-visibility-publication-20261028.json>) documents their verification and publication. Continue with step 3.
 
-1. Resolve the [canvas-overdraw candidate](../records/figure-reviews/figure-02/canvas-overdraw-20261025.json)
+1. Resolve the [canvas-overdraw candidate](<../../Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-reviews/canvas-overdraw-20261025.json>)
    through its manifest and [supported preparation/measurement route](../docs/running-analysis/figure2-canvas-repair.md).
    Authenticate current state, candidate and source hashes. Collect fresh exact
    browser measurements and review the restored D/E content at native size.
@@ -396,7 +396,7 @@ Steps 1–2 below were completed on 28 October 2026. The [28 October publication
    final-scale scientific/role coverage explicit; an HTML or native preview is
    not production certification.
 
-The [G/H/I saved-statistics audit](../records/scientific-evidence/analyses/figure-02-ghi-statistical-audit.json)
+The [G/H/I saved-statistics audit](<../../Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/analyses/figure-02-ghi-statistical-audit.json>)
 supplies source/numerical and named-annotation evidence for H01/H02/H06. It does
 not certify curve geometry, exact trial-marker positions, painted visibility,
 model adequacy or complete historical source closure. Plan 01 owns recovery;

@@ -51,7 +51,7 @@ protocol-control fish in the same assay and phase. A pilot has two parts.
    coordinates in a controlled transform comparison as well as a literal
    legacy diagnostic, so timing and bout selection differences can be seen
    separately. Report any unavailable source or unverified event/frame match.
-   [Historical route audit](../../records/scientific-evidence/audits/2026-12-03-behavioral-code/bout-to-group.md)
+   [Historical route audit](<../../../Paper Figures/Workspace/Shared Studies/studies/analysis-evidence/audits/2026-12-03-behavioral-code/bout-to-group.md>)
 2. **Exploratory comparison.** Start with one assay and the reviewed Figure 4
    Test epoch on CS-only trials, where the geometry shift is interpretable
    without the paired US. Use reviewed cohort membership and record the

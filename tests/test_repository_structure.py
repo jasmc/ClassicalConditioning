@@ -56,6 +56,58 @@ class StructureChecks(unittest.TestCase):
         self.assertEqual(report['issues'], [])
         self.assertEqual(report['external_verification'], 'not-requested')
 
+    def test_external_evidence_is_distinct_from_checkout_checks(self):
+        from classical_conditioning.evidence_routes import evidence_path
+        (self.repo / 'configs').mkdir(exist_ok=True)
+        key = 'records/figure-reviews/check.json'
+        name = 'Paper Figures/Workspace/Figures/figure-01/assembly/studies/test/check.json'
+        import hashlib
+        digest = hashlib.sha256(b'known').hexdigest()
+        self.write('configs/evidence-routes.json', {'schema': 1, 'files': {key: [name, digest]}})
+        self.write('records/history/migration.json',
+                   {'protected_files': [{'path': key, 'sha256': digest}]})
+        report = structure.check(self.repo)
+        self.assertEqual(report['issues'], [])
+        self.assertIn(name, report['unchecked_external_links'])
+        self.assertTrue(structure.check(self.repo, project_evidence=True)['issues'])
+        with tempfile.TemporaryDirectory() as temp:
+            checkout = Path(temp) / 'Analysis'
+            (checkout / 'configs').mkdir(parents=True)
+            (checkout / 'configs/evidence-routes.json').write_bytes(
+                (self.repo / 'configs/evidence-routes.json').read_bytes())
+            dest = checkout.parent / name
+            dest.parent.mkdir(parents=True)
+            dest.write_bytes(b'known')
+            self.assertEqual(evidence_path(checkout, key, expected=digest), dest)
+            dest.write_bytes(b'changed')
+            with self.assertRaises(ValueError):
+                evidence_path(checkout, key, expected=digest)
+
+    def test_route_cannot_escape_its_owner(self):
+        (self.repo / 'configs').mkdir(exist_ok=True)
+        for value in ('../outside', 'Paper Figures/Workspace/Figures/../../elsewhere',
+                      'Paper Figures/Workspace/Figures/file:ads', 'X:/outside'):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.write('configs/evidence-routes.json', {'schema': 1, 'files': {
+                    'records/figure-history/a.json': [value, '0' * 64]}})
+                structure.check(self.repo)
+
+    def test_offline_never_resolves_an_unrelated_drive(self):
+        (self.repo / 'README.md').write_text('[External](<X:/other/input.csv>)')
+        self.write('docs/paper/study-sources.json', {
+            'root': 'X:/other', 'entries': [
+                {'reference': 'study.md', 'path': 'study.md', 'sha256': 'a' * 64}]})
+        original = Path.resolve
+        def guarded(path, *args, **kwargs):
+            if str(path).startswith('X:'):
+                raise AssertionError('resolved offline storage')
+            return original(path, *args, **kwargs)
+        with mock.patch('classical_conditioning.external_artifacts._windows_joaquim_roots',
+                        side_effect=AssertionError('unexpected drive discovery')), mock.patch.object(Path, 'resolve', guarded):
+            report = structure.check(self.repo)
+        self.assertEqual(report['issues'], [])
+        self.assertIn('X:/other/input.csv', report['unchecked_external_links'])
+
     def test_file_urls_split_before_decoding_and_check_targets_and_headings(self):
         target = self.repo / 'docs/paper/A + B #1 (50%) %23 café.md'
         target.write_text('# Read here\n', encoding='utf-8')

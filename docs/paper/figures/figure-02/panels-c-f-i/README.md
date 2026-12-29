@@ -218,6 +218,6 @@ do not change other scientific definitions or unrelated artwork. Do not freeze.
 When C/F/I and the authorized D/E corrections have been generated and verified,
 report the actual outputs and limitations. Author direction on 20 October adds
 a subsequent fixed-10sTrace learner/candidate analysis in this same chat; follow
-[its handoff](../../../../../records/figure-reviews/figure-01/trace10-learner-handoff-20261020.md).
+[its handoff](<../../../../../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/figure-reviews/trace10-learner-handoff-20261020.md>).
 Keep the heartbeat active until both the figure work and that analysis/comparison
 are complete. A processing completion alone is not completion of either request.
