@@ -2,6 +2,8 @@
 
 Use the February 14 snapshot `2f63ef4` to inspect these functions. The March 24 snapshot `bf46bf7` is useful for distinguishing a changed plotting default from a feature that already existed in February. The [capability audit](../../records/scientific-evidence/audits/2026-12-05-february-march-capabilities.md) links the source inventory and matched comparisons.
 
+The [deferred QC and analysis restoration plan](LEGACY_QC_AND_ANALYSIS_RESTORATION.md) covers preprocessing, individual fish, grouping and downstream plots across all six legacy scripts.
+
 ### 1. Can we inspect a particular US response by event number?
 
 In `2_ExampleFishPlotting.py`, `run_bout_zoom` could select a fish, stimulus, trial and time window. Separately, `run_individual_trials` could draw signed-vigor heatmaps aligned to US onset. February defaulted to CS; March enabled both CS and US.

@@ -32,10 +32,42 @@ def sha256(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+def _stage_arrays(staged, frozen, inventory, sources):
+    """Supply missing array inputs only in the private replay directory."""
+    for name, expected in sources.items():
+        if not name.endswith('.npz'):
+            continue
+        member = Path(name)
+        if (member.parent not in (Path('.'), Path('filtered-review'))
+                or member.as_posix() != name or '\\' in name or ':' in name
+                or inventory.get(name) != expected):
+            raise ValueError(f'Unexpected detector array binding: {name}')
+        target = staged / member
+        if not target.is_file():
+            source = frozen / member
+            if sha256(source) != expected:
+                raise ValueError(f'Frozen detector array changed: {name}')
+            target.parent.mkdir(exist_ok=True)
+            with source.open('rb') as raw, target.open('xb') as copy:
+                shutil.copyfileobj(raw, copy)
+        if sha256(target) != expected:
+            raise ValueError(f'Staged detector array changed: {name}')
+
+
 def replay_exploratory(study, frozen, command):
     """Keep the saved builders and their relative inputs intact in a private copy."""
-    manifest = json.loads((study / AUDIT / 'replay-manifest.json').read_bytes())
-    inventory = json.loads((frozen / 'inventory.json').read_bytes())
+    record = (Path(__file__).resolve().parents[3] / 'records/frozen-analyses/shared'
+              / 'bout-detector-20261204/manifest.json')
+    expected = json.loads(record.read_bytes())['evidence']['inventory_sha256']
+    raw = (frozen / 'inventory.json').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError('Detector replay inventory differs from the frozen record')
+    inventory = json.loads(raw)
+    recipe = AUDIT / 'replay-manifest.json'
+    raw = (study / recipe).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != inventory[recipe.as_posix()]:
+        raise ValueError('Detector replay manifest differs from the frozen inventory')
+    manifest = json.loads(raw)
     sources = {}
     for former, expected in manifest['source_files_absolute'].items():
         helper = frozen / 'legacy-helpers' / PureWindowsPath(former).name
@@ -53,6 +85,7 @@ def replay_exploratory(study, frozen, command):
                     or relative / name in frozen_groups}
 
         shutil.copytree(study, staged, ignore=ignore)
+        _stage_arrays(staged, frozen, inventory, manifest['sources_relative_to_parent'])
         for relative in frozen_groups:
             source = frozen / relative
             target = staged / relative

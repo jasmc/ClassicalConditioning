@@ -11,7 +11,58 @@
 **Reading E and F.** E’s colour strips match the marked trials in H (fixed 3 s Trace).
 F shows the control fish. G shows Delay. The earlier E/F index and the signal,
 half-second and heatmap-row reviews from 9 October are unavailable at their
-original links. The panel groups above use the December mapping.
+original links. The panel groups above use the December mapping. The [viewer](<../../../../../Paper Figures/Workspace/Figures/figure-01/INDEX.html>) labels those seven entries unavailable. Their original identities remain recorded. For the October panel, the [frozen Panel E history](<../../../../../Paper Figures/Workspace/Figures/figure-01/panel-e/versions/frozen-panel-e-heatmap-rows-20261009/PanelE_frozen_and_version_history.html>) preserves the earlier drawings only.
+
+## Panel review by draft
+
+The [primary caption](../../../../../Manuscript/sections/10-figure-legends.tex#L8) uses the **16 December v01** assembly at 136 mm. The [freeze](<../../../../../Paper Figures/Workspace/Figures/figure-01/frozen/figure-01-robust-z-score-20261216-v01/freeze.json#L1517>) binds the [saved review](<../../../../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-15-figure-01-panel-freeze/figure-01-protocol-axis-spacing-review-20261216-scientific-structure-visual-review.json>) to the [selected version and legend](current-state.json#L33). The letters below follow the display, including the F–H reorder in the [letter map](<../../../../../Paper Figures/Workspace/Figures/figure-01/frozen/figure-01-robust-z-score-20261216-v01/freeze.json#L1305>).
+
+**Partial** means the linked record covers part of a [review level](../../../../.agents/skills/paper-figures/SKILL.md#comprehensive-figure-and-panel-reviews). **Open** means the version-specific check remains unverified. These are text records of prior work. The original freeze stands. Before another freeze, close every applicable gap, including the shared guides, keys and caption at the target size.
+
+| Source → display | Semantic | Scientific | Plot | Graphical | Composition | Provenance | Evidence and remaining check |
+|---|---|---|---|---|---|---|---|
+| A → A · preparation | Partial | Partial | Open | Partial | Partial | Partial | [Assembly review](<../../../../../Paper Figures/Workspace/Figures/figure-01/frozen/figure-01-robust-z-score-20261216-v01/freeze.json#L1517>) records extraction and lettering. Trace each label and illumination symbol to the preparation. Establish which positions are schematic. |
+| B → B · trial | Partial | Partial | Partial | Partial | Partial | Partial | [Protocol](<../../../../../Paper Figures/Workspace/Figures/figure-01/frozen/figure-01-panel-b-protocol-20261216-v01/freeze.json>). Check each timing guide against its source and distinguish illustrative Control dots from logged events. |
+| C → C · session | Partial | Partial | Partial | Partial | Partial | Partial | [Session](<../../../../../Paper Figures/Workspace/Figures/figure-01/frozen/figure-01-panel-c-session-20261216-v01/freeze.json>). Reconcile phase boundaries and pulse keys with B and the numbering in D–H. |
+| D → D · tail angle | Partial | Partial | Partial | Partial | Partial | Partial | [D/E v02](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-d-e/versions/figure-01-panels-d-e-20261215-v02/freeze.json>). Verify rendered event positions and clipping against the [sample checks](#example-trials-and-bins). |
+| E → E · vigor | Partial | Partial | Partial | Partial | Partial | Partial | [D/E v02](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-d-e/versions/figure-01-panels-d-e-20261215-v02/freeze.json>). Check how the trace limits and strip colours appear at print size. |
+| H → F · Control | Partial | Partial | Partial | Partial | Partial | Partial | [F/G/H v01](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-f-g-h/versions/figure-01-panels-f-g-h-20261215-v01/freeze.json>). Check the rendered missing cells and common key after relettering. |
+| F → G · Delay | Partial | Partial | Partial | Partial | Partial | Partial | [F/G/H v01](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-f-g-h/versions/figure-01-panels-f-g-h-20261215-v01/freeze.json>). Check the Delay guide and phase breaks against B/C and the common scale. |
+| G → H · 3 s Trace | Partial | Partial | Partial | Partial | Partial | Partial | [F/G/H v01](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-f-g-h/versions/figure-01-panels-f-g-h-20261215-v01/freeze.json>). Check arrow placement against the five registered trial rows. |
+
+On 28 December, the assembly SVG and legend matched the freeze hashes. All five panel packages (A, B, C, D/E and F/G/H) matched their manifest, artwork and legend hashes in `panel_freeze_bindings`. These checks establish file identity only. The old review records mapping, geometry and legibility at a specified screen width. The [registry limitation](current-state.json#L41) affects A–D. Complete the outstanding mark and event mappings against the [legend](<../../../../../Paper Figures/Workspace/Figures/figure-01/frozen/figure-01-robust-z-score-20261216-v01/figure-01-robust-z-score-20261216-v01-legend.md>) and verify the final manuscript export at print size.
+
+### Example trials and bins
+
+Text and table checks on 28 December for the 16 December assembly. The [frozen registry](<../../../../../Paper Figures/Workspace/Figures/figure-01/frozen/figure-01-robust-z-score-20261216-v01/freeze.json>) binds these entries to the [earlier verification and source hashes](<../../../../../Paper Figures/Workspace/Figures/figure-01/assembly/versions/figure-01-december-reanalysis-20261206-1533/verification.json>). No rendering was inspected.
+
+- **D/E and H.** For 20230419_10 the trace and arrow records agree with the [author’s five trial pairs](../../decisions.md#figure-1-example-trials--4-december-2026). Recounting [grid samples](<../../../../../Processed Data/behavioral-reanalysis-review-20261204/figure-01-example-20261204/grid-traces.parquet>) confirmed the legend’s limits. D has six samples above +240° on displayed trial 13. Of 42,273 defined E samples, 21,236 fall below 0 and five above 5. The displayed lower edge can hide below-baseline movement.
+- **F–H.** Matched the fish IDs after relettering. Recomputed the [10,800 one-second values](<../../../../../Processed Data/behavioral-reanalysis-review-20261204/figure-01-example-20261204/heatmaps.parquet>) from the three recorded bin tables using each trial’s baseline median and scaled median absolute deviation. Undefined cells matched in F (862), G (542) and H (326). All 200 registered E strip entries matched H by trial and second, including 16 undefined entries. This establishes the source values. Colour and placement still need inspection.
+
+### Delay–Trace proposal
+
+The [v09 caption and placement](../../../../../Manuscript/variants/delay-trace/sections/10-figure-legends.tex#L8) use 170 mm. The [outline](../../../../../Manuscript/docs/outline.md#which-observations-belong-together) identifies the assembly. Each row has **partial semantic** coverage from the caption and **open scientific, plot, graphical, compositional and provenance** checks. The shared package awaits review. Match every source ID and legend to the assembled export before reusing a check.
+
+| v09 display | What to trace |
+|---|---|
+| A, B, C | Preparation, session and Delay timing respectively. Check the B/C order against the primary draft. |
+| D, E | Delay example, angle and vigor. Check the new fish, trial links and common guides. |
+| F, G, I | Population heatmaps, block differences and trajectories respectively. Identify the source versions and check the keys, exclusions and intervals in place. |
+| H | Delay profile. Match eligibility to G and verify its own bin definition, baseline and uncertainty. |
+
+### Figure 1 supplements in both drafts
+
+Follow the [provisional numbering](../../../../../Manuscript/docs/outline.md#supplementary-figures-in-the-shared-proof) and [captions](../../../../../Manuscript/sections/11-supplementary-figures.tex#L16). Each listed panel has **partial** coverage at all six levels above. The study manifests describe methods, checks and earlier render inspections. Verify each component against its selected PDF, including fonts, shared scales, adjacent labels and exact source hashes. A study-wide inspection leaves individual panel acceptance open.
+
+| Display | Source and saved review | Remaining check |
+|---|---|---|
+| S1 a–c, S2, S4 | [Trials v05](<../../../../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/schedule-and-trials-20261227-v05/manifest.json>) · Schedule, Shared-US, US-aligned | Distinguish recorded and rescaled time. Check pulse alignment, baselines and missing colours by fish. Trace the [earlier pulse source discrepancy](<../../../../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/schedule-and-swimming-20261227-v01/manifest.json>) for S4. |
+| S3 a–b, S8 a–c | [Recovery v02](<../../../../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/schedule-and-recovery-20261227-v02/manifest.json>) · Bouts, Pauses | Match the trace to the event, then check censoring and denominators across pause rows. |
+| S5 a–f | [Swimming v01](<../../../../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/schedule-and-swimming-20261227-v01/manifest.json>) · Swimming | Check overlapping points and coverage by outcome. |
+| S6 a–c, S7 | [Recovery v04](<../../../../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/schedule-and-recovery-20261227-v04/manifest.json>) · Recovery, Pauses | Check the reference windows, thresholds and bounds on interrupted pauses. |
+| S9 a–b, S10 a–c | [Intervals v03](<../../../../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/schedule-and-intervals-20261227-v03/manifest.json>) · Intervals, Thresholds | Check the gap definition and reference flags across thresholds. |
+| S14 Control, S15 Delay | [Trials v05](<../../../../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/schedule-and-trials-20261227-v05/manifest.json>) · [Trial pairs](../../../../../Manuscript/sections/11-supplementary-figures.tex#L144) | Match every paired page to its cue ID, guides and units in the manuscript. |
+
 
 ## Reviewing the selected version
 
@@ -78,4 +129,8 @@ a new scientific freeze.
 
 ## Fixed-10sTrace illustrative candidate review
 
+For the [19 October standalone example](10strace-example/current-state.json), pass each draft path and its SHA-256 to `resolve_artifact`. The [exact locations](../../../../records/repository-archive/verified-artifact-locations.json) recover the review and SVG. The legend and calculation remain with the draft. This example and the later candidate review below have different recording IDs.
+
 The separate [candidate review](trace10-learner-selection/current-state.json) provisionally recommends 20230309_07 as an illustration; it does not replace selected artwork or freeze a panel. See the [handoff](../../../../records/figure-reviews/figure-01/trace10-learner-handoff-20261020.md).
+
+For the 20 October comparison, open the [selection report](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-d-h/versions/figure-01-trace10-learner-selection-20261020/selection-report.md>) and [verified score table](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-d-h/versions/figure-01-trace10-learner-selection-20261020/full-score-coverage-exclusion-table-verified.csv>) directly. Both match the [completion record](<../../../../../Paper Figures/Workspace/Figures/figure-01/panels-d-h/versions/figure-01-trace10-learner-selection-20261020/completion-final.json>). The three relative links in the recovered pre-formatting HTML fail at its archived location. The score table is available here. The comparison and preferred-fish HTML pages remain unavailable at the recorded versions.

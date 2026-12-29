@@ -1036,6 +1036,49 @@ meaning remain protected; no migration or production-compliance claim is inferre
 
 ## What happens when the author freezes
 
+### Panel evidence for new freezes
+
+For a panel, supplement or assembly, keep the existing visual, scientific
+mapping and structure reviews. Also complete the [six review levels](../../../../.agents/skills/paper-figures/SKILL.md#comprehensive-figure-and-panel-reviews)
+for each panel as displayed, including shared axes, keys and linked components.
+Report a gap with its panel, level, missing evidence and next action. A
+provisional result can pass a presentation review when its limitations and
+the legend are verified. Scientific adoption requires a separate decision.
+
+Use the same [validator](../../../../src/classical_conditioning/figure_freeze.py)
+for checking and publication across presentation styles.
+
+1. In the candidate, set `assembly_id` to the exact version, name the
+   `narrative` and key `panel_mapping` by each ID in `panel_ids`. Give each
+   entry a `source_panel_id` and `displayed_letter` (null if unlettered).
+   Panel IDs must match the SVG's panel frame allocations.
+2. In `source_artifacts` include one matching `kind: legend`, one
+   `kind: panel_review` JSON record and the underlying `kind: review_evidence`
+   records. Use the existing path and SHA-256 fields. Cite evidence once
+   and reuse its hash and precise locations across panels where appropriate.
+3. The review JSON has exactly three fields. Use integer `schema_version` 1,
+   `input_sha256` and a `panels` object keyed by the same panel IDs. Each row
+   contains `semantic`, `scientific`, `plot`, `graphical`, `compositional` and
+   `provenance`. For each check record `status` as `passed` with
+   `evidence_sha256` and a nonempty `locator` in that evidence. For an
+   inapplicable check use `not_applicable` with its specific `reason`.
+   Include `issues` on each check. Only an empty list clears the check.
+   A blanket exemption fails. Apply approved exceptions only within their
+   existing property and scope. The validator checks references and hashes.
+   Reviewers must verify the cited content and rendering themselves.
+4. Compute `input_sha256` with `panel_review_input_sha256(candidate, digest(specification_path))`
+   from the validator, then hash the completed review into its source entry.
+   The binding covers the version, draft, mapping, selection, scale, registry,
+   exceptions, rule bytes, frame report hash and source, data and export records
+   excluding paths and the review itself. Recheck affected levels after changes,
+   including lettering, references, scale, readability, placement and linked
+   components after reassembly. Preserve valid evidence for unchanged inputs.
+
+For a prior published manifest use `scripts/freeze_figure.py --check-only --historical`
+with `--candidate` and its original `--specification`. Missing historical panel
+reviews appear as `unverified`. Record gaps outside the frozen package and
+link to its manifest. This read-only audit cannot publish or certify a new freeze.
+
 ### Freeze readiness and completion
 
 Once an explicit freeze is requested, inspect the scoped registry, source

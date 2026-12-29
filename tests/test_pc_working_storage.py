@@ -138,6 +138,70 @@ class PCWorkingStorageTests(unittest.TestCase):
                    'sha256': hashlib.sha256(raw).hexdigest()}
         (self.home / pc.ACTIVATION).write_text(json.dumps(pointer), encoding='utf-8')
 
+    def _index_pair(self):
+        import copy
+        row = dict(relative_path=pc.TECHNICAL + '/shared/example', bytes=3, sha256='a'*64)
+        obsolete = dict(row, relative_path=pc.TECHNICAL + '/shared/old')
+        old = pc.OUTPUTS + '/shared/old'
+        self.activate(files=[row, obsolete], prefixes=[pc.TECHNICAL],
+                      retired_source_files=[dict(row, relative_path=old, target=old)])
+        full = (self.home / 'transfer.json').read_bytes()
+        digest = hashlib.sha256(full).hexdigest()
+        base = self.home / f'activation-{digest[:16]}.json'
+        base.write_bytes(full)
+        want = json.loads(full)
+        want.update(files=[dict(row, bytes=4, sha256='b'*64)], retired_source_files=[])
+        change = self.home / 'edit.json'
+        change.write_bytes(pc.storage_update(base, digest, copy.deepcopy(want)))
+        pointer = json.loads((self.home / pc.ACTIVATION).read_bytes())
+        pointer.update(manifest=change.name, base_sha256=digest,
+                       sha256=hashlib.sha256(change.read_bytes()).hexdigest())
+        (self.home / pc.ACTIVATION).write_text(json.dumps(pointer), encoding='utf8')
+        return base, change, pointer, want
+
+    def test_scoped_storage_update_binds_both_files_and_preserves_every_other_field(self):
+        base, change, pointer, want = self._index_pair()
+        self.assertEqual(pc.read_storage_manifest(change, pointer), want)
+        bound = {}
+        active, _, _, _, retired, _ = pc.activation(bind_manifest=bound.setdefault)
+        self.assertEqual(bound, {base: pointer['base_sha256'], change: pointer['sha256']})
+        self.assertEqual(active, {(pc.TECHNICAL + '/shared/example').lower(): (4, 'b'*64)})
+        self.assertFalse(retired)
+        # A second publication still refers directly to the same full index.
+        want['files'][0]['bytes'] = 7
+        update = pc.storage_update(base, pointer['base_sha256'], want)
+        change.write_bytes(update)
+        pointer['sha256'] = hashlib.sha256(update).hexdigest()
+        self.assertEqual(pc.read_storage_manifest(change, pointer), want)
+
+    def test_storage_update_rejects_changed_or_missing_base_after_cache_hit(self):
+        base, change, pointer, want = self._index_pair()
+        pc.activation()
+        base.write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, 'manifest SHA-256'):
+            pc.activation()
+        base.unlink()
+        with self.assertRaises(FileNotFoundError):
+            pc.activation()
+
+    def test_storage_update_rejects_tampering_and_unsupported_edits(self):
+        base, change, pointer, want = self._index_pair()
+        change.write_bytes(b'{}')
+        with self.assertRaisesRegex(ValueError, 'manifest SHA-256'):
+            pc.activation()
+        for field in ('prefixes', 'existing_pc_files', 'files'):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                altered = {**want, field: [*want[field], dict(relative_path='unknown')]}
+                pc.storage_update(base, pointer['base_sha256'], altered)
+
+    def test_storage_update_cannot_drop_raw_or_redirected_entries(self):
+        for role, target in [(pc.RAW, 'D:/data/held.txt'), (pc.OUTPUTS, pc.ARCHIVE + '/held')]:
+            path = role + '/held'
+            manifest = {'files': [], 'retired_source_files': [dict(relative_path=path, target=target)]}
+            update = {'files': {}, 'retired_source_files': {path: None}}
+            with self.assertRaisesRegex(ValueError, 'self-routes'):
+                pc._apply_storage_update(manifest, update)
+
     def test_before_activation_reads_old_but_writes_stop(self):
         (self.portable_role / 'view.svg').write_bytes(b'old')
         self.assertEqual(resolve_artifact(self.logical_role + '/view.svg', repo=self.root),

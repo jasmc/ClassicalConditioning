@@ -1,12 +1,14 @@
 # Classical Conditioning
 
+**Fish catalogue, 29 December 2026** · [Workbook](<../Processed Data/paper-behavioral-reanalysis/fish-experiment-memberships-20261229-v01/Historical experiment and fish inventory - paper memberships.xlsx>) · [Panel index](<../Processed Data/paper-behavioral-reanalysis/fish-experiment-memberships-20261229-v01/panel-fish.tsv>) · [Coverage and gaps](<../Processed Data/paper-behavioral-reanalysis/fish-experiment-memberships-20261229-v01/coverage.tsv>) · [Figure 2 schedule decisions](<../Processed Data/paper-behavioral-reanalysis/fish-experiment-memberships-20261229-v01/membership-changes.tsv>). Use the Figure 2 candidate field for the 28 December draft. The selected field describes the earlier display.
+
 Analysis of tail tracking from a head-fixed larval-zebrafish conditioning assay.
 
 Start with the [paper figures](docs/paper/figures/README.md) for selected panels, scientific purpose, legends and review. The [documentation guide](docs/README.md) separates paper work, running the analysis and project maintenance.
 
 | Need | Canonical home |
 |---|---|
-| Fish catalog and paper cohorts | [Identity and scope](#fish-and-experiment-catalogue) · [December 24 Excel catalog](<F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis/fish-experiment-memberships-20261224-v1/Historical experiment and fish inventory - paper memberships.xlsx>) · [Catalog evidence](records/scientific-evidence/audits/behavioral-fish-source-audit-2026-11-14.md) |
+| Fish catalog and paper cohorts | [Identity and scope](#fish-and-experiment-catalogue) · [December 29 Excel catalog](<F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis/fish-experiment-memberships-20261229-v01/Historical experiment and fish inventory - paper memberships.xlsx>) · [Catalog evidence](records/scientific-evidence/audits/behavioral-fish-source-audit-2026-11-14.md) |
 | Figures and panel work | [Paper figures](docs/paper/figures/README.md) |
 | Compare discussions and approaches for Figure 2 G/H/I and Figures 3/4 | [Review library and project entry point](docs/paper/figures/review-library.md) |
 | Shared scientific definitions | [Methods](docs/paper/methods/README.md) |
@@ -19,9 +21,9 @@ Start with the [paper figures](docs/paper/figures/README.md) for selected panels
 
 ## Fish and experiment catalogue
 
-The Excel link in the table selects the current bundle. In that folder, `fish-catalogue.tsv` is the searchable inventory and `membership-evidence.tsv` records selected Figure 2 assignments. Join by **Fish key**. A short ID can recur and one fish can enter multiple assays. Keep source condition, discard status and panel membership distinct. See `review-limits.tsv` for unresolved cases.
+Start with **Coverage**. Filter **Panel fish** by layout and panel, then match the full **Fish key** and assay to the trial tables. **Fish review** and **Processing** show open checks and the evidence available for each acquisition. The inventory, 28 December candidate memberships and schedule decisions are retained with their original meanings. The index covers named drafts and studies only. A matching run record alone cannot certify final release.
 
-The [catalogue producer](scripts/reviews/fish_catalogue_current_figures.py) binds earlier inputs in `manifest.json`. Keep them for replay. Follow the [update procedure](docs/project-maintenance/analysis-and-paper.md#maintain-the-fish-catalog) when advancing this entry.
+The [earlier catalogue producer](scripts/reviews/fish_catalogue_current_figures.py) binds its inputs in `manifest.json`. Keep them for replay. Follow the [update procedure](docs/project-maintenance/analysis-and-paper.md#maintain-the-fish-catalog) when advancing this entry.
 
 ## Set up and run
 

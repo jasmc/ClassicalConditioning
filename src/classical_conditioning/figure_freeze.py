@@ -391,14 +391,100 @@ class SvgEvidence:
         return result
 
 
-def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
+PANEL_REVIEW_LEVELS = ("semantic", "scientific", "plot", "graphical", "compositional", "provenance")
+
+
+def panel_review_input_sha256(candidate: dict, specification_sha256: str) -> str:
+    """Fingerprint reviewed content independently of paths and review-file bytes."""
+    scope = {key: candidate.get(key) for key in (
+        "figure_id", "assembly_id", "narrative", "panel_ids", "panel_mapping",
+        "selection_record", "assembly_scale", "element_registry", "approved_exceptions",
+    )}
+    scope["specification_sha256"] = specification_sha256
+    scope["frames_sha256"] = candidate.get("verification", {}).get("layout_frames", {}).get("sha256")
+    for group in ("source_artifacts", "data_artifacts", "exports"):
+        scope[group] = [{key: value for key, value in item.items() if key != "path"}
+                        for item in candidate.get(group, [])
+                        if group != "source_artifacts" or item.get("kind") != "panel_review"]
+    return hashlib.sha256(json.dumps(scope, sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+
+def _check_panel_reviews(candidate, specification_sha256, review_bytes, issue):
+    def text(value):
+        return isinstance(value, str) and bool(value.strip())
+
+    panels = candidate.get("panel_ids")
+    mapping = candidate.get("panel_mapping")
+    sources = candidate.get("source_artifacts", [])
+    for key in ("assembly_id", "narrative"):
+        if not text(candidate.get(key)):
+            issue("panel-review", f"Identify the reviewed {key}")
+    if not isinstance(panels, list) or not panels or not all(map(text, panels)) or len(set(panels)) != len(panels):
+        issue("panel-review", "Supply unique nonempty panel IDs")
+        return
+    if not isinstance(mapping, dict) or set(mapping) != set(panels):
+        issue("panel-review", "Map each panel ID to its source and displayed letter")
+        return
+    if sum(item.get("kind") == "legend" for item in sources) != 1:
+        issue("panel-review", "Supply one hashed matching legend in source_artifacts")
+    if len(review_bytes) != 1:
+        issue("panel-review", "Supply one hashed panel_review in source_artifacts")
+        return
+    review = _read_json(review_bytes[0])
+    if (set(review) != {"schema_version", "input_sha256", "panels"}
+            or type(review.get("schema_version")) is not int or review["schema_version"] != 1
+            or review.get("input_sha256") != panel_review_input_sha256(candidate, specification_sha256)):
+        issue("panel-review", "Stale or unsupported panel review. Recheck the changed inputs and renew its binding")
+    rows = review.get("panels")
+    if not isinstance(rows, dict):
+        issue("panel-review", "Supply a panel review object keyed by panel ID")
+        return
+    for extra in sorted(set(rows) - set(panels)):
+        issue("panel-review", f"{extra}: supply review rows only for the exact candidate panels")
+    evidence = {item["sha256"] for item in sources if item.get("kind") == "review_evidence"}
+    for panel in panels:
+        identity = mapping[panel]
+        if (not isinstance(identity, dict) or not text(identity.get("source_panel_id"))
+                or "displayed_letter" not in identity
+                or not (identity["displayed_letter"] is None or text(identity["displayed_letter"]))):
+            issue("panel-review", f"{panel}: identify the source panel and displayed letter")
+        row = rows.get(panel)
+        if not isinstance(row, dict):
+            issue("panel-review", f"{panel}: missing panel review. Complete all six levels")
+            continue
+        if set(row) - set(PANEL_REVIEW_LEVELS):
+            issue("panel-review", f"{panel}: resolve unexpected review entries")
+        if all(isinstance(row.get(level), dict) and row[level].get("status") == "not_applicable"
+               for level in PANEL_REVIEW_LEVELS):
+            issue("panel-review", f"{panel}: review the panel. A blanket exemption cannot establish provenance")
+        for level in PANEL_REVIEW_LEVELS:
+            check = row.get(level)
+            if not isinstance(check, dict) or check.get("issues") != []:
+                problem = "complete the review and explicitly resolve all issues"
+            elif set(check) - {"status", "issues", "reason", "evidence_sha256", "locator"}:
+                problem = "resolve unexpected check fields"
+            elif check.get("status") == "not_applicable":
+                problem = None if text(check.get("reason")) else "explain why this check is inapplicable"
+            elif check.get("status") != "passed":
+                problem = "complete the pending or failed review"
+            elif check.get("evidence_sha256") not in evidence or not text(check.get("locator")):
+                problem = "cite a hashed review_evidence source and a precise locator"
+            else:
+                problem = None
+            if problem:
+                issue("panel-review", f"{panel} / {level}: {problem}")
+
+
+def _check_candidate(candidate_path: Path, specification_path: Path, *, historical=False) -> dict:
     """Return all unresolved checks without editing the candidate or artifacts."""
     issues = []; candidate_path = candidate_path.resolve(); specification_path = specification_path.resolve()
     def issue(code, message, element_id=None):
         issues.append({"code": code, "element_id": element_id, "message": message})
     try:
         candidate_bytes = candidate_path.read_bytes(); candidate = _read_json(candidate_bytes)
-        specification = _read_json(specification_path.read_bytes())
+        specification_bytes = specification_path.read_bytes()
+        specification_sha256 = hashlib.sha256(specification_bytes).hexdigest()
+        specification = _read_json(specification_bytes)
         if specification.get('schema_version') == 2:
             from classical_conditioning.figures.presentation_profiles import load_presentation_profile
             specification = load_presentation_profile(contract_path=specification_path).contract
@@ -432,6 +518,7 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
             return resolve_artifact(path, expected_sha256=record.get("sha256"))
         return path
     artifacts = []; svg = None; original = None
+    review_bytes = []
     for group in ["source_artifacts", "data_artifacts", "exports"]:
         for record in candidate.get(group, []):
             try:
@@ -439,6 +526,11 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
                 if not re.fullmatch(r"[a-fA-F0-9]{64}", record.get("sha256", "")) or digest(path).lower() != record["sha256"].lower():
                     raise ValueError(f"Artifact hash mismatch: {path}")
                 artifacts.append({"path": str(path), "sha256": record["sha256"].lower()})
+                if group == "source_artifacts" and record.get("kind") == "panel_review":
+                    raw = path.read_bytes()
+                    if hashlib.sha256(raw).hexdigest() != record["sha256"].lower():
+                        raise ValueError("Panel review changed during validation")
+                    review_bytes.append(raw)
                 if group == "exports" and path.suffix.lower() == ".svg":
                     if svg is not None:
                         raise ValueError("Freeze one assembled SVG per candidate; freeze panels separately or assemble first")
@@ -449,6 +541,11 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
                     original = path
             except (OSError, KeyError, TypeError, ValueError) as error:
                 issue("artifact", str(error))
+    if historical:
+        if candidate.get("specification_sha256") != specification_sha256 or not candidate.get("freeze_check", {}).get("valid"):
+            issue("history", "Supply a published manifest and its original specification")
+    if not historical or review_bytes:
+        _check_panel_reviews(candidate, specification_sha256, review_bytes, issue)
     evidence = baseline = None
     try:
         width = float(candidate.get("assembly_scale", {}).get("final_width_mm", 0))
@@ -470,7 +567,16 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
             raise ValueError("Recorded assembly transforms do not match the exported SVG")
     except (OSError, ValueError, ET.ParseError) as error:
         issue("svg-evidence", str(error))
-    if specification.get("layout_frames", {}).get("required_for_new_freezes") and svg is not None:
+    require_frames = specification.get("layout_frames", {}).get("required_for_new_freezes")
+    if not historical and not require_frames and svg is not None:
+        # Older style contracts cannot bypass the actual scope of a framed export.
+        from classical_conditioning.figures.layout_frames import read_spec
+        layout = read_spec(svg.read_bytes())
+        if layout is not None:
+            allocated = {item["id"] for item in layout["allocations"] if item["kind"] == "panel"}
+            if allocated != set(candidate.get("panel_ids", [])):
+                issue("layout-frames", "Frame evidence panel scope differs from freeze scope")
+    if require_frames and svg is not None:
         from classical_conditioning.figures.layout_frames import freeze_issues
         frame_record = candidate.get("verification", {}).get("layout_frames")
         if isinstance(frame_record, dict) and frame_record.get("path"):
@@ -775,15 +881,19 @@ def _check_candidate(candidate_path: Path, specification_path: Path) -> dict:
             if any(data_scope == scope and data_index < order for data_scope, data_index in data_order):
                 issue("stacking", "Reference is drawn above scientific data", element_id)
     return {"valid": not issues, "issues": issues, "candidate_sha256": hashlib.sha256(candidate_bytes).hexdigest(),
-            "specification_sha256": digest(specification_path), "specification_version": specification["specification_version"],
+            "specification_sha256": specification_sha256, "specification_version": specification["specification_version"],
             "specification_id": specification["specification_id"], "checked_artifacts": artifacts, "checked_elements": len(records),
-            "checked_overlap_opacities": overlap_opacities}
+            "checked_overlap_opacities": overlap_opacities,
+            "panel_review": "unverified" if historical and not review_bytes else "pending" if issues else "passed"}
 
 
-def check_candidate(candidate_path: Path, specification_path: Path = DEFAULT_SPECIFICATION) -> dict:
+def check_candidate(candidate_path: Path, specification_path: Path = DEFAULT_SPECIFICATION, *, historical=False) -> dict:
     """Malformed/unsupported input always produces an unresolved report, not approval."""
     try:
-        return _check_candidate(candidate_path, specification_path)
+        report = _check_candidate(candidate_path, specification_path, historical=historical)
+        if historical:
+            report["historical_only"] = True
+        return report
     except (OSError, ValueError, KeyError, TypeError, AttributeError, ET.ParseError) as error:
         return {"valid": False, "issues": [{"code": "input", "message": str(error)}]}
 
@@ -831,11 +941,14 @@ def run_cli(argv=None) -> None:
     parser.add_argument("--specification", type=Path, default=DEFAULT_SPECIFICATION)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check-only", action="store_true")
+    parser.add_argument("--historical", action="store_true", help="Audit a published manifest under its original contract")
     args = parser.parse_args(argv)
+    if args.historical and (not args.check_only or args.output is not None):
+        parser.error("--historical requires --check-only and cannot publish")
     if not args.check_only and args.output is None:
         parser.error("--output is required when finalizing a freeze")
     try:
-        report = check_candidate(args.candidate, args.specification) if args.check_only else freeze_candidate(args.candidate, args.output, args.specification)
+        report = check_candidate(args.candidate, args.specification, historical=args.historical) if args.check_only else freeze_candidate(args.candidate, args.output, args.specification)
     except (OSError, ValueError) as error:
         report = {"valid": False, "issues": [{"code": "freeze", "message": str(error)}]}
     print(json.dumps(report, indent=2))

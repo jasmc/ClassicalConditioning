@@ -18912,15 +18912,6 @@
     },
     {
       "references": [
-        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26/study.html"
-      ],
-      "sha256": "c790446b2fb23e7e7a40b60010b8e1d4d1fd417d158340ca65ed5093dfd31d80",
-      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies/studies/repository/storage-dispositions-2026-10-26",
-      "relative_path": "study.html",
-      "recovery_method": "Verified exact retained Paper Figures bytes after landing consolidation"
-    },
-    {
-      "references": [
         "F:/Analysis + Paper/ClassicalConditioning-Archive/figures/figure-02/reviewed-history/payload/figures/figure-02/panel-g/versions/figure2-G-independent-review/20261014-analysis-01/._population-candidates.svg"
       ],
       "sha256": "0aa876dca21286802bf38a247ce5ec5e24af7008f98ec2c891a040a959b2ba75",
@@ -19070,6 +19061,228 @@
       "relative_path": "objects/e7fc4ca3769417fc60e8b6d0901ef5839b4e7c2a8e28d89b68ed563ce3149dfc/catalogue-publication.json",
       "recovery_method": "Exact prior fish-discarding worksheet and publication controls, 24 December 2026",
       "source_sha256": "e7fc4ca3769417fc60e8b6d0901ef5839b4e7c2a8e28d89b68ed563ce3149dfc"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-d-h/versions/figure-01-10strace-example-20261019/single-fish.html",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/panels-d-h/versions/figure-01-10strace-example-20261019/single-fish.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure-01-10strace-example-20261019/single-fish.html"
+      ],
+      "sha256": "5cd804fa217c864c917010b9dbc832ee87cb4911b3a6d50b56f000d91690969f",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-24-c-drive-review/earlier-work/.codex/visualizations/2026/10/18/01a14e0b-0191-7822-b4d7-47417feb0eff/trace10-example-v2",
+      "relative_path": "candidate.html",
+      "recovery_method": "Exact Figure 1 source bytes only. No selection change or guarantee for embedded links."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-d-h/versions/figure-01-10strace-example-20261019/single-fish.svg",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/panels-d-h/versions/figure-01-10strace-example-20261019/single-fish.svg",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure-01-10strace-example-20261019/single-fish.svg"
+      ],
+      "sha256": "68a198a87460593a32c3ce8aff4565cbd21ea7b5719d3f672b88150b00b9cc32",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-24-c-drive-review/earlier-work/.codex/visualizations/2026/10/18/01a14e0b-0191-7822-b4d7-47417feb0eff/trace10-example-v2",
+      "relative_path": "candidate.svg",
+      "recovery_method": "Exact Figure 1 source bytes only. No selection change or guarantee for embedded links."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panels-d-h/versions/figure-01-trace10-learner-selection-20261020/history/selection-report-before-formatting.reading.html",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/panels-d-h/versions/figure-01-trace10-learner-selection-20261020/history/selection-report-before-formatting.reading.html"
+      ],
+      "sha256": "2a5b9934c282fc0dd12425d6c10a3e2c4a11716a90abf7c4d00f418f32a2feac",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Recovery/Scientific Archive/repository-history/storage-consolidation-2026-10-26/historical-reading-derivatives-more",
+      "relative_path": "prepared-2a5b9934c282fc0dd12425d6c10a3e2c4a11716a90abf7c4d00f418f32a2feac",
+      "recovery_method": "Exact Figure 1 source bytes only. No selection change or guarantee for embedded links."
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-enlarged-a/registry.json",
+        "/tmp/figure1-enlarged-a/registry.json",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-enlarged-a/registry.json"
+      ],
+      "sha256": "a00b57df735a2b81300cf87698b8732ce8c8dca006cc2c640f8cf022c55cab45",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030",
+      "relative_path": "registry.json",
+      "recovery_method": "Byte-identical retained version, original identity preserved"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-freeze-review-20261030-v2/registry.json",
+        "/tmp/figure1-freeze-review-20261030-v2/registry.json",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-freeze-review-20261030-v2/registry.json"
+      ],
+      "sha256": "a00b57df735a2b81300cf87698b8732ce8c8dca006cc2c640f8cf022c55cab45",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030",
+      "relative_path": "registry.json",
+      "recovery_method": "Byte-identical retained version, original identity preserved"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-enlarged-a/legend.md",
+        "/tmp/figure1-enlarged-a/legend.md",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-enlarged-a/legend.md"
+      ],
+      "sha256": "ad50af4bdd3d8d829bbc22d4d7e354d69fd2ad48f900e9cf0372d68b18a4ae3b",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030",
+      "relative_path": "legend.md",
+      "recovery_method": "Byte-identical retained version, original identity preserved"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-freeze-review-20261030-v2/legend.md",
+        "/tmp/figure1-freeze-review-20261030-v2/legend.md",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-freeze-review-20261030-v2/legend.md"
+      ],
+      "sha256": "ad50af4bdd3d8d829bbc22d4d7e354d69fd2ad48f900e9cf0372d68b18a4ae3b",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030",
+      "relative_path": "legend.md",
+      "recovery_method": "Byte-identical retained version, original identity preserved"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-rectangle-review/legend.md",
+        "/tmp/figure1-rectangle-review/legend.md",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-rectangle-review/legend.md"
+      ],
+      "sha256": "ad50af4bdd3d8d829bbc22d4d7e354d69fd2ad48f900e9cf0372d68b18a4ae3b",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030",
+      "relative_path": "legend.md",
+      "recovery_method": "Byte-identical retained version, original identity preserved"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-top-aligned-v2/legend.md",
+        "/tmp/figure1-top-aligned-v2/legend.md",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-top-aligned-v2/legend.md"
+      ],
+      "sha256": "ad50af4bdd3d8d829bbc22d4d7e354d69fd2ad48f900e9cf0372d68b18a4ae3b",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030",
+      "relative_path": "legend.md",
+      "recovery_method": "Byte-identical retained version, original identity preserved"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-wide-c/legend.md",
+        "/tmp/figure1-wide-c/legend.md",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-wide-c/legend.md"
+      ],
+      "sha256": "ad50af4bdd3d8d829bbc22d4d7e354d69fd2ad48f900e9cf0372d68b18a4ae3b",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030",
+      "relative_path": "legend.md",
+      "recovery_method": "Byte-identical retained version, original identity preserved"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-wide-de-verified/legend.md",
+        "/tmp/figure1-wide-de-verified/legend.md",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-wide-de-verified/legend.md"
+      ],
+      "sha256": "ad50af4bdd3d8d829bbc22d4d7e354d69fd2ad48f900e9cf0372d68b18a4ae3b",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030",
+      "relative_path": "legend.md",
+      "recovery_method": "Byte-identical retained version, original identity preserved"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-enlarged-a/preview.html",
+        "/tmp/figure1-enlarged-a/preview.html",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-enlarged-a/preview.html"
+      ],
+      "sha256": "9500dda0db7f9e32352e9fb3a92170984ecd9d8d8ff23eaeead23cddcd4e7a83",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030",
+      "relative_path": "preview.html",
+      "recovery_method": "Byte-identical retained version, original identity preserved"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-enlarged-a/preview.json",
+        "/tmp/figure1-enlarged-a/preview.json",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030/reproduction/tmp/figure1-enlarged-a/preview.json"
+      ],
+      "sha256": "b921c9bc9633b6b8138f4ac3e0c1a6b00d3a36119cbb0151e5e9d380f5bb06c4",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/author-approved-whole-assembly-20261030",
+      "relative_path": "preview.json",
+      "recovery_method": "Byte-identical retained version, original identity preserved"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history/2026-03-24_1_Preprocessing_IndividualFishPlotting_ProtocolPlotting_Discarding.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/figure1_heatmap_20261007/history/2026-03-24_1_Preprocessing_IndividualFishPlotting_ProtocolPlotting_Discarding.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/figure1_heatmap_20261007/history/2026-03-24_1_Preprocessing_IndividualFishPlotting_ProtocolPlotting_Discarding.py",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history/2026-03-24_1_Preprocessing_IndividualFishPlotting_ProtocolPlotting_Discarding.py"
+      ],
+      "sha256": "7f6b27d82da0568b3cb911e83178c24729a9bf82b979a954b3631ba2f54281fd",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history",
+      "relative_path": "2026-02-14_1_Preprocessing_IndividualFishPlotting_ProtocolPlotting_Discarding.py",
+      "recovery_method": "Byte-identical retained version, original identity preserved"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history/2026-03-24_analysis_utils.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/figure1_heatmap_20261007/history/2026-03-24_analysis_utils.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/figure1_heatmap_20261007/history/2026-03-24_analysis_utils.py",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history/2026-03-24_analysis_utils.py"
+      ],
+      "sha256": "1a3c9ee59b302dd754c5c1d3467408c2526db6e88cf61805bedb5013864b9342",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history",
+      "relative_path": "2026-02-14_analysis_utils.py",
+      "recovery_method": "Byte-identical retained version, original identity preserved"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history/2026-03-24_general_configuration.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/figure1_heatmap_20261007/history/2026-03-24_general_configuration.py",
+        "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/figure1_heatmap_20261007/history/2026-03-24_general_configuration.py",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history/2026-03-24_general_configuration.py"
+      ],
+      "sha256": "bf2a1f4e6294aa4dda88d386a7279191f4ccfc89545a4652422bc16ac1a77983",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history",
+      "relative_path": "2026-02-14_general_configuration.py",
+      "recovery_method": "Byte-identical retained version, original identity preserved"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure4-3strace-model-draft-20261022/history/07ad48084ef1/figure4-3strace.html",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/history/07ad48084ef1/figure4-3strace.html",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/history/07ad48084ef1/figure4-3strace.html"
+      ],
+      "sha256": "3bac3205256886b1826c1aee7ce2cc3938bd15dd414093d9e8cd9f3da04b16d1",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022",
+      "relative_path": "figure4-3strace.html",
+      "recovery_method": "Byte-identical retained version, original identity preserved"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure4-3strace-model-draft-20261022/history/07ad48084ef1/figure4-3strace.svg",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/history/07ad48084ef1/figure4-3strace.svg",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/history/07ad48084ef1/figure4-3strace.svg"
+      ],
+      "sha256": "07ad48084ef18abb484ed641c52d63115eb36f9b2119455e9a48a150681c0bd0",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022",
+      "relative_path": "figure4-3strace.svg",
+      "recovery_method": "Byte-identical retained version, original identity preserved"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure4-3strace-model-draft-20261022/history/07ad48084ef1/legend.md",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/history/07ad48084ef1/legend.md",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/history/07ad48084ef1/legend.md"
+      ],
+      "sha256": "2f37b90739e72873a2c7664a9d74bf07284d5400830e8a390d76802def3e79c1",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022",
+      "relative_path": "legend.md",
+      "recovery_method": "Byte-identical retained version, original identity preserved"
+    },
+    {
+      "references": [
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure4-3strace-model-draft-20261022/history/07ad48084ef1/semantic-registry.json",
+        "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/history/07ad48084ef1/semantic-registry.json",
+        "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/history/07ad48084ef1/semantic-registry.json"
+      ],
+      "sha256": "a9851ba23b18581baeb1018c62c58fc5692c84c844cd0f8a7cea059a4841b9c2",
+      "archive_root": "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022",
+      "relative_path": "semantic-registry.json",
+      "recovery_method": "Byte-identical retained version, original identity preserved"
     }
   ]
 }

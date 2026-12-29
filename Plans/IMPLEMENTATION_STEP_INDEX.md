@@ -42,7 +42,7 @@ The [pooling regressions](../tests/test_per_trial_scaled_vigor.py) cover unequal
 | 08 | [First release — Figures 1–4](08_FIRST_RELEASE_FIGURES_1_TO_4.md) | Not started; R01–R10 acceptance gates and required manifest defined; scientific and production prerequisites remain open |
 | 09 | [Supplementary figures](09_SUPPLEMENTARY_FIGURES.md) | [Figure 1 supplements and individual trials](<../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/README.md>) · [30 and 45 s Control sensitivity in Figures 2–3](<../../Paper Figures/Workspace/Shared Studies/cross-figure-reviews/control-us-screen-20261227-v01/README.md>). No new exclusion adopted. |
 | 10 | [Tail mechanisms](backlog/10_TAIL_MECHANISTIC_ANALYSES.md) | Design / validation open |
-| 11 | [Behavior/imaging integration](backlog/11_BEHAVIOR_IMAGING_INTEGRATION.md) | Design / validation open |
+| 11 | [Behavior/imaging integration](backlog/11_BEHAVIOR_IMAGING_INTEGRATION.md) | [Acquisition review](backlog/11_BEHAVIOR_IMAGING_INTEGRATION.md#18-acquisition-and-synchronization-review) started 28 December 2026. Reuse existing behavior acquisition. I00 remains open for rig timing, visit order and authenticated pilot cases. |
 | 20 | [Analysis codebase cleanup](20_ANALYSIS_CODEBASE_CLEANUP.md) | Local integration and [verification](#plan-20-follow-up) on 25 December. Keep the B source lock, publication controls and storage holds. |
 
 Renumbered consecutively on 2026-10-12. The map is recorded in [plan renumbering](../records/repository-archive/plan-renumbering-20261012/record.json). Old identifiers in the historical tables below refer to their original numbering.

@@ -1,5 +1,29 @@
 # Figure 2: Population responses and inference
 
+**Working Figure 2 · 28 December** · [View the main figure](<../../../../../Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-02-full-reinforcement-20261228-v01/figure-02-full-reinforcement-20261228-v01.svg>) · [Read the legend](<../../../../../Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-02-full-reinforcement-20261228-v01/figure-02-full-reinforcement-20261228-v01-legend.md>) · [Alternative, supplement and statistical comparisons](<../../../../../Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-02-full-reinforcement-20261228-v01/README.md>)
+
+For Figure 2 analysis with fully reinforced fixed 3 s Trace, use [the analysis reader](../../../../scripts/paper/figure_02/population.py) and [candidate blocks and trajectories](<../../../../../Processed Data/paper-behavioral-reanalysis/figure-02-full-reinforcement-20261228-v01/manifest.json>). The revised [candidate catalogue](<../../../../../Processed Data/paper-behavioral-reanalysis/fish-experiment-memberships-20261228-v01/manifest.json>) holds 254 acquisitions and 279 assay memberships. The [author’s scope decision](../../decisions.md#figure-2--fixed-3-s-trace-conditioning-28-december-2026) applies to both representations. The [retirement queue](<../../../../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-28-figure-02-retirement/queue.json>) tracks pooled presentations awaiting dependency checks. Frozen display selections and version pickers serve historical review.
+
+## Analysis inputs
+
+Use `from scripts.paper.figure_02.population import inputs, table, alternative, artwork` from Analysis. Call `roster, trials, bins = inputs()` before panel selection. Use `table("trace3/fish-blocks.csv")` for the block table. Use `fish, tests = alternative()` to verify every contributing scope before adjusting or reading the companion tests. The [original producer](../../../../scripts/paper/figure_02/assembly/full_reinforcement.py) requires historical evidence for replay. The current reader works directly from the isolated corrected tables.
+
+Use `require_roster` for a proposed complete roster and `require_memberships` for fish-level trial data before fitting, resampling, pooling or drawing. A missing key, altered condition or changed schedule requires review. Run `require_trials` on any directly supplied trial table to check measurements as well as identities at each assay and timing margin. The exclusion audit is provenance only.
+
+For both layouts, load the matching SVG and legend from the same corrected study.
+
+```python
+from scripts.paper.figure_02.population import artwork
+
+for layout in ("main", "alternative"):
+    svg = artwork(layout)
+    legend = artwork(layout, "legend.md").decode()
+```
+
+The corrected study is the active analysis source. The draft publisher checks the actual SVG and legend bytes. Each revised scientific release needs its own reviewed roster, numerical manifest, paired artwork digests and tests. A frozen display can be viewed for historical review. Its files fail the new assembly checks. If a paper build resolves the pooled freeze it stops until an approved working selection is available. The historical December 27 numerical source for the block row is recorded by Git revision and SHA-256 in the [verification record](<../../../../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-28-figure-02-membership-guards/checks.json>).
+
+## Historical packages
+
 The 16 December Figure 2 presentation revision freezes linked groups A–C, D–F and G–I and the full assembly. It preserves the 7 December observational analysis and caption. The scoped state links the freeze manifests and the historical panel selections.
 
 - [G methods and original artwork](<../../../../../Paper Figures/Workspace/Figures/figure-02/panel-g/studies/december-version-review/study.html>)
@@ -56,9 +80,9 @@ identifies when an individual learned. A supported interval of trials cannot
 serve as a confidence interval for onset. Keep exploratory [model comparisons](panel-g/README.md#december-delay-versus-control-method-alternatives)
 separate from the [statistical audit](statistical-audit.md) and its recorded scope.
 
-## Full Figure 2 presentation
+## Historical pooled presentation
 
-The [assembly state](current-state.json) binds the provisional 289-fish artwork,
+The [assembly state](current-state.json) identifies the retired 289-fish artwork,
 matching legend and input lineage. The [December G–I methods](current-methods.md#december-figure-2-gi-event-window-draft)
 describe its event-window correction. The 6 December fixed-window checkpoint
 and earlier 298-fish comparison are retained. The scoped selection index tracks

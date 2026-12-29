@@ -549,3 +549,8 @@
 "/scripts/workflows/replay_mk801_historical.py" -text
 "/scripts/workflows/verify_historical_trials.py" -text
 "/src/classical_conditioning/config/spaced_delay.py" -text
+# Preserve the producer and test bytes recorded in the 28 December study manifests.
+"/scripts/paper/figure_02/assembly/full_reinforcement.py" -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+"/scripts/paper/figure_02/assembly/preview_full_reinforcement.cjs" -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+"/scripts/paper/figure_03/test_vigor_methods.py" -text
+"/tests/test_figure3_test_vigor_methods.py" -text

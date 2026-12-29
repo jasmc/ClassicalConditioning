@@ -179,12 +179,98 @@ def _retired_routes(rows):
     return routes, directories
 
 
-@lru_cache(maxsize=4)
-def _manifest(path, expected, size, mtime_ns, inode):
+def _base_manifest(path, expected):
+    if not _digest(expected):
+        raise ValueError('Invalid PC base manifest digest')
+    return _unredirected(path.with_name(f'activation-{expected[:16]}.json'))
+
+
+def _verified_json(path, expected):
     raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != expected:
         raise ValueError(f'PC working-storage manifest SHA-256 mismatch: {path}')
-    manifest = json.loads(raw)
+    return json.loads(raw)
+
+
+def read_storage_manifest(path, pointer, bind=None):
+    """Expand a single authenticated maintenance update over its immutable sibling."""
+    doc = _verified_json(path, pointer['sha256'])
+    if bind:
+        bind(path, pointer['sha256'])
+    if 'base_sha256' not in pointer:
+        if doc.get('schema') == 2:
+            raise ValueError('PC storage update is missing its base binding')
+        return doc
+    expected = pointer['base_sha256']
+    if (doc.get('schema') != 2 or doc.get('base_sha256') != expected
+            or set(doc) != {'schema', 'base_sha256', 'files', 'retired_source_files'}):
+        raise ValueError('Invalid PC storage update')
+    base = _base_manifest(path, expected)
+    manifest = _verified_json(base, expected)
+    if manifest.get('schema') != 1:
+        raise ValueError('PC storage updates require a full base manifest')
+    if bind:
+        bind(base, expected)
+    return _apply_storage_update(manifest, doc)
+
+
+def _apply_storage_update(manifest, doc):
+    for key in ('files', 'retired_source_files'):
+        edits = doc[key]
+        if not isinstance(edits, dict):
+            raise ValueError('Invalid PC storage edit list')
+        edits = edits.copy()
+        rows = []
+        for row in manifest[key]:
+            name = row['relative_path']
+            if name in edits:
+                value = edits.pop(name)
+                if key == 'retired_source_files':
+                    if (value is not None or not name.startswith(OUTPUTS + '/')
+                            or row['target'] != name):
+                        raise ValueError('Only redundant output self-routes may be removed')
+                elif not name.startswith(TECHNICAL + '/'):
+                    raise ValueError('Only technical file entries may change')
+                if value is None:
+                    continue
+                if not isinstance(value, dict) or set(value) != {'bytes', 'sha256'}:
+                    raise ValueError('Expected only size and digest for a file update')
+                row = {**row, **value}
+                _file_identities([row], (TECHNICAL,))
+            rows.append(row)
+        if edits:
+            raise ValueError('PC storage update refers to unknown paths')
+        manifest[key] = rows
+    return manifest
+
+
+def storage_update(base_path, base_sha256, current):
+    """Encode cumulative edits against the full index. Never chain updates."""
+    base = _verified_json(base_path, base_sha256)
+    if base.get('schema') != 1 or base_path != _base_manifest(base_path, base_sha256):
+        raise ValueError('Choose a full, digest-named PC storage base')
+    update = dict(schema=2, base_sha256=base_sha256)
+    for key in ('files', 'retired_source_files'):
+        new = {r['relative_path']: r for r in current[key]}
+        edits = {}
+        for row in base[key]:
+            name = row['relative_path']
+            replacement = new.get(name)
+            if replacement != row:
+                edits[name] = (None if replacement is None else
+                               {k: replacement[k] for k in ('bytes', 'sha256')})
+        update[key] = edits
+    if _apply_storage_update(base, update) != current:
+        raise ValueError('Storage changes require a new full manifest')
+    return (json.dumps(update, ensure_ascii=False, indent=2) + '\n').encode()
+
+
+@lru_cache(maxsize=4)
+def _manifest(path, expected, size, mtime_ns, inode, base_identity=None):
+    pointer = {'sha256': expected}
+    if base_identity is not None:
+        pointer['base_sha256'] = base_identity[0]
+    manifest = read_storage_manifest(path, pointer)
     if manifest.get('schema') != 1:
         raise ValueError('Unsupported PC working-storage manifest')
     files = _file_identities(manifest['files'], (*ROLES, ARCHIVE))
@@ -307,7 +393,16 @@ def activation(read_pointer=None, bind_manifest=None):
     stat = manifest.stat()
     if bind_manifest is not None:
         bind_manifest(manifest, info['sha256'])
-    return _manifest(manifest, info['sha256'], stat.st_size, stat.st_mtime_ns, stat.st_ino)
+    base_identity = None
+    if 'base_sha256' in info:
+        expected = info['base_sha256']
+        base = _base_manifest(manifest, expected)
+        if bind_manifest is not None:
+            bind_manifest(base, expected)
+        status = base.stat()
+        base_identity = (expected, status.st_size, status.st_mtime_ns, status.st_ino)
+    return _manifest(manifest, info['sha256'], stat.st_size, stat.st_mtime_ns, stat.st_ino,
+                     base_identity)
 
 
 def pc_destination(value, *, write=False, directory=False, read_pointer=None,

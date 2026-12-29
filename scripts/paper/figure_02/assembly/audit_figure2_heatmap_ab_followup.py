@@ -1,5 +1,9 @@
 """Phase, protocol and raster follow-up to the preserved A/B review."""
 
+# Retired before project imports: this recipe fixes the superseded Figure 2 pool.
+if __name__ == "__main__":
+    raise SystemExit("Retired Figure 2 producer. Use scripts.paper.figure_02.population for both layouts.")
+
 from pathlib import Path as _ScopePath
 import sys as _scope_sys
 _scope_root = next(p for p in _ScopePath(__file__).resolve().parents if (p / "pyproject.toml").is_file() and (p / "src/classical_conditioning").is_dir())
@@ -18,6 +22,7 @@ from PIL import Image
 from scripts.paper.figure_02.assembly.audit_figure2_heatmap_ab import REPO, BASE, TRACE, OUT, load, sha, ref, pooled
 
 def main():
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     audit=load(OUT/'audit.json')
     state=load(REPO/'docs/paper/figures/figure-02/current-state.json')
     if sha(state['draft']['working_svg']['path'])!=audit['selected_figure']['sha256']:

@@ -1,5 +1,5 @@
 # Behavior and Imaging Integration Plan
-
+[Start here · acquisition and synchronization with existing behavior](#18-acquisition-and-synchronization-review)
 
 **Change class:** Behavior-preserving integration first; scientific changes only
 after separate approval  
@@ -1118,3 +1118,39 @@ The integration track is complete only when:
 
 
 This workstream is outside the first Figures 1–4 release. Validation required by a main-figure claim remains mandatory.
+
+## 18. Acquisition and synchronization review
+
+**Author clarification · 28 December 2026.** The imaging experiments used the behavioral acquisition already supported in Analysis. Preserve the existing [behavior clock, event and grid methods](../../docs/paper/methods/activity-and-bouts.md). Only experiment-specific configuration and evidence linking an imaging run to its behavior recording need reconciliation. The original imaging join is historical evidence. Its camera retiming, interpolation, event reconstruction and trial numbering do not define a second behavior recipe.
+
+Use the [walkthrough and worked examples](<../../../Paper Figures/Workspace/Shared Studies/studies/behavior-imaging-legacy-reference/acquisition.md>) with the [legacy source trace](<../../../Paper Figures/Workspace/Shared Studies/studies/behavior-imaging-legacy-reference/synchronization.md>). For each step explain the intended physical operation, compare code paths, record the author's clarification by rig, assign a migration decision and specify an independent check. Keep unknowns open. Preserve conflicting source evidence. This review supplies part of I00. The prerequisites in §15.2 and the scientific decisions in §16 still apply.
+
+### A. Reconstruct the apparatus and acquisition order
+
+1. **A1 · Start with the rig.** Identify the computer, program and timestamp origin behind `signalsfeedback.xls`. Establish start order, trigger wiring, signal phase, shared clock or common landmarks. Determine whether the separate SCAPE reader belongs to these recordings. Never assume a photodiode trace from a field name.
+2. **A2–A3 · Follow an image.** Match a run to its feedback, TIFF files, channels and depth reference. Establish the relationship between line, raster, peak and page. Record averaging, flyback, physical timing, pauses, clock resets and any missing sources.
+3. **A4 · Recover the visit pattern.** Begin with one single-plane example. Reconstruct four-plane JC, fifteen-plane top, bottom and CA8 orders separately. Distinguish channel, page, plane, repeat, trial and event. Compare candidate schedules with acquisition records, including unobserved visits. No folder-based fallback.
+
+### B. Trace and decide each operation
+
+| Step | Disposition | Acceptance evidence |
+|---|---|---|
+| B1 · Behavior | **Already implemented.** Consume the authenticated capture clock, native and grid support, logged events, approved outcomes and trial identities read-only. | Validate the recording and processing generation. Reconcile expected slots, protocol source rows and outcome keys. Record ambiguous associations without creating new behavior IDs. |
+| B2–B4 · Feedback | **Replace** filename-based clock adjustments. **Adapt** peak detection as a comparator. **Pending clarification** for timestamp recovery. | Preserve source samples and time precision. Check signal meaning and interval distribution. Show which missing markers have independent page evidence. |
+| B5–B7 · Correspondence | **Preserve** original page order and times. **Replace** trimming and time equality as a pairing rule. **Retire** the mixed table as the authority. | Test both start orders. Preserve unmatched pages, markers and behavior. Validate offset and any drift on held-out landmarks. No unsupported correction or extrapolation. |
+| B8–B9 · Visits and windows | **Replace** positional and name-based mapping. **Adapt** CS-centered trial extraction as a derived view. | Check every visit against external order. Retain original image times, window support and image-present flags. Keep catches, unknown events and coverage gaps distinct. |
+
+### C. Additions to the I03 interface
+
+- Keep per-run metadata and separate source-page and marker identities before clipping or merging. Retain file, page, channel, sequence, plane and repeat. Keep original signal rows and a reason for each unmatched, ambiguous or absent observation.
+- Express supported image times relative to the existing capture reference. Preserve raw timestamp and units, phase, transform, provenance, uncertainty and signed residual in ms (predicted minus independently observed behavior time). Unmeasured residuals stay missing. Keep logged stimulus edges separate from physical delivery times.
+- A grid FrameID indexes the 700 Hz analysis grid. Use the existing source brackets and weights for its native support. The I03 behavior_frame_id must specify its frame domain and can be null without a unique correspondence. Preserve interval or bracketing support separately. Never force imaging onto that grid.
+- Represent repeated page-to-event associations separately from image identity. Validate the recording, alignment, canonical trial and event before joining. Preserve behavioral row counts per metric. Keep the image time relative to the original edge, even if a common CS index is rendered.
+
+### D. Acceptance sequence
+
+Use the [constructed challenges and outstanding pilot checks](<../../../Paper Figures/Workspace/Shared Studies/studies/behavior-imaging-legacy-reference/acquisition.md>) before judging any alignment. Exercise both start orders, drift, restarts, absent or repeated pulses, missing pages, wrong visit order, catches, unmatched events and behavioral gaps. Include a no-overlap case. Compare behavior content hashes with imaging off, valid, absent and failed.
+
+Select representative pilot and exception cases under I00 after establishing rig provenance. Confirm the recording-specific order and independent time landmarks. Agree on timing uncertainty, residual and coverage limits before evaluating held-out evidence. Report failure reasons and the first divergence from the historical mapping. Mark unsupported associations unavailable. No empirical synchronization, timestamp synthesis policy or imaging release is approved by this review.
+
+Registration, frame QC, depth alignment, fluorescence, pixel and ROI analysis, learning, inference and presentation remain downstream under sections 10–16. Close each stage only against its own evidence.

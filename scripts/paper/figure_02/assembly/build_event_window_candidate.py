@@ -1,4 +1,8 @@
 """Refit and render Figure 2 G–I from event-window outcomes and the locked assembly."""
+# Retired before project imports: this recipe fixes the superseded Figure 2 pool.
+if __name__ == "__main__":
+    raise SystemExit("Retired Figure 2 producer. Use scripts.paper.figure_02.population for both layouts.")
+
 import argparse
 import hashlib
 from importlib.metadata import version
@@ -16,6 +20,7 @@ import pandas as pd
 
 from scripts.paper.figure_02.assembly.replay_event_windows import read_checked, PARENT_LOCK_SHA256
 from scripts.reviews.figure2_evidence import CANONICAL
+from scripts.paper.figure_02.population import require_roster, require_trials
 
 ASSAYS = {"Delay": "delay", "3 s trace": "trace3", "10 s trace": "trace10"}
 UNCHANGED_ASSAY_ARTIFACTS = ("heatmap-cells.csv", "fish-blocks.csv", "block-Holm18.csv",
@@ -42,14 +47,18 @@ def prepare(parent, source, output):
         destination.parent.mkdir(exist_ok=True, parents=True)
         old_file(name, lambda stream: destination.write_bytes(stream.read()))
 
+    # Check before copying any historical pooled statistics into a new run.
+    require_roster(old_file("roster.csv", pd.read_csv))
+    windows = pd.read_parquet(source / "window-outcomes.parquet")
+    for margin in (0, 100):
+        require_trials(windows.loc[windows.figure2 & windows.margin_ms.eq(margin)], margin=margin)
     for name in ("statistics_engine.py", "fit_delay_gamm.py", "roster.csv"):
         copy(name)
     for folder in ASSAYS.values():
         for name in UNCHANGED_ASSAY_ARTIFACTS:
             copy(f"{folder}/{name}")
 
-    windows = pd.read_parquet(source / "window-outcomes.parquet")
-    primary = windows.loc[windows.margin_ms.eq(100)]
+    primary = windows.loc[windows.margin_ms.eq(100) & windows.figure2]
     primary.to_parquet(output / "primary-fish-trials.parquet", index=False)
     renderer = old_file("render.py", lambda stream: stream.read().decode("utf-8-sig"))
     state = json.loads(STATE.read_bytes())
@@ -110,9 +119,11 @@ print(data["keys"])
 
 
 def fit(output, assay):
+    require_roster(pd.read_csv(output / "roster.csv"))
     sys.path.insert(0, str(output))
     import statistics_engine as engine
     windows = pd.read_parquet(output / "primary-fish-trials.parquet", filters=[("assay", "==", assay)])
+    require_trials(windows, assay)
     data = windows.rename(columns={
         "acquisition_cs": "trial_number", "baseline_log_median": "baseline_logmedian",
         "response_log_median": "response_logmedian",
@@ -188,6 +199,8 @@ def verify(parent, output):
 
 
 def render(parent, output):
+    require_roster(pd.read_csv(output / "roster.csv"))
+    require_trials(pd.read_parquet(output / "primary-fish-trials.parquet"))
     subprocess.run([sys.executable, str(output / "fit_delay_gamm.py"),
                     str(output / "primary-fish-trials.parquet")], check=True)
     subprocess.run([sys.executable, str(output / "render.py")], check=True)
@@ -195,6 +208,13 @@ def render(parent, output):
 
 
 def finish(parent, numerical, output):
+    require_roster(pd.read_csv(output / "roster.csv"))
+    require_trials(pd.read_parquet(output / "primary-fish-trials.parquet"))
+    # The shared ledger also powers other figures. Verify both Figure 2 margins
+    # before admitting any summary from this legacy producer.
+    ledger = pd.read_parquet(numerical / "window-outcomes.parquet")
+    for margin in (0, 100):
+        require_trials(ledger.loc[ledger.figure2 & ledger.margin_ms.eq(margin)], margin=margin)
     summary = pd.read_csv(numerical / "window-summary.csv").query('scope == "figure2"')
     summary.to_csv(output / "window-summary.csv", index=False)
     for name in ("build_event_window_candidate.py", "publish_event_window_candidate.py"):
@@ -203,7 +223,7 @@ def finish(parent, numerical, output):
     sources = [repo / name for name in ("uv.lock", "src/classical_conditioning/analysis/cs_us_windows.py",
                "src/classical_conditioning/analysis/inference/panel_g_review.py",
                "src/classical_conditioning/analysis/inference/panel_g_fast_lmm.py")]
-    final = pd.read_parquet(numerical / "window-outcomes.parquet").query("figure2 and margin_ms == 100")
+    final = ledger.query("figure2 and margin_ms == 100")
     staged = pd.read_parquet(output / "primary-fish-trials.parquet")
     compare = ["assay", "fish_id", "group", "acquisition_cs"]
     fields = compare + ["cue_ms", "paired_us", "endpoint_ms_from_cue",

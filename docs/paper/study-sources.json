@@ -4,6 +4,16 @@
   "policy": "Canonical current study sources; change hashes only after reviewing actual source revisions. Exact originals resolve separately.",
   "entries": [
     {
+      "reference": "shared/studies/behavior-imaging-legacy-reference/study.md",
+      "root": "F:/Analysis + Paper/Paper Figures/Workspace/Shared Studies",
+      "path": "studies/behavior-imaging-legacy-reference/study.md",
+      "sha256": "a27c82617f38286203c7b9c3b53254510c2a4bf9f2b3e180909d4a6797d0ebe0",
+      "role": "Editable source review of legacy behavior and imaging, including February revisions and Plan 11.",
+      "consumers": [
+        "docs/paper/review.md"
+      ]
+    },
+    {
       "reference": "figures/figure-03/assembly/studies/learning-performance/delay-continuous-movement-20261207-v1/study.md",
       "root": "F:/Analysis + Paper/ClassicalConditioning Outputs",
       "path": "figures/figure-03/assembly/studies/learning-performance/delay-continuous-movement-20261207-v1/study.md",
@@ -415,8 +425,8 @@
     {
       "reference": "shared/studies/thesis-discussion/study.md",
       "path": "shared/studies/thesis-discussion/study.md",
-      "sha256": "52bbf5125694c069a288101dbef46015435ec72217195b8b5cd65a5235c8f82a",
-      "role": "Thesis discussion questions for the paper. Verify interpretations against current evidence.",
+      "sha256": "08313d88bce94c71c720a63be98a46e5ddad63d640dda04c5b759441b522c301",
+      "role": "Thesis observations, PDF references and links to the two manuscript discussion orders.",
       "consumers": [
         "docs/paper/review.md",
         "../Manuscript/docs/notes.md"

@@ -1,5 +1,9 @@
 """Compatibility CLI for the bout-only D/E review; frozen original is archived."""
 
+# Retired before project imports: this recipe fixes the superseded Figure 2 pool.
+if __name__ == "__main__":
+    raise SystemExit("Retired Figure 2 producer. Use scripts.paper.figure_02.population for both layouts.")
+
 from pathlib import Path as _CommandPath
 import sys as _command_sys
 _COMMAND_REPOSITORY = next(p for p in _CommandPath(__file__).resolve().parents
@@ -15,6 +19,7 @@ from classical_conditioning.analysis.review.bout_block_review import *
 
 
 def main():
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--render-only', action='store_true', help='Retained compatibility option')

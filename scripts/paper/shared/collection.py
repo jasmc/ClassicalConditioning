@@ -278,9 +278,24 @@ def recover(*,receipt_path,receipt_sha256,builder_source,evidence_path,state_pat
     return display_target(state_path)
 
 
+def check_figure2_sources(figures):
+    """A historical display selection is insufficient for a new paper build."""
+    for figure in figures:
+        if figure["id"] != "fig2":
+            continue
+        from scripts.paper.figure_02.population import artwork, require_artwork
+
+        layout = figure.get("layout", "main")
+        require_artwork(figure["svg_bytes"], layout)
+        legend = artwork(layout, "legend.md").decode()
+        if figure["legend_text"] != legend:
+            raise ValueError("Figure 2 artwork and legend must come from the same corrected layout")
+
+
 def build(state_path=STATE,output=None):
     output=relocated_external_directory(OUTPUT if output is None else output, for_write=True)
     state,snapshot,figures=resolve(state_path)
+    check_figure2_sources(figures)
     if output.is_relative_to('/Volumes') and not Path('/Volumes/JOAQUIM').is_mount():raise ValueError('JOAQUIM is not mounted')
     if not output.parent.is_dir():raise FileNotFoundError(output.parent)
     inputs=snapshot_inputs(snapshot,state_path,output)
@@ -293,6 +308,7 @@ def build(state_path=STATE,output=None):
         # A new build is bound to current selected sources. The prior recovery
         # record remains immutable, but cannot keep binding overwritten HTML.
         state,snapshot,figures=resolve(state_path,include_recovery=False)
+        check_figure2_sources(figures)
         state.pop('recovery')
         inputs=snapshot_inputs(snapshot,state_path,output)
     snapshot.hashes[str(output.resolve())]=file_hash(output)

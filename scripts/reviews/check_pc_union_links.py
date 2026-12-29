@@ -15,7 +15,7 @@ from urllib.request import urlopen
 
 from classical_conditioning.external_artifacts import sha256 as file_digest
 from classical_conditioning.pc_working_storage import (
-    ACTIVATION, PC_HOME, SOURCE_VOLUME_GUID, _volume_guid, activation,
+    ACTIVATION, PC_HOME, SOURCE_VOLUME_GUID, _volume_guid, activation, read_storage_manifest,
 )
 from classical_conditioning.protected_storage import require_writable_storage
 from scripts.reviews import pc_union_reader
@@ -92,7 +92,8 @@ def audit():
     manifest_digest = sha256(raw).hexdigest()
     if manifest_digest != pointer['sha256']:
         raise ValueError('Cutover manifest changed')
-    manifest = json.loads(raw)
+    dependencies = {}
+    manifest = read_storage_manifest(manifest_path, pointer, dependencies.setdefault)
     reader = Path(pc_union_reader.__file__).resolve()
     reader_digest = file_digest(reader)
     auditor = Path(__file__).resolve()
@@ -137,7 +138,7 @@ def audit():
         finally:
             server.shutdown()
             runner.join()
-    if (pointer_path.read_bytes() != initial or file_digest(manifest_path) != manifest_digest
+    if (pointer_path.read_bytes() != initial or any(file_digest(p) != h for p, h in dependencies.items())
             or file_digest(reader) != reader_digest or file_digest(auditor) != auditor_digest):
         raise ValueError('A cutover or reader binding changed during verification')
     return {

@@ -6,6 +6,10 @@ Calculation, rendering and guarded publication are separate operations.
 """
 from __future__ import annotations
 
+# Retired before project imports: this recipe fixes the superseded Figure 2 pool.
+if __name__ == "__main__":
+    raise SystemExit("Retired Figure 2 producer. Use scripts.paper.figure_02.population for both layouts.")
+
 from pathlib import Path as _ScopePath
 import sys as _scope_sys
 _scope_root = next(p for p in _ScopePath(__file__).resolve().parents if (p / "pyproject.toml").is_file() and (p / "src/classical_conditioning").is_dir())
@@ -35,6 +39,7 @@ from classical_conditioning.figures.saved_trace_bundle import (
 from classical_conditioning.figures.pooled_log_heatmap import reproduce_historical_recording, pool_equal_fish
 from classical_conditioning.analysis.trial_outcomes import verify_candidate_trial_outcomes
 from classical_conditioning.analysis.review.bout_block_review import calculate_trials, read_windows, COL
+from scripts.paper.figure_02.population import require_memberships
 from scripts.paper.figure_02.panel_g.reproduction.render_legacy_metric_lme import bootstrap_trajectories
 
 PROJECT = Path(r'F:\Analysis + Paper\Processed Data\all3sTrace-full-v1')
@@ -87,8 +92,18 @@ def guard_calculation_writes():
     sys.addaudithook(guard)
 
 
+def check_trace_membership(cohort):
+    rows = pd.DataFrame({
+        "fish_id": row["recording_id"],
+        "assay": "3 s trace",
+        "group": {"trace": "3 s trace", "control": "Control"}[row["condition"]],
+    } for row in cohort)
+    require_memberships(rows, "3 s trace")
+
+
 def plan():
     baseline = load(BASELINE)
+    check_trace_membership(baseline['cohort'])
     snapshot = Snapshot([])
     snapshot.hashes = baseline['hashes']
     snapshot.check(ignore=SCIENCE)  # Preserve the pre-edit code hash; bind its reviewed replacement below.
@@ -127,6 +142,7 @@ def plan():
 
 def check_plan():
     selection = load(OUT/'plan.json')
+    check_trace_membership(selection['cohort'])
     snapshot = Snapshot([])
     snapshot.hashes = {str(relocated_external_path(path).resolve()): digest
                        for path, digest in selection['source_hashes'].items()}
@@ -236,6 +252,7 @@ def render(include_heatmap=True, *, output_dir):
     from classical_conditioning.figures.export import export_matplotlib_figure, FigureProvenance, FigureMode
     calculation, _ = verify_calculation(OUT/'calculation.json')
     selection = load_saved(calculation['plan'])
+    check_trace_membership(selection['cohort'])
     if include_heatmap and calculation['status'] != 'complete':
         raise ValueError('B has unresolved technical coverage; preserve all fish and resolve before publication')
     profile = load_presentation_profile('nature-main')

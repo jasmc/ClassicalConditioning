@@ -1,5 +1,9 @@
 # Figure 2 assembly
 
+**Current Figure 2 analysis** · [Approved roster and inputs](../../../../scripts/paper/figure_02/population.py) · [Corrected main and alternative](README.md) · [Retirement queue](<../../../../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-28-figure-02-retirement/queue.json>)
+
+Use the 28 December fully reinforced roster for every new calculation. The descriptions below document previous versions for historical review.
+
 The [scoped state](current-state.json) selects the current presentation review
 and its matching legend. The [December G–I methods](current-methods.md#december-figure-2-gi-event-window-draft)
 describe the event-window rebuild. The [earlier caption](legend.md) belongs to

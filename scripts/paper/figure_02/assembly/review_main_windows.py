@@ -1,5 +1,9 @@
 """Refresh the December Figure 2 block row from the shared event ledger, keeping the frozen template intact."""
 
+# Retired before project imports: this recipe fixes the superseded Figure 2 pool.
+if __name__ == "__main__":
+    raise SystemExit("Retired Figure 2 producer. Use scripts.paper.figure_02.population for both layouts.")
+
 from pathlib import Path
 import hashlib, json, sys, subprocess
 from xml.etree import ElementTree as ET
@@ -45,6 +49,9 @@ stem = "figure-02-main-pipeline-20261227-v01"
 def authenticate():
     if not __debug__ or Path.cwd() != Path(__file__).resolve().parents[4]:
         raise RuntimeError("Run without -O from Analysis")
+    from scripts.paper.figure_02.population import require_memberships, require_roster
+
+    roster = require_roster(pd.read_csv(a / "roster.csv"))
     expected = {
         fr: "713b9e2f7e19275590c6ae61aff8dc6138b8e6369453ccef446a1cd31674ca62",
         legend: "23962808e753530d0ae9b8ba920c085336fc9a0fcb318d2151f83f66ec4c66cb",
@@ -65,9 +72,8 @@ def authenticate():
     ledger = c / "window-outcomes.parquet"
     assert h(ledger) == j(c / "manifest.json")["files"][ledger.name]
     w = pd.read_parquet(ledger)
-    roster = pd.read_csv(a / "roster.csv")
     key = ["fish_id", "assay", "group"]
-    assert not roster.duplicated(key[:2]).any() and len(roster) == 314
+    require_memberships(w.loc[w.figure2])
     for margin in [100, 0]:
         rows = w[w.figure2 & w.margin_ms.eq(margin)]
         assert (
@@ -92,7 +98,10 @@ def authenticate():
 
 
 def compute(w, i, margin):
+    from scripts.paper.figure_02.population import require_trials
+
     sub = w.loc[w.figure2 & w.margin_ms.eq(margin) & w.assay.eq(assays[i])].copy()
+    require_trials(sub, assays[i], margin)
     sub["condition_id"] = np.where(
         sub.group == "Control", "control", "delay" if not i else "trace"
     )
@@ -240,6 +249,10 @@ def plot(doc, i, before, after, tests):
 
 
 def produce(ledger):
+    from scripts.paper.figure_02.population import require_trials
+
+    for margin in (0, 100):
+        require_trials(ledger.loc[ledger.figure2 & ledger.margin_ms.eq(margin)], margin=margin)
     doc = ET.parse(fr)
     tables = {}
     for i, k in enumerate(dirs):

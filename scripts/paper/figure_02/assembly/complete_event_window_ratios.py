@@ -278,6 +278,11 @@ def finalize(compact, output, ratios_folder, delay_folder):
         final = final.merge(wide.iloc[:, -2:].reset_index(), on=KEY, validate="many_to_one")
     for label in ("baseline", "response"):
         final[f"{label}_positive_samples"] = final[f"{label}_positive_samples"].astype("Int64")
+    # Apply Figure 2 eligibility before writing either margin or calculating
+    # summaries. Figure 3 has its own flag and keeps its original contributors.
+    from scripts.paper.figure_02.population import flag_figure2
+
+    final["figure2"] = flag_figure2(final)
     final.to_parquet(output / "window-outcomes.parquet", index=False)
     summaries = []
     for scope in ("figure2", "figure3"):

@@ -7,6 +7,7 @@ import argparse,base64,copy,json,re
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import pandas as pd
+from scripts.paper.figure_02.population import require_artwork
 from classical_conditioning.figure_workspace import Snapshot,sha,tag,publish_state,measured_presentation
 from classical_conditioning.command_provenance import command_sources
 from classical_conditioning.figures.layout_frames import read_spec,embed_spec,assess,POLICY,COLLECTOR
@@ -100,6 +101,7 @@ def guide_check(raw,edits,geometry):
 def prepare(directory):
     ticket_path=directory/'starting-ticket.json';ticket=json.loads(ticket_path.read_bytes());snap=Snapshot([ticket_path,*command_sources(__file__),POLICY,COLLECTOR]);snap.bind_hashes(ticket['starting_hashes']);snap.check()
     sp=Path(ticket['state_path']);state=json.loads(sp.read_bytes());d=state['draft'];source=authenticated(d['working_svg'],snap);legend=authenticated(d['legend'],snap);verify_review(source,authenticated(d['review'],snap),legend,'fig2')
+    require_artwork(source)
     before=audit(source,ticket['statistical_sources']);candidate,edits,geometry=restore_guides(source)
     spec=read_spec(source);relation={'id':'fig2-statistical-trial-markers-and-phase-guides-20261029','type':'layout','panels':['G','H','I'],'properties':['all saved significance marks mapped to observed global-CS-trial coordinates','Pre/Train and Train/Test guides at 14.5 and 64.5 across all statistical rows'],'source_definition':'Hash-bound saved D/MR/phase CSVs, observed ticks 5/94 and recorded trial phases','status':'requires fresh browser verification','tolerance_mm':.02};spec['panel_relationships'].append(relation);candidate=embed_spec(candidate,spec)
     protected=protect(source,candidate,edits);result=audit(candidate,ticket['statistical_sources']);guides=guide_check(candidate,edits,geometry)
@@ -113,6 +115,7 @@ def prepare(directory):
 
 def publish(directory,note,check_only=False):
     ep=directory/'edit-evidence.json';edit=json.loads(ep.read_bytes());bp=directory/'browser.json';snap=Snapshot([ep,bp,directory/'candidate.svg',directory/'review.html',*command_sources(__file__)]);snap.bind_hashes(edit['source_hashes']);snap.check();sp=Path(edit['source_state']['path']);oldstate=authenticated(edit['source_state'],snap);state=json.loads(oldstate);d=state['draft'];source=authenticated(d['working_svg'],snap);oldhtml=authenticated(d['review'],snap);legend=authenticated(d['legend'],snap);candidate=(directory/'candidate.svg').read_bytes()
+    require_artwork(source)
     if sha(candidate)!=edit['candidate_sha256']:raise ValueError('Candidate changed')
     protect(source,candidate,edit['edits']);audit(candidate,edit['alignment_audit']['saved_sources']);guide_check(candidate,edit['edits'],edit['guide_geometry'])
     browser=json.loads(bp.read_bytes())['candidate.svg'];frame=assess(candidate,browser)

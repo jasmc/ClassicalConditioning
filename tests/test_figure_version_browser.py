@@ -244,6 +244,26 @@ class FigureVersions(unittest.TestCase):
         with self.assertRaises((FileNotFoundError, ValueError)):
             figure_page(2, model, self.outputs)
 
+    def test_inventory_gap_is_visible_and_does_not_disable_picker_or_other_links(self):
+        model = self.discover()
+        before = figure_page(1, model, self.outputs)
+        ref = 'figures/figure-01/unavailable.html'
+        row = dict(path=str(self.outputs / ref), relative_path=ref, role='version',
+                   sha256='a'*64, inventory_gap=dict(decision='HOLD', sha256='a'*64))
+        model['inventory'].append(row)
+        page = figure_page(1, model, self.outputs)
+        self.assertIn(b'<strong>Unavailable</strong>', page)
+        self.assertIn(ref.encode(), page)
+        self.assertIn(b'HOLD', page)
+        self.assertNotIn(b'href="unavailable.html"', page)
+        self.assertEqual(page.split(b'id="version-catalogue">')[1],
+                         before.split(b'id="version-catalogue">')[1])
+        row['inventory_gap']['sha256'] = 'b'*64
+        with self.assertRaisesRegex(ValueError, 'inventory gap'):
+            figure_page(1, model, self.outputs)
+        row.pop('inventory_gap')
+        self.assertIn(b'href="unavailable.html"', figure_page(1, model, self.outputs))
+
     def test_reader_repair_changes_source_link_without_changing_preview(self):
         (self.scope/'v1.svg').write_bytes(SVG)
         catalogue = self.discover()
@@ -585,6 +605,51 @@ class FigureVersions(unittest.TestCase):
         self.assertEqual(library.check(cat,self.repo,self.outputs,self.archive,external=True)['issues'],[])
         (self.scope/'v2.svg').write_bytes(SVG.replace(b'20 10',b'30 10'))
         with self.assertRaisesRegex(ValueError,'Historical browser source changed'):library.build(cat,self.outputs,self.archive,self.repo)
+    def test_layout_and_study_updates_reuse_verified_reading_links(self):
+        from scripts.reviews import ordered_library
+        catalogue = self.catalogue()
+        # Seed the generated navigation inventory before introducing study inputs.
+        library.build(catalogue, self.outputs, self.archive, self.repo)
+        for name in ['notes', 'comparison']:
+            (self.repo / (name + '.md')).write_text(name)
+            catalogue['groups'][0]['entries'].append(dict(
+                id=name, title=name, storage='repo', path=name+'.md',
+                status='Study', description='Saved notes',
+            ))
+        def publish():
+            return library.build(catalogue, self.outputs, self.archive, self.repo)
+
+        first = publish()
+        review = self.outputs / 'review-library'
+        original = self.outputs / first['snapshot']
+        publish_controls = ordered_library.publish_controls
+        with patch.object(ordered_library, 'publish_controls', wraps=publish_controls) as commit:
+            self.assertEqual(publish(), first)
+            self.assertEqual(commit.call_args.args[0]['controls'], [])
+        render = ordered_library.figure_page
+        with patch.object(ordered_library, 'figure_page', side_effect=lambda *a, **kw: render(*a, **kw) + b'\n'):
+            self.assertEqual(publish()['snapshot'], first['snapshot'])
+        self.assertEqual(len([p for p in review.iterdir() if p.is_dir()]), 2)
+        (self.repo / 'notes.md').write_text('Updated discussion')
+        changed = publish()
+        current = self.outputs / changed['snapshot']
+        self.assertEqual((current / 'reading/notes.md').read_text(), 'Updated discussion')
+        self.assertEqual((original / 'reading/notes.md').read_text(), 'notes')
+        self.assertFalse((current / 'reading/comparison.md').exists())
+        index = (self.outputs / 'REVIEW-LIBRARY.md').read_bytes()
+        self.assertIn((first['snapshot'] + '/reading/comparison.md.html').encode(), index)
+        self.assertIn((changed['snapshot'] + '/reading/notes.md.html').encode(), index)
+        self.assertEqual(publish(), changed)
+        self.assertEqual(verify_package(self.outputs, sources=False), [])
+        (self.repo / 'notes.md').write_text('notes')
+        self.assertEqual(publish(), first)
+        (self.repo / 'notes.md').write_text('Updated discussion')
+        self.assertEqual(publish(), changed)
+        (original / 'reading/comparison.md').write_text('unrecorded edit')
+        self.assertTrue(any('reading member changed' in err for err in verify_package(self.outputs, sources=False)))
+        with self.assertRaisesRegex(ValueError, 'reading member changed'):
+            publish()
+
     def test_ordered_master_rebuild_keeps_one_html_landing(self):
         base = self.outputs.parent
         self.outputs = base / 'Paper Figures' / 'Workspace'
@@ -635,6 +700,16 @@ class FigureVersions(unittest.TestCase):
         self.assertFalse((snapshot / 'ALL-REVIEWS.html').exists())
         self.assertFalse(list(snapshot.rglob('*.md.html')))
         self.assertEqual(verify_package(self.outputs, sources=False), [])
+        self.assertNotIn(b'@SNAPSHOT@', page)
+        from urllib.parse import quote
+        self.assertIn(quote(initial['snapshot'] + '/reading/notes.md').encode(), page)
+        self.assertFalse((snapshot/'reading/notes.md').exists())
+        manifest_bytes = (snapshot/'manifest.json').read_bytes()
+        active = 'manifest-current-' + sha(manifest_bytes)[:16] + '.json'
+        (snapshot/active).write_bytes(manifest_bytes)
+        publication['snapshot_manifest'] = active
+        (review/'catalogue-publication.json').write_bytes(packed(publication))
+        self.assertEqual(library.build(catalogue, self.outputs, self.archive, self.repo), publication)
 
     def test_compact_master_preserves_aliases_and_validates_guide_on_refresh(self):
         from scripts.reviews.figure_shelf import compact_navigation, publish_landing, refresh_landing

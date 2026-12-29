@@ -15,6 +15,7 @@ import copy
 import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
+from scripts.paper.figure_02.population import require_artwork
 from classical_conditioning.artifacts import artifact_staging, publish_transaction
 from classical_conditioning.command_provenance import command_sources
 from classical_conditioning.figure_workspace import Snapshot,sha,tag,state_lock,publish_state,measured_presentation
@@ -116,6 +117,7 @@ def prepare(directory,original_path):
     sp=Path(ticket['state_path']);state_raw=sp.read_bytes()
     if sha(state_raw)!=ticket['state_sha256']:raise ValueError('Selected state advanced')
     state=json.loads(state_raw);d=state['draft'];source=authenticated(d['working_svg'],snapshot);oldlegend=authenticated(d['legend'],snapshot)
+    require_artwork(source)
     verify_review(source,authenticated(d['review'],snapshot),oldlegend,'fig2')
     original=Path(original_path).read_bytes()
     if sha(original)!='b480a26eead5d7a55380dcc668ae02f072e37be16e056662f4c4003c8baa7ad9':
@@ -181,6 +183,7 @@ def publish(directory,browser_path,note,check_only=False):
     snapshot.bind_hashes(edit['source_hashes']);snapshot.check();sp=Path(edit['source_state']['path']);oldstate=authenticated(edit['source_state'],snapshot)
     state=json.loads(oldstate);draft=state['draft'];source=authenticated(draft['working_svg'],snapshot);oldhtml=authenticated(draft['review'],snapshot);oldlegend=authenticated(draft['legend'],snapshot)
     candidate=(directory/'candidate.svg').read_bytes();legend=(directory/'legend.md').read_bytes()
+    require_artwork(source)
     if sha(candidate)!=edit['candidate_sha256']or sha(legend)!=edit['legend_sha256']or sha((directory/'review.html').read_bytes())!=edit['review_sha256']:
         raise ValueError('Prepared candidate changed')
     check_payload(source,candidate,authenticated(edit['original_statistics'],snapshot),edit['statistics_edits'])

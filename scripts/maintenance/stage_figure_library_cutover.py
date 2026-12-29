@@ -64,7 +64,7 @@ def stage(output):
     manifest_raw = original_manifest.read_bytes()
     if hashlib.sha256(manifest_raw).hexdigest() != pointer["sha256"]:
         raise ValueError("Current storage manifest differs from its pointer")
-    manifest = json.loads(manifest_raw)
+    manifest = pc.read_storage_manifest(original_manifest, pointer)
     old_tree, new_tree = tree(old), tree(technical)
     if old_tree[0] != new_tree[0] or old_tree[1].keys() != new_tree[1].keys():
         raise ValueError("Technical copy has different directory or file membership")
@@ -89,6 +89,7 @@ def stage(output):
     output.mkdir()
     staged = output / "activation-manifest.json"
     save(staged, manifest)
+    pointer.pop("base_sha256", None)
     pointer.update(manifest=staged.relative_to(home).as_posix(), sha256=sha(staged))
     save(output / "activation-candidate.json", pointer)
     (output / "activation-before.json").write_bytes(pointer_bytes)

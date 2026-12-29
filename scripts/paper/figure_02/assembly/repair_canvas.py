@@ -16,6 +16,7 @@ import re
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+from scripts.paper.figure_02.population import require_artwork
 from classical_conditioning.artifacts import artifact_staging, publish_transaction
 from classical_conditioning.command_provenance import command_sources
 from classical_conditioning.external_artifacts import relocated_external_path
@@ -59,6 +60,7 @@ def prepare(ticket_path, output_dir):
         return raw
 
     raw_svg, raw_html, caption = (read(draft[k]) for k in ('working_svg', 'review', 'legend'))
+    require_artwork(raw_svg)
     for key in ('semantic_registry', 'layout_frames', 'effective_presentation'):
         read(draft[key])
     for ref in state.get('scientific_selection', {}).get('records', []):

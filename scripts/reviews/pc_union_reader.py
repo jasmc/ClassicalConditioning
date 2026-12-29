@@ -14,7 +14,9 @@ import mimetypes
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote, unquote, urlsplit
 
-from classical_conditioning.pc_working_storage import OUTPUTS, TECHNICAL, activation
+from classical_conditioning.pc_working_storage import (
+    OUTPUTS, TECHNICAL, activation, read_storage_manifest,
+)
 
 
 def enrolled_review_files(rows):
@@ -70,10 +72,8 @@ def main():
     if activation() is None:
         raise ValueError('PC working storage is not activated')
     pointer = json.loads((args.pc/'.pc-working-storage.json').read_bytes())
-    raw = (args.pc/pointer['manifest']).read_bytes()
-    if hashlib.sha256(raw).hexdigest() != pointer['sha256']:
-        raise ValueError('Activation manifest changed')
-    server = ThreadingHTTPServer(('127.0.0.1', 0), make_handler(args.pc, args.old, json.loads(raw)['files']))
+    manifest = read_storage_manifest(args.pc / pointer['manifest'], pointer)
+    server = ThreadingHTTPServer(('127.0.0.1', 0), make_handler(args.pc, args.old, manifest['files']))
     print('Open http://127.0.0.1:%s/%s' % (server.server_port, quote(args.page, safe='/')), flush=True)
     print('Read-only review server; press Ctrl+C to stop.', flush=True)
     try:

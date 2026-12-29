@@ -38,7 +38,6 @@ def read_checked(path, expected, read):
 
 
 def replay(parent, output):
-    start = execution_snapshot(Path(__file__), output / "timing-execution.json")
     # Authenticate the starting Figure 2 manifest via its version lock.
     lock_path = parent / "version-lock.json"
     lock = read_checked(lock_path, PARENT_LOCK_SHA256, json.load)
@@ -53,7 +52,10 @@ def replay(parent, output):
     def parent_file(name, read):
         return read_checked(parent / name, files[name], read)
 
-    roster = parent_file("roster.csv", pd.read_csv)
+    from scripts.paper.figure_02.population import require_roster
+
+    roster = require_roster(parent_file("roster.csv", pd.read_csv))
+    start = execution_snapshot(Path(__file__), output / "timing-execution.json")
     prior = parent_file("fish-trials.parquet", pd.read_parquet)
     dispositions = parent_file("provenance/fish-dispositions.csv", pd.read_csv).query("accepted")
     clocks = parent_file("provenance/clock-applicability.csv", pd.read_csv).set_index("fish_id")

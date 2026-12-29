@@ -5,6 +5,10 @@ subtrees; D data remain the exact selected frozen values with updated joint
 D/E correction. Publication is a separate guarded operation after review.
 """
 
+# Retired before project imports: this recipe fixes the superseded Figure 2 pool.
+if __name__ == "__main__":
+    raise SystemExit("Retired Figure 2 producer. Use scripts.paper.figure_02.population for both layouts.")
+
 from pathlib import Path as _ScopePath
 import sys as _scope_sys
 _scope_root = next(p for p in _ScopePath(__file__).resolve().parents if (p / "pyproject.toml").is_file() and (p / "src/classical_conditioning").is_dir())
@@ -168,6 +172,7 @@ def namespace(root,prefix):
 
 
 def build():
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     ticket=load(OUT/'starting-ticket.json')
     for p,h in ticket.items():
         if p.endswith('render_figure2_delay_phase_lmm.py'):continue # documented backwards-compatible condition argument
@@ -243,6 +248,7 @@ def build():
 
 
 def publish(note):
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     evidence=load(OUT/'assembly-evidence.json');frame=load(OUT/'layout-evidence.json')
     if frame['status']!='passed' or frame['artifact_sha256']!=evidence['candidate']['sha256']:raise ValueError('Fresh passing layout evidence required')
     for k in ['candidate','review','legend','source','statistics','generator']:

@@ -1,5 +1,9 @@
 """Scoped translation-only Figure 2 E/B and F/C column alignment."""
 
+# Retired before project imports: this recipe fixes the superseded Figure 2 pool.
+if __name__ == "__main__":
+    raise SystemExit("Retired Figure 2 producer. Use scripts.paper.figure_02.population for both layouts.")
+
 from pathlib import Path as _ScopePath
 import sys as _scope_sys
 _scope_root = next(p for p in _ScopePath(__file__).resolve().parents if (p / "pyproject.toml").is_file() and (p / "src/classical_conditioning").is_dir())
@@ -20,6 +24,7 @@ def save(p,b):
 def snapshot():
     s=Snapshot([]);s.hashes=load(OUT/'starting-ticket.json');s.check();return s
 def build():
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     snapshot();state=load(STATE);d=state['draft'];root=ET.fromstring(Path(d['working_svg']['path']).read_bytes())
     ids={n.get('id'):n for n in root.iter() if n.get('id')};scale=float(root.get('viewBox').split()[2])/136
     # Browser-measured physical coordinates of named data rectangles and label groups.
@@ -71,6 +76,7 @@ def build():
         'data_statistics_and_panel_sizes_unchanged':True,'legend_unchanged':d['legend']}
     save(OUT/'edit-evidence.json',enc(evidence));print(json.dumps({'candidate':str(OUT/'figure2-columns.html'),'translations_mm':shifts}))
 def publish(note):
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     s=snapshot();e=load(OUT/'edit-evidence.json');frame=load(OUT/'layout-evidence.json');alignment=load(OUT/'alignment-evidence.json')
     if frame['status']!='passed' or frame['artifact_sha256']!=e['svg']['sha256']:raise ValueError('Passing frame evidence required')
     if alignment['svg_sha256']!=e['svg']['sha256'] or alignment['status']!='passed':raise ValueError('Passing column evidence required')

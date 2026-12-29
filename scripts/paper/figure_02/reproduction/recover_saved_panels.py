@@ -5,6 +5,10 @@ reuse the shared signed-bout review calculation with the frozen [-15,0) baseline
 """
 from __future__ import annotations
 
+# Retired before project imports: this recipe fixes the superseded Figure 2 pool.
+if __name__ == "__main__":
+    raise SystemExit("Retired Figure 2 producer. Use scripts.paper.figure_02.population for both layouts.")
+
 from pathlib import Path as _CommandPath
 import sys as _command_sys
 _COMMAND_REPOSITORY = next(p for p in _CommandPath(__file__).resolve().parents
@@ -75,6 +79,7 @@ def load_delay(project: Path):
 
 
 def load_trace(project: Path):
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     outcomes, summary = load_cohort_trial_outcomes(project, "all3sTrace-full-exploratory", metric_recipe="tail-candidate-corrected")
     cohort = load_cohort_manifest(project, "all3sTrace-full-exploratory")
     cohort = cohort.loc[cohort.primary_included.eq(True)].copy()
@@ -274,6 +279,7 @@ def fish_heatmaps(project, cohort, experiment, cache):
 
 
 def main():
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--heatmaps',action='store_true')
     parser.add_argument('--delay-project',type=Path,default=Path('J:/Digested Data/allDelay-full-v1'))

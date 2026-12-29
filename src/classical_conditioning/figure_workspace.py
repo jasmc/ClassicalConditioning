@@ -106,18 +106,53 @@ def _record_chat_publication(path, previous_digest):
         print(f'Figure published; chat receipt pending for {path}: {error}', file=sys.stderr)
 
 
+# A display freeze records history. It cannot certify the roster of a new draft.
+# These exact assemblies are authenticated against the analysis manifest by
+# scripts.paper.figure_02.population. Review the binding with each new version.
+FIGURE2_DRAFTS = {
+    "main": {
+        "working_svg": "f795a832d6e7b68d3cdefefc5285f34eadb5e489201ef7cd5222e25380bf6dd9",
+        "legend": "d70af51aefd50dd59f5be42e8f0e7c8c714706deedff588c51563aaa034f57a9",
+    },
+    "alternative": {
+        "working_svg": "c2fe0612cd6f868249f151e5bbe1634ddbe65517c00643a50125e94b376b82a6",
+        "legend": "c115c5baf48348b562ab83988cefafd6081fa26773a46e59e2268e0d7421576c",
+    },
+}
+
+
+def check_figure2_draft(path, state, updates):
+    """Stop older Figure 2 writers before any storage lookup or publication."""
+    state_file = Path(path)
+    scoped = state_file.parent.name.lower() == "figure-02" and state_file.name.lower() == "current-state.json"
+    if not scoped and str(state.get("figure_id", "")).lower() != "fig2":
+        return
+    draft = state.get("draft") or {}
+    approved = FIGURE2_DRAFTS.get(draft.get("layout", "main"))
+    if not approved or state.get("default_display") != "draft":
+        raise ValueError("Figure 2 requires an approved fully reinforced draft")
+    for field, expected in approved.items():
+        record = draft.get(field) or {}
+        if record.get("sha256") != expected or not record.get("path"):
+            raise ValueError(f"Unverified Figure 2 draft reference: {field}")
+        payloads = [data for destination, data in updates if Path(destination) == Path(record["path"])]
+        if len(payloads) != 1 or sha(payloads[0]) != expected:
+            raise ValueError(f"Unverified Figure 2 publication bytes: {field}")
+
+
 def publish_state(path, state, snapshot, artifacts=(), evidence_updates=(), removals=()):
     """Exclusive new artifacts; atomic state replacement is the commit point.
 
     All writers must capture/check the same state file. Existing output copies
     are never replaced. On failure, remove only artifacts created by this call.
     """
+    artifacts, evidence_updates, removals = list(artifacts), list(evidence_updates), list(removals)
+    check_figure2_draft(path, state, artifacts + evidence_updates)
     from classical_conditioning.external_artifacts import relocated_external_directory
     from classical_conditioning.pc_working_storage import on_working_pc
 
     path=Path(path)
     require_writable_storage(path)
-    artifacts, evidence_updates, removals = list(artifacts), list(evidence_updates), list(removals)
     if on_working_pc():
         artifacts = [(relocated_external_directory(p, for_write=True), data) for p, data in artifacts]
         evidence_updates = [(relocated_external_directory(p, for_write=True), data)

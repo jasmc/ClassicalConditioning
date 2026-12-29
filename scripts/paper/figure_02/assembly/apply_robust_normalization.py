@@ -1,4 +1,8 @@
 """Update only Figure 2 A-C to the approved pooled-baseline MAD recipe."""
+# Retired before project imports: this recipe fixes the superseded Figure 2 pool.
+if __name__ == "__main__":
+    raise SystemExit("Retired Figure 2 producer. Use scripts.paper.figure_02.population for both layouts.")
+
 from pathlib import Path
 import sys,json,io,base64,copy
 import xml.etree.ElementTree as ET
@@ -29,6 +33,7 @@ def findrefs(x,suffix):
  return found
 
 def prepare():
+ raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
  assert OUT.parent.is_dir()
  s=json.loads(STATE.read_bytes());d=s['draft'];svg=resolve(d['working_svg']);html=resolve(d['review']);registry=resolve(d['semantic_registry']);reg=json.loads(registry.read_bytes())
  selection=ROOT/'configs/paper-figures/selections/figure2-A-pooled-freeze-20261014.json';aselect=json.loads(selection.read_text())
@@ -87,6 +92,7 @@ def prepare():
  snap.include([p for p in OUT.iterdir() if p.is_file()]);snap.check();(OUT/'starting-hashes.json').write_bytes(encode(snap.hashes));print(json.dumps(diagnostics,indent=2))
 
 def publish():
+ raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
  snap=Snapshot([]);snap.hashes=json.loads((OUT/'starting-hashes.json').read_text());snap.include([OUT/'visual-review.json']);snap.check();visual=json.loads((OUT/'visual-review.json').read_text());assert visual['passed'] and visual['svg_sha256']==ref(OUT/'figure-02.svg')['sha256']
  s=json.loads(STATE.read_bytes());d=s['draft'];d['working_svg']=ref(OUT/'figure-02.svg');d['review']=ref(OUT/'figure-02.html');d['legend']=ref(OUT/'legend.md');d['legend']['panel_ids']=list('ABCDEFGHI');d['semantic_registry']=ref(OUT/'semantic-registry.json');d['effective_presentation']=ref(OUT/'effective-presentation.json');d['status']='Unfrozen scientific draft; A–C robust baseline z-scores after equal-fish pooling; D–I unchanged'
  d['robust_heatmap_normalization']={'recipe':'baseline-mad-robust-z-v1','evidence':ref(OUT/'evidence.json'),'data':ref(OUT/'normalized-bins.parquet'),'visual_review':ref(OUT/'visual-review.json'),'previous_state':ref(OUT/'starting-state.json'),'scope':list('ABC'),'scientific_freezes_replaced':False}

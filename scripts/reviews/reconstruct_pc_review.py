@@ -17,7 +17,9 @@ from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
-from classical_conditioning.pc_working_storage import activation, pc_destination
+from classical_conditioning.pc_working_storage import (
+    activation, pc_destination, read_storage_manifest,
+)
 from scripts.reviews.pc_union_reader import enrolled_review_files
 
 
@@ -91,7 +93,7 @@ def reconstruct(pc, old, relative, includes=(), complete_package=None):
     manifest_path = pc / pointer['manifest']
     if digest(manifest_path) != pointer['sha256']:
         raise ValueError('Activation manifest changed')
-    rows = json.loads(manifest_path.read_bytes())['files']
+    rows = read_storage_manifest(manifest_path, pointer)['files']
     enrolled = enrolled_review_files(rows)
     requested = [relative_path(relative), *(relative_path(x) for x in includes)]
     if complete_package:

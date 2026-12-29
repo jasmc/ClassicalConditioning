@@ -66,6 +66,22 @@ class FigureFreezeTests(unittest.TestCase):
                              for name in ("visual_review", "scientific_mapping_review", "structure_review")},
             "freeze_authorization": "Test user authorized freezing this fixture"}
         self.candidate["element_registry"]["reference"]["geometry"] = {"dimension": "y", "value": 1}
+        self.candidate.update(assembly_id="fixture-v1", narrative="main",
+                              panel_mapping={"a": {"source_panel_id": "original-B", "displayed_letter": "A"}})
+        self.legend = self.folder/"legend.md"
+        self.legend.write_text("Provisional fixture comparison. Interpretation remains open.")
+        self.notes = self.folder/"notes.md"
+        self.notes.write_text("\n".join(f"{level}: synthetic test only" for level in freeze.PANEL_REVIEW_LEVELS))
+        self.review_path = self.folder/"review.json"
+        self.review_source = {"path": "review.json", "kind": "panel_review"}
+        self.candidate["source_artifacts"].extend([
+            {"path": "legend.md", "kind": "legend", "sha256": freeze.digest(self.legend)},
+            {"path": "notes.md", "kind": "review_evidence", "sha256": freeze.digest(self.notes)},
+            self.review_source,
+        ])
+        self.review = {"schema_version": 1, "panels": {"a": {
+            level: dict(status="passed", issues=[], evidence_sha256=freeze.digest(self.notes), locator=level)
+            for level in freeze.PANEL_REVIEW_LEVELS}}}
 
     def cleanup_folder(self):
         if not self.folder.resolve().is_relative_to(ROOT.resolve()):
@@ -74,6 +90,10 @@ class FigureFreezeTests(unittest.TestCase):
 
     def save(self):
         self.candidate["exports"][0]["sha256"] = freeze.digest(self.svg)
+        self.review["input_sha256"] = freeze.panel_review_input_sha256(
+            self.candidate, freeze.digest(self.specification_path))
+        self.review_path.write_text(json.dumps(self.review))
+        self.review_source["sha256"] = freeze.digest(self.review_path)
         self.candidate_path.write_text(json.dumps(self.candidate), encoding="utf-8")
 
     def check(self):
@@ -127,6 +147,86 @@ class FigureFreezeTests(unittest.TestCase):
             freeze.freeze_candidate(self.candidate_path, output, self.specification_path)
         self.assertEqual(output.read_bytes(), before)
 
+    def test_incomplete_review_blocks_check_and_publication(self):
+        row = self.review["panels"]["a"]
+        for level in ("semantic", "scientific", "plot", "graphical", "compositional", "provenance"):
+            with self.subTest(level=level):
+                check = row.pop(level)
+                self.assert_invalid(f"a / {level}")
+                row[level] = check
+        for change in (dict(status="unverified"), dict(status="partial"), dict(issues=["open"]),
+                       dict(locator=" "), dict(evidence_sha256="0"*64), dict(status="not_applicable", reason=" "),
+                       dict(unresolved_issues=["gap"])):
+            with self.subTest(change=change):
+                with patch.dict(row["plot"], change):
+                    self.assert_invalid("a / plot")
+        row["plot"] = dict(status="not_applicable", issues=[], reason="Schematic without quantitative scales")
+        self.assertTrue(self.check()["valid"])
+        self.candidate["source_artifacts"].remove(self.review_source)
+        self.assert_invalid("hashed panel_review")
+
+    def test_panel_review_matches_frame_scope(self):
+        self.prepare_unified_candidate()
+        self.review["panels"]["b"] = self.review["panels"].pop("a")
+        self.assert_invalid("exact candidate panels")
+        self.review["panels"].clear()
+        self.assert_invalid("a: missing panel review")
+        self.candidate["panel_ids"] = ["b"]
+        self.assert_invalid("Frame evidence panel scope")
+
+    def test_legacy_style_cannot_hide_a_second_frame(self):
+        from tests.test_layout_frames import svg
+        self.svg.write_bytes(svg())
+        self.assert_invalid("Frame evidence panel scope")
+
+    def test_changed_review_inputs_need_a_new_review_even_with_fresh_artifact_hashes(self):
+        self.prepare_unified_candidate()
+        self.save()
+        for name, value in (("assembly_id", "v2"), ("narrative", "alternative"),
+                            ("panel_mapping", {"a": dict(source_panel_id="original-B", displayed_letter="C")}),
+                            ("assembly_scale", {**self.candidate["assembly_scale"], "final_width_mm": 170}),
+                            ("selection_record", "revised")):
+            with self.subTest(name=name), patch.dict(self.candidate, {name: value}):
+                self.candidate_path.write_text(json.dumps(self.candidate))
+                result = freeze.freeze_candidate(self.candidate_path, self.folder/"blocked.json", self.specification_path)
+                self.assertIn("Stale or unsupported panel review", json.dumps(result))
+        for path, item in ((self.legend, self.candidate["source_artifacts"][1]),
+                           (self.data, self.candidate["data_artifacts"][0]),
+                           (self.notes, self.candidate["source_artifacts"][2])):
+            before = path.read_bytes()
+            path.write_bytes(before + b"\n")
+            with patch.dict(item, sha256=freeze.digest(path)):
+                self.candidate_path.write_text(json.dumps(self.candidate))
+                result = freeze.check_candidate(self.candidate_path, self.specification_path)
+                self.assertIn("Stale or unsupported panel review", json.dumps(result))
+            path.write_bytes(before)
+        self.assertFalse((self.folder/"blocked.json").exists())
+        self.save()
+        self.specification_path.write_bytes(self.specification_path.read_bytes() + b"\n")
+        result = freeze.check_candidate(self.candidate_path, self.specification_path)
+        self.assertIn("Stale or unsupported panel review", json.dumps(result))
+
+    def test_review_changed_between_check_and_publication(self):
+        report = self.check()
+        self.assertTrue(report["valid"])
+        self.review_path.write_text("{}")
+        with patch.object(freeze, "check_candidate", return_value=report):
+            result = freeze.freeze_candidate(self.candidate_path, self.folder/"blocked.json", self.specification_path)
+        self.assertEqual(result["issues"][0]["code"], "stale-review")
+        self.assertFalse((self.folder/"blocked.json").exists())
+
+    def test_historical_read_only_check_cannot_authorize_publication(self):
+        self.candidate["source_artifacts"] = self.candidate["source_artifacts"][:1]
+        self.candidate.update(freeze_check={"valid": True}, specification_sha256=freeze.digest(self.specification_path))
+        del self.candidate["panel_mapping"]
+        self.save()
+        before = self.candidate_path.read_bytes()
+        report = freeze.check_candidate(self.candidate_path, self.specification_path, historical=True)
+        self.assertTrue(report["valid"] and report["historical_only"], report)
+        self.assertEqual(report["panel_review"], "unverified")
+        self.assertEqual(before, self.candidate_path.read_bytes())
+        self.assert_invalid("Map each panel")
+
     def prepare_unified_candidate(self):
         from classical_conditioning.figures import layout_frames as frames
         from tests.test_layout_frames import browser
@@ -172,6 +272,10 @@ class FigureFreezeTests(unittest.TestCase):
              "reason": "Author selected thicker reference", "scope": {"figure_id": "fig1", "panel_ids": ["a"]}, "approval_evidence": "Explicit test user approval"}]
         self.candidate["element_registry"]["reference"]["resolved_style"]["linewidth_pt"] = .85
         self.assertTrue(self.check()["valid"])
+        self.candidate["approved_exceptions"][0]["reason"] = "Revised rationale"
+        self.candidate_path.write_text(json.dumps(self.candidate))
+        result = freeze.check_candidate(self.candidate_path, self.specification_path)
+        self.assertIn("Stale or unsupported panel review", json.dumps(result))
         self.candidate["approved_exceptions"][0]["scope"]["panel_ids"] = ["b"]
         self.assert_invalid("scope")
 

@@ -1,5 +1,9 @@
 """Apply the selected Delay test families to the author-matched Trace cohort."""
 
+# Retired before project imports: this recipe fixes the superseded Figure 2 pool.
+if __name__ == "__main__":
+    raise SystemExit("Retired Figure 2 producer. Use scripts.paper.figure_02.population for both layouts.")
+
 from pathlib import Path as _ScopePath
 import sys as _scope_sys
 _scope_root = next(p for p in _ScopePath(__file__).resolve().parents if (p / "pyproject.toml").is_file() and (p / "src/classical_conditioning").is_dir())
@@ -35,6 +39,7 @@ def save(path,data):
 
 
 def prepare():
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     if (OUT/'plan.json').exists():raise FileExistsError('Preserve existing statistical run')
     original=load(SOURCE/'plan.json')
     selected=[r for r in original['cohort'] if r['recording_id'] not in EXCLUDED]
@@ -83,6 +88,7 @@ def prepare():
 
 
 def run_models():
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     plan=load(OUT/'plan.json')
     for ref in plan['inputs']:
         if sha256_file(Path(ref['path']))!=ref['sha256']:raise ValueError('Sealed analysis input changed')

@@ -196,12 +196,50 @@ def _reconciliation_exclusions(outputs, publication, *, historical_gaps, repo, m
     return history
 
 
+def _reading_members(review, publication):
+    """Resolve the active reading set, including files bound by older snapshots."""
+    snapshot = (review.parent / publication['snapshot']).resolve()
+    name = publication.get('snapshot_manifest', 'manifest.json')
+    if snapshot.parent != review.resolve() or Path(name).name != name or name in ('.', '..'):
+        raise ValueError('Invalid reading snapshot location')
+    manifest_path = (snapshot / name).resolve()
+    if manifest_path.parent != snapshot:
+        raise ValueError('Reading manifest outside snapshot')
+    raw = manifest_path.read_bytes()
+    if sha(raw) != publication['manifest_sha256']:
+        raise ValueError('Active reading manifest changed')
+    manifest = json.loads(raw)
+    members = {}
+    reused = manifest.get('retained_readings', [])
+    if len(reused) != publication.get('retained_readings', 0):
+        raise ValueError('Reading reference count changed')
+    for row in manifest['files'] + reused:
+        key = row['path']
+        if not key.startswith('reading/'):
+            continue
+        owner = row.get('snapshot', snapshot.name)
+        directory = (review / owner).resolve()
+        path = (directory / key).resolve()
+        if (directory.parent != review.resolve() or directory.name != owner
+                or not path.is_relative_to(directory / 'reading') or key in members):
+            raise ValueError('Invalid reading member: ' + key)
+        if digest(path) != row['sha256'] or path.stat().st_size != row['bytes']:
+            raise ValueError('Active reading member changed: ' + key)
+        members[key] = dict(row, snapshot=owner)
+    return manifest, members
+
+
 def verify_package(outputs, *, sources=True, historical_gaps=None, source_summary=None):
     """Authenticate the generated browser and its exact declared source identities."""
     outputs=relocated_external_directory(outputs);control=outputs/browser_path(outputs,'review-library/catalogue-publication.json')
     if not control.is_file():
         return [] if source_summary is None else ['Browser publication missing: ' + str(control)]
     publication=json.loads(control.read_text(encoding='utf-8'));issues=[]
+    if publication.get('retained_readings'):
+        try:
+            _reading_members(control.parent, publication)
+        except (OSError, ValueError, KeyError) as error:
+            issues.append(str(error))
     if publication.get('snapshot_manifest'):
         # The previous full manifest remains historical evidence. The active
         # inventory authenticates the files retained by the current publication.
@@ -382,6 +420,8 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
             carry_archived_support(data['inventory'], json.loads(old_model)['inventory'])
         initial_sources=discovery.source_names
         roots={'repo':repo,'outputs':outputs,'archive':archive}
+        previous_manifest, previous = _reading_members(review, prior) if prior.get('manifest_sha256') else ({}, {})
+        reading_keys = {}
         snapshot_files={};reading={};cards=[];markdown=['# Figure and review library','',catalogue['purpose'],'']
         source_identities=[]
         topics, aliases = [], defaultdict(list)
@@ -397,12 +437,15 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
                     if entry.get('sha256') and entry['sha256']!=identity:raise ValueError('Reading source changed: '+str(target))
                     source_identities.append(dict(id=entry['id'],path=str(target),sha256=identity))
                     if entry['storage']=='repo' or target.suffix=='.md':
-                        key='reading/'+('' if entry['storage']=='repo' else entry['storage']+'/')+entry['path'];snapshot_files[key]=raw
+                        key='reading/'+('' if entry['storage']=='repo' else entry['storage']+'/')+entry['path']
+                        snapshot_files[key] = raw
+                        keys = [key]
                         if target.suffix=='.md' and landing==outputs/'START-HERE.html':
-                            # @SNAPSHOT@ is substituted only after the snapshot identity is known.
                             canonical=quote(Path(os.path.relpath(target,(outputs/browser_path(outputs,'review-library/@SNAPSHOT@')/key).parent)).as_posix(),safe='/._-')
                             snapshot_files[key+'.html']=page(entry['title'],f'<h1>{html.escape(entry["title"])}</h1><p><a href="{canonical}">Canonical editable source</a> Â· <a href="{quote(target.name)}">Read-only Markdown snapshot</a></p><pre>{html.escape(raw.decode())}</pre>')
                             key+='.html'
+                            keys.append(key)
+                        reading_keys[key] = keys
                         href=browser_path(outputs,'review-library/@SNAPSHOT@/')+key
                     else:href=Path(os.path.relpath(target,outputs)).as_posix()
                 escaped=quote(href,safe='/._-@');title=html.escape(entry['title']);description=html.escape(entry['description'])
@@ -422,8 +465,60 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
             if not consolidated:
                 cards.append('<section id="'+group['id']+'">'+alias+'<h2>'+group['title']+'</h2>'+''.join(sections)+'</section>')
         numbers=[g['figure'] for g in groups if g.get('figure') is not None]
-        # Pages have no snapshot link cycle: reading URLs use a stable generated
-        # reading index, while immutable manifests bind every published output.
+        # Viewer layout is authenticated by generated_pages, independently of readings.
+        model = packed(data)
+        reading_hashes = {key: sha(raw) for key, raw in sorted(snapshot_files.items())}
+        identity = sha(packed(dict(catalogue=catalogue, versions_sha256=sha(model),
+                                   sources=source_identities, master_landing=consolidated,
+                                   readings=reading_hashes)))[:16]
+        # A legacy snapshot may have included the viewer layout in its name.
+        # Match its actual inventory before assigning a new destination.
+        files = {row['path']: row['sha256'] for row in previous_manifest.get('files', [])}
+        if (files.get('versions.json') == sha(model)
+                and ('ALL-REVIEWS.html' in files) == (not consolidated)
+                and previous_manifest.get('catalogue_sha256') == sha(packed(catalogue))
+                and previous_manifest.get('source_identities') == source_identities
+                and previous_manifest.get('coverage') == data['coverage']
+                and reading_hashes == {key: row['sha256'] for key, row in previous.items()}):
+            identity = Path(prior['snapshot']).name
+        relative = browser_path(outputs,'review-library/') + identity
+        snapshot = outputs / relative
+        if snapshot.exists() and relative != prior.get('snapshot'):
+            # Reverting an edit must restore the original snapshot's link choices.
+            previous = {}
+            historical = json.loads((snapshot / 'manifest.json').read_bytes())
+            for row in historical.get('retained_readings', []):
+                owner = (review / row['snapshot']).resolve()
+                if owner.parent != review.resolve() or owner.name != row['snapshot']:
+                    raise ValueError('Invalid historical reading snapshot')
+                previous[row['path']] = row
+        retained = {}
+        destinations = {}
+        for key, keys in reading_keys.items():
+            # Keep each HTML wrapper together with its Markdown sibling.
+            owner = identity
+            if all(previous.get(k, {}).get('sha256') == reading_hashes[k] for k in keys):
+                owners = {previous[k]['snapshot'] for k in keys}
+                if len(owners) == 1:
+                    owner = owners.pop()
+            if owner != identity:
+                for member in keys:
+                    retained[member] = previous[member]
+                    del snapshot_files[member]
+            old = quote(browser_path(outputs, 'review-library/@SNAPSHOT@/') + key, safe='/._-@')
+            destinations[old] = old.replace('@SNAPSHOT@', owner, 1)
+
+        ordered_links = sorted(destinations, key=len, reverse=True)
+
+        def link_readings(markup):
+            for old in ordered_links:
+                markup = markup.replace(old, destinations[old])
+            return markup
+
+        reading = {n: link_readings(raw) for n, raw in reading.items()}
+        cards = [link_readings(raw) for raw in cards]
+        markdown = [link_readings(raw) for raw in markdown]
+        topics = [(n, destinations.get(href, href), *labels) for n, href, *labels in topics]
         viewer_pages={}
         panel_inputs = Snapshot([Path(__file__).with_name(name) for name in
                                 ('panel_defaults.py', 'legacy_exports.py', 'frozen_navigation.py')])
@@ -432,16 +527,6 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
                  reading_html='<h2>Studies and reading</h2>'+reading.get(n,'').replace('href="','href="../../'),figure_links=numbers,
                  repo=repo,bind=panel_inputs.bind_hashes)
         viewer_pages[outputs/browser_path(outputs,'shared/INDEX.html')]=figure_page(0,data,outputs,figure_links=numbers)
-        model=packed(data)
-        identity=sha(packed(dict(catalogue=catalogue,versions_sha256=sha(model),
-                                sources=source_identities,**({'master_landing':True} if landing!=outputs/'START-HERE.html' else {}),viewers={p.relative_to(outputs).as_posix():sha(raw) for p,raw in viewer_pages.items()})))[:16]
-        relative=browser_path(outputs,'review-library/')+identity;snapshot=outputs/relative
-        # Catalogue metadata is embedded in each viewer. Only its selected artwork
-        # is loaded, with plain relative URLs usable under file://.
-        replace=lambda raw:raw.replace(b'@SNAPSHOT@',identity.encode())
-        viewer_pages={p:replace(raw) for p,raw in viewer_pages.items()}
-        snapshot_files={p:replace(raw) for p,raw in snapshot_files.items()}
-        cards=[x.replace('@SNAPSHOT@',identity) for x in cards];markdown=[x.replace('@SNAPSHOT@',identity) for x in markdown]
         snapshot_files['versions.json']=model
         generated_assets=[]
         for item in discovery.payloads.values():
@@ -461,8 +546,15 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
             snapshot_files['ALL-REVIEWS.html']=page('All retained files','<h1>All retained files and source roles</h1><p><a href="'+quote(Path(os.path.relpath(landing,snapshot)).as_posix(),safe='/')+'">Figure library</a></p><label>Filter files <input id="search"></label><ul>'+''.join(all_links)+'</ul><script>document.querySelector("input").oninput=e=>document.querySelectorAll("[data-search]").forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(e.target.value.toLowerCase()))</script>')
         snapshot_files['catalogue.json']=packed(catalogue)
         snapshot_files['source-guards.json']=packed([r for r in discovery.guards.values() if Path(r['path']).suffix.lower() in {'.svg','.png','.jpg','.jpeg','.gif','.webp','.pdf','.html','.zip'} and Path(r['path']).name not in GENERATED])
-        snapshot_files['manifest.json']=packed(dict(catalogue_sha256=sha(packed(catalogue)),source_identities=source_identities,
-            coverage=data['coverage'],files=[dict(path=p,sha256=sha(raw),bytes=len(raw)) for p,raw in sorted(snapshot_files.items())]))
+        manifest_name = prior.get('snapshot_manifest', 'manifest.json') if relative == prior.get('snapshot') else 'manifest.json'
+        snapshot_files[manifest_name]=packed(dict(catalogue_sha256=sha(packed(catalogue)),source_identities=source_identities,
+            coverage=data['coverage'],files=[dict(path=p,sha256=sha(raw),bytes=len(raw)) for p,raw in sorted(snapshot_files.items())],
+            **({'retained_readings': list(retained.values())} if retained else {})))
+        if relative == prior.get('snapshot') and json.loads(snapshot_files[manifest_name]) == previous_manifest:
+            original = (snapshot / manifest_name).read_bytes()
+            if sha(original) != prior['manifest_sha256']:
+                raise ValueError('Reading manifest advanced')
+            snapshot_files[manifest_name] = original
         if snapshot.exists():
             if any(not (snapshot/p).is_file() or (snapshot/p).read_bytes()!=raw for p,raw in snapshot_files.items()):raise ValueError('Existing reading snapshot differs; preserve its edits')
         else:
@@ -471,7 +563,6 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
             os.replace(stage,snapshot)
         if consolidated:
             home = compact_navigation(outputs, numbers, topics, aliases, panel_inputs.bind_hashes)
-            home = replace(home)
         else:
             navigation=' · '.join('<a href="#'+g['id']+'">'+g['title']+'</a>' for g in groups)
             shared=('<section><h2>Shared inventory and recovery</h2><p><a href="'+relative+
@@ -486,10 +577,14 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
         home=publish_landing(outputs,home,before_pages[landing])
         generated[landing]=home
         publication=dict(html_sha256=sha(home),markdown_sha256=sha(generated[outputs/'REVIEW-LIBRARY.md']),snapshot=relative,
-            manifest_sha256=sha(snapshot_files['manifest.json']),entries=report['entries'],coverage=data['coverage'],
+            manifest_sha256=sha(snapshot_files[manifest_name]),entries=report['entries'],coverage=data['coverage'],
             versions=dict(path=browser_path(outputs,'review-library/versions.json'),sha256=sha(model)),
             source_guards=dict(path=relative+'/source-guards.json',sha256=sha(snapshot_files['source-guards.json'])),payloads=generated_assets,
             generated_pages=[dict(path=Path(os.path.relpath(p,outputs)).as_posix(),sha256=sha(raw)) for p,raw in generated.items()])
+        if manifest_name != 'manifest.json':
+            publication['snapshot_manifest'] = manifest_name
+        if retained:
+            publication['retained_readings'] = len(retained)
         if prior.get('supporting_archive'):
             publication['supporting_archive'] = prior['supporting_archive']
         generated[control]=packed(publication)
@@ -502,20 +597,26 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
                 if target==control or (consolidated and target==landing) or not target.is_file():continue
                 old=target.read_bytes()
                 if old==raw:continue
-                h=sha(old);retained=history/(h+target.suffix);retained.parent.mkdir(exist_ok=True)
-                if retained.exists():
-                    if retained.read_bytes()!=old:raise ValueError('Historical navigation collision')
-                else:retained.write_bytes(old)
+                h=sha(old);backup=history/(h+target.suffix);backup.parent.mkdir(exist_ok=True)
+                if backup.exists():
+                    if backup.read_bytes()!=old:raise ValueError('Historical navigation collision')
+                else:backup.write_bytes(old)
                 if not any(e['sha256']==h and str(target) in e['references'] for e in registry['entries']):
-                    registry['entries'].append(dict(references=[str(target)],sha256=h,archive_root=str(history),relative_path=retained.name,recovery_method='Exact prior generated navigation; no artwork selection'));changed=True
+                    registry['entries'].append(dict(references=[str(target)],sha256=h,archive_root=str(history),relative_path=backup.name,recovery_method='Exact prior generated navigation; no artwork selection'));changed=True
             if changed:generated[locations]=packed(registry)
         prepared=[]
+        unchanged=[]
         for i,(target,raw) in enumerate(generated.items()):
+            if before_pages.get(target) == raw:
+                unchanged.append(dict(path=str(target),sha256=sha(raw),bytes=len(raw)))
+                continue
             target.parent.mkdir(parents=True,exist_ok=True);source=temp/('control-'+str(i));source.write_bytes(raw)
             prepared.append(dict(path=str(target),source=str(source),sha256=sha(raw),bytes=len(raw),expected_sha256=sha(before_pages[target]) if target in before_pages and before_pages[target] is not None else (None if target in before_pages else digest(target) if target.is_file() else None),role='state' if target in {landing,control} else 'control'))
         # Dependencies, viewer pages and evidence precede home/control pointers.
         prepared.sort(key=lambda r:(r['path'] in {str(landing),str(control)},r['path']==str(control)))
-        guards=list(discovery.guards.values())
+        guards=list(discovery.guards.values()) + unchanged
+        guards.extend(dict(path=str(review/row['snapshot']/key),sha256=row['sha256'],bytes=row['bytes'])
+                      for key,row in retained.items())
         guards.extend(dict(path=p,sha256=h,bytes=Path(p).stat().st_size) for p,h in panel_inputs.hashes.items())
         guards.extend(dict(path=str(outputs/r['path']),sha256=r['sha256'],bytes=r['bytes']) for r in generated_assets)
         guards.extend(dict(path=str(snapshot/name),sha256=sha(raw),bytes=len(raw)) for name,raw in snapshot_files.items())
@@ -524,5 +625,6 @@ def build(catalogue, output_root, archive_root, repo, *, check, page):
         if actual!=initial_sources:raise ValueError('Unexpected source files appeared during preparation')
         with ExitStack() as locks:
             for path in sorted(p for p in discovery.guards if p.endswith('state.json')):locks.enter_context(state_lock(Path(path)))
-            publish_controls(dict(lock=str(review/'browser-publication'),controls=prepared,guards=guards,guard_checkpoints='publication-phases'))
+            checkpoints = 'publication-phases' if any(r['role']=='state' for r in prepared) else 'every-control'
+            publish_controls(dict(lock=str(review/'browser-publication'),controls=prepared,guards=guards,guard_checkpoints=checkpoints))
         return publication

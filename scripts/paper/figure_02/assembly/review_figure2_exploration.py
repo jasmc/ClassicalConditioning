@@ -1,5 +1,9 @@
 """Audit and publish the separate Figure 2 presentation through scoped guards."""
 
+# Retired before project imports: this recipe fixes the superseded Figure 2 pool.
+if __name__ == "__main__":
+    raise SystemExit("Retired Figure 2 producer. Use scripts.paper.figure_02.population for both layouts.")
+
 from pathlib import Path as _ScopePath
 import sys as _scope_sys
 _scope_root = next(p for p in _ScopePath(__file__).resolve().parents if (p / "pyproject.toml").is_file() and (p / "src/classical_conditioning").is_dir())
@@ -48,6 +52,7 @@ def inputs_guard():
 
 
 def prepare():
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     ticket = inputs_guard()
     candidate = load(OUT / "candidate.json")
     for key in ["svg", "html", "legend", "render_registry", "numerical_evidence", "generator"]:
@@ -178,6 +183,7 @@ def verify(temporary):
 
 
 def publish(note):
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     ticket = inputs_guard()
     candidate = load(OUT / "review-candidate.json")
     for key in ["svg", "html", "legend", "render_registry", "numerical_evidence", "generator", "artwork_audit", "axis_inventory", "review_generator"]:

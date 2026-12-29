@@ -1,5 +1,13 @@
 # Consolidated scientific and scope decisions
 
+## Figure 2 • Fixed 3 s Trace conditioning, 28 December 2026
+
+The author excluded the partially reinforced training schedule from Figure 2, including both layouts, contrasts and supporting analyses. Eligibility follows the reviewed partial-3s designation linked by experiment, acquisition key and selected protocol. Keep fully reinforced 3 s Trace recordings from the same experiment and every eligible unpaired control. This scope leaves the clock policy and other figures’ roster decisions intact. The catalogue retains the recorded source condition.
+
+For all subsequent Figure 2 work, [the corrected analysis reader](../../scripts/paper/figure_02/population.py) is the default. The partially reinforced acquisitions remain a separate experimental condition. Every revision must recheck the reviewed schedule and full acquisition and protocol identity before selecting trial rows, derived tables, alternative displays or statistical families. The author retired the pooled drafts and queued linked versions for deletion following dependency and viewer verification.
+
+The [review candidate](<../../../Paper Figures/Workspace/Figures/figure-02/assembly/studies/figure-02-full-reinforcement-20261228-v01/README.md>) records the contributor counts and earlier evidence. Its [roster](<../../../Processed Data/paper-behavioral-reanalysis/figure-02-full-reinforcement-20261228-v01/roster.csv>) governs numerical readers. The December 16 presentation and its denominator describe the frozen historical figure. Adoption of the revised assembly and whole-fish adjudication remain open.
+
 ## Figure 3 Delay vigor and swimming time — 27 December 2026
 
 Vigor is the primary measure for Figure 3 Delay. Joaquim considers W a strong potential learner on the strength of the consistent, unusual suppression of vigor in early Test. Increased swimming time during the same cues does not reduce his confidence. Record that increase alongside the vigor response. For Fish 1, Joaquim judges the relative change from the immediate baseline. The absolute vigor level does not diminish his confidence provided the measurements are reliable. He judges suppression sustained across most of training in Fish 1 and gives very little weight to the apparent increase at CS43 because its direction depends on one bout. This judgment leaves the observation in place and sets no general exclusion rule.
@@ -39,6 +47,8 @@ The author requested an individual smooth vigor curve with interpolation across 
 ## Figure 3 Delay expression fractions — 7 December 2026
 
 The author chose two reported fractions. The first is convincing suppression of bout vigor during unreinforced Test trials 1–5 relative to the fish's own Pre and comparable unpaired fish. Test 1 is optional. The second counts the subset with corroborating pre-shock suppression after pairing during training. Distinguish late support from earlier support with a measured interruption. An unobserved interval leaves persistence unresolved. Training-only expression stays visible separately. Report time swimming and complete cue-period immobility alongside the vigor assessment. Apply each rule to both arms, estimate the unpaired flag rate and its uncertainty, and report coverage before deciding what learner language is warranted. This decision specifies the reporting target. Cohort adjudication, biological margin and Gate L method selection remain open.
+
+**29 December clarification for convincing Test vigor evidence.** Joaquim requires comparable Pre cue responses and, alongside the reduction from the fish’s own Pre, a significantly lower response than comparable unpaired fish across early Test trials considered together. No individual trial has to reach significance. Early suppression may persist or fade. The exact start of fading is immaterial. With comparable Pre and strong, repeated early suppression below every available control, Joaquim would count the fish as a lower-confidence potential learner if too few controls leave significance unresolved. The [statistical options](<../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/figure-03-synthesis-2026-12-25.md#testing-early-suppression-with-few-controls>) remain proposals.
 
 ## Valid processed data for current analyses — 6 December 2026
 

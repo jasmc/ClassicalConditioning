@@ -224,7 +224,7 @@ class EfficiencyTests(unittest.TestCase):
             (bundle/'preview.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"><text>Saved plot</text></svg>')
             (bundle/'legend.md').write_text('A matching legend')
             with patch('scripts.reviews.versions.source_files',side_effect=AssertionError('global walk')):
-                result=build_changed(out,archive,repo,[bundle],['figure-01'])
+                result=build_changed(out,archive,repo,[bundle, bundle/'preview.svg'],['figure-01'])
             self.assertEqual(result['added_versions'],1)
             self.assertFalse(result['coverage']['global_scan_performed'])
             self.assertEqual(len(json.loads(mp.read_bytes())['versions']),1)
@@ -236,12 +236,41 @@ class EfficiencyTests(unittest.TestCase):
             self.assertEqual({identity(v) for v in recorded['versions']},{identity(v) for v in full['versions']})
             self.assertFalse(any('incremental-browser' in str(p) for _,p in source_files(out,archive)))
             workbook=bundle/'study.xlsx';workbook.write_bytes(b'workbook bytes')
+            unchanged_home = sha(home.read_bytes())
+            registry = repo/'records/repository-archive/verified-artifact-locations.json'
             self.assertEqual(build_changed(out,archive,repo,[workbook],['figure-01'])['added_versions'],0)
+            self.assertFalse(any(row['sha256'] == unchanged_home for row in json.loads(registry.read_bytes())['entries']))
             updated=json.loads(mp.read_bytes())
             self.assertEqual(updated['versions'],recorded['versions'])
             self.assertEqual(updated['inventory'][-1]['sha256'],sha(workbook.read_bytes()))
             self.assertIn(b'study.xlsx',page.read_bytes())
+            before = {p: p.stat().st_mtime_ns for p in base.rglob('*') if p.is_file()}
             self.assertEqual(build_changed(out,archive,repo,[workbook],['figure-01'])['status'],'unchanged')
+            self.assertEqual(before, {p: p.stat().st_mtime_ns for p in base.rglob('*') if p.is_file()})
+
+    def test_incremental_ledger_keeps_only_new_identities_and_guards_reuse(self):
+        from scripts.reviews.incremental import _extend_ledger, Snapshot
+        old = dict(path='file', sha256=sha(b'a'), bytes=1)
+        new = dict(path='file', sha256=sha(b'b'), bytes=1)
+        original = json.dumps([old]).encode()
+        prior = dict(path='ledger.json', sha256=sha(original))
+        with tempfile.TemporaryDirectory() as d:
+            outputs = Path(d)
+            (outputs/'review-library').mkdir()
+            artifacts = []
+            snapshot = Snapshot([])
+            self.assertEqual(_extend_ledger(outputs, prior, original, [old], artifacts, snapshot), prior)
+            self.assertFalse(artifacts)
+            ref = _extend_ledger(outputs, prior, original, [old, new, new], artifacts, snapshot)
+            ((target, data),) = artifacts
+            self.assertEqual(json.loads(data), [old, new])
+            target.write_bytes(data)
+            self.assertEqual(_extend_ledger(outputs, prior, original, [new], [], snapshot), ref)
+            target.write_bytes(b'edited')
+            with self.assertRaisesRegex(RuntimeError, 'changed'):
+                snapshot.check()
+            with self.assertRaisesRegex(ValueError, 'collision'):
+                _extend_ledger(outputs, prior, original, [new], [], snapshot)
 
 
     def test_compact_packaging_removes_only_identical_font_rules(self):

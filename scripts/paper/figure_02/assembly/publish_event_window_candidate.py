@@ -1,4 +1,8 @@
 """Install immutable numerical or figure bundles and select a verified figure draft."""
+# Retired before project imports: this recipe fixes the superseded Figure 2 pool.
+if __name__ == "__main__":
+    raise SystemExit("Retired Figure 2 producer. Use scripts.paper.figure_02.population for both layouts.")
+
 import argparse
 import json
 from pathlib import Path
@@ -72,6 +76,13 @@ def publish_numerical(source):
 
 
 def publish_figure(source):
+    import pandas as pd
+    from scripts.paper.figure_02.population import require_artwork, require_roster, require_trials
+
+    require_roster(pd.read_csv(source / "roster.csv"))
+    require_trials(pd.read_parquet(source / "primary-fish-trials.parquet"))
+    require_artwork((source / "Figure-2.svg").read_bytes())
+    require_artwork((source / "Legend.md").read_bytes(), extension="legend.md")
     from classical_conditioning.reviews.evidence_graph import check_graph, package_nodes, require_matches
     from scripts.reviews.figure2_evidence import verify_candidate
 

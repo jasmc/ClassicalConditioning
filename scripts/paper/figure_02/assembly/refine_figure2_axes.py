@@ -1,5 +1,9 @@
 """Scoped Figure 2 pair-title centring and author-requested row-two view limits."""
 
+# Retired before project imports: this recipe fixes the superseded Figure 2 pool.
+if __name__ == "__main__":
+    raise SystemExit("Retired Figure 2 producer. Use scripts.paper.figure_02.population for both layouts.")
+
 from pathlib import Path as _ScopePath
 import sys as _scope_sys
 _scope_root = next(p for p in _ScopePath(__file__).resolve().parents if (p / "pyproject.toml").is_file() and (p / "src/classical_conditioning").is_dir())
@@ -71,6 +75,7 @@ def centre_titles(root):
     return evidence
 
 def build():
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     baseline();state=load(STATE);draft=state['draft'];source=Path(draft['working_svg']['path'])
     root=ET.fromstring(source.read_bytes());lookup={n.get('id'):n for n in root.iter() if n.get('id')}
     protected={p:sha(ET.tostring(lookup[p])) for p in ['panel-F','panel-G','panel-H','panel-I']}
@@ -117,6 +122,7 @@ def build():
     save(OUT/'edit-evidence.json',enc(evidence));print(OUT/'figure2-axis-refined.html')
 
 def publish(note):
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     snapshot=baseline();evidence=load(OUT/'edit-evidence.json');frames=load(OUT/'layout-evidence.json');centres=load(OUT/'title-centres.json')
     if frames['status']!='passed' or frames['artifact_sha256']!=evidence['svg']['sha256']:raise ValueError('Passing exact frame evidence required')
     if centres['svg_sha256']!=evidence['svg']['sha256'] or any(abs(r['centre_delta_mm'])>.02 for r in centres['titles']):raise ValueError('Exact pair-title centring evidence required')

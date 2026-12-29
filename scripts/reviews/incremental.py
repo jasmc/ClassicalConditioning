@@ -11,6 +11,29 @@ from classical_conditioning.figure_workspace import Snapshot, sha, publish_state
 from classical_conditioning.external_artifacts import normalized_reference, relocated_external_directory, resolve_artifact
 
 
+def _extend_ledger(outputs, prior, original, additions, artifacts, snapshot):
+    """Keep distinct source versions and the exact prior ledger when nothing advances."""
+    rows = json.loads(original)
+    seen = {json.dumps(row, sort_keys=True) for row in rows}
+    size = len(rows)
+    for row in additions:
+        key = json.dumps(row, sort_keys=True)
+        if key not in seen:
+            rows.append(row)
+            seen.add(key)
+    if len(rows) == size:
+        return prior
+    data = (json.dumps(rows, indent=2) + '\n').encode()
+    target = outputs / browser_path(outputs, 'review-library') / ('incremental-' + sha(data)[:16] + '.json')
+    if target.exists():
+        if target.read_bytes() != data:
+            raise ValueError('Ledger collision')
+        snapshot.bind_hashes({str(target.resolve()): sha(data)})
+    else:
+        artifacts.append((target, data))
+    return dict(path=target.relative_to(outputs).as_posix(), sha256=sha(data))
+
+
 def build_changed(output_root, archive_root, repo, changed, scopes):
     outputs=relocated_external_directory(output_root, for_write=True).resolve()
     archive=relocated_external_directory(archive_root).resolve();repo=Path(repo).resolve()
@@ -28,7 +51,7 @@ def build_changed(output_root, archive_root, repo, changed, scopes):
     snapshot.bind_hashes({str(model_path.resolve()):sha(model_raw)})
     model=json.loads(model_raw)
     known={r['path']:r for r in model['inventory'] if r.get('path')}
-    sources=[]; advanced=set()
+    sources=[]; advanced=set(); seen_paths=set()
     for value in changed:
         p=Path(value).resolve()
         if not p.is_relative_to(outputs) or p.is_relative_to(outputs/browser_path(outputs,'review-library')):
@@ -38,7 +61,8 @@ def build_changed(output_root, archive_root, repo, changed, scopes):
         files=sorted(p.rglob('*')) if p.is_dir() else [p]
         for f in files:
             if f.is_symlink():raise ValueError('Source symlink requires review')
-            if not f.is_file():continue
+            if not f.is_file() or f in seen_paths:continue
+            seen_paths.add(f)
             if str(f) in known:
                 if known[str(f)].get('sha256') != sha(f.read_bytes()):
                     expected=known[str(f)].get('sha256')
@@ -88,7 +112,12 @@ def build_changed(output_root, archive_root, repo, changed, scopes):
             if target.exists():
                 if sha(target.read_bytes())!=sha(payload):raise ValueError('Payload collision')
             else:artifacts.append((target,payload))
-            publication['payloads'].append({'path':target.relative_to(outputs).as_posix(),'sha256':sha(payload),'bytes':len(payload)})
+            payload_path = target.relative_to(outputs).as_posix()
+            existing = next((row for row in publication['payloads'] if row['path'] == payload_path), None)
+            if existing is None:
+                publication['payloads'].append({'path':payload_path,'sha256':sha(payload),'bytes':len(payload)})
+            elif existing['sha256'] != sha(payload) or existing['bytes'] != len(payload):
+                raise ValueError('Published payload identity changed')
         for n in figures:
             target=outputs/f'figures/figure-{n:02}/INDEX.html';old=target.read_text(encoding='utf-8')
             match=re.search(r'(<h2>Studies and reading</h2>.*?)<details><summary>All retained files',old,re.S)
@@ -100,27 +129,29 @@ def build_changed(output_root, archive_root, repo, changed, scopes):
         # Keep exact previous navigation bytes reachable through the existing recovery resolver.
         locations=repo/'records/repository-archive/verified-artifact-locations.json'
         snapshot.include([locations]);registry=json.loads(locations.read_bytes())
+        previous_count = len(registry['entries'])
         history=archive/'repository-history/incremental-browser/navigation-originals';history.mkdir(parents=True,exist_ok=True)
+        generated = {p: raw for p, raw in generated.items() if raw != p.read_bytes()}
         for target,payload in generated.items():
             if target == home and home != outputs / 'START-HERE.html':continue
             old=target.read_bytes();h=sha(old);retained=history/(h+target.suffix)
             if not retained.exists():artifacts.append((retained,old))
             elif sha(retained.read_bytes())!=h:raise ValueError('Recovery collision')
+            else:snapshot.bind_hashes({str(retained.resolve()):h})
             if not any(r['sha256']==h and str(target) in r['references'] for r in registry['entries']):
                 registry['entries'].append({'references':[str(target)],'sha256':h,'archive_root':str(history),
                     'relative_path':retained.name,'recovery_method':'Exact previous incremental navigation'})
-        generated[locations]=(json.dumps(registry,indent=2)+'\n').encode()
+        if len(registry['entries']) != previous_count:
+            generated[locations]=(json.dumps(registry,indent=2)+'\n').encode()
         # Extend, rather than replace, the full source identity ledger.
         guard_ref=prior['source_guards'];guard_path=outputs/guard_ref['path'];guard_raw=guard_path.read_bytes()
         if sha(guard_raw)!=guard_ref['sha256']:raise ValueError('Source ledger changed')
-        guards=json.loads(guard_raw)+list(discovery.guards.values())
-        guard_bytes=(json.dumps(guards,indent=2)+'\n').encode()
-        guard_target=outputs/browser_path(outputs,'review-library')/('incremental-'+sha(guard_bytes)[:16]+'.json')
-        if not guard_target.exists():artifacts.append((guard_target,guard_bytes))
-        publication['source_guards']={'path':guard_target.relative_to(outputs).as_posix(),'sha256':sha(guard_bytes)}
+        publication['source_guards'] = _extend_ledger(
+            outputs, guard_ref, guard_raw, discovery.guards.values(), artifacts, snapshot)
         publication['last_full_snapshot']=prior.get('last_full_snapshot',prior['snapshot'])
         publication['incremental_coverage']=model['incremental_coverage']
-        publication['versions']['sha256']=sha(generated[model_path]);publication['html_sha256']=sha(generated[home])
+        publication['versions']['sha256']=sha(generated.get(model_path, model_raw))
+        if home in generated:publication['html_sha256']=sha(generated[home])
         for row in publication['generated_pages']:
             target=outputs/row['path']
             if target in generated:row['sha256']=sha(generated[target])
@@ -365,27 +396,29 @@ def reconcile_browser(output_root, archive_root, repo, classification, transitio
             f"{len(model['versions'])} source-bound artwork views; {len(model['issues'])} recorded coverage exceptions",home.read_text(encoding='utf8')).encode()
         locations=repo/'records/repository-archive/verified-artifact-locations.json';snapshot.include([locations])
         registry=json.loads(locations.read_bytes());history=archive/'repository-history/incremental-browser/navigation-originals'
+        previous_count = len(registry['entries'])
         if not history.is_dir():raise FileNotFoundError('Existing navigation recovery directory unavailable')
+        generated = {p: raw for p, raw in generated.items() if raw != p.read_bytes()}
         for target in generated:
             if target == home and home != outputs / 'START-HERE.html':continue
             old=target.read_bytes();h=sha(old);retained=history/(h+target.suffix)
             if not retained.exists():artifacts.append((retained,old))
             elif sha(retained.read_bytes())!=h:raise ValueError('Recovery collision')
+            else:snapshot.bind_hashes({str(retained.resolve()):h})
             if not any(r['sha256']==h and str(target) in r['references'] for r in registry['entries']):
                 registry['entries'].append(dict(references=[str(target)],sha256=h,archive_root=str(history),
                                                 relative_path=retained.name,recovery_method='Exact prior reconciled navigation'))
-        generated[locations]=(json.dumps(registry,indent=2)+'\n').encode()
-        ledger=json.loads(ledger_raw)+list(discovery.guards.values())+current
-        ledger_data=(json.dumps(ledger,indent=2)+'\n').encode();ledger_target=outputs/browser_path(outputs,'review-library')/('incremental-'+sha(ledger_data)[:16]+'.json')
-        if not ledger_target.exists():artifacts.append((ledger_target,ledger_data))
-        elif ledger_target.read_bytes()!=ledger_data:raise ValueError('Ledger collision')
+        if len(registry['entries']) != previous_count:
+            generated[locations]=(json.dumps(registry,indent=2)+'\n').encode()
+        publication['source_guards'] = _extend_ledger(
+            outputs, prior['source_guards'], ledger_raw, [*discovery.guards.values(), *current], artifacts, snapshot)
         receipt_data=(json.dumps(receipt,indent=2,ensure_ascii=False)+'\n').encode();receipt_target=outputs/browser_path(outputs,'review-library')/('reconciliation-'+sha(receipt_data)[:16]+'.json')
         if not receipt_target.exists():artifacts.append((receipt_target,receipt_data))
         elif receipt_target.read_bytes()!=receipt_data:raise ValueError('Receipt collision')
-        publication['source_guards']=dict(path=ledger_target.relative_to(outputs).as_posix(),sha256=sha(ledger_data))
         publication['reconciliation']=dict(path=receipt_target.relative_to(outputs).as_posix(),sha256=sha(receipt_data))
         publication['incremental_coverage']=model['incremental_coverage']
-        publication['versions']['sha256']=sha(generated[model_path]);publication['html_sha256']=sha(generated[home])
+        publication['versions']['sha256']=sha(generated.get(model_path, model_raw))
+        if home in generated:publication['html_sha256']=sha(generated[home])
         for row in publication['generated_pages']:
             target=outputs/row['path']
             if target in generated:row['sha256']=sha(generated[target])

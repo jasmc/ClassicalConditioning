@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+from scripts.paper.figure_02.population import require_artwork
 from classical_conditioning.command_provenance import command_sources
 from classical_conditioning.figure_workspace import Snapshot, sha, tag, measured_presentation, publish_state, state_lock
 from classical_conditioning.artifacts import artifact_staging, publish_transaction
@@ -79,6 +80,7 @@ def prepare(directory, geometry_path):
         raise ValueError('Selected figure changed')
     state = json.loads(state_raw); draft = state['draft']
     source = authenticated(draft['working_svg'], snapshot)
+    require_artwork(source)
     legend = authenticated(draft['legend'], snapshot)
     verify_review(source, authenticated(draft['review'], snapshot), legend, 'fig2')
     profile = load_presentation_profile()
@@ -215,6 +217,7 @@ def publish(directory, browser_path, note, check_only=False):
     snapshot.check();sp=Path(edit['source_state']['path']);original=authenticated(edit['source_state'],snapshot);state=json.loads(original);draft=state['draft']
     source=authenticated(draft['working_svg'],snapshot);oldhtml=authenticated(draft['review'],snapshot);legend=authenticated(draft['legend'],snapshot)
     candidate=(directory/'candidate.svg').read_bytes()
+    require_artwork(source)
     if sha(candidate)!=edit['candidate_sha256'] or sha((directory/'review.html').read_bytes())!=edit['review_sha256']:
         raise ValueError('Prepared candidate was changed')
     protection(source,candidate,edit['protection']['changes'])

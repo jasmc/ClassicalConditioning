@@ -2,6 +2,10 @@
 
 No model fitting, new resampling, figure edits, cohort selection or freezing.
 """
+# Retired before project imports: this recipe fixes the superseded Figure 2 pool.
+if __name__ == "__main__":
+    raise SystemExit("Retired Figure 2 producer. Use scripts.paper.figure_02.population for both layouts.")
+
 from pathlib import Path as _CommandPath
 import sys as _command_sys
 _COMMAND_REPOSITORY = next(p for p in _CommandPath(__file__).resolve().parents
@@ -23,6 +27,7 @@ from classical_conditioning.figure_workspace import Snapshot, sha, state_lock
 
 
 def build(manifest_path, output, helper, helper_sha256):
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     manifest_path, output, helper = map(lambda p: Path(p).resolve(), (manifest_path, output, helper))
     if output.is_relative_to(_COMMAND_REPOSITORY) or not output.parent.is_dir() or output.exists():
         raise ValueError('Use a new external output directory with an existing parent')
@@ -176,6 +181,7 @@ def build(manifest_path, output, helper, helper_sha256):
 
 
 def main():
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--manifest', type=Path, required=True)
     parser.add_argument('--output-dir', type=Path, required=True)

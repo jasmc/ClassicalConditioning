@@ -83,5 +83,4 @@ snapshot files are recoverable from the [pilot dependency ZIP](</Volumes/JOAQUIM
 Its embedded manifest records the original relative paths, hashes and filesystem
 metadata. To restore the historical environment, run the [restore tool](</Volumes/JOAQUIM/Analysis + Paper/Maintenance/repository-history/2026-12-02-pilot-dependency-cleanup/restore.py>)
 with the ZIP path and a new destination directory. The [transfer manifest](</Volumes/JOAQUIM/Analysis + Paper/Maintenance/repository-history/2026-12-02-pilot-dependency-cleanup/manifest.json>)
-also records the independent Windows backup. The pilot results, fixtures and
-discovery records remain readable in their original study folder.
+also records the independent Windows backup. The pilot result and both pending patches remain in the study folder. The 28 obsolete test files, including fixtures, discovery records and logs, were retired on 28 December 2026. See the [cleanup record](<../../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-28-workspace-review/retirement.json>).

@@ -13,7 +13,9 @@ import tempfile
 from pathlib import Path
 from scripts.reviews.figure_shelf import browser_path
 
-from classical_conditioning.pc_working_storage import activation, _physical_names
+from classical_conditioning.pc_working_storage import (
+    activation, _physical_names, read_storage_manifest,
+)
 from classical_conditioning.external_artifacts import relocated_external_directory
 from scripts.maintenance.storage_migration import publish_controls
 
@@ -64,7 +66,8 @@ def main():
     manifest_path = args.home / p['manifest']; manifest_raw = manifest_path.read_bytes()
     if sha(manifest_raw) != p['sha256']:
         raise ValueError('PC activation manifest changed')
-    manifest = json.loads(manifest_raw)
+    dependencies = {}
+    manifest = read_storage_manifest(manifest_path, p, dependencies.setdefault)
     paths = [r['relative_path'] for r in manifest['files']]
     outputs = args.source / 'ClassicalConditioning Outputs'
     control = outputs/browser_path(outputs,'review-library/catalogue-publication.json')
@@ -100,8 +103,9 @@ def main():
             rows.append({'path': str(target), 'source': str(source), 'sha256': sha(new),
                          'bytes': len(new), 'expected_sha256': sha(old),
                          'role': 'state' if target == control else 'control'})
-        guards = [{'path': str(path), 'sha256': sha(raw), 'bytes': len(raw)} for path, raw in
-                  [(pointer, pointer_raw), (manifest_path, manifest_raw)]]
+        dependencies[pointer] = sha(pointer_raw)
+        guards = [{'path': str(path), 'sha256': digest, 'bytes': path.stat().st_size}
+                  for path, digest in dependencies.items()]
         guards.extend({'path': str(args.home / row['relative_path']), 'sha256': row['sha256'],
                        'bytes': row['bytes']} for row in manifest['files'])
         publish_controls({'lock': str(outputs/browser_path(outputs,'review-library/browser-publication')),

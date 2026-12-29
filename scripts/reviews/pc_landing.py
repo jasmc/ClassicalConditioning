@@ -18,7 +18,9 @@ from urllib.parse import quote
 
 from classical_conditioning.external_artifacts import relocated_external_directory, resolve_artifact
 from classical_conditioning.figure_workspace import state_lock
-from classical_conditioning.pc_working_storage import OUTPUTS, TECHNICAL, activation, canonical_pc_reference, _physical_names
+from classical_conditioning.pc_working_storage import (
+    OUTPUTS, TECHNICAL, activation, canonical_pc_reference, _physical_names, read_storage_manifest,
+)
 from scripts.maintenance.storage_migration import create_atomic, publish_controls
 from scripts.reviews.panel_defaults import PANELS, panel_defaults
 
@@ -45,10 +47,9 @@ def build(home, source, repo=REPO, *, activation_pointer=None):
         pointer_info = json.loads(pointer_raw)
         figure_roots = _physical_names(pointer_info)
         manifest_path = home / pointer_info['manifest']
-        manifest_raw = manifest_path.read_bytes()
-        bind_pointer = {str(pointer): hashlib.sha256(pointer_raw).hexdigest(),
-                        str(manifest_path): hashlib.sha256(manifest_raw).hexdigest()}
-        manifest = json.loads(manifest_raw)
+        bind_pointer = {str(pointer): hashlib.sha256(pointer_raw).hexdigest()}
+        manifest = read_storage_manifest(manifest_path, pointer_info,
+                                         lambda path, h: bind_pointer.setdefault(str(path), h))
         for row in manifest['files']:
             rel = row['relative_path']
             routes[str(source / rel).replace('\\', '/')] = str(local_copy(rel)).replace('\\', '/')
@@ -240,7 +241,10 @@ def main():
                             'recovery': name, 'published_sha256': hashlib.sha256(new).hexdigest()})
         (backup/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n', encoding='utf-8')
         pointer = args.home / '.pc-working-storage.json'
-        pointer_raw = pointer.read_bytes(); manifest = args.home / json.loads(pointer_raw)['manifest']
+        pointer_raw = pointer.read_bytes()
+        info = json.loads(pointer_raw)
+        dependencies = {pointer: hashlib.sha256(pointer_raw).hexdigest()}
+        read_storage_manifest(args.home / info['manifest'], info, dependencies.setdefault)
         with tempfile.TemporaryDirectory() as temp:
             controls = []
             for i, (target, old, new) in enumerate(originals):
@@ -249,8 +253,9 @@ def main():
                                  'sha256': hashlib.sha256(new).hexdigest(), 'bytes': len(new),
                                  'expected_sha256': hashlib.sha256(old).hexdigest(),
                                  'role': 'state' if target == destination else 'control'})
-            guards = [{'path': str(p), 'sha256': sha(p), 'bytes': p.stat().st_size}
-                      for p in (pointer, manifest, source_catalogue)]
+            dependencies[source_catalogue] = sha(source_catalogue)
+            guards = [{'path': str(p), 'sha256': h, 'bytes': p.stat().st_size}
+                      for p, h in dependencies.items()]
             guards.append({'path': str(freshness_guard[0]), 'sha256': freshness_guard[1],
                            'bytes': freshness_guard[0].stat().st_size})
             publish_controls({'lock': str(args.home/'pc-reader-publication'), 'controls': controls,

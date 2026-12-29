@@ -45659,22 +45659,22 @@
       "bytes": 8928
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure4-3strace-model-draft-20261022/history/07ad48084ef1/figure4-3strace.html": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/history/07ad48084ef1/figure4-3strace.html",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/figure4-3strace.html",
       "sha256": "3bac3205256886b1826c1aee7ce2cc3938bd15dd414093d9e8cd9f3da04b16d1",
       "bytes": 110460
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure4-3strace-model-draft-20261022/history/07ad48084ef1/figure4-3strace.svg": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/history/07ad48084ef1/figure4-3strace.svg",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/figure4-3strace.svg",
       "sha256": "07ad48084ef18abb484ed641c52d63115eb36f9b2119455e9a48a150681c0bd0",
       "bytes": 108092
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure4-3strace-model-draft-20261022/history/07ad48084ef1/legend.md": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/history/07ad48084ef1/legend.md",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/legend.md",
       "sha256": "2f37b90739e72873a2c7664a9d74bf07284d5400830e8a390d76802def3e79c1",
       "bytes": 1726
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/current/reviews/figure4-3strace-model-draft-20261022/history/07ad48084ef1/semantic-registry.json": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/history/07ad48084ef1/semantic-registry.json",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/semantic-registry.json",
       "sha256": "a9851ba23b18581baeb1018c62c58fc5692c84c844cd0f8a7cea059a4841b9c2",
       "bytes": 3133
     },
@@ -52468,66 +52468,6 @@
       "sha256": "5dc68ff269ea46518377689810b107d3bd096fa2823a046fe5300327ff530930",
       "bytes": 6945
     },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/storage-dispositions-2026-10-26/candidates.json": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26/candidates.json",
-      "sha256": "a8032bcf9274a739764802f87126209fb2192faa08e9f9fd387053db3eb8fcb1",
-      "bytes": 28671
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/storage-dispositions-2026-10-26/changes-since-20261024.json": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26/changes-since-20261024.json",
-      "sha256": "fa5d0f65115bcd76aac9297d0cbdbe136d47b39a2679a816a73f4c56c793fbb9",
-      "bytes": 107477
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/storage-dispositions-2026-10-26/duplicate-groups.json": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26/duplicate-groups.json",
-      "sha256": "4eaaaf809770e23ac072c02c0f166f4b55ef3fc11fbf0f7a5652dc6ff83b753d",
-      "bytes": 1605637
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/storage-dispositions-2026-10-26/guide-provenance.json": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26/guide-provenance.json",
-      "sha256": "0b76ed40b7197d2e0dd696529df2d2777371cd9a8ebc0571dfb61b364326adc9",
-      "bytes": 10908
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/storage-dispositions-2026-10-26/inventory.jsonl": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26/inventory.jsonl",
-      "sha256": "cf9147eb8fd85508ca6e21b0a28563ed23e5754076a336f9c04e23381b26111a",
-      "bytes": 4679123
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/storage-dispositions-2026-10-26/navigation-checks.json": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26/navigation-checks.json",
-      "sha256": "fccc8b4cabe8a41ebfffa014dd4167961b6a073cc756da15eed08043a815a2ff",
-      "bytes": 23051
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/storage-dispositions-2026-10-26/protected-before.json": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26/protected-before.json",
-      "sha256": "03a1268cffc5f112030b8b927b7e2b5f3afe33c276a660d68c185f0e2b913662",
-      "bytes": 5140
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/storage-dispositions-2026-10-26/protected-verification.json": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26/protected-verification.json",
-      "sha256": "6afe860652038c65eb2a578a9ac996fde181926a9921acaaa081371755c1c735",
-      "bytes": 5669
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/storage-dispositions-2026-10-26/quarantine-recheck.json": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26/quarantine-recheck.json",
-      "sha256": "f9f14baa0951edd96d533bc3dab8a353263dd39f1885aaef3d27b156137ce947",
-      "bytes": 3313
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/storage-dispositions-2026-10-26/raw-copy-checks.json": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26/raw-copy-checks.json",
-      "sha256": "4214a94e9a5e4809c9dff3d873624a9a497508b4ce56dc3d59a6fd7f49a08d40",
-      "bytes": 1647
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/storage-dispositions-2026-10-26/selected-dependency-rechecks.json": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26/selected-dependency-rechecks.json",
-      "sha256": "05b2a242311119dd934807012dc7ace1066f49f6fb483dbf871bed1dc625be27",
-      "bytes": 3239
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/storage-dispositions-2026-10-26/static-check.json": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26/static-check.json",
-      "sha256": "4480be908699af4a2baff8169734e1d2d94e61cd58533879cfdf9372a69a68a0",
-      "bytes": 531
-    },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/storage-dispositions-2026-10-26/study.html": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/shared/reading-originals/f2b5c7e278db2af9ae78c76a005d6dd2e2e68d1abf036277490ea28126154496/study.html",
       "sha256": "f2b5c7e278db2af9ae78c76a005d6dd2e2e68d1abf036277490ea28126154496",
@@ -52537,21 +52477,6 @@
       "path": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/shared/reading-originals/87a43b306bc4d94f306e2e6d57d0be7aadbabcb62d484cbc2dcf96748024986e/study.md",
       "sha256": "87a43b306bc4d94f306e2e6d57d0be7aadbabcb62d484cbc2dcf96748024986e",
       "bytes": 17830
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/storage-dispositions-2026-10-26/summary.json": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26/summary.json",
-      "sha256": "ebabf9bfe90b03e76cc1eba1425246b2e3ea1304e434159c8cbd8535bcc57685",
-      "bytes": 133660
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/storage-dispositions-2026-10-26/audit-code/build-report.py": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26/audit-code/build-report.py",
-      "sha256": "b590e2b8ea22be9d14afb74de4f1cfc8bc6947109b076ba75255d4e5db7b2d18",
-      "bytes": 27031
-    },
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/storage-dispositions-2026-10-26/audit-code/scan.py": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26/audit-code/scan.py",
-      "sha256": "58ba176af4442ccb11807f7434e711069f1babcd3e3fbe1a57923c3e6c5c67c1",
-      "bytes": 4751
     },
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/shared/README.md": {
       "path": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/shared/reading-originals/5ea52a33325dd81d268a2a2e82a72f16179a724181623be8078d9a402a603400/README.md",
@@ -70339,7 +70264,7 @@
       "bytes": 5325
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/figure1_heatmap_20261007/history/2026-03-24_1_Preprocessing_IndividualFishPlotting_ProtocolPlotting_Discarding.py": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history/2026-03-24_1_Preprocessing_IndividualFishPlotting_ProtocolPlotting_Discarding.py",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history/2026-02-14_1_Preprocessing_IndividualFishPlotting_ProtocolPlotting_Discarding.py",
       "sha256": "7f6b27d82da0568b3cb911e83178c24729a9bf82b979a954b3631ba2f54281fd",
       "bytes": 78746
     },
@@ -70349,12 +70274,12 @@
       "bytes": 100317
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/figure1_heatmap_20261007/history/2026-03-24_analysis_utils.py": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history/2026-03-24_analysis_utils.py",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history/2026-02-14_analysis_utils.py",
       "sha256": "1a3c9ee59b302dd754c5c1d3467408c2526db6e88cf61805bedb5013864b9342",
       "bytes": 46517
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-cleanup/2026-10-10/payload/reviews/figure1_heatmap_20261007/history/2026-03-24_general_configuration.py": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history/2026-03-24_general_configuration.py",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history/2026-02-14_general_configuration.py",
       "sha256": "bf2a1f4e6294aa4dda88d386a7279191f4ccfc89545a4652422bc16ac1a77983",
       "bytes": 5325
     },
@@ -98584,7 +98509,7 @@
       "bytes": 5325
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/figure1_heatmap_20261007/history/2026-03-24_1_Preprocessing_IndividualFishPlotting_ProtocolPlotting_Discarding.py": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history/2026-03-24_1_Preprocessing_IndividualFishPlotting_ProtocolPlotting_Discarding.py",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history/2026-02-14_1_Preprocessing_IndividualFishPlotting_ProtocolPlotting_Discarding.py",
       "sha256": "7f6b27d82da0568b3cb911e83178c24729a9bf82b979a954b3631ba2f54281fd",
       "bytes": 78746
     },
@@ -98594,12 +98519,12 @@
       "bytes": 100317
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/figure1_heatmap_20261007/history/2026-03-24_analysis_utils.py": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history/2026-03-24_analysis_utils.py",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history/2026-02-14_analysis_utils.py",
       "sha256": "1a3c9ee59b302dd754c5c1d3467408c2526db6e88cf61805bedb5013864b9342",
       "bytes": 46517
     },
     "/Volumes/JOAQUIM/ClassicalConditioning-Mac-20261009/ClassicalConditioning/reviews/figure1_heatmap_20261007/history/2026-03-24_general_configuration.py": {
-      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history/2026-03-24_general_configuration.py",
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/panel-e/versions/figure1_heatmap_20261007/history/2026-02-14_general_configuration.py",
       "sha256": "bf2a1f4e6294aa4dda88d386a7279191f4ccfc89545a4652422bc16ac1a77983",
       "bytes": 5325
     },
@@ -115312,6 +115237,16 @@
       "path": "F:/Analysis + Paper/Processed Data/paper-behavioral-reanalysis/mk801-direct-D-second-lane-20261206-v1/cases/20240610_04/project/Processed data/20240610_04/tracking.parquet",
       "bytes": 2095762604,
       "sha256": "3c35d1e54747edf8567640eac5acc8f16d049bd01badd92856008d5793f606db"
+    },
+    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/audit-camera-gaps-and-bin-mapping-20261006/same_frame_vigor.parquet": {
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/audit-vigor-explicit-nans-repeat-20261006/same_frame_vigor.parquet",
+      "sha256": "66fa0c3f044cf8a66088f5d2329f470ee02ae483738027692f9de1bf957deca7",
+      "bytes": 29158559
+    },
+    "F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-01/assembly/versions/legacy-collection/audit-camera-gaps-and-bin-mapping-20261006/same_frame_vigor.parquet": {
+      "path": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/figures/figure-01/assembly/versions/legacy-collection/audit-vigor-explicit-nans-repeat-20261006/same_frame_vigor.parquet",
+      "sha256": "66fa0c3f044cf8a66088f5d2329f470ee02ae483738027692f9de1bf957deca7",
+      "bytes": 29158559
     }
   },
   "external_directory_moves": {
@@ -115969,8 +115904,6 @@
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/scripts-audit-2026-10-24/audit-code": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/scripts-audit-2026-10-24/audit-code",
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/ssd-audit-2026-10-24": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/ssd-audit-2026-10-24",
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/ssd-audit-2026-10-24/audit-code": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/ssd-audit-2026-10-24/audit-code",
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/storage-dispositions-2026-10-26": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26",
-    "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/repository/storage-dispositions-2026-10-26/audit-code": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies/repository/storage-dispositions-2026-10-26/audit-code",
     "/Volumes/JOAQUIM/ClassicalConditioning Outputs/studies/shared": "/Volumes/JOAQUIM/ClassicalConditioning Outputs/shared/studies",
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/2026-10-17-retired-styling/payload": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-history/retired-source/2026-10-17-retired-styling/payload",
     "/Volumes/JOAQUIM/ClassicalConditioning-Archive/2026-10-17-retired-styling/payload/.agents/skills/paper-figures": "/Volumes/JOAQUIM/ClassicalConditioning-Archive/repository-history/retired-source/2026-10-17-retired-styling/payload/.agents/skills/paper-figures",

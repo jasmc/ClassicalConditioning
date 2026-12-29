@@ -685,6 +685,18 @@ def scope_label(value):
     return 'Shared work and references'
 
 
+def unavailable_inventory_item(row):
+    """Show an explicitly recorded gap without offering a broken download."""
+    gap = row['inventory_gap']
+    if (gap['decision'] not in {'KEEP', 'HOLD'} or not re.fullmatch('[0-9a-f]{64}', gap['sha256'])
+            or row.get('sha256', gap['sha256']) != gap['sha256'] or row.get('reader_repair')
+            or row.get('archive_member') or row.get('archive_path')):
+        raise ValueError('Conflicting or incomplete inventory gap')
+    return ('<li><strong>Unavailable</strong> · ' + html.escape(row['relative_path'])
+            + ' <small>' + html.escape(row['role']) + ' · ' + gap['decision']
+            + ' · SHA-256 ' + gap['sha256'] + '</small></li>')
+
+
 def inventory_target(row, *, repo=None, bind=None):
     """Resolve the declared reading copy without changing the historical identity."""
     if row.get('archive_path'):
@@ -759,6 +771,9 @@ def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=(),
         p=Path(row['path'])
         if number and f'figure-{number:02}' not in p.parts:continue
         if not number and not {'shared','Shared Studies'}.intersection(p.parts):continue
+        if 'inventory_gap' in row:
+            inventory.append(unavailable_inventory_item(row))
+            continue
         if row.get('archive_member'):
             archive_groups.setdefault(row['archive_path'],[]).append(row)
             continue
@@ -808,15 +823,16 @@ def figure_page(number, catalogue, outputs, *, reading_html='', figure_links=(),
             enrollment = activation()
             if enrollment is not None:
                 from scripts.reviews.pc_browser_repair import repair
-                from classical_conditioning.pc_working_storage import _physical_names
+                from classical_conditioning.pc_working_storage import _physical_names, read_storage_manifest
                 pointer = PC_HOME / '.pc-working-storage.json'
                 pointer_raw = pointer.read_bytes()
                 manifest = PC_HOME / json.loads(pointer_raw)['manifest']
-                manifest_raw = manifest.read_bytes()
+                bindings = {str(pointer.resolve()): hashlib.sha256(pointer_raw).hexdigest()}
+                index = read_storage_manifest(manifest, json.loads(pointer_raw),
+                                              lambda p, h: bindings.setdefault(str(p.resolve()), h))
                 if bind is not None:
-                    bind({str(pointer.resolve()): hashlib.sha256(pointer_raw).hexdigest(),
-                          str(manifest.resolve()): hashlib.sha256(manifest_raw).hexdigest()})
-                raw = repair(raw, [row['relative_path'] for row in json.loads(manifest_raw)['files']],
+                    bind(bindings)
+                raw = repair(raw, [row['relative_path'] for row in index['files']],
                              _physical_names(json.loads(pointer_raw)))
                 from scripts.reviews.figure_shelf import guide
                 raw = guide(outputs, number, raw, bind)

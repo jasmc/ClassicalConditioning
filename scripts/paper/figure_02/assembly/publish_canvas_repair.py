@@ -13,6 +13,7 @@ import argparse
 import json
 from pathlib import Path
 
+from scripts.paper.figure_02.population import require_artwork
 from classical_conditioning.command_provenance import command_sources
 from classical_conditioning.external_artifacts import relocated_external_path
 from classical_conditioning.figure_workspace import Snapshot, publish_state, sha
@@ -50,6 +51,7 @@ def preflight(directory, browser_report, note):
     source = authenticated(draft['working_svg'], snapshot)
     old_review = authenticated(draft['review'], snapshot)
     legend = authenticated(draft['legend'], snapshot)
+    require_artwork(source)
     verify_review(source, old_review, legend, 'fig2')
     for ref in state.get('scientific_selection', {}).get('records', []):
         authenticated(ref, snapshot)

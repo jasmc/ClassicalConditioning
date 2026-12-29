@@ -4,6 +4,10 @@ No acquisition processing, model fitting, resampling, or inferential calculation
 Build an independent draft and publish it through the Figure 2 state guard.
 """
 
+# Retired before project imports: this recipe fixes the superseded Figure 2 pool.
+if __name__ == "__main__":
+    raise SystemExit("Retired Figure 2 producer. Use scripts.paper.figure_02.population for both layouts.")
+
 from pathlib import Path as _ScopePath
 import sys as _scope_sys
 _scope_root = next(p for p in _ScopePath(__file__).resolve().parents if (p / "pyproject.toml").is_file() and (p / "src/classical_conditioning").is_dir())
@@ -79,6 +83,7 @@ def counts(values):
 
 
 def build():
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     ticket = baseline()
     profile = load_presentation_profile("nature-main")
     policy, policy_hash = load_policy()
@@ -432,6 +437,7 @@ def build():
 
 
 def publish(note):
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     ticket = baseline()
     b = Snapshot([])
     b.hashes = load(OUT / "build-ticket.json")

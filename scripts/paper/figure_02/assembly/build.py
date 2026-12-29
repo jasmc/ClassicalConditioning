@@ -4,6 +4,10 @@ This command composes supplied panels only; it never calculates scientific data.
 """
 from __future__ import annotations
 
+# Retired before project imports: this recipe fixes the superseded Figure 2 pool.
+if __name__ == "__main__":
+    raise SystemExit("Retired Figure 2 producer. Use scripts.paper.figure_02.population for both layouts.")
+
 from pathlib import Path as _CommandPath
 import sys as _command_sys
 _COMMAND_REPOSITORY = next(p for p in _CommandPath(__file__).resolve().parents
@@ -132,6 +136,7 @@ def validate(layout: dict, base: Path) -> None:
 
 
 def main() -> None:
+    raise RuntimeError("Retired pooled Figure 2 input. Use scripts.paper.figure_02.population.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--layout", type=Path, default=LAYOUT)
     parser.add_argument("--inventory", action="store_true", help="Repeat the repository, figure assets and raw project inventory")

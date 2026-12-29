@@ -24,8 +24,8 @@ keep a short pointer to the full external discussion.
 ## Saving a shared study
 
 - **Find the owner first.** From either checkout, use the [paper topic guide](../paper/review.md) and search existing study titles and questions, including alternate names. Follow the [routing table](structure.md#routing-generated-outputs). A quick explanation can stay in chat. Record a distinct comparison in its [existing log](analysis-and-paper.md#markdown-comparison-log).
-- **Reuse the subject.** Reread the editable source and check for other writers. Add only new points. Keep findings, interpretation, limits and open questions distinct, with precise source links. For another thesis discussion point, update `thesis-discussion/study.md` once. Preserve manual notes. Skip unchanged material.
-- **Create a topic only for a requested, lasting study spanning scopes with no existing home.** Use `Shared Studies/studies/<topic>/study.md` with a stable descriptive name. Keep required inputs, assets and revisions together. Create HTML only on request or when the reader requires it. Avoid per-chat and per-date copies. The shared root README points to the guide. Keep loose reports out of that root.
+- **Reuse the subject.** Reread the editable source and check for other writers. Add only new points. Keep findings, interpretation, limits and open questions distinct, with precise source links. For thesis material, distinguish a new observation from a writing prompt using [one record per subject](analysis-and-paper.md#one-record-per-subject). Preserve manual notes. Skip unchanged material.
+- **Create a topic only for a requested, lasting study spanning scopes with no existing home.** Use `Shared Studies/studies/<topic>/study.md` with a stable descriptive name. Keep required inputs, assets and revisions together. Create HTML only on request or when the reader requires it. Avoid per-chat and per-date copies. The [Workspace guide](<../../../Paper Figures/Workspace/README.md>) links to the topic index. Add page-cited writing questions only to [Manuscript notes](../../../Manuscript/docs/notes.md#discussion-sources). Keep loose reports out of that root.
 - **Route other work separately.** Use a figure or panel’s own study folder for a local question. Use `Shared Studies/cross-figure-reviews/<version>/` for layouts spanning figures, Processed Data for numerical outputs and Maintenance Records for cleanup logs. Link to evidence in place. Keep approved decisions with their scope in the existing decision record.
 - **Check the result.** Before writing, run the [location check](analysis-and-paper.md#locate-the-workspace) with `shared-study` or `cross-figure` as appropriate. Reopen the saved file, verify links and assets, register the reviewed source hash and reading route, and record the [receipt](../../.agents/skills/chat-artifact-review/SKILL.md). Add a topic link only when missing. Review old copies with the author before retiring them.
 
@@ -70,11 +70,13 @@ Within a topic, keep an editable explanatory source (normally `study.md`), an HT
 retained revisions. Add conversation files or exported notes only when needed.
 Preserve existing reader contracts and relative assets when a reading artifact is required. Edit each canonical study manuscript in its owning workspace on F:.
 
-The existing [review library](../paper/figures/review-library.md) remains the
-entry point. Its compact catalogue locates exact sources and reading artifacts;
-it does not choose an analysis or replace scoped presentation state. Its
-generated `review-library/<identity>/reading/` files are dated convenience
-snapshots, not canonical manuscripts to edit.
+Open [START-HERE](../../../START-HERE.html) to browse. For editing, follow the
+[topic guide](../paper/review.md) to the source. The [Review Library](../paper/figures/review-library.md)
+supplies version IDs, reading copies, previews and verification records to the
+browser. Only the publisher updates its generated files and the secondary
+Markdown index. Prefer links to maintained sources for current work. Preserve
+exact snapshots and their paths where needed for a reader, notebook, rollback
+or author hold. The catalogue cannot select artwork or approve a result.
 
 The [project study skill](../../.agents/skills/analysis-review-guide/SKILL.md) owns teaching, comparison, notebook and revision behavior. This policy owns storage. Use a notebook when it serves the requested guide and preserve the notebook contract on revisions.
 

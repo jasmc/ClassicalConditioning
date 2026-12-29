@@ -33,7 +33,10 @@ def axis_style(profile):
 
 
 def prepare(directory):
+    from scripts.paper.shared.collection import check_figure2_sources
+
     profile=load_presentation_profile();state,snapshot,figures=resolve()
+    check_figure2_sources(figures)
     ticket=directory/'starting-ticket.json'
     if ticket.exists():
         old=Snapshot([*command_sources(__file__), *([])]);old.hashes=json.loads(ticket.read_text());old.check()
@@ -311,6 +314,10 @@ def publish(directory,note):
     methods=ROOT/'docs/paper/figures/shared/figure-specific-methods.md';snapshot.hashes.update(Snapshot([*command_sources(__file__), *([methods])]).hashes)
     for n in (1,2):
         base=f'figure-{n:02}';sp=ROOT/f'docs/paper/figures/figure-{n:02}/current-state.json';oldstate=sp.read_bytes();state=json.loads(oldstate);draft=state['draft'];source=authenticate(draft['working_svg'],snapshot)
+        if n == 2:
+            from scripts.paper.figure_02.population import require_artwork
+
+            require_artwork(source)
         ref=draft['semantic_registry'];registry=json.loads(authenticate(ref,snapshot))if'path'in ref else copy.deepcopy(ref)
         cp=directory/f'{base}-layout.svg';candidate=cp.read_bytes();mapping=json.loads((directory/f'{base}-presentation-map.json').read_text())
         if mapping['profile_inputs']!=profile.inputs:raise ValueError('Changed Nature profile inputs')

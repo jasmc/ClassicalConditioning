@@ -1,0 +1,664 @@
+"""Exploratory comparison on a fixed Delay roster. Run as a module from Analysis."""
+from datetime import datetime, timezone
+from itertools import combinations
+from pathlib import Path
+import hashlib
+import io
+import json
+import os
+import secrets
+import subprocess
+import sys
+
+import numpy as np
+import pandas as pd
+from PIL import Image
+from scipy import special, stats
+from scripts.paper.figure_03.delay_test_comparison import blinded_pre, KEYS, ALPHA
+from classical_conditioning.analysis.cs_us_windows import event_windows, grid_edges
+
+root = Path("F:/Analysis + Paper/Analysis")
+db = root.parent / 'Processed Data/paper-behavioral-reanalysis'
+RUN = 'test-vigor-three-methods-20261228-v01'
+dest = db / RUN
+study = Path('F:/Analysis + Paper/Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/test-vigor-three-methods-20261228-v01')
+METHODS = ['Direct', 'Rolling median', 'Random walk']
+CATS = ['Very convincing', 'Additional potential', 'No convincing evidence', 'Unclassified']
+positions = [*range(5,15), *range(65,70)]
+src = db/'delay-dynamics-20261224-v01'
+o, q = src/'observations', src/'precision'
+
+
+def sha(f):
+    with open(f,'rb') as s:
+        return hashlib.file_digest(s,'sha256').hexdigest()
+
+
+def get(f):
+    return json.loads(Path(f).read_bytes())
+
+
+def git(*args):
+    return subprocess.check_output(['git','-c','core.fsmonitor=false',*args],text=True).strip()
+
+
+def pct(y):
+    return np.expm1(y)*100
+
+
+def load_and_verify():
+    assert sha(o/'manifest.json')=='653f539aaa3ff375ab2ded1b875263259585f6df6f81a6f29f233a95e277b27f'
+    assert sha(q/'manifest.json')=='e1efed695eacc81eb2826b6a5f32fc212a3cfe343a9d0255c12aea936f63f412'
+    om=get(o/'manifest.json');qm=get(q/'manifest.json')
+    def checkfile(d,n):
+     path=d/n
+     assert sha(path)==(om if d==o else qm)['files'][n],n
+     return path
+    for d,man in [(o,om),(q,qm)]:
+     assert man['stage']==d.name and man['revision']==src.name and man['elapsed_s']>0
+     checkfile(d,'check.json')
+    assert qm['bindings'][str(o/'manifest.json')]==sha(o/'manifest.json')
+    provpath=db/'delay-cs-us-event-window-shard-20261207-v1/input-provenance.json'
+    prov=get(provpath)
+    snap=db/'delay-pooled-observations-20261205-v1/snapshots'/prov['snapshot']/'manifest.json'
+    roster=Path(next(k for k in om['bindings'] if k.endswith('roster.csv')))
+    led=db/'cs-us-event-windows-20261207-v1/window-outcomes.parquet'
+    for k in (provpath,snap,roster,led):assert sha(k)==om['bindings'][str(k)]
+    assert sha(snap)==prov['manifest_sha256'] and get(snap)['policy_sha256']==prov['policy_sha256']
+    inv=pd.read_csv(checkfile(o,'inventory.csv'),dtype={'day':str}).set_index('fish',verify_integrity=True)
+    inv=inv.loc[inv.primary].copy()
+    bench=pd.read_csv(roster).query("assay=='Delay'").set_index('fish_id',verify_integrity=True)
+    assert set(inv.index)==set(bench.index) and inv.condition.eq(bench.group.reindex(inv.index)).all()
+    assert inv.protocol_sha256.eq(bench.protocol_sha256.reindex(inv.index)).all()
+    assert inv.policy_sha256.eq(prov['policy_sha256']).all() and inv.current_rule_eligible.all()
+    assert inv.condition.value_counts().to_dict()==get(o/'check.json')['primary']
+    def readpart(d,name):
+     tab=pd.read_parquet(checkfile(d,name),filters=[('trial','in',positions),('fish','in',inv.index.tolist())])
+     return tab.sort_values(['fish','trial']).set_index(['fish','trial'],verify_integrity=True)
+    t=readpart(o,'scheduled.parquet')
+    r=readpart(q,'trial-precision.parquet')
+    assert len(t)==len(inv)*15 and t.index.equals(r.index)
+    g=t.reset_index()
+    wins=[event_windows(a.cue_ms,a.cue_ms+a.endpoint_relative_ms,100) for a in g.itertuples()]
+    clean=~g.shock_overlap_100ms
+    for idx,side in enumerate(['baseline','response']):
+     expected=np.array([np.diff(grid_edges(epoch,v[idx]))[0] if pd.notna(epoch) else np.ceil((v[idx][1]-v[idx][0])*.7) for epoch,v in zip(g.capture_epoch_ms,wins)])
+     valid=g[side+'_valid_nodes_100ms']
+     move=g[side+'_moving_nodes_100ms']
+     clean=clean & (valid>=.9*expected) & (move>0)
+     g[side+'_moving_fraction']=move/valid
+     g[side+'_log_median']=g[side+'_vigor_log_median_100ms']
+    g['vigor']=(g.response_log_median-g.baseline_log_median).where(clean)
+    np.testing.assert_allclose(g.vigor,g.raw,equal_nan=True)
+    np.testing.assert_allclose(r.observed,t.raw,equal_nan=True)
+    assert set(t.segment)=={'Pre','Early Test'} and not t.shock_overlap_100ms.any()
+    from classical_conditioning.pc_working_storage import canonical_pc_reference
+    qcpath=lambda i:canonical_pc_reference(Path(inv.at[i,'receipt']))
+    paths=[o/'manifest.json',q/'manifest.json',o/'inventory.csv',o/'scheduled.parquet',q/'trial-precision.parquet',q/'check.json',o/'check.json',provpath,snap,roster,led]
+    assert get(q/'check.json')['bootstrap']==5000
+    assert prov['snapshot']==get(o/'check.json')['snapshot']
+    for d,nm in [(o,'extract.py'),(q,'support.py')]:
+     path=checkfile(d,'sources/'+nm)
+     assert sha('scripts/paper/figure_03/delay_dynamics/'+nm)==sha(path)
+     paths.append(path)
+    assert inv.status.eq('passed and analyzed').all()
+    assert inv.day.eq(inv.index.str[:8]).all()
+    ledger=pd.read_parquet(led,filters=[('acquisition_cs','in',positions),('fish_id','in',inv.index.tolist()),('figure3','=',True),('margin_ms','=',100)]).set_index(['fish_id','acquisition_cs'],verify_integrity=True).sort_index()
+    assert len(ledger)==len(inv)*15
+    for i in inv.index:
+     path=qcpath(i)
+     assert path.is_relative_to(db)
+     assert sha(path)==inv.at[i,'receipt_sha256']
+     qc=get(path)
+     if qc.get('status')!='verified':
+        ee=next(row for row in qc['evidence_rows'] if row['recording_id']==i)
+        assert ee['state']=='verified saved figure inputs'
+        for key in ['case_receipt','source_receipt','figure_inputs_manifest']:
+           p0=canonical_pc_reference(Path(ee[key]))
+           assert sha(p0)==ee[key+'_sha256']
+           paths.append(p0)
+     paths.append(path)
+     for src0,h in prov['trial_sources'][i].items():
+        path=canonical_pc_reference(Path(src0))
+        assert path.is_relative_to(db)
+        assert sha(path)==h
+        paths.append(path)
+     np.testing.assert_allclose(ledger.loc[i,'response_minus_baseline_log_median'],t.loc[i,'log_difference_100ms'],equal_nan=True)
+     sample=checkfile(o,'samples/'+i+'.npz')
+     paths.append(sample)
+     with np.load(sample) as sam:
+        vv=sam['logs'];b=sam['bout']
+        for j in positions:
+            _,__,lo,hi,u,w=sam['off'][j-5]
+            if hi>lo and w>u:
+                contrast=np.median(vv[u:w])-np.median(vv[lo:hi])
+                np.testing.assert_allclose(contrast,t.at[(i,j),'log_difference_100ms'],atol=1.e-10)
+                if np.isfinite(t.at[(i,j),'raw']):np.testing.assert_allclose(contrast,t.at[(i,j),'raw'])
+            else:assert pd.isna(t.at[(i,j),'raw'])
+    print('verified all',len(set(paths)))
+    assert inv.current_rule_signal_checks_complete.all()
+    sources=['scripts/paper/figure_03/delay_dynamics/support.py','scripts/paper/figure_03/delay_dynamics/extract.py','scripts/paper/figure_03/delay_interpolated_vigor.py','scripts/paper/figure_03/delay_test_comparison.py','src/classical_conditioning/analysis/cs_us_windows.py','src/classical_conditioning/pc_working_storage.py','src/classical_conditioning/figures/theme.py','src/classical_conditioning/figures/presentation_profiles.py','scripts/paper/shared/frozen_style.py','configs/paper-figures/figure-elements.json','configs/paper-figures/nature-main.json','uv.lock']
+    inputs={k:sha(k) for k in sources if Path(k).is_file()}
+    for name in (sources[2],sources[4],'uv.lock'):assert sha(name)==om['bindings'][str(root/name)]
+    stfile='src/classical_conditioning/pc_working_storage.py'
+    assert inputs[stfile]=='0af19443a9b235023429d42a9e9f51d7e7b5492804891822035652757c5df125'
+    assert inputs[sources[3]]=='e925585c5f5daab06a9161493a9f41fc6479765fb678324abde14ccbc7ffa58b'
+    assert all(path.resolve().is_relative_to(root.parent.resolve()) for path in paths)
+    assert all(qcpath(i)==db/Path(inv.at[i,'receipt']).relative_to(Path('F:/Digested Data')/db.name) for i in inv.index)
+    assert not git('status','--short','--',*[i for i in inputs if i!=stfile])
+    assert ALPHA == 0.1
+    valid=g.assign(vigor=g.vigor.where(np.isfinite(r.se.to_numpy())))
+    mad=blinded_pre(valid).set_index('fish').pre_mad
+    assert inv.groupby('stratum')[KEYS].nunique(dropna=False).max().max()==1
+    assert inv.groupby(KEYS,dropna=False).stratum.nunique().max()==1
+    return inv, t, r, mad, paths, inputs
+
+
+def walk(y, se, step=.20, size=96):
+    """Gaussian local level on natural log ratios, marginalizing extra scatter."""
+    x = np.arange(1, 6)
+    cov = 1.0 + step**2 * np.minimum.outer(x,x)
+    ok = np.flatnonzero(np.isfinite(y))
+    assert np.array_equal(ok,np.flatnonzero(np.isfinite(se)))
+    cross = cov[:,ok]
+    nodes, weights = special.roots_legendre(size)
+    tau = (nodes + 1)*.25  # 0..10 half-normal prior SDs
+    block = cross[ok] + np.eye(len(ok))*(se[ok]**2+tau[:,None]**2)[:,None,:]
+    coef = np.linalg.solve(block, np.broadcast_to(cross.T,(size,len(ok),5)))
+    mu = (coef*y[ok][None,:,None]).sum(1)
+    var = np.diag(cov) - (coef*cross.T).sum(1)
+    assert np.all(var>0)
+    z = np.linalg.solve(block, np.broadcast_to(y[ok], (size,len(ok)))[...,None])
+    ll = np.linalg.slogdet(block)[1]+(y[ok]*z[...,0]).sum(1)
+    w = special.softmax(np.log(weights)-.5*((tau/.05)**2+ll))
+    assert w[-1]<1e-10
+    center = w@mu
+    sd = np.sqrt(w@(var+(mu-center)**2))
+    bounds = []
+    for p in [.025,.975]:
+        lo,hi = (mu-9*np.sqrt(var)).min(0), (mu+9*np.sqrt(var)).max(0)
+        for _ in range(42):
+            mid = (lo+hi)/2
+            mask = w@special.ndtr((mid-mu)/np.sqrt(var))<p
+            lo,hi = np.where(mask,mid,lo),np.where(mask,hi,mid)
+        bounds.append((lo+hi)/2)
+    return np.array([center,sd,*bounds])
+
+
+def med_summary(values, errors, norm):
+    """One shared late-Pre reference per fish, repeated on every Test position."""
+    draws = np.median(values + norm*errors, axis=1)
+    return np.array([np.median(values), draws.std(ddof=1), *np.quantile(draws,[.025,.975])])
+
+
+def estimates(t,r,seed=2801,bits=14):
+    norm = special.ndtri(stats.qmc.Sobol(10,seed=seed).random_base2(bits))
+    out = {}
+    for fish,obs in t.groupby(level='fish'):
+        rt = r.loc[fish]
+        y = obs.raw.to_numpy().copy()
+        e = rt.se.to_numpy().copy()
+        bad = ~(np.isfinite(y)&np.isfinite(e))
+        y[bad] = e[bad] = np.nan
+        a = np.flatnonzero(np.isfinite(y[5:10]))
+        x, se = y[-5:],e[-5:]
+        b = np.flatnonzero(np.isfinite(x))
+        obj = dict(npre=len(a),ntest=len(b),early=bool((b<3).any()))
+        out[fish] = obj
+        if len(a)<3 or len(b)<2 or not obj['early']:
+            continue
+        pre = med_summary(y[5+a],e[5+a],norm[:,a])
+        delete = np.array([np.median(np.delete(y[5+a],i)) for i in range(len(a))])
+        jack = delete.std()*np.sqrt(len(a)-1)
+        obj.update(pre=pre[0],pre_err=max(jack,pre[1]),pre_measure=pre[1],pre_delete=jack)
+        direct = np.array([x,se,rt.low.to_numpy()[-5:],rt.high.to_numpy()[-5:]])
+        obj['Direct'] = direct
+        for radius,name in [(2,'Rolling median'),(1,'Median 3')]:
+            roll = direct.copy()
+            for j in b:
+                window = b[np.abs(b-j)<=radius]
+                if len(window)>=3:
+                    roll[:,j] = med_summary(x[window],se[window],norm[:,5+window])
+            obj[name]=roll
+        obj['Random walk'] = walk(x,se)
+        if seed==2801:
+            np.testing.assert_allclose(obj['Random walk'],walk(x,se,size=160),atol=2e-7)
+        obj['Less smoothing'] = walk(x,se,.30)
+        obj['More smoothing'] = walk(x,se,.10)
+    return out
+
+
+def episode(item, method, margin, discount=1.):
+    """Search the same scheduled positions in a focal fish and every reference."""
+    point, err = item[method][:2]
+    raw = item['pre'] - item['Direct'][0]
+    adjusted = item['pre'] - point - discount*np.hypot(item['pre_err'],err)
+    observed = np.flatnonzero((raw>=margin)&(raw>0))
+    keep = observed[adjusted[observed]>0]
+    best, winner, longest = 0., (), 0
+    for k in range(2,len(keep)+1):
+        for span in combinations(keep,k):
+            # One missing or contrary position is allowed inside an episode.
+            if span[0]>2 or span[-1]-span[0]+1-k>1:
+                continue
+            score = k * min(adjusted[list(span)])
+            longest = max(longest,k)
+            if score>best:
+                best,winner = score,span
+    return dict(score=best, supported=longest, repeated=len(observed)>=2,
+                winner='|'.join(str(j+1) for j in winner))
+
+
+def decide(item,n,days,ep,tail,minimum,required=5):
+    if item['npre']<3 or item['ntest']<minimum or not item['early']:
+        return CATS[3], 'limited observations'
+    if n<required or days<3 or ep is None:
+        return CATS[3], 'limited reference'
+    if ep['score']>0:
+        if tail<=.10 and ep['supported']>=3:
+            return CATS[0], 'strong'
+        if tail<=.20:
+            return CATS[1], 'potential'
+        return CATS[2], 'common score'
+    if ep['repeated']:
+        return CATS[3], 'unresolved repetition'
+    return CATS[2], 'no repeated drop'
+
+
+def screen(inv,est,mad,scenario,methods=METHODS,minimum=3,required=5,
+           discount=1.,match_count=False):
+    rows = []
+    good = pd.Series({k:'pre' in v and v['ntest']>=minimum for k,v in est.items()})
+    for (group,day),fold in inv.groupby(['stratum','day']):
+        outside = inv.stratum.eq(group)&inv.day.ne(day)
+        pool = mad.loc[inv.index[outside]].dropna()
+        margin = pool.median() if len(pool) else np.nan
+        refs = inv.index[outside&good&inv.condition.eq('Control')]
+        for method in methods:
+            compare = {i:episode(est[i],method,margin,discount) for i in refs}
+            for i in fold.index:
+                u = est[i]
+                use = [j for j in refs if not match_count or est[j]['ntest']==u['ntest']]
+                ndays = inv.loc[use,'day'].nunique()
+                ep = episode(u,method,margin,discount) if good[i] and np.isfinite(margin) else None
+                scores = [compare[j]['score'] for j in use]
+                tail = (1+sum(v>=ep['score'] for v in scores))/(1+len(use)) if ep else np.nan
+                state,why = decide(u,len(use),ndays,ep,tail,minimum,required)
+                rows.append(dict(scenario=scenario,fish=i,group=inv.at[i,'condition'],
+                    series=inv.at[i,'series'],day=day,method=method,category=state,reason=why,
+                    pre_n=u['npre'],test_n=u['ntest'],early=u['early'],n_ref=len(use),
+                    days=ndays,refs='|'.join(use),reference_scores=json.dumps(scores),
+                    margin=margin,margin_sources='|'.join(pool.index),rank=tail,
+                    resolution=1/(1+len(use)),**(ep or {})))
+    return pd.DataFrame(rows)
+
+
+def summarize(table):
+    rows=[]
+    for (sc,grp,m),v in table.groupby(['scenario','group','method'],sort=False):
+        counts = v.category.value_counts().reindex(CATS,fill_value=0)
+        assert counts.sum()==len(v)==v.fish.nunique()
+        rows.append(dict(scenario=sc,group=grp,method=m,total=len(v),
+             assessed=len(v)-counts.iloc[-1],**counts.to_dict(),
+             **{k:int(v.reason.eq(k).sum()) for k in
+                ['limited observations','limited reference','unresolved repetition']}))
+    return pd.DataFrame(rows)
+
+
+def style_review(paths):
+    from scripts.paper.shared.frozen_style import reference, Snapshot
+    styles={s:reference(s,Snapshot([])) for s in ['3','2:G']}
+    assert styles['3']['svg']['sha256']=='54724bb22d884bef06d62e7d99c3acf7a9dff6f265276c886b51eaac935e09e5'
+    assert styles['2:G']['svg']['sha256']=='5a5839c5d51116cd647ffb5c84a51cfe745380ee02781b1326f660cfc164702a'
+    from scripts.paper.shared.frozen_style import _styles,_measure
+    ref_styles={scope:{k:sorted(v) for k,v in _styles(_measure(Path(ref['svg']['path']).read_bytes())).items()} for scope,ref in styles.items()}
+    for ref in styles.values():paths.extend(Path(ref[k]['path']) for k in ('legend','svg','freeze'))
+    from classical_conditioning.figures.presentation_profiles import load_presentation_profile
+    from classical_conditioning.figures.theme import apply_theme
+    import matplotlib as mpl
+    style=load_presentation_profile('nature-main')
+    theme=apply_theme(profile=style)
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    mpl.rcParams['savefig.bbox']=None
+    mpl.rcParams['figure.constrained_layout.use']=False
+    return styles,ref_styles
+
+
+def review_order(A,B):
+    a,b = [x.pivot(index='fish',columns='method',values='category') for x in (A,B)]
+    mismatch = a.index[a.nunique(axis=1)>1].tolist()
+    # Mask all disagreements first. The reserve mixes changes of coverage,
+    # further disagreements and other candidates without identifying flags.
+    more = a.index[(b.nunique(axis=1)>1)|a.ne(b).any(axis=1)|
+                   a.isin(CATS[:2]).any(axis=1)|b.isin(CATS[:2]).any(axis=1)]
+    reserve = sorted(set(more)-set(mismatch))
+    rng = secrets.SystemRandom()
+    rng.shuffle(mismatch)
+    rng.shuffle(reserve)
+    return {f'{i:02}':k for i,k in enumerate(mismatch+reserve,1)},len(mismatch)
+
+
+def plot_data(case,i,est,t,r,refrow):
+    item = est[i]
+    rr = refrow.refs.split('|')
+    # Align to own late Pre before aggregating. This display does not contribute to scores.
+    bypos = np.stack([est[j]['Direct'][0]-est[j]['pre']+item['pre'] for j in rr])
+    qs = []
+    for z in bypos.T:
+        val = z[np.isfinite(z)]
+        qs.append([len(val),*(np.quantile(val,[.25,.5,.75]) if len(val)>=3 else [np.nan]*3)])
+    vals = pd.DataFrame(dict(case=case,position=positions,
+        y=t.loc[i].raw.to_numpy(),low=r.loc[i].low.to_numpy(),high=r.loc[i].high.to_numpy(),
+        se=r.loc[i].se.to_numpy(),pre=item['pre'],pre_err=item['pre_err']))
+    for k,data in zip(['n','q1','median','q3'],np.array(qs).T):
+        vals['ctrl_'+k] = np.r_[np.full(10,np.nan),data]
+    for name in METHODS[1:]:
+        for label,z in zip(['center','err','low','high'],item[name]):
+            vals[name+'_'+label] = np.r_[np.full(10,np.nan),z]
+    return vals
+
+
+def limits(df):
+    cols = ['y','low','high','ctrl_q1','ctrl_q3']
+    for name in METHODS[1:]:
+        cols.extend([name+'_low',name+'_high'])
+    arr = df[cols].values
+    return min(np.log(.49),np.nanmin(arr)-.065),max(np.log(1.53),np.nanmax(arr)+.065)
+
+
+def card(case,z,ylim,curves):
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    green,ink,muted,blue = '#087D47','#162631','#485967','#285D96'
+    orange,purple = '#BA5A11','#75519D'
+    fig = plt.figure(figsize=(184/25.4,91/25.4),dpi=210,facecolor='white')
+    def text(x,y,label,sz=7.4,color=ink,weight='normal'):
+        fig.text(x,y,label,fontsize=sz,color=color,weight=weight,ha='left',va='center',family='Arial')
+    text(.033,.938,'Fish '+case,11,ink,'bold')
+    text(.18,.938,'Test vigor' if curves else 'Vigor during the cue',9,ink,'bold')
+    text(.66,.938,'Change from immediate baseline',7.4,muted)
+    parts = [(m,z.iloc[10:],.089+j*.306,.278) for j,m in enumerate(METHODS)] if curves else [
+             ('Pre',z.iloc[:10],.09,.525),('Test',z.iloc[10:],.661,.313)]
+    ticks = np.array([-80,-70,-60,-50,-40,-20,0,25,50,100,150,200,300,400])
+    ticks = ticks[(np.log1p(ticks/100)>ylim[0])&(np.log1p(ticks/100)<ylim[1])]
+    for j,(label,df,x0,width) in enumerate(parts):
+        ax = fig.add_axes([x0,.244,width,.535])
+        ax.set_facecolor('#F5F7F9' if label=='Pre' else '#F4FAF7')
+        ax.set_xlim(.43,len(df)+.57)
+        ax.set_ylim(*ylim)
+        xx=np.arange(1,len(df)+1)
+        txtcolor = [ink,orange,purple][j] if curves else ink
+        ax.set_title(label,fontsize=8.5,loc='left',color=txtcolor,pad=4,fontweight='bold')
+        ax.set_xticks(xx,labels=df.position.astype(str).to_list() if label=='Pre' else xx)
+        ax.set_yticks(np.log1p(ticks/100),labels=[f'{k:+}%' if k else '0%' for k in ticks])
+        ax.tick_params(labelsize=7.2,colors=muted,length=2,pad=3,width=.55,labelleft=j==0,
+                       left=j==0,top=False,right=False,direction='out')
+        ax.grid(axis='y',color='#DBE3E4',linewidth=.4)
+        for loc,spine in ax.spines.items():
+            spine.set_visible(loc=='bottom' or (loc=='left' and j==0))
+            spine.set_color('#809195')
+            spine.set_linewidth(.5)
+        ax.axhline(0,color='#899AA2',lw=.65,zorder=1)
+        if label=='Pre':
+            ax.axvspan(5.5,10.57,color='#E5EBF1',lw=0)
+        if label=='Test':
+            ax.fill_between(xx,df.ctrl_q1.to_numpy(),df.ctrl_q3.to_numpy(),
+                            color='#CADCF0',lw=0,alpha=.72)
+            ax.plot(xx,df.ctrl_median,color=blue,lw=1.05,marker='.',ms=3,zorder=2)
+        ax.hlines(df.pre.iloc[0],5.5 if label=='Pre' else .43,len(df)+.57,
+                  colors=ink,lw=.9,ls=(0,(3,2)),zorder=3)
+        fit = curves and j>0
+        if fit:
+            ax.fill_between(xx,df[label+'_low'].to_numpy(),df[label+'_high'].to_numpy(),
+                            color=txtcolor,alpha=.19,lw=0)
+            ax.plot(xx,df[label+'_center'],color=txtcolor,lw=1.35,zorder=3)
+        c = '#60796D' if fit else green
+        for x,a in zip(xx,df.itertuples()):
+            if not np.isfinite(a.y):
+                ax.plot(x,.043,transform=ax.get_xaxis_transform(),marker='x',ms=4,mew=.85,color=muted)
+                continue
+            ok = np.isfinite(a.se)
+            if ok:
+                ax.vlines(x,a.low,a.high,color=c,lw=.8,zorder=4)
+                ax.hlines([a.low,a.high],x-.072,x+.072,color=c,lw=.73,zorder=4)
+            ax.plot(x,a.y,'o',ms=3.7 if fit else 4.65,mfc=c if ok else 'white',
+                    mec='white' if ok else c,mew=.55 if ok else .95,zorder=5)
+    keys = [Line2D([],[],marker='o',ms=4,color=green,lw=0,label='Observed'),
+            Line2D([],[],ls='--',color=ink,lw=.9,label='Late Pre median')]
+    if not curves:
+        keys += [Line2D([],[],color=blue,lw=1,label='Control median'),
+                 Patch(fc='#CADCF0',ec='none',label='Middle 50% of controls')]
+    else:
+        keys += [Patch(fc='#E5CDB8',label='Median range'),Patch(fc='#D9CDE5',label='Walk range')]
+    fig.legend(handles=keys,loc='center',bbox_to_anchor=(.528,.121),ncol=4,frameon=False,
+               fontsize=7.1,labelcolor=ink,handlelength=1.5,columnspacing=1.4,handletextpad=.45)
+    text(.037,.045,('Bars show 95% bout resampling ranges. Shading shows 95% ranges for each estimate.'
+         if curves else 'Bars show 95% bout resampling ranges. Open dots lack an error estimate. × marks unavailable vigor.'),7,muted)
+    buf=io.BytesIO()
+    fig.savefig(buf,format='png',dpi=210,metadata={'Title':'Masked Test vigor, fish '+case})
+    plt.close(fig)
+    with Image.open(io.BytesIO(buf.getvalue())) as im:
+        im.verify()
+    return buf.getvalue()
+
+
+def checks_and_outputs(inv,t,r,est,mad):
+    a=screen(inv,est,mad,'A')
+    b=screen(inv,est,mad,'B',minimum=2)
+    extra=[
+        screen(inv,est,mad,'At least 9 controls',required=9),
+        screen(inv,est,mad,'Same count of usable Test trials',match_count=True),
+        screen(inv,est,mad,'No error discount',discount=0.),
+        screen(inv,est,mad,'Alternate smoothing',['Median 3','More smoothing','Less smoothing']),
+    ]
+    # More conservative opportunity check. Reuse the same gate, change only the references.
+    narrow=a.copy()
+    narrow['scenario']='Same usable Test positions'
+    masks={i:np.isfinite(u['Direct'][0]) for i,u in est.items() if 'pre' in u}
+    for j,row in narrow.iterrows():
+        if row.reason=='limited observations':
+            continue
+        i=row.fish
+        pairs=[(k,v) for k,v in zip(row.refs.split('|'),json.loads(row.reference_scores))
+               if np.array_equal(masks[k],masks[i])]
+        days=inv.loc[[k for k,_ in pairs],'day'].nunique()
+        rank=(1+sum(v>=row.score for _,v in pairs))/(1+len(pairs))
+        state,why=decide(est[i],len(pairs),days,row,rank,3)
+        narrow.loc[j,['category','reason','rank','n_ref','days','refs','reference_scores','resolution']]=[
+            state,why,rank,len(pairs),days,'|'.join(k for k,_ in pairs),
+            json.dumps([v for _,v in pairs]),1/(1+len(pairs))]
+    extra.append(narrow)
+    dominant=a.copy()
+    dominant['scenario']='Strongest episode requires three'
+    switch=dominant.category.eq(CATS[0])&dominant.winner.str.count(r'\|').eq(1)
+    dominant.loc[switch,['category','reason']]=[CATS[1],'potential']
+    extra.append(dominant)
+    repeat=estimates(t,r,seed=2802,bits=15)
+    for init,n in [(a,3),(b,2)]:
+        check=screen(inv,repeat,mad,'Repeat perturbations',minimum=n)
+        print('repeat changes',int((check.category!=init.category).sum()))
+        extra.append(check.assign(scenario='Repeat '+('A' if n==3 else 'B')))
+        for x in init.itertuples():
+            allowed=inv.index[(inv.stratum==inv.at[x.fish,'stratum'])&(inv.day!=x.day)
+                &(inv.condition=='Control')]
+            expected={k for k in allowed if 'pre' in est[k] and est[k]['ntest']>=n}
+            assert expected==set(filter(None,x.refs.split('|')))
+            if np.isfinite(x.score):
+                assert x.rank==(1+np.count_nonzero(np.array(json.loads(x.reference_scores))>=x.score))/(1+x.n_ref)
+    full=pd.concat([a,b,*extra],ignore_index=True)
+    bygroup=summarize(full)
+    trans=[]
+    for group in inv.condition.unique():
+        pivots=[s[s.group==group].pivot(index='fish',columns='method',values='category') for s in [a,b]]
+        for k,m in zip(['A','B'],pivots):
+            for m1,m2 in combinations(METHODS,2):
+                valid=(m[m1]!=CATS[3])&(m[m2]!=CATS[3])
+                y1=m[m1].isin(CATS[:2])
+                y2=m[m2].isin(CATS[:2])
+                trans.append(dict(group=group,scenario=k,first=m1,second=m2,assessed_both=valid.sum(),
+                    both=(valid&y1&y2).sum(),first_only=(valid&y1&~y2).sum(),
+                    second_only=(valid&~y1&y2).sum(),neither=(valid&~y1&~y2).sum(),
+                    tier_change=(valid&y1&y2&m[m1].ne(m[m2])).sum(),
+                    unresolved_first_only=(m[m1].eq(CATS[3])&m[m2].ne(CATS[3])).sum(),
+                    unresolved_second_only=(m[m2].eq(CATS[3])&m[m1].ne(CATS[3])).sum(),
+                    both_unresolved=(m[m1].eq(CATS[3])&m[m2].eq(CATS[3])).sum()))
+    changes=[]
+    for (group,method),v in a.groupby(['group','method']):
+        w=b.loc[v.index]
+        assert v.fish.equals(w.fish)
+        ok1=v.reason!='limited observations'
+        ok2=w.reason!='limited observations'
+        assert (ok1<=ok2).all()
+        changes.append(dict(group=group,method=method,eligible_A=ok1.sum(),eligible_B=ok2.sum(),
+             changed_common=(ok1&v.category.ne(w.category)).sum(),
+             added=(~ok1&ok2).sum(),added_candidates=(~ok1&ok2&w.category.isin(CATS[:2])).sum()))
+    support=[]
+    for (sc,group,ser),v in full.loc[full.method.eq('Direct')].groupby(['scenario','group','series']):
+        yes=v[~v.reason.isin(['limited observations','limited reference'])]
+        support.append(dict(scenario=sc,group=group,series=ser,total=len(v),
+             sufficient=len(yes),strong_tier_possible=((yes.n_ref>=9)&(yes.test_n>=3)).sum(),
+             refs_min=yes.n_ref.min(),refs_max=yes.n_ref.max(),days_min=yes.days.min(),days_max=yes.days.max()))
+    gaps=[]
+    for group,idx in inv.groupby('condition').groups.items():
+        sub=t.loc[t.index.get_level_values(0).isin(idx)&(t.index.get_level_values(1)>=65)]
+        stop=sub.baseline_moving_nodes_100ms.gt(0)&sub.response_moving_nodes_100ms.eq(0)
+        valid=sub.raw.notna()&r.loc[sub.index].se.notna()
+        stopped=set(sub.index[stop].get_level_values('fish'))
+        gaps.append(dict(group=group,test_slots=len(sub),usable=valid.sum(),
+            no_baseline_motion=sub.baseline_moving_nodes_100ms.eq(0).sum(),stops=stop.sum(),
+            finite_without_error=(sub.raw.notna()&~valid).sum(),fish_with_stop=len(stopped),
+            too_sparse_A=sum('pre' not in est[i] or est[i]['ntest']<3 for i in stopped)))
+    return a,b,dict(decisions=full,summary=bygroup,pairwise=pd.DataFrame(trans),
+                    coverage=pd.DataFrame(support),broader=pd.DataFrame(changes),missingness=pd.DataFrame(gaps))
+
+
+def encode_review(n,cards):
+    return ("""<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test vigor · Masked review</title>
+<style>body{font:17px/1.5 Arial,sans-serif;color:#162631;background:#f4f7f8;margin:0 auto;max-width:980px;padding:1.2em}
+h1{font-size:1.5rem;margin:0}img{width:100%;display:block}
+article{background:white;border:1px solid #dfe6e9;border-radius:10px;margin:20px auto;overflow:hidden}
+summary{padding:10px 24px;color:#285d96;cursor:pointer}a{color:#285d96;padding:5px}
+details{border-top:1px solid #ddd}header{font-weight:bold}@media print{article{break-inside:avoid}}</style>
+<h1>Test vigor · Masked review</h1>
+<p>Read Pre and Test first. The dashed line marks this fish’s median across usable Pre cues 10–14.
+The blue line shows the typical change in comparable controls from other days, shifted to start at this fish’s late Pre level.
+Blue shading spans their middle half at each cue. It describes individual observations, not the rarity of the whole episode.</p>
+<p>The vertical scale shows percent change on a log ratio axis. Bars span the middle 95% of whole-bout resamples.
+Open dots lack an error estimate. Crosses mark unavailable vigor. Only filled dots can count as repetitions.
+The additional curves use the same observations. Their shaded ranges describe measurement uncertainty for the rolling median
+and estimated trend uncertainty for the walk. Neither gives the probability of learning.</p>
+<nav>""" + ' '.join(f'<a href="#c{x}">{x}</a>' for x in list(cards)[:n])+'</nav>'+
+        ''.join(f'<article id="c{x}"><img alt="Fish {x}, Pre and Test" src="fish-{x}.png">'
+                f'<details><summary>Compare the three views</summary><img loading="lazy" alt="Fish {x}, three methods" '
+                f'src="views-{x}.png"></details></article>' for x in list(cards)[:n])+'</html>').encode('utf-8')
+
+
+RULE = """Exploratory screen. No adopted individual labels or tests of prevalence.
+Primary Delay roster from delay-dynamics-20261224-v01. Each fish counts once per method.
+Use only scheduled Pre CS 5–14 and Test CS 65–69. No last-US filter, Training or later Test.
+Cue response is median natural log vigor during movement minus its immediate baseline counterpart.
+Use the 100 ms project windows with at least 90% valid tracking and positive motion in both windows.
+Use only finite whole-bout SEs for scores. Other measurable points stay visible. A stop has undefined vigor.
+A needs at least 3/5 usable late Pre and 3/5 Test. B needs 3/5 and 2/5. Both need at least one usable Test 1–3.
+The Pre reference is the median of late Pre CS 10–14, with error the larger of measurement perturbation SD and delete-one jackknife SE.
+Apply each method to the same usable Test trials. Direct uses the observed log contrast and resampled SE.
+Rolling median uses ±2 scheduled positions clipped at the endpoints. Use the observation itself with fewer than three usable positions.
+Pre and median measurement SDs use 16384 Sobol normal perturbations of the log ratios using independent trial errors. Rerun with 32768 and another scramble.
+Random walk uses a separate trajectory per fish on log ratios. Working initial SD 1 about zero, step SD 0.20 per trial, additional scatter half-normal scale .05.
+These are log-scale approximations to the illustrative percentage-point settings. Integrate extra scatter out and use posterior mean and SD.
+No pull toward another fish's trajectory. Only observed positions can supply support. Plot bars are whole-bout percentiles.
+Median bands propagate measurement error, walk bands are pointwise posterior quantiles. They are conditional ranges, with no established coverage for learning.
+For a held-out day, set the observed-change floor to the median within-fish Pre MAD from other days in the same experiment, dose and schedule
+using both groups blinded, each with at least six usable Pre. Apply that floor to the focal fish and all references.
+Count a position only if the observed reduction from own late Pre is positive and reaches that floor and the method reduction less one combined SE is positive.
+Use quadrature of the shared Pre error and the Test estimate error at each position. This is a ranking penalty, not a simultaneous confidence bound.
+Among all sets of two or more such reductions with one in Test 1–3 and at most one intervening gap or reversal, score the largest k times the weakest discounted drop.
+Repeat that complete search among each eligible control in the same stratum outside the focal day. At least five controls on at least three days required.
+Rank=(1+number of controls scoring at least as high)/(1+number of controls). Positive score and rank <=.20 give potential.
+Very convincing requires rank <=.10 and a supported episode of >=3. The best scoring subset can be shorter. Check requiring its length >=3 separately.
+Limited data, limited controls, and repeated raw drops without a supported episode are unclassified. Otherwise no convincing evidence if below the candidate criteria.
+Assessable here means a resolved category. Eligibility, rank resolution and reasons for uncertainty are tabulated separately.
+Ranks are descriptive. Neither biological cutoffs nor independent validation. Habitual activity and baseline swimming duration are not explicitly matched.
+Training, movement evidence and overall learning status are outside scope. A control flag is a warning, not a known ground truth error.
+Extra scenarios vary one requirement at a time. Same-positions matching also requires identical usable Test positions. Extra median uses radius one.
+More smoothing uses .10 step SD and less smoothing .30. Strongest-episode check changes only upper tier membership.
+Pairs and group tables are aggregates. Review order random within primary disagreements then reserve. Source group, method decisions and identity mapping withheld from review.
+"""
+
+
+def main():
+    started = datetime.now(timezone.utc).isoformat()
+    assert __debug__ and Path.cwd()==root and root.resolve()==root
+    for target in [dest,study]:
+        assert target.parent.resolve(strict=True)==target.parent and not target.exists()
+    import scipy
+    import matplotlib
+    inv,t,r,mad,paths,inputs=load_and_verify()
+    styles,ref_styles=style_review(paths)
+    prog=Path(__file__).resolve()
+    test=root/'tests/test_figure3_test_vigor_methods.py'
+    inputs.update({str(f.relative_to(root)):sha(f) for f in [prog,test]})
+    head=git('rev-parse','HEAD')
+    pathhash={str(f):sha(f) for f in set(paths)}
+    est=estimates(t,r)
+    a,b,tables=checks_and_outputs(inv,t,r,est,mad)
+    codes,n=review_order(a,b)
+    # Private numerical records never appear in the blind reader.
+    tables['trial-inputs']=t[['raw','segment','baseline_moving_nodes_100ms','response_moving_nodes_100ms',
+        'baseline_valid_nodes_100ms','response_valid_nodes_100ms']].join(r[['low','high','se','valid']]).reset_index()
+    tables['roster']=inv[['condition','series','day','stratum',*KEYS]].join(mad).reset_index()
+    tables['estimates']=pd.DataFrame([dict(fish=i,position=j+1,method=m,center=v[0,j],err=v[1,j],
+             low=v[2,j],high=v[3,j],**{k:u[k] for k in ['pre','pre_err','pre_delete','pre_measure']})
+             for i,u in est.items() for m,v in u.items() if isinstance(v,np.ndarray) for j in range(5)])
+    def js(v):
+        return json.dumps(v,ensure_ascii=False,allow_nan=False,indent=1).encode('utf-8')
+    data={'private-key.json':js(dict(order=codes,primary=n)),
+          'rule.txt':RULE.encode('utf-8'),'producer.py':prog.read_bytes(),
+          'checks.py':test.read_bytes()}
+    refs=a[a.method.eq('Direct')].set_index('fish')
+    cards={c:plot_data(c,i,est,t,r,refs.loc[i]) for c,i in list(codes.items())[:n]}
+    tables['review-values']=pd.concat(cards.values(),ignore_index=True)
+    ylim=limits(tables['review-values'])
+    figs={'index.html':encode_review(n,codes)}
+    for c,z in cards.items():
+        for flag,stem in [(False,'fish'),(True,'views')]:
+            figs[f'{stem}-{c}.png']=card(c,z,ylim,flag)
+    for name,v in tables.items():
+        data[name+'.csv']=v.to_csv(index=False).encode('utf-8')
+    agg=tables['summary']
+    print(agg.loc[agg.scenario.eq('A')].to_string(index=False))
+    print('Primary mismatches',n)
+    assert all(sha(p)==h for p,h in {**pathhash,**inputs}.items())
+    assert head==git('rev-parse','HEAD')
+    for raw in figs.values():
+        assert not any(i.encode() in raw for i in inv.index)
+    rec=dict(revision=RUN,started_utc=started,chat=os.environ.get('CODEX_THREAD_ID'),
+        command=sys.orig_argv,head=head,source_sha256=inputs,input_sha256=pathhash,
+        versions=dict(python=sys.version.split()[0],pandas=pd.__version__,numpy=np.__version__,
+                      scipy=scipy.__version__,matplotlib=matplotlib.__version__),
+        method=RULE,review_size=n,axis_log=ylim,style_refs=styles,reference_measurements=ref_styles,
+        style='Nature main presentation profile. Frozen Figure 3 and 2:G references inspected. Masked study PNG, no assembly change. Neutral green for every case, annotated study titles, blue controls, orange rolling median and purple local level.',
+        checks='Reconstructed trial log medians from bound motion samples, verified scheduled windows, upstream roster, QC, lineage, precision bindings, reference sets, rank arithmetic and second quadrature size. Perturbation repeats recorded separately.',
+        preflight='In-memory design and measurement checks and A/B screen before publication. No cutoff adjusted from those results.')
+    js(rec)
+    for target,files in [(dest,data),(study,figs)]:
+        target.mkdir()
+        for name,raw in files.items():
+            with (target/name).open('xb') as f:
+                f.write(raw)
+            assert (target/name).read_bytes()==raw
+    rec['files']={str(path):sha(path) for target in [dest,study] for path in target.iterdir()}
+    rec['completed_utc']=datetime.now(timezone.utc).isoformat()
+    rec['status']='complete'
+    with (dest/'manifest.json').open('xb') as f:
+        f.write(js(rec))
+    assert get(dest/'manifest.json')==json.loads(js(rec))
+    print('Completed and verified',len(rec['files']),sha(dest/'manifest.json'))
+
+
+if __name__=='__main__':
+    main()
