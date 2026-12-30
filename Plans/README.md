@@ -10,7 +10,7 @@ This folder contains future work, this navigation page and the [implementation i
 | [03 Figure 2 — learning onset](03_FIGURE_2_LEARNING_ONSET.md) | Implement and validate Figure 2 acquisition/onset analysis |
 | [3.1 Figure 2 — alternative analyses](03.1_FIGURE_2_ALTERNATIVE_ANALYSES.md) | Population model comparison, common comparison contract and shared execution checklist |
 | [3.2 Figure 2 — A–C and G–I panel methods](03.2_FIGURE_2_PANEL_METHODS.md) | Saved recipes and implementation checks for Figure 2 panel variants |
-| [Figure 3 learning notes](../docs/paper/figures/figure-03/learning-notes.md) | Individual expression, method comparisons, validation and Gate L |
+| [Figure 3 learner pipeline](../docs/paper/figures/figure-03/learner-pipeline.md) · [Learning notes](../docs/paper/figures/figure-03/learning-notes.md) | Individual expression, method comparisons, validation and Gate L |
 | [05 Figure 4 — CR profiles](05_FIGURE_4_CR_PROFILES.md) | Build Figure 4 conditioned-response profiles and the consistent integrated analysis run |
 | [5.1 Figure 4 — response models and pooling](05.1_FIGURE_4_BOUT_AVAILABILITY_AND_POOLING.md) | Individual/population LME and GAMM comparisons, bout availability, and CR shape, magnitude and peak timing |
 | [06 Analysis and statistics](06_ANALYSIS_AND_STATISTICS.md) | Approve outcomes, models, uncertainty and inferential claims |

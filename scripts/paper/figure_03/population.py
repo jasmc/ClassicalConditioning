@@ -18,7 +18,9 @@ DB = HOME / "Processed Data/paper-behavioral-reanalysis"
 RUN = DB / "delay-random-walk-after-discards-20261229-v01"
 MANIFEST_SHA = "b2251785a50ce59640dfb433f8a1f46a034251a463cb175e6037ede1cf05fad0"
 AUDIT = DB / "delay-vigor-three-pipelines-20261229-v01/audit.csv"
-CATALOG = DB / "fish-experiment-memberships-20261229-v01"
+SOURCE_CATALOG = DB / "fish-experiment-memberships-20261229-v01"
+CATALOG = DB / "fish-experiment-memberships-20261230-v05"
+CATALOG_SHA = "ebb81b57c91ef046c8a3ef7b1bfbcdcfaa5236789a767cd66995699811d71505"
 PENDING = "pending author adjudication"
 IDENTITY = ["fish", "Fish key", "condition", "series", "day", "schedule", "code", "label"]
 
@@ -35,14 +37,33 @@ def _read(path, digest):
     return raw
 
 
+def _catalog(inputs):
+    """The imaging extension must preserve the bound behavioral evidence verbatim."""
+    _check(max(DB.glob("fish-experiment-memberships-*/"), default=None) == CATALOG,
+           "Review the current fish catalog before using this roster")
+    digest = inputs[str(SOURCE_CATALOG / "manifest.json")]
+    source = json.loads(_read(SOURCE_CATALOG / "manifest.json", digest))
+    current = json.loads(_read(CATALOG / "manifest.json", CATALOG_SHA))
+    _check(current["inputs"]["catalog"] == [SOURCE_CATALOG.name, digest]
+           and current["execution"]["saved_readback"] == "passed"
+           and current["execution"]["node_exit"] == current["execution"]["calculation_check_exit"] == 0,
+           "Unverified catalog lineage")
+    tables = {}
+    for name, h in source["outputs"].items():
+        if name.endswith((".tsv", ".json")):
+            _check(current["outputs"].get(name) == h, f"Changed inherited catalog table {name}")
+            tables[name] = _read(CATALOG / name, h)
+            _check(tables[name] == _read(SOURCE_CATALOG / name, h), f"Catalog mismatch {name}")
+    return tables
+
+
 def _evidence():
     """Only the fixed producer manifest can name local inputs. Read checked bytes once."""
     meta = json.loads(_read(RUN / "manifest.json", MANIFEST_SHA))
     _check(meta["revision"] == RUN.name and meta["status"] == "complete"
            and meta["elapsed_end"] > meta["started_utc"], "Incomplete retained Delay run")
-    _check(max(DB.glob("fish-experiment-memberships-*/"), default=None) == CATALOG,
-           "Review the current fish catalog before using this roster")
-    needed = {AUDIT, CATALOG / "processing.tsv", CATALOG / "fish-catalogue.tsv"}
+    tables = _catalog(meta["input_sha256"])
+    needed = {AUDIT, SOURCE_CATALOG / "processing.tsv", SOURCE_CATALOG / "fish-catalogue.tsv"}
     lists = {"Discarded_fish_IDs.txt", "Fish to discard.txt"}
     data = {}
     for name, digest in meta["input_sha256"].items():
@@ -52,13 +73,23 @@ def _evidence():
             data[path.name] = raw
     for name, digest in meta["files"].items():
         data[name] = _read(RUN / name, digest)
-    return data
+    for name in ("processing.tsv", "fish-catalogue.tsv"):
+        _check(data[name] == tables[name], f"Changed roster evidence {name}")
+    return {**data, **tables}
 
 
 def _selection(data):
     audit = pd.read_csv(BytesIO(data["audit.csv"]), keep_default_na=False).set_index(
         "fish", verify_integrity=True)
     _check(audit["Fish key"].is_unique and audit.code.is_unique, "Ambiguous acquisition identity")
+    membership = pd.read_csv(BytesIO(data["membership-evidence.tsv"]), sep="\t", dtype=str,
+                             keep_default_na=False)
+    membership = membership.loc[membership["Figure 2 assay"].eq("Delay")].set_index(
+        "Fish ID", verify_integrity=True)
+    _check(set(membership.index) == set(audit.index) and all(
+        membership.loc[audit.index, field].equals(audit[col])
+        for field, col in [("Fish key", "Fish key"), ("Group", "condition"),
+                           ("Training schedule", "schedule")]), "Changed Delay membership")
     for name, fields in [("processing.tsv", ["Fish key", "Whole fish review", "QC status"]),
                          ("fish-catalogue.tsv", ["Fish key", "Discarded"])]:
         table = pd.read_csv(BytesIO(data[name]), sep="\t", dtype=str, keep_default_na=False)

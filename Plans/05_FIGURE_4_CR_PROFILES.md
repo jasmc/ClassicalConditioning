@@ -124,14 +124,11 @@ trial lists.
 
 ### December observational drafts
 
-The [pooled probe draft](<../../Paper Figures/Workspace/Figures/figure-04/assembly/versions/three-assay-catches-20261207-b5a572a8/legend.md>)
-uses four training catches plus the first Test cue. Omit shock-contaminated
-probe windows. The [ten-trial draft](<../../Paper Figures/Workspace/Figures/figure-04/assembly/versions/ten-trial-blocks-20261207-b5a572a8/legend.md>)
-keeps trials in their scheduled blocks. During training both arms stop at
-the nominal US time or an earlier actual shock. Check complete pre-cutoff
-bins and report contributors. Both drafts summarize time moving and
-conditional intensity by taking within-fish medians, then averaging the
-contributing fish equally. Keep shared controls identifiable across assays.
+[Delay and fully reinforced Trace profiles](../docs/paper/figures/figure-04/version-legends.md)
+
+**30 December · Exploratory recovery study.** The [alternative Figure 4 and S4A–D](../docs/paper/figures/figure-04/version-legends.md#persistence-and-recovery-after-cue-offset) compare fixed windows on pooled omissions, individual catches, blocks and the screen with probes withheld. Evaluate eligibility and the same-fish Pre contrast before adopting an interpretation. The integrated cohort and validation gates remain open.
+
+**30 December · Exploratory Delay comparison.** The [manual selection study](../docs/paper/figures/figure-04/version-legends.md#delay-timing-in-the-manual-selection) uses vigor first, swimming time alongside it, a five-probe pool including Test 1 and nine scheduled blocks. Inspect the series-specific gaps before interpreting the aggregate. The primary cohort, learner rule and integrated release remain open.
 
 ## CR-profile estimands
 

@@ -39,7 +39,10 @@ def example():
         pd.DataFrame({"mode": ["inclusive", "other_days"]}), how="cross")
     refs = refs.assign(pool=0, members="", n=0)
     refs.loc[(refs.label == "D01") & (refs["mode"] == "inclusive"), ["pool", "members", "n"]] = [1, "U01", 1]
-    return {"audit.csv": csv(audit), "roster.csv": csv(keep), "trials.csv": csv(trials),
+    members = catalog.rename(columns={"condition": "Group", "schedule": "Training schedule"})
+    members["Figure 2 assay"] = "Delay"
+    return {"membership-evidence.tsv": csv(members, "\t"),
+            "audit.csv": csv(audit), "roster.csv": csv(keep), "trials.csv": csv(trials),
             "peers.csv": b"label,mode,peer\nD01,inclusive,U01\n", "references.csv": csv(refs),
             "processing.tsv": csv(catalog, "\t"), "fish-catalogue.tsv": csv(catalog, "\t"),
             "Discarded_fish_IDs.txt": b"'20260101_00'\n", "Fish to discard.txt": b"20260101_35 reason\n"}
@@ -113,6 +116,10 @@ class EligibilityTests(unittest.TestCase):
         data.require_trials(data.trials())
 
     def test_mismatch_in_historical_list_or_catalog(self):
+        for value in (b"Control", b"key ", b"standard", b"20260101_00"):
+            altered = example()["membership-evidence.tsv"].replace(value, b"changed", 1)
+            with self.assertRaisesRegex(ValueError, "membership"):
+                reader(**{"membership-evidence.tsv": altered})
         for name in ("Discarded_fish_IDs.txt", "Fish to discard.txt"):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 reader(**{name: b""})
@@ -128,6 +135,18 @@ class EligibilityTests(unittest.TestCase):
             reader(**{"references.csv": refs})
 
     def test_stale_digest_and_missing_evidence(self):
+        with patch.object(Path, "glob", return_value=[gate.SOURCE_CATALOG]):
+            with self.assertRaisesRegex(ValueError, "current fish catalog"):
+                gate._catalog({})
+        with patch.object(Path, "glob", return_value=[gate.CATALOG]):
+            source = {"outputs": {"processing.tsv": "bound"}}
+            current = {"inputs": {"catalog": ["wrong", "digest"]}, "outputs": {},
+                       "execution": {"saved_readback": "passed", "node_exit": 0, "calculation_check_exit": 0}}
+            for why in ("lineage", "inherited"):
+                with patch.object(gate, "_read", side_effect=[json.dumps(source), json.dumps(current)]):
+                    with self.assertRaisesRegex(ValueError, why):
+                        gate._catalog({str(gate.SOURCE_CATALOG / "manifest.json"): "digest"})
+                current["inputs"]["catalog"][0] = gate.SOURCE_CATALOG.name
         with self.assertRaisesRegex(ValueError, "Changed Figure 3 input"):
             gate._read(Path(__file__), "0" * 64)
         with self.assertRaises(FileNotFoundError):

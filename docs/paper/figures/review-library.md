@@ -97,6 +97,8 @@ a file is current or safe to remove. For the wider review, run
 `scripts/review_library.py check --external` against the current project layout.
 Record unresolved historical sources as unavailable.
 
+The [30 December evidence check](<../../../../Paper Figures/Recovery/Maintenance Records/repository-history/2026-12-30-historical-gap-check/overview.md>) lists the remaining historical gaps. A previously missing file can be verified against a later registered copy using the original path and SHA-256. A changed or missing registered copy fails verification. This does not select old artwork for current analysis.
+
 ## Publication procedure
 
 After changing only the viewer layout or navigation, use

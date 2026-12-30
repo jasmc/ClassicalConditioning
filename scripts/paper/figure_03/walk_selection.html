@@ -1,0 +1,195 @@
+<style>
+#search .box{padding:10px 15px}
+#search select{max-width:100%;font-size:13px;font-weight:bold}
+#search label{max-width:100%}
+#search button{padding:3px 8px;font-size:13px}
+#summary td,#summary th{padding:4px 8px;white-space:nowrap}
+#summary button,#roster button{border:0;background:none;color:#154e78;font-weight:bold;padding:0}
+#summary thead tr:first-child th{text-align:center}
+#summary .meter{width:187px;text-align:left;background:#f2f6f7;border-radius:4px;height:15px;display:flex;overflow:hidden}
+#summary .meter b{background:#08775a}#summary .meter i{background:#e2aa52}
+#summary tr[data-row],#roster tbody tr{cursor:pointer}
+#summary tr[data-row]:hover,#roster tr:hover{background:#edf5fa}
+#roster table{white-space:nowrap}#roster td{padding:3px 8px}
+#roster .chip{min-width:80px;font-size:12px;padding:2px 6px}
+#roster th:last-child,#roster td:last-child{text-align:left}
+#summary,#search #picture{background:white}
+#sy{color:#264c59;font-size:13px;margin:6px 0}
+#search .hint{margin-top:7px;font-size:13px}
+#search #method{font-weight:bold}
+#search #picture{padding-top:7px}
+#search #focusLine{line-height:1.75}
+#search #focusLine strong{color:var(--ink)}
+#search #detailData td,#search #detailData th{white-space:nowrap}
+#search [data-jump]{font-weight:bold;color:#174e77}
+@media print{#options,#tools,#search #filters{display:none}#summary .meter{width:110px}#summary,#picture{break-inside:avoid}#roster .chip{min-width:0}}
+</style>
+<section hidden id="search">
+<div class="box">
+<div class="line spread"><h2>Which rule keeps the most candidates?</h2>
+<div class="line" id="options"><label>Count <select id="measure"></select></label>
+<label>Rule <select id="strategy"></select></label>
+<label>Check <select id="check"><option value="0">All days</option><option value="1">Remove own day from controls</option><option value="2">Also reselect without that day</option></select></label></div></div>
+<div class="scroll compact" id="summary"></div>
+<p id="sy"></p>
+<p class="tiny">Choose a row to compare all 34 fish. Green = Strong, gold = additional Potential. Flags include both. The last column counts distinct controls flagged at Training, early Test or overall. Every control is left out of its own reference. Reselected rows also exclude that day from rule selection and control comparisons.</p>
+<details><summary>What was optimized, and how much can we trust it?</summary>
+<p>Broad first minimizes overall control flags, then maximizes overall Delay candidates. Phase cautious first minimizes controls flagged in any phase or overall. Guarded also restricts extrapolation, requires late evidence or continuity, and avoids the most permissive cutoff. Every choice keeps at least the original numbers assessable for Test and for both phases in each group during selection.</p>
+<p>All days uses the same fish to choose and describe the rule. Removing the day from controls keeps that choice fixed. Reselection also chooses a fresh rule without that day’s fish, then scores just those fish. The 17 days overlap in their training sets. We designed the options on these same histories. Even reselected results are exploratory.</p>
+<p>Drift extends Walk uncertainty to uncertain trends under a stricter anchor and caps those cases at Potential. Scan allows a weighted 15-cue episode before late Training. Sweep requires winning every comparable search. OneMiss allows one tie or loss. The last number is the maximum Potential tail score in hundredths. The corresponding minimum declines for 15, 20 and 25 are 1.04, 0.84 and 0.674 screening SE. These are comparison scores, not calibrated error probabilities. See the other tabs for the three original changes in isolation.</p></details>
+</div>
+<div class="box" id="yscope">
+<div class="line spread" id="tools">
+<div class="tabs"><button id="trio">Three together</button><button id="backFish">←</button><select id="pickFish" aria-label="Review one fish"></select><button id="nextFish">→</button><div class="tabs" id="goFish"></div></div>
+<div class="tabs"><button id="bounds">Decision windows</button><button id="zoomY">Wider scale</button><button id="measurements">Cue table &amp; original criteria ↗</button></div></div>
+<div id="plotHere"></div>
+<div id="focusLine" class="small"></div>
+<details id="more"><summary>Scores, control support and gaps</summary><div id="detailData"></div></details>
+</div>
+<div class="box">
+<div class="line spread"><h2 id="listTitle"></h2>
+<div class="tabs" id="filters"><label>Show <select id="subset"><option value="all">All fish</option><option value="diff">Changed</option><option value="flag">Flagged</option><option value="U">Controls</option><option value="D">Delay</option><option value="some">Any control flag</option></select></label><button id="downloadY">Export comparison</button></div></div>
+<p id="shifts" class="compact small"></p><div class="scroll" id="roster"></div>
+<p class="tiny compact">Supported Test is the subset of early Test with Training support. Joint and rapid evidence can qualify a fish overall without a separate Test flag. A Training episode alone cannot. Below means measured evidence falls short. Unclassified includes missing support and isolated evidence. All whole-fish reviews are pending.</p>
+<details><summary>Search rules and sources</summary><pre id="algorithm"></pre></details>
+</div>
+</section>
+<!-- SCRIPT -->
+<script id="selection" type="application/json">@@SEARCH@@</script>
+<script>
+'use strict';
+(()=>{
+const data=JSON.parse($('selection').textContent);
+const {rules,goals,fields,descriptions,grade,ev,drift,windows}=data;
+const titles={Original:'Original walk',Together:'All three',Overall:'Broad',Any:'Phase cautious',Conservative:'Guarded'};
+const fixed={Original:'Fixed-Adjusted-Late-20',Together:'Walk-Guarded-Scan-20',...data.picks};
+const quick=['D02','D14','D17','D09','D15','U02'];
+const jumps=a=>a.length?a.map(i=>'<button data-jump="'+i+'">'+i+'</button>').join(' '):'none';
+const line=(key,mode)=>({key,mode,rule:fixed[key]||key,title:(titles[key]||key)+(mode===1?' · other days':mode===2?' · reselected':'')});
+const chosen=()=>line($('strategy').value,+$('check').value);
+const read=(x,id)=>{
+ const m=x.mode===2?data.held[x.key][id]:x.rule, code=grade[+(x.mode!==0)][m][ids.indexOf(id)];
+ const row={method:m,route:descriptions[parseInt(code.slice(fields.length),36)]};
+ fields.forEach((s,j)=>row[s]=tiers[Number(code[j])]);return row;
+};
+const any=r=>['Training','Test','Overall'].some(k=>positive(r[k]));
+const rows=x=>ids.map(id=>read(x,id));
+const tag=x=>x.mode===2?'select without each day':x.rule+(x.mode?' · other days only':'');
+const flags=(a,k,g)=>ids.filter((i,j)=>i[0]===g&&positive(a[j][k]));
+const allChoices=Object.entries(titles).map(([v,s])=>option(v,s));
+$('strategy').innerHTML=allChoices.join('')+'<optgroup label="All 240 rules · broad ranking">'+rules.map((r,j)=>option(r,(j+1)+' · '+r)).join('')+'</optgroup>';
+$('measure').innerHTML=Object.entries(names).map(([v,k])=>option(v,k)).join('');
+$('strategy').value='Overall';$('pickFish').innerHTML=ids.map(i=>option(i,i)).join('');
+$('goFish').innerHTML=jumps(quick);
+$('algorithm').textContent=data.id+' · '+data.pin+'\n'+data.rule+'\nOriginal comparison and definitions\n'+src.legend;
+let selected='D02',three=true,zoom=false,detail=false;
+function summary(){
+ const x=chosen(),k=$('measure').value;
+ const options=[line('Original',0),line('Together',0),...goals.flatMap(g=>[line(g,0),line(g,2)])];
+ if(!options.find(z=>z.key===x.key&&z.mode===x.mode))options.push(x);
+ const labels=tiers.map(t=>'<th>'+words[t]+'</th>').join('');
+ $('summary').innerHTML='<table><thead><tr><th></th><th class="border" colspan="6">Delay · 19 fish</th><th class="border tint" colspan="5">Unpaired controls · 15 fish</th><th></th></tr><tr><th>'+names[k]+'</th><th class="border">Flags</th><th>Strong + Potential</th>'+labels+'<th class="border tint">Flags</th>'+labels+'<th>Any U</th></tr></thead><tbody>'+options.map(z=>{
+  const a=rows(z),counts=g=>tiers.map(t=>a.filter((r,j)=>ids[j][0]===g&&r[k]===t).length);
+  const [d,u]=['D','U'].map(counts);
+  const bar='<td><span class="meter"><b style="width:'+100*d[0]/19+'%"></b><i style="width:'+100*d[1]/19+'%"></i></span></td>';
+  const pieces=n=>n.map(h=>'<td>'+h+'</td>').join('');
+  return '<tr data-row="'+z.key+'" data-day="'+z.mode+'" class="'+(z.key===x.key&&z.mode===x.mode?'selected':'')+'"><th><button>'+z.title+'</button></th><td class="border"><b>'+(d[0]+d[1])+'</b></td>'+bar+pieces(d)+'<td class="border tint"><b>'+(u[0]+u[1])+'</b></td>'+pieces(u)+'<td>'+a.filter((r,j)=>ids[j][0]==='U'&&any(r)).length+'</td></tr>';
+ }).join('')+'</tbody></table>';
+ const a=rows(x);
+ $('sy').innerHTML='<b>'+x.title+'</b> · '+tag(x)+' &nbsp; / &nbsp; Control flags &nbsp; '+['Training','Test','Overall'].map(k=>names[k]+' '+jumps(flags(a,k,'U'))).join(' · ');
+}
+function roster(){
+ const x=chosen(),a=rows(x),k=$('measure').value,f=$('subset').value;
+ const flows={},listed=[];
+ for(const [j,i] of ids.entries()){
+   const r=a[j],l=base(i),diff=r[k]!==l[k];
+   if(diff)(flows[words[l[k]]+' → '+words[r[k]]]??=[]).push(i);
+   if(f==='all'||i[0]===f||f==='diff'&&diff||f==='flag'&&positive(r[k])||f==='some'&&i[0]==='U'&&any(r))
+    listed.push([jumps([i]),...[l[k],r[k],r.Training,r.Test,r.Supported,r.Late,r.Together,r.Rapid].map(chip),r.route.split(' / ')[0]]);
+ }
+ $('listTitle').textContent='Original → '+x.title+' · '+names[k]+' · '+listed.length+' fish';
+ $('shifts').innerHTML=Object.entries(flows).map(([q,a])=>q+' '+jumps(a)).join(' &nbsp; · &nbsp; ')||'No changes.';
+ $('roster').innerHTML=tab(['Fish','Original','Selected','Training','Test alone','Supported Test','Strict late','Joint','Rapid','Overall evidence'],listed);
+}
+function plot(){
+ const x=chosen(),o=+(x.mode!==0),pick=id=>read(x,id),current=three?quick.slice(0,3):[selected];
+ $('pickFish').value=selected;$('trio').classList.toggle('active',three);
+ $('bounds').textContent=detail?'Full history':'Decision windows';$('zoomY').textContent=zoom?'Closer scale':'Wider scale';
+ $('measurements').hidden=three;
+ const save=[focus,win,wide,view,$('omit').checked];
+ window.reviewing={pick,peak:i=>windows[pick(i).method.split('-')[0]][i],scan:i=>!pick(i).method.includes('-Late-')};
+ focus=selected;win=detail?'detail':'full';wide=zoom;view=three?'three':'one';$('omit').checked=!!o;
+ drawPlot();
+ [focus,win,wide,view,$('omit').checked]=save;window.reviewing=null;
+ $('method').textContent=x.title+' · '+tag(x);
+ $('caption').textContent='Change in vigor while swimming';
+ $('chartNote').textContent='Negative means slower during the cue. '+(detail?'':'Dark underline = last ten. Purple = best positive 15-cue window if enabled. ')+'Cross = excluded. Bottom tick = unavailable. Triangles mark clipping. Blue gives context across available controls, separate from the scoring reference.';
+ $('focusLine').innerHTML=current.map(i=>{
+   const r=pick(i),f=fish[i],pre=r.method.split('-')[0],e=ev[o][pre][i],test=e.Test;
+   let intro=three?jumps([i]):'<b>'+i+' · '+f.fish+'</b>';
+   const hint=descriptionsForFish[f.fish]||'';
+   return '<p class="hint">'+intro+' · '+r.method+' · <strong>'+r.route+'</strong> · Supported Test '+chip(r.Supported)+(test.outside?' · Pre outside series range':'')+
+    (pre==='Drift'&&drift[i].reconsider?' · uncertain trend, capped at Potential':'')+'<br>'+hint+(three?'':' Raw late Pre '+fmt(f.PreMean)+' · fitted '+fmt(f.PreWalk)+' ('+fmt(f.lo)+' to '+fmt(f.hi)+') · '+f.low_pre+'/'+f.PreN+' with little swimming. Late Training '+fmt(f.TrainingWalk)+' · early Test '+fmt(f.TestWalk)+'.')+'</p>';
+ }).join('');
+ $('detailData').innerHTML=current.map(i=>{
+  const r=pick(i),f=fish[i],[pre,ref,timing,cut]=r.method.split('-'),e=ev[o][pre][i],t=e.Training,ep=windows[pre][i];
+  const scores=Object.entries(e).map(([k,q])=>{
+   const use=ref==='Ranks'||ref==='Guarded'&&q.outside?'rank':ref==='Series'?'series_tail':'tail';
+   const call=k==='Training'?r.Late:r[k];
+   const why=k==='Rapid'&&r.Late!=='Strong'?'Needs Strong late Training':call==='Unknown'?q.reason:!q.repeated?'Raw evidence':!q.below_both?'Level or decline':ref==='Guarded'&&q.outside&&!q.series_ok?'Series check':positive(call)?'Pass':'Score or decline';
+   return [k==='Training'?'Strict late':names[k],fmt(q.pre),fmt(q.level),num(q.z),q.peers,q.same_n??'—',q.outside==null?'—':q.outside?'Yes':'No',num(q.tail),num(q.rank),num(q.series_tail),num(q[use]),chip(call),why];
+  });
+  return '<p><b>'+i+'</b> · '+f['Fish key']+' · '+r.method+' · Potential cutoff '+(+cut/100)+' · minimum decline '+data.levels[cut]+' SE</p><div class="scroll">'+tab(['Period','Anchor','Level','Drop / SE','Peers','Series n','Outside','Adjusted','Ranks','Series','Used','Call','Check'],scores)+'</div><p>Measured cues · late Pre '+f.PreN+'/5, late Training '+f.TrainingN+'/10, early Test '+f.TestN+'/5. Raw hits · late Training '+t.train_hits+', final five '+t.end_hits+', first three Test '+e.Test.test_hits+'. Late Pre slope '+num(f.slope)+' ± '+num(drift[i].slope_se)+' SE in log units per cue.</p><p>15-cue search · '+(timing==='Late'?'unused':words[r.Episode])+' · '+(ep.score==null?'own search unavailable':ep.score>0?'own best '+ep.start+'–'+ep.end:'no positive own window')+' · '+t.episode_wins+'/'+t.episode_peers+' wins across matched searches, '+t.episode_same_wins+'/'+t.episode_same_n+' in series. Final five · '+f.return_pre+'.</p><p>Early Test controls · '+(e.Test.members||'none')+' · series Pre range '+fmt(e.Test.same_min)+' to '+fmt(e.Test.same_max)+'. Late Training controls · '+(t.members||'none')+'.</p>';
+ }).join('')+'<p>Series is the acquisition year. The ranking checks both level and decline. Each pair repeats the search on shared measured slots. All available cue measurements are in Inspect a fish under the original three criteria. Missing comparisons appear as —.</p>';
+}
+const descriptionsForFish=@@NOTES@@;
+function show(){
+ hide();$('search').hidden=false;$('front').classList.add('active');
+ for(const k of ['bar','presets','overview','detail','notes'])$(k).hidden=true;
+ document.querySelectorAll('[data-view]').forEach(x=>x.classList.remove('active'));
+ $('plotHere').append($('picture'));view='search';summary();roster();plot();
+}
+function exitSearch(){
+ $('front').classList.remove('active');$('search').hidden=true;
+ $('caseBtns').before($('picture'));for(const k of ['bar','presets','notes'])$(k).hidden=false;
+ focus=selected;
+}
+function setMode(){
+ const allow=goals.includes($('strategy').value);
+ if(!allow&&$('check').value==='2')$('check').value='0';
+ $('check').options[2].disabled=!allow;show();
+}
+function inspectOne(i){selected=i;three=false;plot();$('yscope').scrollIntoView({block:'nearest'})}
+function step(n){inspectOne(ids[(ids.indexOf(selected)+n+ids.length)%ids.length])}
+$('search').onclick=e=>{
+ const row=e.target.closest('[data-row]'),jump=e.target.closest('[data-jump]')||e.target.closest('#roster tbody tr')?.querySelector('[data-jump]');
+ if(row){$('strategy').value=row.dataset.row;$('check').value=row.dataset.day;setMode()}
+ if(jump)inspectOne(jump.dataset.jump);
+};
+$('front').onclick=()=>{if(view==='one'){selected=focus;three=false}else if(view==='three')three=true;show()};$('pickFish').onchange=()=>inspectOne($('pickFish').value);
+$('trio').onclick=()=>{three=true;plot()};
+$('backFish').onclick=()=>step(-1);$('nextFish').onclick=()=>step(1);
+$('zoomY').onclick=()=>{zoom=!zoom;plot()};$('bounds').onclick=()=>{detail=!detail;plot()};
+$('measurements').onclick=()=>{exitSearch();openFish(selected);$('audit').parentElement.open=true;$('audit').parentElement.scrollIntoView()};
+$('subset').onchange=roster;
+for(const k of ['measure','strategy','check'])$(k).onchange=setMode;
+$('downloadY').onclick=()=>{
+ const x=chosen(),rows=[['ID','acquisition','mode','rule',...fields,'route']];
+ for(const id of ids)for(const z of [line('Original',0),x]){
+  const r=read(z,id);rows.push([id,fish[id].fish,z.title,r.method,...fields.map(k=>r[k]),r.route]);
+ }
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));
+ a.download='delay-'+x.key+'-'+x.mode+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+document.addEventListener('keydown',e=>{if(view==='search'&&!/SELECT|INPUT/.test(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{if(!$('search').hidden)exitSearch()}));
+function address(){
+ const id=location.hash.slice(1);
+ if(!id||id==='yield'||id.startsWith('yield-')){
+  if(ids.includes(id.slice(6))){selected=id.slice(6);three=false}
+  setMode();
+ }else{exitSearch();route()}
+}
+window.onhashchange=address;address();
+})();
+</script>

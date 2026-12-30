@@ -1,6 +1,6 @@
 # Figure 3: Individual learning representation and validation
 
-**For the biological question, start with [Which fish showed conditioned suppression?](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/figure-03-synthesis-2026-12-25.md>)** The [method and evidence index](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/figure-03-synthesis-2026-12-25.md#method-and-evidence-index>) connects the four earlier discussions to the saved analyses, checks and readers. The [24 December individual trajectories](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/delay-dynamics-20261224-v01/study.html>) are a later exploratory study.
+**For individual learning, start with the [learner pipeline](learner-pipeline.md).** Use the [combined index](learner-pipeline.md#combined-index) to find the cases, runs, code and original discussions. For the history, read [Which fish showed conditioned suppression?](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/figure-03-synthesis-2026-12-25.md>). The [method and evidence index](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/figure-03-synthesis-2026-12-25.md#method-and-evidence-index>) connects the four earlier discussions to the saved analyses, checks and readers. The [24 December individual trajectories](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/delay-dynamics-20261224-v01/study.html>) are a later exploratory study.
 
 **Treat all Figure 3 material as draft work and retain it.** This includes alternatives, studies, archived packages, and the 16 December descriptive presentation checkpoint and its records. Keep Figure 3 out of cleanup proposals under the current retention decision. Cohort adjudication and the learner method remain open. [Saved checkpoint SVG](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/frozen/figure-03-delay-expression-cs-us-20261216-v01/figure-03-delay-expression-cs-us-20261216-v01.svg>) · [Legend](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/frozen/figure-03-delay-expression-cs-us-20261216-v01/figure-03-delay-expression-cs-us-20261216-v01-legend.md>) · [Scoped state](current-state.json)
 
@@ -8,17 +8,16 @@
 
 A–E have a single-path main-paper draft; individual-learning method and validation gates remain open.
 
-The [vigor trajectories](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/delay-interpolated-vigor-20261207-v1/study.html>) interpolate internal gaps in each fish's speed measurements.
+**Earlier Delay studies** · [Method history](learner-pipeline.md#what-the-earlier-work-contributed) · [Learning notes](learning-notes.md) on Delay criteria, February–March classifiers, validation and the Figure 4 handoff
 
-The [stillness analysis](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/delay-stillness-20261207-v1/study.html>) measures how the cue changes the fraction of tracked time spent still.
+| Study | What to look for |
+|---|---|
+| [Vigor trajectories](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/delay-interpolated-vigor-20261207-v1/study.html>) | The curves interpolate internal gaps in each fish’s speed measurements. |
+| [Stillness](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/delay-stillness-20261207-v1/study.html>) | Cue-related change in the fraction of tracked time spent still. |
+| [Training episodes](../../../../records/figure-reviews/figure-03/delay-trajectory-band-2026-12-07.md) | Individual control prediction limits locate episodes. Simulations test whether measured interruptions can be recovered. |
+| [Learner methods](../../../../records/figure-reviews/figure-03/delay-methods-comparison-2026-12-07.md) | Trace the 19 original paired flags. Compare held-out control flags and early Test and Training evidence across six historical configurations on common observations. |
+| [All-fish expression viewer](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/delay-comparison-20261207-v2/study.html>) · [Study and data record](../../../../records/figure-reviews/figure-03/delay-expression-comparison-2026-12-07.md) | Two exploratory fractions, held-out unpaired controls and timing simulations. |
 
-The [trajectory-first Delay experiment](../../../../records/figure-reviews/figure-03/delay-trajectory-band-2026-12-07.md) locates training episodes using an individual-control prediction limit and tests whether measured interruptions can be recovered.
-
-The [Delay learner-method comparison](../../../../records/figure-reviews/figure-03/delay-methods-comparison-2026-12-07.md) traces the original 19 paired positives, reproduces six historical configurations on common observations, and compares held-out control flags with early-Test and training evidence.
-
-The [Figure 3 learning notes](learning-notes.md) bring together the Delay criteria, February and March classifier history, validation decisions and Figure 4 handoff.
-
-The [Delay expression comparison and all-fish viewer](<file:///F:/Analysis%20%2B%20Paper/Paper%20Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/delay-comparison-20261207-v2/study.html>) reports the two exploratory fractions, held-out unpaired controls and timing simulations. The [review record](../../../../records/figure-reviews/figure-03/delay-expression-comparison-2026-12-07.md) binds the study and numerical evidence.
 The [scoped state](current-state.json) selects the December descriptive presentation. The comparison reader has a separate scientific purpose.
 Reproduction and limitations are in the [main-paper draft guide](../../../running-analysis/figure3-main-paper-draft.md).
 
@@ -104,7 +103,7 @@ draft and later assay studies are preserved.
 
 ## Earlier studies and discussions
 
-The [December synthesis](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/figure-03-synthesis-2026-12-25.md>) is the starting point. The following material preserves earlier questions and exploratory comparisons.
+The [December synthesis](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/learning-performance/figure-03-synthesis-2026-12-25.md>) introduces the earlier work. The following material preserves earlier questions and exploratory comparisons.
 
 - **Individual learning.** [Shared methods discussion](<../../../../../Paper Figures/Workspace/Shared Studies/studies/individual-learning-review.md>), [16 October summary](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/conversation-summary-2026-10-16.md>) and [23 October checkpoint](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/conversation-checkpoint-2026-10-23.md>).
 - **Corrected BLUP comparison.** [Read the exploratory comparison](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/blup-comparison/study.html>) or open the [editable Markdown](<../../../../../Paper Figures/Workspace/Figures/figure-03/assembly/studies/blup-comparison/study.md>).

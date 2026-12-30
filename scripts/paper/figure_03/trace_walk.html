@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 s Trace · Strict late</title>
+<style>@@BASE@@
+#strip{background:#e8f1f3;padding:10px 16px}
+#strip label{font-weight:bold;font-size:13px}
+#strip select{margin-left:5px}
+#query,#note{font:inherit;padding:7px;border:1px solid #c8d6da;border-radius:6px;max-width:100%}
+#note{flex:1;min-width:170px} #cases,#audit,#pulses,#variants{max-height:48vh}
+#cases td, #summary td,#scores td,#audit td{white-space:nowrap} #cases tr{cursor:pointer}
+#cases tbody tr:hover{background:#ebf4f1}thead{position:sticky;top:0;background:#f1f6f7;z-index:1}
+#cases button,.pick{padding:1px 5px;color:#205985;font-weight:bold;background:none;border:0;text-decoration:underline;text-underline-offset:3px}
+#summary th,#summary td{padding:6px 12px}#summary td:nth-child(3){background:#e3f3ec;font-weight:bold;color:#00694f}
+#summary td:nth-child(4){background:#fff5e3;font-weight:bold;color:#844c00}
+#summary td:last-child{text-align:left;white-space:normal;min-width:210px}
+#summary td:first-child{text-align:left;font-weight:bold}#summary th:last-child{text-align:left}
+#summary td .pick{font-size:12px}
+#top p,#summary,#calls,#periods,#scores,#context{margin-top:9px}
+#cases,#variants,#audit{margin-top:10px}#case{font-size:23px}
+#periods{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 0}
+#periods p{border-left:2px solid #bed3d9;padding-left:9px;font-size:13px}
+#periods b{display:block;color:var(--ink)}#calls{gap:16px}
+#trace{margin-top:12px}#chart{min-width:1000px}#legend{color:var(--muted)}
+#meta,#identity,#context,#rule,footer{overflow-wrap:anywhere}#identity{max-width:100%}
+#cases th,#cases td{padding:5px 8px}#cases th:first-child{min-width:105px}h2{font-size:18px}
+#flagline{padding:9px 0;line-height:1.75} .muted{font-size:13px}
+@media(max-width:800px){#periods{grid-template-columns:1fr 1fr}#strip select,#picker{max-width:100%}select{max-width:100%}main{padding:8px}#summary th,#summary td{padding:5px}.line{gap:6px}}
+@media print{#strip,#filters,#editor,#actions,#nav,#session,#export,#tools{display:none!important}#chart{min-width:0}#cases{max-height:none}#cases td,#cases th{font-size:10px;padding:3px}tr,#trace{break-inside:avoid}thead{position:static}summary{font-size:12px}details:not([open]){display:none}}
+</style></head>
+<body><main id="main">
+<header><div><div class="eyebrow">Figure 3 &nbsp; / &nbsp; 3 s Trace conditioning &nbsp; · &nbsp; Exploratory</div>
+<h1>Which fish slowed down during the cue and gap?</h1></div>
+<nav class="tabs"><button id="all">Population</button><button id="inspect">Inspect fish</button><button id="how">Method &amp; scope</button></nav></header>
+<div id="strip" class="line spread box">
+<div class="line"><label>Evidence <select id="stage"></select></label>
+<label>Adjustment <select id="adjust"><option value="Year">Year · Strict late</option><option value="Experiment">Experiment × year · check</option></select></label>
+<label><input id="omit" type="checkbox"> Exclude own day from controls</label></div><b id="mode"></b></div>
+<section id="pop">
+<div class="box" id="top"><div class="line spread"><h2 id="caption"></h2>
+<label><input id="only" type="checkbox"> Screened fish only</label></div>
+<div class="scroll" id="summary"></div>
+<p class="small">Partial groups show paired cues / total shocks. The same 82 eligible controls supply the reference once. All paired fish were recorded in 2023. The 2025 series contributes controls only. Click an acquisition to see its measurements.</p>
+<details><summary>Additional Potential acquisitions</summary><div id="potential"></div></details>
+<p class="hint" id="flagline"></p>
+<details><summary>How to read the counts and compare days</summary>
+<p>Start with Overall, then inspect Training, early Test and the subset of Test flags supported by Training. The joint routes can also qualify a fish. Later Test and earlier episodes cannot. Change the day setting to remove same-day peers at every step. The experiment check separates the five source experiments and distinguishes the later controls recorded in 2025.</p>
+<p>Of 234 assigned recordings, 31 have technical holds and 14 lack a matched shock schedule. These count as unclassified in the inventory. Within the screen, missing support and isolated phase evidence can also leave a fish unclassified. Below means the rule did not detect the required pattern. No whole-fish decision is final.</p></details>
+</div>
+<div class="box"><div class="line spread"><h2 id="listed"></h2><div class="line" id="filters">
+<input id="query" type="search" placeholder="Find acquisition or experiment" aria-label="Find acquisition or experiment">
+<select id="arm" aria-label="Group"><option value="">All groups</option></select>
+<select id="filter" aria-label="Evidence filter"><option value="">All fish</option><option>Flags</option><option>Strong</option><option>Potential</option><option>Below</option><option>Unclassified</option><option>Changed by day</option><option>Historical flag</option><option>Technical hold</option><option>Unmatched shocks</option></select>
+<button id="export">Export CSV</button></div></div>
+<div id="cases" class="scroll"></div><p class="tiny">List filters leave the summary unchanged. The last column compares day settings for the selected evidence.</p></div></section>
+<section class="box" id="one" hidden>
+<div class="line spread"><h2 id="case"></h2><div class="line" id="nav"><button id="prev">←</button><select id="picker" aria-label="Acquisition"></select><button id="next">→</button><button id="back">Back to population</button></div></div>
+<p id="meta"></p><div id="calls" class="line"></div><p class="hint" id="context"></p>
+<div id="trace"><div class="line spread"><h2>Vigor while swimming</h2><div class="line" id="tools"><button id="window">Decision windows</button><button id="scale">Wider scale</button></div></div>
+<div class="legend"><b style="color:#00694f">Green · individual walk and 95% band</b><b style="color:#245ea1">Blue · control median and middle half</b>
+<span>● Measured change and 95% bout interval</span><span style="color:#a95900">● Low movement</span><span>× Excluded</span><span>Bottom tick · unavailable</span></div>
+<div class="scroll"><svg id="chart" role="img" aria-label="Percent change in swimming vigor from the preceding baseline"></svg></div>
+<p class="tiny">Negative values mean slower swimming during the cue and gap. Hover for details. Triangles mark clipped values. The control band gives context. Decisions use the fitted comparison below.</p>
+<div id="periods"></div><div class="scroll" id="scores"></div>
+<details><summary>Every scheduled cue, measurement and gap</summary><div id="audit" class="scroll"></div></details>
+<details><summary>Reference fish by comparison</summary><pre id="references"></pre></details>
+</div>
+<details id="qc"><summary>Identity, historical flags and pulse checks</summary><pre id="identity"></pre><div id="pulses" class="scroll"></div></details>
+<div class="line compact" id="editor"><b>My review</b><select id="mark" aria-label="Draft review"><option value="">Pending</option><option>Keep for review</option><option>Question</option><option>Hold</option></select>
+<input type="text" id="note" placeholder="Optional draft note" aria-label="Draft note"></div></section>
+<section id="methods" hidden class="box"><h2>Strict late · scope and thresholds</h2><pre id="rule"></pre>
+<details><summary>Other catalogue entries and unresolved controls</summary>
+<p>These records are outside the assigned comparison. They include other interventions, blocks and imaging aliases. They do not contribute additional fish to the totals. Counts of catalogue rows need not equal counts of animals.</p>
+<div id="variants" class="scroll"></div></details></section>
+<div class="line spread small box"><span id="session" role="status"></span>
+<div class="line" id="actions"><button id="save">Save review JSON</button><button id="load">Load review</button><input id="upload" type="file" accept=".json" hidden></div></div>
+<footer>30 December 2026 · Single-file offline review · Save notes before closing and reload them here. No score or eligibility changes.</footer>
+</main><div id="tooltip" hidden></div>
+<script id="data" type="application/json">@@JSON@@</script>
+<script>
+'use strict';
+const $=i=>document.getElementById(i),src=JSON.parse($('data').textContent),fish=src.fish,ids=Object.keys(fish);
+const controls=ids.filter(i=>fish[i].arm==='Control'&&fish[i].scope==='Screen');
+const names={Overall:'Overall',Training:'Training',Test:'Early Test',Supported:'Supported Test',Together:'Joint periods',Rapid:'Late + Test 1'};
+const fields=Object.keys(names),strata=['Full','Partial 35/79','Partial 39/79','Partial 39/72','Control'];
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const option=(k,s)=>'<option value="'+esc(k)+'">'+esc(s)+'</option>',pick=i=>'<button class="pick" data-id="'+i+'">'+i+'</button>';
+const pct=x=>Math.expm1(x)*100,fmt=x=>x==null?'—':(x>0?'+':'')+pct(x).toFixed(1)+'%',num=x=>x==null?'—':x.toFixed(3);
+const omit=()=>+$('omit').checked,stage=()=>$('stage').value,adj=()=>$('adjust').value;
+const get=(i,o=omit(),a=adj())=>fish[i].calls[a][o],pos=t=>['Strong','Potential'].includes(t);
+const word=t=>t==='Unknown'?'Unclassified':t,chip=t=>'<span class="chip '+t+'">'+word(t)+'</span>';
+const table=(cols,rows)=>'<table><thead><tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const episode=()=>({});
+let focus=ids.find(i=>get(i).Overall==='Strong')||ids[0],wide=false,win='full',visible=[],draft={},dirty=false,view='pop';
+@@PANEL@@
+$('stage').innerHTML=fields.map(k=>option(k,names[k])).join('');
+$('arm').innerHTML+=strata.map(k=>option(k,k)).join('');
+$('picker').innerHTML=ids.map(i=>option(i,i+' · '+fish[i].stratum)).join('');
+$('rule').textContent=src.legend+'\n'+src.run+'\nNumerical manifest SHA-256 '+src.sha;
+$('variants').innerHTML=table(['Acquisition','Experiment','Condition','Reason'],src.variants.map(x=>x.map(esc)));
+function roster(){return ids.filter(i=>!$('only').checked||fish[i].scope==='Screen')}
+function summary(){
+ const a=roster(),k=stage(),flags=a.filter(i=>pos(get(i)[k])),changed=a.filter(i=>get(i,0)[k]!==get(i,1)[k]);
+ $('caption').textContent=names[k]+' · '+a.length+($('only').checked?' screened fish':' assigned fish');
+ $('summary').innerHTML=table(['Schedule','Fish','Strong','Additional Potential','Below','Unclassified','Strong acquisitions'],strata.map(g=>{
+  const pool=a.filter(i=>fish[i].stratum===g),tier=t=>pool.filter(i=>get(i)[k]===t);
+  return [g,pool.length,...['Strong','Potential','Below','Unknown'].map(t=>tier(t).length),tier('Strong').map(pick).join(' ')||'—']
+ }));
+ $('potential').innerHTML=strata.map(g=>'<p><b>'+g+'</b> '+(flags.filter(i=>fish[i].stratum===g&&get(i)[k]==='Potential').map(pick).join(' ')||'None')+'</p>').join('');
+ const ctrl=flags.filter(i=>controls.includes(i));
+ $('flagline').innerHTML='<b>Control flags</b> &nbsp; '+(ctrl.map(pick).join(' ')||'None for this comparison')+' &nbsp; · &nbsp; <b>Tier changes without same-day controls</b> &nbsp; '+(changed.map(pick).join(' ')||'None');
+ list()
+}
+function list(){
+ const q=$('query').value.toLowerCase(),f=$('filter').value,g=$('arm').value,k=stage();
+ visible=roster().filter(i=>{
+  const x=fish[i],v=get(i)[k];
+  return (!g||g===x.stratum)&&x['Fish key'].toLowerCase().includes(q)&&(!f||f===word(v)||f===x.scope||f==='Flags'&&pos(v)||f==='Changed by day'&&get(i,0)[k]!==get(i,1)[k]||f==='Historical flag'&&x.history)
+ }).sort((i,j)=>['Strong','Potential','Below','Unknown'].indexOf(get(i)[k])-['Strong','Potential','Below','Unknown'].indexOf(get(j)[k]));
+ $('listed').textContent=visible.length+' acquisitions';
+ $('cases').innerHTML=table(['Acquisition','Schedule','Overall','Training','Early Test','Supported Test','Basis','History',omit()?'With own day':'Other days'],visible.map(i=>{
+ const x=fish[i],r=get(i),other=get(i,1-omit())[k];
+ return [pick(i),x.stratum,...fields.slice(0,4).map(n=>chip(r[n])),esc(x.scope==='Screen'?r.route:x.scope),x.history?'Flag':'—',other===r[k]?'Same':chip(other)]
+ }));
+ $('cases').scrollTop=0
+}
+function draw(){
+ const f=fish[focus];
+ $('window').textContent=win==='full'?'Decision windows':'Full history';$('scale').textContent=wide?'Closer scale':'Wider scale';
+ svg.replaceChildren();svg.setAttribute('viewBox','0 0 1280 247');
+ const panels=win==='full'?[[55,196,5,14,0,'Pre · CS'],[270,630,15,64,14,'Training'],[917,122,65,69,64,'Test 1–5'],[1054,216,70,94,64,'Later Test']]:[[55,296,10,14,0,'Late Pre · CS'],[373,554,55,64,14,'Late Training'],[950,316,65,69,64,'Early Test']];
+ for(const [x,width,start,end,offset,title] of panels)panel(x,width,30,187,start,end,offset,title,'Walk',0,[]);
+}
+function inspect(){
+ const i=focus,f=fish[i],r=get(i),k=stage(),ok=f.scope==='Screen',ev=r.scores||[];
+ $('case').textContent=i+' · '+f.stratum;$('picker').value=i;
+ $('meta').textContent=f['Source experiment']+(f.shared?' · Shared with 10 s Trace':'')+(f.history?' · Historical flag':'')+' · '+f.scope;
+ $('calls').innerHTML=fields.map(j=>'<span>'+names[j]+' '+chip(r[j])+'</span>').join('');
+ $('context').textContent=[r.route, names[k]+' with '+(omit()?'same-day controls':'other days only')+' → '+word(get(i,1-omit())[k]),
+  'Alternate adjustment → '+word(get(i,omit(),adj()==='Year'?'Experiment':'Year')[k]),f.reconsider?'Uncertain drift, capped at Potential':'',
+  ev.some(z=>z.outside)?'Adjusted prediction outside same-series Pre range':''].filter(Boolean).join(' · ');
+ $('trace').hidden=!ok;
+ if(!ok){svg.replaceChildren();for(const n of ['scores','periods','audit','references'])$(n).replaceChildren()}
+ if(ok){
+  draw();
+  $('periods').innerHTML=[['Pre','Late Pre',5],['Training','Late Training',10],['Test','Early Test',5],['First','Test 1',1]].map(([p,label,n])=>'<p><b>'+label+' · '+f[p+'N']+'/'+n+' used</b>Observed '+fmt(f[p+'Mean'])+' · Walk '+fmt(f[p+'Walk'])+'</p>').join('');
+  $('scores').innerHTML=table(['Comparison','Tier','Peers','Near Pre','Predicted','Own drop / SE','Tail','Reason'],ev.map(z=>[names[z.phase],chip(z.grade),z.peers,z.neighbors,fmt(z.prediction),num(z.z),z.tail!=null&&z.tail<.001?'&lt;0.001':num(z.tail),esc(z.reason)]));
+  $('references').textContent='Late Pre anchor '+fmt(f.anchor)+' · Raw slope '+num(f.raw_slope)+' log units per cue\nReductions in last 10 / last 5 Training and first 3 Test cues   '+[ev[0].train_hits,ev[0].end_hits,ev[0].test_hits].join(' / ')+'\n\n'+ev.map(z=>names[z.phase]+' · '+z.members).join('\n\n');
+  $('audit').innerHTML=table(['CS','Pair','Endpoint','Prior shock','Status','Movement before / during','Bouts','Observed','95% interval','Walk'],f.raw.map((x,j)=>[j+5,f.paired_us[j]??'—',f.endpoint_ms_from_cue[j]+' ms',f.lag_s[j].toFixed(2)+' s',f.reason[j]+(f.singleton[j]?' · singleton':'')+(f.low_motion[j]?' · low':''),frac(f.baseline_fraction[j])+' / '+frac(f.response_fraction[j]),f.baseline_bouts[j]+' / '+f.response_bouts[j],fmt(x),fmt(f.low[j])+' … '+fmt(f.high[j]),fmt(f.v.Walk[j])]));
+ }
+ $('identity').textContent=[f['Fish key'],f.assignments,f.eligibility,f.whole_fish_decision,f.training_check,f.terminal_check,f.min_gap_ms?'Paired gap '+f.min_gap_ms+'–'+f.max_gap_ms+' ms':'',f.history||'No historical list match','Protocol SHA-256 '+f.protocol_sha256].filter(Boolean).join('\n');
+ $('pulses').innerHTML=f.pulses?table(['Shock','Duration (ms)','Valid nodes','Moving nodes'],f.pulses):'Technical hold. See the recorded issues above.';
+ $('note').value=draft[i]?.note||'';$('mark').value=draft[i]?.mark||'';
+}
+function refresh(){
+ hide();for(const [id,btn] of [['pop','all'],['one','inspect'],['methods','how']]){$(id).hidden=view!==id;$(btn).classList.toggle('active',view===id)}
+ $('strip').hidden=view==='methods';$('mode').textContent=(adj()==='Year'?'Strict late':'Sensitivity')+' · '+(omit()?'Other days only':'Same day allowed');
+ if(view==='pop')summary();if(view==='one')inspect()
+}
+function show(id){view=id;refresh();window.scrollTo(0,0)}
+function openFish(i){if(ids.includes(i)){focus=i;show('one')}}
+function move(step){const a=visible.length>1&&visible.includes(focus)?visible:ids;openFish(a[(a.indexOf(focus)+step+a.length)%a.length])}
+$('all').onclick=$('back').onclick=()=>show('pop');$('how').onclick=()=>show('methods');$('inspect').onclick=()=>show('one');
+document.addEventListener('click',e=>{const el=e.target.closest('[data-id]')||e.target.closest('#cases tr')?.querySelector('[data-id]');if(el)openFish(el.dataset.id)});
+for(const n of ['stage','adjust','only','omit'])$(n).onchange=refresh;
+$('query').oninput=list;$('arm').onchange=$('filter').onchange=list;
+$('picker').onchange=()=>openFish($('picker').value);$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('scale').onclick=()=>{wide=!wide;draw()};$('window').onclick=()=>{win=win==='full'?'detail':'full';draw()};
+document.addEventListener('keydown',e=>{if(view==='one'&&!/SELECT|INPUT|TEXTAREA/.test(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});
+function download(name,data,type){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)
+}
+$('export').onclick=()=>{
+ const lines=[['acquisition','fish_key','schedule','adjustment','other_days','eligibility','historical_flag',...fields,'route']];
+ for(const i of visible){const f=fish[i],r=get(i);lines.push([i,f['Fish key'],f.stratum,adj(),!!omit(),f.scope,!!f.history,...fields.map(k=>word(r[k])),r.route])}
+ download('trace3-strict-late.csv',lines.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv')
+};
+@@NOTES@@
+info();refresh();if(ids.includes(location.hash.slice(1)))openFish(location.hash.slice(1));
+</script></body></html>

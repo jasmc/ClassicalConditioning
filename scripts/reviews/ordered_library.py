@@ -144,6 +144,20 @@ def _reconciliation_exclusions(outputs, publication, *, historical_gaps, repo, m
             return '/Volumes/JOAQUIM/ClassicalConditioning Outputs/' + normalized[len(pc_prefix):]
         return normalized
 
+    # A later inventory can identify the exact original without changing
+    # a historical receipt or replacing the current selection.
+    registry = repo / 'records/repository-archive/verified-artifact-locations.json'
+    originals = json.loads(registry.read_bytes()).get('entries', []) if registry.is_file() else []
+
+    def recovered_since_receipt(reference, expected):
+        key = normalized_reference(reference, repo)
+        if not any(item['sha256'] == expected and any(
+                normalized_reference(ref, repo) == key for ref in item['references'])
+                for item in originals):
+            return False
+        resolve_artifact(reference, expected_sha256=expected, repo=repo)
+        return True
+
     current = set()
     former = set()
     history = set()
@@ -188,7 +202,7 @@ def _reconciliation_exclusions(outputs, publication, *, historical_gaps, repo, m
                 missing_recoveries.append('Browser reconciliation verification failed: ' + str(exc))
         elif row['kind'] == 'legend':
             raise ValueError('Recovered legend required for this transition')
-        elif identity not in history:
+        elif identity not in history and not recovered_since_receipt(*identity):
             gaps.append({key: row[key] for key in ('path', 'sha256', 'unavailable_reason')})
         history.add(identity)
     if historical_gaps is not None:

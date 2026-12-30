@@ -449,7 +449,7 @@
     {
       "id": "figure-4",
       "title": "Figure 4 · conditioned-response profiles",
-      "context": "Read the discussion, then compare condition-only, score-group and retrospective legacy-label profiles. The 22 October model pilots are later alternatives, not approved learner validation or freezes.",
+      "context": "Compare late training with pooled catches including Test 1. Nine ten-trial blocks show how the response changes in the provisional Delay selection.",
       "entries": [
         {
           "id": "f4-discussion",
@@ -470,96 +470,6 @@
           "sha256": "16c917d311cf69baa060a723af5bfcdd2554d5a97d78fe2831c178a57e9711b2"
         },
         {
-          "id": "f4-condition",
-          "title": "3sTrace condition-only profiles",
-          "storage": "outputs",
-          "path": "shared/cross-figure-reviews/figures-03-04-3strace-20261020/figure4-condition-profiles.html",
-          "status": "Condition-only scientific draft",
-          "description": "Signed vigor, movement and scaled activity across blocks/catches, without learner labels.",
-          "sha256": "fcbe380ace9a5fd7931ad29384ca9440e4d4e7e0d51954e2436b64aa01c3a96a"
-        },
-        {
-          "id": "f4-score",
-          "title": "3sTrace profiles grouped by Figure 3 score",
-          "storage": "outputs",
-          "path": "shared/cross-figure-reviews/figures-03-04-3strace-20261020/figure4-figure3-score-draft/figure4.html",
-          "status": "Score-group scientific draft",
-          "description": "Descriptive alternative; same-data score groups do not independently validate learning.",
-          "sha256": "7d8ff68a0d9c8d42ca890f2eea31650e35a65a5270ed434fd6acb780dc476e37"
-        },
-        {
-          "id": "f4-design",
-          "title": "Score-group approach: design and limitations",
-          "storage": "outputs",
-          "path": "shared/cross-figure-reviews/figures-03-04-3strace-20261020/figure4-figure3-score-draft/design.md",
-          "status": "Markdown design record",
-          "description": "Score membership, signals, source mapping and same-data limits.",
-          "sha256": "4f1df7a40800c205a29be62e11df2812fb7195cc75147d3466225515a09038bc"
-        },
-        {
-          "id": "f4-catches",
-          "title": "Score-group individual catches",
-          "storage": "outputs",
-          "path": "shared/cross-figure-reviews/figures-03-04-3strace-20261020/figure4-figure3-score-draft/individual-catches.html",
-          "status": "Supplementary draft review",
-          "description": "Individual configured catches for the score-group approach.",
-          "sha256": "983171d11a46dfa33f447bd7736e51336133d2602bd11594d8790e0945934457"
-        },
-        {
-          "id": "f4-legacy",
-          "title": "3sTrace retrospective legacy-WIP subset",
-          "storage": "outputs",
-          "path": "shared/cross-figure-reviews/figures-03-04-3strace-20261020/figure4-classified-preliminary/review.html",
-          "status": "Legacy-label exploratory alternative",
-          "description": "Separate historical-label subset; many expanded-roster fish lack usable saved classes.",
-          "sha256": "995d084d45bfb82920b6cb111ed954e61a428e564a65ed4c27e02cc5934f805b"
-        },
-        {
-          "id": "f4-trace10",
-          "title": "10sTrace condition-only profiles",
-          "storage": "outputs",
-          "path": "shared/cross-figure-reviews/figures-03-04-10strace-20261020/figure4.html",
-          "status": "Condition-only scientific draft",
-          "description": "Signed vigor, movement and scaled activity, without a selected Gate L classifier.",
-          "sha256": "45d5defcc955e764a114f536f4614b0ccc629ae2fdda06653ac2de461e2dfd76"
-        },
-        {
-          "id": "f4-delay-model",
-          "title": "Delay spline-LMM model pilot",
-          "storage": "outputs",
-          "path": "figures/figure-04/assembly/versions/figure4-delay-model-draft-20261022/figure4-delay.html",
-          "status": "22 October exploratory model pilot",
-          "description": "Retrospective groups, contrasts, extrema and fish examples; no independent learner validation.",
-          "sha256": "64e9d4c511534bdaf87b97a8bbbdc155b95605433e3f050cc20acf879631cae2"
-        },
-        {
-          "id": "f4-delay-legend",
-          "title": "Delay model interpretation and limitations",
-          "storage": "outputs",
-          "path": "figures/figure-04/assembly/versions/figure4-delay-model-draft-20261022/legend.md",
-          "status": "Markdown model legend",
-          "description": "Pilot assumptions, unvalidated extrema and unresolved LME/GAMM comparison.",
-          "sha256": "daf982be5fa7b0ad909f118c27c610154c7b01cd49f5ca83777c00c3e4536616"
-        },
-        {
-          "id": "f4-trace3-model",
-          "title": "3sTrace spline-LMM model pilot",
-          "storage": "outputs",
-          "path": "figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/figure4-3strace.html",
-          "status": "22 October exploratory model pilot",
-          "description": "Assay-specific retrospective model alternative, preserving unclassified fish.",
-          "sha256": "3bac3205256886b1826c1aee7ce2cc3938bd15dd414093d9e8cd9f3da04b16d1"
-        },
-        {
-          "id": "f4-trace3-legend",
-          "title": "3sTrace model interpretation and limitations",
-          "storage": "outputs",
-          "path": "figures/figure-04/assembly/versions/figure4-3strace-model-draft-20261022/legend.md",
-          "status": "Markdown model legend",
-          "description": "Group availability and limits for this pilot.",
-          "sha256": "2f37b90739e72873a2c7664a9d74bf07284d5400830e8a390d76802def3e79c1"
-        },
-        {
           "id": "f4-plan",
           "title": "Proposed Figure 4 work and approval gates",
           "storage": "repo",
@@ -575,6 +485,24 @@
           "sha256": "1a3eac9f5bb78f93f94dc138c56cc70c80f0d40365ad499e849be54a8f29c2fa",
           "status": "Study source · discussion, not approval",
           "description": "Canonical Markdown moved from docs/paper/figures/figure-04/review.md. Existing HTML guides retain their original paths."
+        },
+        {
+          "id": "f4-delay-response",
+          "title": "Delay response timing",
+          "storage": "outputs",
+          "path": "figures/figure-04/assembly/studies/delay-manual-20261230-v03/delay.png",
+          "status": "Exploratory",
+          "description": "Provisional manual selection and controls.",
+          "sha256": "f75694efedae39620162fd60e2f573f2355cdf206677143528be3bdc90558148"
+        },
+        {
+          "id": "f4-delay-legend",
+          "title": "Delay response legend",
+          "storage": "outputs",
+          "path": "figures/figure-04/assembly/studies/delay-manual-20261230-v03/legend.md",
+          "status": "Exploratory",
+          "description": "Provisional manual selection and controls.",
+          "sha256": "c376ba73c14b5c2190f992d38d9b68145a2721a79c07a3a321752b4d08f77953"
         }
       ]
     },

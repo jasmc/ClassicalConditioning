@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure 3 · Delay · Testing the random-walk decisions</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#132f3d;--green:#00694f;--blue:#245ea1;--muted:#465d6d;--line:#d6e1e3;--bg:#f2f6f7;--pale:#e3f3ec}
+body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1480px;margin:auto;padding:17px 26px 28px}h1,h2,p{margin:0}h1{font-size:clamp(22px,2.1vw,31px);letter-spacing:-.7px}h2{font-size:19px;line-height:1.28}p,.muted{color:var(--muted)}
+header,.line,.tabs,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.spread{justify-content:space-between}
+header{margin-bottom:13px}.eyebrow{font-size:11px;font-weight:bold;letter-spacing:1.7px;text-transform:uppercase;color:var(--green)}
+button,select{font:inherit;color:var(--ink);background:white;cursor:pointer;border:1px solid #c8d6da;border-radius:6px;padding:6px 11px}button:hover,select:hover{background:#e8f4ee}button.active{background:var(--ink);color:white;border-color:var(--ink)}button:focus-visible,select:focus-visible{outline:3px solid #e7ab3d}button:disabled{opacity:.42;cursor:default}
+.tabs{gap:4px}nav button{font-weight:bold;padding:8px 14px}
+.box{background:white;border-radius:10px;border:1px solid var(--line);padding:15px 19px;margin:10px 0}
+#bar{padding:9px 14px;gap:9px}#bar label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px}
+#bar select{font-weight:bold}#pos{font-size:12px}#fish{min-width:102px}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:right}th{font-weight:bold;color:var(--muted);white-space:nowrap}th,td{padding:6px 10px;border-bottom:1px solid #e2e9eb}
+th:first-child,td:first-child{text-align:left}tbody tr:last-child>*{border-bottom:0}
+.scroll{overflow:auto}.tiny{font-size:12px}.border{border-left:1px solid #d5e0e2}.chip{display:inline-block;font-size:12.5px;text-align:center;padding:3px 8px;line-height:1.3;border-radius:5px;font-weight:bold}
+.Strong{background:#d6f1e4;color:#005138}.Potential{background:#fff0d3;color:#844c00}.Below{background:#edf1f3;color:#394b56}.Unknown{background:#f0e9f7;color:#714486}
+#counts thead tr:first-child th{text-align:center}.tint{background:#edf5fa}.matrix{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:12px}
+.list tr{cursor:pointer}.list tr:hover{background:#eff7f3}.list th,.list td{padding:3px 4px;white-space:nowrap;text-align:center}
+.list td:first-child,.list th:first-child{text-align:left}.list button{border:0;background:none;color:#154e78;font-weight:bold;padding:2px 6px;text-decoration:underline;text-underline-offset:2px}
+.list .chip{font-size:12px;padding:2px 6px;min-width:78px}.list tr.focus{background:#dfeff3}.list .diff{color:#a6610a;font-weight:bold}
+#atlas{padding:14px 18px}.legend{gap:6px 16px;font-size:12px;color:var(--muted);margin:7px 0 4px}
+.key{display:inline-block;vertical-align:middle;width:19px;height:9px;border-radius:2px;margin-right:4px}
+#chart{display:block;width:100%;height:auto;min-width:790px;touch-action:pan-y}svg text{font-family:Arial,sans-serif;fill:var(--ink)}
+#tooltip{position:fixed;z-index:5;pointer-events:none;background:#102e3df5;border-radius:7px;padding:10px 14px;color:#fff;max-width:320px;font-size:13px;line-height:1.55;box-shadow:0 6px 16px #132f3d30}
+details{border-top:1px solid var(--line);padding:10px 0 2px;margin-top:9px}summary{cursor:pointer;font-weight:bold}summary:hover{color:var(--green)}
+details p,details li{margin-top:7px;max-width:112ch}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Arial,sans-serif;color:var(--muted)}[hidden]{display:none!important}
+#readout{font-size:13px;margin:6px 0 0}.hint{border-left:3px solid #447c96;padding-left:9px}
+footer{color:var(--muted);font-size:12px;margin:10px 1px}
+#printTitle{display:none}
+@media(max-width:980px){main{padding:12px}.matrix{grid-template-columns:1fr}.box{padding:12px}#atlas{padding:10px}h1{font-size:22px}}
+@media print{body{background:white}main{padding:0}nav,#bar,#tooltip,#windowBtns,button.pick,#detailsToggle{display:none!important}.box{border:0;padding:0!important}.scroll{overflow:visible}#chart{min-width:0}#printTitle{display:block}.matrix{grid-template-columns:1fr 1fr;gap:8px}#atlas,.matrix{break-inside:avoid}button{border:none}.list .chip{min-width:0;font-size:9px}*{print-color-adjust:exact} @page{size:landscape;margin:8mm}}
+
+#bar{padding:10px 14px;margin-bottom:6px}#bar label{font-size:13px}
+#presets{gap:6px} #presets button{font-size:13px;padding:4px 10px}
+#counts th,#counts td{padding:4px 9px}#counts th:first-child{text-align:left}
+#counts tr[data-mode]{cursor:pointer}tr.selected{background:#e2f4eb}#counts tr:hover td,.list tr:hover{background:#eef6fa}
+h2{font-size:19px} .compact{margin:8px 0}.line{gap:7px}.box{padding:12px 16px}
+.picker{font-weight:bold;font-size:13px;padding:4px 8px;color:#245ea1}
+#main{max-width:1390px}.small{font-size:13px}#counts button{border:0;background:transparent;padding:1px;color:#215671;font-weight:bold}
+#changes{font-size:13px;margin:6px 0 0}.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#detail,#matrix{min-width:0}#main>div{min-width:0}.keyline{padding-top:5px}
+#chart{min-width:960px}#notes{font-size:13px}.list .chip{min-width:80px}
+#decision td,#decision th,#numbers td,#numbers th{padding:5px 8px;white-space:nowrap}
+#support{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:10px 0}
+#support p{border-left:3px solid #9dbec7;padding:0 10px;font-size:13px}
+#support b{display:block;color:var(--ink);margin-bottom:3px}
+#fish{min-width:76px}#audit{max-height:405px}#narrative{max-width:110ch}
+#quick{margin-left:auto} #readout{line-height:1.75} #readout button,#changes button{padding:2px 6px}
+#status{color:#2c5964;font-size:13px}.tag{color:#66458a}
+@media(max-width:850px){#support{grid-template-columns:1fr;gap:6px}#quick{margin:0}#presets{flex-wrap:wrap}#main{padding:9px}.box{padding:11px}}
+@media print{#presets,#quick,#export,#picker,#filter{display:none}#chart{min-width:0}#main{max-width:none}body{font-size:12px}#counts td,#counts th{padding:3px 4px}}
+</style></head>
+<body><main id="main">
+<header><div><div class="eyebrow">Figure 3 &nbsp; / &nbsp; Delay conditioning &nbsp; · &nbsp; exploratory</div>
+<h1>Which fish show sustained slowing?</h1></div>
+<nav class="tabs"><button data-view="table">All fish</button><button data-view="three">Three cases</button><button data-view="one">Inspect a fish</button></nav></header>
+<div id="bar" class="line box">
+<label>Pre <select id="pre"><option value="Fixed">Original SD limit</option><option value="Open">Remove SD limit</option><option value="Walk" selected>Walk uncertainty</option></select></label>
+<label>Controls <select id="ref"><option value="Adjusted">Adjusted</option><option value="Ranks">Empirical ranks</option><option value="Series">Series only</option><option value="Guarded" selected>Guard extrapolation</option></select></label>
+<label>Training <select id="timing"><option value="Late">Strict late</option><option value="Scan" selected>Allow episode</option><option value="Continuity">Check continuity</option></select></label>
+<label><input type="checkbox" id="omit"> Exclude own day</label>
+<button id="export" style="margin-left:auto">Export calls</button>
+</div>
+<div class="line" id="presets"><button data-mode="Fixed-Adjusted-Late">Original</button><button data-mode="Walk-Adjusted-Late">Pre only</button><button data-mode="Fixed-Guarded-Late">Controls only</button><button data-mode="Fixed-Adjusted-Scan">Timing only</button><button data-mode="Walk-Guarded-Scan">All three</button><button data-mode="Walk-Guarded-Continuity">All + continuity</button><div class="tabs" id="quick"></div></div>
+<div class="box" id="overview">
+<div class="line spread"><h2>Original → selected</h2>
+<label>Compare <select id="target"></select></label>
+<label>List <select id="filter"><option value="all">All fish</option><option value="diff">Changed calls</option><option value="flags">Selected flags</option><option value="D">Delay</option><option value="U">Controls</option><option value="unresolved">Unclassified</option></select></label>
+<span id="status"></span></div>
+<div class="scroll compact"><table id="counts"></table></div>
+<div id="readout"></div><div id="changes"></div>
+<details id="fair"><summary>Does the number of comparable controls change who passes?</summary>
+<p>Fewer peers make the 0.20 cutoff harder to reach. Compare the same search with zero or one allowed tie or loss for every fish. Keep the minimum support and within-series majority. This check uses the selected Pre and controls with the episode option on. It leaves the scores above unchanged.</p>
+<div id="sweep" class="scroll"></div><p id="affected"></p></details>
+<div class="matrix" id="matrix"></div>
+<p class="tiny compact">Select any fish for the measurements. Counts always include both full groups. Potential is additional to Strong. The original column always includes same-day controls. Unclassified includes evidence confined to one phase.</p>
+</div>
+<div class="box" id="detail" hidden>
+<div class="line spread"><h2 id="fishTitle"></h2>
+<div id="picker" class="tabs"><button id="prev" aria-label="Previous fish">←</button><select id="fish" aria-label="Fish"></select><button id="next" aria-label="Next fish">→</button></div>
+<div class="tabs" id="windowBtns"><button data-window="full">Full history</button><button data-window="detail">Decision windows</button><button id="scale">Wider scale</button></div></div>
+<p id="subtitle" class="small compact"></p>
+<div id="picture">
+<div class="line spread"><h2 id="caption"></h2><span class="muted small" id="method"></span></div>
+<div class="legend" id="key"></div>
+<div class="scroll"><svg id="chart" role="img" aria-label="Observed and modeled changes in vigor across cues"></svg></div>
+<p id="chartNote" class="tiny"></p></div>
+<div id="caseBtns" class="line compact"></div>
+<div id="oneInfo">
+<div class="scroll"><table id="decision"></table></div>
+<div id="support"></div>
+<p class="hint small" id="narrative"></p>
+<details id="numbers"><summary>Why each phase passed or failed</summary><div class="scroll" id="scores"></div><div id="rel"></div></details>
+<details id="robust"><summary>Which control days matter?</summary><div id="days" class="scroll"></div></details>
+<details><summary>Every measured cue and gap</summary><div class="scroll" id="audit"></div></details>
+<details><summary>Original visual review and identity</summary><p id="rating"></p></details>
+</div>
+</div>
+<div class="box" id="notes">
+<p><b>Vigor while swimming.</b> Negative means slower during the cue than immediately before it. No swimming leaves vigor undefined. Test uses Pre and Tests 1–5 only. A late Test response cannot qualify a fish. The control checks use the same rules, leaving the focal fish out.</p>
+<details><summary>How to read the changes</summary>
+<p>Keep the original walk and its gaps. Switch one criterion at a time above. Open a fish, use ← or →, and hover over a cue for the actual measurements. The original used a hard limit on the variability of late Pre. Removing the limit keeps the old precision estimate. Walk uncertainty also uses the fitted late Pre uncertainty, with all Pre as context. Sparse or drifting Pre still blocks scoring.</p>
+<p>The adjusted model predicts one control given its Pre and series. Guard extrapolation switches to ranks if the fitted Pre lies outside the range of peers in that series. It also checks the direction within series. Empirical ranks compare both the level and the change with pooled peers. With this few controls ranks alone cannot produce Strong. Series only compares both quantities using series means and pooled residual spread, without fitting a Pre slope.</p>
+<p>Strict late requires repeated measured reductions in the last ten and last five. Allow episode can also count an earlier 15-cue stretch. Later stretches get more weight. Each fish competes against each peer on shared measured slots with the entire search repeated. Check continuity holds back earlier support if raw and fitted final-five means return to Pre or higher, or the end is too sparse. A missing cue never counts as a repetition. Episode scores are descriptive. Smoothing precision still differs.</p>
+<p>Supported Test keeps the Test tier only for fish also passing Training. Overall can also qualify through the two periods together, or Strong late Training plus Test 1. An earlier episode with a Test flag adds at most Potential on its own. Below indicates measured evidence short of this rule. Unclassified also covers sparse data and isolated evidence.</p>
+<p>All fish are pending whole-fish review. Historical exclusions may favor active fish. The preselected 75 recordings lost 41 on one or both lists. The source inventory records other exclusions separately. The same curves guided development. Small, shared control sets and repeated comparisons limit interpretation. These screens cannot estimate learning prevalence or an unbiased error rate.</p></details>
+<details><summary>Exact rules, version and provenance</summary><pre id="rule"></pre></details>
+</div><footer>Figure 3 · 29 December 2026 &nbsp; / &nbsp; D = paired Delay · U = unpaired control · Same IDs as the original picker. Offline, read-only review.</footer>
+</main><div id="tooltip" hidden></div>
+<script id="data" type="application/json">@@PAYLOAD@@</script>
+<script>
+'use strict';
+const src=JSON.parse(document.getElementById('data').textContent), $=i=>document.getElementById(i);
+const {fish,methods}=src, ids=Object.keys(fish), controls=ids.filter(k=>k[0]=='U'), tiers=['Strong','Potential','Below','Unknown'];
+let focus='D02',view='table',win='full',wide=false;
+const words={Strong:'Strong',Potential:'Potential',Below:'Below',Unknown:'Unclassified'};
+const colors={Strong:'#006d4f',Potential:'#ad6200',Below:'#536e80',Unknown:'#85548b'};
+const names={Overall:'Overall',Test:'Test alone',Training:'Training',Supported:'Supported Test',Late:'Strict late',Together:'Joint periods',Rapid:'Late + Test 1'};
+const chip=k=>'<span class="chip '+k+'">'+words[k]+'</span>', option=(k,s)=>'<option value="'+k+'">'+s+'</option>';
+const pct=x=>Math.expm1(x)*100, fmt=x=>x==null?'—':(x>0?'+':'')+pct(x).toFixed(1)+'%', num=x=>x==null?'—':x.toFixed(3);
+const active=()=>[$('pre').value,$('ref').value,$('timing').value].join('-'), omit=()=>+$('omit').checked;
+const get=(i,m=active(),o=omit())=>fish[i].calls[o][m], base=i=>get(i,src.base,0);
+const stage=()=>$('target').value, positive=k=>k==='Strong'||k==='Potential';
+const pick=i=>'<button class="picker" data-id="'+i+'">'+i+'</button>';
+const jump=a=>a.length?a.map(pick).join(' '):'none';
+const join=a=>a.length?a.join(', '):'none';
+const tab=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const val=k=>$(k).selectedOptions[0].textContent;
+const choices=()=>val('pre')+' · '+val('ref')+' · '+val('timing')+(omit()?' · Day out':'');
+$('target').innerHTML=Object.entries(names).map(([k,v])=>option(k,v)).join('');
+$('fish').innerHTML=ids.map(i=>option(i,i)).join('');
+$('quick').innerHTML=jump(['D02','D14','D17','D09','D15','U02']);
+$('rule').textContent=src.id+'\nNumerical manifest SHA-256  '+src.sha+'\nCompared with '+src.baseline+' / Walk Main\nParent  '+src.parent+'\n\n'+src.legend;
+const svg=$('chart'), ns='http://www.w3.org/2000/svg';
+function put(tag,attr,value,parent=svg){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attr))n.setAttribute(k,v);if(value!=null)n.textContent=value;parent.append(n);return n}
+function txt(x,y,s,size=13,bold=false,anchor='start',color='#132f3d'){
+ return put('text',{x,y,'text-anchor':anchor,style:'font-size:'+size+'px;font-weight:'+(bold?700:400)+';fill:'+color},s)}
+const line=(x,y,r,s,stroke,w=1)=>put('line',{x1:x,y1:y,x2:r,y2:s,stroke,'stroke-width':w});
+function quant(a,q){const k=q*(a.length-1),lo=Math.floor(k);return a[lo]+(a[Math.ceil(k)]-a[lo])*(k-lo)}
+function values(id,m){return fish[id].v[m]}
+function pool(id,m){
+ const elig=controls.filter(x=>x!==id&&(!omit()||fish[id].day!==fish[x].day));
+ return values(id,m).map((_,j)=>{const a=elig.map(x=>values(x,m)[j]).filter(x=>x!=null).sort((a,b)=>a-b);
+ return a.length>=3?[quant(a,.25),quant(a,.5),quant(a,.75),a.length]:[null,null,null,a.length]})
+}
+function tip(e,s){const t=$('tooltip');t.innerHTML=s;t.hidden=false;
+ t.style.left=Math.max(2,Math.min(innerWidth-t.offsetWidth-6,e.clientX+13))+'px';
+ t.style.top=Math.max(2,Math.min(innerHeight-t.offsetHeight-10,e.clientY+12))+'px'}
+function hide(){ $('tooltip').hidden=true }
+function panel(x,w,top,h,start,end,offset,title,m,idx,rows){
+ const f=fish[focus], over=false, ref=pool(focus,m);
+ const X=j=>x+(j-start+.5)*w/(end-start+1);
+ const high=wide?70:30,low=wide?-80:-50,Y=v=>top+h*(high-Math.max(low,Math.min(high,pct(v))))/(high-low);
+ const slots=Array.from({length:end-start+1},(_,n)=>n+start);
+ const u=slots.map(j=>j-5);
+ put('rect',{x,y:top,width:w,height:h,fill:'#f7fafb'});
+ const ep=episode(focus);
+ if(start===15&&ep.score>0&&$('timing').value!=='Late')line(X(14+ep.start),top+3,X(14+ep.end),top+3,'#9b69af',3);
+ if(start===15)line(X(55),top+h+2,X(64),top+h+2,'#345663',2);
+ if(idx===0)txt(x+w/2,top-12,title,14,true,'middle');
+ for(const k of (wide?[-60,-30,0,30,60]:[-40,-20,0,20])){
+  const y=Y(Math.log1p(k/100));line(x,y,x+w,y,k===0?'#97a9ad':'#dee6e8',k===0?1.1:.7);
+  if(start===5||start===10)txt(x-6,y+4,k+'%',11,false,'end','#546a78')
+ }
+ const ix=slots.filter(j=>j===start||j===end||((end-start<=10||(j-offset)%(end-start>25?10:5)===0)&&j>start+1&&j<end-1));
+ if(end-start<=9)ix.splice(0,ix.length,...slots);
+ ix.forEach(j=>txt(X(j),top+h+15,j-offset,11,false,'middle','#465d6d'));
+ function path(arr,color,thick,opacity=1,lower=null,parent=svg){
+  let group=[];
+  function flush(){
+   if(!group.length)return;
+   let d='M'+group.map(j=>X(j+5)+','+Y(arr[j])).join('L');
+   if(lower)d+='L'+[...group].reverse().map(j=>X(j+5)+','+Y(lower[j])).join('L')+'Z';
+   if(group.length>1)put('path',{d,opacity,stroke:lower?'none':color,fill:lower?color:'none','stroke-width':thick,'stroke-linecap':'round','stroke-linejoin':'round'},null,parent);
+   else if(!lower)put('circle',{cx:X(group[0]+5),cy:Y(arr[group[0]]),r:thick,fill:color,opacity},null,parent);
+   else line(X(group[0]+5),Y(lower[group[0]]),X(group[0]+5),Y(arr[group[0]]),color,2);
+   group=[];
+  }
+  for(const j of u){if([15,65,70].includes(j+5))flush();
+   if(arr[j]==null)flush();else group.push(j)}
+  flush();
+ }
+ path(ref.map(x=>x[2]),'#cedff0',1,.84,ref.map(x=>x[0]));path(ref.map(x=>x[1]),'#245ea1',1.65);
+
+ if(m==='Walk')path(f.upper,'#a4d8c6',1,.58,f.lower);
+ const curve=values(focus,m);
+ const mark=(x,v,col)=>{
+  if(v!=null&&(pct(v)>high||pct(v)<low)){const p=Y(v),d=pct(v)>high?1:-1;put('path',{d:'M'+x+','+p+'l-3,'+4*d+'h6Z',fill:col})}
+ };
+ for(const j of u){
+  const px=X(j+5), col=f.low_motion[j]?'#b45c00':'#526273';
+  if(f.raw[j]==null){line(px,top+h-5,px,top+h,'#8b5c73',2);continue}
+  if(f.reason[j]!=='used'){const py=Y(f.raw[j]);line(px-3,py-3,px+3,py+3,'#9b909a',1.5);line(px-3,py+3,px+3,py-3,'#9b909a',1.5);continue}
+  if(!over&&f.low[j]!=null&&f.high[j]!=null){
+   line(px,Y(f.low[j]),px,Y(f.high[j]),'#94a3ab',1.1);
+   for(const v of [f.low[j],f.high[j]]){line(px-2,Y(v),px+2,Y(v),'#94a3ab');mark(px,v,'#738493')}
+  }
+ }
+ path(curve,'#00694f',2.4);
+ for(const j of u){
+  const px=X(j+5);
+  if(curve[j]!=null){put('circle',{cx:px,cy:Y(curve[j]),r:win==='detail'?2.8:1.55,fill:'#00694f'});mark(px,curve[j],'#00694f')}
+  if(f.reason[j]==='used'){
+   put('circle',{cx:px,cy:Y(f.raw[j]),r:win==='detail'?3.4:2.3,fill:f.low_motion[j]?'#b45c00':'#132f3d',stroke:'white','stroke-width':.85});
+   mark(px,f.raw[j],'#132f3d')
+  }
+  if(!over){
+   const id=focus,b=put('rect',{x:px-w/u.length/2,y:top,width:w/u.length,height:h,fill:'transparent'});
+   b.onpointermove=e=>tip(e,'<b>'+id+' · CS '+(j+5)+' · '+title+' '+(j+5-offset)+'</b><br>Observed '+fmt(f.raw[j])+' · '+f.reason[j]+(f.low_motion[j]?' · low movement':'')+
+    '<br>Walk '+fmt(curve[j])+(curve[j]==null?'':' ('+fmt(f.lower[j])+' to '+fmt(f.upper[j])+')')+'<br>Moving before / during '+frac(f.baseline_fraction[j])+' / '+frac(f.response_fraction[j])+'<br>Bouts '+f.baseline_bouts[j]+' / '+f.response_bouts[j]+'<br>Control median '+fmt(ref[j][1])+' · n = '+ref[j][3]+(f.low[j]!=null?'<br>Bout interval '+fmt(f.low[j])+' to '+fmt(f.high[j]):''));
+   b.onpointerleave=hide;
+  }
+ }
+}
+const frac=x=>x==null?'—':(100*x).toFixed(1)+'%';
+const episode=i=>fish[i].episodes[omit()][$('pre').value];
+function table(){
+ const k=stage(),filter=$('filter').value;
+ const changes=ids.filter(i=>base(i)[k]!==get(i)[k]), rows=ids.filter(i=>filter==='all'||i[0]===filter||filter==='diff'&&changes.includes(i)||filter==='flags'&&positive(get(i)[k])||filter==='unresolved'&&get(i)[k]==='Unknown');
+ const head=tiers.map(t=>'<th>'+words[t]+'</th>').join('');
+ const modes=[['Original',src.base,0],['Pre only','Walk-Adjusted-Late',omit()],['Controls only','Fixed-Guarded-Late',omit()],['Timing only','Fixed-Adjusted-Scan',omit()],['All three','Walk-Guarded-Scan',omit()],['All + continuity','Walk-Guarded-Continuity',omit()]];
+ if(!modes.some(([,m,o])=>m===active()&&o===omit()))modes.push(['Custom',active(),omit()]);
+ $('counts').innerHTML='<thead><tr><th></th><th colspan="4" class="border">Delay · 19 fish</th><th colspan="4" class="border tint">Unpaired controls · 15 fish</th></tr><tr><th>'+names[k]+'</th>'+head+head+'</tr></thead><tbody>'+modes.map(([name,m,o])=>'<tr data-mode="'+m+'" data-omit="'+o+'" class="'+(m===active()&&o===omit()?'selected':'')+'"><th><button>'+name+(o?' · day out':'')+'</button></th>'+['D','U'].map(arm=>tiers.map((t,j)=>'<td class="'+(j?'':'border ')+(arm==='U'?'tint':'')+'">'+ids.filter(i=>i[0]===arm&&get(i,m,o)[k]===t).length+'</td>').join('')).join('')+'</tr>').join('')+'</tbody>';
+ $('status').textContent=changes.length+' changed · '+rows.length+' listed';
+ const inBoth=arm=>ids.filter(i=>i[0]===arm&&base(i)[k]!=='Unknown'&&get(i)[k]!=='Unknown');
+ const flags=(arm,s)=>ids.filter(i=>i[0]===arm&&positive(get(i)[s]));
+ $('readout').innerHTML='<b>Selected '+names[k]+'</b> &nbsp; Delay '+flags('D',k).length+'/19 · Controls '+flags('U',k).length+'/15 &nbsp; · &nbsp; Classified under both rules, '+inBoth('D').length+' Delay and '+inBoth('U').length+' controls. &nbsp; <b>Control flags</b> &nbsp; '+['Training','Test','Supported','Overall'].map(s=>names[s]+' '+jump(flags('U',s))).join(' &nbsp; · &nbsp; ');
+ const flows={};changes.forEach(i=>{let key=words[base(i)[k]]+' → '+words[get(i)[k]];(flows[key]??=[]).push(i)});
+ $('changes').innerHTML=Object.entries(flows).map(([v,a])=>v+' '+jump(a)).join(' &nbsp; · &nbsp; ')||'No changes from the original.';
+ $('matrix').innerHTML=['D','U'].map(arm=>'<div class="scroll"><table class="list"><thead><tr><th>'+(arm==='D'?'Delay':'Control')+'</th><th>Original</th><th>Selected</th><th>Training</th><th>Test</th><th>Support</th></tr></thead><tbody>'+rows.filter(i=>i[0]===arm).map(i=>'<tr data-id="'+i+'" class="'+(changes.includes(i)?'focus':'')+'"><td>'+pick(i)+'</td>'+[base(i)[k],get(i)[k],get(i).Training,get(i).Test,get(i).Supported].map(t=>'<td>'+chip(t)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>').join('');
+}
+function fairness(){
+ const assess=ids.filter(i=>episode(i).Episode!=='Unknown');
+ const alternative=(i,n)=>{
+  const q=episode(i);
+  return n<0?positive(q.Episode):q.Episode!=='Unknown'&&q.peers-q.wins<=n&&2*q.same_wins>q.same_n;
+ };
+ const late=i=>get(i,[$('pre').value,$('ref').value,'Late'].join('-'));
+ const results=[-1,0,1].map(n=>{
+   const col=[n<0?'Score ≤ 0.20':n?'At most one miss':'Win every comparison'];
+   for(const arm of ['D','U']){
+    const roster=ids.filter(i=>i[0]===arm),known=assess.filter(i=>i[0]===arm);
+    const flags=known.filter(i=>alternative(i,n)),all=roster.filter(i=>positive(late(i).Overall)||positive(late(i).Test)&&flags.includes(i));
+    const peers=known.map(i=>episode(i).peers);
+    col.push(peers.length?Math.min(...peers)+'–'+Math.max(...peers):'—',flags.length+'/'+known.length,all.length+'/'+roster.length);
+    if(arm==='U')col.push(join(flags));
+   }
+   return col;
+ });
+ $('sweep').innerHTML=tab(['Episode check','Delay peers','Episodes / assessed','Overall','Control peers','Episodes / assessed','Overall','Control episodes'],results);
+ $('affected').innerHTML='Episode lost with zero misses allowed · '+jump(assess.filter(i=>alternative(i,-1)&&!alternative(i,0)))+' &nbsp; Gained with one allowed · '+jump(assess.filter(i=>!alternative(i,-1)&&alternative(i,1)))+'. The same missing cues apply to each pair, but different pairs can have different windows.';
+}
+function drawPlot(){
+ const three=view==='three',show=three?['D02','D14','D17']:[focus],save=focus;
+ $('picker').hidden=three;$('oneInfo').hidden=three;
+ $('fish').value=focus;
+ $('fishTitle').textContent=three?'D02, D14 and D17':focus+' · '+(focus[0]==='D'?'Delay':'Unpaired control')+' · '+fish[focus].day;
+ $('subtitle').textContent=three?'The same walks under every rule. Open a row below to see the evidence.':'Choose any rule above to compare it with the original. Hover over a cue or open the measurement table below.';
+ $('caption').textContent='Change in vigor during the cue';
+ $('method').textContent=choices();
+ $('key').innerHTML=[['#00694f','Individual walk'],['#132f3d','Observed'],['#b45c00','<10% swimming'],['#cedff0','Controls · median and middle 50%'],['#a4d8c6','Walk 95% band'],['#94a3ab','Bout 95% interval']].map(([c,s])=>'<span><i class="key" style="background:'+c+'"></i>'+s+'</span>').join('');
+ const H=three?122:220,step=H+32;
+ svg.replaceChildren();svg.setAttribute('viewBox','0 0 1280 '+(step*show.length+28));
+ const panels=win==='full'?[[246,182,5,14,0,'Pre · CS'],[446,492,15,64,14,'Training'],[956,110,65,69,64,'Test 1–5'],[1085,187,70,94,64,'Later Test']]:
+ [[246,250,10,14,0,'Late Pre · CS'],[515,465,55,64,14,'Late Training'],[1000,268,65,69,64,'Early Test']];
+ show.forEach((i,j)=>{
+   focus=i;
+   const y=30+j*step, r=get(i),f=fish[i],l=base(i);
+   txt(3,y+15,i,20,true);txt(60,y+14,'Overall',13,false,'start','#506775');
+   txt(3,y+39,words[l.Overall]+' → '+words[r.Overall],14,true,'start',colors[r.Overall]);
+   txt(3,y+62,'Training   '+words[r.Training],14);
+   txt(3,y+82,'Early Test   '+words[r.Test],14);
+   txt(3,y+105,r.route.split(' / ')[0],13,true,'start','#465d6d');
+   if(!three){
+    txt(3,y+138,'Measured cues',13,true);
+    txt(3,y+159,'Late Pre   '+f.PreN+'/5',14);txt(3,y+179,'Late Training   '+f.TrainingN+'/10',14);
+    txt(3,y+199,'Early Test   '+f.TestN+'/5',14);
+   }
+   for(const [x,w,a,b,o,t] of panels)panel(x,w,y,H,a,b,o,t,'Walk',j,[]);
+ });
+ focus=save;
+ $('chartNote').textContent='Negative values mean slower swimming during the cue. '+(win==='full'?'Dark underline = last ten. '+($('timing').value!=='Late'?'Purple = best qualifying 15-cue window on the fish’s own data. ':''):'')+'Cross = excluded. Bottom tick = unavailable. Triangles mark clipping. Blue shows available controls at each cue, separate from the scoring reference.';
+ $('caseBtns').innerHTML=three?show.map(i=>'<button data-id="'+i+'">Inspect '+i+' →</button>').join(''):'';
+ if(!three)inspect(focus);
+}
+function inspect(i){
+ const f=fish[i],r=get(i),orig=base(i),pre=$('pre').value,ref=$('ref').value,timing=$('timing').value;
+ const ev=f.evidence[omit()][pre],ep=episode(i),test=ev.Test,late=ev.Training;
+ const fields=['Late','Episode','Training','Test','Supported','Together','Rapid','Overall'];
+ const matrix=[['Original',orig],['Selected',r],['Other days',get(i,active(),1)],['Continuity',get(i,[pre,ref,'Continuity'].join('-'))]];
+ $('decision').innerHTML='<thead><tr><th>Rule</th>'+fields.map(k=>'<th>'+(names[k]||k)+'</th>').join('')+'<th>Overall evidence</th></tr></thead><tbody>'+matrix.map(([n,x],j)=>'<tr class="'+(j===1?'selected':'')+'"><th>'+n+'</th>'+fields.map(k=>'<td>'+(j===0&&k==='Episode'?'—':chip(x[k]))+'</td>').join('')+'<td>'+x.route+'</td></tr>').join('')+'</tbody>';
+ const preWhy=f.PreN<3?'Fewer than three usable late Pre cues.':Math.abs(f.slope)>.08?'Late Pre slope exceeds the drift limit.':f.sd>.20?(pre==='Fixed'?'Fails the original SD limit.':'The raw SD veto is off.'):'Passes the original Pre checks.';
+ const peak=ep.score==null?'Episode unassessable. ':ep.score>0?'Best stretch '+ep.start+'–'+ep.end+' ('+ep.hits+'/'+ep.n+' raw reductions). ':'No qualifying stretch on own data. ';
+ const timingWhy=ep.peers?'Beat '+ep.wins+'/'+ep.peers+' peers, score '+num(ep.rank)+'. ':'No comparable searches. ';
+ const end=f.PreN<3?'':f.return_pre==='Returned'?'Last five returned to Pre or higher.':f.return_pre==='Sparse'?'Sparse final five.':'Last five walk '+fmt(f.lastWalk)+'.';
+ $('support').innerHTML='<p><b>Late Pre · '+fmt(f.PreWalk)+' on the walk</b>'+preWhy+' Raw '+fmt(f.PreMean)+', SD '+num(f.sd)+'. '+f.low_pre+'/'+f.PreN+' usable cues with little movement.'+(f.lo==null?'':' Walk mean 95% interval '+fmt(f.lo)+' to '+fmt(f.hi)+'.')+'</p>'+
+ '<p><b>Training · '+words[r.Training]+'</b>Late walk '+fmt(f.TrainingWalk)+'. '+late.train_hits+'/'+late.train_comparable+' comparable cues pass both checks. '+(timing==='Late'?late[ref+'_reason']+'. ':peak+timingWhy)+end+'</p>'+
+ '<p><b>Early Test · '+words[r.Test]+'</b>Walk '+fmt(f.TestWalk)+'. '+test.test_hits+'/'+test.test_comparable+' opening cues pass both checks. '+test[ref+'_reason']+'. '+(test.outside?'Pre beyond same-series peers. ':'')+'Test 1 measured '+fmt(f.use[60])+'.</p>';
+ $('narrative').textContent=(f.note||'Use the phase evidence below to separate missing measurements, the size of the drop and the available controls.')+(timing==='Late'?' Episode is shown for context only under Strict late.':'');
+ const scoreRows=[];
+ for(const [title,records,rule] of [['Original',f.evidence[0].Fixed,'Adjusted'],['Selected',ev,ref]]){
+  for(const k of ['Training','Test','Together','Rapid']){
+   const q=records[k],p=rule==='Series'?q.series_tail:rule==='Ranks'||rule==='Guarded'&&q.outside?q.rank:q.tail;
+   scoreRows.push([title+' · '+(k==='Training'?'Strict late':k),fmt(q.level),num(q.z),q.peers,q.neighbors,fmt(q.prediction),num(q.tail),num(q.rank),num(q.series_tail),'<b>'+num(p)+'</b>',chip(q[rule]),q[rule+'_reason']]);
+  }
+ }
+ $('scores').innerHTML=tab(['Period','Walk¹','Drop / SE','Peers','Near','Adjusted fit','Adj. tail','Rank','Series','Used²','Call','Reason'],scoreRows);
+ const details=k=>{const q=ev[k];return '<p><b>'+k+'</b> · '+(q.members||'No peers')+'<br>Fitted Pre range in this series '+fmt(q.same_min)+' to '+fmt(q.same_max)+' · pooled '+fmt(q.pool_min)+' to '+fmt(q.pool_max)+' · level rank '+num(q.level_rank)+' · change rank '+num(q.drop_rank)+'.</p>'};
+ $('rel').innerHTML='<p>¹ Joint rows average periods. Rapid uses measured Test 1. ² Smaller is more unusual. Joint scores include the two-route penalty. A score alone cannot pass the rule. Missing estimates display as —.</p><p>Pre, log units · early mean '+num(f.early_pre)+' · all-Pre slope '+num(f.all_slope)+' · late slope '+num(f.slope)+' · typical bout SE '+num(f.bout_rms)+' · fitted extra scatter '+num(f.scatter_rms)+'. Both noise scales are root mean squares. The model cannot fully separate biological variation from measurement noise.</p>'+details('Training')+details('Test')+'<p><b>Episode</b> · '+(ep.members||'No qualifying comparisons')+'<br>'+peak+timingWhy+'The comparison uses each pair’s shared positions. The best window can differ across pairs. Require at least six peers, two per series and three Pre neighbors. Ties count against the target.</p>';
+ const series=f.days[timing];
+ $('days').innerHTML='<p>Fixed sensitivity for Walk uncertainty with Guard extrapolation and this Training rule. Drop each control day in turn. The same observations recur across rows. The checkbox above excludes only the focal day.</p>'+tab(['Omit date','Controls removed','Training','Test alone','Joint','Episode score','Overall'],series.map(x=>[x.drop_day,x.dropped,chip(x.Training),chip(x.Test),chip(x.Together),num(x.episode_rank),chip(x.Overall)]));
+ $('rating').textContent=i+' · '+f.fish+' · '+f['Fish key']+' · '+(f.original_rating?'Original picker rating “'+f.original_rating+'”.':'No manual rating.')+' Visual judgments used the same curves. They were never used as scoring inputs.'+(i==='D09'?' Later correction applies to early Test. No revised overall rating is assumed.':'');
+ $('audit').innerHTML=tab(['CS','Period','Use','Before / cue moving','Bouts','Observed','Bout interval','Walk','Walk interval','Previous US'],f.raw.map((x,j)=>[j+5,j<10?'Pre '+(j+5):j<60?'Train '+(j-9):'Test '+(j-59),f.reason[j]+(f.low_motion[j]?' · low':''),frac(f.baseline_fraction[j])+' / '+frac(f.response_fraction[j]),f.baseline_bouts[j]+' / '+f.response_bouts[j],fmt(x),fmt(f.low[j])+' … '+fmt(f.high[j]),fmt(f.v.Walk[j]),fmt(f.lower[j])+' … '+fmt(f.upper[j]),f.lag_s[j]==null?'—':f.lag_s[j].toFixed(1)+' s']));
+}
+function draw(){
+ hide();$('overview').hidden=view!=='table';$('detail').hidden=view==='table';
+ document.querySelectorAll('button[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===view));
+ document.querySelectorAll('button[data-mode]').forEach(x=>x.classList.toggle('active',x.dataset.mode===active()));
+ document.querySelectorAll('[data-window]').forEach(x=>x.classList.toggle('active',x.dataset.window===win));
+ $('scale').textContent=wide?'Closer scale':'Wider scale';
+ if(view==='table'){table();fairness()}else drawPlot();
+}
+function openFish(i){focus=i;view='one';draw();window.scrollTo(0,0)}
+function move(step){openFish(ids[(ids.indexOf(focus)+step+ids.length)%ids.length])}
+document.addEventListener('click',e=>{
+ const item=e.target.closest('[data-id],[data-mode],[data-view],[data-window]');
+ if(!item)return;
+ const q=item.dataset;
+ if(q.id)return openFish(q.id);
+ if(q.view)view=q.view;
+ if(q.window)win=q.window;
+ if(q.mode){
+  const [a,b,c]=q.mode.split('-');$('pre').value=a;$('ref').value=b;$('timing').value=c;
+  if(q.omit!==undefined)$('omit').checked=!!Number(q.omit);
+  else if(q.mode===src.base)$('omit').checked=false;
+ }
+ draw();
+});
+for(const k of ['pre','timing','ref','omit','filter','target'])$(k).onchange=draw;
+$('fish').onchange=()=>openFish($('fish').value);
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('scale').onclick=()=>{wide=!wide;draw()};
+document.addEventListener('keydown',e=>{if(view==='one'&&!/SELECT|INPUT/.test(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});
+$('export').onclick=()=>{
+ const fields=[...Object.keys(names),'Episode'],lines=[['id','acquisition','rule','exclude_own_day',...fields,'route']];
+ for(const i of ids)for(const [m,o] of [[src.base,0],[active(),omit()]]){
+  const r=get(i,m,o);lines.push([i,fish[i].fish,m,o,...fields.map(k=>m===src.base&&k==='Episode'?'':r[k]),r.route]);
+ }
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\n')],{type:'text/csv'}));
+ a.download='delay-'+active()+(omit()?'-day-out':'')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+function route(){const hash=location.hash.slice(1);if(ids.includes(hash))openFish(hash);else {view=hash==='three'?'three':'table';draw()}}
+window.onhashchange=route;route();
+</script></body></html>

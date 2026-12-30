@@ -9,7 +9,7 @@ for individual panels, matching legends and open scientific questions.
 |---|---|---|
 | [Figure 1](figure-01/README.md) | Protocol and individual examples | [16 December robust-z-score freeze](figure-01/current-state.json). D and E follow H. |
 | [Figure 2](figure-02/README.md) | Population responses | [16 December event windows, v02](figure-02/current-state.json). Presentation frozen, observational analysis provisional. |
-| [Figure 3](figure-03/README.md) | Individual expression | Drafts and alternatives, including the [16 December descriptive checkpoint](figure-03/current-state.json). Cohort and learner method open. |
+| [Figure 3](figure-03/README.md) | [Individual expression](figure-03/learner-pipeline.md) | [Combined index](figure-03/learner-pipeline.md#combined-index), drafts and alternatives, including the [16 December descriptive checkpoint](figure-03/current-state.json). Cohort and learner method open. |
 | [Figure 4](figure-04/README.md) | Response timing | Drafts and alternatives. Cohort and individual-learning choices remain open. |
 
 - [Figure guide](shared/iteration-workflow.md): task routes, scientific mappings, Nature presentation, layout, guarded publication and freezing.

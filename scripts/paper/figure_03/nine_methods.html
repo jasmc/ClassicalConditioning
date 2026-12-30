@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure 3 · Comparing individual vigor responses</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f3d;--green:#00694f;--blue:#245ea1;--muted:#465d6d;--line:#d6e1e3;--bg:#f2f6f7;--pale:#e3f3ec;--plum:#774381}
+body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1480px;margin:auto;padding:17px 26px 28px}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,2.1vw,31px);letter-spacing:-.7px}h2{font-size:19px;line-height:1.28}
+p,.muted,footer{color:var(--muted)}p{max-width:110ch}.small{font-size:13px}
+.line,header,nav,.legend{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+header,.spread{justify-content:space-between}nav{gap:4px}header{margin-bottom:12px}
+.eyebrow{font-size:11px;font-weight:bold;letter-spacing:1.7px;text-transform:uppercase;color:var(--green)}
+button,select,input{font:inherit;color:var(--ink);background:white;border:1px solid #c8d6da;border-radius:6px;padding:6px 10px;max-width:100%}
+button,select,label,summary{cursor:pointer}button:hover,select:hover{background:#e8f4ee}button:disabled{opacity:.55;cursor:default}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible{outline:3px solid #d99016;outline-offset:1px}
+label{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:13px}select{font-weight:bold;font-size:14px}
+input[type=checkbox]{accent-color:var(--green);margin:0}
+.box{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;padding:13px 17px}
+#bar{padding:10px 14px}#pos{min-width:55px}#fish{min-width:85px}
+.hint{border-left:3px solid #447c96;padding-left:9px;margin:8px 0 0}
+details{border-top:1px solid var(--line);padding:10px 0 2px;margin-top:8px}
+summary{font-weight:bold}summary:hover{color:var(--green)}
+details p,dd{margin:6px 0}dl{margin:8px 0 0}dt{font-weight:bold}dd{color:var(--muted)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Arial,sans-serif;color:var(--muted)}
+.scroll{overflow:auto;overscroll-behavior-x:contain}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;text-align:center}
+th,td{border-bottom:1px solid #e2e9eb;padding:4px 7px;white-space:nowrap}th{color:var(--muted)}
+tbody tr:last-child>*{border-bottom:0}tbody th{text-align:left}
+tbody tr:hover>*{background:#eff7f3}tbody tr.active>*{background:#e3f3ec}
+.edge{border-left:1px solid var(--line)}.control{background:#f1f6fc}
+#counts{margin-top:5px}#counts th:first-child{text-align:left}
+.link{background:none;border:0;text-decoration:underline;text-underline-offset:2px;color:#154e78;font-weight:bold;padding:2px 4px}
+.number{border:0;background:transparent;padding:1px 5px;width:100%;font-size:14px;border-radius:3px}
+.number:hover,.link:hover{background:#dcebef}.number:disabled{opacity:1;color:#667986}
+.conv{font-weight:bold;color:#00694f}.pot{color:#844c00;font-weight:bold}
+.star{font-size:11px;background:var(--pale);color:var(--green);padding:2px 5px;border-radius:3px}
+#methodHelp{min-height:36px}
+#roster{max-height:63vh;margin-top:7px}#matrix thead th{position:sticky;top:0;z-index:2;background:#edf3f5;white-space:normal;vertical-align:bottom}
+#matrix tr>*:first-child{position:sticky;left:0;z-index:1;background:#f7fafb}#matrix thead tr>*:first-child{z-index:3}
+#matrix td{padding:4px 3px}#matrix td.reason{text-align:left;padding-left:12px;white-space:normal}
+#matrix .active th{background:#d7eee4}.diff{color:#9f5d01}.chip{display:inline-block;font-size:12px;text-align:center;padding:3px 6px;line-height:1.25;border-radius:4px;font-weight:bold;white-space:nowrap}
+button.chip{border:1px solid transparent}button.chip:hover{border-color:currentColor}
+.Convincing{background:#d6f1e4;color:#005138}.Potential{background:#fff0d3;color:#844c00}.Below{background:#edf1f3;color:#394b56}.Unknown{background:#f0e9f7;color:#714486}
+#matrix .chip{min-width:84px}#matrix .activeCol{box-shadow:inset 0 -3px 0 #08785b}
+#identity{margin-bottom:8px}#identity h2{font-size:21px}#atlas{padding:13px 17px}
+#curveTools{gap:7px 14px;margin:10px 0 6px}#method{color:var(--green)}#compare{color:var(--plum)}
+#chart{display:block;width:100%;height:auto;min-width:925px;touch-action:pan-y}svg text{font-family:Arial,sans-serif}
+.legend{font-size:12.5px;line-height:1.5;color:var(--muted);gap:3px 15px;margin-top:8px}
+.key{display:inline-block;vertical-align:middle;width:18px;height:10px;margin-right:5px;border-radius:2px}
+.glyph{display:inline-block;width:14px;color:#132f3d;font-size:14px;text-align:center}
+#tip{position:fixed;z-index:7;pointer-events:none;background:#102e3df5;border-radius:7px;padding:10px 14px;color:#fff;max-width:min(360px,92vw);font-size:13px;line-height:1.55;box-shadow:0 6px 16px #132f3d30}
+#reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:10px 16px;margin-top:8px}
+#reasons article{border-left:3px solid var(--green);padding-left:9px}#reasons article+article{border-color:var(--plum)}
+#reasons article p{margin-top:4px;font-size:13px}#reasons b{margin-right:6px}
+#strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(109px,1fr));gap:5px;margin:10px 0 4px}
+#strip button{padding:6px 3px;display:grid;align-items:center;justify-items:center;gap:4px;line-height:1.14;font-size:12px;font-weight:bold}
+#strip .picked{border-color:var(--green);background:#f1faf6}#strip .other{border-color:var(--plum);background:#fbf6fc}
+#trialTable{max-height:360px}#trialTable thead th{position:sticky;top:0;background:#edf3f5}#trialTable td:last-child{white-space:normal;text-align:left}
+footer{font-size:12px;padding:4px 1px} [hidden]{display:none!important}
+@media(max-width:980px){main{padding:10px}.box,#atlas{padding:10px}#bar{padding:8px}.line{gap:7px}h1{font-size:22px}#strip{grid-template-columns:repeat(3,1fr)}#matrix .chip{min-width:0}#bar select{max-width:185px}label{max-width:100%;flex-wrap:wrap}}
+@media print{body{background:white}main{padding:0}header{margin-bottom:5px}nav,#bar,#tip,#curveTools,#filters,#strip,#roster,#controls,details,.noprint{display:none!important}.box,#atlas{border:0;padding:0!important}.scroll{overflow:visible}#chart{min-width:0}.box,.legend,#reasons{break-inside:avoid}button{border:none}.link{text-decoration:none}*{print-color-adjust:exact}@page{size:landscape;margin:8mm}}
+</style></head>
+<body><main>
+<header>
+<div><div class="eyebrow">Figure 3 &nbsp; / &nbsp; Individual responses &nbsp; · &nbsp; Exploratory</div>
+<h1>Which fish showed sustained suppression of vigor?</h1></div>
+<nav id="assays" aria-label="Experiment"></nav>
+</header>
+<div id="bar" class="line spread box">
+<nav aria-label="View"><button data-view="table">Classifications</button><button data-view="one">Compare curves</button></nav>
+<label>Evidence <select id="target"><option value="joint">Late Training + early Test</option><option value="test">Early Test alone</option><option value="training">Late Training alone</option></select></label>
+<div class="line"><button id="prev" aria-label="Previous fish">←</button><label>Fish <select id="fish"></select></label><button id="next" aria-label="Next fish">→</button><span id="pos" class="muted small"></span></div>
+</div>
+<section id="totals" class="box">
+<div class="line spread"><h2 id="tableTitle"></h2><span id="lead" class="small muted"></span></div>
+<p id="guide" class="small"></p>
+<div class="scroll"><table id="counts" aria-label="Counts by method and group"></table></div>
+<div class="hint small" id="methodHelp" aria-live="polite"></div>
+<p class="small" id="caution"></p>
+<p class="small">Potential adds fish beyond Convincing. Assessed includes Below. Unclassified covers unresolved cases among eligible fish. Records outside the comparison appear separately in the roster. A control flag shows how often an unpaired fish meets the same rule.</p>
+<details id="how"><summary>How the nine approaches differ and how to read the counts</summary>
+<dl id="methods"></dl>
+<p>Each row reuses the same fish. Agreement between methods gives a sensitivity check. These labels describe evidence of a response. They cannot establish whether an individual learned, and Below cannot rule it out.</p>
+<p>The number of Test candidates with Training support counts fish classified as Convincing or Potential in each separate phase. The joint rule can reach a different decision.</p>
+<p>Smaller joint indices indicate stronger departures below the control prediction. The index is a screening measure. Its value alone cannot determine a label or tell us the probability of learning.</p>
+<pre id="rule"></pre></details>
+</section>
+<section class="box" id="browser">
+<div class="line spread" id="filters">
+<h2 id="rosterTitle"></h2>
+<div class="line">
+<label>Group <select id="group"></select></label>
+<label>Show <select id="filter"><option value="all">All fish</option><option value="diff">Methods disagree</option><option value="pairedDiff">Two selected methods disagree</option><option value="flag">Any method flags</option><option value="both">Test with Training support</option><option value="excluded">Outside comparison</option></select></label>
+<label>Find <input type="search" id="search" placeholder="ID or acquisition" size="15" autocomplete="off"></label>
+<button id="reset">Reset</button>
+</div></div>
+<p id="filtersNote" class="small"></p>
+<div class="scroll" id="roster"><table id="matrix" aria-label="Fish by method"></table></div>
+</section>
+<section id="atlas" class="box" hidden>
+<div id="identity" class="line spread"><h2 id="fishTitle"></h2><span id="support" class="small muted"></span></div>
+<p class="small" id="reason"></p>
+<div id="viz">
+<div id="curveTools" class="line">
+<label>Model <select id="method"></select></label><label>Compare <select id="compare"></select></label>
+<nav aria-label="Time range"><button data-win="full">All trials</button><button data-win="detail">Key trials</button></nav>
+<label><input id="bands" type="checkbox" checked>Fit bands</label>
+<label><input id="peers" type="checkbox" checked>Controls</label>
+<label><input id="bars" type="checkbox" checked>Error bars</label>
+<label><input id="scale" type="checkbox">Fit full range</label>
+</div>
+<div class="legend">
+<span><b class="glyph">●</b>Observed ±1 SE</span>
+<span><i class="key" style="background:#d4e4f6;border-top:2px solid #245ea1"></i>Controls · median and 10th–90th percentiles</span>
+<span><i class="key" style="background:#c9e8da;border-top:2px solid var(--green)"></i><span id="fitLegend"></span></span>
+<span><b class="glyph" style="color:#965816">×</b>Excluded</span><span><b class="glyph">╵</b>Missing</span><span><b class="glyph">▲</b>Beyond scale</span>
+</div>
+<div class="scroll"><svg id="chart" role="img"></svg></div>
+<p id="plotHelp" class="small"></p>
+<div id="reasons"></div>
+<div id="strip"></div>
+<details><summary>Read each cue, its measurement and the model estimates</summary>
+<p>Vigor is measured while swimming. Each dot compares the median log speed in the cue window with its immediate baseline. The display converts the difference to a percent change using 100 × (exp(difference) − 1). Negative values indicate suppression. Whiskers show one standard error on either side of the log difference, then convert both ends to percentages. A stop leaves vigor undefined. Missing trials break the displayed curves and add no repetitions.</p>
+<p>Each horizontal panel uses its own cue spacing. Black lines mark zero change. The blue band shows variation among observed controls at each cue with at least three controls available. Each control is excluded from its own reference. The other bands show uncertainty in the fitted response. Both models share one vertical scale.</p>
+<div id="trialTable" class="scroll"></div>
+</details>
+</div>
+</section>
+<footer id="foot"></footer>
+</main><div id="tip" hidden></div>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const source=JSON.parse($('payload').textContent), {methods,assays}=source;
+const byKey=new Map(methods.map(m=>[m.key,m]));
+const esc=s=>String(s??'').replace(/[<>&"']/g,t=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[t]));
+const option=(key,text)=>'<option value="'+esc(key)+'">'+esc(text)+'</option>';
+const selected=id=>$(id).selectedOptions[0]?.textContent??'';
+const T=['Convincing','Potential','Below','Unknown'],words={Convincing:'Convincing',Potential:'Potential',Below:'Below',Unknown:'Unclassified'};
+const colors={Convincing:'#00694f',Potential:'#844c00',Below:'#394b56',Unknown:'#714486'};
+const chip=(v,button='')=>button?'<button class="chip '+v+'" data-model="'+esc(button)+'">'+words[v]+'</button>':'<span class="chip '+v+'">'+words[v]+'</span>';
+const pct=x=>Math.expm1(x)*100,valid=Number.isFinite;
+const fmt=x=>valid(x)?(x>0?'+':'')+pct(x).toFixed(1)+'%':'—';
+const interval=(a,b)=>valid(a)&&valid(b)?fmt(a)+' to '+fmt(b):'—';
+const errAt=(f,j)=>valid(f.y[j])&&valid(f.err[j])?[f.y[j]-f.err[j],f.y[j]+f.err[j]]:[null,null];
+const phase=j=>j<10?'Pre · CS '+(j+5):j<60?'Training '+(j-9):'Test '+(j-59);
+const isFlag=t=>t==='Convincing'||t==='Potential';
+const support=z=>isFlag(z.training)&&isFlag(z.test);
+const target=()=>$('target').value;
+const result=(f,key)=>f.fits[key][target()];
+const disagrees=f=>f.eligible&&new Set(methods.map(m=>result(f,m.key))).size>1;
+const matchGroup=(f,g)=>g==='all'||f.group===g;
+const preferred=byKey.has(source.preferred)?source.preferred:methods[0].key;
+let study=assays[0],primary=preferred,secondary=methods.find(m=>m.key!==primary).key;
+let view='table',win='full',focusFish=null,rows=[];
+const active=()=>[primary,secondary].filter(Boolean).map(key=>byKey.get(key));
+const paired=()=>study.fish.find(f=>f.group!=='Control')?.group??'Paired';
+const groups=()=>[paired(),'Control'];
+const positiveCell=(z,t)=>t==='both'?support(z):t==='assessed'?z[target()]!=='Unknown':z[target()]===t;
+function filtered(){
+ const kind=$('filter').value, q=$('search').value.toLowerCase().trim();
+ return study.fish.filter(f=>{
+  if(!matchGroup(f,$('group').value)||!([f.label,f.id].some(x=>String(x).toLowerCase().includes(q))))return false;
+  if(kind==='all')return true;
+  if(kind==='excluded')return !f.eligible;
+  if(!f.eligible)return false;
+  if(kind==='diff')return disagrees(f);
+  if(kind==='pairedDiff')return secondary&&result(f,primary)!==result(f,secondary);
+  if(kind==='flag')return methods.some(m=>isFlag(result(f,m.key)));
+  if(kind==='both')return support(f.fits[primary]);
+  return positiveCell(f.fits[primary],kind);
+ });
+}
+function pressed(attr,key){document.querySelectorAll('['+attr+']').forEach(el=>el.setAttribute('aria-pressed',el.getAttribute(attr)===key))}
+function clearFilters(){
+ $('group').value='all';$('filter').value='all';$('search').value='';
+}
+function setStudy(a){
+ study=a;focusFish=null;
+ $('group').innerHTML=option('all','Both groups')+groups().map(k=>option(k,k)).join('');
+ clearFilters();
+}
+function chooseModel(key){
+ if(key===secondary)secondary=primary;
+ primary=key;
+}
+function showFish(f,key){
+ focusFish=f;if(key)chooseModel(key);view='one';draw();
+ window.scrollTo(0,0);
+}
+function setModelHelp(){
+ const m=byKey.get(primary);
+ $('methodHelp').innerHTML='<b>'+esc(m.name)+'</b> · '+esc(m.detail);
+}
+function counts(){
+ const scope=target(), subset=scope==='test';
+ const desc=scope==='joint'?'Look for suppression against the fish’s own Pre and controls in both periods.':subset?'Early Test uses Pre and Test trials 1–5. The final column counts Test candidates also positive in late Training.':'Late Training uses the final ten scheduled Training cues and Pre.';
+ $('tableTitle').textContent=study.title+' · '+selected('target');
+ $('lead').textContent='Delay selection · '+byKey.get(preferred).name;
+ $('caution').textContent=study.id==='delay'?'Read with care. On fish assessed by all nine methods, the adaptive spline and the standard walk tie. In a stress test, strong late Training carried four cases with unchanged early Test across the joint threshold.':'The Trace response window includes the gap. This is a fixed transfer of the Delay screen to fully reinforced fish. Examine U014 and U096 for control flags. Many unresolved cases limit comparisons between protocols.';
+ $('guide').textContent=desc+' Select a method for its explanation or a count to see those fish.';
+ const buckets=groups().map(g=>study.fish.filter(f=>f.group===g)),sets=buckets.map(fs=>fs.filter(f=>f.eligible));
+ const names=['Assessed','Convincing','Potential','Below','Unclassified',...(subset?['Supported']:[])];
+ const filters=['assessed',...T,...(subset?['both']:[])];
+ let html='<thead><tr><th></th>'+groups().map((g,i)=>'<th class="edge '+(i?'control':'')+'" colspan="'+names.length+'">'+esc(g)+' · '+sets[i].length+' eligible of '+buckets[i].length+' total · '+(buckets[i].length-sets[i].length)+' outside</th>').join('')+'</tr><tr><th>Method</th>';
+ html+=sets.map((_,i)=>names.map((n,j)=>'<th class="'+(i?'control ':'')+(j?'':'edge')+'">'+n+'</th>').join('')).join('')+'</tr></thead><tbody>';
+ for(const m of methods){
+  html+='<tr data-method="'+esc(m.key)+'" class="'+(primary===m.key?'active':'')+'"><th><button class="link" data-explain="'+esc(m.key)+'">'+esc(m.name)+'</button>'+(m.key===preferred?' <span class="star">Lead</span>':'')+'</th>';
+  sets.forEach((fs,i)=>filters.forEach((t,j)=>{
+   const n=fs.filter(f=>positiveCell(f.fits[m.key],t)).length;
+   const title=m.name+' · '+groups()[i]+' · '+names[j]+' · '+n;
+   html+='<td class="'+(i?'control ':'')+(j?'':'edge')+'"><button title="'+esc(title)+'" aria-label="'+esc(title)+'" class="number '+(j===1?'conv':j===2?'pot':'')+'" data-key="'+esc(m.key)+'" data-group="'+i+'" data-tier="'+t+'" '+(n?'':'disabled')+'>'+n+'</button></td>';
+  }));
+  html+='</tr>';
+ }
+ $('counts').innerHTML=html+'</tbody>';setModelHelp();
+}
+function roster(){
+ const n=study.fish.filter(disagrees).length;
+ $('rosterTitle').textContent=rows.length+' of '+study.fish.length+' fish';
+ const kind=$('filter').value;
+ const what=kind==='pairedDiff'&&secondary?active().map(m=>m.name).join(' vs '):['all','excluded','flag','diff'].includes(kind)?'':byKey.get(primary).name;
+ $('filtersNote').textContent=(what?what+' · ':'')+'◆ Methods disagree on '+n+' fish in the full roster. Pick a fish or a classification to inspect its curves.';
+ $('matrix').innerHTML='<thead><tr><th>Fish</th><th>Group</th>'+methods.map(m=>'<th class="'+(m.key===primary?'activeCol':'')+'">'+esc(m.name)+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map((f,i)=>'<tr data-fish="'+esc(f.label)+'" data-idx="'+i+'" class="'+(f===focusFish?'active':'')+'"><th><button class="link">'+esc(f.label)+'</button>'+(disagrees(f)?' <span class="diff">◆</span>':'')+'</th><td>'+esc(f.group)+'</td>'+
+ (f.eligible?methods.map(m=>'<td>'+chip(result(f,m.key),m.key)+'</td>').join(''):'<td class="reason" colspan="'+methods.length+'">Outside comparison · '+esc(f.reason)+'</td>')+'</tr>').join('')+'</tbody>';
+}
+function setSelectors(){
+ $('method').value=primary;
+ $('compare').innerHTML=option('','None')+methods.filter(m=>m.key!==primary).map(m=>option(m.key,m.name)).join('');
+ $('compare').value=secondary;
+ $('filter').querySelector('[value="pairedDiff"]').disabled=!secondary;
+ if(!secondary&&$('filter').value==='pairedDiff')$('filter').value='all';
+}
+
+// One common percent scale across all panels. Slot j is CS j+5 in the acquisition.
+const svg=$('chart'),rowColors=['#00694f','#774381'];
+function add(tag,attrs={},text=null,parent=svg){
+ const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+ if(text!==null)node.textContent=text;parent.append(node);return node;
+}
+function txt(x,y,text,size=13,bold=false,anchor='start',fill='#132f3d'){
+ return add('text',{x,y,'text-anchor':anchor,fill,'font-size':size,'font-weight':bold?700:400},text);
+}
+function segment(x,y,x2,y2,stroke,w=1,parent=svg){
+ return add('line',{x1:x,y1:y,x2,y2,stroke,'stroke-width':w},null,parent);
+}
+function segments(js,usable,fn){
+ let span=[];
+ for(const j of js){
+  if(usable(j))span.push(j);
+  else if(span.length){fn(span);span=[]}
+ }
+ if(span.length)fn(span);
+}
+function renderPanel(f,m,row,p,domain){
+ const [x,width,start,end,title,offset]=p, z=f.fits[m.key],top=35+row*214,h=164;
+ const js=Array.from({length:end-start+1},(_,i)=>i+start);
+ const dx=width/js.length,X=j=>x+(j-start+.5)*dx;
+ const [min,max,step]=domain,Y=v=>top+h*(max-pct(v))/(max-min);
+ const yPct=v=>top+h*(max-v)/(max-min);
+ const modelColor=rowColors[row];
+ if(!row)txt(x+width/2,20,title,15,true,'middle');
+ const clipID='plot-'+row+'-'+start;
+ const clip=add('clipPath',{id:clipID});
+ add('rect',{x,y:top,width,height:h},null,clip);
+ add('rect',{x,y:top,width,height:h,fill:'#f7fafb'});
+ const layer=add('g',{'clip-path':'url(#'+clipID+')'});
+ for(let v=Math.ceil(min/step)*step;v<=max;v+=step){
+  segment(x,yPct(v),x+width,yPct(v),v===0?'#000000':'#dce4e7',v===0 ? .85 : .7,layer);
+  if(start<10)txt(x-6,yPct(v)+4,v+'%',12,false,'end','#465d6d');
+ }
+ const xs=js.filter(j=>js.length<=10||j===start||j===end||((j-offset)%((js.length>25)?10:5)===0&&j>start+1&&j<end-1));
+ xs.forEach(j=>txt(X(j),top+h+17,j-offset,12,false,'middle','#465d6d'));
+ function shape(a,b,stroke,fill,weight,opacity,isStep=false){
+  segments(js,j=>valid(a[j])&&(!b||valid(b[j])),span=>{
+   const xy=(j,v,shift=0)=>X(j+shift)+','+Y(v[j]);
+   const path=(v,rev)=>{
+    const seq=rev?span.slice().reverse():span;
+    return seq.map(j=>isStep?xy(j,v,rev ? .5 : -.5)+'L'+xy(j,v,rev ? -.5 : .5):xy(j,v)).join('L');
+   };
+   if(span.length===1&&!isStep){
+    const j=span[0];
+    if(b)segment(X(j),Y(a[j]),X(j),Y(b[j]),fill,3,layer).setAttribute('opacity',opacity);
+    else segment(X(j)-2,Y(a[j]),X(j)+2,Y(a[j]),stroke,weight,layer);
+   }else add('path',{d:'M'+path(a,false)+(b?'L'+path(b,true)+'Z':''),fill,stroke,opacity,'stroke-width':weight,'stroke-linejoin':'round','stroke-linecap':'round'},null,layer);
+  });
+ }
+ if($('peers').checked){
+  shape(f.clo,f.chi,'none','#c9ddf3',0,.74);
+  shape(f.ctrl,null,'#245ea1','none',1.7,1);
+ }
+ if($('bands').checked)shape(z.lo,z.hi,'none',modelColor,0,.17,m.step);
+ shape(z.v,null,modelColor,'none',2.45,1,m.step);
+ function triangle(j,above,color,size){
+  const u=X(j),v=above?top:top+h,d=above?size:-size;
+  add('path',{d:'M'+u+','+v+'l'+size+','+d+'h'+(-2*size)+'Z',fill:color},null,layer);
+ }
+ for(const j of js){
+  const u=X(j),measured=valid(f.y[j]),val=measured?f.y[j]:f.raw[j],ink=measured?'#122c39':'#965816';
+  if(valid(val)){
+   if(measured&&$('bars').checked&&valid(f.err[j])){
+    const [l,hii]=errAt(f,j).map(Y);
+    segment(u,l,u,hii,'#536672',1.05,layer);
+    for(const v of [l,hii])segment(u-2.4,v,u+2.4,v,'#536672',1.05,layer);
+   }
+   const v=Y(val);
+   if(pct(val)>max||pct(val)<min)triangle(j,pct(val)>max,ink,4.5);
+   else if(measured)add('circle',{cx:u,cy:v,r:3.2,stroke:'white','stroke-width':.85,fill:ink,class:'observed','data-cs':j+5},null,layer);
+   else{
+    segment(u-3,v-3,u+3,v+3,ink,1.55,layer);
+    segment(u-3,v+3,u+3,v-3,ink,1.55,layer);
+   }
+  }else segment(u,top+h-7,u,top+h,'#546879',1.7,layer);
+  if(valid(z.v[j])&&(pct(z.v[j])>max||pct(z.v[j])<min))triangle(j,pct(z.v[j])>max,modelColor,3.8);
+ }
+ const marked=js.filter(j=>(j>=5&&j<10)||(j>=50&&j<65));
+ if(marked.length)segment(X(marked[0]-.5),top+h+2,X(marked.at(-1)+.5),top+h+2,'#0d8136',2.3);
+ for(const j of js){
+  const target=add('rect',{x:X(j-.5),y:top,width:dx,height:h+5,fill:'transparent','data-slot':j,class:'hoverSlot',cursor:'crosshair'});
+  const show=e=>tooltip(e,f,j);
+  target.addEventListener('pointermove',show);
+  target.addEventListener('pointerdown',show);
+  target.addEventListener('pointerleave',hideTip);
+ }
+}
+function calcDomain(f,panels){
+ if(!$('scale').checked)return [-65,65,25];
+ let min=-50,max=50;
+ const record=v=>{if(valid(v)){min=Math.min(pct(v),min);max=Math.max(pct(v),max)}};
+ for(const [,,start,end] of panels)for(let j=start;j<=end;j++){
+  record(valid(f.y[j])?f.y[j]:f.raw[j]);
+  if($('bars').checked)errAt(f,j).forEach(record);
+  if($('peers').checked)[f.clo[j],f.ctrl[j],f.chi[j]].forEach(record);
+  for(const m of active()){
+   const z=f.fits[m.key];record(z.v[j]);
+   if($('bands').checked)[z.lo[j],z.hi[j]].forEach(record);
+  }
+ }
+ const span=Math.max(100,max-min),base=10**Math.floor(Math.log10(span/4));
+ const step=[1,2,2.5,5,10].find(i=>i*base>=span/5)*base;
+ return [Math.max(-100,Math.floor((min-1)/step)*step),Math.ceil((max+1)/step)*step,step];
+}
+function chart(f){
+ const panels=win==='full'?[[235,185,0,9,'Pre · CS',-5],[441,519,10,59,'Training',9],[981,110,60,64,'Test 1–5',59],[1112,230,65,89,'Later Test',59]]:
+ [[235,266,0,9,'Pre · CS',-5],[527,474,50,59,'Late Training',9],[1027,315,60,64,'Early Test',59]];
+ svg.replaceChildren();
+ svg.setAttribute('viewBox','0 0 1350 '+(active().length*214+29));
+ svg.setAttribute('aria-label',f.label+' · Vigor change from baseline in percent · '+active().map(m=>m.name).join(' and '));
+ const domain=calcDomain(f,panels);
+ active().forEach((m,i)=>{
+  const z=f.fits[m.key],y=35+i*214;
+  const name=txt(4,y+12,m.name,15,true,'start',rowColors[i]);
+  if(name.getComputedTextLength()>175){name.setAttribute('textLength',175);name.setAttribute('lengthAdjust','spacingAndGlyphs')}
+  txt(4,y+40,words[z[target()]],16,true,'start',colors[z[target()]]);
+  [['Joint',z.joint],['Late Training',z.training],['Early Test',z.test]].forEach(([k,v],j)=>{
+   txt(4,y+67+j*20,k,12.5);txt(89,y+67+j*20,words[v],12.5,false,'start',colors[v]);
+  });
+  txt(4,y+145,'Vigor change (%)',12.5,false,'start','#465d6d');
+  for(const p of panels)renderPanel(f,m,i,p,domain);
+ });
+}
+function hideTip(){
+ $('tip').hidden=true;
+ for(const el of svg.querySelectorAll('.hovering')){el.classList.remove('hovering');el.setAttribute('fill','transparent')}
+}
+function tooltip(e,f,j){
+ hideTip();
+ for(const el of svg.querySelectorAll('[data-slot="'+j+'"]')){el.classList.add('hovering');el.setAttribute('fill','#162b3c10')}
+ const t=$('tip'),obs=valid(f.y[j]),raw=valid(f.raw[j]);
+ const lines=['<b>'+esc(f.label)+' · '+phase(j)+(j>=10?' · CS '+(j+5):'')+'</b>',
+ obs?'Observed '+fmt(f.y[j]):raw?'Excluded '+fmt(f.raw[j]):'No measured vigor'];
+ if(obs&&valid(f.err[j]))lines.push('±1 SE · '+interval(...errAt(f,j)));
+ if(f.why[j])lines.push(esc(f.why[j]));
+ lines.push('Control median '+fmt(f.ctrl[j])+' · '+interval(f.clo[j],f.chi[j]));
+ for(const m of active()){
+  const z=f.fits[m.key];
+  lines.push('<b>'+esc(m.name)+'</b> '+fmt(z.v[j])+'<br>'+interval(z.lo[j],z.hi[j]));
+ }
+ t.innerHTML=lines.join('<br>');t.hidden=false;
+ t.style.left=Math.max(5,Math.min(innerWidth-t.offsetWidth-7,e.clientX+13))+'px';
+ t.style.top=Math.max(5,Math.min(innerHeight-t.offsetHeight-8,e.clientY+13))+'px';
+}
+function trialTable(f){
+ const header=['Cue','CS','Observed','±1 SE','Controls',...active().map(m=>m.name),'Screening'];
+ $('trialTable').innerHTML='<table><thead><tr>'+header.map(s=>'<th>'+esc(s)+'</th>').join('')+'</tr></thead><tbody>'+
+ f.y.map((y,j)=>'<tr><td>'+phase(j)+'</td><td>'+(j+5)+'</td><td>'+fmt(y)+'</td><td>'+interval(...errAt(f,j))+'</td><td>'+fmt(f.ctrl[j])+'</td>'+
+ active().map(m=>'<td>'+fmt(f.fits[m.key].v[j])+'</td>').join('')+'<td>'+(!valid(y)&&valid(f.raw[j])?'Excluded '+fmt(f.raw[j])+' · ':'')+esc(f.why[j])+'</td></tr>').join('')+'</tbody></table>';
+}
+function fishView(){
+ const f=focusFish;
+ $('viz').hidden=!f?.eligible;
+ $('fishTitle').textContent=f?[f.label,f.group,f.id,f.series].filter(Boolean).join(' · '):'No fish match these filters';
+ $('support').textContent='';$('reason').textContent=f?f.reason||'':'Reset the filters to see all fish.';
+ if(!f?.eligible){svg.replaceChildren();if(f)$('support').textContent='Outside comparison';return}
+ const n=(start,end)=>f.y.slice(start,end).filter(valid).length;
+ $('support').textContent='Used · Pre '+n(0,10)+'/10 · late Pre '+n(5,10)+'/5 · late Training '+n(50,60)+'/10 · early Test '+n(60,65)+'/5';
+ $('plotHelp').textContent='Vigor relative to each cue’s immediate baseline. Green underlines mark late Pre, late Training and early Test. The blue range is descriptive. Hover or tap a cue for the values and the reason for a gap. '+(!$('scale').checked?'Use Fit full range to see extreme values and interval ends.':'');
+ $('strip').innerHTML=methods.map(m=>'<button data-model="'+esc(m.key)+'" class="'+(m.key===primary?'picked':m.key===secondary?'other':'')+'">'+esc(m.name)+chip(result(f,m.key))+'</button>').join('');
+ $('reasons').innerHTML=active().map(m=>{
+  const z=f.fits[m.key];
+  return '<article><b>'+esc(m.name)+'</b>'+chip(z.joint)+' <span class="small">Joint · '+esc(z.route)+(valid(z.score)?' · tail index '+z.score.toPrecision(4):'')+'</span><p>'+esc(z.note)+'</p><p>'+esc(m.detail)+'</p></article>';
+ }).join('');
+ chart(f);trialTable(f);
+}
+
+function draw(){
+ hideTip();setSelectors();rows=filtered();
+ if(!rows.includes(focusFish))focusFish=rows[0]??null;
+ $('fish').innerHTML=rows.map((f,i)=>option(i,f.label+' · '+f.group)).join('');
+ $('fish').selectedIndex=rows.indexOf(focusFish);
+ const idx=rows.indexOf(focusFish);
+ $('prev').disabled=idx<=0;$('next').disabled=idx<0||idx===rows.length-1;
+ $('pos').textContent=(idx+1)+' / '+rows.length;
+ for(const [attr,key] of [['data-assay',study.id],['data-view',view],['data-win',win]])pressed(attr,key);
+ $('totals').hidden=$('roster').hidden=view!=='table';
+ $('atlas').hidden=view!=='one';$('filtersNote').hidden=view!=='table';
+ if(view==='table'){counts();roster()}
+ else{$('rosterTitle').textContent=study.title+' · '+selected('target');fishView()}
+ $('foot').textContent=[source.run,study.title,study.id==='trace'?'Fully reinforced fixed 3 s Trace and unpaired controls':'Delay and unpaired controls','Exploratory screen · whole-fish decisions remain open'].filter(Boolean).join('   ·   ');
+}
+function updateMethod(key){
+ chooseModel(key);
+ if(focusFish&&!filtered().includes(focusFish))clearFilters();
+ draw();
+}
+function move(k){
+ const f=rows[rows.indexOf(focusFish)+k];if(f)showFish(f);
+}
+function start(){
+ $('methods').innerHTML=methods.map(m=>'<dt>'+esc(m.name)+'</dt><dd>'+esc(m.detail)+'</dd>').join('');
+ $('rule').textContent=source.rule||'';
+ $('fitLegend').textContent=source.interval||'Fitted response and model interval';
+ $('method').innerHTML=methods.map(m=>option(m.key,m.name)).join('');
+ $('filter').insertAdjacentHTML('beforeend',option('assessed','Assessed')+T.map(t=>option(t,words[t])).join(''));
+ $('assays').innerHTML=assays.map(a=>'<button data-assay="'+esc(a.id)+'">'+esc(a.title)+'</button>').join('');
+ setStudy(study);
+ $('assays').onclick=e=>{
+  const id=e.target.dataset.assay;if(!id)return;
+  setStudy(assays.find(a=>a.id===id));view='table';draw();
+ };
+ $('counts').onclick=e=>{
+  const {explain,key,group,tier}=e.target.dataset;
+  if(explain){updateMethod(explain);return}
+  if(!key)return;
+  chooseModel(key);clearFilters();
+  $('group').value=groups()[Number(group)];$('filter').value=tier;
+  draw();$('roster').scrollTop=0;$('browser').scrollIntoView({block:'start'});
+ };
+ $('matrix').onclick=e=>{
+  const tr=e.target.closest('tr[data-idx]');if(!tr)return;
+  const f=rows[Number(tr.dataset.idx)],key=e.target.dataset.model;
+  if(key){chooseModel(key);if(!filtered().includes(f))clearFilters()}
+  showFish(f);
+ };
+ $('strip').onclick=e=>{const b=e.target.closest('button');if(b)updateMethod(b.dataset.model)};
+ $('method').onchange=()=>updateMethod($('method').value);
+ $('compare').onchange=()=>{
+  secondary=$('compare').value;if(focusFish&&!filtered().includes(focusFish))clearFilters();
+  draw();
+ };
+ for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{view=b.dataset.view;draw()};
+ for(const b of document.querySelectorAll('[data-win]'))b.onclick=()=>{win=b.dataset.win;draw()};
+ for(const id of ['peers','bars','bands','scale'])$(id).onchange=()=>chart(focusFish);
+ for(const id of ['group','filter'])$(id).onchange=draw;
+ $('target').onchange=()=>{if(focusFish&&!filtered().includes(focusFish))clearFilters();draw()};
+ $('search').oninput=draw;
+ $('reset').onclick=()=>{clearFilters();draw()};
+ $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+ $('fish').onchange=()=>showFish(rows[Number($('fish').value)]);
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')hideTip();
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.matches('input,select,textarea')||view!=='one')return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
+ });
+ window.addEventListener('scroll',hideTip,true);
+ window.addEventListener('blur',hideTip);
+ const readLink=()=>{
+  const [id,label,first,second]=location.hash.slice(1).split('/');
+  const a=assays.find(a=>a.id===id);
+  if(a){
+   setStudy(a);
+   if(byKey.has(first))chooseModel(first);
+   if(byKey.has(second)&&second!==primary)secondary=second;
+   focusFish=a.fish.find(f=>f.label===label)??null;
+   view=focusFish?'one':'table';
+  }
+  draw();
+ };
+ window.addEventListener('hashchange',readLink);readLink();
+}
+start();
+</script></body></html>

@@ -556,3 +556,11 @@
 "/tests/test_figure3_test_vigor_methods.py" -text
 "/scripts/paper/figure_01/panels_f_g_h/refresh_us_companion.py" -text
 "/scripts/paper/figure_01/panels_f_g_h/verify_us_companion.py" -text
+# Keep the exact source bytes used by the December 30 study and replay records.
+"/scripts/paper/figure_03/nine_rules.py" -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+"/scripts/paper/figure_03/nine_simple.py" -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+"/scripts/paper/figure_03/nine_study.py" -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+"/scripts/paper/figure_03/show_nine_methods.py" -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+"/scripts/reviews/imaging_recording.py" -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+"/scripts/reviews/imaging_recording_study.py" -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+"/tests/test_nine_study.py" -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

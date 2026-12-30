@@ -434,6 +434,33 @@ class FigureVersions(unittest.TestCase):
         record('review-library/catalogue-publication.json', publication)
         return publication, recovery, independent, gap
 
+    def test_new_recovery_requires_registered_path_and_exact_bytes(self):
+        from scripts.reviews.ordered_library import reconciled_history
+        publication, recovery, _, gap = self._reconciliation_fixture()
+        recovery.write_bytes(b'prior')
+        ledger = self.repo / 'records/repository-archive/verified-artifact-locations.json'
+        ledger.parent.mkdir(parents=True)
+        original = self.archive / 'original-state.json'
+        original.write_bytes(b'older')
+        record = dict(references=['another-path'], sha256=gap['sha256'],
+                      archive_root=str(self.archive), relative_path=original.name)
+
+        def check():
+            ledger.write_bytes(packed(dict(entries=[record])))
+            gaps = []
+            reconciled_history(self.outputs, publication, repo=self.repo, historical_gaps=gaps)
+            return gaps
+
+        self.assertEqual(check(), [gap])
+        record['references'] = [gap['path']]
+        self.assertEqual(check(), [])
+        original.write_bytes(b'wrong')
+        with self.assertRaises(ValueError):
+            check()
+        original.unlink()
+        with self.assertRaises(FileNotFoundError):
+            check()
+
     def test_missing_recovery_preserves_failure_gaps_and_independent_source_checks(self):
         from scripts.reviews.ordered_library import reconciled_history
         publication, recovery, independent, gap = self._reconciliation_fixture()

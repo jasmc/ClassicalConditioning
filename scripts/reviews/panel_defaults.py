@@ -22,8 +22,7 @@ COMPARISONS = {
     1: [('DEFGH', 'trace10-learner-selection/current-state.json', 'Fixed-10s example candidates')],
     2: [('G', 'panel-g/exploratory/current-state.json', 'Exploratory G model')],
     3: [('ABCDE', 'exploratory-state.json', 'Exploratory all-fish comparison')],
-    4: [('A', 'delay-model-draft-state.json', 'Delay six-panel pilot'),
-        ('B', '3strace-model-draft-state.json', '3sTrace six-panel pilot')],
+    4: [],
 }
 
 
@@ -77,6 +76,10 @@ def panel_defaults(number, repo, url, bind):
     main = 'export-current-state.json' if number == 4 else 'current-state.json'
     main_state = document(folder / main)
     base = pair(main)
+    if number == 4 and 'png' in base:
+        items = [link(target(base[key]), label) for key, label in
+                 [('png', 'Delay PNG'), ('legend', 'Legend'), ('manifest', 'Evidence')]]
+        return '<section id="current-panels"><h2>Delay response</h2>' + ' · '.join(items) + '</section>'
     lock_ref = main_state.get('presentation_lock', {})
     frozen = number in (1, 2) and main_state.get('default_display') == 'frozen_display' and 'freeze_manifest' in base
     if lock_ref.get('review') and not frozen:
